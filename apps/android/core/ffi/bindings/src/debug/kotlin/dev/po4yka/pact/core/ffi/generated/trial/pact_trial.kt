@@ -981,6 +981,18 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_start_rotation(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_device_rotation(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_apply_trust(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_change_trust(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_inspect_trust(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_trust_history(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrdecoder_message(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrdecoder_progress(
@@ -1168,6 +1180,18 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_current_rotation(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_start_rotation(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_device_rotation(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_start_device_rotation(`ptr`: Long,`emergency`: Byte,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_apply_trust(`ptr`: Long,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_change_trust(`ptr`: Long,`primaryId`: RustBuffer.ByValue,`secondaryId`: RustBuffer.ByValue,`permission`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_inspect_trust(`ptr`: Long,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_trust_history(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_clone_trialqrdecoder(`handle`: Long,uniffi_out_err: Pointer,
     ): Long
@@ -1549,6 +1573,24 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_rotation() and 0xFFFF) != 1667) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_device_rotation() and 0xFFFF) != 9304) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() and 0xFFFF) != 17701) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_trust() and 0xFFFF) != 48757) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_change_trust() and 0xFFFF) != 32849) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_inspect_trust() and 0xFFFF) != 12018) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_trust_history() and 0xFFFF) != 21623) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_message() and 0xFFFF) != 14074) {
@@ -2928,6 +2970,57 @@ public interface TrialExchangeInterface {
      */
     fun `startRotation`(`relationshipId`: kotlin.ByteArray, `signer`: TrialManagement): TrialRotation
 
+    /**
+     * List the contacts waiting for the current device key.
+     *
+     * # Errors
+     * Rejects a locked or stale journal.
+     */
+    fun `deviceRotation`(): TrialDeviceRotation
+
+    /**
+     * Stage one key across all contacts. Each contact needs a separate
+     * signed offer and proof. Emergency mode closes previous routes now.
+     *
+     * # Errors
+     * Fails without a paired contact or if the store cannot commit.
+     */
+    fun `startDeviceRotation`(`emergency`: kotlin.Boolean): TrialDeviceRotation
+
+    /**
+     * After confirmation, verify again and commit before reporting success.
+     *
+     * # Errors
+     * Rejects unverified evidence and failures to commit.
+     */
+    fun `applyTrust`(`packet`: kotlin.ByteArray): TrialTrustHistory
+
+    /**
+     * Restrict the linked device, restore ordinary operations or revoke it.
+     * No event grants a new route or permission to manage other devices.
+     *
+     * # Errors
+     * Fails on a stale policy, a wrong device, cancellation or a failed write.
+     */
+    fun `changeTrust`(`primaryId`: kotlin.String, `secondaryId`: kotlin.String, `permission`: kotlin.String, `signer`: TrialManagement): kotlin.ByteArray
+
+    /**
+     * Verify the proposed action and display the two pinned identities.
+     * This step cannot change trust.
+     *
+     * # Errors
+     * Rejects invalid signatures, unknown links and untrusted authorities.
+     */
+    fun `inspectTrust`(`packet`: kotlin.ByteArray): TrialTrustHistory
+
+    /**
+     * List links and the complete locally verified history, including lost devices.
+     *
+     * # Errors
+     * Fails if the store is unavailable or stale.
+     */
+    fun `trustHistory`(): List<TrialTrustHistory>
+
     companion object
 }
 
@@ -4256,6 +4349,136 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
         FfiConverterByteArray.lower(`relationshipId`),
         FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * List the contacts waiting for the current device key.
+     *
+     * # Errors
+     * Rejects a locked or stale journal.
+     */
+    @Throws(TrialException::class)override fun `deviceRotation`(): TrialDeviceRotation {
+            return FfiConverterTypeTrialDeviceRotation.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_device_rotation(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Stage one key across all contacts. Each contact needs a separate
+     * signed offer and proof. Emergency mode closes previous routes now.
+     *
+     * # Errors
+     * Fails without a paired contact or if the store cannot commit.
+     */
+    @Throws(TrialException::class)override fun `startDeviceRotation`(`emergency`: kotlin.Boolean): TrialDeviceRotation {
+            return FfiConverterTypeTrialDeviceRotation.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_start_device_rotation(
+        it,
+
+        FfiConverterBoolean.lower(`emergency`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * After confirmation, verify again and commit before reporting success.
+     *
+     * # Errors
+     * Rejects unverified evidence and failures to commit.
+     */
+    @Throws(TrialException::class)override fun `applyTrust`(`packet`: kotlin.ByteArray): TrialTrustHistory {
+            return FfiConverterTypeTrialTrustHistory.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_apply_trust(
+        it,
+
+        FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Restrict the linked device, restore ordinary operations or revoke it.
+     * No event grants a new route or permission to manage other devices.
+     *
+     * # Errors
+     * Fails on a stale policy, a wrong device, cancellation or a failed write.
+     */
+    @Throws(TrialException::class)override fun `changeTrust`(`primaryId`: kotlin.String, `secondaryId`: kotlin.String, `permission`: kotlin.String, `signer`: TrialManagement): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_change_trust(
+        it,
+
+        FfiConverterString.lower(`primaryId`),
+        FfiConverterString.lower(`secondaryId`),
+        FfiConverterString.lower(`permission`),
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Verify the proposed action and display the two pinned identities.
+     * This step cannot change trust.
+     *
+     * # Errors
+     * Rejects invalid signatures, unknown links and untrusted authorities.
+     */
+    @Throws(TrialException::class)override fun `inspectTrust`(`packet`: kotlin.ByteArray): TrialTrustHistory {
+            return FfiConverterTypeTrialTrustHistory.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_inspect_trust(
+        it,
+
+        FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * List links and the complete locally verified history, including lost devices.
+     *
+     * # Errors
+     * Fails if the store is unavailable or stale.
+     */
+    @Throws(TrialException::class)override fun `trustHistory`(): List<TrialTrustHistory> {
+            return FfiConverterSequenceTypeTrialTrustHistory.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_trust_history(
+        it,
+        _status)
 }
     }
     )
@@ -6832,6 +7055,164 @@ public object FfiConverterTypeTrialStep: FfiConverterRustBuffer<TrialStep> {
 
 
 /**
+ * A transferable, signed change. Version two is the original device link.
+ */
+data class TrialTrustEvent (
+    /**
+     * Position in the history of this primary and secondary.
+     */
+    val `version`: kotlin.ULong
+    ,
+    /**
+     * One of linked, checks, full and revoked.
+     */
+    val `permission`: kotlin.String
+    ,
+    /**
+     * Original evidence. Transfer only to a contact who knows both devices.
+     */
+    val `packet`: kotlin.ByteArray
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialTrustEvent: FfiConverterRustBuffer<TrialTrustEvent> {
+    override fun read(buf: ByteBuffer): TrialTrustEvent {
+        return TrialTrustEvent(
+            FfiConverterULong.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterByteArray.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialTrustEvent) = (
+            FfiConverterULong.allocationSize(value.`version`) +
+            FfiConverterString.allocationSize(value.`permission`) +
+            FfiConverterByteArray.allocationSize(value.`packet`)
+    )
+
+    override fun write(value: TrialTrustEvent, buf: ByteBuffer) {
+            FfiConverterULong.write(value.`version`, buf)
+            FfiConverterString.write(value.`permission`, buf)
+            FfiConverterByteArray.write(value.`packet`, buf)
+    }
+}
+
+
+
+/**
+ * A view of one policy and the evidence available on this installation.
+ */
+data class TrialTrustHistory (
+    /**
+     * Fingerprint of the sole managing device.
+     */
+    val `primaryId`: kotlin.String
+    ,
+    /**
+     * Name on the accepted primary card.
+     */
+    val `primaryName`: kotlin.String
+    ,
+    /**
+     * Fingerprint of the affected secondary.
+     */
+    val `secondaryId`: kotlin.String
+    ,
+    /**
+     * Name on the accepted secondary card.
+     */
+    val `secondaryName`: kotlin.String
+    ,
+    /**
+     * Only the primary can issue a successor under this policy.
+     */
+    val `canManage`: kotlin.Boolean
+    ,
+    /**
+     * True if the local phone is subject to the restrictions of this policy.
+     */
+    val `localSecondary`: kotlin.Boolean
+    ,
+    /**
+     * Current, missing, older, conflict, rollback or blocked in lower case.
+     */
+    val `status`: kotlin.String
+    ,
+    /**
+     * Highest contiguous accepted version. Never advances across a gap.
+     */
+    val `version`: kotlin.ULong
+    ,
+    /**
+     * Link followed by updates. Inspection puts the incoming change last.
+     */
+    val `events`: List<TrialTrustEvent>
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialTrustHistory: FfiConverterRustBuffer<TrialTrustHistory> {
+    override fun read(buf: ByteBuffer): TrialTrustHistory {
+        return TrialTrustHistory(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterULong.read(buf),
+            FfiConverterSequenceTypeTrialTrustEvent.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialTrustHistory) = (
+            FfiConverterString.allocationSize(value.`primaryId`) +
+            FfiConverterString.allocationSize(value.`primaryName`) +
+            FfiConverterString.allocationSize(value.`secondaryId`) +
+            FfiConverterString.allocationSize(value.`secondaryName`) +
+            FfiConverterBoolean.allocationSize(value.`canManage`) +
+            FfiConverterBoolean.allocationSize(value.`localSecondary`) +
+            FfiConverterString.allocationSize(value.`status`) +
+            FfiConverterULong.allocationSize(value.`version`) +
+            FfiConverterSequenceTypeTrialTrustEvent.allocationSize(value.`events`)
+    )
+
+    override fun write(value: TrialTrustHistory, buf: ByteBuffer) {
+            FfiConverterString.write(value.`primaryId`, buf)
+            FfiConverterString.write(value.`primaryName`, buf)
+            FfiConverterString.write(value.`secondaryId`, buf)
+            FfiConverterString.write(value.`secondaryName`, buf)
+            FfiConverterBoolean.write(value.`canManage`, buf)
+            FfiConverterBoolean.write(value.`localSecondary`, buf)
+            FfiConverterString.write(value.`status`, buf)
+            FfiConverterULong.write(value.`version`, buf)
+            FfiConverterSequenceTypeTrialTrustEvent.write(value.`events`, buf)
+    }
+}
+
+
+
+/**
  * A peer reports only the state they have seen. Absence of a revocation
  * cannot override a block, change a pin or prove that the device is current.
  */
@@ -9223,6 +9604,62 @@ public object FfiConverterSequenceTypeTrialResultFact: FfiConverterRustBuffer<Li
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeTrialResultFact.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTrialTrustEvent: FfiConverterRustBuffer<List<TrialTrustEvent>> {
+    override fun read(buf: ByteBuffer): List<TrialTrustEvent> {
+        val len = buf.getInt()
+        return List<TrialTrustEvent>(len) {
+            FfiConverterTypeTrialTrustEvent.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialTrustEvent>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialTrustEvent.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialTrustEvent>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialTrustEvent.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTrialTrustHistory: FfiConverterRustBuffer<List<TrialTrustHistory>> {
+    override fun read(buf: ByteBuffer): List<TrialTrustHistory> {
+        val len = buf.getInt()
+        return List<TrialTrustHistory>(len) {
+            FfiConverterTypeTrialTrustHistory.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialTrustHistory>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialTrustHistory.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialTrustHistory>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialTrustHistory.write(it, buf)
         }
     }
 }

@@ -1342,6 +1342,57 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      */
     func startRotation(relationshipId: Data, signer: TrialManagement) throws  -> TrialRotation
 
+    /**
+     * List the contacts waiting for the current device key.
+     *
+     * # Errors
+     * Rejects a locked or stale journal.
+     */
+    func deviceRotation() throws  -> TrialDeviceRotation
+
+    /**
+     * Stage one key across all contacts. Each contact needs a separate
+     * signed offer and proof. Emergency mode closes previous routes now.
+     *
+     * # Errors
+     * Fails without a paired contact or if the store cannot commit.
+     */
+    func startDeviceRotation(emergency: Bool) throws  -> TrialDeviceRotation
+
+    /**
+     * After confirmation, verify again and commit before reporting success.
+     *
+     * # Errors
+     * Rejects unverified evidence and failures to commit.
+     */
+    func applyTrust(packet: Data) throws  -> TrialTrustHistory
+
+    /**
+     * Restrict the linked device, restore ordinary operations or revoke it.
+     * No event grants a new route or permission to manage other devices.
+     *
+     * # Errors
+     * Fails on a stale policy, a wrong device, cancellation or a failed write.
+     */
+    func changeTrust(primaryId: String, secondaryId: String, permission: String, signer: TrialManagement) throws  -> Data
+
+    /**
+     * Verify the proposed action and display the two pinned identities.
+     * This step cannot change trust.
+     *
+     * # Errors
+     * Rejects invalid signatures, unknown links and untrusted authorities.
+     */
+    func inspectTrust(packet: Data) throws  -> TrialTrustHistory
+
+    /**
+     * List links and the complete locally verified history, including lost devices.
+     *
+     * # Errors
+     * Fails if the store is unavailable or stale.
+     */
+    func trustHistory() throws  -> [TrialTrustHistory]
+
 }
 /**
  * Candidate of ADR-038, for debug and trial builds only. The pairing
@@ -2366,6 +2417,106 @@ open func startRotation(relationshipId: Data, signer: TrialManagement)throws  ->
             self.uniffiCloneHandle(),
         FfiConverterData.lower(relationshipId),
         FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * List the contacts waiting for the current device key.
+     *
+     * # Errors
+     * Rejects a locked or stale journal.
+     */
+open func deviceRotation()throws  -> TrialDeviceRotation  {
+    return try  FfiConverterTypeTrialDeviceRotation_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_device_rotation(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Stage one key across all contacts. Each contact needs a separate
+     * signed offer and proof. Emergency mode closes previous routes now.
+     *
+     * # Errors
+     * Fails without a paired contact or if the store cannot commit.
+     */
+open func startDeviceRotation(emergency: Bool)throws  -> TrialDeviceRotation  {
+    return try  FfiConverterTypeTrialDeviceRotation_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_start_device_rotation(
+            self.uniffiCloneHandle(),
+        FfiConverterBool.lower(emergency),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * After confirmation, verify again and commit before reporting success.
+     *
+     * # Errors
+     * Rejects unverified evidence and failures to commit.
+     */
+open func applyTrust(packet: Data)throws  -> TrialTrustHistory  {
+    return try  FfiConverterTypeTrialTrustHistory_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_apply_trust(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(packet),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Restrict the linked device, restore ordinary operations or revoke it.
+     * No event grants a new route or permission to manage other devices.
+     *
+     * # Errors
+     * Fails on a stale policy, a wrong device, cancellation or a failed write.
+     */
+open func changeTrust(primaryId: String, secondaryId: String, permission: String, signer: TrialManagement)throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_change_trust(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(primaryId),
+        FfiConverterString.lower(secondaryId),
+        FfiConverterString.lower(permission),
+        FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Verify the proposed action and display the two pinned identities.
+     * This step cannot change trust.
+     *
+     * # Errors
+     * Rejects invalid signatures, unknown links and untrusted authorities.
+     */
+open func inspectTrust(packet: Data)throws  -> TrialTrustHistory  {
+    return try  FfiConverterTypeTrialTrustHistory_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_inspect_trust(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(packet),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * List links and the complete locally verified history, including lost devices.
+     *
+     * # Errors
+     * Fails if the store is unavailable or stale.
+     */
+open func trustHistory()throws  -> [TrialTrustHistory]  {
+    return try  FfiConverterSequenceTypeTrialTrustHistory.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_trust_history(
+            self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
 }
@@ -5346,6 +5497,224 @@ public func FfiConverterTypeTrialStep_lift(_ buf: RustBuffer) throws -> TrialSte
 #endif
 @Sendable public func FfiConverterTypeTrialStep_lower(_ value: TrialStep) -> RustBuffer {
     return FfiConverterTypeTrialStep.lower(value)
+}
+
+
+/**
+ * A transferable, signed change. Version two is the original device link.
+ */
+public struct TrialTrustEvent: Equatable, Hashable {
+    /**
+     * Position in the history of this primary and secondary.
+     */
+    public let version: UInt64
+    /**
+     * One of linked, checks, full and revoked.
+     */
+    public let permission: String
+    /**
+     * Original evidence. Transfer only to a contact who knows both devices.
+     */
+    public let packet: Data
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Position in the history of this primary and secondary.
+         */version: UInt64,
+        /**
+         * One of linked, checks, full and revoked.
+         */permission: String,
+        /**
+         * Original evidence. Transfer only to a contact who knows both devices.
+         */packet: Data) {
+        self.version = version
+        self.permission = permission
+        self.packet = packet
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialTrustEvent: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialTrustEvent: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialTrustEvent {
+        return
+            try TrialTrustEvent(
+                version: FfiConverterUInt64.read(from: &buf),
+                permission: FfiConverterString.read(from: &buf),
+                packet: FfiConverterData.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialTrustEvent, into buf: inout [UInt8]) {
+        FfiConverterUInt64.write(value.version, into: &buf)
+        FfiConverterString.write(value.permission, into: &buf)
+        FfiConverterData.write(value.packet, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialTrustEvent_lift(_ buf: RustBuffer) throws -> TrialTrustEvent {
+    return try FfiConverterTypeTrialTrustEvent.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialTrustEvent_lower(_ value: TrialTrustEvent) -> RustBuffer {
+    return FfiConverterTypeTrialTrustEvent.lower(value)
+}
+
+
+/**
+ * A view of one policy and the evidence available on this installation.
+ */
+public struct TrialTrustHistory: Equatable, Hashable {
+    /**
+     * Fingerprint of the sole managing device.
+     */
+    public let primaryId: String
+    /**
+     * Name on the accepted primary card.
+     */
+    public let primaryName: String
+    /**
+     * Fingerprint of the affected secondary.
+     */
+    public let secondaryId: String
+    /**
+     * Name on the accepted secondary card.
+     */
+    public let secondaryName: String
+    /**
+     * Only the primary can issue a successor under this policy.
+     */
+    public let canManage: Bool
+    /**
+     * True if the local phone is subject to the restrictions of this policy.
+     */
+    public let localSecondary: Bool
+    /**
+     * Current, missing, older, conflict, rollback or blocked in lower case.
+     */
+    public let status: String
+    /**
+     * Highest contiguous accepted version. Never advances across a gap.
+     */
+    public let version: UInt64
+    /**
+     * Link followed by updates. Inspection puts the incoming change last.
+     */
+    public let events: [TrialTrustEvent]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Fingerprint of the sole managing device.
+         */primaryId: String,
+        /**
+         * Name on the accepted primary card.
+         */primaryName: String,
+        /**
+         * Fingerprint of the affected secondary.
+         */secondaryId: String,
+        /**
+         * Name on the accepted secondary card.
+         */secondaryName: String,
+        /**
+         * Only the primary can issue a successor under this policy.
+         */canManage: Bool,
+        /**
+         * True if the local phone is subject to the restrictions of this policy.
+         */localSecondary: Bool,
+        /**
+         * Current, missing, older, conflict, rollback or blocked in lower case.
+         */status: String,
+        /**
+         * Highest contiguous accepted version. Never advances across a gap.
+         */version: UInt64,
+        /**
+         * Link followed by updates. Inspection puts the incoming change last.
+         */events: [TrialTrustEvent]) {
+        self.primaryId = primaryId
+        self.primaryName = primaryName
+        self.secondaryId = secondaryId
+        self.secondaryName = secondaryName
+        self.canManage = canManage
+        self.localSecondary = localSecondary
+        self.status = status
+        self.version = version
+        self.events = events
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialTrustHistory: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialTrustHistory: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialTrustHistory {
+        return
+            try TrialTrustHistory(
+                primaryId: FfiConverterString.read(from: &buf),
+                primaryName: FfiConverterString.read(from: &buf),
+                secondaryId: FfiConverterString.read(from: &buf),
+                secondaryName: FfiConverterString.read(from: &buf),
+                canManage: FfiConverterBool.read(from: &buf),
+                localSecondary: FfiConverterBool.read(from: &buf),
+                status: FfiConverterString.read(from: &buf),
+                version: FfiConverterUInt64.read(from: &buf),
+                events: FfiConverterSequenceTypeTrialTrustEvent.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialTrustHistory, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.primaryId, into: &buf)
+        FfiConverterString.write(value.primaryName, into: &buf)
+        FfiConverterString.write(value.secondaryId, into: &buf)
+        FfiConverterString.write(value.secondaryName, into: &buf)
+        FfiConverterBool.write(value.canManage, into: &buf)
+        FfiConverterBool.write(value.localSecondary, into: &buf)
+        FfiConverterString.write(value.status, into: &buf)
+        FfiConverterUInt64.write(value.version, into: &buf)
+        FfiConverterSequenceTypeTrialTrustEvent.write(value.events, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialTrustHistory_lift(_ buf: RustBuffer) throws -> TrialTrustHistory {
+    return try FfiConverterTypeTrialTrustHistory.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialTrustHistory_lower(_ value: TrialTrustHistory) -> RustBuffer {
+    return FfiConverterTypeTrialTrustHistory.lower(value)
 }
 
 
@@ -8438,6 +8807,56 @@ fileprivate struct FfiConverterSequenceTypeTrialResultFact: FfiConverterRustBuff
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeTrialTrustEvent: FfiConverterRustBuffer {
+    typealias SwiftType = [TrialTrustEvent]
+
+    public static func write(_ value: [TrialTrustEvent], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTrialTrustEvent.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TrialTrustEvent] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TrialTrustEvent]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTrialTrustEvent.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeTrialTrustHistory: FfiConverterRustBuffer {
+    typealias SwiftType = [TrialTrustHistory]
+
+    public static func write(_ value: [TrialTrustHistory], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTrialTrustHistory.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TrialTrustHistory] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TrialTrustHistory]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTrialTrustHistory.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer {
     typealias SwiftType = [TrialDecision]
 
@@ -8870,6 +9289,24 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_start_rotation() != 1667) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_device_rotation() != 9304) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() != 17701) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_apply_trust() != 48757) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_change_trust() != 32849) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_inspect_trust() != 12018) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_trust_history() != 21623) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialqrdecoder_message() != 14074) {
