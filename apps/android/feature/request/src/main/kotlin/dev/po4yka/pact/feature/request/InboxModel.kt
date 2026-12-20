@@ -64,8 +64,8 @@ class InboxModel(
 
     private suspend fun refreshBadge(newRequest: Boolean) {
         val post = pendingBadge ?: return
-        val engine = persistent ?: return
-        if (book.value == null) return
+        val engine = persistent
+        if (engine == null || book.value == null) return
         val pending = engine.history().count { it.incoming && it.status == RecordStatus.Reviewing }
         if (post === pendingBadge) post(pending, newRequest)
     }

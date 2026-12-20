@@ -12,6 +12,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TrustHistoryTest {
+    private val laterVersion = 4uL
+    private val laterPacket = byteArrayOf(4)
     private val link =
         TrialTrustHistory(
             "A",
@@ -24,7 +26,7 @@ class TrustHistoryTest {
             2u,
             listOf(
                 TrialTrustEvent(2u, "linked", byteArrayOf(1)),
-                TrialTrustEvent(4u, "checks", byteArrayOf(4)),
+                TrialTrustEvent(laterVersion, "checks", laterPacket.copyOf()),
             ),
         )
 
@@ -35,15 +37,16 @@ class TrustHistoryTest {
         assertTrue(view.localSecondary)
         assertEquals("missing", view.status)
         assertEquals(2uL, view.version)
-        assertEquals(4uL, view.events.last().version)
+        assertEquals(laterVersion, view.events.last().version)
         assertEquals(TrustPermission.Checks, view.events.last().permission)
-        assertArrayEquals(byteArrayOf(4), view.events.last().packet)
+        assertArrayEquals(laterPacket, view.events.last().packet)
     }
 
     @Test
     fun aLocalRestrictionAppliesToAllContactsAndAContactRestrictionOnlyToItsDevice() {
         assertEquals(ContactAccess.Paused, listOf(link.display()).accessFor("C"))
-        val contact = link.copy(localSecondary = false, status = "current", version = 4u).display()
+        val contact =
+            link.copy(localSecondary = false, status = "current", version = laterVersion).display()
         assertEquals(ContactAccess.Checks, listOf(contact).accessFor("B"))
         assertEquals(ContactAccess.Ordinary, listOf(contact).accessFor("C"))
         assertEquals(ContactAccess.Paused, listOf(contact, link.display()).accessFor("B"))
@@ -53,7 +56,7 @@ class TrustHistoryTest {
     fun localBlockOfPrimaryDoesNotRevokeSecondary() {
         val blocked = link.copy(status = "blocked", localSecondary = false)
         assertEquals(ContactAccess.Ordinary, listOf(blocked.display()).accessFor("B"))
-        val checks = blocked.copy(version = 4u)
+        val checks = blocked.copy(version = laterVersion)
         assertEquals(ContactAccess.Checks, listOf(checks.display()).accessFor("B"))
         val revoked =
             blocked.copy(

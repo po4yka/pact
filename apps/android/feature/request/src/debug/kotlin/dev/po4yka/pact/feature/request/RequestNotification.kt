@@ -145,32 +145,40 @@ internal fun Context.updateBadge(activity: Class<out Activity>, count: Int, fres
             manager.cancel(COUNT_NOTICE)
             return
         }
-        if (!fresh && manager.activeNotifications.none { it.id == COUNT_NOTICE }) return
-        val channel =
-            NotificationChannel(
-                COUNT_CHANNEL,
-                getString(R.string.badge_channel),
-                NotificationManager.IMPORTANCE_LOW,
-            )
-        channel.setShowBadge(true)
-        manager.createNotificationChannel(channel)
-        val open = Intent.makeMainActivity(ComponentName(this, activity))
-        val target = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE)
-        val notice =
-            Notification.Builder(this, COUNT_CHANNEL)
-                .setSmallIcon(R.drawable.request_notification)
-                .setContentTitle(getString(R.string.badge_channel))
-                .setLocalOnly(true)
-                .setAutoCancel(true)
-                .setOnlyAlertOnce(true)
-                .setNumber(count)
-                .setTimeoutAfter(5.minutes.inWholeMilliseconds)
-                .setVisibility(Notification.VISIBILITY_SECRET)
-                .setContentIntent(target)
-                .build()
-        manager.cancel(REQUEST_NOTICE)
-        manager.notify(COUNT_NOTICE, notice)
+        if (fresh || manager.activeNotifications.any { it.id == COUNT_NOTICE }) {
+            val notice = badgeNotice(manager, activity, count)
+            manager.cancel(REQUEST_NOTICE)
+            manager.notify(COUNT_NOTICE, notice)
+        }
     } catch (_: SecurityException) {
         return
     }
+}
+
+private fun Context.badgeNotice(
+    manager: NotificationManager,
+    activity: Class<out Activity>,
+    count: Int,
+): Notification {
+    val channel =
+        NotificationChannel(
+            COUNT_CHANNEL,
+            getString(R.string.badge_channel),
+            NotificationManager.IMPORTANCE_LOW,
+        )
+    channel.setShowBadge(true)
+    manager.createNotificationChannel(channel)
+    val open = Intent.makeMainActivity(ComponentName(this, activity))
+    val target = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE)
+    return Notification.Builder(this, COUNT_CHANNEL)
+        .setSmallIcon(R.drawable.request_notification)
+        .setContentTitle(getString(R.string.badge_channel))
+        .setLocalOnly(true)
+        .setAutoCancel(true)
+        .setOnlyAlertOnce(true)
+        .setNumber(count)
+        .setTimeoutAfter(5.minutes.inWholeMilliseconds)
+        .setVisibility(Notification.VISIBILITY_SECRET)
+        .setContentIntent(target)
+        .build()
 }

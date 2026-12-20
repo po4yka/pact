@@ -32,27 +32,30 @@ internal constructor(
 
 public class TrustHistory
 internal constructor(
-    public val primaryId: String,
-    public val primaryName: String,
-    public val secondaryId: String,
-    public val secondaryName: String,
-    public val canManage: Boolean,
-    public val localSecondary: Boolean,
-    public val status: String,
-    public val version: ULong,
+    source: TrialTrustHistory,
     public val events: ImmutableList<TrustEvent>,
-)
+) {
+    public val primaryId: String = source.primaryId
+    public val primaryName: String = source.primaryName
+    public val secondaryId: String = source.secondaryId
+    public val secondaryName: String = source.secondaryName
+    public val canManage: Boolean = source.canManage
+    public val localSecondary: Boolean = source.localSecondary
+    public val status: String = source.status
+    public val version: ULong = source.version
+
+    internal val effectivePermission: TrustPermission?
+        get() =
+            when (status) {
+                "current",
+                "blocked" -> events.firstOrNull { it.version == version }?.permission
+                else -> null
+            }
+}
 
 internal fun TrialTrustHistory.display(): TrustHistory =
     TrustHistory(
-        primaryId,
-        primaryName,
-        secondaryId,
-        secondaryName,
-        canManage,
-        localSecondary,
-        status,
-        version,
+        this,
         events
             .map { event ->
                 val permission =
@@ -67,8 +70,7 @@ internal fun List<TrustHistory>.accessFor(id: String): ContactAccess {
     var access = ContactAccess.Ordinary
     for (link in this) {
         if (!link.localSecondary && link.secondaryId != id) continue
-        if (link.status != "current" && link.status != "blocked") return ContactAccess.Paused
-        when (link.events.firstOrNull { it.version == link.version }?.permission) {
+        when (link.effectivePermission) {
             TrustPermission.Checks -> access = ContactAccess.Checks
             TrustPermission.Revoked,
             null -> return ContactAccess.Paused

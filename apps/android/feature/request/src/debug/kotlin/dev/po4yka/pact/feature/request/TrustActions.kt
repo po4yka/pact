@@ -90,51 +90,12 @@ internal fun TrustActions(
         operation.run(R.string.policy_failed) { history = devices.trustHistory() }
     }
     val links = history ?: return
-    AlertDialog(
-        onDismissRequest = close,
-        title = { Text(stringResource(R.string.policy_history)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.policy_help))
-                TransferButton(R.string.policy_import, open)
-                links.forEach { link ->
-                    key(link) {
-                        HorizontalDivider()
-                        Text(identity(link), Modifier.sensitiveData())
-                        if (link.localSecondary)
-                            Text(stringResource(R.string.policy_this), Modifier.sensitiveData())
-                        Text(status(link), Modifier.sensitiveData())
-                        ManageTrust(devices, operation, link) { packet, refreshed ->
-                            history = refreshed
-                            output(DeviceDocument(R.string.policy_share, packet))
-                        }
-                        link.events.forEach { event ->
-                            Text(summary(event), Modifier.sensitiveData())
-                            TransferButton(R.string.policy_send) {
-                                output(DeviceDocument(R.string.policy_share, event.packet))
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            ProtectWindow()
-            TransferButton(R.string.transfer_close, close)
-        },
-    )
+    HistoryDialog(links, open, close) { link ->
+        TrustEntry(devices, operation, link, output) { history = it }
+    }
     preview?.let { change ->
-        val link = change.link
-        val incoming = link.events.last()
-        val waiting = link.events.dropLast(1).filter { it.version > link.version }
-        var body = identity(link) + "\n" + summary(incoming) + "\n" + status(link)
-        if (link.localSecondary) body += "\n" + stringResource(R.string.policy_this)
-        if (waiting.isNotEmpty()) {
-            body += "\n" + stringResource(R.string.policy_queued)
-            waiting.forEach { body += "\n" + summary(it) }
-        }
         TrustConfirmation(
-            body + "\n" + stringResource(R.string.policy_confirm),
+            previewText(change.link),
             { preview = null },
         ) {
             preview = null
@@ -148,6 +109,74 @@ internal fun TrustActions(
             }
         }
     }
+}
+
+@Composable
+private fun HistoryDialog(
+    links: List<TrustHistory>,
+    open: () -> Unit,
+    close: () -> Unit,
+    content: @Composable (TrustHistory) -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(R.string.policy_history)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.policy_help))
+                TransferButton(R.string.policy_import, open)
+                links.forEach { link ->
+                    key(link) {
+                        content(link)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.transfer_close, close)
+        },
+    )
+}
+
+@Composable
+private fun TrustEntry(
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    link: TrustHistory,
+    output: (DeviceDocument) -> Unit,
+    refresh: (List<TrustHistory>) -> Unit,
+) {
+    Column {
+        HorizontalDivider()
+        Text(identity(link), Modifier.sensitiveData())
+        if (link.localSecondary)
+            Text(stringResource(R.string.policy_this), Modifier.sensitiveData())
+        Text(status(link), Modifier.sensitiveData())
+        ManageTrust(devices, operation, link) { packet, refreshed ->
+            refresh(refreshed)
+            output(DeviceDocument(R.string.policy_share, packet))
+        }
+        link.events.forEach { event ->
+            Text(summary(event), Modifier.sensitiveData())
+            TransferButton(R.string.policy_send) {
+                output(DeviceDocument(R.string.policy_share, event.packet))
+            }
+        }
+    }
+}
+
+@Composable
+private fun previewText(link: TrustHistory): String {
+    val incoming = link.events.last()
+    val waiting = link.events.dropLast(1).filter { it.version > link.version }
+    var body = identity(link) + "\n" + summary(incoming) + "\n" + status(link)
+    if (link.localSecondary) body += "\n" + stringResource(R.string.policy_this)
+    if (waiting.isNotEmpty()) {
+        body += "\n" + stringResource(R.string.policy_queued)
+        waiting.forEach { body += "\n" + summary(it) }
+    }
+    return body + "\n" + stringResource(R.string.policy_confirm)
 }
 
 @Composable
