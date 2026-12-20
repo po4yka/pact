@@ -115,9 +115,10 @@ struct Welcome: View {
         return HStack(spacing: 12) {
             ZStack(alignment: .leading) {
                 if brand > 0 {
-                    HStack(spacing: 8) {
-                        PactMark().frame(width: 28, height: 28)
-                        if !textSize.isAccessibilitySize || skip == 0 {
+                    Group {
+                        if textSize.isAccessibilitySize && skip > 0 {
+                            PactMark().frame(width: 28, height: 28)
+                        } else {
                             Text(vaultText("Pact")).font(.title2.bold())
                         }
                     }

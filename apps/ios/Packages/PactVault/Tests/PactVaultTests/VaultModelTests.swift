@@ -477,6 +477,14 @@ actor DelayedVault: PactVault {
         let opening = WelcomeFrame.between(decided, ready, 0.35)
         #expect(WelcomeControl.primary.visibility(opening) > 0)
         #expect(WelcomeControl.secondary.visibility(opening) == 0)
+        #expect(opening.paperOpacity == 1 && opening.paperTravel == 0)
+        let unsealed = WelcomePose(.decide, 1)
+        #expect(WelcomeFrame.between(unsealed, unsealed, 0).paperTravel == 0.72)
+        #expect(WelcomeFrame.between(unsealed, decided, 0.5).paperTravel == 0.36)
+        #expect(WelcomeFrame.between(call, call, 0).paperOpacity == 0)
+        let middle = WelcomeFrame.between(ready, call, 0.5)
+        #expect(middle.sceneOpacity == 0 && middle.paperOpacity == 0.25)
+        #expect(middle.paperOpacity == WelcomeFrame.between(call, ready, 0.5).paperOpacity)
         #expect(opening.outgoing == 1 && opening.incoming == 0)
         for percent in 0...100 {
             let t = CGFloat(percent) / 100

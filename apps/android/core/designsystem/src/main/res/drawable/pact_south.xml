@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillType="evenOdd"
+        android:fillColor="#A6C2E0"
+        android:pathData="M21.922 59.508 41.647 57.783Q43.44 57.626 45.033 56.332L55.407 48.699Q57 47.405 58.794 47.248L78.518 45.522L81.525 79.891Q82.092 86.366 75.431 86.949L31.371 90.804Q24.711 91.387 24.144 84.911L21.922 59.508Z" />
+    <path
+        android:fillType="evenOdd"
+        android:fillColor="#476F9E"
+        android:pathData="M74.776 50.367C75.963 63.929 65.93 75.885 52.368 77.072C40.612 78.1 30.062 70.698 26.689 59.874L41.714 58.56Q43.737 58.383 45.51 56.949L55.869 49.327Q55.884 49.316 55.899 49.304Q57.307 48.161 58.862 48.025L74.174 46.685C74.463 47.878 74.666 49.107 74.776 50.367Z" />
+    <path
+        android:fillType="evenOdd"
+        android:fillColor="#FFFFFF"
+        android:pathData="M68.9 53.19Q67.008 70.571 53.659 71.739Q45.838 72.423 45.294 66.197C44.928 62.013 48.923 57.196 57.556 54.333L56.803 58.916C53.677 61.047 51.334 62.958 51.509 64.95Q51.666 66.744 53.658 66.569C60.133 66.003 61.496 58.054 64.091 52.155Z" />
+</vector>

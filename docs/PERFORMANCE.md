@@ -28,8 +28,8 @@ The module `apps/android/benchmark` has the Macrobenchmark tests. The class `Mot
 
 | Test | Journey |
 |---|---|
-| `aboutDiscDragAndRelease` | On About, two fast drags of the disc, then two taps. The release spring uses the drag velocity. |
-| `vaultEntry` | On the Welcome lesson, tap "Go to vault". The vault entry disc plays its entrance on the screen that creates the vault. The measure block also contains the exit of the lesson and the entrance of the navigation bar. Each iteration starts a new process in the setup block, because the disc plays the entrance once for each vault view model. |
+| `aboutDiscDragAndRelease` | On About, two fast drags of the seal, then two taps. The release spring uses the drag velocity. |
+| `vaultEntry` | On the Welcome lesson, tap "Go to vault". The vault seal plays its entrance on the screen that creates the vault. The measure block also contains the exit of the lesson and the entrance of the navigation bar. Each iteration starts a new process in the setup block, because the seal plays the entrance once for each vault view model. |
 | `profileOpenAndPredictiveBack` | On About, open the "Digital signatures" profile, then close it with a back swipe from the left edge. |
 | `predictiveBackFromAbout` | On About, go back to Settings with a back swipe from the left edge. |
 | `tabSwitches` | Select Requests, Contacts, Settings, and Vault in the navigation bar. |
@@ -46,11 +46,11 @@ Only the frames of the measure block count. The setup block starts the applicati
 2. Set the peak refresh rate to 120 Hz (on many devices: Settings > Display > Smooth display). Make sure that the display uses 120 Hz: `adb shell dumpsys display | grep -i refresh`.
 3. Set gesture navigation (Settings > System > Gestures > System navigation). With three-button navigation, the back-swipe journeys fail.
 4. Set the device language to English. The tests find the elements by their English text.
-5. Keep the animations on: in the developer options, set the window, transition, and animator duration scales to 1x, and turn off Settings > Accessibility > Remove animations. Without animations, the About disc does not follow a drag.
+5. Keep the animations on: in the developer options, set the window, transition, and animator duration scales to 1x, and turn off Settings > Accessibility > Remove animations. Without animations, the About seal does not follow a drag.
 6. Turn off the battery saver. Charge the battery to more than 50 %. Let the device cool down if it is warm.
 7. Unlock the device and keep the screen on. Connect only this device, or set `ANDROID_SERIAL`.
 
-Set a screen lock (PIN, pattern, or password). `vaultEntry` checks the screen lock and fails without it, because the vault screen then shows no disc. Do not create a vault in Pact: `vaultEntry` needs the Welcome lesson, which shows only when there is no vault. If Pact has a vault, uninstall Pact (`adb uninstall dev.po4yka.pact`); the Gradle task installs it again. The other tests close the lesson when it shows. You do not need a network or a camera. The tests do not create a vault and do not enter the screen lock.
+Set a screen lock (PIN, pattern, or password). `vaultEntry` checks the screen lock and fails without it, because the vault screen then shows no seal. Do not create a vault in Pact: `vaultEntry` needs the Welcome lesson, which shows only when there is no vault. If Pact has a vault, uninstall Pact (`adb uninstall dev.po4yka.pact`); the Gradle task installs it again. The other tests close the lesson when it shows. You do not need a network or a camera. The tests do not create a vault and do not enter the screen lock.
 
 ### 2.2 Run the tests
 
@@ -86,8 +86,8 @@ The class `MotionPerformanceUITests` in `apps/ios/PactUITests` measures the two 
 
 | Test | Metrics | Journey |
 |---|---|---|
-| `testAboutDiscDragAndRelease` | `XCTHitchMetric` | On About, two fast drags of the disc, then two taps. |
-| `testVaultEntry` | `XCTHitchMetric` | On the Welcome lesson, tap "Go to vault". The vault entry disc plays its entrance on the screen that creates the vault. The measured interval also contains the exit of the lesson and the entrance of the tab bar. Each iteration launches the application again; the launch is not in the measured interval. |
+| `testAboutDiscDragAndRelease` | `XCTHitchMetric` | On About, two fast drags of the seal, then two taps. |
+| `testVaultEntry` | `XCTHitchMetric` | On the Welcome lesson, tap "Go to vault". The vault seal plays its entrance on the screen that creates the vault. The measured interval also contains the exit of the lesson and the entrance of the tab bar. Each iteration launches the application again; the launch is not in the measured interval. |
 | `testProfileZoomAndBackSwipe` | `XCTHitchMetric`, `XCTOSSignpostMetric.navigationTransitionMetric`, `XCTOSSignpostMetric.customNavigationTransitionMetric` | On About, open the "Digital signatures" profile with the zoom transition, then close it with a swipe from the leading edge. |
 | `testTabSwitches` | `XCTHitchMetric` | Select Requests, Contacts, Settings, and Vault in the tab bar. |
 | `testCodeComparison` | `XCTHitchMetric` | In Contacts, choose "All rows match", read the result, and select "New codes". |
@@ -100,7 +100,7 @@ The `Pact` test plan skips the class, so `test.sh` and CI do not run it. The tes
 1. Use an iPhone with ProMotion (120 Hz) and iOS 27 or later.
 2. Turn off Low Power Mode, which limits the display to 60 Hz. Turn off Settings > Accessibility > Motion > Limit Frame Rate and Reduce Motion.
 3. Set the device language to English.
-4. Set a device passcode. `testVaultEntry` checks the passcode and fails without it, because the vault screen then shows no disc. `testVaultEntry` also needs the Welcome lesson, which shows only when there is no vault. If Pact has a vault, delete Pact, then turn the device passcode off and on again: iOS keeps the keychain items of Pact after the deletion, and the change of the passcode removes them. The other tests close the lesson when it shows.
+4. Set a device passcode. `testVaultEntry` checks the passcode and fails without it, because the vault screen then shows no seal. `testVaultEntry` also needs the Welcome lesson, which shows only when there is no vault. If Pact has a vault, delete Pact, then turn the device passcode off and on again: iOS keeps the keychain items of Pact after the deletion, and the change of the passcode removes them. The other tests close the lesson when it shows.
 5. Charge the battery and let the device cool down if it is warm. Unlock the device.
 6. In Xcode, set a development team for the targets `Pact` and `PactUITests`, so that Xcode can sign them for the device.
 

@@ -8,7 +8,7 @@ extension WelcomeInk {
             let shape = frame.device(right)
             guard shape.scale > 0 else { continue }
             let glyph = at(shape.x, shape.y, scale: shape.scale, turn: shape.turn)
-            let outline = right ? 1 - frame.mark : 1
+            let outline = right ? max(0, 1 - 2 * frame.mark) : 1
             if outline > 0 {
                 glyph.tint(outline).box(
                     shape.width,

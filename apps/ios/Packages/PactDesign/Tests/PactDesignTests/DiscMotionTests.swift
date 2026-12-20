@@ -9,46 +9,46 @@ import UIKit
 
 @Suite struct DiscMotionTests {
     @Test func movementStaysInsideTheDrawingAreaAndLeavesTheCutOpen() {
-        let bounds = CGRect(x: -1, y: -1, width: 102, height: 102)
-        let left = DiscGeometry.left
-        let right = DiscGeometry.right
         for step in -1...61 {
-            let pose = DiscPose(separation: CGFloat(step) / 60)
-            let shiftedLeft = left.offsetBy(dx: -pose.offset, dy: 0)
-            let shiftedRight = right.offsetBy(dx: pose.offset, dy: 0)
-            #expect(bounds.contains(shiftedLeft.boundingRect))
-            #expect(bounds.contains(shiftedRight.boundingRect))
-            #expect(shiftedLeft.boundingRect.midY == left.boundingRect.midY)
-            #expect(shiftedRight.boundingRect.midY == right.boundingRect.midY)
-            #expect(shiftedLeft.intersection(shiftedRight).cgPath.isEmpty)
-            #expect(pose.offset >= 0)
-            #expect(pose.engravingOffset >= pose.offset)
+            let fraction = CGFloat(step) / 60
+            let upper = DiscPose(upper: true, separation: fraction)
+            let lower = DiscPose(upper: false, separation: fraction)
+            #expect(upper.x == -lower.x)
+            #expect(upper.y == -lower.y)
+            #expect(upper.degrees == -lower.degrees)
+            #expect((0...0.068).contains(lower.x))
+            #expect((0...0.078).contains(lower.y))
+            #expect((0...2.6).contains(lower.degrees))
+            let radians = CGFloat(lower.degrees) * .pi / 180
+            let rotation = sin(radians) * 0.35
+            #expect(rotation + lower.y < 0.1)
+            #expect(rotation <= lower.y)
         }
     }
 
-    @Test func engravingSettlesAfterTheHalves() {
-        let nearRest = DiscPose(separation: 0.1)
-        #expect(nearRest.offset == 0)
-        #expect(nearRest.engravingOffset > 0)
-        let rest = DiscPose(separation: 0)
-        #expect(rest.offset == 0)
-        #expect(rest.engravingOffset == 0)
+    @Test func travelStopsAtBothEnds() {
+        for upper in [true, false] {
+            let start = DiscPose(upper: upper, separation: -1)
+            let end = DiscPose(upper: upper, separation: 2)
+            #expect(start.x == 0 && start.y == 0 && start.degrees == 0)
+            #expect(abs(end.x) == 0.068)
+            #expect(abs(end.y) == 0.078)
+            #expect(abs(end.degrees) == 2.6)
+        }
     }
 
-    @Test(arguments: [false, true])
-    func onlyTheActiveComparisonChangesTheBalance(increased: Bool) {
+    @Test func onlyTheActiveComparisonChangesTheBalance() {
         for stage in [-1, 0, 1, 2, 3] {
-            let left = DiscPose.opacity(stage: stage, side: 1, increased: increased)
-            let right = DiscPose.opacity(stage: stage, side: 2, increased: increased)
-            #expect((left > right) == (stage == 1))
-            #expect((left < right) == (stage == 2))
-            #expect(max(left, right) == 1)
+            let left = DiscPose.opacity(stage: stage, side: 1)
+            let right = DiscPose.opacity(stage: stage, side: 2)
+            #expect(left == (stage == 2 ? 0.52 : 1))
+            #expect(right == (stage == 1 ? 0.52 : 1))
         }
     }
 
     @Test func compactAndLargeDiscsKeepTheirSlotsAtIntermediatePositions() {
         let samples = VStack(spacing: 12) {
-            ForEach([CGFloat(0.72), 0.4, 0.1, 0], id: \.self) { position in
+            ForEach([CGFloat(1), 0.72, 0.34, 0], id: \.self) { position in
                 HStack(spacing: 12) {
                     SplitDisc(stage: 0).frame(width: 52, height: 52)
                     SplitDisc(stage: 1).frame(width: 64, height: 64)
