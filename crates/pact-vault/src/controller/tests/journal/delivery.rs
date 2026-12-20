@@ -30,7 +30,7 @@ fn route(direction: Direction) -> Route {
     }
 }
 
-// Encode the complete capsule framing. The exchange layer checks the encrypted body.
+/// Encodes the capsule framing for a storage test. The exchange layer checks the encrypted body.
 fn capsule(binding: CapsuleBinding) -> Result<Vec<u8>, ErrorCategory> {
     let mut w = Writer::default();
     w.map(3)?;

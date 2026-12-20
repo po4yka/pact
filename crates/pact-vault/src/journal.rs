@@ -107,7 +107,7 @@ pub struct OperationState<'a> {
 #[derive(Default)]
 pub struct Journal {
     events: Vec<Entry>,
-    // A delivered decision stays in history after its resend window closes.
+    /// Latest observed reply deadline. Closing delivery preserves the decision in history.
     closed_through: u64,
 }
 

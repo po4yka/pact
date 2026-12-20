@@ -23,7 +23,7 @@ The [journal codec](../../crates/pact-vault/src/journal/codec.rs) stores a versi
 
 Each contact has at most one pending operation. The request ID is unique across the vault. An exact duplicate returns the current state without another event. Reuse with different bytes, a second decision or an answer at the deadline fails.
 
-After authorization, Rust reads the current Unix second from the platform clock on unlock, recovery, entry submission and repeat delivery. A time from the caller sets a lower bound. A failed time reading stops the operation. Rust saves expiry even when the requested action fails because its deadline has passed. A live incoming request needs a new review. The exchange layer must still verify clock continuity.
+After authorization, Rust reads the current Unix second from the platform clock on unlock, recovery, entry submission and repeat delivery. A time from the caller sets a lower bound. A failed time reading stops the operation. Rust saves expiry even when the requested action fails because its deadline has passed. If confirmation crosses another deadline during repeat delivery, Rust saves that expiry before it returns a result. Each additional write closes at least one more request or reply. A live incoming request needs a new review. The exchange layer must still verify clock continuity.
 
 For repeat delivery, Rust reads the saved packet and outbound route index under the same vault lease. The capsule reference, profile, direction, relationship, device and bundle must match the current outbound route and contact. Rust also checks the deadline and trust head. It never signs a second answer. A committed decision stays in history after the delivery window closes.
 

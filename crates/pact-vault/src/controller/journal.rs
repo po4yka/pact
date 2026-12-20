@@ -148,7 +148,6 @@ impl Vault {
                 Command::Prepare => Ok(legacy),
                 _ => Ok(false),
             };
-            // Preserve expiry even if the requested decision or delivery is now stale.
             let mut changed = expired || matches!(change, Ok(true));
             while changed {
                 op.commit_journal(lease, &mut snapshot, &key, &journal)?;
@@ -158,8 +157,6 @@ impl Vault {
                 if !output {
                     break;
                 }
-                // Confirmation can cross the next deadline. Each repeat closes
-                // at least one more operation or reply in this bounded journal.
                 time = clock()?.max(time);
                 changed = journal.expire(time)?;
             }
