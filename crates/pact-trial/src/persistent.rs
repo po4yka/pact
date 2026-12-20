@@ -142,10 +142,11 @@ impl Session {
                     return Err(Rejected);
                 }
                 request.check_deadline(now)?;
+                self.pairing.used_previous = pin.rotation.retired_operation(&live.content);
                 if outbound {
                     self.operation = Operation::Pending(Box::new(request));
                     resume.pending = true;
-                    if !pin.rotation.retired_operation(&live.content) {
+                    if !self.pairing.used_previous {
                         resume.outgoing = Some(live.packet.clone());
                     }
                 } else {

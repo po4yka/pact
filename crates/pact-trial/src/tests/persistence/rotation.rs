@@ -10,7 +10,7 @@ fn advance(phone: &Phone, id: &[u8], packet: Vec<u8>) -> crate::TrialRotation {
         .unwrap()
 }
 
-fn rotate(a: &Phone, b: &Phone, id: &[u8]) {
+pub(super) fn rotate(a: &Phone, b: &Phone, id: &[u8]) {
     let exchange = |phone: &Phone, packet| advance(phone, id, packet);
     let offer = a.open().start_rotation(id.to_vec(), a.native()).unwrap();
     assert_eq!(offer.phase, TrialRotationPhase::Offer);

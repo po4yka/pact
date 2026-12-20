@@ -114,3 +114,29 @@ fn only_a_persistent_contact_can_sign_a_valid_deferred_draft() {
     b.clock.store(24 * HOUR, Ordering::SeqCst);
     assert!(b.selected(&id).review(packet).is_err());
 }
+
+#[test]
+fn retirement_cutoff_applies_while_confirming_a_delayed_review() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    a.clock.store(HOUR, Ordering::SeqCst);
+    b.clock.store(HOUR, Ordering::SeqCst);
+    let packet = b.selected(&id).request_deferred().unwrap();
+    super::rotation::rotate(&a, &b, &id);
+    a.clock.store(24 * HOUR - 1, Ordering::SeqCst);
+    a.selected(&id).review(packet).unwrap();
+    let native = a.native();
+    native.hooks.advance_on_sign.set(24 * HOUR).unwrap();
+    let prompts = native.log.clone();
+    let responder = crate::TrialExchange::persistent(native, 2, Box::new(a.store.clone())).unwrap();
+    let review = responder.select(id.clone()).unwrap().review.unwrap();
+    assert!(
+        responder
+            .decide(review.operation_id, TrialDecision::Approve)
+            .is_err()
+    );
+    assert_eq!(prompts.lock().unwrap().len(), 1);
+    assert!(a.open().select(id).unwrap().reply.is_none());
+    assert_eq!(a.open().history().unwrap()[0].status, TrialStatus::Expired);
+}

@@ -142,6 +142,10 @@ impl State {
         }
     }
 
+    pub(crate) fn permits_previous(&self, now: Reading) -> bool {
+        self.retired.as_ref().is_some_and(|old| old.permits(now))
+    }
+
     pub(crate) fn retired_operation(&self, content: &[u8]) -> bool {
         self.retired
             .as_ref()

@@ -187,7 +187,19 @@ impl Session {
             return Err(Stale);
         };
         let Reviewing { request, approval } = &mut **reviewing;
-        let mut signer = NativeSigner::new(e, pair.local.endpoint.epoch, &self.journal.original);
+        let pin = self.journal.active(pair.relationship.as_bytes())?;
+        let previous = pin
+            .live
+            .as_ref()
+            .filter(|live| pin.rotation.retired_operation(&live.content))
+            .map(|_| &pin.rotation);
+        let retired = previous.is_some();
+        let mut signer = NativeSigner::new(
+            e,
+            pair.local.endpoint.epoch,
+            &self.journal.original,
+            previous,
+        );
         let response =
             approval.sign_response(request, &pins, &route, (id, decision), &mut signer)?;
         let content = capsule::signed(
@@ -203,6 +215,7 @@ impl Session {
             TrialDecision::from(decision).into(),
             Some(&reply),
         )?;
+        self.pairing.used_previous = retired;
         self.operation = Operation::Decided(Box::new(Decided::new(id, decision, reply.clone())));
         self.first_approval |= decision == Decision::Approve;
         Ok(reply)
