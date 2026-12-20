@@ -2,7 +2,7 @@
 
 # Release readiness
 
-**Production exchange is closed.** The main Release apps have a local vault, practice screens and a payment preview. A preview has no operation ID and cannot authorize a payment. Use only test data in the main trial and the separate Stage B apps.
+**Production exchange is closed.** The main Release apps have a local vault and journal, build diagnostics, practice screens and a payment preview. A preview has no operation ID and cannot authorize a payment. Use only test data in the main trial and the separate Stage B apps.
 
 This checklist tracks the [release conditions](ARCHITECTURE.md#17-security-verification-and-release-conditions) and the [release boundary](adr/0039-persistent-requests.md#release-boundary). See the [implementation status](IMPLEMENTATION-STATUS.md) for available features and the [roadmap](ROADMAP.md) for planned work. A feature in a trial build does not satisfy a release condition by itself.
 
@@ -17,6 +17,8 @@ The [Rust policy](../crates/pact-ffi/src/approval.rs) reads the [compiled profil
 | `Pact-Vault-1` | `ImplementedCandidate` | Use local encrypted storage. This does not admit the other profiles. |
 
 Keep the candidate journal separate from the release vault. Never import trial pins or decisions as trusted production data. The [trial journal version](adr/0045-device-continuity.md#storage-and-acceptance) and the [SQLite vault schema](VAULT-AND-ARCHIVE.md#local-schema-version-2) have separate version numbers and migration rules.
+
+The [P7 checks](ROADMAP.md#p7-local-journal-and-recovery) cover local storage, shared guidance and file handling. The [file relay](../tools/compatibility/README.md#trial-file-relay-without-phones) uses host test keys. A passing run gives no evidence of authorization on a phone. The [consistency tests](../tools/test_mobile_readiness.py) compare the profile inventory, build reports and lifecycle cases.
 
 ## Open conditions and evidence
 

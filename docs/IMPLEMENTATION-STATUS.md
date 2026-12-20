@@ -2,13 +2,13 @@
 
 # What works in Pact
 
-This inventory covers the main apps through [P5-A](adr/0048-release-journal.md). Use the [user guide](USER-GUIDE.md) for instructions. See the [roadmap](ROADMAP.md) for proposed work.
+This inventory covers the main apps through [P7](ROADMAP.md#p7-local-journal-and-recovery). Use the [user guide](USER-GUIDE.md) for instructions. See the [roadmap](ROADMAP.md) for proposed work.
 
 ## Choose the build
 
 | Build | What you can test |
 | --- | --- |
-| Main app, Release | The local vault, practice screens and a payment preview. The preview has no signature, request ID or send action. |
+| Main app, Release | The local vault and journal, build diagnostics, practice screens and a payment preview. The preview has no signature, request ID or send action. |
 | Main app, trial | On iOS use Debug with the trial XCFramework. On Android use debug. Use test data only. The candidate journal is separate from the release vault. |
 | [Stage B apps](../tools/compatibility/approval-exchange/README.md) | Separate development tools for checks on devices. They have their own sessions and formats. A test here does not establish compatibility with the main apps. |
 
@@ -19,7 +19,11 @@ In the tables, **Both** means the feature is in each main app in both build mode
 | Capability | Rust | iOS | Android | Availability |
 | --- | --- | --- | --- | --- |
 | Local vault and data key rotation | [Encrypted SQLite records](../crates/pact-vault/src) | Keychain and system authentication | Keystore and system authentication | Both |
-| Local release journal | [Atomic schema upgrade](adr/0048-release-journal.md) | Vault session API | Vault session API | Local storage only. No public exchange or transfer of trial authority. |
+| Local release journal | [Atomic schema upgrade](adr/0048-release-journal.md) | Vault → Local journal | Vault → Local journal | Both. Prepare, inspect and clean local storage. No public exchange or transfer of trial authority. |
+| Clock and operation recovery | [Time checkpoints](../crates/pact-vault/src/journal/timing.rs) and [guidance](../crates/pact-ffi/src/lifecycle.rs) | Boot clock and journal actions | Boot clock and journal actions | Both. Only Rust can record a new timed operation. |
+| Build diagnostics | [Profile registry](../crates/pact-types/src/profile.rs) | Preview and share | Preview and share | Both. Local device checks stay out of the report. |
+| Contact details | [Local alias](../crates/pact-trial/src/persistent.rs) | Search, filter and edit | Search, filter and edit | Trial. The original device identity stays visible. |
+| Resume saved operations | [Recovery tasks](../crates/pact-trial/src/recovery.rs) | Unlocked contacts | Unlocked contacts | Trial. Each transfer still needs a current check. |
 | Local recipient key | [Verify or rotate the vault recipient seed](../crates/pact-ffi/src/vault.rs) | Vault → Key for incoming requests | Vault → Key for incoming requests | Both. This key is separate from the data encryption key and the trial journal. |
 | Practice and shortcuts | No signing operation | Exercises, open app, lock vault | Exercises, open app, lock vault | Both |
 | Payment terms | [Shared draft validation](../crates/pact-ffi/src/approval.rs) | Local preview or trial request | Local preview or trial request | Release preview only. Trial can ask for a signed reply. |

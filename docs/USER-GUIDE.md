@@ -15,6 +15,18 @@ For an exchange, set a screen lock on both phones. The device must support the s
 
 In either build, open **Vault** and select **Key for incoming requests** to check the local recipient key. Use **Check recipient key storage** to check that it matches the vault. **Rotate recipient key** changes that local key. It does not change the key that protects stored data or update a trial contact. For a paired phone, use [Change a receive key](#change-a-receive-key).
 
+## Local journal and diagnostics
+
+In either build, unlock **Vault** and open **Local journal**. Check the format before you prepare the journal. Preparation changes the local vault from format 2 to format 3. Older versions of Pact can lose access to this vault. You cannot undo the change in the app. You can leave without making a change.
+
+After preparation, check the event count, available space and reserved capacity. An empty journal is expected on a new installation. The journal can show saved restrictions, trust changes and operations. It does not import trial contacts or enable public exchange. If an update has an uncertain result, reopen the vault and check the saved state before you retry.
+
+To remove closed packet contents early, review the cleanup warning and confirm. This includes recent closed operations. Open requests and replies that can still be delivered stay available. Cleanup preserves the records and decisions. It can free bytes but cannot reduce the event count. Automatic cleanup runs on journal activity or unlock at least 90 days after the deadline.
+
+To share information about the build, open **Settings** and select **Diagnostics**. Review the report before you open the share menu. It contains versions, build mode, supported vault formats and public profile information. It excludes contacts, keys, messages and the results of device checks.
+
+## Trial setup
+
 For the build steps, see [iOS](../apps/ios/README.md) or [Android](../apps/android/README.md). The rest of this guide describes the trial. Use the same trial version on both phones. Older builds can reject newer saved data. Do not downgrade a phone with trial data.
 
 If you open an invitation without a screen lock, set the lock and open the invitation again. If screen recording is on, stop it first. Pact does not queue blocked imports for the next session.
@@ -35,6 +47,14 @@ If you cannot meet, open **Contacts** and select **Add a contact remotely**. Exc
 Use a separate conversation that you verified earlier for both code checks, or ask a mutual contact who paired with both devices in person. Stop if a code differs. Exchange the signed confirmation files and open the other person's file on each phone. The invitation expires after 24 hours. See the [steps for both phones and the witness](adr/0046-remote-contacts.md).
 
 A remote contact can exchange contact checks only. To enable other requests, finish open checks and [pair the same devices in person](#pair-two-phones-in-person).
+
+## Find a contact and resume work
+
+Unlock saved contacts. Search by device name, fingerprint or private alias. Filter the list by the requests that each device can receive. A paused device needs attention before you can use it again.
+
+Open the device details to check how you added it. Compare the original name and fingerprint before you select a device. A private alias can help you distinguish two similar names. Use up to 64 UTF-8 bytes. Clear the alias to remove it. An alias stays in the local trial journal. It does not change the signed name, permissions or fingerprint.
+
+Check the list of saved operations after a restart. Open an item to review the request, check an available reply or continue a device procedure. A saved reply does not prove delivery. Send the original packet again only if the other person needs it and Pact still permits the transfer. If the old route can only receive a reply, wait for that reply. Cancelling on your phone does not cancel a review on another phone.
 
 ## Send a question and check the answer
 
