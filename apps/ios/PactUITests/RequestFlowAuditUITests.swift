@@ -5,14 +5,12 @@ import XCTest
 /// The accessibility audits of the request flow: each screen in English and Russian, at the
 /// default and the largest accessibility text size, and in dark mode.
 nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting {
-    @MainActor
     override func setUp() {
         continueAfterFailure = false
     }
 
-    @MainActor
     override func tearDown() {
-        XCUIDevice.shared.appearance = .light
+        MainActor.assumeIsolated { XCUIDevice.shared.appearance = .light }
     }
 
     /// Each text of the terms and the decline button are taller at the

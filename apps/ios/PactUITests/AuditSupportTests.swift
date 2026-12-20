@@ -8,7 +8,6 @@ import XCTest
 nonisolated final class AuditSupportTests: XCTestCase {
     private static let timeout: TimeInterval = 15
 
-    @MainActor
     override func setUp() {
         continueAfterFailure = false
     }
