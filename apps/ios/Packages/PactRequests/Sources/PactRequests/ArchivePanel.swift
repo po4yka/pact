@@ -11,6 +11,25 @@
         @Entry public var archiveHaptics: Binding<Bool>?
     }
 
+    enum ArchiveKeyEntry {
+        static func hasValidCharacters(_ input: String) -> Bool {
+            input.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
+        }
+
+        static func canSubmit(_ input: String) -> Bool {
+            input.utf8.count == 64 && hasValidCharacters(input)
+        }
+
+        static func grouped(_ key: String) -> String {
+            var display = ""
+            for (index, character) in key.enumerated() {
+                if index > 0 && index.isMultiple(of: 8) { display.append(" ") }
+                display.append(character)
+            }
+            return display
+        }
+    }
+
     struct ArchivePanel: View {
         let model: SavedInbox
         let showRequests: (() -> Void)?
@@ -195,7 +214,7 @@
                             "Write down this key and store it separately from the file. Pact cannot show it again."
                         )
                     )
-                    Text(verbatim: key)
+                    Text(verbatim: ArchiveKeyEntry.grouped(key))
                         .font(.body.monospaced())
                         .privacySensitive()
                         .fixedSize(horizontal: false, vertical: true)
@@ -239,17 +258,34 @@
                     importing = true
                 }
                 if let file {
-                    SecureField(text: $key) { Text(requestsText("64-digit recovery key")) }
+                    Text(
+                        requestsText(
+                            "Enter 64 characters without spaces. Use 0–9 and lowercase a–f."
+                        )
+                    )
+                    SecureField(text: $key) { Text(requestsText("Recovery key")) }
                         .textInputAutocapitalization(.never)
                         .sensitiveTextEntry()
                         .keyboardType(.asciiCapable)
                         .privacySensitive()
+                    Text(requestsText("\(key.count) of 64 characters"))
+                        .monospacedDigit()
+                        .accessibilityIdentifier("archive.key.count")
+                    if !ArchiveKeyEntry.hasValidCharacters(key) {
+                        Text(
+                            requestsText(
+                                "The key contains an invalid character. Check the case and remove spaces."
+                            )
+                        )
+                        .accessibilityIdentifier("archive.key.error")
+                    }
                     Button(requestsText("Restore data and create new identity")) {
+                        guard ArchiveKeyEntry.canSubmit(key) else { return }
                         let submitted = key
                         key = ""
                         Task { await perform(.restore(file: file, key: submitted)) }
                     }
-                    .disabled(key.utf8.count != 64)
+                    .disabled(!ArchiveKeyEntry.canSubmit(key))
                 }
             }
         }

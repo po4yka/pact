@@ -4841,23 +4841,6 @@
         }
       }
     },
-    "Check all fields. Use a currency code such as GEL and an account without spaces." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check all fields. Use a currency code such as GEL and an account without spaces."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверьте все поля. Укажите код валюты, например GEL, и номер счёта без пробелов."
-          }
-        }
-      }
-    },
     "Sign the payment request" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6520,23 +6503,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открыть зашифрованный архив"
-          }
-        }
-      }
-    },
-    "64-digit recovery key" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "64-digit recovery key"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ключ восстановления из 64 символов"
           }
         }
       }
@@ -8696,6 +8662,176 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Встретьтесь лично. Пройдите два этапа. На каждом отсканируйте коды с телефонов друг друга и сверьте 16 строк по 8 знаков."
+          }
+        }
+      }
+    },
+    "Pact could not check the payment details. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not check the payment details. Try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не удалось проверить реквизиты. Попробуйте ещё раз."
+          }
+        }
+      }
+    },
+    "Enter a positive amount without spaces. Check the decimal places for this currency." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a positive amount without spaces. Check the decimal places for this currency."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите сумму больше нуля без пробелов. Проверьте число знаков после запятой для этой валюты."
+          }
+        }
+      }
+    },
+    "Enter a supported three-letter currency code in uppercase, such as GEL." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a supported three-letter currency code in uppercase, such as GEL."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите код поддерживаемой валюты тремя заглавными буквами, например GEL."
+          }
+        }
+      }
+    },
+    "Enter the payee’s name on one line. Remove any hidden formatting." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the payee’s name on one line. Remove any hidden formatting."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите имя получателя в одну строку. Удалите скрытое форматирование."
+          }
+        }
+      }
+    },
+    "Use 1 to 34 Latin letters and digits for the account, without spaces." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use 1 to 34 Latin letters and digits for the account, without spaces."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите номер счёта без пробелов. Используйте от 1 до 34 латинских букв и цифр."
+          }
+        }
+      }
+    },
+    "Enter the payment purpose on one line. Remove any hidden formatting." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the payment purpose on one line. Remove any hidden formatting."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите назначение платежа в одну строку. Удалите скрытое форматирование."
+          }
+        }
+      }
+    },
+    "Recovery key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery key"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ восстановления"
+          }
+        }
+      }
+    },
+    "Enter 64 characters without spaces. Use 0–9 and lowercase a–f." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter 64 characters without spaces. Use 0–9 and lowercase a–f."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите 64 знака без пробелов. Используйте цифры 0–9 и строчные латинские буквы a–f."
+          }
+        }
+      }
+    },
+    "%lld of 64 characters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of 64 characters"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введено знаков: %lld из 64"
+          }
+        }
+      }
+    },
+    "The key contains an invalid character. Check the case and remove spaces." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key contains an invalid character. Check the case and remove spaces."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В ключе недопустимый знак. Проверьте регистр букв и удалите пробелы."
           }
         }
       }
