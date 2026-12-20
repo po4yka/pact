@@ -398,6 +398,11 @@ void uniffi_pact_ffi_fn_init_callback_vtable_vaultclockprovider(const UniffiVTab
 void uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(const UniffiVTableCallbackInterfaceVaultFilesProvider* _Nonnull vtable
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_INVALID_PAYMENT_FIELD
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_INVALID_PAYMENT_FIELD
+RustBuffer uniffi_pact_ffi_fn_func_invalid_payment_field(RustBuffer draft, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_PAYMENT_PREVIEW
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_PAYMENT_PREVIEW
 RustBuffer uniffi_pact_ffi_fn_func_payment_preview(RustBuffer draft, RustCallStatus *_Nonnull out_status
@@ -684,6 +689,12 @@ void ffi_pact_ffi_rust_future_free_void(uint64_t handle
 #ifndef UNIFFI_FFIDEF_FFI_PACT_FFI_RUST_FUTURE_COMPLETE_VOID
 #define UNIFFI_FFIDEF_FFI_PACT_FFI_RUST_FUTURE_COMPLETE_VOID
 void ffi_pact_ffi_rust_future_complete_void(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_INVALID_PAYMENT_FIELD
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_INVALID_PAYMENT_FIELD
+uint16_t uniffi_pact_ffi_checksum_func_invalid_payment_field(void
+
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_PAYMENT_PREVIEW

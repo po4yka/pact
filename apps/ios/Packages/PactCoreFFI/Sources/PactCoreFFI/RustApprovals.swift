@@ -169,6 +169,33 @@ extension ApprovalOutcome {
 }
 
 extension PaymentDraft {
+    private var coreDraft: PactCoreBindings.PaymentDraft {
+        PactCoreBindings.PaymentDraft(
+            amount: amount,
+            currency: currency,
+            beneficiary: beneficiary,
+            account: account,
+            purpose: purpose
+        )
+    }
+
+    /// Identifies an invalid field without returning the rejected input.
+    public func invalidField() async throws(PactCoreError) -> PaymentField? {
+        try await BlockingCall<PaymentField?>().run(on: CoreQueues.information) {
+            () throws(PactCoreError) in
+            try callCore {
+                switch try PactCoreBindings.invalidPaymentField(draft: coreDraft) {
+                case .amount: PaymentField.amount
+                case .currency: PaymentField.currency
+                case .beneficiary: PaymentField.beneficiary
+                case .account: PaymentField.account
+                case .purpose: PaymentField.purpose
+                case nil: nil
+                }
+            }
+        }
+    }
+
     /// Checks the release policy and previews a draft locally. The preview
     /// has neither a signing key nor an operation token.
     public func localPreview() async throws(PactCoreError) -> PaymentClaimText {
@@ -179,14 +206,7 @@ extension PaymentDraft {
                 guard !policy.canExchange, !policy.blockingProfiles.isEmpty else {
                     throw PactCoreError.unsupportedCapability
                 }
-                let draft = PactCoreBindings.PaymentDraft(
-                    amount: amount,
-                    currency: currency,
-                    beneficiary: beneficiary,
-                    account: account,
-                    purpose: purpose
-                )
-                let claim = try PactCoreBindings.paymentPreview(draft: draft)
+                let claim = try PactCoreBindings.paymentPreview(draft: coreDraft)
                 let terms = ApprovalTerms(
                     PactCoreBindings.ReviewTerms.claimConfirmation(claim: claim)
                 )

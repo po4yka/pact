@@ -12,6 +12,7 @@ import dev.po4yka.pact.core.ffi.generated.IntentKind as FfiIntentKind
 import dev.po4yka.pact.core.ffi.generated.KeyDataStatus as FfiKeyData
 import dev.po4yka.pact.core.ffi.generated.PaymentClaim as FfiPaymentClaim
 import dev.po4yka.pact.core.ffi.generated.PaymentDetails as FfiPaymentDetails
+import dev.po4yka.pact.core.ffi.generated.PaymentField as FfiPaymentField
 import dev.po4yka.pact.core.ffi.generated.PreparedApproval as FfiPreparedApproval
 import dev.po4yka.pact.core.ffi.generated.PreparedOperationId as FfiOperationId
 import dev.po4yka.pact.core.ffi.generated.ResultFact as FfiResultFact
@@ -32,6 +33,15 @@ class ApprovalMappingTest {
             paymentDetails = FfiPaymentDetails.BankAccount("GE29 NB00 0000 0101 9049 17"),
             purpose = "Rent",
         )
+
+    @Test
+    fun aDraftErrorPointsToTheFieldRejectedByTheCore() {
+        assertEquals(PaymentField.Amount, FfiPaymentField.AMOUNT.toModel())
+        assertEquals(PaymentField.Currency, FfiPaymentField.CURRENCY.toModel())
+        assertEquals(PaymentField.Beneficiary, FfiPaymentField.BENEFICIARY.toModel())
+        assertEquals(PaymentField.Account, FfiPaymentField.ACCOUNT.toModel())
+        assertEquals(PaymentField.Purpose, FfiPaymentField.PURPOSE.toModel())
+    }
 
     @Test
     fun theReviewModelKeepsEachValueOfTheCore() {
