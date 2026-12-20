@@ -16,10 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -58,6 +54,7 @@ fun RequestScreen(
         when (state) {
             DecisionState.Reviewing,
             DecisionState.Confirming -> ActiveReview(model, state, actions, padding)
+            DecisionState.Expired -> ExpiredReview(actions.close, padding)
             is DecisionState.Authorizing -> AuthorizingContent(state, padding)
             is DecisionState.Failed -> FailureContent(model, state.failure, actions, padding)
             is DecisionState.Signed ->
@@ -77,27 +74,29 @@ private fun ActiveReview(
     val deadline = model.request.expiresAt
     val now = rememberMinuteNow(deadline)
     val clock = LocalReviewClock.current
-    var closed by remember(model.request.operationId) { mutableStateOf(false) }
     fun whileOpen(action: () -> Unit) {
-        if (!closed && clock.instant() < deadline) action() else closed = true
+        if (clock.instant() < deadline) action() else actions.expire()
     }
-    if (closed || now >= deadline) {
-        SideEffect { closed = true }
-        OutcomeColumn(padding) {
-            Text(
-                stringResource(R.string.deadline_expired),
-                style = MaterialTheme.typography.headlineSmall,
-            )
-            Text(stringResource(R.string.review_time_up))
-            Button(actions.close, Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.review_close))
-            }
-        }
+    if (now >= deadline) {
+        SideEffect(actions.expire)
+        ExpiredReview(actions.close, padding)
     } else {
         ReviewContent(model, now, { decision -> whileOpen { actions.select(decision) } }, padding)
         if (state == DecisionState.Confirming) {
             ConfirmationDialog(model, { whileOpen(actions.confirm) }, actions.cancelConfirmation)
         }
+    }
+}
+
+@Composable
+private fun ExpiredReview(close: () -> Unit, padding: PaddingValues) {
+    OutcomeColumn(padding) {
+        Text(
+            stringResource(R.string.deadline_expired),
+            style = MaterialTheme.typography.headlineSmall,
+        )
+        Text(stringResource(R.string.review_time_up))
+        Button(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_close)) }
     }
 }
 

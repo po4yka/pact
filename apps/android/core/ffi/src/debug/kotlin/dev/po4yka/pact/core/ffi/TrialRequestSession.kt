@@ -118,6 +118,9 @@ internal class TrialRequestSession(
 
     override suspend fun clearHistory() = call { it.clearHistory() }
 
+    override suspend fun diagnosePayment(payment: PaymentInput): PaymentField? =
+        invalidPaymentField(dispatcher, payment)
+
     override suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation =
         withContext(dispatcher) {
             trialCall { trialPaymentPreview(payment.toTrial()).toModel() }

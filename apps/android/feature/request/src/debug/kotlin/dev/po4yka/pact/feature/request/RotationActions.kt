@@ -38,7 +38,11 @@ internal fun RotationActions(
         else operation.run(R.string.rotation_failure) { generation = devices.deviceRotation() }
     }
     val keys = generation ?: return
-    DeviceTask(R.string.rotation_title, { generation = null }) {
+    fun close() {
+        generation = null
+        operation.refreshOnClose()
+    }
+    DeviceTask(R.string.rotation_title, ::close) {
         GenerationControls(keys.generation, keys.count, keys.overlap) { emergency ->
             operation.run(R.string.rotation_failure) {
                 step = null

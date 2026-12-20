@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Looper
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -55,16 +56,18 @@ class DeadlineClockChangeTest {
     private fun expire(state: DecisionState) {
         val clock = SetClock(NOW)
         val review = model()
+        val current = mutableStateOf(state)
         var closed = 0
         val actions =
             NO_ACTIONS.copy(
                 select = { error("Unexpected selection") },
                 confirm = { error("Unexpected signature") },
                 close = { closed++ },
+                expire = { current.value = DecisionState.Expired },
             )
         compose.setContent {
             CompositionLocalProvider(LocalReviewClock provides clock) {
-                RequestScreen(review, state, actions)
+                RequestScreen(review, current.value, actions)
             }
         }
         if (state == DecisionState.Confirming) compose.onNode(isDialog()).assertExists()

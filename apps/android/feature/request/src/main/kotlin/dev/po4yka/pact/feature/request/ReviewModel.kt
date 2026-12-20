@@ -50,6 +50,7 @@ data class DecisionActions(
     val cancelConfirmation: () -> Unit,
     val reviewAgain: () -> Unit,
     val close: () -> Unit,
+    val expire: () -> Unit,
     val send: () -> Unit = {},
     val reviewable: Boolean = true,
 ) {
@@ -70,6 +71,7 @@ data class DecisionActions(
                 flow::cancelConfirmation,
                 reviewAgain,
                 close,
+                flow::expire,
                 send,
                 reviewable,
             )

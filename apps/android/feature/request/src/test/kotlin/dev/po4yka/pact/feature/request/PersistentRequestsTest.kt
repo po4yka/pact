@@ -176,7 +176,7 @@ class PersistentRequestsTest {
 
     @Test
     fun aLateEditDiscardsThePreviewAndAnOldError() = runTest {
-        val editor = PaymentEditor()
+        val editor = PaymentEditor { error("Unexpected diagnosis for a changed draft") }
         val initial = PaymentInput("500", "GEL", "Dana", "Ab010012", "Rent")
         editor.edit(initial)
         editor.check {
@@ -389,6 +389,8 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
     override suspend fun history() = persistentListOf<RequestRecord>()
 
     override suspend fun clearHistory() = error("Unexpected clear")
+
+    override suspend fun diagnosePayment(payment: PaymentInput) = error("Unexpected diagnosis")
 
     override suspend fun preview(payment: PaymentInput) = error("Unexpected preview")
 

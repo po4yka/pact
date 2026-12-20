@@ -126,6 +126,7 @@ class PersistentScreensTest {
                         assertEquals(CLAIM.purpose, it.purpose)
                         CLAIM
                     },
+                    diagnose = { error("Unexpected diagnosis for a valid draft") },
                     close = {},
                 )
             }

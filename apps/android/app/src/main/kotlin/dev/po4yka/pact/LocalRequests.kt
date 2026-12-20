@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.PaneBackHandler
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
+import dev.po4yka.pact.core.ffi.invalidPaymentField
 import dev.po4yka.pact.core.ffi.localPaymentPreview
 import dev.po4yka.pact.feature.about.RequestPractice
 import dev.po4yka.pact.feature.request.PaymentScreen
@@ -30,6 +31,7 @@ internal fun LocalRequests(dispatcher: CoroutineDispatcher, epoch: Int, onTask: 
     if (editing) {
         PaymentScreen(
             preview = { localPaymentPreview(dispatcher, it) },
+            diagnose = { invalidPaymentField(dispatcher, it) },
             close = { editing = false },
         )
     } else {

@@ -116,6 +116,9 @@ public interface PersistentRequests : RequestSession, SavedDevices {
 
     public suspend fun clearHistory()
 
+    /** Checks a draft locally without opening a journal transaction. */
+    public suspend fun diagnosePayment(payment: PaymentInput): PaymentField?
+
     public suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation
 
     public suspend fun preview(action: Consent.Family): Consent.Family

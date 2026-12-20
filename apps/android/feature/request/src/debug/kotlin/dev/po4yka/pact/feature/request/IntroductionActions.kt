@@ -73,9 +73,13 @@ internal fun IntroductionActions(
 ) {
     var expanded by remember { mutableStateOf(false) }
     TransferButton(R.string.intro_title) { expanded = !expanded }
+    fun close() {
+        expanded = false
+        operation.refreshOnClose()
+    }
     if (expanded)
-        DeviceTask(R.string.intro_title, { expanded = false }) {
-            IntroductionContent(book, devices, operation, output) { expanded = false }
+        DeviceTask(R.string.intro_title, ::close) {
+            IntroductionContent(book, devices, operation, output, ::close)
         }
 }
 

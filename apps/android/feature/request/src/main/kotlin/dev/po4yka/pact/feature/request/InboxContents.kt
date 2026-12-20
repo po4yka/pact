@@ -5,6 +5,7 @@ package dev.po4yka.pact.feature.request
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
@@ -28,6 +29,27 @@ internal class InboxContents(
         private set
 
     var incomingOpen = false
+
+    var pendingBadge: ((Int, Boolean) -> Unit)? = null
+        private set
+
+    fun badgeForSession(post: ((Int, Boolean) -> Unit)?) {
+        if (post == null) pendingBadge?.invoke(0, false)
+        pendingBadge = post
+    }
+
+    suspend fun refreshHistory(engine: PersistentRequests?, onNewRequest: (() -> Unit)? = null) {
+        if (engine == null || mutableBook.value == null) return
+        val post = pendingBadge
+        if (post == null) onNewRequest?.invoke()
+        val history = engine.history()
+        currentCoroutineContext().ensureActive()
+        mutableState.update { it.copy(historyCount = history.size) }
+        if (post != null && post === pendingBadge) {
+            val pending = history.count { it.incoming && it.status == RecordStatus.Reviewing }
+            post(pending, onNewRequest != null)
+        }
+    }
 
     fun capsule(kind: SendKind): ByteArray? =
         when (kind) {
@@ -100,7 +122,7 @@ internal class InboxContents(
         }
     }
 
-    fun clear() {
+    fun clear(historyCount: Int? = null) {
         revocation.value = null
         outgoingCapsule?.fill(0)
         answerCapsule?.fill(0)
@@ -109,7 +131,7 @@ internal class InboxContents(
         answerCapsule = null
         incomingCapsule = null
         incomingOpen = false
-        mutableState.value = InboxState()
+        mutableState.value = InboxState(historyCount = historyCount)
     }
 
     val revocation = MutableStateFlow<RevocationPreview?>(null)
@@ -174,7 +196,8 @@ internal class InboxContents(
             it.deviceId == (requested?.deviceId ?: current) && it.access != ContactAccess.Paused
         }
         val active = selected?.let { engine.select(it) }
-        clear()
+        // A delivery rechecks the selected device without adding a journal entry.
+        clear(mutableState.value.historyCount)
         mutableBook.value = ContactBook(devices, active?.contact, hasIdentity)
         if (active != null) resume(active)
         else if (selected != null)
@@ -186,7 +209,7 @@ internal class InboxContents(
         answerCapsule = active.reply
         incomingOpen = active.review != null
         mutableState.value =
-            InboxState(
+            mutableState.value.copy(
                 hasContact = true,
                 incoming = active.review,
                 outgoing = active.pending,

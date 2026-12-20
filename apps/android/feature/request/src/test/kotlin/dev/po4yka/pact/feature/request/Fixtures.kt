@@ -82,7 +82,7 @@ internal fun model(
     contact: ReviewContact = VERIFIED_CONTACT,
 ): ReviewModel = ReviewModel(request, contact)
 
-internal val NO_ACTIONS = DecisionActions({}, {}, {}, {}, {})
+internal val NO_ACTIONS = DecisionActions({}, {}, {}, {}, {}, {})
 
 internal fun confirmedResult(claim: Boolean = false): ResponseResult =
     ResponseResult(

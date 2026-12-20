@@ -39,15 +39,13 @@ import dev.po4yka.pact.core.ffi.PaymentField
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestTerms
-import dev.po4yka.pact.core.ffi.invalidPaymentField
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 internal class PaymentPreview(val draft: PaymentInput, val terms: RequestTerms.ClaimConfirmation)
 
 /** A late keyboard change invalidates both the pending check and any visible terms. */
 internal class PaymentEditor(
-    private val diagnose: suspend (PaymentInput) -> PaymentField? = ::diagnoseDraft,
+    private val diagnose: suspend (PaymentInput) -> PaymentField?,
 ) {
     var invalid by mutableStateOf<PaymentField?>(null)
         private set
@@ -99,18 +97,15 @@ internal class PaymentEditor(
     }
 }
 
-private suspend fun diagnoseDraft(input: PaymentInput): PaymentField? =
-    invalidPaymentField(Dispatchers.Default, input)
-
 /** Only an exchange with a selected peer can supply a signing action. */
 @Composable
 fun PaymentScreen(
     preview: suspend (PaymentInput) -> RequestTerms.ClaimConfirmation,
+    diagnose: suspend (PaymentInput) -> PaymentField?,
     close: () -> Unit,
     modifier: Modifier = Modifier,
     contact: String? = null,
     send: ((PaymentInput, Boolean) -> Unit)? = null,
-    diagnose: suspend (PaymentInput) -> PaymentField? = ::diagnoseDraft,
 ) {
     val scope = rememberCoroutineScope()
     val editor = remember(contact) { PaymentEditor(diagnose) }
@@ -211,26 +206,7 @@ private fun PaymentFields(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Field(
-            R.string.terms_amount,
-            input.amount,
-            enabled,
-            KeyboardType.Decimal,
-            hint = R.string.payment_hint_amount,
-            error = R.string.payment_bad_amount.takeIf { invalid == PaymentField.Amount },
-        ) {
-            change(input.copy(amount = it))
-        }
-        Field(
-            R.string.payment_currency,
-            input.currency,
-            enabled,
-            KeyboardType.Ascii,
-            capitals = true,
-            error = R.string.payment_bad_currency.takeIf { invalid == PaymentField.Currency },
-        ) {
-            change(input.copy(currency = it))
-        }
+        AmountFields(input, enabled, invalid, change)
         Field(
             R.string.terms_payee,
             input.beneficiary,
@@ -257,6 +233,35 @@ private fun PaymentFields(
         ) {
             change(input.copy(purpose = it))
         }
+    }
+}
+
+@Composable
+private fun AmountFields(
+    input: PaymentInput,
+    enabled: Boolean,
+    invalid: PaymentField?,
+    change: (PaymentInput) -> Unit,
+) {
+    Field(
+        R.string.terms_amount,
+        input.amount,
+        enabled,
+        KeyboardType.Decimal,
+        hint = R.string.payment_hint_amount,
+        error = R.string.payment_bad_amount.takeIf { invalid == PaymentField.Amount },
+    ) {
+        change(input.copy(amount = it))
+    }
+    Field(
+        R.string.payment_currency,
+        input.currency,
+        enabled,
+        KeyboardType.Ascii,
+        capitals = true,
+        error = R.string.payment_bad_currency.takeIf { invalid == PaymentField.Currency },
+    ) {
+        change(input.copy(currency = it))
     }
 }
 
