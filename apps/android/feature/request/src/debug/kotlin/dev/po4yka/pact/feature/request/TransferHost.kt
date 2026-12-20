@@ -50,6 +50,7 @@ fun transferSlots(
                         DeviceActions(model, book)
                         CircleActions(model, book)
                         ArchiveActions(model, book, haptics, applyHaptics)
+                        ScanEmergency(model, radio)
                     } else {
                         ReceiveFiles(
                             model,
@@ -72,6 +73,7 @@ fun transferSlots(
             }
         },
         revoke = { text ->
+            PrintEmergency(model, radio, text)
             SendFiles(model, radio) {
                 encodeFile(checkNotNull(RevocationText.decode(text)), true)
             }

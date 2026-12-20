@@ -133,6 +133,9 @@ public enum class QrKind {
 
     /** A reply capsule: the signed answer to a request. */
     Reply,
+
+    /** A set of printed codes for one signed self-revocation. */
+    Emergency,
 }
 
 /**

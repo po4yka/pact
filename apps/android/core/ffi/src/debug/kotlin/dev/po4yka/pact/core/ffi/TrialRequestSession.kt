@@ -82,7 +82,7 @@ internal class TrialRequestSession(
     private val deviceNames: () -> List<String>,
     private val store: RequestStore,
     private val exchangeFactory: (TrialNative) -> TrialExchange,
-) : PersistentRequests, DeviceEnrollment, ArchiveOperations, RemotePairing {
+) : PersistentRequests, DeviceEnrollment, ArchiveOperations, RemotePairing, EmergencyExport {
     private val signer = lazy(signerFactory)
     private val mutex = Mutex()
     private val current =
@@ -167,6 +167,10 @@ internal class TrialRequestSession(
 
     override suspend fun selfRevocation(): ByteArray = call {
         signing(SigningAction.Revocation) { it.selfRevocation(native) }
+    }
+
+    override suspend fun emergencyCopy(event: ByteArray): ByteArray = call {
+        it.emergencyCopy(event)
     }
 
     override suspend fun applyRevocation(event: ByteArray) = call { it.applyRevocation(event) }

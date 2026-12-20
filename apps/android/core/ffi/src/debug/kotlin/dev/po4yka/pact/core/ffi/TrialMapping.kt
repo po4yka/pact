@@ -101,6 +101,7 @@ internal fun QrKind.toTrial(): TrialQrKind =
         QrKind.Introduction -> TrialQrKind.INTRODUCTION
         QrKind.Capsule -> TrialQrKind.CAPSULE
         QrKind.Reply -> TrialQrKind.REPLY
+        QrKind.Emergency -> TrialQrKind.EMERGENCY
     }
 
 private fun TrialFreshnessProfile.toModel(): Freshness =

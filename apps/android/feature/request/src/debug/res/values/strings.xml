@@ -190,4 +190,14 @@ Second %3$s · %4$s</string>
     <string name="qr_failed">Could not transfer the message. Check the selected contact and the deadline. Try again with a file.</string>
     <string name="qr_keep">Keep scanning the same set until all parts arrive. Closing the scanner clears all parts.</string>
     <string name="qr_send_help">Show this code only to the selected contact. Keep it open until the other phone has read all parts.</string>
+    <string name="paper_print">Save emergency QR codes as a PDF</string>
+    <string name="paper_title">Pact  /  Emergency revocation</string>
+    <string name="paper_steps">Contacts → Scan emergency copy. Keep all pages together and private.</string>
+    <string name="paper_warning">Anyone with these pages can send a signed revocation of this phone. Save the PDF offline, print it on a trusted printer and scan all pages to check the copy. Store it apart from the archive and recovery key.</string>
+    <string name="paper_saved">Print all pages. In Contacts, select Scan emergency copy and check the device ID. Delete temporary files after printing.</string>
+    <string name="paper_failed">Could not create the emergency copy. Check available storage and export the revocation again.</string>
+    <string name="paper_help">To check a printed copy or report a lost phone, scan all its codes. You choose whether to share the revocation.</string>
+    <string name="paper_scan">Scan emergency copy</string>
+    <string name="paper_invalid">Could not verify the emergency copy. Use all pages of one printout.</string>
+    <string name="paper_confirm">Signatures verified for %1$s. Compare this ID with a trusted record of the old phone. For a test, cancel here. Continue to share its signed revocation with contacts only after loss.</string>
 </resources>
