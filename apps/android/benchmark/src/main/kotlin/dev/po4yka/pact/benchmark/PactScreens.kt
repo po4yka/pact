@@ -64,7 +64,7 @@ internal const val FIND_TIMEOUT_MS: Long = 5_000
 
 /**
  * The longest time from the start to the result of the entry check, or to "Go to vault". The
- * opening steps of the Welcome lesson take about 2.8 s before "Go to vault" shows.
+ * opening steps of the Welcome lesson take about 2.4 s before "Go to vault" shows.
  */
 private const val LESSON_TIMEOUT_MS: Long = 15_000
 private const val IDLE_TIMEOUT_MS: Long = 2_000
@@ -95,10 +95,8 @@ internal fun MacrobenchmarkScope.settle() {
  * Starts the application and waits for its main screen with the navigation bar. The home screen
  * comes first, so that the start always draws new frames, even when the activity is in front.
  *
- * A new process checks the vault first, and the navigation bar can show during the check. When
- * there is no vault, the Welcome lesson then shows and hides the navigation bar. "Go to vault"
- * shows after the opening steps of the lesson and closes it. Thus the function waits for the result
- * of the check: "Go to vault" or an action of the vault screen.
+ * A new process hides navigation until the vault check finishes. If the store is empty, wait for
+ * "Go to vault" at the end of the opening. Otherwise, wait for a vault action.
  */
 internal fun MacrobenchmarkScope.openMainScreen() {
     pressHome()

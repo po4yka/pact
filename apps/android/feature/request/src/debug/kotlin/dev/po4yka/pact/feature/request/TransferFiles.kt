@@ -12,8 +12,10 @@ import java.io.File
 import java.io.InputStream
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 private const val MAX_TRANSFER_BYTES = 64 * 1024
@@ -74,8 +76,12 @@ internal fun contentUri(uri: Uri): Boolean =
 internal fun InputStream.readDocument(type: Document): ByteArray =
     readNBytes(type.limit + 1).also { require(it.size in 1..type.limit) }
 
-internal suspend fun Context.readDocument(uri: Uri, type: Document): ByteArray =
-    withContext(Dispatchers.IO) {
+internal suspend fun Context.readDocument(
+    uri: Uri,
+    type: Document,
+    io: CoroutineDispatcher = Dispatchers.IO,
+): ByteArray =
+    withContext(io) {
         require(contentUri(uri))
         checkNotNull(contentResolver.openInputStream(uri)).use { it.readDocument(type) }
     }
@@ -84,14 +90,15 @@ internal suspend fun Context.readDocument(uri: Uri, type: Document): ByteArray =
 internal suspend fun Context.writeDocument(
     uri: Uri,
     type: Document,
+    io: CoroutineDispatcher = Dispatchers.IO,
     source: suspend () -> ByteArray,
 ) =
-    withContext(Dispatchers.IO) {
+    withContext(io) {
         require(contentUri(uri))
         checkNotNull(contentResolver.openOutputStream(uri, "wt")).use { stream ->
-            check(isActive)
+            ensureActive()
             val bytes = source()
-            check(isActive)
+            ensureActive()
             require(bytes.size in 1..type.limit)
             stream.write(bytes)
         }
@@ -100,12 +107,13 @@ internal suspend fun Context.writeDocument(
 internal suspend fun Context.shareDocument(
     type: Document,
     bytes: ByteArray,
+    io: CoroutineDispatcher = Dispatchers.IO,
     inviteName: InviteName? = null,
     beforeShare: suspend () -> Unit = {},
 ) {
     require(type != Document.Archive && type != Document.Paper && bytes.size in 1..type.limit)
     val uri =
-        withContext(Dispatchers.IO) {
+        withContext(io) {
             val directory = File(cacheDir, "trial-transfer")
             check(directory.isDirectory || directory.mkdirs())
             val cutoff = System.currentTimeMillis() - KEEP_MILLIS
@@ -133,6 +141,7 @@ internal suspend fun attemptTransfer(failed: () -> Unit, block: suspend () -> Un
     } catch (cancel: CancellationException) {
         throw cancel
     } catch (_: Exception) {
+        currentCoroutineContext().ensureActive()
         failed()
     }
 }

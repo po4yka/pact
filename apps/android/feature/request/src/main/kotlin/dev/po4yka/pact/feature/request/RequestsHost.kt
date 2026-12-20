@@ -75,13 +75,7 @@ fun RequestsHost(
             )
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
-            ResultScreen(
-                current.result,
-                model::back,
-                modifier.backPreview(backProgress),
-                haptics = haptics,
-                remote = model.book.collectAsState().value?.selected?.remote,
-            )
+            ResultRoute(model, current, haptics, modifier.backPreview(backProgress))
         is RequestRoute.Send ->
             SendRoute(model, current, transfers, modifier.backPreview(backProgress))
         is RequestRoute.Pairing ->
@@ -143,7 +137,8 @@ private fun InboxRoute(
         unlocked = book != null,
         hasDevices = book?.devices?.isNotEmpty() == true,
     ) {
-        if (model.hasDirectory) savedActions(model, book, state, canPair, directory, tools, filter)
+        if (model.hasDirectory)
+            savedActions(model, book, state, SavedActions(canPair, directory, tools), filter)
     }
 }
 
@@ -184,6 +179,22 @@ private fun PairingRoute(
         slots.qrMatrix,
         slots.scanner,
         modifier,
+    )
+}
+
+@Composable
+private fun ResultRoute(
+    model: InboxModel,
+    current: RequestRoute.Result,
+    haptics: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    ResultScreen(
+        current.result,
+        model::back,
+        modifier,
+        haptics = haptics,
+        remote = model.book.collectAsState().value?.selected?.remote,
     )
 }
 
@@ -229,7 +240,7 @@ private fun PaymentRoute(
         close = model::back,
         modifier = modifier,
         contact = screen.contact.label,
-        send = { draft, deferred -> model.sendPayment(screen, draft, deferred) },
+        send = { draft, deferred -> model.drafts.sendPayment(screen, draft, deferred) },
     )
 }
 

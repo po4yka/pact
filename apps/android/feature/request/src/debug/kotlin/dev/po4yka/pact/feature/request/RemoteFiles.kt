@@ -52,7 +52,7 @@ internal fun RemoteFiles(
     fun send(bytes: ByteArray, kind: InviteName? = name) {
         scope.launch {
             attemptTransfer({ failure = R.string.remote_file_error }) {
-                context.shareDocument(Document.Invite, bytes, kind)
+                context.shareDocument(Document.Invite, bytes, inviteName = kind)
             }
         }
     }

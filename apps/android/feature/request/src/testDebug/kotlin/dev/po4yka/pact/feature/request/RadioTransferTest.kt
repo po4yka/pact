@@ -2,6 +2,10 @@
 
 package dev.po4yka.pact.feature.request
 
+import android.Manifest.permission.BLUETOOTH_ADVERTISE
+import android.Manifest.permission.BLUETOOTH_CONNECT
+import android.Manifest.permission.BLUETOOTH_SCAN
+import android.Manifest.permission.CAMERA
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.ResumedContact
 import dev.po4yka.pact.core.ffi.SavedContact
@@ -16,8 +20,42 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+private const val CURSOR_OFFSET = 0x0001_0028
+private const val LOW_BYTE: Byte = 40
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class RadioTransferTest {
+    @Test
+    fun scanningRequiresBothBluetoothPermissionsAndExplainsCameraDenial() {
+        val bluetooth = mapOf(BLUETOOTH_CONNECT to true, BLUETOOTH_SCAN to true)
+        val granted = bluetooth + (CAMERA to true)
+        assertNull(radioPermissionError(true, granted))
+        assertEquals(R.string.radio_denied, radioPermissionError(null, granted))
+        assertEquals(R.string.pairing_camera_denied, radioPermissionError(true, bluetooth))
+        assertEquals(
+            R.string.pairing_camera_denied,
+            radioPermissionError(true, bluetooth + (CAMERA to false)),
+        )
+        assertEquals(R.string.radio_denied, radioPermissionError(true, granted - BLUETOOTH_SCAN))
+        assertEquals(R.string.radio_denied, radioPermissionError(true, granted - BLUETOOTH_CONNECT))
+        assertEquals(R.string.radio_denied, radioPermissionError(true, emptyMap()))
+    }
+
+    @Test
+    fun showingTheCodeRequiresConnectAndAdvertiseWithoutCameraAccess() {
+        val granted = mapOf(BLUETOOTH_CONNECT to true, BLUETOOTH_ADVERTISE to true)
+        assertNull(radioPermissionError(false, granted))
+        assertEquals(
+            R.string.radio_denied,
+            radioPermissionError(false, granted - BLUETOOTH_CONNECT),
+        )
+        assertEquals(
+            R.string.radio_denied,
+            radioPermissionError(false, granted + (BLUETOOTH_ADVERTISE to false)),
+        )
+        assertEquals(R.string.radio_denied, radioPermissionError(false, emptyMap()))
+    }
+
     @Test
     fun stoppingAnInvitationCancelsTheExchangeBeforeDisposalAndPreventsRestart() = runTest {
         val session = RadioSession(false, null)
@@ -45,11 +83,7 @@ class RadioTransferTest {
         runCurrent()
         model.send(SendKind.Request)
         val screen = model.route.value as RequestRoute.Send
-        val session =
-            RadioSession(
-                false,
-                { checkNotNull(model.awaitPacket(screen)) },
-            )
+        val session = RadioSession(false) { checkNotNull(model.awaitPacket(screen)) }
         runCurrent()
         engine.cancelPending()
         session.run {
@@ -108,7 +142,7 @@ class RadioTransferTest {
 
     @Test
     fun cursorIsBigEndianAndCannotBeConfusedWithFinish() {
-        assertArrayEquals(byteArrayOf(0, 1, 0, 40), cursor(65576))
+        assertArrayEquals(byteArrayOf(0, 1, 0, LOW_BYTE), cursor(CURSOR_OFFSET))
         assertArrayEquals(byteArrayOf(-1, -1, -1, -1), FINISH)
     }
 }

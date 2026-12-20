@@ -99,7 +99,8 @@ internal fun ConsentScreen(
                 )
             }
             when {
-                result != null -> consentPreview(editor, result) { model.sendConsent(route, it) }
+                result != null ->
+                    consentPreview(editor, result) { model.drafts.sendConsent(route, it) }
                 draft == null -> proposalChoices(editor)
                 else ->
                     proposalInput(route, editor, draft) { device ->

@@ -90,7 +90,7 @@ internal class CentralTransfer : BluetoothGattCallback() {
                 }
 
                 override fun onScanFailed(errorCode: Int) {
-                    device.completeExceptionally(IllegalStateException())
+                    device.completeExceptionally(IllegalStateException("BLE scan failed"))
                 }
             }
         val filter = ScanFilter.Builder().setServiceUuid(ParcelUuid(radio.service)).build()
@@ -117,7 +117,9 @@ internal class CentralTransfer : BluetoothGattCallback() {
     }
 
     private fun emit(success: Boolean, event: Event) {
-        if (!success || events.trySend(event).isFailure) events.close(IllegalStateException())
+        if (!success) events.close(IllegalStateException("GATT operation failed"))
+        else if (events.trySend(event).isFailure)
+            events.close(IllegalStateException("Cannot queue the GATT event"))
     }
 
     override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {

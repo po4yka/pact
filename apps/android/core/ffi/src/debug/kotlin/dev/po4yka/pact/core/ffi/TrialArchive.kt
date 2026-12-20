@@ -16,6 +16,23 @@ internal constructor(public val file: ByteArray, private val archive: TrialArchi
     }
 }
 
+/** Own the handle until the ticket check and the return to the caller both succeed. */
+internal class ArchiveExport : AutoCloseable {
+    private var pending: TrialArchive? = null
+
+    fun read(archive: TrialArchive): ByteArray {
+        pending = archive
+        return archive.file()
+    }
+
+    fun deliver(file: ByteArray): PortableArchive =
+        PortableArchive(file, checkNotNull(pending)).also { pending = null }
+
+    override fun close() {
+        pending?.close()
+    }
+}
+
 public class HistoricalContact(
     public val deviceId: String,
     public val deviceName: String,

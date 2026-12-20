@@ -418,6 +418,19 @@ actor DelayedVault: PactVault {
         #expect(model.welcome == nil)
     }
 
+    @Test func bothPhonesFinishTheComparisonBeforeThePaperArrives() throws {
+        let step = WelcomeStep.compare
+        let duration = try #require(step.beat)
+        #expect(step.cues.count == 5)
+        #expect(Duration.milliseconds(step.cues.reduce(0, +)) < duration)
+        let last = WelcomePose(step, CGFloat(step.cues.count))
+        #expect(last.beat(5) == 1)
+        #expect(WelcomeFrame(last).paperOpacity == 0)
+        let choice = WelcomeFrame(WelcomePose(.practice, 2))
+        #expect(choice.mark == 1)
+        #expect(choice.device(false).x < 60 && choice.device(true).x > 60)
+    }
+
     @Test func adjacentScenesShareTheirOutlinesAndCanReverseInFlight() throws {
         for step in WelcomeStep.allCases.dropLast() {
             let a = WelcomePose(step, CGFloat(step.cues.count))

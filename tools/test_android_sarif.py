@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Tests for the Android Lint report that goes to GitHub."""
+"""Tests for the Android SARIF report that goes to GitHub."""
 
 import copy
 import unittest
 
-from android_sarif import rebase_report
+from android_sarif import deduplicate_detekt, rebase_report
 
 
 class AndroidSarifTest(unittest.TestCase):
@@ -46,3 +46,25 @@ class AndroidSarifTest(unittest.TestCase):
     def test_parent_path_fails(self) -> None:
         with self.assertRaises(ValueError):
             rebase_report({"runs": [{"artifacts": [{"location": {"uri": "%2e%2e/File.kt"}}]}]})
+
+    def test_only_identical_variant_results_in_the_same_run_collapse(self) -> None:
+        def finding(column: int, message: str) -> dict:
+            region = {"startLine": 111, "startColumn": column}
+            return {
+                "ruleId": "detekt.style.MagicNumber",
+                "locations": [{"physicalLocation": {"region": region}}],
+                "message": {"text": message},
+            }
+
+        first = finding(48, "Magic number")
+        second = finding(60, "Magic number")
+        other = finding(48, "Other message")
+        duplicate = dict(reversed(list(first.items())))
+        report = {"runs": [{"results": [first, second, duplicate, other]}, {"results": [first]}]}
+        deduplicate_detekt(report)
+        self.assertEqual(report["runs"], [{"results": [first, second, other]}, {"results": [first]}])
+
+    def test_empty_detekt_results_stay_empty(self) -> None:
+        report = {"runs": [{"results": []}]}
+        deduplicate_detekt(report)
+        self.assertEqual(report, {"runs": [{"results": []}]})

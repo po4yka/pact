@@ -5,7 +5,6 @@ package dev.po4yka.pact.feature.vault
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -33,13 +32,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import dev.po4yka.pact.core.designsystem.PactMark
 import dev.po4yka.pact.core.designsystem.TokenDisc
 import kotlinx.coroutines.delay
 
 private const val VIEWPORT_WIDTH = 208
 private const val VIEWPORT_HEIGHT = 84
-private const val MARK_SIZE = 52
 
 /** Keep the last poses so a new tap can redirect a spring that is still moving. */
 internal data class WelcomeTrack(
@@ -166,19 +163,6 @@ internal fun WelcomeDrawing(
                 WelcomeInk(this, ink, paper).draw(frame(), emphasis)
             }
         }
-        PactMark(
-            Modifier.offset(x = (STAGE_X - MARK_SIZE / 2).dp, y = (STAGE_Y - MARK_SIZE / 2).dp)
-                .size(MARK_SIZE.dp)
-                .graphicsLayer {
-                    val pose = frame()
-                    alpha = pose.mark * emphasis.mark
-                    if (alpha > 0f) {
-                        val circle = pose.device(true)
-                        translationX = (circle.x - STAGE_X).dp.toPx()
-                        translationY = (circle.y - STAGE_Y).dp.toPx()
-                    }
-                },
-        )
     }
 }
 

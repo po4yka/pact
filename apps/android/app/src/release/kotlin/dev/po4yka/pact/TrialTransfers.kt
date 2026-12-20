@@ -10,9 +10,12 @@ import dev.po4yka.pact.feature.request.TransferSlots
 
 @Suppress("UNUSED_PARAMETER") internal fun trialNotification(context: Context) = Unit
 
-@Suppress("UNUSED_PARAMETER") internal fun trialInput(intent: Intent?): IncomingTransfer? = null
+// Keep the debug signature. A release build ignores incoming trial packets.
+@Suppress("UNUSED_PARAMETER", "detekt:FunctionOnlyReturningConstant")
+internal fun trialInput(intent: Intent?): IncomingTransfer? = null
 
-@Suppress("UNUSED_PARAMETER")
+// Keep the debug signature. A release build offers no trial transfer actions.
+@Suppress("UNUSED_PARAMETER", "detekt:FunctionOnlyReturningConstant")
 internal fun trialTransfers(
     model: InboxModel,
     input: IncomingTransfer?,

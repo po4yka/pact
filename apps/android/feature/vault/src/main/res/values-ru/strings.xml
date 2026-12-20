@@ -23,7 +23,7 @@
     <string name="welcome_pair_code">На обоих телефонах один и тот же учебный код. 2, 4, 7.</string>
     <string name="welcome_pair_title">Сначала —</string>
     <string name="welcome_pair_focus">личная встреча.</string>
-    <string name="welcome_pair_text">Анна и Борис заранее связали телефоны при встрече. Для этого они сверили коды на обоих экранах. Если хоть один знак отличается, остановитесь.</string>
+    <string name="welcome_pair_text">Анна и Борис встретились, чтобы связать телефоны. У двух частей договора совпадают края. В Pact должны совпасть оба кода на двух экранах. Если хоть один знак отличается, остановитесь.</string>
     <string name="welcome_request_title">Один запрос.</string>
     <string name="welcome_request_focus">Точные условия.</string>
     <string name="welcome_request_text">Анна отправляет зашифрованный запрос на тот самый телефон Бориса. В запросе указаны получатель, сумма и срок для ответа.</string>

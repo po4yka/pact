@@ -136,6 +136,7 @@ class AboutTokenTest {
         val token = composeRule.onNodeWithContentDescription("Разделённая печать Pact")
         token.performSemanticsAction(SemanticsActions.OnClick)
         composeRule.onNodeWithText("По срезу и печати", substring = true).assertIsDisplayed()
+        token.captureRoboImage("src/test/screenshots/about_seal_open.png")
         composeRule.onRoot().assertAccessible()
         assertEquals(
             "Половинки раздвинуты",

@@ -3,6 +3,7 @@
 package dev.po4yka.pact
 
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Icon
@@ -133,6 +134,7 @@ fun PactNavDisplay(
     haptics: Boolean = true,
     setHaptics: (Boolean) -> Unit = {},
     openSystem: () -> Unit = {},
+    awaitVaultEntry: Boolean = false,
     vaultRequests: Int = 0,
     transferRequests: Int = 0,
     adaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
@@ -141,11 +143,13 @@ fun PactNavDisplay(
     content: @Composable (welcome: WelcomeActions) -> Unit,
 ) {
     var taskScreen by remember { mutableStateOf(false) }
-    var welcomeVisible by remember { mutableStateOf(false) }
+    var welcomeVisible by remember { mutableStateOf(awaitVaultEntry) }
     val contactsHost by rememberUpdatedState(contacts)
     val requestsHost by rememberUpdatedState(requests)
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
+    val finishCodes: () -> Unit = { select(if (contactsHost == null) VaultKey else ContactsKey) }
+    val finishReplies: () -> Unit = { select(if (requestsHost == null) VaultKey else RequestsKey) }
     val mode = stringResource(if (TRIAL_AVAILABLE) R.string.mode_trial else R.string.mode_local)
     val currentHaptics by rememberUpdatedState(haptics)
     val welcome =
@@ -165,6 +169,7 @@ fun PactNavDisplay(
         showNavigation = !taskScreen && !(current == VaultKey && welcomeVisible),
     ) { split ->
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
+        val displayStack = if (pane == null) backStack else backStack.dropLast(1)
         val backProgress = rememberBackProgress()
         val transitions = rememberNavTransitions()
         val shareProfile = !split && PactTheme.motionEnabled
@@ -175,16 +180,9 @@ fun PactNavDisplay(
             )
         key(current) {
             SharedTransitionLayout {
-                val bounds: @Composable (String) -> Modifier = { id ->
-                    if (!shareProfile) Modifier
-                    else
-                        Modifier.sharedBounds(
-                            sharedContentState = rememberSharedContentState(id),
-                            animatedVisibilityScope = LocalNavAnimatedContentScope.current,
-                        )
-                }
+                val bounds = profileBounds(shareProfile)
                 NavDisplay(
-                    backStack = if (pane == null) backStack else backStack.dropLast(1),
+                    backStack = displayStack,
                     modifier = Modifier.fillMaxSize(),
                     onBack = backStack::popDestination,
                     transitionSpec = { transitions.push },
@@ -198,16 +196,8 @@ fun PactNavDisplay(
                                 PactSettings(mode, currentHaptics, setHaptics, openSystem, select)
                             }
                             aboutEntries(
-                                finishCodes = {
-                                    FinishPractice {
-                                        select(if (contactsHost == null) VaultKey else ContactsKey)
-                                    }
-                                },
-                                finishReplies = {
-                                    FinishPractice {
-                                        select(if (requestsHost == null) VaultKey else RequestsKey)
-                                    }
-                                },
+                                finishCodes = { FinishPractice(finishCodes) },
+                                finishReplies = { FinishPractice(finishReplies) },
                                 paneSelection = pane,
                                 bounds = bounds,
                                 paneModifier = Modifier.backPreview(backProgress),
@@ -226,6 +216,17 @@ fun PactNavDisplay(
         }
         PaneBackHandler(enabled = pane != null, backProgress, backStack::closeProfile)
     }
+}
+
+private fun SharedTransitionScope.profileBounds(
+    shareProfile: Boolean,
+): @Composable (String) -> Modifier = { id ->
+    if (!shareProfile) Modifier
+    else
+        Modifier.sharedBounds(
+            sharedContentState = rememberSharedContentState(id),
+            animatedVisibilityScope = LocalNavAnimatedContentScope.current,
+        )
 }
 
 /** Opens the Vault destination each time the "Lock vault" shortcut increments [requests]. */

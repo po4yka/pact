@@ -175,7 +175,8 @@ The user approved detekt 2.0 in an alpha release as an advisory check. detekt 1.
 - The plugin does not fail the build on a finding. The configuration is `apps/android/config/detekt/detekt.yml`, and its limits are the Kotlin limits of [§8](#8-size-and-complexity-limits). The file turns off `MaxLineLength`, because ktfmt owns the line width.
 - The CI job runs detekt with type resolution. The job is not a required check. Its SARIF report goes to GitHub code scanning.
 - An alpha release can change the configuration format and the rule names. When detekt 2.0 has a stable release, the job becomes blocking ([§10](#10-open-items)).
-- `detektMain` runs `detektDebug` and `detektRelease`, and both analyze `src/main`. The merged report holds only the reports of the tasks whose names do not contain `Release`, so each finding occurs once. No module has a source set of the release build type. A change that adds one MUST also merge its report.
+- `detektMain` and `detektTest` contribute the SARIF reports of all variants, including release and its unit tests. The app also uses `src/release/kotlin` in the benchmark variant. That variant does not cover the release source of `:core:ffi` or the tests in `app/src/testRelease`.
+- Variants can report the same finding for shared code. Before upload, `python3 ../../tools/android_sarif.py --detekt` keeps one copy of each identical result in each run. It preserves different rules, messages and columns on the same line. CI uploads `build/reports/detekt/detekt-github.sarif` only after the analysis and the conversion succeed.
 
 ### 4.6. Module rules
 
