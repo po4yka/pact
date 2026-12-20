@@ -54,10 +54,12 @@ mod qr;
 mod session;
 mod signer;
 mod transfer;
+mod trust;
 pub use transfer::{
     TrialFile, TrialRadioProgress, trial_file, trial_radio_append, trial_radio_frame,
     trial_radio_key, trial_radio_open, trial_radio_seal, trial_radio_service, trial_read_file,
 };
+pub use trust::{TrialTrustEvent, TrialTrustHistory};
 
 pub use action::{TrialAction, TrialActionKind, TrialDeviceTarget, trial_action_preview};
 pub use archive::{

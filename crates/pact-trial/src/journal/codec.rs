@@ -54,15 +54,7 @@ impl Journal {
             return Err(Rejected);
         }
         let mut r = Reader::new(&original);
-        let version = match r.array_in(7..=13)? {
-            7 => 1,
-            9 => 2,
-            11 => 3,
-            12 => 4,
-            13 => 5,
-            _ => return Err(Rejected),
-        };
-        r.require(version)?;
+        let version = read_layout(&mut r)?;
         let profile = Profile {
             card: r.bytes(8192)?.to_vec(),
             seed: Zeroizing::new(r.fixed()?),
@@ -121,6 +113,9 @@ impl Journal {
         if version >= 5 {
             self.device_keys = crate::rotation::DeviceKeys::decode(r.bytes(256)?)?;
         }
+        if version >= 6 {
+            self.read_events(r)?;
+        }
         Ok(())
     }
 
@@ -140,7 +135,9 @@ impl Journal {
         let continuity = !self.introductions.is_empty()
             || !self.circle.is_empty()
             || self.pins.iter().any(|p| !p.rotation.is_empty());
-        if !self.device_keys.is_empty() {
+        if self.has_events() {
+            (14, 6)
+        } else if !self.device_keys.is_empty() {
             (13, 5)
         } else if !self.remote.is_empty()
             || self
@@ -177,7 +174,11 @@ impl Journal {
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;
         w.array(size(self.pins.len())?)?;
-        let mut reserve = 0usize;
+        let mut reserve = if self.device_keys.is_empty() {
+            0usize
+        } else {
+            8
+        };
         for pin in &self.pins {
             reserve = reserve.saturating_add(pin.write(&mut w, version)?);
         }
@@ -218,7 +219,10 @@ impl Journal {
         }
         if version >= 5 {
             w.bytes(&self.device_keys.encode()?)?;
-            growth = growth.saturating_add(8);
+            growth = growth.saturating_add(self.device_keys.clock_growth()?);
+        }
+        if version >= 6 {
+            self.write_events(w)?;
         }
         Ok(growth)
     }
@@ -373,4 +377,18 @@ impl TrialHistory {
         }
         Ok(())
     }
+}
+
+fn read_layout(r: &mut Reader<'_>) -> Result<u64> {
+    let version = match r.array_in(7..=14)? {
+        7 => 1,
+        9 => 2,
+        11 => 3,
+        12 => 4,
+        13 => 5,
+        14 => 6,
+        _ => return Err(Rejected),
+    };
+    r.require(version)?;
+    Ok(version)
 }

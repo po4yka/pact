@@ -38,6 +38,7 @@ pub struct TrialDeviceLink {
 }
 
 pub(crate) struct Link {
+    pub(crate) log: crate::trust::Log,
     pub(crate) primary: DeviceId,
     pub(crate) secondary: DeviceId,
     pub(crate) event: Vec<u8>,
@@ -48,14 +49,14 @@ impl Link {
         self.primary == id || self.secondary == id
     }
 
-    fn active(&self, journal: &Journal) -> bool {
+    pub(crate) fn active(&self, journal: &Journal) -> bool {
         !journal
             .pins
             .iter()
             .any(|pin| pin.revoked && self.has(pin.device))
     }
 
-    fn display(&self, journal: &Journal) -> Result<TrialDeviceLink> {
+    pub(crate) fn display(&self, journal: &Journal) -> Result<TrialDeviceLink> {
         Ok(TrialDeviceLink {
             primary_name: journal.device(&self.primary)?.name.as_str().to_owned(),
             primary_id: fingerprint(self.primary.as_bytes()),
@@ -115,7 +116,7 @@ impl Journal {
         Card::read(&self.profile.as_ref().ok_or(Stale)?.card)
     }
 
-    fn device(&self, id: &DeviceId) -> Result<Card> {
+    pub(crate) fn device(&self, id: &DeviceId) -> Result<Card> {
         if let Some(pin) = self.pins.iter().find(|p| p.device == *id) {
             return Pairing::admission_peer(self.local_card()?, pin);
         }
@@ -142,6 +143,7 @@ impl Journal {
     pub(crate) fn save_link(&mut self, event: Vec<u8>, reopening: bool) -> Result<()> {
         let setup = Setup::verify(self, &event)?;
         let link = Link {
+            log: crate::trust::Log::default(),
             primary: setup.primary.device,
             secondary: setup.secondary.device,
             event,
