@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use super::{
+    Access, Contact, Entry, INVALID, Journal, MAX_BODY, MAX_EVENTS, Outcome, Pending, Result,
+    TrustChange,
+};
+use pact_codec::{Reader, Writer};
+use pact_types::{DeviceId, KeyBundleHash, RelationshipId, RequestId, TrustStateHash};
+use zeroize::{Zeroize, Zeroizing};
+
+fn writer() -> Writer {
+    Writer::with_cleanup(|bytes| bytes.zeroize())
+}
+
+impl Entry {
+    fn write(&self, w: &mut Writer) -> Result<()> {
+        match self {
+            Self::Pair(c) => {
+                w.array(6)?;
+                w.uint(1)?;
+                w.bytes(c.relationship.as_bytes())?;
+                w.bytes(c.device.as_bytes())?;
+                w.bytes(c.pin.as_bytes())?;
+                w.text(&c.label)?;
+                w.bytes(c.head.as_bytes())
+            }
+            Self::Change(c) => {
+                w.array(5)?;
+                w.uint(2)?;
+                w.bytes(c.relationship.as_bytes())?;
+                w.bytes(c.previous.as_bytes())?;
+                w.bytes(c.head.as_bytes())?;
+                w.uint(match c.access {
+                    Access::Active => 1,
+                    Access::Suspended => 2,
+                    Access::Revoked => 3,
+                })
+            }
+            Self::Begin(p) => {
+                w.array(7)?;
+                w.uint(3)?;
+                w.bytes(p.relationship.as_bytes())?;
+                w.bytes(p.head.as_bytes())?;
+                w.bytes(p.id.as_bytes())?;
+                w.uint(u64::from(p.incoming))?;
+                w.uint(p.deadline)?;
+                w.bytes(&p.request)
+            }
+            Self::Finish(id, result) => {
+                w.array(if matches!(result, Outcome::Answer { .. }) {
+                    4
+                } else {
+                    3
+                })?;
+                w.uint(4)?;
+                w.bytes(id.as_bytes())?;
+                match result {
+                    Outcome::Cancelled => w.uint(1),
+                    Outcome::Expired => w.uint(2),
+                    Outcome::Answer { approved, reply } => {
+                        w.uint(if *approved { 3 } else { 4 })?;
+                        w.bytes(reply)
+                    }
+                }
+            }
+        }
+    }
+
+    pub(crate) fn encoded(&self) -> Result<Zeroizing<Vec<u8>>> {
+        let mut w = writer();
+        self.write(&mut w)?;
+        Ok(Zeroizing::new(w.finish()))
+    }
+
+    fn read(r: &mut Reader<'_>) -> Result<Self> {
+        let count = r.array_in(3..=7)?;
+        match (r.uint()?, count) {
+            (1, 6) => Ok(Self::Pair(Contact {
+                relationship: RelationshipId::from_bytes(r.fixed()?),
+                device: DeviceId::from_bytes(r.fixed()?),
+                pin: KeyBundleHash::from_bytes(r.fixed()?),
+                label: Zeroizing::new(r.text(128)?.to_owned()),
+                head: TrustStateHash::from_bytes(r.fixed()?),
+            })),
+            (2, 5) => Ok(Self::Change(TrustChange {
+                relationship: RelationshipId::from_bytes(r.fixed()?),
+                previous: TrustStateHash::from_bytes(r.fixed()?),
+                head: TrustStateHash::from_bytes(r.fixed()?),
+                access: match r.uint()? {
+                    1 => Access::Active,
+                    2 => Access::Suspended,
+                    3 => Access::Revoked,
+                    _ => return Err(INVALID),
+                },
+            })),
+            (3, 7) => Ok(Self::Begin(Pending {
+                relationship: RelationshipId::from_bytes(r.fixed()?),
+                head: TrustStateHash::from_bytes(r.fixed()?),
+                id: RequestId::from_bytes(r.fixed()?),
+                incoming: match r.uint()? {
+                    0 => false,
+                    1 => true,
+                    _ => return Err(INVALID),
+                },
+                deadline: r.uint()?,
+                request: Zeroizing::new(r.bytes(MAX_BODY)?.to_vec()),
+            })),
+            (4, n) => {
+                let id = RequestId::from_bytes(r.fixed()?);
+                let outcome = match (n, r.uint()?) {
+                    (3, 1) => Outcome::Cancelled,
+                    (3, 2) => Outcome::Expired,
+                    (4, code @ (3 | 4)) => Outcome::Answer {
+                        approved: code == 3,
+                        reply: Zeroizing::new(r.bytes(MAX_BODY)?.to_vec()),
+                    },
+                    _ => return Err(INVALID),
+                };
+                Ok(Self::Finish(id, outcome))
+            }
+            _ => Err(INVALID),
+        }
+    }
+}
+
+impl Journal {
+    pub(crate) fn encode(&self) -> Result<Zeroizing<Vec<u8>>> {
+        let mut w = writer();
+        w.array(2)?;
+        w.uint(1)?;
+        w.array(u64::try_from(self.events.len()).map_err(|_| INVALID)?)?;
+        for event in &self.events {
+            event.write(&mut w)?;
+        }
+        Ok(Zeroizing::new(w.finish()))
+    }
+
+    pub(crate) fn decode(bytes: &[u8]) -> Result<Self> {
+        let mut r = Reader::new(bytes);
+        r.array(2)?;
+        r.require(1)?;
+        let count = r.array_in(0..=MAX_EVENTS)?;
+        let mut state = Self::default();
+        for _ in 0..count {
+            state.append(Entry::read(&mut r)?)?;
+        }
+        r.finish()?;
+        Ok(state)
+    }
+}

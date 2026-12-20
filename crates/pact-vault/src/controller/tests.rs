@@ -648,3 +648,5 @@ fn setup_rejects_an_unknown_staged_schema_before_it_opens_a_key() -> TestResult 
     assert!(!opened.lock().unwrap().contains(&SecretItem::VaultDekA));
     Ok(())
 }
+
+mod journal;

@@ -167,6 +167,7 @@ impl Bootstrap {
     }
 }
 
+pub(crate) mod journal;
 mod record;
 use record::Record;
 
@@ -224,18 +225,25 @@ impl Snapshot {
         let mut r = Reader::new(&manifest);
         r.map(3)?;
         r.require(0)?;
-        r.require(2)?;
+        let format = r.uint()?;
         r.require(1)?;
         r.array(3)?;
         let roots: [Id; 3] = [r.fixed()?, r.fixed()?, r.fixed()?];
         r.require(2)?;
-        r.array(5)?;
+        let count = match format {
+            2 => {
+                r.array(5)?;
+                5
+            }
+            3 => r.array_in(6..=journal::LAST_KIND)?,
+            _ => return Err(INVALID),
+        };
         let mut stmt = db
-            .prepare("SELECT id,sealed FROM records ORDER BY id LIMIT 6")
+            .prepare("SELECT id,sealed FROM records ORDER BY id LIMIT 21")
             .map_err(|_| STORAGE)?;
         let mut rows = stmt.query([]).map_err(|_| STORAGE)?;
         let mut records = Vec::with_capacity(5);
-        for _ in 0..5 {
+        for _ in 0..count {
             let row = rows.next().map_err(|_| STORAGE)?.ok_or(INVALID)?;
             let rec = Record::open(&mut r, &boot, dek, row)?;
             if records
@@ -254,6 +262,7 @@ impl Snapshot {
         snapshot.check_roots(roots)?;
         snapshot.label()?;
         snapshot.index()?;
+        snapshot.journal()?;
         Ok(snapshot)
     }
 
@@ -365,14 +374,14 @@ impl Snapshot {
         let mut m = Writer::default();
         m.map(3)?;
         m.uint(0)?;
-        m.uint(2)?;
+        m.uint(if self.records.len() == 5 { 2 } else { 3 })?;
         m.uint(1)?;
         m.array(3)?;
         for kind in 1..=3 {
             m.bytes(&self.record(kind)?.id)?;
         }
         m.uint(2)?;
-        m.array(5)?;
+        m.array(self.record_count()?)?;
         for rec in &self.records {
             let (nonce, sealed) = seal(
                 dek,

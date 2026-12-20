@@ -96,7 +96,7 @@ impl Record {
         let kind = r.uint()?;
         r.require(4)?;
         let version = r.uint()?;
-        if !(1..=5).contains(&kind) || version == 0 {
+        if !(1..=super::journal::LAST_KIND).contains(&kind) || version == 0 {
             return Err(INVALID);
         }
         r.require(5)?;

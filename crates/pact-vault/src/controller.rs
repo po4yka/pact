@@ -57,6 +57,7 @@ mod action;
 mod anchor;
 #[cfg(feature = "test-exchange")]
 mod command;
+mod journal;
 mod recipient;
 use action::Action;
 
