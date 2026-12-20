@@ -40,8 +40,7 @@ class VaultMigrationTest {
         val files = VaultFileAccess({ directory.prepare().absolutePath }, directory::protectFiles)
         val slots = MigrationSlots()
         suspend fun session(block: suspend VaultSession.() -> Unit) {
-            val vault =
-                rustVaultSession(dispatcher, files, slots, { readVaultBootTime(host) }, {})
+            val vault = rustVaultSession(dispatcher, files, slots, { readVaultBootTime(host) }, {})
             try {
                 vault.block()
             } finally {
