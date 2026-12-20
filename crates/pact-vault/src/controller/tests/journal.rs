@@ -62,6 +62,24 @@ fn version(dir: &Directory) -> Result<Vec<u8>, rusqlite::Error> {
     )
 }
 
+fn check_before_first_write(core: &super::Vault, dir: &Directory, explicit: bool) -> TestResult {
+    let old = version(dir)?;
+    assert!(core.read_journal()?.is_none());
+    assert_eq!(version(dir)?, old);
+    if explicit {
+        assert!(
+            core.migrate_journal()?
+                .journal
+                .is_some_and(|rows| rows.is_empty())
+        );
+        let migrated = version(dir)?;
+        assert_ne!(old, migrated);
+        core.migrate_journal()?;
+        assert_eq!(version(dir)?, migrated);
+    }
+    Ok(())
+}
+
 #[test]
 fn migration_is_explicit_or_on_first_write_and_survives_key_rotation() -> TestResult {
     for explicit in [true, false] {
@@ -69,16 +87,7 @@ fn migration_is_explicit_or_on_first_write_and_survives_key_rotation() -> TestRe
         let core = vault(&dir.0, "")?;
         core.create()?;
         core.set_label("local name")?;
-        let old = version(&dir)?;
-        assert!(core.read_journal()?.is_none());
-        assert_eq!(version(&dir)?, old);
-        if explicit {
-            assert!(core.migrate_journal()?.entries().is_empty());
-            let migrated = version(&dir)?;
-            assert_ne!(old, migrated);
-            core.migrate_journal()?;
-            assert_eq!(version(&dir)?, migrated);
-        }
+        check_before_first_write(&core, &dir, explicit)?;
         core.record(pair(), 1)?;
         core.record(change(1, 2, Access::Suspended), 2)?;
         core.rotate()?;
@@ -145,5 +154,110 @@ fn committed_response_recovers_after_restart_without_another_write() -> TestResu
         Err(ErrorCategory::StaleState)
     ));
     assert_eq!(version(&dir)?, committed);
+    Ok(())
+}
+
+pub(super) fn write_in_child(core: &super::Vault, action: &str) -> TestResult {
+    match action {
+        "migrate" => {
+            core.migrate_journal()?;
+        }
+        "answer" => {
+            core.record(answer(true), 11)?;
+        }
+        _ => return Err("unexpected journal action".into()),
+    }
+    Ok(())
+}
+
+fn interrupt(dir: &Directory, action: &str, committed: bool) -> TestResult {
+    let (fault, code) = if committed {
+        ("before-anchor", 75)
+    } else {
+        ("mid-transaction", 74)
+    };
+    let status = super::Command::new(std::env::current_exe()?)
+        .args(["--exact", "controller::tests::child_process"])
+        .env("PACT_TEST_VAULT_DIR", &dir.0)
+        .env("PACT_TEST_VAULT_FAULT", fault)
+        .env("PACT_TEST_JOURNAL_ACTION", action)
+        .status()?;
+    assert_eq!(status.code(), Some(code));
+    assert!(dir.0.join("test-anchor-b").try_exists()?);
+    assert!(!dir.0.join("test-anchor-a").try_exists()?);
+    Ok(())
+}
+
+#[test]
+fn death_during_migration_never_replaces_the_vault_or_migrates_twice() -> TestResult {
+    let _exclusive = super::SPAWN
+        .write()
+        .unwrap_or_else(super::PoisonError::into_inner);
+    for committed in [false, true] {
+        let dir = Directory::unshared()?;
+        let core = vault(&dir.0, "")?;
+        core.create()?;
+        core.set_label("saved")?;
+        let key = std::fs::read(dir.0.join("test-key-a"))?;
+        let old = version(&dir)?;
+        core.lock()?;
+        interrupt(&dir, "migrate", committed)?;
+        let restart = vault(&dir.0, "")?;
+        let status = restart.unlock()?;
+        assert_eq!(status.journal.is_some(), committed);
+        assert_eq!(status.label, "saved");
+        assert_eq!(std::fs::read(dir.0.join("test-key-a"))?, key);
+        assert_eq!(version(&dir)? != old, committed);
+        restart.migrate_journal()?;
+        assert_eq!(version(&dir)?, 3_u64.to_be_bytes());
+        assert!(
+            restart
+                .read_journal()?
+                .ok_or("migration lost")?
+                .entries()
+                .is_empty()
+        );
+        restart.verify_seed()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn death_during_reply_releases_only_a_committed_result_after_anchor_recovery() -> TestResult {
+    let _exclusive = super::SPAWN
+        .write()
+        .unwrap_or_else(super::PoisonError::into_inner);
+    for committed in [false, true] {
+        let dir = Directory::unshared()?;
+        let core = vault(&dir.0, "")?;
+        core.create()?;
+        core.set_label("saved")?;
+        core.record(pair(), 1)?;
+        core.record(begin(true), 10)?;
+        core.lock()?;
+        interrupt(&dir, "answer", committed)?;
+        let restart = vault(&dir.0, "")?;
+        restart.unlock()?;
+        let recovered = restart.read_journal()?.ok_or("lost journal")?;
+        let phase = recovered.operations().next().ok_or("lost operation")?.phase;
+        if committed {
+            assert_eq!(phase, Phase::Approved);
+            assert_eq!(recovered.outgoing(id(), 12)?, vec![42; 16_384]);
+        } else {
+            assert_eq!(phase, Phase::AwaitingReview);
+            assert!(recovered.outgoing(id(), 12).is_err());
+        }
+        restart.record(answer(true), 12)?;
+        assert_eq!(version(&dir)?, 5_u64.to_be_bytes());
+        assert!(matches!(
+            restart.record(answer(false), 13),
+            Err(ErrorCategory::StaleState)
+        ));
+        let final_state = vault(&dir.0, "")?;
+        final_state.unlock()?;
+        let journal = final_state.read_journal()?.ok_or("lost result")?;
+        assert_eq!(journal.entries().len(), 3);
+        assert_eq!(journal.outgoing(id(), 14)?, vec![42; 16_384]);
+    }
     Ok(())
 }

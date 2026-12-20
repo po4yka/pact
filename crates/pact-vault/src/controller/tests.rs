@@ -295,7 +295,10 @@ fn child_process() -> TestResult {
     };
     let fault = std::env::var("PACT_TEST_VAULT_FAULT")?;
     let core = vault(Path::new(&dir), &fault)?;
-    if fault == "setup" {
+    if let Some(action) = std::env::var_os("PACT_TEST_JOURNAL_ACTION") {
+        core.unlock()?;
+        journal::write_in_child(&core, action.to_str().ok_or("invalid action")?)?;
+    } else if fault == "setup" {
         core.create()?;
     } else if fault == "uncommitted-wal" {
         core.unlock()?;
