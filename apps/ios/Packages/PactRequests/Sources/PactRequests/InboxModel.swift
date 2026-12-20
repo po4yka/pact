@@ -179,6 +179,8 @@ public final class InboxModel {
     /// open, else a new review of the kept request.
     public func openIncoming() async {
         message = nil
+        guard route == .inbox else { return }
+        expireIncomingIfNeeded(at: .now)
         guard let incoming else { return }
         if incomingOpen {
             openReview(incoming)
@@ -245,13 +247,7 @@ public final class InboxModel {
         case .review:
             if case .authorizing = flow?.state { return }
             if flow?.state == .committing { return }
-            if flow?.state == .failed(.expired) {
-                Self.erase(&incomingCapsule)
-                incomingOpen = false
-                incoming = nil
-                journalChanged = true
-                message = .expired
-            }
+            if flow?.state == .failed(.expired) { discardExpiredRequest() }
             closeReview()
         case .result:
             outcome = nil
@@ -385,6 +381,20 @@ public final class InboxModel {
 }
 
 extension InboxModel {
+    /// An inbox timer cannot interrupt a review, a prompt or a commit.
+    func expireIncomingIfNeeded(at now: Date) {
+        guard route == .inbox, let incoming, incoming.expiresAt <= now else { return }
+        discardExpiredRequest()
+    }
+
+    private func discardExpiredRequest() {
+        Self.erase(&incomingCapsule)
+        incomingOpen = false
+        incoming = nil
+        journalChanged = true
+        message = .expired
+    }
+
     /// A delayed action of the old screen cannot use a later selection of the same engine.
     func retire() {
         retired = true

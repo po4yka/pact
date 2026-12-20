@@ -250,6 +250,42 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(!model.answer)
     }
 
+    @Test func theInboxDropsAnExpiredRequestOnlyAfterLeavingItsReview() async throws {
+        let model = await ready()
+        await model.paste("pact1:AQID")
+        let deadline = try #require(model.incoming?.expiresAt)
+        model.expireIncomingIfNeeded(at: deadline)
+        #expect(model.incoming != nil)
+        model.back()
+        model.expireIncomingIfNeeded(at: deadline.addingTimeInterval(-1))
+        #expect(model.incoming != nil)
+        model.expireIncomingIfNeeded(at: deadline)
+        #expect(model.incoming == nil)
+        #expect(model.message == .expired)
+        #expect(model.journalChanged)
+        #expect(session.calls == ["review 1,2,3"])
+        await model.sendContactCheck()
+        #expect(model.route == .send(.request))
+    }
+
+    @Test func anExpiredRestoredRequestCannotOpenBeforeTheTimerRuns() async {
+        let model = model
+        let selection = ResumedContact(
+            contact: SavedContact(id: Data([1]), name: "A", fingerprint: "A"),
+            pending: false,
+            outgoing: nil,
+            review: makeReview(expiresAt: .distantPast),
+            reply: nil
+        )
+        model.restore(selection, records: [])
+        await model.openIncoming()
+        #expect(model.route == .inbox)
+        #expect(model.message == .expired)
+        #expect(model.incoming == nil)
+        #expect(model.flow == nil)
+        #expect(session.calls.isEmpty)
+    }
+
     @Test func aSignedAnswerStaysForTheSendUntilTheNextReview() async {
         let model = await ready()
         await model.paste("pact1:AQID")
