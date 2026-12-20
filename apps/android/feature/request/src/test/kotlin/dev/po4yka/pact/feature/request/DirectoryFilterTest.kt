@@ -14,10 +14,30 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class DirectoryFilterTest {
     @Test
+    fun aliasUsesUtf8BytesAndCanBeClearedAfterARejection() {
+        val editor = AliasEditor("Дача")
+        editor.edit("Я".repeat(32))
+        assertTrue(!editor.invalid)
+        editor.edit("Я".repeat(33))
+        assertTrue(editor.invalid)
+        editor.rejected = true
+        editor.edit("  ")
+        assertEquals(null, editor.alias)
+        assertTrue(!editor.invalid)
+    }
+
+    @Test
     fun filterCombinesLocalAliasOrFingerprintWithEffectiveAccess() {
         val first = SavedContact(byteArrayOf(1), "Phone", "ABCD", localAlias = "Дача")
         val remote = SavedContact(byteArrayOf(2), "Phone", "EF01", remote = "Signal")
-        val paused = SavedContact(byteArrayOf(3), "Phone", "EF02", remote = "Signal", access = ContactAccess.Paused)
+        val paused =
+            SavedContact(
+                byteArrayOf(3),
+                "Phone",
+                "EF02",
+                remote = "Signal",
+                access = ContactAccess.Paused,
+            )
         val devices = listOf(first, remote, paused)
         val filter = DirectoryFilter()
         filter.query = " даЧА "

@@ -34,7 +34,9 @@ private const val MAX_VERSION_LENGTH = 32
 private fun String.number(): String =
     takeIf { length in 1..MAX_VERSION_LENGTH && all { it in '0'..'9' || it == '.' } } ?: "?"
 
-/** Export only public build metadata. This function has no access to the session or device checks. */
+/**
+ * Export only public build metadata. This function has no access to the session or device checks.
+ */
 internal fun buildReport(info: CoreInfo, trial: Boolean, version: String, build: Long): String =
     buildList {
         add("Pact Android ${version.number()} ($build)")
@@ -45,18 +47,21 @@ internal fun buildReport(info: CoreInfo, trial: Boolean, version: String, build:
         info.profiles.forEach { profile ->
             val name = profile.id.value
             if (name in knownProfiles) {
-                val status = when (profile.status) {
-                    ProfileStatus.CANDIDATE -> "candidate"
-                    ProfileStatus.IMPLEMENTED_CANDIDATE -> "implemented candidate"
-                }
+                val status =
+                    when (profile.status) {
+                        ProfileStatus.CANDIDATE -> "candidate"
+                        ProfileStatus.IMPLEMENTED_CANDIDATE -> "implemented candidate"
+                    }
                 add("$name: $status")
             }
         }
-    }.joinToString("\n")
+    }
+    .joinToString("\n")
 
 private fun share(context: Context, report: String): Boolean =
     try {
-        val intent = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, report)
+        val intent =
+            Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, report)
         context.startActivity(Intent.createChooser(intent, null))
         true
     } catch (_: ActivityNotFoundException) {
@@ -74,43 +79,64 @@ fun BuildDiagnostics(trial: Boolean, deviceChecks: @Composable () -> Unit) {
     val state by model.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val info = (state as? AboutUiState.Loaded)?.info
-    val report = remember(info, trial, context) {
-        info?.let {
-            val app = context.packageManager.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
-            buildReport(it, trial, app.versionName.orEmpty(), app.longVersionCode)
+    val report =
+        remember(info, trial, context) {
+            info?.let {
+                val app =
+                    context.packageManager.getPackageInfo(
+                        context.packageName,
+                        PackageManager.PackageInfoFlags.of(0),
+                    )
+                buildReport(it, trial, app.versionName.orEmpty(), app.longVersionCode)
+            }
         }
-    }
     var failed by remember(report) { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = { open = false },
         title = { Text(stringResource(R.string.diagnostics)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 Text(stringResource(R.string.diagnostics_policy))
                 Text(stringResource(R.string.diagnostics_format))
                 deviceChecks()
-                Text(stringResource(R.string.diagnostics_report), style = MaterialTheme.typography.titleMedium)
-                when {
-                    report != null -> {
-                        Text(report)
-                        Text(stringResource(R.string.diagnostics_privacy))
-                    }
-                    state is AboutUiState.Failed -> {
-                        Text(stringResource(R.string.diagnostics_unavailable))
-                        TextButton(onClick = model::retry) { Text(stringResource(R.string.about_retry)) }
-                    }
-                    else -> Text(stringResource(R.string.about_loading))
-                }
+                ReportPreview(report, state is AboutUiState.Failed, model::retry)
                 if (failed) Text(stringResource(R.string.diagnostics_share_failed))
             }
         },
         confirmButton = {
-            if (report != null) TextButton(onClick = { failed = !share(context, report) }) {
-                Text(stringResource(R.string.diagnostics_share))
-            }
+            if (report != null)
+                TextButton(onClick = { failed = !share(context, report) }) {
+                    Text(stringResource(R.string.diagnostics_share))
+                }
         },
         dismissButton = {
-            TextButton(onClick = { open = false }) { Text(stringResource(R.string.diagnostics_close)) }
+            TextButton(onClick = { open = false }) {
+                Text(stringResource(R.string.diagnostics_close))
+            }
         },
     )
+}
+
+@Composable
+private fun ReportPreview(report: String?, unavailable: Boolean, retry: () -> Unit) {
+    Text(
+        stringResource(R.string.diagnostics_report),
+        style = MaterialTheme.typography.titleMedium,
+    )
+    when {
+        report != null -> {
+            Text(report)
+            Text(stringResource(R.string.diagnostics_privacy))
+        }
+        unavailable -> {
+            Text(stringResource(R.string.diagnostics_unavailable))
+            TextButton(onClick = retry) {
+                Text(stringResource(R.string.about_retry))
+            }
+        }
+        else -> Text(stringResource(R.string.about_loading))
+    }
 }

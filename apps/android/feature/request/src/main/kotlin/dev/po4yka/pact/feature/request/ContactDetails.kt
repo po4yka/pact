@@ -29,11 +29,12 @@ import dev.po4yka.pact.core.ffi.SavedContact
 private const val ALIAS_BYTES = 64
 
 internal val SavedContact.effectiveAccess: ContactAccess
-    get() = when {
-        access == ContactAccess.Paused -> ContactAccess.Paused
-        remote != null -> ContactAccess.Checks
-        else -> access
-    }
+    get() =
+        when {
+            access == ContactAccess.Paused -> ContactAccess.Paused
+            remote != null -> ContactAccess.Checks
+            else -> access
+        }
 
 internal class DirectoryFilter {
     var query by mutableStateOf("")
@@ -44,7 +45,8 @@ internal class DirectoryFilter {
         val search = query.trim()
         return devices.filter {
             (access == null || it.effectiveAccess == access) &&
-                (it.deviceId.contains(search, true) || it.name.contains(search, true) ||
+                (it.deviceId.contains(search, true) ||
+                    it.name.contains(search, true) ||
                     it.localAlias?.contains(search, true) == true)
         }
     }
@@ -56,11 +58,12 @@ internal class DirectoryFilter {
     }
 }
 
-private fun ContactAccess.filterLabel(): Int = when (this) {
-    ContactAccess.Ordinary -> R.string.directory_ordinary
-    ContactAccess.Checks -> R.string.directory_checks
-    ContactAccess.Paused -> R.string.directory_paused
-}
+private fun ContactAccess.filterLabel(): Int =
+    when (this) {
+        ContactAccess.Ordinary -> R.string.directory_ordinary
+        ContactAccess.Checks -> R.string.directory_checks
+        ContactAccess.Paused -> R.string.directory_paused
+    }
 
 @Composable
 internal fun SearchDevices(filter: DirectoryFilter, empty: Boolean) {
@@ -70,7 +73,11 @@ internal fun SearchDevices(filter: DirectoryFilter, empty: Boolean) {
             ContactAccess.entries.forEach { access ->
                 val label = stringResource(access.filterLabel())
                 TextButton({ filter.access = if (filter.access == access) null else access }) {
-                    Text(if (filter.access == access) stringResource(R.string.directory_applied, label) else label)
+                    Text(
+                        if (filter.access == access)
+                            stringResource(R.string.directory_applied, label)
+                        else label,
+                    )
                 }
             }
             if (empty) Text(stringResource(R.string.directory_empty))
@@ -88,47 +95,80 @@ internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: Saved
     TextButton(
         { showing = true },
         Modifier.sensitiveData().semantics { contentDescription = "$title · ${contact.label}" },
-    ) { Text(title) }
+    ) {
+        Text(title)
+    }
     if (!showing) return
-    var value by remember { mutableStateOf(contact.localAlias.orEmpty()) }
-    var rejected by remember { mutableStateOf(false) }
-    var saving by remember { mutableStateOf(false) }
-    val alias = value.trim().ifEmpty { null }
-    val invalid = rejected || (alias?.toByteArray()?.size ?: 0) > ALIAS_BYTES
-    fun close() { if (!saving) showing = false }
+    val editor = remember(contact) { AliasEditor(contact.localAlias) }
+    val alias = editor.alias
+    fun close() {
+        if (!editor.saving) showing = false
+    }
     AlertDialog(
         onDismissRequest = ::close,
         title = { Text(title) },
         text = {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(stringResource(R.string.device_reported))
-                Text(contact.name, Modifier.sensitiveData())
-                Text(stringResource(R.string.device_fingerprint))
-                Text(contact.deviceId, Modifier.sensitiveData(), style = tabular())
-                Text(stringResource(contact.effectiveAccess.filterLabel()))
-                TextButton(onClick = {
-                    model.withSelection(book) { model.journal(contact) }
-                }, enabled = !saving) { Text(stringResource(R.string.directory_history)) }
-                Field(R.string.alias_name, value, !saving, hint = R.string.alias_hint,
-                    error = R.string.alias_invalid.takeIf { invalid }) {
-                    value = it
-                    rejected = false
-                }
+            ContactProfile(contact, editor) {
+                model.withSelection(book) { model.journal(contact) }
             }
         },
         confirmButton = {
             ProtectWindow()
-            TextButton(onClick = {
-                model.saveAlias(book, contact, alias, { saving = it }) { rejected = true }
-            }, enabled = !saving && !invalid && alias != contact.localAlias) {
-                Text(stringResource(if (alias == null && contact.localAlias != null) R.string.alias_clear else R.string.alias_save))
+            TextButton(
+                onClick = {
+                    model.saveAlias(book, contact, alias, { editor.saving = it }) { editor.rejected = true }
+                },
+                enabled = !editor.saving && !editor.invalid && alias != contact.localAlias,
+            ) {
+                val label = if (alias == null && contact.localAlias != null) R.string.alias_clear else R.string.alias_save
+                Text(stringResource(label))
             }
         },
-        dismissButton = { TextButton(::close, enabled = !saving) { Text(stringResource(R.string.confirm_cancel)) } },
+        dismissButton = {
+            TextButton(::close, enabled = !editor.saving) { Text(stringResource(R.string.confirm_cancel)) }
+        },
     )
+}
+
+internal class AliasEditor(initial: String?) {
+    var value by mutableStateOf(initial.orEmpty())
+        private set
+    var rejected by mutableStateOf(false)
+    var saving by mutableStateOf(false)
+    val alias: String?
+        get() = value.trim().ifEmpty { null }
+    val invalid: Boolean
+        get() = rejected || (alias?.toByteArray()?.size ?: 0) > ALIAS_BYTES
+
+    fun edit(text: String) {
+        value = text
+        rejected = false
+    }
+}
+
+@Composable
+private fun ContactProfile(contact: SavedContact, editor: AliasEditor, history: () -> Unit) {
+    Column(
+        Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(stringResource(R.string.device_reported))
+        Text(contact.name, Modifier.sensitiveData())
+        Text(stringResource(R.string.device_fingerprint))
+        Text(contact.deviceId, Modifier.sensitiveData(), style = tabular())
+        Text(stringResource(contact.effectiveAccess.filterLabel()))
+        TextButton(onClick = history, enabled = !editor.saving) {
+            Text(stringResource(R.string.directory_history))
+        }
+        Field(
+            R.string.alias_name,
+            editor.value,
+            !editor.saving,
+            hint = R.string.alias_hint,
+            error = R.string.alias_invalid.takeIf { editor.invalid },
+            change = editor::edit,
+        )
+    }
 }
 
 internal fun InboxModel.saveAlias(

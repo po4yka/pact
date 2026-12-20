@@ -138,7 +138,7 @@
     <string name="journal_remove_warning">Permanently delete packet contents for all closed operations, including recent ones? Active deliveries remain available. Records and decisions remain. Cleanup does not free event slots.</string>
     <string name="journal_cleaned">Cleanup complete. Check available capacity.</string>
     <string name="journal_removed">Packet contents removed.</string>
-    <string name="journal_remove">Delete old packet contents</string>
+    <string name="journal_remove">Delete packet contents</string>
     <string name="journal_cancel">Cancel</string>
     <string name="journal_empty">No contacts in the local journal.</string>
     <string name="journal_contact">%1$d. %2$s · %3$s</string>

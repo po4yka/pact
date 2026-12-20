@@ -4,7 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -121,7 +121,11 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
     }
 }
 
-private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook, filter: DirectoryFilter?) {
+private fun LazyListScope.savedDevices(
+    model: InboxModel,
+    book: ContactBook,
+    filter: DirectoryFilter?,
+) {
     if (book.devices.isNotEmpty()) {
         item { SectionTitle(stringResource(R.string.book_devices)) }
         val visible = filter?.matching(book.devices) ?: book.devices
@@ -158,7 +162,7 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook, fil
                 ) {
                     DeviceTrust(device)
                 }
-                Row {
+                FlowRow {
                     if (filter != null) key(book, device) { ContactDetails(model, book, device) }
                     ConfirmAction(
                         R.string.book_revoke,
@@ -176,7 +180,9 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook, fil
 @Composable
 internal fun DeviceTrust(device: SavedContact) {
     Column {
-        device.localAlias?.let { Text(stringResource(R.string.alias_label, it), Modifier.sensitiveData()) }
+        device.localAlias?.let {
+            Text(stringResource(R.string.alias_label, it), Modifier.sensitiveData())
+        }
         Text(device.name, Modifier.sensitiveData())
         device.introduced?.let { introduced ->
             val origin = if (introduced) R.string.contact_introduced else R.string.contact_person
@@ -294,7 +300,8 @@ internal fun HistoryScreen(
     modifier: Modifier = Modifier,
     contact: SavedContact? = null,
 ) {
-    val displayed = if (contact == null) records else records.filter { it.deviceId == contact.deviceId }
+    val displayed =
+        if (contact == null) records else records.filter { it.deviceId == contact.deviceId }
     RequestScaffold(stringResource(R.string.book_history), model::back, modifier) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             if (contact != null) item { Paragraph(contact.label) }
