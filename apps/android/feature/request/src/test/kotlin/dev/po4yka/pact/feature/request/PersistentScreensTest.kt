@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -97,7 +99,10 @@ class PersistentScreensTest {
         }
         compose.onNodeWithText("Payee").performTextInput("Dana")
         compose.onNodeWithText("Account").performTextInput("GE 29")
-        compose.onNodeWithText("Review details").performScrollTo().performClick()
+        compose
+            .onNodeWithText("Review details")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Account").assertIsFocused()
         compose.onNodeWithText("Enter 1 to 34", substring = true).assertIsDisplayed()
         compose.onNodeWithText("Dana").assertExists()
