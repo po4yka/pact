@@ -1585,7 +1585,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_device_rotation() and 0xFFFF) != 9304) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() and 0xFFFF) != 17701) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() and 0xFFFF) != 22368) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_trust() and 0xFFFF) != 48757) {
@@ -3000,6 +3000,8 @@ public interface TrialExchangeInterface {
      *
      * # Errors
      * Fails without a paired contact or if the store cannot commit.
+     * A planned change also requires completed incoming key exchanges and
+     * space in each contact's route history.
      */
     fun `startDeviceRotation`(`emergency`: kotlin.Boolean): TrialDeviceRotation
 
@@ -4420,6 +4422,8 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
      *
      * # Errors
      * Fails without a paired contact or if the store cannot commit.
+     * A planned change also requires completed incoming key exchanges and
+     * space in each contact's route history.
      */
     @Throws(TrialException::class)override fun `startDeviceRotation`(`emergency`: kotlin.Boolean): TrialDeviceRotation {
             return FfiConverterTypeTrialDeviceRotation.lift(
@@ -5686,7 +5690,7 @@ data class TrialDeviceLink (
     val `secondaryId`: kotlin.String
     ,
     /**
-     * The exact public admission event, for redelivery to a paired device.
+     * Original bytes during inspection or for a linked endpoint. Empty for other readers.
      */
     val `event`: kotlin.ByteArray
 
@@ -6813,7 +6817,12 @@ data class TrialResume (
     val `contact`: TrialContact
     ,
     /**
-     * The original bytes of a pending outbound request.
+     * An outbound request still needs a reply, even if its route has retired.
+     */
+    val `pending`: kotlin.Boolean
+    ,
+    /**
+     * The original request bytes, only while the sender can transfer them.
      */
     val `outgoing`: kotlin.ByteArray?
     ,
@@ -6843,6 +6852,7 @@ public object FfiConverterTypeTrialResume: FfiConverterRustBuffer<TrialResume> {
     override fun read(buf: ByteBuffer): TrialResume {
         return TrialResume(
             FfiConverterTypeTrialContact.read(buf),
+            FfiConverterBoolean.read(buf),
             FfiConverterOptionalByteArray.read(buf),
             FfiConverterOptionalTypeTrialReview.read(buf),
             FfiConverterOptionalByteArray.read(buf),
@@ -6851,6 +6861,7 @@ public object FfiConverterTypeTrialResume: FfiConverterRustBuffer<TrialResume> {
 
     override fun allocationSize(value: TrialResume) = (
             FfiConverterTypeTrialContact.allocationSize(value.`contact`) +
+            FfiConverterBoolean.allocationSize(value.`pending`) +
             FfiConverterOptionalByteArray.allocationSize(value.`outgoing`) +
             FfiConverterOptionalTypeTrialReview.allocationSize(value.`review`) +
             FfiConverterOptionalByteArray.allocationSize(value.`reply`)
@@ -6858,6 +6869,7 @@ public object FfiConverterTypeTrialResume: FfiConverterRustBuffer<TrialResume> {
 
     override fun write(value: TrialResume, buf: ByteBuffer) {
             FfiConverterTypeTrialContact.write(value.`contact`, buf)
+            FfiConverterBoolean.write(value.`pending`, buf)
             FfiConverterOptionalByteArray.write(value.`outgoing`, buf)
             FfiConverterOptionalTypeTrialReview.write(value.`review`, buf)
             FfiConverterOptionalByteArray.write(value.`reply`, buf)
@@ -7107,7 +7119,7 @@ data class TrialTrustEvent (
     val `permission`: kotlin.String
     ,
     /**
-     * Original evidence. Transfer only to a contact who knows both devices.
+     * Original evidence for inspection or authorized delivery. Empty for other readers.
      */
     val `packet`: kotlin.ByteArray
 
@@ -7177,6 +7189,11 @@ data class TrialTrustHistory (
     val `canManage`: kotlin.Boolean
     ,
     /**
+     * A managing primary can only revoke a blocked device or use its last slot to revoke.
+     */
+    val `revocationOnly`: kotlin.Boolean
+    ,
+    /**
      * True if the local phone is subject to the restrictions of this policy.
      */
     val `localSecondary`: kotlin.Boolean
@@ -7187,7 +7204,7 @@ data class TrialTrustHistory (
     val `status`: kotlin.String
     ,
     /**
-     * Highest contiguous accepted version. Never advances across a gap.
+     * Highest contiguous version after this action. During inspection this is a preview.
      */
     val `version`: kotlin.ULong
     ,
@@ -7217,6 +7234,7 @@ public object FfiConverterTypeTrialTrustHistory: FfiConverterRustBuffer<TrialTru
             FfiConverterString.read(buf),
             FfiConverterBoolean.read(buf),
             FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
             FfiConverterString.read(buf),
             FfiConverterULong.read(buf),
             FfiConverterSequenceTypeTrialTrustEvent.read(buf),
@@ -7229,6 +7247,7 @@ public object FfiConverterTypeTrialTrustHistory: FfiConverterRustBuffer<TrialTru
             FfiConverterString.allocationSize(value.`secondaryId`) +
             FfiConverterString.allocationSize(value.`secondaryName`) +
             FfiConverterBoolean.allocationSize(value.`canManage`) +
+            FfiConverterBoolean.allocationSize(value.`revocationOnly`) +
             FfiConverterBoolean.allocationSize(value.`localSecondary`) +
             FfiConverterString.allocationSize(value.`status`) +
             FfiConverterULong.allocationSize(value.`version`) +
@@ -7241,6 +7260,7 @@ public object FfiConverterTypeTrialTrustHistory: FfiConverterRustBuffer<TrialTru
             FfiConverterString.write(value.`secondaryId`, buf)
             FfiConverterString.write(value.`secondaryName`, buf)
             FfiConverterBoolean.write(value.`canManage`, buf)
+            FfiConverterBoolean.write(value.`revocationOnly`, buf)
             FfiConverterBoolean.write(value.`localSecondary`, buf)
             FfiConverterString.write(value.`status`, buf)
             FfiConverterULong.write(value.`version`, buf)

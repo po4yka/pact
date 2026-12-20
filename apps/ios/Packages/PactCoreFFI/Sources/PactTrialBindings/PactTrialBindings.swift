@@ -1365,6 +1365,8 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      *
      * # Errors
      * Fails without a paired contact or if the store cannot commit.
+     * A planned change also requires completed incoming key exchanges and
+     * space in each contact's route history.
      */
     func startDeviceRotation(emergency: Bool) throws  -> TrialDeviceRotation
 
@@ -2468,6 +2470,8 @@ open func deviceRotation()throws  -> TrialDeviceRotation  {
      *
      * # Errors
      * Fails without a paired contact or if the store cannot commit.
+     * A planned change also requires completed incoming key exchanges and
+     * space in each contact's route history.
      */
 open func startDeviceRotation(emergency: Bool)throws  -> TrialDeviceRotation  {
     return try  FfiConverterTypeTrialDeviceRotation_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
@@ -3523,7 +3527,7 @@ public struct TrialDeviceLink: Equatable, Hashable {
      */
     public let secondaryId: String
     /**
-     * The exact public admission event, for redelivery to a paired device.
+     * Original bytes during inspection or for a linked endpoint. Empty for other readers.
      */
     public let event: Data
 
@@ -3543,7 +3547,7 @@ public struct TrialDeviceLink: Equatable, Hashable {
          * The fingerprint of the new device.
          */secondaryId: String,
         /**
-         * The exact public admission event, for redelivery to a paired device.
+         * Original bytes during inspection or for a linked endpoint. Empty for other readers.
          */event: Data) {
         self.primaryName = primaryName
         self.primaryId = primaryId
@@ -5132,7 +5136,11 @@ public struct TrialResume: Equatable, Hashable {
      */
     public let contact: TrialContact
     /**
-     * The original bytes of a pending outbound request.
+     * An outbound request still needs a reply, even if its route has retired.
+     */
+    public let pending: Bool
+    /**
+     * The original request bytes, only while the sender can transfer them.
      */
     public let outgoing: Data?
     /**
@@ -5151,7 +5159,10 @@ public struct TrialResume: Equatable, Hashable {
          * The selected contact.
          */contact: TrialContact,
         /**
-         * The original bytes of a pending outbound request.
+         * An outbound request still needs a reply, even if its route has retired.
+         */pending: Bool,
+        /**
+         * The original request bytes, only while the sender can transfer them.
          */outgoing: Data?,
         /**
          * A fresh review token for a request that still needs a decision.
@@ -5160,6 +5171,7 @@ public struct TrialResume: Equatable, Hashable {
          * The exact committed bytes of a response.
          */reply: Data?) {
         self.contact = contact
+        self.pending = pending
         self.outgoing = outgoing
         self.review = review
         self.reply = reply
@@ -5182,6 +5194,7 @@ public struct FfiConverterTypeTrialResume: FfiConverterRustBuffer {
         return
             try TrialResume(
                 contact: FfiConverterTypeTrialContact.read(from: &buf),
+                pending: FfiConverterBool.read(from: &buf),
                 outgoing: FfiConverterOptionData.read(from: &buf),
                 review: FfiConverterOptionTypeTrialReview.read(from: &buf),
                 reply: FfiConverterOptionData.read(from: &buf)
@@ -5190,6 +5203,7 @@ public struct FfiConverterTypeTrialResume: FfiConverterRustBuffer {
 
     public static func write(_ value: TrialResume, into buf: inout [UInt8]) {
         FfiConverterTypeTrialContact.write(value.contact, into: &buf)
+        FfiConverterBool.write(value.pending, into: &buf)
         FfiConverterOptionData.write(value.outgoing, into: &buf)
         FfiConverterOptionTypeTrialReview.write(value.review, into: &buf)
         FfiConverterOptionData.write(value.reply, into: &buf)
@@ -5539,7 +5553,7 @@ public struct TrialTrustEvent: Equatable, Hashable {
      */
     public let permission: String
     /**
-     * Original evidence. Transfer only to a contact who knows both devices.
+     * Original evidence for inspection or authorized delivery. Empty for other readers.
      */
     public let packet: Data
 
@@ -5553,7 +5567,7 @@ public struct TrialTrustEvent: Equatable, Hashable {
          * One of linked, checks, full and revoked.
          */permission: String,
         /**
-         * Original evidence. Transfer only to a contact who knows both devices.
+         * Original evidence for inspection or authorized delivery. Empty for other readers.
          */packet: Data) {
         self.version = version
         self.permission = permission
@@ -5630,6 +5644,10 @@ public struct TrialTrustHistory: Equatable, Hashable {
      */
     public let canManage: Bool
     /**
+     * A managing primary can only revoke a blocked device or use its last slot to revoke.
+     */
+    public let revocationOnly: Bool
+    /**
      * True if the local phone is subject to the restrictions of this policy.
      */
     public let localSecondary: Bool
@@ -5638,7 +5656,7 @@ public struct TrialTrustHistory: Equatable, Hashable {
      */
     public let status: String
     /**
-     * Highest contiguous accepted version. Never advances across a gap.
+     * Highest contiguous version after this action. During inspection this is a preview.
      */
     public let version: UInt64
     /**
@@ -5665,13 +5683,16 @@ public struct TrialTrustHistory: Equatable, Hashable {
          * Only the primary can issue a successor under this policy.
          */canManage: Bool,
         /**
+         * A managing primary can only revoke a blocked device or use its last slot to revoke.
+         */revocationOnly: Bool,
+        /**
          * True if the local phone is subject to the restrictions of this policy.
          */localSecondary: Bool,
         /**
          * Current, missing, older, conflict, rollback or blocked in lower case.
          */status: String,
         /**
-         * Highest contiguous accepted version. Never advances across a gap.
+         * Highest contiguous version after this action. During inspection this is a preview.
          */version: UInt64,
         /**
          * Link followed by updates. Inspection puts the incoming change last.
@@ -5681,6 +5702,7 @@ public struct TrialTrustHistory: Equatable, Hashable {
         self.secondaryId = secondaryId
         self.secondaryName = secondaryName
         self.canManage = canManage
+        self.revocationOnly = revocationOnly
         self.localSecondary = localSecondary
         self.status = status
         self.version = version
@@ -5708,6 +5730,7 @@ public struct FfiConverterTypeTrialTrustHistory: FfiConverterRustBuffer {
                 secondaryId: FfiConverterString.read(from: &buf),
                 secondaryName: FfiConverterString.read(from: &buf),
                 canManage: FfiConverterBool.read(from: &buf),
+                revocationOnly: FfiConverterBool.read(from: &buf),
                 localSecondary: FfiConverterBool.read(from: &buf),
                 status: FfiConverterString.read(from: &buf),
                 version: FfiConverterUInt64.read(from: &buf),
@@ -5721,6 +5744,7 @@ public struct FfiConverterTypeTrialTrustHistory: FfiConverterRustBuffer {
         FfiConverterString.write(value.secondaryId, into: &buf)
         FfiConverterString.write(value.secondaryName, into: &buf)
         FfiConverterBool.write(value.canManage, into: &buf)
+        FfiConverterBool.write(value.revocationOnly, into: &buf)
         FfiConverterBool.write(value.localSecondary, into: &buf)
         FfiConverterString.write(value.status, into: &buf)
         FfiConverterUInt64.write(value.version, into: &buf)
@@ -9323,7 +9347,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_device_rotation() != 9304) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() != 17701) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() != 22368) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_apply_trust() != 48757) {
