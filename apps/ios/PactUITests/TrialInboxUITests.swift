@@ -167,6 +167,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         send.tap()
         let action = element(app, "send.action")
         XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
+        waitUntilStill(action)
         capture(app, name: "trial-send-\(configuration.name)")
         try auditInClearView(app) { issue in
             Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
