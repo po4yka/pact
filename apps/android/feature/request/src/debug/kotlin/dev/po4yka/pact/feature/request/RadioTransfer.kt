@@ -33,6 +33,7 @@ import dev.po4yka.pact.core.ffi.TrialRadio
 import java.nio.ByteBuffer
 import java.util.UUID
 import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -59,7 +60,12 @@ internal fun invitationKey(text: String, sending: Boolean): String? {
         ?.takeIf { it.all { c -> c in '0'..'9' || c in 'a'..'f' } }
 }
 
-internal class RadioUi(val matrix: (String) -> QrMatrix, val scan: PairingScanner)
+internal class RadioUi(
+    val matrix: (String) -> QrMatrix,
+    val scan: PairingScanner,
+    val io: CoroutineDispatcher = Dispatchers.IO,
+    val qr: CoroutineDispatcher = Dispatchers.Default,
+)
 
 internal class RadioSession(
     val central: Boolean,
@@ -149,7 +155,60 @@ private fun RadioDialog(
     val sending = session.source != null
     var transferring by remember(session) { mutableStateOf(false) }
     var key by remember(session) { mutableStateOf<String?>(null) }
+    StopOnPause(session, stopped)
+    LaunchedEffect(session) {
+        if (!session.central) attemptTransfer(fail) { key = TrialRadio.newKey() }
+        delay(TIME_LIMIT)
+        stopped(R.string.radio_timeout)
+    }
+    session.Exchange(key, ui.io, { transferring = true }, fail, complete)
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(R.string.radio_title)) },
+        text = {
+            RadioContent(ui, session, if (transferring) null else key, stopped) { text ->
+                if (key == null) {
+                    val candidate = invitationKey(text, sending)
+                    if (candidate != null) key = candidate else stopped(R.string.radio_mismatch)
+                }
+            }
+        },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.confirm_cancel, close)
+        },
+    )
+}
+
+@Composable
+private fun RadioSession.Exchange(
+    key: String?,
+    io: CoroutineDispatcher,
+    started: () -> Unit,
+    fail: () -> Unit,
+    complete: (ByteArray) -> Unit,
+) {
     val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(this, key) {
+        val secret = key ?: return@LaunchedEffect
+        this@Exchange.run {
+            attemptTransfer(fail) {
+                check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+                val packet =
+                    withContext(io) {
+                        val radio = TrialRadio(secret, source)
+                        context.radioExchange(this@Exchange, radio, started)
+                    }
+                check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+                complete(packet)
+            }
+        }
+    }
+}
+
+@Composable
+private fun StopOnPause(session: RadioSession, stopped: (Int) -> Unit) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, session) {
         val observer = LifecycleEventObserver { _, event ->
@@ -161,66 +220,29 @@ private fun RadioDialog(
             lifecycle.removeObserver(observer)
         }
     }
-    LaunchedEffect(session) {
-        if (!session.central) attemptTransfer(fail) { key = TrialRadio.newKey() }
-        delay(TIME_LIMIT)
-        stopped(R.string.radio_timeout)
-    }
-    LaunchedEffect(session, key) {
-        val secret = key ?: return@LaunchedEffect
-        session.run {
-            attemptTransfer(fail) {
-                check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-                val packet =
-                    withContext(Dispatchers.IO) {
-                        val radio = TrialRadio(secret, session.source)
-                        context.radioExchange(session, radio) { transferring = true }
-                    }
-                check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-                complete(packet)
+}
+
+@Composable
+private fun RadioContent(
+    ui: RadioUi,
+    session: RadioSession,
+    key: String?,
+    stopped: (Int) -> Unit,
+    scanned: (String) -> Unit,
+) {
+    Column {
+        when {
+            !session.central && key != null -> {
+                Text(stringResource(R.string.radio_display))
+                QrImage(rememberQrMatrix(invitation(session.source != null, key), ui.matrix, ui.qr))
             }
+            session.central && key == null -> {
+                Text(stringResource(R.string.radio_scan))
+                ui.scan(scanned, { stopped(R.string.pairing_camera_denied) }, Modifier.size(240.dp))
+            }
+            else -> Text(stringResource(R.string.radio_wait))
         }
     }
-    AlertDialog(
-        onDismissRequest = close,
-        title = { Text(stringResource(R.string.radio_title)) },
-        text = {
-            Column {
-                val secret = key
-                when {
-                    !session.central && secret != null && !transferring -> {
-                        Text(stringResource(R.string.radio_display))
-                        QrImage(
-                            rememberQrMatrix(
-                                invitation(sending, secret),
-                                ui.matrix,
-                                Dispatchers.Default,
-                            ),
-                        )
-                    }
-                    session.central && secret == null -> {
-                        Text(stringResource(R.string.radio_scan))
-                        ui.scan(
-                            { text ->
-                                if (key == null) {
-                                    val candidate = invitationKey(text, sending)
-                                    if (candidate != null) key = candidate
-                                    else stopped(R.string.radio_mismatch)
-                                }
-                            },
-                            { stopped(R.string.pairing_camera_denied) },
-                            Modifier.size(240.dp),
-                        )
-                    }
-                    else -> Text(stringResource(R.string.radio_wait))
-                }
-            }
-        },
-        confirmButton = {
-            ProtectWindow()
-            TransferButton(R.string.confirm_cancel, close)
-        },
-    )
 }
 
 private suspend fun Context.radioExchange(

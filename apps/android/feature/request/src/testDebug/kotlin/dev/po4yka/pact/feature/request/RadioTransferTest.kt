@@ -16,6 +16,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+private const val CURSOR_OFFSET = 0x0001_0028
+private const val LOW_BYTE: Byte = 40
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class RadioTransferTest {
     @Test
@@ -45,11 +48,7 @@ class RadioTransferTest {
         runCurrent()
         model.send(SendKind.Request)
         val screen = model.route.value as RequestRoute.Send
-        val session =
-            RadioSession(
-                false,
-                { checkNotNull(model.awaitPacket(screen)) },
-            )
+        val session = RadioSession(false) { checkNotNull(model.awaitPacket(screen)) }
         runCurrent()
         engine.cancelPending()
         session.run {
@@ -108,7 +107,7 @@ class RadioTransferTest {
 
     @Test
     fun cursorIsBigEndianAndCannotBeConfusedWithFinish() {
-        assertArrayEquals(byteArrayOf(0, 1, 0, 40), cursor(65576))
+        assertArrayEquals(byteArrayOf(0, 1, 0, LOW_BYTE), cursor(CURSOR_OFFSET))
         assertArrayEquals(byteArrayOf(-1, -1, -1, -1), FINISH)
     }
 }
