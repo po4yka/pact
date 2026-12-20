@@ -331,6 +331,15 @@
             guard case .links(let links) = stored else { Issue.record("No list"); return }
             #expect(links.count == 1)
             #expect(links.first?.event == event)
+            let resultB = try await reopened.portable(.trustHistory, deviceName: "B")
+            guard case .trustHistory(let entries) = resultB else {
+                Issue.record("Missing history"); return
+            }
+            let entry = try #require(entries.first)
+            #expect(entry.version == 2)
+            #expect(entry.status == .current)
+            #expect(!entry.canManage && entry.localSecondary)
+            #expect(entry.events.first?.packet == event)
             #expect(try await reopened.perform(.list).contacts.count == 1)
         }
 

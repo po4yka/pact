@@ -99,6 +99,8 @@
             exchange: TrialExchange
         ) throws -> PortableResult {
             switch action {
+            case .trustHistory, .inspectTrust, .applyTrust:
+                return try trustAction(action, exchange: exchange)
             case .emergencyCopy(let event):
                 return try .emergency(exchange.emergencyCopy(event: event))
             case .notificationInvitation(let id):

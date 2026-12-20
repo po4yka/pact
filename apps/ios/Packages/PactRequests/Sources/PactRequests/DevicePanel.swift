@@ -25,25 +25,7 @@
                     if let snapshot = model.snapshot {
                         selection(snapshot.contacts)
                         operations
-                        if !snapshot.contacts.isEmpty {
-                            NavigationLink {
-                                DeviceKeysPanel(model: model)
-                            } label: {
-                                Text(requestsText("Receive keys"))
-                            }
-                        }
-                        if let selected {
-                            NavigationLink {
-                                RotationPanel(model: model, contact: selected)
-                            } label: {
-                                Text(requestsText("Change receive key"))
-                            }
-                            NavigationLink {
-                                IntroductionPanel(model: model, contact: selected)
-                            } label: {
-                                Text(requestsText("Introduce a linked phone"))
-                            }
-                        }
+                        destinations(snapshot)
                         if let output { delivery(output, proof: true) }
                         forEachLink
                     }
@@ -123,6 +105,33 @@
                 }
             } header: {
                 Text(requestsText("Select a phone"))
+            }
+        }
+
+        @ViewBuilder private func destinations(_ snapshot: JournalSnapshot) -> some View {
+            NavigationLink {
+                TrustPanel(model: model)
+            } label: {
+                Text(requestsText("Trust history"))
+            }
+            if !snapshot.contacts.isEmpty {
+                NavigationLink {
+                    DeviceKeysPanel(model: model)
+                } label: {
+                    Text(requestsText("Receive keys"))
+                }
+            }
+            if let selected {
+                NavigationLink {
+                    RotationPanel(model: model, contact: selected)
+                } label: {
+                    Text(requestsText("Change receive key"))
+                }
+                NavigationLink {
+                    IntroductionPanel(model: model, contact: selected)
+                } label: {
+                    Text(requestsText("Introduce a linked phone"))
+                }
             }
         }
 

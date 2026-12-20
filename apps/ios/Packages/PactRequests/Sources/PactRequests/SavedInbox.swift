@@ -82,7 +82,8 @@ public final class SavedInbox {
                 let result = try await session.portable(action, reason: reason)
                 guard generation == start else { return nil }
                 switch action {
-                case .rotateDevice, .restore, .advanceIntroduction, .applyReport, .startRotation,
+                case .applyTrust, .rotateDevice, .restore, .advanceIntroduction, .applyReport,
+                    .startRotation,
                     .advanceRotation:
                     let refreshed = try await session.perform(.list, reason: "")
                     guard generation == start else { return nil }
