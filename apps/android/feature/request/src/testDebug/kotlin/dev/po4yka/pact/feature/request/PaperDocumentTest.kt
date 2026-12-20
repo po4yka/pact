@@ -12,6 +12,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.GraphicsMode
 
+private const val QUIET_ZONE_X = 70
+private const val QUIET_ZONE_Y = 95
+private const val FIRST_CODE_X = 155
+private const val SECOND_CODE_X = 415
+private const val FIRST_ROW_Y = 180
+
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class PaperDocumentTest {
@@ -35,10 +41,13 @@ class PaperDocumentTest {
                 seen.add(text)
                 QrMatrix(2, booleanArrayOf(true, false, true, true))
             }
-            assertEquals(Color.WHITE, page.getPixel(70, 95))
-            assertEquals(Color.BLACK, page.getPixel(155, 180))
-            assertEquals(if (number == 1) Color.BLACK else Color.WHITE, page.getPixel(415, 180))
+            assertEquals(Color.WHITE, page.getPixel(QUIET_ZONE_X, QUIET_ZONE_Y))
+            assertEquals(Color.BLACK, page.getPixel(FIRST_CODE_X, FIRST_ROW_Y))
+            assertEquals(
+                if (number == 1) Color.BLACK else Color.WHITE,
+                page.getPixel(SECOND_CODE_X, FIRST_ROW_Y),
+            )
         }
-        assertEquals((1..7).map { it.toString() }, seen)
+        assertEquals((1..parts.total).map { it.toString() }, seen)
     }
 }

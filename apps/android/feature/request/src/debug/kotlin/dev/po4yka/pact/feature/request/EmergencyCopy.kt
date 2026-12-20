@@ -17,6 +17,7 @@ import dev.po4yka.pact.core.ffi.EmergencyExport
 import dev.po4yka.pact.core.ffi.QrKind
 import dev.po4yka.pact.core.ffi.encodeFile
 import dev.po4yka.pact.core.ffi.readEmergencyCopy
+import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -64,17 +65,21 @@ internal fun PrintEmergency(model: InboxModel, radio: RadioUi, text: String) {
 }
 
 @Composable
-internal fun ScanEmergency(model: InboxModel, radio: RadioUi) {
+internal fun ScanEmergency(
+    model: InboxModel,
+    radio: RadioUi,
+    qrContext: CoroutineContext = Dispatchers.Default,
+) {
     val session = model.persistent ?: return
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var checked by remember { mutableStateOf<EmergencyCopy?>(null) }
     var notice by remember { mutableStateOf<Int?>(null) }
     Text(stringResource(R.string.paper_help))
-    ScanPacket(session, radio, QrKind.Emergency, R.string.paper_scan) { bytes ->
+    ScanPacket(session, radio, QrKind.Emergency, R.string.paper_scan, qrContext) { bytes ->
         scope.launch {
             attemptTransfer({ notice = R.string.paper_invalid }) {
-                checked = withContext(Dispatchers.Default) { readEmergencyCopy(bytes) }
+                checked = withContext(qrContext) { readEmergencyCopy(bytes) }
             }
         }
     }

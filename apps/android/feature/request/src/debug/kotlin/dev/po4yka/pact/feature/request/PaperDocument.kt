@@ -14,6 +14,12 @@ private const val PAGE_HEIGHT = 842
 internal const val PAPER_CODES = 6
 private const val SIDE = 192f
 private const val QUIET = 4
+private const val LEFT_MARGIN = 40f
+private const val PAGE_NUMBER_X = 495f
+private const val TITLE_BASELINE = 38f
+private const val LINE_HEIGHT = 18f
+private const val CAPTION_X = 80f
+private const val CAPTION_GAP = 10f
 
 /** Use the first sequence only. Later fountain parts can repeat a fragment. */
 internal fun paperDocument(
@@ -36,10 +42,10 @@ internal fun paperDocument(
                 )
             val canvas = page.canvas
             try {
-                canvas.drawText(title, 40f, 38f, label)
-                canvas.drawText("$number / $pages", 495f, 38f, label)
-                canvas.drawText(fingerprint, 40f, 56f, label)
-                canvas.drawText(steps, 40f, 74f, label)
+                canvas.drawText(title, LEFT_MARGIN, TITLE_BASELINE, label)
+                canvas.drawText("$number / $pages", PAGE_NUMBER_X, TITLE_BASELINE, label)
+                canvas.drawText(fingerprint, LEFT_MARGIN, TITLE_BASELINE + LINE_HEIGHT, label)
+                canvas.drawText(steps, LEFT_MARGIN, TITLE_BASELINE + 2 * LINE_HEIGHT, label)
                 canvas.drawPaperCodes(number, parts, matrix)
             } finally {
                 pdf.finishPage(page)
@@ -63,7 +69,7 @@ internal fun Canvas.drawPaperCodes(number: Int, parts: QrParts, matrix: (String)
         val x = 70f + (slot % 2) * 260f
         val y = 95f + (slot / 2) * 235f
         drawGrid(matrix(parts.next()), x, y)
-        drawText("${index + 1} / $total", x + 80f, y + SIDE + 10f, label)
+        drawText("${index + 1} / $total", x + CAPTION_X, y + SIDE + CAPTION_GAP, label)
     }
 }
 

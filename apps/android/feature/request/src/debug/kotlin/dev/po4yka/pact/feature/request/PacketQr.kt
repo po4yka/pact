@@ -22,9 +22,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import dev.po4yka.pact.core.ffi.QrKind
 import dev.po4yka.pact.core.ffi.QrProgress
+import dev.po4yka.pact.core.ffi.QrReader
 import dev.po4yka.pact.core.ffi.RequestSession
+import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
@@ -48,7 +51,7 @@ internal fun ReceiveQr(model: InboxModel, radio: RadioUi, complete: (ByteArray) 
     val kind = state.receiveKind ?: return
     val session = model.persistent ?: return
     val action = if (kind == QrKind.Reply) R.string.qr_scan_reply else R.string.qr_scan_request
-    ScanPacket(session, radio, kind, action, complete)
+    ScanPacket(session, radio, kind, action, complete = complete)
 }
 
 @Composable
@@ -57,6 +60,7 @@ internal fun ScanPacket(
     radio: RadioUi,
     kind: QrKind,
     action: Int,
+    qrContext: CoroutineContext = Dispatchers.Default,
     complete: (ByteArray) -> Unit,
 ) {
     var scanning by remember(kind) { mutableStateOf(false) }
@@ -72,19 +76,15 @@ internal fun ScanPacket(
             scanning = false
             notice = R.string.qr_failed
         }) {
-            session.qrReader(kind).use { reader ->
-                for (frame in frames) {
-                    val accepted = withContext(Dispatchers.Default) { reader.receive(frame) }
-                    rejected = accepted == null
-                    progress = accepted ?: reader.progress()
-                    if (accepted?.complete == true) {
-                        val packet = checkNotNull(reader.message())
-                        if (scanning) complete(packet)
-                        scanning = false
-                        break
+            val packet =
+                session.qrReader(kind).use { reader ->
+                    reader.readPacket(frames, qrContext) { current, ignored ->
+                        rejected = ignored
+                        progress = current
                     }
                 }
-            }
+            if (scanning) complete(packet)
+            scanning = false
         }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
@@ -107,12 +107,26 @@ internal fun ScanPacket(
     }
 }
 
+private suspend fun QrReader.readPacket(
+    frames: ReceiveChannel<String>,
+    qrContext: CoroutineContext,
+    update: (QrProgress, Boolean) -> Unit,
+): ByteArray {
+    while (true) {
+        val frame = frames.receive()
+        val accepted = withContext(qrContext) { receive(frame) }
+        update(accepted ?: progress(), accepted == null)
+        if (accepted?.complete == true) return checkNotNull(message())
+    }
+}
+
 @Composable
 internal fun ShowPacket(
     model: InboxModel,
     screen: RequestRoute.Send,
     radio: RadioUi,
     explain: (() -> Unit) -> Unit,
+    qrContext: CoroutineContext = Dispatchers.Default,
 ) {
     val session = model.persistent ?: return
     var showing by remember { mutableStateOf(false) }
@@ -134,7 +148,7 @@ internal fun ShowPacket(
                         check(packet.contentEquals(model.awaitPacket(screen)))
                         sent = 0
                     }
-                    val next = withContext(Dispatchers.Default) { radio.matrix(parts.next()) }
+                    val next = withContext(qrContext) { radio.matrix(parts.next()) }
                     image = next
                     sent++
                     delay(FRAME_MILLIS)
