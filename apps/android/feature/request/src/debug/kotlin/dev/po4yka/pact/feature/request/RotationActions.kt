@@ -69,18 +69,28 @@ internal fun RotationActions(
                 step = null
                 operation.run(R.string.rotation_failure) { step = devices.startRotation(contact) }
             }
-            OpenDeviceDocument(
-                R.string.rotation_open,
-                contact.label + "\n" + stringResource(R.string.rotation_open_note),
-                operation,
-                failure = R.string.rotation_failure,
-            ) { packet ->
+            OpenRotationDocument(contact, operation) { packet ->
                 step = null
                 step = devices.advanceRotation(contact, packet)
                 generation = devices.deviceRotation()
             }
         }
     }
+}
+
+@Composable
+private fun OpenRotationDocument(
+    contact: SavedContact,
+    operation: DirectoryOperation,
+    advance: suspend (ByteArray) -> Unit,
+) {
+    OpenDeviceDocument(
+        R.string.rotation_open,
+        contact.label + "\n" + stringResource(R.string.rotation_open_note),
+        operation,
+        failure = R.string.rotation_failure,
+        accept = advance,
+    )
 }
 
 @Composable

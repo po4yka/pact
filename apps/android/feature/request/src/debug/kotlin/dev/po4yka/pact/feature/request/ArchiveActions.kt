@@ -178,7 +178,12 @@ private fun RestoreArchive(
 internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
     val key = remember { TextFieldState() }
     var tooLong by remember { mutableStateOf(false) }
-    val badDigit = key.text.any { it !in '0'..'9' && it !in 'a'..'f' }
+    val error =
+        when {
+            tooLong -> R.string.archive_extra
+            key.text.any { it !in '0'..'9' && it !in 'a'..'f' } -> R.string.archive_invalid_digit
+            else -> null
+        }
     ClearOnPause(close)
     AlertDialog(
         onDismissRequest = close,
@@ -194,18 +199,8 @@ internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
                             tooLong = length > KEY_LENGTH
                             if (tooLong) revertAllChanges()
                         },
-                    isError = tooLong || badDigit,
-                    supportingText =
-                        if (tooLong || badDigit)
-                            ({
-                                Text(
-                                    stringResource(
-                                        if (tooLong) R.string.archive_extra
-                                        else R.string.archive_invalid_digit,
-                                    ),
-                                )
-                            })
-                        else null,
+                    isError = error != null,
+                    supportingText = error?.let { message -> { Text(stringResource(message)) } },
                     modifier = Modifier.sensitiveData(),
                     keyboardOptions =
                         KeyboardOptions(
