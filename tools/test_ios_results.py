@@ -144,6 +144,20 @@ class ResultsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             results.inventory(unit, {"Unit"}, [])
 
+    def test_the_test_time_adds_the_test_cases_of_all_bundles(self) -> None:
+        nodes = [
+            {"nodeType": "Unit test bundle", "name": "PactTests", "children": [
+                {"nodeType": "Test Case", "durationInSeconds": 1.5, "children": [
+                    {"nodeType": "Repetition", "durationInSeconds": 1.0},
+                ]},
+            ]},
+            {"nodeType": "UI test bundle", "name": "PactUITests", "children": [
+                {"nodeType": "Test Suite", "children": [{"nodeType": "Test Case", "durationInSeconds": 20.0}]},
+                {"nodeType": "Test Case"},
+            ]},
+        ]
+        self.assertEqual(results.test_seconds(nodes), 21.5)
+
     def test_the_warm_up_line_gives_the_result_and_the_launch_time(self) -> None:
         def nodes(result: str) -> list[dict]:
             return [{"nodeType": "UI test bundle", "name": "PactUITests", "children": [{

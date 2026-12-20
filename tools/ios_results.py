@@ -64,6 +64,17 @@ def inventory(
     return tests
 
 
+def test_seconds(nodes: list[dict]) -> float:
+    """Add the durations of the test cases. test.sh merges two result bundles into Pact.xcresult, and the
+    start and finish times of a merged summary come from one of the two bundles only."""
+    def visit(node: dict) -> float:
+        if node["nodeType"] == "Test Case":
+            return node.get("durationInSeconds", 0.0)
+        return sum(visit(child) for child in node.get("children", []))
+
+    return sum(visit(node) for node in nodes)
+
+
 def xcresult(bundle: Path, section: str, *options: str) -> dict:
     return json.loads(subprocess.check_output([
         "xcrun", "xcresulttool", "get", "test-results", section, "--path", str(bundle), "--compact", *options
@@ -101,7 +112,8 @@ def record(mode: str, plan: str) -> None:
     if mode == "variants":
         targets = set(ui_test_variants())
     retried: list[str] = []
-    tests = inventory(xcresult(bundle, "tests")["testNodes"], targets, retried)
+    nodes = xcresult(bundle, "tests")["testNodes"]
+    tests = inventory(nodes, targets, retried)
     if summary["result"] not in ({"Passed", "Failed"} if retried else {"Passed"}) or configs != {MODES[mode]}:
         raise ValueError(f"Invalid result or configuration for {plan} {mode}")
     if sum(map(len, tests.values())) != summary["totalTestCount"]:
@@ -110,8 +122,7 @@ def record(mode: str, plan: str) -> None:
     output = INVENTORY / f"{mode}-{plan}.json"
     output.write_text(json.dumps(tests, sort_keys=True) + "\n", encoding="utf-8")
     (INVENTORY / f"retried-{mode}-{plan}.json").write_text(json.dumps(sorted(retried)) + "\n", encoding="utf-8")
-    elapsed = summary["finishTime"] - summary["startTime"]
-    report(f"- {plan} ({MODES[mode]}) in {elapsed:.0f} s. "
+    report(f"- {plan} ({MODES[mode]}): the tests took {test_seconds(nodes):.0f} s. "
            f"{summary['passedTests']} passed, {summary['skippedTests']} skipped.")
     if retried:
         report(f"- {plan} ({MODES[mode]}): {len(retried)} tests passed only on the retry: {', '.join(sorted(retried))}.")
