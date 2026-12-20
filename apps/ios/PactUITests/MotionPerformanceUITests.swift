@@ -31,12 +31,12 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// F11: the About disc follows a fast drag, and the release spring uses
+    /// F11: the About seal follows a fast drag, and the release spring uses
     /// the drag velocity.
     @MainActor
     func testAboutDiscDragAndRelease() {
         let app = launchToTab("About")
-        let disc = app.buttons["Split disc"]
+        let disc = app.buttons["Split Pact seal"]
         XCTAssertTrue(disc.waitForExistence(timeout: Self.timeout))
         measure(metrics: [XCTHitchMetric(application: app)], options: Self.options()) {
             fling(disc, to: 0.95)
@@ -49,9 +49,9 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
     }
 
     /// The vault entry: "Go to vault" closes the Welcome lesson, and the
-    /// entry disc plays its entrance on the screen that creates the vault.
-    /// The lesson shows only when there is no vault, and the disc shows only
-    /// when the device has a passcode. The disc plays the entrance once in
+    /// entry seal plays its entrance on the screen that creates the vault.
+    /// The lesson shows only when there is no vault, and the seal shows only
+    /// when the device has a passcode. The seal plays the entrance once in
     /// each process, so each iteration launches the application again. On a
     /// simulator the vault is not available, so the test skips.
     @MainActor
@@ -62,7 +62,7 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
         )
         let context = LAContext()
         let passcode = unsafe context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
-        XCTAssertTrue(passcode, "No passcode. Without it, the vault screen shows no disc.")
+        XCTAssertTrue(passcode, "No passcode. Without it, the vault screen shows no seal.")
         let app = XCUIApplication()
         let options = Self.options()
         options.invocationOptions = [.manuallyStart, .manuallyStop]

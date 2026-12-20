@@ -34,7 +34,7 @@ xcrun devicectl device copy to --device "$PHONE" "${container[@]}" \
 
 ## Contact check
 
-The left half of the disc marks the first comparison. The right half marks the second. Only a full manual comparison can establish a match. The result shows the decision, the signature checks, the time check and the presence or absence of trusted display evidence separately.
+The upper half of the seal marks the first comparison. The lower half marks the second. Only a full manual comparison can establish a match. The result shows the decision, the signature checks, the time check and the presence or absence of trusted display evidence separately.
 
 1. Select **Contact check** and start pairing on each device. Exchange the offers. Read the other device's offer.
 2. Compare the full codes on both screens in person. End the test if any character differs. Confirm the match on each screen.

@@ -157,6 +157,19 @@ struct WelcomeFrame: Equatable {
         return start == end ? a : a.toward(end.device(right), t)
     }
 
+    private var paperWeight: CGFloat {
+        (start.sheet ? 1 - t : 0) + (end.sheet ? t : 0)
+    }
+
+    var sceneOpacity: CGFloat { max(0, 1 - 2 * paperWeight) }
+    var paperOpacity: CGFloat { paperWeight * paperWeight }
+
+    var paperTravel: CGFloat {
+        let a = start.step == .decide ? 1 - start.beat(2) : 0
+        let b = end.step == .decide ? 1 - end.beat(2) : 0
+        return 0.72 * (a + (b - a) * t)
+    }
+
     var outgoing: CGFloat { start.sheet && end.sheet ? 1 : max(0, 1 - 2 * t) }
     var incoming: CGFloat { start.sheet && end.sheet ? 0 : max(0, 2 * t - 1) }
 

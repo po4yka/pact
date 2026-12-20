@@ -28,7 +28,7 @@ import org.junit.runner.RunWith
 class MotionBenchmark {
     @get:Rule val rule: MacrobenchmarkRule = MacrobenchmarkRule()
 
-    /** F11: the About disc follows a fast drag, and the release spring uses the drag velocity. */
+    /** F11: the About seal follows a fast drag, and the release spring uses the drag velocity. */
     @Test
     fun aboutDiscDragAndRelease() =
         measure(setup = { openAbout() }) {
@@ -44,9 +44,9 @@ class MotionBenchmark {
         }
 
     /**
-     * The vault entry: "Go to vault" closes the Welcome lesson, and the entry disc plays its
+     * The vault entry: "Go to vault" closes the Welcome lesson, and the entry seal plays its
      * entrance on the screen that creates the vault. The lesson shows only when there is no vault,
-     * and the disc shows only when the device has a screen lock. The disc plays the entrance once
+     * and the seal shows only when the device has a screen lock. The seal plays the entrance once
      * for each vault view model, so each iteration starts a new process in the setup block.
      */
     @Test
@@ -56,7 +56,7 @@ class MotionBenchmark {
                 .context
                 .getSystemService(KeyguardManager::class.java)
         check(keyguard.isDeviceSecure) {
-            "No screen lock. Set a screen lock: without it, the vault screen shows no disc."
+            "No screen lock. Set a screen lock: without it, the vault screen shows no seal."
         }
         measure(
             setup = {
@@ -160,7 +160,7 @@ class MotionBenchmark {
         }
 
     /**
-     * Opens About and waits until its disc is at rest, so that no frame of the tab change counts.
+     * Opens About and waits until its seal is at rest, so that no frame of the tab change counts.
      */
     private fun MacrobenchmarkScope.openAbout() {
         openTab(Tab.Settings)
