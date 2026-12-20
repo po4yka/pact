@@ -211,7 +211,11 @@ private fun ReviewRoute(
 }
 
 @Composable
-private fun PaymentRoute(model: InboxModel, screen: RequestRoute.Payment, modifier: Modifier) {
+private fun PaymentRoute(
+    model: InboxModel,
+    screen: RequestRoute.Payment,
+    modifier: Modifier = Modifier,
+) {
     val session = checkNotNull(model.persistent)
     PaymentScreen(
         preview = session::preview,

@@ -206,7 +206,17 @@ private fun PaymentFields(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        AmountFields(input, enabled, invalid, change)
+        AmountField(input, enabled, invalid, change)
+        Field(
+            R.string.payment_currency,
+            input.currency,
+            enabled,
+            KeyboardType.Ascii,
+            capitals = true,
+            error = R.string.payment_bad_currency.takeIf { invalid == PaymentField.Currency },
+        ) {
+            change(input.copy(currency = it))
+        }
         Field(
             R.string.terms_payee,
             input.beneficiary,
@@ -237,7 +247,7 @@ private fun PaymentFields(
 }
 
 @Composable
-private fun AmountFields(
+private fun AmountField(
     input: PaymentInput,
     enabled: Boolean,
     invalid: PaymentField?,
@@ -252,16 +262,6 @@ private fun AmountFields(
         error = R.string.payment_bad_amount.takeIf { invalid == PaymentField.Amount },
     ) {
         change(input.copy(amount = it))
-    }
-    Field(
-        R.string.payment_currency,
-        input.currency,
-        enabled,
-        KeyboardType.Ascii,
-        capitals = true,
-        error = R.string.payment_bad_currency.takeIf { invalid == PaymentField.Currency },
-    ) {
-        change(input.copy(currency = it))
     }
 }
 
