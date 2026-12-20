@@ -13,9 +13,9 @@ The P numbers group engineering work. The [architecture stages A to D](ARCHITECT
 | [P2 · #184](https://github.com/po4yka/pact/pull/184) | [Request alerts](adr/0044-request-alerts.md), [family actions and device proposals](../protocol/schemas/approval-request.md#action-approval) | Trial. Remote alerts need two iPhones and a provisioned build. |
 | [P3 · #185](https://github.com/po4yka/pact/pull/185) | [Deferred requests, introductions, a trust circle, receive key changes and guided replacement](adr/0045-device-continuity.md) | Trial. The user transfers evidence manually and changes one relationship at a time. |
 
-## P4 · Proposed work for the first version
+## P4 · Main trial
 
-Start with the rules for a change of trust. Agree on the event types, authority and conflict rules before new clients can accept these events. Test the current trial on [physical devices](DEVICE-TEST-PLAN.md) in parallel.
+[ADR-047](adr/0047-trust-and-offline-recovery.md) describes the trial policy and its limits. Run these acceptance cases on [physical devices](DEVICE-TEST-PLAN.md#p4-trust-and-recovery) before drawing conclusions about usability or compatibility.
 
 | Work | Depends on | What to demonstrate |
 | --- | --- | --- |
@@ -24,8 +24,7 @@ Start with the rules for a change of trust. Agree on the event types, authority 
 | P4.3 · Receive key lifecycle | P4.1 and the [route and key rules](RECIPIENT-KEY-LIFECYCLE.md) | Change the receive key across relationships. Enforce the device limit on key generations. Test offline peers, a second change, restart, emergency closure and queued messages. |
 | P4.4 · Offline emergency copy | [Self-revocation scope](ARCHITECTURE.md#119-self-revocation-for-a-user-with-one-device) and a reviewed paper format | Prepare and check a printable set of QR codes. After loss, scan the set on another phone. Reject incomplete or mixed sets. Keep the archive, its key and the signed event separate. |
 | P4.5 · Everyday use | Trust states from P4.1 and the [interface rules](DESIGN.md#101-open-items) | Test recovery guidance and the reasons for interrupted transfers. Evaluate an optional count of pending requests and shortcuts to prepare a request. Check the limits of each platform. Keep decisions inside the protected app. |
-
-The main apps also need a decision on direct QR transfer of requests and replies. The trial codec supports both. Test the camera path, frame limits and interoperability before counting this carrier in Stage C.
+| P4.6 · Direct QR | [Multipart codec](../crates/pact-trial/src/qr/mod.rs) and native cameras | Send an encrypted request and reply by animated QR. Test frame loss, limits, interrupted scans and replay through another carrier. |
 
 ## P5 · Proposed release work
 

@@ -15,7 +15,7 @@
 
 This document describes the system: components, trust model, protocols, state, storage, platforms, and release conditions. The companion document [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) describes the algorithms, keys, encodings, and the objects that Pact signs and encrypts.
 
-See [implementation status](IMPLEMENTATION-STATUS.md) for the main apps through P3. The [roadmap](ROADMAP.md) separates the proposed engineering work from the [release conditions](RELEASE-READINESS.md). Use the [device test plan](DEVICE-TEST-PLAN.md) for the checks that need hardware.
+See [implementation status](IMPLEMENTATION-STATUS.md) for the main apps through P4. The [roadmap](ROADMAP.md) separates the proposed engineering work from the [release conditions](RELEASE-READINESS.md). Use the [device test plan](DEVICE-TEST-PLAN.md) for the checks that need hardware.
 
 ## How to read this document
 
@@ -123,7 +123,7 @@ The consequences are explicit. Remote delivery uses channels that Pact does not 
 
 ### 2.1. Primary scenarios
 
-These are the goals for the first version. In the main trial, the users exchange pairing data by animated QR. For requests and replies they use text, files or Bluetooth LE. The Rust QR codec also supports capsules, but the apps have no direct QR send action for them.
+These are the goals for the first version. In the main trial, users can pair in person by animated QR. For requests and replies they can use animated QR, text, files or Bluetooth LE.
 
 1. Create a local profile and device keys.
 2. Add a trusted contact in person.
@@ -916,7 +916,7 @@ Proposed process:
 6. Each contact enforces the restrictions and any separate confirmation required by the relationship policy. Admission alone creates no route to the new device.
 7. For a selected contact, an authorized existing device sends an addressed [RouteIntroduction](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) on its confirmed route. The new device and the contact use their own provisional routes for direct key confirmation (§6.2). Each stores the result before it enables ordinary traffic.
 
-The main trial supports a [signed device link](adr/0041-verified-device-links.md) and a [separate introduction with consent](adr/0045-device-continuity.md#introduce-one-linked-phone). A signed device proposal only records consent. It cannot change the trusted set.
+The main trial supports a [signed device link](adr/0041-verified-device-links.md) and a [separate introduction with consent](adr/0045-device-continuity.md#introduce-one-linked-phone). The [primary can issue restrictions or a revocation](adr/0047-trust-and-offline-recovery.md) for a linked phone. A signed device proposal only records consent. It cannot change the trusted set.
 
 The separate [Stage B apps](../tools/compatibility/approval-exchange/ADMISSION.md) implement this path with a one-of-one preceding policy and one selected contact. A process restart can resume the original admission after the local user opens its vault.
 
@@ -1010,7 +1010,7 @@ No server distributes revocations. These mechanisms move a revocation to the con
 
 The trust head works through honest devices. After a revocation, each message from a different device of the same person shows the contact that a newer state exists. A revoked or stolen device continues to send its old head. Thus the head alone does not reveal the revocation of the device that sends it.
 
-[The main trial](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) checks the original trust head and can forward a signed self-revocation in a local circle. It has no general event log or automatic exchange of missing events. A local block gives no authority to revoke a device elsewhere.
+The [trust circle](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can forward a signed self-revocation. The [linked device history](adr/0047-trust-and-offline-recovery.md) adds signed restrictions and revocation. The two linked phones use the updated head after a change. A third party needs the signed files. The trial does not automatically synchronize missing events.
 
 Candidate reaction of the recipient:
 
@@ -1113,7 +1113,7 @@ If no path was permitted in advance and all keys are lost, the safe exit is a ne
 
 ### 11.9. Self-revocation for a user with one device
 
-In the [main trial](adr/0039-persistent-requests.md#self-revocation), the user can create an event after pairing and save it separately. The setup and paper procedure below is a design for the first version. See [guided replacement](adr/0045-device-continuity.md#replace-a-lost-phone) for the current recovery steps.
+In the [main trial](adr/0039-persistent-requests.md#self-revocation), the user can create an event after pairing and save it separately. The [paper copy](adr/0047-trust-and-offline-recovery.md#paper-and-screen-transfers) is available after setup. Automatic creation at setup remains a design goal. See [guided replacement](adr/0045-device-continuity.md#replace-a-lost-phone) for the current recovery steps.
 
 A user with one device has no second device that can sign a revocation. The first version uses the model of the OpenPGP key revocation. During setup, the device creates a self-revocation event, signed with its device management bundle. The event is an identity-scope trust event that is not addressed to one contact ([CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)).
 

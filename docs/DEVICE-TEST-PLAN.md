@@ -14,7 +14,7 @@ Use this plan to collect evidence for [release readiness](RELEASE-READINESS.md).
 | Installation | What to test | Limit |
 | --- | --- | --- |
 | Main app, Release | Vault, practice and payment preview | Production exchange is closed under [ADR-040](adr/0040-release-payment-preview.md). |
-| Main app, Debug with trial support | Persistent contacts and requests, P0 through P3 | Use the trial XCFramework on iOS. The [optional iCloud build](../apps/ios/README.md#optional-icloud-trial) needs separate provisioning. |
+| Main app, Debug with trial support | Persistent contacts and requests, P0 through P4 | Use the trial XCFramework on iOS. The [optional iCloud build](../apps/ios/README.md#optional-icloud-trial) needs separate provisioning. |
 | Separate Stage B Exchange apps | Device compatibility and candidate protocol tests | Use the [Stage B setup](../tools/compatibility/approval-exchange/README.md) and a trusted USB host. Keep these files and results separate from the main app. |
 
 ## Device and release checks
@@ -70,6 +70,19 @@ Use [ADR-045](adr/0045-device-continuity.md) for the packet order and limits. Re
 | P3.4 | Have A send a request to B. Export B's reply and hold it outside the app. Have A send a key change offer to B. Return the challenge. Pause before proof and test a different contact. Complete the exchange, then deliver the reply to A. | B stops exports to the previous route. The unconfirmed route blocks new requests only for that contact. A can accept the saved reply for its pending request within the original deadline and overlap. |
 | P3.4a | In a separate run, hold a request from B to A before A sends the offer. Deliver it to A for the first time after the change. Repeat both cases with a deferred request after reboot, after a second rotation by A and at expiry, in separate runs. | A can review a delayed request on the previous route. Both cases require the same boot, less than 24 hours since activation and an unexpired request. The second activation ends the first overlap. |
 | P3.5 | Restore on a fresh phone. Compare the old and new IDs. Try the wrong self-revocation, then the correct separate file. Pair again. | The wrong file fails. The new phone cannot use the lost phone's permissions. Each contact must apply the old revocation separately. An empty replacement list proves no delivery. |
+
+### P4 trust and recovery
+
+Use [ADR-047](adr/0047-trust-and-offline-recovery.md) and the [user guide](USER-GUIDE.md). Test each negative case separately. Use only dedicated test identities for permanent revocation. Record the two platform directions independently.
+
+| ID | Procedure | Expected result |
+| --- | --- | --- |
+| P4.1 | Pair D1, D2 and C. Accept the signed link on D2 and C. Deliver version 4 to C before version 3. Restart, supply 3 and replay 3. In an isolated test use two conflicting signed branches. | C shows the gap and pauses affected requests. Applying 3 also checks the saved successor. An old event cannot replace a newer state. A fork remains visible after restart. |
+| P4.2 | On D1 restrict D2 to checks. Apply on D2 and C. Try a payment and a contact check. Block D2 locally on D1, then sign a permanent revocation and apply it on C. | A payment cannot proceed under the restriction. Only D1 can sign the change. C closes open operations with D2. D1 can still share the saved event. |
+| P4.3 | Stage a change with one contact offline. Confirm with the other. Restart, confirm the late contact and add another contact. Repeat after a second change, reboot and emergency closure. | Each route needs proof. A prior request cannot be exported again. Enforce the original deadline and the common cutoff. No old application route works after emergency closure. |
+| P4.4 | Print on a trusted printer. Scan on a fresh installation. Mix pages, omit one code and retry with the complete original. Compare the device ID and test the exported file with an existing contact. | No incomplete or mixed data yields a new verified event. Scanning changes no trust. Only the pinned device can be revoked after confirmation. Remove the test copies. |
+| P4.5 | Check directory labels for in-person, introduced and remote contacts. Open the shortcut while locked. Test the count off, on, after a reply, on expiry and on lock. Check notification denial, a dismissed alert and launcher behavior. | No shortcut signs or selects a contact. Only incoming reviews contribute to the count. Record number, dot or no badge. Verify that the option resets on lock. |
+| P4.6 | Send a payment and a signed refusal by animated QR. Repeat with camera denial, interrupted and repeated frames, the wrong message type and replay by file. | A wrong frame cannot change the decoded message. Restarting the scanner clears the partial set. The reply matches the terms and a replay gives no second decision. |
 
 ## Evidence for each run
 
