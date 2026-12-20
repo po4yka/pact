@@ -2737,6 +2737,142 @@
           }
         }
       }
+    },
+    "Diagnostics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostics"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Диагностика"
+          }
+        }
+      }
+    },
+    "Public exchange is off. The protocol profiles still need approval." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public exchange is off. The protocol profiles still need approval."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обмен в релизной версии отключён. Профили протокола ещё не утверждены."
+          }
+        }
+      }
+    },
+    "To see the current format, unlock the vault and open Local journal. Preparing the journal changes format 2 to format 3." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To see the current format, unlock the vault and open Local journal. Preparing the journal changes format 2 to format 3."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы узнать формат, разблокируйте хранилище и откройте «Локальный журнал». При подготовке журнала формат 2 меняется на формат 3."
+          }
+        }
+      }
+    },
+    "Device checks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device checks"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверки устройства"
+          }
+        }
+      }
+    },
+    "Share build report" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share build report"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться отчётом о сборке"
+          }
+        }
+      }
+    },
+    "Pact could not read the core version." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not read the core version."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось узнать версию ядра."
+          }
+        }
+      }
+    },
+    "Build report" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build report"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отчёт о сборке"
+          }
+        }
+      }
+    },
+    "Only the text in this section is shared. Device checks stay on this phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the text in this section is shared. Device checks stay on this phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передаётся только текст из этого раздела. Результаты проверок устройства остаются на этом телефоне."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
