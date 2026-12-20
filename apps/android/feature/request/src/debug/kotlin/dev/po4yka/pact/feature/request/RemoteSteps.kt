@@ -122,19 +122,22 @@ internal fun RemoteGuides(
     }
     if (expanded) {
         Text(stringResource(if (files) R.string.remote_fallback else R.string.remote_safety))
-        if (!files) {
-            var guide by remember(chat) { mutableStateOf(chat ?: Chat.Signal) }
-            if (chat == null) {
-                Text(stringResource(R.string.remote_reference))
-                Column(Modifier.selectableGroup()) {
-                    for (item in Chat.entries.filter { it.guide != null }) {
-                        ChatChoice(item, guide, { guide = it }, reference = true)
-                    }
-                }
+        if (!files) ChatInstructions(chat)
+    }
+}
+
+@Composable
+private fun ChatInstructions(chat: Chat?) {
+    var guide by remember(chat) { mutableStateOf(chat ?: Chat.Signal) }
+    if (chat == null) {
+        Text(stringResource(R.string.remote_reference))
+        Column(Modifier.selectableGroup()) {
+            for (item in Chat.entries.filter { it.guide != null }) {
+                ChatChoice(item, guide, { guide = it }, reference = true)
             }
-            guide.guide?.let { Text(stringResource(it), Modifier.padding(vertical = 8.dp)) }
         }
     }
+    guide.guide?.let { Text(stringResource(it), Modifier.padding(vertical = 8.dp)) }
 }
 
 @Composable
