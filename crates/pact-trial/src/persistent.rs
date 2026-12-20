@@ -62,22 +62,7 @@ impl TrialExchange {
         if self.store.is_some() {
             self.check_snapshot(&s.journal.original)?;
             let now = reading(local_time(self)?)?;
-            if let Ok(pair) = s.pairing.ready()
-                && s.journal.active(pair.relationship.as_bytes())?.rotation.blocked()
-            {
-                s.deselect();
-            }
-            s.journal.expire(now);
-            s.journal.tick_rotation(now)?;
-            crate::archive::expire(&mut s.journal, now.utc)?;
-            if let Ok(pair) = s.pairing.ready()
-                && s.journal
-                    .active(pair.relationship.as_bytes())?
-                    .live
-                    .is_none()
-            {
-                s.operation = Operation::None;
-            }
+            s.refresh(now)?;
             self.flush(&mut s.journal, committed)?;
             *committed = false;
         }
@@ -133,6 +118,7 @@ impl Session {
         )?;
         let pin = self.journal.active(id)?;
         self.pairing.restore(pin)?;
+        self.pairing.bind_link(&self.journal)?;
         let mut resume = TrialResume {
             contact: self.contact().ok_or(Rejected)?,
             outgoing: None,
@@ -142,11 +128,7 @@ impl Session {
         let Some(live) = &pin.live else {
             return Ok(resume);
         };
-        let start = LocalTime {
-            utc: UtcTime::from_unix_epoch(Duration::from_millis(live.window.start.utc)),
-            elapsed: MonotonicTime::from_origin(Duration::from_millis(live.window.start.elapsed)),
-            boot: Some(live.window.start.boot),
-        };
+        let start = start_time(live);
         let now = local_time(e)?;
         if live.window.advance(reading(now)?).is_none() {
             return Err(Stale);
@@ -178,15 +160,17 @@ impl Session {
 }
 
 impl Pin {
-    fn contact(&self) -> Result<TrialContact> {
+    fn contact(&self, journal: &Journal) -> Result<TrialContact> {
+        let head = journal.link_head(self.device)?;
         let peer = Card::read(&self.peer)?;
         Ok(TrialContact {
             remote: self.remote.clone(),
             device_id: fingerprint(peer.device.as_bytes()),
             device_name: peer.name.as_str().to_owned(),
             relationship_id: self.id.to_vec(),
-            trust_version: 1,
-            trust_hash: self.head.to_vec(),
+            trust_version: head.map_or(1, |h| h.version.get()),
+            trust_hash: head
+                .map_or_else(|| self.head.to_vec(), |h| h.state_hash.as_bytes().to_vec()),
         })
     }
 }
@@ -254,7 +238,7 @@ impl TrialExchange {
                 .pins
                 .iter()
                 .filter(|p| !p.revoked)
-                .map(Pin::contact)
+                .map(|p| p.contact(&s.journal))
                 .collect()
         })
     }
@@ -326,5 +310,40 @@ impl TrialExchange {
             s.journal.rows.retain(|r| r.status.open());
             Ok(())
         })
+    }
+}
+
+impl Session {
+    fn refresh(&mut self, now: pact_trust::Reading) -> Result<()> {
+        if let Ok(pair) = self.pairing.ready()
+            && self
+                .journal
+                .active(pair.relationship.as_bytes())?
+                .rotation
+                .blocked()
+        {
+            self.deselect();
+        }
+        self.journal.expire(now);
+        self.journal.tick_rotation(now)?;
+        crate::archive::expire(&mut self.journal, now.utc)?;
+        if let Ok(pair) = self.pairing.ready()
+            && self
+                .journal
+                .active(pair.relationship.as_bytes())?
+                .live
+                .is_none()
+        {
+            self.operation = Operation::None;
+        }
+        Ok(())
+    }
+}
+
+fn start_time(live: &crate::journal::Live) -> LocalTime {
+    LocalTime {
+        utc: UtcTime::from_unix_epoch(Duration::from_millis(live.window.start.utc)),
+        elapsed: MonotonicTime::from_origin(Duration::from_millis(live.window.start.elapsed)),
+        boot: Some(live.window.start.boot),
     }
 }

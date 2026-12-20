@@ -108,6 +108,12 @@ fn gaps_suspend_operations_until_the_exact_missing_event_arrives() {
     assert_eq!(status.version, 2);
     assert!(
         f.observer
+            .open()
+            .start_rotation(f.peer.clone(), f.observer.native())
+            .is_err()
+    );
+    assert!(
+        f.observer
             .selected(&f.peer)
             .request_payment(draft())
             .is_err()
@@ -202,4 +208,43 @@ fn same_version_conflicts_and_divergent_earlier_branches_are_sticky() {
                 .is_err()
         );
     }
+}
+
+#[test]
+fn a_link_change_binds_later_requests_and_replies_to_the_new_head() {
+    let f = Family::setup();
+    let other = history(&f.primary).secondary_id;
+    let id = f
+        .primary
+        .open()
+        .contacts()
+        .unwrap()
+        .into_iter()
+        .find(|p| p.device_id == other)
+        .unwrap()
+        .relationship_id;
+    let old = f
+        .secondary
+        .selected(&id)
+        .request(TrialIntent::ContactCheck)
+        .unwrap();
+    let update = f.change("checks");
+    assert!(f.primary.selected(&id).review(old).is_err());
+    f.secondary.open().apply_trust(update).unwrap();
+    let primary = f.primary.selected(&id);
+    let second = f.secondary.selected(&id);
+    assert_eq!(primary.contact().unwrap().unwrap().trust_version, 3);
+    assert_eq!(
+        primary.contact().unwrap().unwrap().trust_hash,
+        second.contact().unwrap().unwrap().trust_hash
+    );
+    let request = primary.request(TrialIntent::ContactCheck).unwrap();
+    let review = second.review(request).unwrap();
+    let reply = second
+        .decide(review.operation_id, super::TrialDecision::Decline)
+        .unwrap();
+    assert_eq!(
+        primary.accept(reply).unwrap().decision,
+        Some(super::TrialDecision::Decline)
+    );
 }

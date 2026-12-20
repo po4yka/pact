@@ -78,6 +78,7 @@ impl Journal {
 
     fn circle_route(&self, e: &TrialExchange, peer: &[u8]) -> Result<Pairing> {
         let pin = self.active(peer)?;
+        self.check_operation(self.local_card()?.device, pin.device, false)?;
         if !self.circle.contains(&pin.id) {
             return Err(Rejected);
         }

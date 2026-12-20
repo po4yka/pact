@@ -128,6 +128,27 @@ impl Journal {
         Ok(())
     }
 
+    // Only the endpoints of the accepted link share this scope. Sending its
+    // hash to an unrelated peer would disclose a stable cross-contact tag.
+    pub(crate) fn link_head(&self, peer: DeviceId) -> Result<Option<pact_protocol::TrustHead>> {
+        use pact_types::{TrustStateHash, TrustStateVersion};
+        for link in &self.links {
+            if link.log.0.is_empty() || (link.primary != peer && link.secondary != peer) {
+                continue;
+            }
+            let local = self.local_card()?.device;
+            if local != link.primary && local != link.secondary {
+                continue;
+            }
+            let state = link.state(self)?;
+            return Ok(Some(pact_protocol::TrustHead {
+                version: TrustStateVersion::new(state.version).ok_or(Rejected)?,
+                state_hash: TrustStateHash::from_bytes(state.hash),
+            }));
+        }
+        Ok(None)
+    }
+
     pub(crate) fn check_operation(
         &self,
         local: DeviceId,

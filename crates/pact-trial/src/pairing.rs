@@ -308,6 +308,16 @@ impl Pairing {
         Ok(())
     }
 
+    /// Pin the current state for operations between two managed devices.
+    pub(crate) fn bind_link(&mut self, journal: &crate::journal::Journal) -> Result<()> {
+        let pair = self.pins.as_mut().ok_or(Stale)?;
+        if let Some(head) = journal.link_head(pair.peer.endpoint.device)? {
+            pair.local.head = head;
+            pair.peer.head = head;
+        }
+        Ok(())
+    }
+
     /// Returns the pair when the user confirmed it.
     pub(crate) fn ready(&self) -> Result<&Pair> {
         if !self.confirmed {
