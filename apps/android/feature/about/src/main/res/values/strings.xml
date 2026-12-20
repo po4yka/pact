@@ -43,4 +43,13 @@
     <string name="about_token_story">The Pact symbol is a split token. Each person keeps one half. The lines match when the halves are side by side.</string>
     <string name="about_token_hint">Tap the token or drag it sideways.</string>
     <string name="about_token_tap">Tap the token to separate or align the halves.</string>
+    <string name="diagnostics">Diagnostics</string>
+    <string name="diagnostics_policy">Public exchange is off. The protocol profiles still need approval.</string>
+    <string name="diagnostics_format">Unlock the vault and open Local journal to see the current format. Preparing the journal changes format 2 to format 3.</string>
+    <string name="diagnostics_report">Build report</string>
+    <string name="diagnostics_privacy">Only this report is shared. Device checks stay on this phone.</string>
+    <string name="diagnostics_share">Share build report</string>
+    <string name="diagnostics_close">Close</string>
+    <string name="diagnostics_unavailable">Pact could not read the core version.</string>
+    <string name="diagnostics_share_failed">Pact could not open the share menu.</string>
 </resources>

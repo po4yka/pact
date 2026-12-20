@@ -35,3 +35,10 @@ internal fun deviceSupport(
     }
     return report
 }
+
+/** Refresh the same prompt-free capability check as the locked vault. */
+@Composable
+fun DeviceDiagnostics() {
+    val support = deviceSupport(0) ?: return
+    DeviceSupportPanel(null, support.report, hasGuidance = false)
+}
