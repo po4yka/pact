@@ -65,7 +65,7 @@ private fun summary(event: TrustEvent) =
         stringResource(event.permission.label),
     )
 
-private class ProposedChange(val link: TrustHistory, val packet: ByteArray)
+private class ProposedChange(val link: TrustHistory, val saved: TrustHistory, val packet: ByteArray)
 
 @Composable
 internal fun TrustActions(
@@ -83,7 +83,10 @@ internal fun TrustActions(
             attemptTransfer({ operation.notice = R.string.policy_failed }) {
                 val bytes = context.readDocument(uri, Document.Device)
                 operation.run(R.string.policy_failed) {
-                    preview = ProposedChange(devices.inspectTrust(bytes), bytes)
+                    val link = devices.inspectTrust(bytes)
+                    val saved = history?.singleOrNull(link::sameLinkAs)
+                    if (saved == null) operation.notice = R.string.policy_failed
+                    else preview = ProposedChange(link, saved, bytes)
                 }
             }
         }
@@ -97,23 +100,14 @@ internal fun TrustActions(
     }
     preview?.let { change ->
         TrustConfirmation(
-            previewText(change.link),
+            previewText(change.link, change.saved),
             { preview = null },
         ) {
             preview = null
             operation.run(R.string.policy_failed) {
                 val updated = devices.applyTrust(change.packet)
                 history =
-                    links
-                        .map {
-                            if (
-                                it.primaryId == updated.primaryId &&
-                                    it.secondaryId == updated.secondaryId
-                            )
-                                updated
-                            else it
-                        }
-                        .toImmutableList()
+                    links.map { if (it.sameLinkAs(updated)) updated else it }.toImmutableList()
             }
         }
     }
@@ -167,17 +161,18 @@ private fun TrustEntry(
         }
         link.events.forEach { event ->
             Text(summary(event), Modifier.sensitiveData())
-            TransferButton(R.string.policy_send) {
-                output(DeviceDocument(R.string.policy_share, event.packet))
-            }
+            if (event.packet.isNotEmpty())
+                TransferButton(R.string.policy_send) {
+                    output(DeviceDocument(R.string.policy_share, event.packet))
+                }
         }
     }
 }
 
 @Composable
-private fun previewText(link: TrustHistory): String {
+private fun previewText(link: TrustHistory, saved: TrustHistory): String {
     val incoming = link.events.last()
-    val waiting = link.events.dropLast(1).filter { it.version > link.version }
+    val waiting = saved.waiting
     var body = identity(link) + "\n" + summary(incoming) + "\n" + status(link)
     if (link.localSecondary) body += "\n" + stringResource(R.string.policy_this)
     if (waiting.isNotEmpty()) {
@@ -214,7 +209,7 @@ private fun ManageTrust(
         .filter {
             it != TrustPermission.Linked &&
                 it != active &&
-                (link.status != "blocked" || it == TrustPermission.Revoked)
+                (!link.revocationOnly || it == TrustPermission.Revoked)
         }
         .forEach { permission ->
             TransferButton(permission.label) { choice = permission }

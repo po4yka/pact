@@ -40,9 +40,17 @@ internal constructor(
     public val secondaryId: String = source.secondaryId
     public val secondaryName: String = source.secondaryName
     public val canManage: Boolean = source.canManage
+    public val revocationOnly: Boolean = source.revocationOnly
     public val localSecondary: Boolean = source.localSecondary
     public val status: String = source.status
     public val version: ULong = source.version
+
+    public fun sameLinkAs(other: TrustHistory): Boolean =
+        primaryId == other.primaryId && secondaryId == other.secondaryId
+
+    /** Read this from the saved history. A preview can advance across several saved events. */
+    public val waiting: List<TrustEvent>
+        get() = events.filter { it.version > version }
 
     internal val effectivePermission: TrustPermission?
         get() =

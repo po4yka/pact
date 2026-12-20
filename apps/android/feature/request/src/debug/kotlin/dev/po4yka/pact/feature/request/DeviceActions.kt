@@ -91,7 +91,8 @@ private fun DeviceDialog(
                         ),
                         Modifier.sensitiveData(),
                     )
-                    TransferButton(R.string.device_resend) { resend(link.event) }
+                    if (link.event.isNotEmpty())
+                        TransferButton(R.string.device_resend) { resend(link.event) }
                 }
             }
         },

@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
 import dev.po4yka.pact.core.ffi.DeviceGeneration
 import dev.po4yka.pact.core.ffi.DeviceRotation
@@ -47,6 +48,7 @@ internal fun RotationActions(
     }
     book.devices.forEach { contact ->
         TextButton(
+            enabled = contact.access != ContactAccess.Paused,
             onClick = {
                 selected = null
                 step = null
@@ -58,7 +60,9 @@ internal fun RotationActions(
             modifier = Modifier.sensitiveData(),
         ) {
             val label =
-                if (keys.needsOffer(contact))
+                if (contact.access == ContactAccess.Paused)
+                    contact.label + "\n" + stringResource(R.string.contact_paused)
+                else if (keys.needsOffer(contact))
                     stringResource(R.string.generation_pending, contact.label)
                 else contact.label
             Text(label, Modifier.sensitiveData())

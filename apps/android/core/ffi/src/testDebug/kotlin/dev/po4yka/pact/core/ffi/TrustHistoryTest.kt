@@ -21,6 +21,7 @@ class TrustHistoryTest {
             "B",
             "Tablet",
             false,
+            false,
             true,
             "missing",
             2u,
@@ -40,6 +41,23 @@ class TrustHistoryTest {
         assertEquals(laterVersion, view.events.last().version)
         assertEquals(TrustPermission.Checks, view.events.last().permission)
         assertArrayEquals(laterPacket, view.events.last().packet)
+    }
+
+    @Test
+    fun savedSuccessorsRemainVisibleWhenAPreviewClosesTheGap() {
+        val saved = link.display()
+        val projected = link.copy(version = laterVersion, status = "current").display()
+        assertTrue(saved.sameLinkAs(projected))
+        assertFalse(saved.sameLinkAs(link.copy(primaryId = "C").display()))
+        assertEquals(listOf(laterVersion), saved.waiting.map { it.version })
+        assertTrue(projected.waiting.isEmpty())
+    }
+
+    @Test
+    fun theLastManagementSlotOnlyAllowsRevocation() {
+        val restricted = link.copy(canManage = true, revocationOnly = true).display()
+        assertTrue(restricted.revocationOnly)
+        assertFalse(link.display().revocationOnly)
     }
 
     @Test

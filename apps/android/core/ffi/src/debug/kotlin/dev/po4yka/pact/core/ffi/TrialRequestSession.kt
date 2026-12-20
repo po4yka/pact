@@ -115,7 +115,8 @@ internal class TrialRequestSession(
     override suspend fun select(contact: SavedContact): ResumedContact? = call {
         val id = contact.id()
         if (
-            it.deviceRotation().pending.any { peer -> peer.contentEquals(id) } ||
+            contact.access == ContactAccess.Paused ||
+                it.deviceRotation().pending.any { peer -> peer.contentEquals(id) } ||
                 it.currentRotation(id).display().pausesRequests
         ) {
             it.beginPairing()
