@@ -27,7 +27,7 @@ Each contact has at most one pending operation. The request ID is unique across 
 
 ## Clock continuity
 
-After authorization, Rust reads the Unix second on journal preparation, unlock, cleanup, recovery, entry submission and repeat delivery. Unlock and preparation of schema 2 need no journal clock. A time from the caller sets a lower bound. A failed time callback stops the operation. Rust saves expiry even when the requested action fails because its deadline has passed. During repeat delivery it checks again after a write and saves any further expiry before it returns a result.
+After authorization, Rust reads the Unix second on journal preparation, unlock, cleanup, recovery, entry submission and repeat delivery. Unlock and preparation of schema 2 need no journal clock. Rust uses the platform UTC reading to check for clock rollback. A later time from the caller can only shorten the remaining time. A failed time callback stops the operation. If the callback fails after a commit during repeat delivery, Rust reports an unknown outcome. Rust saves expiry even when the requested action fails because its deadline has passed. During repeat delivery it checks again after a write and saves any further expiry before it returns a result.
 
 For new requests, `Vault::record` uses the interactive rule. Only Rust can call `Vault::begin_timed` with an explicit [time policy](../../crates/pact-vault/src/journal/timing.rs). The caller must verify that the signed terms allow the policy. The local budget cannot exceed five minutes for an interactive request or 24 hours for a deferred request. The two limits do not admit a release profile.
 
