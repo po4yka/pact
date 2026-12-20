@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 mod actions;
+mod aliases;
 mod circle;
 mod compatibility;
 mod deferred;

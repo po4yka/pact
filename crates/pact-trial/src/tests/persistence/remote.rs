@@ -236,12 +236,19 @@ fn in_person_upgrade_rotates_only_a_matching_active_remote_route() {
     let left = a.code(Act::Compare, &answer);
     let right = b.code(Act::Compare, &first);
     let old = finish(&a, &b, &left, &right);
+    a.open()
+        .set_contact_alias(old.clone(), Some("Work".into()))
+        .unwrap();
     let outgoing = a.selected(&old);
     outgoing.request(TrialIntent::ContactCheck).unwrap();
     assert!(a.link(&b).is_err());
     outgoing.cancel_pending().unwrap();
     let new = a.link(&b).unwrap();
     assert_ne!(old, new);
+    assert_eq!(
+        a.open().contacts().unwrap()[0].local_alias.as_deref(),
+        Some("Work")
+    );
     assert!(a.open().select(old).is_err());
     assert!(a.open().contacts().unwrap()[0].remote.is_none());
     let history = a.open().history().unwrap();

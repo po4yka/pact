@@ -1291,6 +1291,15 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func select(relationshipId: Data) throws  -> TrialResume
 
     /**
+     * Changes a private display label. Pass no label to remove it.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, invalid names and failed commits.
+     */
+    func setContactAlias(relationshipId: Data, alias: String?) throws
+
+    /**
      * Applies one user action to the encrypted journal. The witness id is local.
      *
      * # Errors
@@ -2334,6 +2343,23 @@ open func select(relationshipId: Data)throws  -> TrialResume  {
         FfiConverterData.lower(relationshipId),uniffiCallStatus
     )
 })
+}
+
+    /**
+     * Changes a private display label. Pass no label to remove it.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, invalid names and failed commits.
+     */
+open func setContactAlias(relationshipId: Data, alias: String?)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_set_contact_alias(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),
+        FfiConverterOptionString.lower(alias),uniffiCallStatus
+    )
+}
 }
 
     /**
@@ -3450,6 +3476,10 @@ public struct TrialContact: Equatable, Hashable {
      * The hash of the trust head of the peer (64 bytes).
      */
     public let trustHash: Data
+    /**
+     * A local label. Never part of a signed card or a peer identity.
+     */
+    public let localAlias: String?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -3472,13 +3502,17 @@ public struct TrialContact: Equatable, Hashable {
          */trustVersion: UInt64,
         /**
          * The hash of the trust head of the peer (64 bytes).
-         */trustHash: Data) {
+         */trustHash: Data,
+        /**
+         * A local label. Never part of a signed card or a peer identity.
+         */localAlias: String?) {
         self.remote = remote
         self.deviceId = deviceId
         self.deviceName = deviceName
         self.relationshipId = relationshipId
         self.trustVersion = trustVersion
         self.trustHash = trustHash
+        self.localAlias = localAlias
     }
 
 
@@ -3502,7 +3536,8 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
                 deviceName: FfiConverterString.read(from: &buf),
                 relationshipId: FfiConverterData.read(from: &buf),
                 trustVersion: FfiConverterUInt64.read(from: &buf),
-                trustHash: FfiConverterData.read(from: &buf)
+                trustHash: FfiConverterData.read(from: &buf),
+                localAlias: FfiConverterOptionString.read(from: &buf)
         )
     }
 
@@ -3513,6 +3548,7 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
         FfiConverterData.write(value.relationshipId, into: &buf)
         FfiConverterUInt64.write(value.trustVersion, into: &buf)
         FfiConverterData.write(value.trustHash, into: &buf)
+        FfiConverterOptionString.write(value.localAlias, into: &buf)
     }
 }
 
@@ -9427,6 +9463,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_select() != 36176) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_set_contact_alias() != 24893) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_remote_pair() != 54483) {
