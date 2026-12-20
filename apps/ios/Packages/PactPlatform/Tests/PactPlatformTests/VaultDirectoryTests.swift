@@ -192,7 +192,7 @@ private final class TestSlots: SecureStorage {
                 throw .storageFailure
             }
         }
-        func controller() throws -> RustPactVault {
+        func controller() throws -> any PactVault {
             try RustPactVault(
                 directory: directory.path,
                 storage: slots,

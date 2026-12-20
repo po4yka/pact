@@ -49,6 +49,10 @@ actor DelayedVault: PactVault {
         response = nil
     }
 
+    func prepareJournal() async throws(PactCoreError) -> VaultStatus {
+        throw .unsupportedCapability
+    }
+
     nonisolated func lock() {}
 }
 

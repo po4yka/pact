@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
+internal import PactCoreBindings
+
 /// A local vault action. The API accepts only inputs for the selected action.
 public enum VaultAction: Sendable {
     case create
@@ -68,6 +70,9 @@ public protocol PactVault: AnyObject, Sendable {
     /// Completes an action on a background executor. It can show a system prompt.
     func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus
 
+    /// Prepares the local journal in an unlocked session.
+    func prepareJournal() async throws(PactCoreError) -> VaultStatus
+
     /// Invalidates this handle synchronously, including any operation waiting for a prompt.
     func lock() throws(PactCoreError)
 }
@@ -98,4 +103,48 @@ public struct VaultRecord: Sendable, Equatable {
     public let deadline: UInt64
     /// Saved state on the device.
     public let phase: Phase
+}
+
+extension VaultStatus {
+    init(_ result: PactCoreBindings.VaultStatus) {
+        self.init(
+            keyGeneration: result.keyGeneration,
+            label: result.label,
+            recipientGeneration: result.recipientGeneration,
+            retiringGeneration: result.retiringGeneration,
+            journal: result.journal?.map(VaultContact.init)
+        )
+    }
+}
+
+extension VaultContact {
+    init(_ contact: PactCoreBindings.JournalContact) {
+        let restriction: Access =
+            switch contact.access {
+            case .active: .active
+            case .suspended: .suspended
+            case .revoked: .revoked
+            }
+        self.init(
+            label: contact.label,
+            access: restriction,
+            operations: contact.operations.map(VaultRecord.init)
+        )
+    }
+}
+
+extension VaultRecord {
+    init(_ operation: PactCoreBindings.JournalOperation) {
+        let state: Phase =
+            switch operation.phase {
+            case .awaitingReview: .awaitingReview
+            case .awaitingReply: .awaitingReply
+            case .approved: .approved
+            case .declined: .declined
+            case .cancelled: .cancelled
+            case .expired: .expired
+            case .invalidated: .invalidated
+            }
+        self.init(incoming: operation.incoming, deadline: operation.deadline, phase: state)
+    }
 }
