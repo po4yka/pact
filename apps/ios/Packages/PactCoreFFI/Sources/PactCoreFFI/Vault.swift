@@ -202,7 +202,9 @@ public struct VaultCapacity: Equatable, Sendable {
     public let retentionDays: UInt32
     /// Whether the writer reports capacity pressure.
     public let nearLimit: Bool
+}
 
+extension VaultCapacity {
     init(_ value: PactCoreBindings.JournalCapacity) {
         events = value.events
         eventLimit = value.eventLimit
