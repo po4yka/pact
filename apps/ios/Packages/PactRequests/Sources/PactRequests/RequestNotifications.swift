@@ -74,7 +74,9 @@
         private func refresh() async {
             let settings = await UNUserNotificationCenter.current().notificationSettings()
             guard !Task.isCancelled else { return }
-            status = settings.authorizationStatus
+            status =
+                settings.authorizationStatus == .authorized && settings.alertSetting != .enabled
+                ? .denied : settings.authorizationStatus
         }
 
         private func ask() async {
@@ -82,7 +84,7 @@
             failed = false
             do {
                 _ = try await UNUserNotificationCenter.current().requestAuthorization(
-                    options: [.alert, .badge]
+                    options: .alert
                 )
             } catch {
                 failed = true

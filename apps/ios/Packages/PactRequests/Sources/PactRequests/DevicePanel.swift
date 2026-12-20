@@ -42,6 +42,11 @@
                 }
             }
             .privacyCover()
+            .onChange(of: model.snapshot?.contacts) { _, contacts in
+                guard let selected, contacts?.contains(selected) != true else { return }
+                self.selected = nil
+                output = nil
+            }
             .interactiveDismissDisabled(model.busy)
             .task { await perform(.links) }
             .modifier(TransferExport(document: $document))

@@ -49,7 +49,10 @@
         }
 
         private func animate() async {
-            guard let packet = await model.delivery(kind), !Task.isCancelled else { return }
+            guard let packet = await model.delivery(kind), !Task.isCancelled else {
+                if !Task.isCancelled { failed = true }
+                return
+            }
             do {
                 let parts = try TrialQr.parts(kind == .request ? .capsule : .reply, bytes: packet)
                 while !Task.isCancelled {

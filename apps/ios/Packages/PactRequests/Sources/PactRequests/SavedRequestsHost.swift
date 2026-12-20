@@ -208,6 +208,7 @@ private struct DirectoryScreen: View {
             Text(verbatim: contact.fingerprint).font(.caption.monospaced())
                 .foregroundStyle(Color(uiColor: .label))
             #if DEBUG
+                ContactTrustLabel(contact: contact, trust: model.trust)
                 if snapshot.pausedRelationship == contact.id {
                     Text(
                         requestsText(
@@ -309,6 +310,7 @@ private struct DirectoryScreen: View {
                 Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
             }
             #if DEBUG
+                RecoveryGuide()
                 if let scanner { EmergencyRecovery(scanner: scanner) }
             #endif
             if model.invalidEvent {

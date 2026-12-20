@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
 #if DEBUG
-    import Foundation
     import Observation
     import PactCoreFFI
     import SwiftUI
@@ -19,11 +18,11 @@
 
         func set(_ show: Bool, directory: SavedInbox) async {
             guard show else { stop(); return }
-            guard directory.snapshot != nil, !asking else { return }
+            guard directory.snapshot != nil, !asking, !enabled else { return }
             asking = true
             let start = generation
             let center = UNUserNotificationCenter.current()
-            _ = try? await center.requestAuthorization(options: [.badge, .alert])
+            _ = try? await center.requestAuthorization(options: .badge)
             let settings = await center.notificationSettings()
             guard generation == start, directory.snapshot != nil else { return }
             asking = false
@@ -34,8 +33,8 @@
             poll = Task { [weak self, weak directory] in
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .seconds(30))
-                    guard let directory, !Task.isCancelled, directory.canSwitch else { continue }
-                    self?.refresh(directory)
+                    guard let self, let directory, !Task.isCancelled else { return }
+                    if !directory.busy && directory.inbox?.flow == nil { refresh(directory) }
                 }
             }
         }

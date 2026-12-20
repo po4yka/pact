@@ -1,6 +1,125 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Open Link devices → Trust history to review signed changes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Link devices → Trust history to review signed changes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте «Связать устройства» → «История доверия», чтобы проверить подписанные изменения."
+          }
+        }
+      }
+    },
+    "Before loss, save an encrypted archive and a signed revocation separately. Keep the archive key in a third place." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before loss, save an encrypted archive and a signed revocation separately. Keep the archive key in a third place."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заранее сохраните зашифрованный архив и подписанный отзыв отдельно. Ключ архива храните в третьем месте."
+          }
+        }
+      }
+    },
+    "After loss, restore the archive before pairing. Scan the paper copy or use the saved revocation file. Ask each contact to block the lost phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After loss, restore the archive before pairing. Scan the paper copy or use the saved revocation file. Ask each contact to block the lost phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После потери восстановите архив до создания пар. Отсканируйте бумажную копию или используйте файл отзыва. Попросите все контакты заблокировать потерянный телефон."
+          }
+        }
+      }
+    },
+    "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update with each contact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update with each contact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На основном телефоне откройте «Связать устройства» → «История доверия», чтобы отозвать связанный телефон. Передайте обновление каждому контакту."
+          }
+        }
+      }
+    },
+    "A restored phone has a new identity. Pair again in person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A restored phone has a new identity. Pair again in person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После восстановления у телефона новый идентификатор. Создайте пары повторно при личной встрече."
+          }
+        }
+      }
+    },
+    "Prepare for or recover from phone loss" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepare for or recover from phone loss"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовка к потере телефона и восстановление"
+          }
+        }
+      }
+    },
+    "Keep both phones unlocked and Pact in front. Check Bluetooth access, then start again with a new code." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep both phones unlocked and Pact in front. Check Bluetooth access, then start again with a new code."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставьте Pact открытым на обоих разблокированных телефонах. Проверьте доступ к Bluetooth и повторите передачу с новым кодом."
+          }
+        }
+      }
+    },
     "Show requests awaiting review on the app icon" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -38,6 +38,7 @@ public final class SavedInbox {
 
     #if DEBUG
         let badge = PendingBadge()
+        private(set) var trust = ContactTrust.empty
         var invitation: Data?
         var pending: TrialTransfer?
         var invalidFile = false
@@ -89,6 +90,9 @@ public final class SavedInbox {
                     .advanceRotation:
                     let refreshed = try await session.perform(.list, reason: "")
                     guard generation == start else { return nil }
+                    let nextTrust = try await ContactTrust.read(session)
+                    guard generation == start else { return nil }
+                    trust = nextTrust
                     snapshot = refreshed
                     badge.refresh(self)
                     CloudAlerts.reconcile(contacts: refreshed.contacts)
@@ -114,6 +118,7 @@ public final class SavedInbox {
         generation += 1
         #if DEBUG
             badge.stop()
+            trust = .empty
             invitation = nil
             pending = nil
             invalidFile = false
@@ -170,12 +175,24 @@ public final class SavedInbox {
                 reason: String(localized: requestsText("Create a revocation for this device"))
             )
             guard start == generation else { return }
-            apply(next, after: action)
+            try await loadPolicy(next, after: action)
         } catch {
             guard start == generation else { return }
             lock()
             failure = (error as? ApprovalError ?? .internalFailure).journalMessage
         }
+    }
+
+    private func loadPolicy(_ next: JournalSnapshot, after action: JournalAction) async throws {
+        #if DEBUG
+            let start = generation
+            if next.hasIdentity, next.selected == nil {
+                let nextTrust = try await ContactTrust.read(session)
+                guard generation == start else { return }
+                trust = nextTrust
+            }
+        #endif
+        apply(next, after: action)
     }
 
     private func apply(_ next: JournalSnapshot, after action: JournalAction) {

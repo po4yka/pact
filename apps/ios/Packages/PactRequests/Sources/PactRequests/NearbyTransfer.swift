@@ -30,6 +30,11 @@
                     VStack(alignment: .leading, spacing: 16) {
                         if failed || radio.state == .failed {
                             Text(requestsText("Transfer stopped. Check Bluetooth and try again."))
+                            Text(
+                                requestsText(
+                                    "Keep both phones unlocked and Pact in front. Check Bluetooth access, then start again with a new code."
+                                )
+                            )
                         } else if scanning {
                             camera
                         } else {

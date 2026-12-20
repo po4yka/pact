@@ -140,7 +140,7 @@
                 if record.canManage {
                     ForEach([TrustEvent.Permission.checks, .full, .revoked], id: \.rawValue) {
                         value in
-                        if record.applied != value {
+                        if record.applied != value, record.status != .blocked || value == .revoked {
                             Button(value.title, role: value == .revoked ? .destructive : nil) {
                                 change = TrustChoice(record: record, permission: value)
                             }
