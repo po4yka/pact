@@ -80,7 +80,6 @@ class RemoteStepsTest {
         compose.onNodeWithText("Telegram · секретный чат").assertIsSelected()
         compose.onAllNodesWithText("Signal")[1].assertIsSelected()
         compose.onNodeWithText("Продолжить с этим выбором").assertIsDisplayed().assertIsEnabled()
-        // Draw the composed view directly. The Robolectric window can still show a blank frame.
         val image = compose.runOnIdle {
             Bitmap.createBitmap(content.width, content.height, Bitmap.Config.ARGB_8888).also {
                 content.draw(Canvas(it))
