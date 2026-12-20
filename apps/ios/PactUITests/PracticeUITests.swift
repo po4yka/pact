@@ -85,7 +85,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         practice.tap()
         XCTAssertTrue(app.buttons["All rows match"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["Contacts"].isSelected)
-        app.tabBars.buttons["Vault"].tap()
+        app.buttons["practice.finish"].tap()
         XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["How Pact works"].waitForExistence(timeout: 5))
         XCTAssertFalse(start.exists)
@@ -168,8 +168,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         sample.tap()
         XCTAssertTrue(app.buttons["Request declined"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["Requests"].isSelected)
-        app.tabBars.buttons["Vault"].tap()
-        app.tabBars.buttons["Requests"].tap()
+        app.buttons["practice.finish"].tap()
         XCTAssertTrue(
             app.descendants(matching: .any)["requests.passcode"].waitForExistence(timeout: 5)
         )
@@ -194,10 +193,12 @@ nonisolated final class PracticeUITests: XCTestCase {
         XCTAssertTrue(review.waitForExistence(timeout: 8))
         capture(app, name: "payment-form")
         review.tap()
-        let error = app.staticTexts.matching(
-            NSPredicate(format: "label BEGINSWITH %@", "Check all fields.")
-        ).firstMatch
+        let error = app.staticTexts["payment.error.currency"]
         XCTAssertTrue(error.waitForExistence(timeout: 8))
+        XCTAssertEqual(
+            error.label,
+            "Enter a supported three-letter currency code in uppercase, such as GEL."
+        )
         XCTAssertFalse(app.buttons["Sign the request"].exists)
         app.buttons["Cancel"].tap()
         XCTAssertTrue(preview.waitForExistence(timeout: 8))
@@ -248,7 +249,8 @@ nonisolated final class PracticeUITests: XCTestCase {
         try audit(app, feedback: comparison)
         app.buttons["Новые коды"].tap()
         XCTAssertTrue(equal.waitForExistence(timeout: 5))
-        tabs["О Pact"].tap()
+        tabs["Настройки"].tap()
+        app.buttons["О Pact"].tap()
         XCTAssertTrue(app.staticTexts["Криптографические профили"].waitForExistence(timeout: 10))
         capture(app, name: "profiles")
     }

@@ -86,7 +86,11 @@ class MainActivity : ComponentActivity() {
         refreshRequests()
         setContent {
             PactTheme {
+                val feedback by vault.hapticsEnabled.collectAsState()
                 PactNavDisplay(
+                    haptics = feedback,
+                    setHaptics = vault::setHapticsEnabled,
+                    openSystem = { openAppSettings() },
                     onLeaveVault = vault::lock,
                     vaultRequests = vaultRequests,
                     transferRequests = transferRequests,

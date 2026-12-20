@@ -44,7 +44,7 @@ import org.robolectric.annotation.GraphicsMode
 internal fun ComposeContentTestRule.assertNavigationSuite(expected: NavigationSuiteType) {
     val root = onRoot().getBoundsInRoot()
     val first = onNode(hasText("Vault") and hasClickAction()).getBoundsInRoot()
-    val last = onNode(hasText("About") and hasClickAction()).getBoundsInRoot()
+    val last = onNode(hasText("Settings") and hasClickAction()).getBoundsInRoot()
     when (expected) {
         NavigationSuiteType.NavigationBar -> {
             assertTrue("$first is not in a bottom bar", first.top >= root.bottom - BarHeight)

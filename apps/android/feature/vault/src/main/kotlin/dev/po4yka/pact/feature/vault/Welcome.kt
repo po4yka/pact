@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -50,7 +51,11 @@ enum class WelcomePractice {
     Replies,
 }
 
-class WelcomeActions(val practice: (WelcomePractice) -> Unit, val visible: (Boolean) -> Unit)
+class WelcomeActions(
+    val practice: (WelcomePractice) -> Unit,
+    val visible: (Boolean) -> Unit,
+    val mode: String? = null,
+)
 
 private val greetingCues = listOf(60L, 330L)
 private val decisionCues = listOf(50L, 260L)
@@ -157,7 +162,7 @@ internal fun WelcomeOrVault(
             actions.visible(true)
             onDispose { actions.visible(false) }
         }
-        Welcome(page, lesson.playback, guide::select, actions.practice, modifier)
+        Welcome(page, lesson.playback, guide::select, actions.practice, modifier, actions.mode)
     }
 }
 
@@ -168,6 +173,7 @@ internal fun Welcome(
     select: (WelcomeStep?) -> Unit,
     practice: (WelcomePractice) -> Unit,
     modifier: Modifier = Modifier,
+    mode: String? = null,
 ) {
     val manual = !PactTheme.motionEnabled || touchExploration()
     val page = if (manual && step.beat != null) WelcomeStep.Ready else step
@@ -207,6 +213,9 @@ internal fun Welcome(
         Spacer(Modifier.weight(1f).heightIn(min = 28.dp))
         WelcomeDrawing(page, if (manual) null else press) { frame.value }
         WelcomeText(type)
+        if (page == WelcomeStep.Ready && mode != null) {
+            Text(mode, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyMedium)
+        }
         Spacer(Modifier.weight(1f).heightIn(min = 32.dp))
         Box(
             Modifier.fillMaxWidth().heightIn(min = 122.dp),

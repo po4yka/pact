@@ -5,10 +5,17 @@
     <string name="vault_prompt_title">Подтвердите доступ к хранилищу</string>
     <string name="vault_prompt_subtitle">Для операции с ключом используйте биометрию или код устройства.</string>
     <string name="tab_vault">Хранилище</string>
-    <string name="tab_about">О Pact</string>
     <string name="shortcut_open">Открыть Pact</string>
     <string name="shortcut_lock_short">Блокировка</string>
     <string name="shortcut_lock_long">Заблокировать хранилище</string>
     <string name="preview_payment">Пример вопроса о переводе</string>
     <string name="contacts_prompt_title">Открыть сохранённые контакты</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="practice_finish">Завершить тренировку</string>
+    <string name="practice_codes">Сравнить учебные коды</string>
+    <string name="practice_replies">Разобрать пример ответа</string>
+    <string name="system_settings">Системные настройки Pact</string>
+    <string name="about_pact">О Pact</string>
+    <string name="mode_trial">Пробная сборка. Используйте только тестовые запросы.</string>
+    <string name="mode_local">Локальный режим. Доступны тренировки и просмотр черновика. Обмен отключён.</string>
 </resources>

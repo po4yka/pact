@@ -60,6 +60,7 @@ struct CodeExercise {
 }
 
 struct ContactPractice: View {
+    var finish: (() -> Void)?
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var exercise = CodeExercise()
@@ -106,6 +107,16 @@ struct ContactPractice: View {
                 }
             }
             .navigationTitle("Contacts")
+            .toolbar {
+                if let finish {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(action: finish) {
+                            Label("Finish practice", systemImage: "xmark")
+                        }
+                        .accessibilityIdentifier("practice.finish")
+                    }
+                }
+            }
         }
     }
 
