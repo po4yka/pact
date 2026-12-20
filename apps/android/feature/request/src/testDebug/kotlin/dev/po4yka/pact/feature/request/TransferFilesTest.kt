@@ -8,8 +8,10 @@ import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.io.ByteArrayOutputStream
+import java.io.IOException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runCurrent
@@ -122,6 +124,69 @@ class TransferFilesTest {
         runCurrent()
         assertTrue(write.isCancelled)
         assertEquals(0, output.size())
+    }
+
+    @Test
+    fun cancellationDuringOpenDoesNotRequestBytesOrReportFailure() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val uri = Uri.parse("content://example/open")
+        val output = ByteArrayOutputStream()
+        val io = StandardTestDispatcher(testScheduler)
+        var requested = false
+        val write = launch {
+            val job = coroutineContext.job
+            shadowOf(context.contentResolver).registerOutputStreamSupplier(uri) {
+                job.cancel()
+                output
+            }
+            attemptTransfer({ error("Cancelled open reported as a failure") }) {
+                context.writeDocument(uri, Document.Packet, io) {
+                    requested = true
+                    byteArrayOf(1)
+                }
+            }
+        }
+        write.join()
+        assertFalse(requested)
+        assertTrue(write.isCancelled)
+        assertEquals(0, output.size())
+    }
+
+    @Test
+    fun cancellationAsBytesReturnDoesNotWriteOrReportFailure() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val uri = Uri.parse("content://example/bytes")
+        val output = ByteArrayOutputStream()
+        shadowOf(context.contentResolver).registerOutputStreamSupplier(uri) { output }
+        val io = StandardTestDispatcher(testScheduler)
+        val write = launch {
+            val job = coroutineContext.job
+            attemptTransfer({ error("Cancelled source reported as a failure") }) {
+                context.writeDocument(uri, Document.Packet, io) {
+                    job.cancel()
+                    byteArrayOf(1)
+                }
+            }
+        }
+        write.join()
+        assertTrue(write.isCancelled)
+        assertEquals(0, output.size())
+    }
+
+    @Test
+    fun providerErrorsOnlyReportFailureForAnActiveTransfer() = runTest {
+        var failures = 0
+        val write = launch {
+            attemptTransfer({ failures++ }) {
+                coroutineContext.job.cancel()
+                throw IOException()
+            }
+        }
+        write.join()
+        assertTrue(write.isCancelled)
+        assertEquals(0, failures)
+        attemptTransfer({ failures++ }) { throw IOException() }
+        assertEquals(1, failures)
     }
 
     @Test

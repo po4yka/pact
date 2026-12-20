@@ -14,7 +14,8 @@ import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 private const val MAX_TRANSFER_BYTES = 64 * 1024
@@ -95,9 +96,9 @@ internal suspend fun Context.writeDocument(
     withContext(io) {
         require(contentUri(uri))
         checkNotNull(contentResolver.openOutputStream(uri, "wt")).use { stream ->
-            check(isActive)
+            ensureActive()
             val bytes = source()
-            check(isActive)
+            ensureActive()
             require(bytes.size in 1..type.limit)
             stream.write(bytes)
         }
@@ -138,6 +139,7 @@ internal suspend fun attemptTransfer(failed: () -> Unit, block: suspend () -> Un
     } catch (cancel: CancellationException) {
         throw cancel
     } catch (_: Exception) {
+        currentCoroutineContext().ensureActive()
         failed()
     }
 }
