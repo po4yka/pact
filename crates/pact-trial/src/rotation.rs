@@ -134,10 +134,9 @@ impl Pairing {
 }
 
 impl Journal {
+    /// Allows route confirmation under a checks-only policy. A gap or revocation blocks it.
     fn confirmable(&self, id: &[u8]) -> Result<&Pin> {
         let pin = self.active(id)?;
-        // A route can carry checks while the contact has limited permission.
-        // No route confirmation can repair a missing or revoked trust state.
         self.check_operation(self.local_card()?.device, pin.device, true)?;
         Ok(pin)
     }
@@ -166,6 +165,8 @@ fn clear_outbox(journal: &mut Journal, id: &[u8]) -> Result<()> {
 }
 
 impl TrialExchange {
+    /// Accepts a replacement offer during a challenge only for a later generation
+    /// with the same confirmed predecessor.
     fn suspend(&self, journal: &mut Journal, id: &[u8], packet: &[u8]) -> Result<()> {
         let pairing = Pairing::for_update(self, journal, id, false)?;
         let state = &journal.active(id)?.rotation;
@@ -185,10 +186,6 @@ impl TrialExchange {
                 return Err(Stale);
             }
         }
-        // A later device change can overtake an undelivered challenge.
-        // A valid successor must name the same confirmed predecessor and
-        // strictly advance the proposed generation. Otherwise only the
-        // matching proof can complete a challenge already in progress.
         let offered = match update::proposal(pairing, packet, journal) {
             Ok((key, _)) => key,
             Err(_) if matches!(state.phase, Phase::Challenge(..)) => return Ok(()),

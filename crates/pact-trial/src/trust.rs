@@ -95,8 +95,8 @@ impl Event {
 pub(crate) struct Log(Vec<Event>);
 
 impl Journal {
-    // A terminal packet and its CBOR length, the version-six envelope and
-    // at most 64 extra pin wrappers. Leave the self-revocation budget intact.
+    /// A terminal packet and its CBOR length, the version-six envelope and
+    /// at most 64 extra pin wrappers. Leave the self-revocation budget intact.
     pub(crate) fn trust_reserve(&self) -> usize {
         self.links
             .iter()

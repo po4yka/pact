@@ -11,10 +11,9 @@ use hpke::Serializable;
 use p256::elliptic_curve::ctutils::CtEq;
 use pact_trust::Reading;
 
+/// Reserves unique per-contact references even if local offers share a device public key.
 fn reserve(journal: &Journal, key: &Key, shared_local: bool) -> Result<()> {
     let all = key.hashes()?;
-    // The device public key is shared across local offers. The two
-    // per-contact references must still be unique across all updates.
     let hashes = if shared_local { &all[1..] } else { &all[..] };
     if key.request == key.response
         || [key.request, key.response]

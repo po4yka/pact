@@ -249,6 +249,7 @@ impl Journal {
         Ok(())
     }
 
+    /// Closes all legacy per-contact keys at conversion to keep at most one retiring key.
     fn stage_device(&mut self, emergency: bool, now: Reading) -> Result<TrialDeviceRotation> {
         let ids: Vec<_> = self
             .pins
@@ -259,8 +260,6 @@ impl Journal {
         if ids.is_empty() {
             return Err(Stale);
         }
-        // Legacy per-contact keys may differ. Close them together on
-        // conversion instead of retaining several old device keys.
         let planned = !emergency
             && (!self.device_keys.is_empty()
                 || self.pins.iter().all(|pin| pin.rotation.local.is_none()));

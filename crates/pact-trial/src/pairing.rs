@@ -157,6 +157,7 @@ impl Pairing {
         Ok(())
     }
 
+    /// Sets the route pin. A suspended route can retain a public predecessor for its next offer.
     pub(crate) fn replace_key(&mut self, local: bool, key: &crate::rotation::Key) -> Result<()> {
         let (card, enrollment) = if local {
             (&mut self.local, &self.outgoing)
@@ -178,7 +179,6 @@ impl Pairing {
         next.response = key.response;
         next.generation = key.generation;
         if local {
-            // A suspended device route can need a public predecessor for its offer.
             self.key = key.stored_private()?;
         }
         *pin = next;
