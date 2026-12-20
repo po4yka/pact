@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! A recipient-key change for one confirmed relationship. The device card
+//! Device-wide and single-contact receive key changes. The device card
 //! stays the anchor for independent links, revocation and new introductions.
 
+mod device;
+pub(crate) use device::DeviceKeys;
+pub use device::TrialDeviceRotation;
 mod message;
 mod receive;
 mod state;
@@ -69,7 +72,7 @@ enum Phase {
     #[default]
     Idle,
     Offer(Key, [u8; 64]),
-    Suspended,
+    Suspended(u64),
     Challenge(Key, Secret),
     Proof,
     Complete,
@@ -77,6 +80,8 @@ enum Phase {
 
 #[derive(Default)]
 pub(crate) struct State {
+    pending: bool,
+    retain: bool,
     local: Option<Key>,
     peer: Option<Key>,
     retired: Option<Retired>,
@@ -90,7 +95,8 @@ pub(crate) struct State {
 impl State {
     /// The first outgoing offer has not changed either route. A retry must preserve that offer.
     pub(crate) fn original_routes(&self) -> bool {
-        self.local.is_none()
+        !self.pending
+            && self.local.is_none()
             && self.peer.is_none()
             && matches!(self.phase, Phase::Idle | Phase::Offer(..))
     }
@@ -114,7 +120,7 @@ impl Pairing {
     }
 
     fn for_update(e: &TrialExchange, journal: &Journal, id: &[u8], previous: bool) -> Result<Self> {
-        let pin = journal.active(id)?;
+        let pin = journal.confirmable(id)?;
         let mut p = Self::default();
         p.attach(
             journal.profile.as_ref().ok_or(Stale)?,
@@ -124,6 +130,16 @@ impl Pairing {
         p.load_pin(pin)?;
         p.apply_rotation(pin, previous)?;
         Ok(p)
+    }
+}
+
+impl Journal {
+    fn confirmable(&self, id: &[u8]) -> Result<&Pin> {
+        let pin = self.active(id)?;
+        // A route can carry checks while the contact has limited permission.
+        // No route confirmation can repair a missing or revoked trust state.
+        self.check_operation(self.local_card()?.device, pin.device, true)?;
+        Ok(pin)
     }
 }
 
@@ -153,10 +169,10 @@ impl TrialExchange {
     fn suspend(&self, journal: &mut Journal, id: &[u8], packet: &[u8]) -> Result<()> {
         let pairing = Pairing::for_update(self, journal, id, false)?;
         let state = &journal.active(id)?.rotation;
-        if state.input == digest(packet) || matches!(state.phase, Phase::Challenge(..)) {
+        if state.input == digest(packet) {
             return Ok(());
         }
-        if matches!(state.phase, Phase::Suspended) || state.used.len() >= MAX_HASHES {
+        if state.used.len() >= MAX_HASHES && !matches!(state.phase, Phase::Challenge(..)) {
             return Err(Stale);
         }
         if matches!(state.phase, Phase::Offer(..)) {
@@ -169,12 +185,28 @@ impl TrialExchange {
                 return Err(Stale);
             }
         }
-        update::proposal(pairing, packet, journal)?;
+        // A later device change can overtake an undelivered challenge.
+        // A valid successor must name the same confirmed predecessor and
+        // strictly advance the proposed generation. Otherwise only the
+        // matching proof can complete a challenge already in progress.
+        let offered = match update::proposal(pairing, packet, journal) {
+            Ok((key, _)) => key,
+            Err(_) if matches!(state.phase, Phase::Challenge(..)) => return Ok(()),
+            Err(error) => return Err(error),
+        };
+        let waiting = match &state.phase {
+            Phase::Challenge(key, _) => key.generation,
+            Phase::Suspended(generation) => *generation,
+            _ => 0,
+        };
+        if offered.generation <= waiting {
+            return Err(Stale);
+        }
         clear_outbox(journal, id)?;
         journal.introductions.invalidate(id);
         let state = &mut pin_mut(journal, id)?.rotation;
         state.previous_proof.clear();
-        state.phase = Phase::Suspended;
+        state.phase = Phase::Suspended(offered.generation);
         state.input = digest(packet).to_vec();
         state.packet.clear();
         Ok(())
@@ -189,12 +221,12 @@ impl TrialExchange {
     ) -> Result<TrialRotation> {
         let pairing = Pairing::for_update(self, journal, id, false)?;
         let state = &journal.active(id)?.rotation;
-        if state.input == digest(packet) && !matches!(state.phase, Phase::Suspended) {
+        if state.input == digest(packet) && !matches!(state.phase, Phase::Suspended(_)) {
             return Ok(state.retry());
         }
         let mut auth = Authorization::new(self, signer, &journal.original)?;
         let next = match &state.phase {
-            Phase::Suspended if state.input == digest(packet) => {
+            Phase::Suspended(_) if state.input == digest(packet) => {
                 let (key, hash) = update::proposal(pairing, packet, journal)?;
                 let pairing = Pairing::for_update(self, journal, id, false)?;
                 update::challenge(&pairing, key, &hash, &mut auth)?
@@ -231,7 +263,7 @@ impl TrialExchange {
     /// # Errors
     /// Fails if the journal or contact is unavailable.
     pub fn current_rotation(&self, relationship_id: Vec<u8>) -> Result<TrialRotation> {
-        self.run(move |s| Ok(s.journal.active(&relationship_id)?.rotation.display()))
+        self.run(move |s| Ok(s.journal.confirmable(&relationship_id)?.rotation.display()))
     }
 
     /// Reserve a new recipient key and both references for a paired device.
@@ -247,7 +279,8 @@ impl TrialExchange {
             let journal = &mut s.journal;
             let id = &relationship_id;
             let pairing = Pairing::for_update(self, journal, id, false)?;
-            if journal.active(id)?.rotation.blocked()
+            if journal.active(id)?.rotation.busy()
+                || !journal.device_keys.is_empty() && !journal.active(id)?.rotation.pending
                 || journal.active(id)?.rotation.used.len() >= MAX_HASHES
             {
                 return Err(Stale);

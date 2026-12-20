@@ -11,8 +11,11 @@ use hpke::Serializable;
 use p256::elliptic_curve::ctutils::CtEq;
 use pact_trust::Reading;
 
-fn reserve(journal: &Journal, key: &Key) -> Result<()> {
-    let hashes = key.hashes()?;
+fn reserve(journal: &Journal, key: &Key, shared_local: bool) -> Result<()> {
+    let all = key.hashes()?;
+    // The device public key is shared across local offers. The two
+    // per-contact references must still be unique across all updates.
+    let hashes = if shared_local { &all[1..] } else { &all[..] };
     if key.request == key.response
         || [key.request, key.response]
             .iter()
@@ -21,15 +24,15 @@ fn reserve(journal: &Journal, key: &Key) -> Result<()> {
         return Err(Rejected);
     }
     let local = Card::read(&journal.profile.as_ref().ok_or(Stale)?.card)?;
-    if hashes.contains(&digest(&local.encryption.to_bytes())) {
+    if all.contains(&digest(&local.encryption.to_bytes())) {
         return Err(Rejected);
     }
     for raw in journal.introductions.pending_routes() {
-        check_references(raw, &hashes)?;
+        check_references(raw, hashes)?;
     }
     for pin in &journal.pins {
         let card = Card::read(&pin.peer)?;
-        if hashes.contains(&digest(&card.encryption.to_bytes()))
+        if all.contains(&digest(&card.encryption.to_bytes()))
             || hashes.iter().any(|h| pin.rotation.used.contains(h))
         {
             return Err(Rejected);
@@ -40,7 +43,7 @@ fn reserve(journal: &Journal, key: &Key) -> Result<()> {
             return Err(Rejected);
         }
         for data in [&pin.sent, &pin.received] {
-            check_references(data, &hashes)?;
+            check_references(data, hashes)?;
         }
     }
     Ok(())
@@ -82,13 +85,28 @@ pub(super) fn offer(
     auth: &mut Authorization<'_>,
 ) -> Result<(Phase, Vec<u8>)> {
     let pair = p.ready()?;
+    let shared = !journal.device_keys.is_empty();
+    let (generation, material) = if shared {
+        (
+            journal.device_keys.generation,
+            journal.device_keys.seed.clone(),
+        )
+    } else {
+        (
+            pair.local.generation.checked_add(1).ok_or(Stale)?,
+            Zeroizing::new(capsule::generate()?.to_vec()),
+        )
+    };
+    if generation <= pair.local.generation {
+        return Err(Stale);
+    }
     let next = Key {
-        generation: pair.local.generation.checked_add(1).ok_or(Stale)?,
-        material: Zeroizing::new(capsule::generate()?.to_vec()),
+        generation,
+        material,
         request: RoutingReference::from_bytes(SystemEntropy::public_bytes()?),
         response: RoutingReference::from_bytes(SystemEntropy::public_bytes()?),
     };
-    reserve(journal, &next)?;
+    reserve(journal, &next, shared)?;
     let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
     w.array(6)?;
     w.uint(1)?;
@@ -124,12 +142,10 @@ pub(super) fn proposal(
         response: RoutingReference::from_bytes(r.fixed()?),
     };
     r.finish()?;
-    if next.material.len() != 1216
-        || p.ready()?.peer.generation.checked_add(1) != Some(next.generation)
-    {
+    if next.material.len() != 1216 || next.generation <= p.ready()?.peer.generation {
         return Err(Rejected);
     }
-    reserve(journal, &next)?;
+    reserve(journal, &next, false)?;
     Ok((next, digest(tbs)))
 }
 
@@ -195,6 +211,8 @@ pub(super) fn prove(
 }
 
 pub(super) fn activate_local(journal: &mut Journal, id: &[u8], now: Reading) -> Result<()> {
+    journal.tick_rotation(now)?;
+    let started = journal.device_keys.overlap.as_ref().map(|cut| cut.start);
     let pin = pin_mut(journal, id)?;
     let state = &mut pin.rotation;
     let Phase::Offer(next, _) = std::mem::take(&mut state.phase) else {
@@ -210,13 +228,22 @@ pub(super) fn activate_local(journal: &mut Journal, id: &[u8], now: Reading) -> 
         .retired
         .take()
         .is_some_and(|r| !live_hash.is_empty() && r.live_hash == live_hash);
-    state.retired = Some(Retired {
-        key: state.local.replace(next),
-        boot: now.boot,
-        start: now.elapsed,
-        last: now.elapsed,
-        live_hash,
-    });
+    let predecessor = state.local.replace(next);
+    if !state.pending || state.retain {
+        state.retired = Some(Retired {
+            key: predecessor,
+            boot: now.boot,
+            start: if state.pending {
+                started.ok_or(Stale)?
+            } else {
+                now.elapsed
+            },
+            last: now.elapsed,
+            live_hash,
+        });
+    }
+    state.pending = false;
+    state.retain = false;
     if previous {
         journal.finish(id, crate::TrialStatus::Expired, None)?;
     }

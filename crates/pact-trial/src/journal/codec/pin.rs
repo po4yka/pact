@@ -126,6 +126,7 @@ impl Pin {
         }
         if !self.rotation.is_empty() {
             reserve = reserve.saturating_sub(clock::write_rotation(w, &self.rotation)?);
+            reserve = reserve.saturating_add(self.rotation.closure_reserve());
         }
         Ok(reserve.saturating_add(evidence))
     }

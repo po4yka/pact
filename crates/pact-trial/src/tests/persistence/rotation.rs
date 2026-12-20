@@ -253,3 +253,255 @@ fn concurrent_offers_choose_one_direction_and_keep_both_contacts() {
     check(&a, &b, &id);
     check(&b, &a, &id);
 }
+
+#[test]
+fn device_change_stages_one_generation_and_pauses_every_contact_until_confirmation() {
+    let (a, b, c, d) = (Phone::new(1), Phone::new(2), Phone::new(3), Phone::new(4));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    let initial = a.open().device_rotation().unwrap();
+    assert_eq!(initial.generation, 1);
+    assert!(!initial.overlap);
+    let progress = a.open().start_device_rotation(false).unwrap();
+    assert_eq!(progress.generation, 2);
+    assert!(progress.overlap);
+    assert_eq!(progress.pending, vec![ab.clone(), ac.clone()]);
+    assert!(a.open().select(ab.clone()).is_err());
+    assert!(a.open().select(ac.clone()).is_err());
+    rotate(&a, &b, &ab);
+    check(&a, &b, &ab);
+    assert!(a.open().start_rotation(ab.clone(), a.native()).is_err());
+    assert_eq!(
+        a.open().device_rotation().unwrap().pending,
+        vec![ac.clone()]
+    );
+    rotate(&a, &c, &ac);
+    check(&a, &c, &ac);
+    assert_eq!(a.open().device_rotation().unwrap().pending.len(), 0);
+    let ad = a.link(&d).unwrap();
+    assert!(a.open().select(ad.clone()).is_err());
+    assert_eq!(
+        a.open().device_rotation().unwrap().pending,
+        vec![ad.clone()]
+    );
+    rotate(&a, &d, &ad);
+    check(&d, &a, &ad);
+    verify_routes(&a, &ab, &ac, &ad);
+}
+
+fn verify_routes(a: &Phone, ab: &[u8], ac: &[u8], ad: &[u8]) {
+    let exchange = a.open();
+    let state = exchange.session.lock().unwrap();
+    let journal = &state.as_ref().unwrap().journal;
+    let key = |id: &[u8]| journal.active(id).unwrap().rotation.local_hashes().unwrap();
+    assert_eq!(key(ab)[0], key(ac)[0]);
+    assert_eq!(key(ab)[0], key(ad)[0]);
+    assert_ne!(key(ab)[1], key(ac)[1]);
+    assert_ne!(key(ab)[2], key(ac)[2]);
+}
+
+#[test]
+fn device_change_cuts_off_late_contacts_on_the_original_clock() {
+    const DAY: u64 = 86_400_000;
+    for reboot in [false, true] {
+        let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+        let ab = a.link(&b).unwrap();
+        let ac = a.link(&c).unwrap();
+        a.open().start_device_rotation(false).unwrap();
+        rotate(&a, &b, &ab);
+        a.clock.store(DAY - 100, Ordering::SeqCst);
+        c.clock.store(DAY - 100, Ordering::SeqCst);
+        let late = c.selected(&ac).request_deferred().unwrap();
+        rotate(&a, &c, &ac);
+        assert!(a.open().device_rotation().unwrap().overlap);
+        if reboot {
+            a.store.boot.store(1, Ordering::SeqCst);
+        } else {
+            a.clock.store(DAY, Ordering::SeqCst);
+        }
+        assert!(!a.open().device_rotation().unwrap().overlap);
+        assert!(a.selected(&ac).review(late).is_err());
+        check(&c, &a, &ac);
+    }
+}
+
+#[test]
+fn offline_peer_skips_a_device_generation_and_cannot_reopen_an_old_route() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    let original = c.selected(&ac).request_deferred().unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &b, &ab);
+    let progress = a.open().start_device_rotation(false).unwrap();
+    assert_eq!(progress.generation, 3);
+    rotate(&a, &b, &ab);
+    rotate(&a, &c, &ac);
+    assert!(a.selected(&ac).review(original).is_err());
+    check(&a, &c, &ac);
+}
+
+#[test]
+fn emergency_closes_all_outboxes_and_cannot_restore_a_delayed_reply() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &b, &ab);
+    rotate(&a, &c, &ac);
+    let request = a.selected(&ab).request_deferred().unwrap();
+    let peer = b.selected(&ab);
+    let review = peer.review(request).unwrap();
+    let delayed = peer
+        .decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    let request = c.selected(&ac).request_deferred().unwrap();
+    let local = a.selected(&ac);
+    let review = local.review(request).unwrap();
+    local
+        .decide(review.operation_id, TrialDecision::Decline)
+        .unwrap();
+    assert!(a.open().select(ac.clone()).unwrap().reply.is_some());
+    let status = a.open().start_device_rotation(true).unwrap();
+    assert!(!status.overlap);
+    assert!(a.open().select(ac.clone()).is_err());
+    rotate(&a, &c, &ac);
+    rotate(&a, &b, &ab);
+    assert!(a.open().select(ac.clone()).unwrap().reply.is_none());
+    assert!(a.open().select(ab.clone()).unwrap().outgoing.is_none());
+    assert!(a.selected(&ab).accept(delayed).is_err());
+    check(&a, &c, &ac);
+}
+
+#[test]
+fn failed_device_stage_never_publishes_a_partial_change() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let ab = a.link(&b).unwrap();
+    let e = a.open();
+    a.store.fail.store(true, Ordering::SeqCst);
+    assert!(e.start_device_rotation(false).is_err());
+    a.store.fail.store(false, Ordering::SeqCst);
+    assert_eq!(a.open().device_rotation().unwrap().generation, 1);
+    check(&a, &b, &ab);
+}
+
+#[test]
+fn newer_generation_supersedes_an_unfinished_offer_without_restoring_it() {
+    for interrupted in [false, true] {
+        let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+        let id = a.link(&b).unwrap();
+        a.open().start_device_rotation(false).unwrap();
+        let first = a
+            .open()
+            .start_rotation(id.clone(), a.native())
+            .unwrap()
+            .packet;
+        let signer = if interrupted { c.native() } else { b.native() };
+        let previous = b.open().advance_rotation(id.clone(), first.clone(), signer);
+        assert_eq!(previous.is_err(), interrupted);
+        a.open().start_device_rotation(true).unwrap();
+        let second = a
+            .open()
+            .start_rotation(id.clone(), a.native())
+            .unwrap()
+            .packet;
+        let next = b
+            .open()
+            .advance_rotation(id.clone(), second, b.native())
+            .unwrap();
+        assert!(
+            b.open()
+                .advance_rotation(id.clone(), first, b.native())
+                .is_err()
+        );
+        if let Ok(obsolete) = previous {
+            assert!(
+                a.open()
+                    .advance_rotation(id.clone(), obsolete.packet, a.native())
+                    .is_err()
+            );
+        }
+        let proof = a
+            .open()
+            .advance_rotation(id.clone(), next.packet, a.native())
+            .unwrap();
+        b.open()
+            .advance_rotation(id.clone(), proof.packet, b.native())
+            .unwrap();
+        check(&a, &b, &id);
+    }
+}
+
+#[test]
+fn managed_change_allows_only_the_delayed_reply_for_an_old_pending_request() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let ab = a.link(&b).unwrap();
+    let request = a.selected(&ab).request_deferred().unwrap();
+    let peer = b.selected(&ab);
+    let review = peer.review(request).unwrap();
+    let delayed = peer
+        .decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &b, &ab);
+    assert!(a.open().select(ab.clone()).unwrap().outgoing.is_none());
+    assert!(b.open().select(ab.clone()).unwrap().reply.is_none());
+    assert_eq!(
+        a.selected(&ab).accept(delayed).unwrap().decision,
+        Some(TrialDecision::Approve)
+    );
+}
+
+#[test]
+fn adopting_a_device_key_closes_legacy_generations_without_a_grace_period() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    rotate(&a, &b, &ab);
+    let before = b.selected(&ab).request_deferred().unwrap();
+    let progress = a.open().start_device_rotation(false).unwrap();
+    assert_eq!(progress.generation, 3);
+    assert!(!progress.overlap);
+    rotate(&a, &c, &ac);
+    rotate(&a, &b, &ab);
+    assert!(a.selected(&ab).review(before).is_err());
+    check(&a, &b, &ab);
+    check(&a, &c, &ac);
+}
+
+#[test]
+fn clock_rollback_closes_offline_predecessors_before_the_next_offer() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let ab = a.link(&b).unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &b, &ab);
+    let old = b.selected(&ab).request_deferred().unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    a.clock.store(200, Ordering::SeqCst);
+    assert!(a.open().device_rotation().unwrap().overlap);
+    a.clock.store(100, Ordering::SeqCst);
+    assert!(!a.open().device_rotation().unwrap().overlap);
+    a.clock.store(201, Ordering::SeqCst);
+    rotate(&a, &b, &ab);
+    assert!(a.selected(&ab).review(old).is_err());
+    check(&a, &b, &ab);
+}
+
+#[test]
+fn offline_closure_and_device_clock_leave_space_for_revocation_in_a_full_journal() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &b, &ab);
+    rotate(&a, &c, &ac);
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &b, &ab);
+    super::fill_to_revocation_reserve(&a.selected(&ab));
+    a.clock.store(65_536, Ordering::SeqCst);
+    assert!(a.open().device_rotation().unwrap().overlap);
+    a.clock.store(86_400_000, Ordering::SeqCst);
+    assert!(!a.open().device_rotation().unwrap().overlap);
+    super::revoke_then_apply_event(&a, &c, ac);
+    super::revoke_then_apply_event(&a, &b, ab);
+}

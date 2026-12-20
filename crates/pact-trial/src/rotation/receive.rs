@@ -8,6 +8,7 @@ use pact_types::{CapsuleBinding, Route};
 
 impl Journal {
     pub(crate) fn tick_rotation(&mut self, now: Reading) -> Result<()> {
+        self.tick_device(now)?;
         let mut expired = Vec::new();
         for pin in &mut self.pins {
             if let Some(old) = &mut pin.rotation.retired {

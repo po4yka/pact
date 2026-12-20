@@ -178,7 +178,8 @@ impl Pairing {
         next.response = key.response;
         next.generation = key.generation;
         if local {
-            self.key = Some(key.private()?);
+            // A suspended device route can need a public predecessor for its offer.
+            self.key = key.stored_private()?;
         }
         *pin = next;
         *card = Some(successor);
