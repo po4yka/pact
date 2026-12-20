@@ -239,6 +239,7 @@ pub(super) fn witnesses(j: &Journal, packet: &[u8], now: u64) -> Result<String> 
                     && digest(&p.peer) == *hash
             })
             .ok_or(Stale)?;
+        j.check_operation(j.local_card()?.device, pin.device, false)?;
         let card = Card::read(&pin.peer)?;
         if labels.is_empty() && f.parent.ends_with(hash) {
             return Err(Rejected);

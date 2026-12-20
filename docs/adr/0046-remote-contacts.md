@@ -35,7 +35,7 @@ At each check, both people select **Send my code 1** or **Send my code 2**. Send
 
 ### A mutual witness
 
-Anna and Boris can instead choose a person who paired with both devices in person. Each must have an active in-person pin for the witness.
+Anna and Boris can instead choose a person who paired with both devices in person. Each must have an active in-person pin for the witness. Pact excludes devices with suspended access or permission for contact checks only.
 
 1. At check 1, either person selects **Ask a mutual contact** and sends the request file to the witness.
 2. The witness opens **Introduce two people** and selects the request file. Pact resolves both fingerprints from local active pins. The witness must check both names and fingerprints and obtain consent from both people before signing.

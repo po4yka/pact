@@ -55,6 +55,7 @@ impl Pending {
 
     fn delegate(&mut self, j: &Journal, id: &[u8], input: &[u8], time: u64) -> Result<()> {
         let pin = j.active(id)?;
+        j.check_operation(j.local_card()?.device, pin.device, false)?;
         let card = Card::read(&pin.peer)?;
         let file = read(input, time)?;
         if j.introductions.was_introduced(&pin.id)
@@ -311,8 +312,8 @@ impl Pending {
         if !self.prepare(j, cmd, time, &mut pair, &mut view)? {
             return Ok(view);
         }
-        if !self.witness.is_empty() && j.active(&self.witness)?.remote.is_some() {
-            return Err(Rejected);
+        if !self.witness.is_empty() {
+            check_witness(j, &self.witness)?;
         }
         view.method.clone_from(&self.method);
         view.packet.clone_from(&self.intro);
@@ -343,4 +344,12 @@ struct Step<'a> {
     local: Card,
     peer: Card,
     time: u64,
+}
+
+fn check_witness(j: &Journal, id: &[u8]) -> Result<()> {
+    let pin = j.active(id)?;
+    if pin.remote.is_some() {
+        return Err(Rejected);
+    }
+    j.check_operation(j.local_card()?.device, pin.device, false)
 }

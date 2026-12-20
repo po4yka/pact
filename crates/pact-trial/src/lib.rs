@@ -26,6 +26,8 @@ mod circle;
 pub use circle::{TrialCircleMember, TrialCircleStatus, TrialTrustUpdate};
 mod deferred;
 mod devices;
+mod emergency;
+pub use emergency::{TrialEmergency, trial_read_emergency};
 mod error;
 mod exchange;
 mod identity;
@@ -39,7 +41,7 @@ mod revocation;
 mod rotation;
 pub use journal::{TrialHistory, TrialResume, TrialStatus, TrialStore};
 pub use revocation::TrialManagement;
-pub use rotation::{TrialRotation, TrialRotationPhase};
+pub use rotation::{TrialDeviceRotation, TrialRotation, TrialRotationPhase};
 mod model;
 mod name;
 mod native;
@@ -52,10 +54,12 @@ mod qr;
 mod session;
 mod signer;
 mod transfer;
+mod trust;
 pub use transfer::{
     TrialFile, TrialRadioProgress, trial_file, trial_radio_append, trial_radio_frame,
     trial_radio_key, trial_radio_open, trial_radio_seal, trial_radio_service, trial_read_file,
 };
+pub use trust::{TrialTrustEvent, TrialTrustHistory};
 
 pub use action::{TrialAction, TrialActionKind, TrialDeviceTarget, trial_action_preview};
 pub use archive::{

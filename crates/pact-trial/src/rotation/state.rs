@@ -26,6 +26,13 @@ impl Key {
         Ok(capsule::derive(self.seed()?).0)
     }
 
+    pub(crate) fn stored_private(&self) -> Result<Option<capsule::Private>> {
+        if self.material.len() == 1216 {
+            return Ok(None);
+        }
+        self.private().map(Some)
+    }
+
     pub(super) fn hashes(&self) -> Result<[[u8; 64]; 3]> {
         Ok([
             digest(&self.public()?.to_bytes()),
@@ -57,7 +64,9 @@ impl Key {
         let material = Zeroizing::new(r.bytes(1216)?.to_vec());
         let request = RoutingReference::from_bytes(r.fixed()?);
         let response = RoutingReference::from_bytes(r.fixed()?);
-        if generation <= 1 || material.len() != if local { 32 } else { 1216 } || request == response
+        if generation <= 1
+            || !(material.len() == 1216 || local && material.len() == 32)
+            || request == response
         {
             return Err(Rejected);
         }
@@ -108,8 +117,8 @@ impl Retired {
             key: Key::read(r, true)?,
         };
         if old.last < old.start
-            || old.key.as_ref().map_or(1, |k| k.generation).checked_add(1)
-                != Some(local.ok_or(Rejected)?.generation)
+            || old.key.as_ref().map_or(1, |k| k.generation) >= local.ok_or(Rejected)?.generation
+            || old.key.as_ref().is_some_and(|k| k.material.len() != 32)
         {
             return Err(Rejected);
         }
@@ -119,7 +128,28 @@ impl Retired {
 
 impl State {
     pub(crate) fn is_empty(&self) -> bool {
-        matches!(self.phase, Phase::Idle)
+        !self.pending && matches!(self.phase, Phase::Idle)
+    }
+
+    /// Expiry keeps the public predecessor for an offline contact.
+    /// The key grows from 32 to 1216 bytes, plus one byte for its CBOR
+    /// length and at most two bytes for the enclosing record length.
+    pub(crate) fn closure_reserve(&self) -> usize {
+        if self.retain && self.local.is_some() {
+            1216 - 32 + 3
+        } else {
+            0
+        }
+    }
+
+    pub(crate) fn permits_previous(&self, now: Reading) -> bool {
+        self.retired.as_ref().is_some_and(|old| old.permits(now))
+    }
+
+    pub(crate) fn retired_operation(&self, content: &[u8]) -> bool {
+        self.retired
+            .as_ref()
+            .is_some_and(|old| old.live_hash == digest(content))
     }
 
     pub(crate) fn retired_clock(&self) -> Option<(u64, u64)> {
@@ -151,9 +181,13 @@ impl State {
     }
 
     pub(crate) fn blocked(&self) -> bool {
+        self.pending || self.busy()
+    }
+
+    pub(super) fn busy(&self) -> bool {
         matches!(
             self.phase,
-            Phase::Offer(..) | Phase::Suspended | Phase::Challenge(..)
+            Phase::Offer(..) | Phase::Suspended(_) | Phase::Challenge(..)
         )
     }
 
@@ -161,7 +195,7 @@ impl State {
         let phase = match self.phase {
             Phase::Idle => TrialRotationPhase::Idle,
             Phase::Offer(..) => TrialRotationPhase::Offer,
-            Phase::Suspended | Phase::Challenge(..) => TrialRotationPhase::Challenge,
+            Phase::Suspended(_) | Phase::Challenge(..) => TrialRotationPhase::Challenge,
             Phase::Proof => TrialRotationPhase::Proof,
             Phase::Complete => TrialRotationPhase::Complete,
         };
@@ -173,7 +207,10 @@ impl State {
 
     pub(crate) fn encode(&self) -> Result<Secret> {
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
-        w.array(8)?;
+        w.array(if self.pending { 9 } else { 8 })?;
+        if self.pending {
+            w.uint(u64::from(self.retain))?;
+        }
         Key::write(self.local.as_ref(), &mut w)?;
         Key::write(self.peer.as_ref(), &mut w)?;
         Retired::write(self.retired.as_ref(), &mut w)?;
@@ -197,18 +234,25 @@ impl State {
                 Key::write(Some(key), &mut w)?;
                 w.bytes(expected)?;
             }
+            Phase::Suspended(generation) if *generation > 0 => {
+                w.array(2)?;
+                w.uint(3)?;
+                w.uint(*generation)?;
+            }
             phase => {
                 w.array(1)?;
                 w.uint(match phase {
                     Phase::Idle => 0,
-                    Phase::Suspended => 3,
+                    Phase::Suspended(_) => 3,
                     Phase::Proof => 4,
                     Phase::Complete => 5,
                     _ => return Err(Rejected),
                 })?;
             }
         }
-        if self.used.len() > super::MAX_HASHES || w.byte_count() > 65536 {
+        if self.used.len() > super::MAX_HASHES
+            || w.byte_count().saturating_add(self.closure_reserve()) > 65536
+        {
             return Err(Rejected);
         }
         Ok(Zeroizing::new(w.finish()))
@@ -216,7 +260,13 @@ impl State {
 
     pub(crate) fn decode(bytes: &[u8]) -> Result<Self> {
         let mut r = Reader::new(bytes);
-        r.array(8)?;
+        let pending = r.array_in(8..=9)? == 9;
+        let retain = pending
+            && match r.uint()? {
+                0 => false,
+                1 => true,
+                _ => return Err(Rejected),
+            };
         let local = Key::read(&mut r, true)?;
         let peer = Key::read(&mut r, false)?;
         let retired = Retired::read(&mut r, local.as_ref())?;
@@ -236,26 +286,16 @@ impl State {
                 Key::read(&mut r, false)?.ok_or(Rejected)?,
                 Zeroizing::new(r.bytes(1024)?.to_vec()),
             ),
-            (1, 3) => Phase::Suspended,
+            (1, 3) => Phase::Suspended(0),
+            (2, 3) => Phase::Suspended(r.uint()?),
             (1, 4) => Phase::Proof,
             (1, 5) => Phase::Complete,
             _ => return Err(Rejected),
         };
         r.finish()?;
-        if packet.is_empty() != matches!(phase, Phase::Idle | Phase::Suspended | Phase::Complete)
-            || input.len()
-                != if matches!(phase, Phase::Idle | Phase::Offer(..)) && previous_proof.is_empty() {
-                    0
-                } else {
-                    64
-                }
-            || !previous_proof.is_empty() && !matches!(phase, Phase::Offer(..))
-            || matches!(phase, Phase::Idle)
-                && (local.is_some() || peer.is_some() || !used.is_empty())
-        {
-            return Err(Rejected);
-        }
-        Ok(Self {
+        let state = Self {
+            pending,
+            retain,
             local,
             peer,
             retired,
@@ -264,7 +304,44 @@ impl State {
             input,
             packet,
             previous_proof,
-        })
+        };
+        state.validate()?;
+        Ok(state)
+    }
+
+    fn validate(&self) -> Result<()> {
+        let Self {
+            phase,
+            input,
+            packet,
+            previous_proof,
+            local,
+            peer,
+            retired,
+            used,
+            pending,
+            retain,
+        } = self;
+        if packet.is_empty() != matches!(phase, Phase::Idle | Phase::Suspended(_) | Phase::Complete)
+            || input.len()
+                != if matches!(phase, Phase::Idle | Phase::Offer(..)) && previous_proof.is_empty() {
+                    0
+                } else {
+                    64
+                }
+            || !previous_proof.is_empty() && !matches!(phase, Phase::Offer(..))
+            || !*pending
+                && matches!(phase, Phase::Idle)
+                && (local.is_some() || peer.is_some() || !used.is_empty())
+            || *pending && retired.is_some()
+            || local
+                .as_ref()
+                .is_some_and(|k| (k.material.len() == 32) != (!*pending || *retain))
+            || matches!(phase, Phase::Offer(k, _) if k.material.len() != 32)
+        {
+            return Err(Rejected);
+        }
+        Ok(())
     }
 }
 

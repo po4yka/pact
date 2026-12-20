@@ -163,6 +163,8 @@ extension ApprovalError {
                 )
             case .previewIntroduction, .advanceIntroduction:
                 return DeviceFileFailure.introduction.message
+            case .inspectDevice, .inspectTrust, .applyTrust:
+                return requestsText("Check the file and accept the signed link first.")
             case .advanceRotation: return DeviceFileFailure.rotation.message
             case .inspectReport, .applyReport: return DeviceFileFailure.circle.message
             default: return ApprovalError.internalFailure.journalMessage

@@ -295,7 +295,7 @@ impl Command<'_> {
             self.action = Act::Resume;
         }
         let mut view = pending.process(e, j, &self, time)?;
-        view.add_local_choices(&pending, j);
+        view.add_local_choices(&pending, j)?;
         pending.last = now(e)?;
         if pending.last < time || pending.last >= view.expires {
             return Err(Stale);
@@ -306,21 +306,26 @@ impl Command<'_> {
 }
 
 impl TrialRemoteView {
-    fn add_local_choices(&mut self, pending: &Pending, j: &Journal) {
+    fn add_local_choices(&mut self, pending: &Pending, j: &Journal) -> Result<()> {
         self.delivery.clone_from(&pending.delivery);
         self.verification.clone_from(&pending.verification);
         if !pending.delivery.is_empty() {
             self.stage = pending.screen().into();
         }
         if self.stage == "first" || self.stage == "plan" {
+            let local = j.local_card()?.device;
             self.witnesses = j
                 .pins
                 .iter()
                 .filter(|p| {
-                    !p.revoked && p.remote.is_none() && !j.introductions.was_introduced(&p.id)
+                    !p.revoked
+                        && p.remote.is_none()
+                        && !j.introductions.was_introduced(&p.id)
+                        && j.check_operation(local, p.device, false).is_ok()
                 })
                 .map(|p| p.id.to_vec())
                 .collect();
         }
+        Ok(())
     }
 }

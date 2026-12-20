@@ -21,13 +21,18 @@
         case inspectReport(Data, Data), applyReport(Data, Data, Data)
         case remote(RemoteCommand, Data, String, Data)
         case links, proof(Data), admit(Data, Data), accept(Data)
+        case pendingCount
+        case inspectDevice(Data), changeTrust(String, String, TrustEvent.Permission)
+        case trustHistory, inspectTrust(Data), applyTrust(Data)
+        case deviceKeys, rotateDevice(emergency: Bool)
+        case emergencyCopy(Data)
         case checkLostDevice(Data)
         case export(haptics: Bool), restore(file: Data, key: String), recovered, clear
 
         /// The app sets an authorization reason before any signing operation.
         public var signs: Bool {
             switch self {
-            case .proof, .admit, .startRotation, .advanceRotation, .introduceContact,
+            case .changeTrust, .proof, .admit, .startRotation, .advanceRotation, .introduceContact,
                 .advanceIntroduction, .report, .remote(.sign, _, _, _), .remote(.endorse, _, _, _):
                 true
             default: false
@@ -41,7 +46,7 @@
         public let primary: String
         /// The admitted device's verified name and fingerprint.
         public let secondary: String
-        /// The signed admission for delivery to another paired device.
+        /// The signed admission. Empty when this phone cannot export the link.
         public let event: Data
     }
 
@@ -92,8 +97,13 @@
         case rotation(DeviceRotation), introduction(ContactIntroduction?)
         case circle([CircleMember]), report(Data), inspected(CircleReport)
         case remote(RemoteProgress)
+        case pendingCount(Int)
+        case linkPreview(DeviceLink), signedTrust(Data)
         case links([DeviceLink]), proof(Data), admission(Data)
         case archive(file: Data, key: String), recovered(ArchivedData)
+        case trustHistory([TrustHistory]), trustChange(TrustHistory)
+        case deviceKeys(ReceiveGeneration)
+        case emergency(Data)
         case checkedLostDevice(Bool)
     }
 #endif

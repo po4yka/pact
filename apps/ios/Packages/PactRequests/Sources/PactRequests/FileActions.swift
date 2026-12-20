@@ -51,11 +51,20 @@
         }
     }
 
+    extension InboxModel {
+        var scanKind: TrialQrKind { outgoing ? .reply : .capsule }
+
+        var scanInstruction: LocalizedStringResource {
+            outgoing ? requestsText("Scan reply QR") : requestsText("Scan request QR")
+        }
+    }
+
     struct FileActions: View {
         let directory: SavedInbox
         var inbox: InboxModel?
         @Environment(\.nearbyScanner) private var scanner
         @State private var nearby = false
+        @State private var scan = false
         @State private var importing = false
         @State private var confirmation = false
 
@@ -84,7 +93,29 @@
                 } else {
                     Button(requestsText("Open a Pact file")) { importing = true }
                     if scanner != nil {
+                        if let inbox, inbox.selectedContact != nil, inbox.incoming == nil {
+                            Button(inbox.scanInstruction) { scan = true }
+                        }
                         Button(requestsText("Receive via Bluetooth")) { nearby = true }
+                    }
+                }
+            }
+            .sheet(isPresented: $scan) {
+                if let scanner, let inbox {
+                    QrScan(
+                        scanner: scanner,
+                        kind: inbox.scanKind,
+                        instruction: inbox.scanInstruction
+                    ) { packet in
+                        guard directory.inbox === inbox, directory.canSwitch, inbox.route == .inbox
+                        else { return false }
+                        Task {
+                            guard directory.inbox === inbox, directory.canSwitch,
+                                inbox.route == .inbox
+                            else { return }
+                            await inbox.verify(packet)
+                        }
+                        return true
                     }
                 }
             }

@@ -8,10 +8,12 @@ use pact_types::{CapsuleBinding, Route};
 
 impl Journal {
     pub(crate) fn tick_rotation(&mut self, now: Reading) -> Result<()> {
+        self.tick_device(now)?;
+        let available = self.device_keys.is_empty() || self.device_keys.overlap.is_some();
         let mut expired = Vec::new();
         for pin in &mut self.pins {
             if let Some(old) = &mut pin.rotation.retired {
-                if old.permits(now) {
+                if available && old.permits(now) {
                     old.last = now.elapsed;
                 } else {
                     if pin
@@ -61,7 +63,8 @@ impl Session {
             return current.bind(content, false, now);
         }
         let id = current.relationship.as_bytes();
-        let previous = Pairing::for_update(e, &self.journal, id, true)?;
+        let mut previous = Pairing::for_update(e, &self.journal, id, true)?;
+        previous.bind_link(&self.journal)?;
         let bound = previous.ready()?.bind(content, false, now)?;
         pin_mut(&mut self.journal, id)?
             .rotation
@@ -89,9 +92,9 @@ impl Session {
             .as_ref()
             .is_some_and(|r| r.live_hash == digest(content))
         {
-            Pairing::for_update(e, &self.journal, id, true)?
-                .ready()?
-                .bind(content, outbound, start)
+            let mut previous = Pairing::for_update(e, &self.journal, id, true)?;
+            previous.bind_link(&self.journal)?;
+            previous.ready()?.bind(content, outbound, start)
         } else {
             current.bind(content, outbound, start)
         }
@@ -108,6 +111,12 @@ impl Session {
             return Err(Stale);
         }
         old.last = now.elapsed;
+        if let Some(cut) = &mut self.journal.device_keys.overlap {
+            if now.elapsed < cut.last {
+                return Err(Stale);
+            }
+            cut.last = now.elapsed;
+        }
         Ok(())
     }
 }

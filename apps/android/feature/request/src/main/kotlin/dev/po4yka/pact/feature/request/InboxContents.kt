@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
@@ -32,7 +33,7 @@ internal class InboxContents(
         }
 
     val canSend: Boolean
-        get() = mutableState.value.run { hasContact && outgoingCapsule == null && incoming == null }
+        get() = mutableState.value.run { hasContact && !outgoing && incoming == null }
 
     fun request(session: RequestSession, capsule: ByteArray) {
         if (session is PersistentRequests) {
@@ -75,7 +76,7 @@ internal class InboxContents(
         if (result.decision != null || session !is PersistentRequests) {
             outgoingCapsule?.fill(0)
             outgoingCapsule = null
-            mutableState.update { it.copy(outgoing = false, message = null) }
+            mutableState.update { it.copy(outgoing = false, receiveOnly = false, message = null) }
         } else reload(session)
         return result
     }
@@ -129,7 +130,9 @@ internal class InboxContents(
         val devices = engine.contacts()
         val hasIdentity = devices.isNotEmpty() || engine.hasIdentity()
         val current = if (requested == null) engine.contact() else null
-        val selected = requested ?: devices.singleOrNull { it.deviceId == current }
+        val selected = devices.singleOrNull {
+            it.deviceId == (requested?.deviceId ?: current) && it.access != ContactAccess.Paused
+        }
         val active = selected?.let { engine.select(it) }
         clear()
         mutableBook.value = ContactBook(devices, active?.contact, hasIdentity, engine.remoteStage())
@@ -146,7 +149,8 @@ internal class InboxContents(
             InboxState(
                 hasContact = true,
                 incoming = active.review,
-                outgoing = active.outgoing != null,
+                outgoing = active.pending,
+                receiveOnly = active.pending && active.outgoing == null,
                 answer = active.reply != null,
             )
     }

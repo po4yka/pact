@@ -27,7 +27,7 @@ impl Pin {
     pub(super) fn read(r: &mut Reader<'_>, version: u64) -> Result<Self> {
         let mut remote = None;
         let mut previous = None;
-        if version == 4 {
+        if version >= 4 {
             r.array(2)?;
             match r.array_in(0..=2)? {
                 0 => (),
@@ -89,7 +89,7 @@ impl Pin {
     /// only the event needs more space. Its 8192-byte payload adds two bytes
     /// to the empty CBOR string header.
     pub(super) fn write(&self, w: &mut Writer, version: u64) -> Result<usize> {
-        if version == 4 {
+        if version >= 4 {
             w.array(2)?;
             if let Some((id, method)) = &self.previous {
                 w.array(2)?;
@@ -126,6 +126,7 @@ impl Pin {
         }
         if !self.rotation.is_empty() {
             reserve = reserve.saturating_sub(clock::write_rotation(w, &self.rotation)?);
+            reserve = reserve.saturating_add(self.rotation.closure_reserve());
         }
         Ok(reserve.saturating_add(evidence))
     }

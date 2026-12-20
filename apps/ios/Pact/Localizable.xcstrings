@@ -1,6 +1,40 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Prepare request" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepare request"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовить запрос"
+          }
+        }
+      }
+    },
+    "Open Requests in Pact to choose a contact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Requests in Pact to choose a contact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть запросы в Pact для выбора контакта."
+          }
+        }
+      }
+    },
     "A late reply cannot confirm this request. Start a new check if needed." : {
       "extractionState" : "manual",
       "localizations" : {

@@ -92,11 +92,13 @@ private fun CircleDialog(
 
 @Composable
 private fun Identity(phone: CircleMember) {
-    Text(phone.name, Modifier.sensitiveData(), style = MaterialTheme.typography.titleMedium)
-    Text(phone.fingerprint, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
-    if (phone.introduced) Text(stringResource(R.string.circle_introduced))
-    if (phone.hasEvent) Text(stringResource(R.string.circle_revoked))
-    else if (phone.blocked) Text(stringResource(R.string.circle_blocked))
+    Column {
+        Text(phone.name, Modifier.sensitiveData(), style = MaterialTheme.typography.titleMedium)
+        Text(phone.fingerprint, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
+        if (phone.introduced) Text(stringResource(R.string.contact_introduced))
+        if (phone.hasEvent) Text(stringResource(R.string.circle_revoked))
+        else if (phone.blocked) Text(stringResource(R.string.circle_blocked))
+    }
 }
 
 @Composable
@@ -138,22 +140,24 @@ private fun ExchangeUpdates(
     applied: () -> Unit,
 ) {
     var received by remember { mutableStateOf<ReceivedUpdate?>(null) }
-    Identity(peer)
-    OpenDeviceDocument(
-        R.string.circle_open,
-        stringResource(R.string.circle_inspect, peer.name + "\n" + peer.fingerprint),
-        operation,
-        failure = R.string.circle_failed,
-    ) { packet ->
-        received = ReceivedUpdate(devices.inspectTrustUpdate(peer.id, packet), packet)
-    }
-    SendCircleUpdate(peer, members, devices, operation)
-    received?.let { update ->
-        CirclePreview(peer, update.report, { received = null }) {
-            received = null
-            operation.run(R.string.circle_failed) {
-                devices.applyTrustUpdate(peer.id, update.report.subject.id, update.packet)
-                applied()
+    Column {
+        Identity(peer)
+        OpenDeviceDocument(
+            R.string.circle_open,
+            stringResource(R.string.circle_inspect, peer.name + "\n" + peer.fingerprint),
+            operation,
+            failure = R.string.circle_failed,
+        ) { packet ->
+            received = ReceivedUpdate(devices.inspectTrustUpdate(peer.id, packet), packet)
+        }
+        SendCircleUpdate(peer, members, devices, operation)
+        received?.let { update ->
+            CirclePreview(peer, update.report, { received = null }) {
+                received = null
+                operation.run(R.string.circle_failed) {
+                    devices.applyTrustUpdate(peer.id, update.report.subject.id, update.packet)
+                    applied()
+                }
             }
         }
     }

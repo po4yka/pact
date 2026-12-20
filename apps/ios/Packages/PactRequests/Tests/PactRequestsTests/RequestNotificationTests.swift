@@ -31,6 +31,35 @@
             #expect(alerts == 1)
         }
 
+        @Test func badgePermissionAloneDoesNotAuthorizeAlerts() {
+            #expect(RequestNotifications.alertStatus(.authorized, .disabled) == .denied)
+            #expect(RequestNotifications.alertStatus(.authorized, .enabled) == .authorized)
+            #expect(RequestNotifications.alertStatus(.denied, .enabled) == .denied)
+            #expect(RequestNotifications.alertStatus(.notDetermined, .disabled) == .notDetermined)
+        }
+
+        @Test func aClosedReviewStopsTheBadgeEvenBeforeLeavingTheFailureScreen() async {
+            let session = FakeRequestSession()
+            let model = InboxModel(session: session)
+            var stopped = false
+            model.onSessionLost = { stopped = true }
+            await model.refresh()
+            await model.verify(Data([1]))
+            session.state.withLock { $0.decideResult = .failure(.cancelled) }
+            await model.flow?.decline()
+            #expect(model.route == .review)
+            #expect(stopped)
+        }
+
+        @Test func changingContactsDoesNotEndTheBadgeSession() async {
+            let model = InboxModel(session: FakeRequestSession())
+            var stopped = false
+            model.onSessionLost = { stopped = true }
+            await model.refresh()
+            model.retire()
+            #expect(!stopped)
+        }
+
         @Test func theSystemReceivesOnlyTheFixedBody() {
             let request = RequestNotifications.request()
             let content = request.content

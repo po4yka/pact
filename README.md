@@ -45,7 +45,7 @@ sequenceDiagram
 - **Typed intents.** The user confirms a structured action with exact terms, not free text from a remote party.
 - **Two mandatory signatures.** Each approval carries an ECDSA P-256 signature and an ML-DSA-87 signature. The verifier requires both.
 - **End-to-end encrypted capsules.** The candidate profile is HPKE Base with X-Wing (ML-KEM-768 + X25519), HKDF-SHA-256, and AES-256-GCM.
-- **No Pact server.** Use animated QR codes to pair. Transfer an encrypted request or reply as text, a file or a foreground Bluetooth LE transfer. A carrier can see metadata. A signed self-revocation is public.
+- **No Pact server.** Use animated QR codes to pair. Transfer an encrypted request or reply by animated QR, text, file or foreground Bluetooth LE. A carrier can see metadata. A signed self-revocation is public.
 - **Optional alerts.** Either app can show a local alert for a new verified request. Two iPhones with the optional CloudKit build can also use a remote alert. The sender must deliver the request separately.
 - **Commit before release.** A result is durably stored before the UI shows it or the transport sends it.
 
@@ -103,7 +103,7 @@ See the [iOS](apps/ios/README.md) and [Android](apps/android/README.md) build in
 
 ## Roadmap
 
-[P0 to P3](docs/ROADMAP.md) added persistent requests, offline transfers, device links, recovery, family actions, alerts and device changes to the trial. The proposed next work covers trust history, device management, key changes and recovery.
+[P0 to P4](docs/ROADMAP.md) cover persistent requests, transfers, alerts, trust history, device management and offline recovery in the trial. [Production exchange](docs/RELEASE-READINESS.md) remains closed.
 
 | Architecture stage | Current position |
 | --- | --- |

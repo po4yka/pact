@@ -26,7 +26,7 @@ impl Phone {
     }
 }
 
-fn begin(a: &Phone, b: &Phone) -> (View, View) {
+pub(super) fn begin(a: &Phone, b: &Phone) -> (View, View) {
     let offer = a.step(Act::Create, &[]);
     assert_eq!(a.step(Act::Resume, &[]).packet, offer.packet);
     let answer = b.step(Act::Open, &offer.packet);

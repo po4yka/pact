@@ -2,17 +2,12 @@
 
 package dev.po4yka.pact.core.ffi
 
-import android.os.SystemClock
-import dev.po4yka.pact.core.ffi.generated.trial.TrialClock
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
-import dev.po4yka.pact.core.ffi.generated.trial.TrialManagement
 import dev.po4yka.pact.core.ffi.generated.trial.TrialNative
-import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrDecoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrEncoder
-import dev.po4yka.pact.core.ffi.generated.trial.TrialStep
 import dev.po4yka.pact.core.ffi.generated.trial.trialActionPreview
 import dev.po4yka.pact.core.ffi.generated.trial.trialCheckArchive
 import dev.po4yka.pact.core.ffi.generated.trial.trialDeviceName
@@ -82,7 +77,7 @@ internal class TrialRequestSession(
     private val deviceNames: () -> List<String>,
     private val store: RequestStore,
     private val exchangeFactory: (TrialNative) -> TrialExchange,
-) : PersistentRequests, DeviceEnrollment, ArchiveOperations, RemotePairing {
+) : PersistentRequests, DeviceEnrollment, ArchiveOperations, RemotePairing, EmergencyExport {
     private val signer = lazy(signerFactory)
     private val mutex = Mutex()
     private val current =
@@ -93,7 +88,7 @@ internal class TrialRequestSession(
     private val signerFailure = AtomicReference<DecisionFailure?>(null)
     private val activeAction = AtomicReference<SigningAction?>(null)
     private val stepListener = AtomicReference<((AuthorizationStep) -> Unit)?>(null)
-    private val native = SignerNative()
+    private val native = SignerNative(signer, signerFailure, activeAction, stepListener)
 
     override suspend fun contact(): String? = call { it.contact()?.deviceId }
 
@@ -106,23 +101,10 @@ internal class TrialRequestSession(
 
     override suspend fun remoteStage(): String = call { it.remoteStage() }
 
-    override suspend fun contacts(): ImmutableList<SavedContact> = call {
-        it.contacts().map { device -> device.toModel() }.toImmutableList()
-    }
+    override suspend fun contacts(): ImmutableList<SavedContact> = call { it.savedContacts() }
 
     override suspend fun select(contact: SavedContact): ResumedContact? = call {
-        val id = contact.id()
-        if (it.currentRotation(id).display().pausesRequests) {
-            it.beginPairing()
-            return@call null
-        }
-        val restored = it.select(id)
-        ResumedContact(
-            restored.contact.toModel(),
-            restored.outgoing,
-            restored.review?.toModel(),
-            restored.reply,
-        )
+        it.resumeContact(contact)
     }
 
     override suspend fun beginPairing() = call { it.beginPairing() }
@@ -171,6 +153,10 @@ internal class TrialRequestSession(
         signing(SigningAction.Revocation) { it.selfRevocation(native) }
     }
 
+    override suspend fun emergencyCopy(event: ByteArray): ByteArray = call {
+        it.emergencyCopy(event)
+    }
+
     override suspend fun applyRevocation(event: ByteArray) = call { it.applyRevocation(event) }
 
     override suspend fun exportArchive(haptics: Boolean): PortableArchive = call {
@@ -207,17 +193,32 @@ internal class TrialRequestSession(
 
     override suspend fun acceptDevice(event: ByteArray) = call { it.acceptDevice(event) }
 
-    override suspend fun deviceLinks(): List<DeviceAssociation> = call {
-        it.deviceLinks().map { link ->
-            DeviceAssociation(
-                link.primaryName,
-                link.primaryId,
-                link.secondaryName,
-                link.secondaryId,
-                link.event,
-            )
-        }
+    override suspend fun trustHistory(): List<TrustHistory> = call {
+        it.trustHistory().map { link -> link.display() }
     }
+
+    override suspend fun inspectTrust(packet: ByteArray): TrustHistory = call {
+        it.inspectTrust(packet).display()
+    }
+
+    override suspend fun applyTrust(packet: ByteArray): TrustHistory = call {
+        it.applyTrust(packet).display()
+    }
+
+    override suspend fun deviceLinks(): List<DeviceAssociation> = call {
+        it.deviceLinks().map { link -> link.display() }
+    }
+
+    override suspend fun inspectDevice(event: ByteArray): DeviceAssociation = call {
+        it.inspectDevice(event).display()
+    }
+
+    override suspend fun changeTrust(link: TrustHistory, permission: TrustPermission): ByteArray =
+        call {
+            signing(SigningAction.TrustPolicy) {
+                it.changeTrust(link.primaryId, link.secondaryId, permission.wire, native)
+            }
+        }
 
     override suspend fun replacementPlan(): ReplacementPlan? = call {
         it.replacementPlan()?.let { plan ->
@@ -227,6 +228,16 @@ internal class TrialRequestSession(
 
     override suspend fun checkLostDevice(event: ByteArray): Boolean = call {
         it.checkLostDevice(event)
+    }
+
+    override suspend fun deviceRotation(): DeviceGeneration = call {
+        val keys = it.deviceRotation()
+        DeviceGeneration(keys.generation, keys.pending, keys.overlap)
+    }
+
+    override suspend fun startDeviceRotation(emergency: Boolean): DeviceGeneration = call {
+        val keys = it.startDeviceRotation(emergency)
+        DeviceGeneration(keys.generation, keys.pending, keys.overlap)
     }
 
     override suspend fun currentRotation(contact: SavedContact): DeviceRotation = call {
@@ -424,63 +435,6 @@ internal class TrialRequestSession(
             current.requireCurrent(ticket)
             throw error
         }
-    }
-
-    private inner class SignerNative : TrialNative, TrialManagement {
-        override fun signManagementClassic(message: ByteArray, step: TrialStep): ByteArray =
-            sign(ApprovalKeyKind.Classic, message, step, management = true)
-
-        override fun signManagementQuantum(message: ByteArray, step: TrialStep): ByteArray =
-            sign(ApprovalKeyKind.Quantum, message, step, management = true)
-
-        override fun keys(): TrialPublicKeys = fromSigner { signer.value.approvalKeys().toTrial() }
-
-        override fun managementKeys(): TrialPublicKeys = fromSigner {
-            signer.value.managementKeys().toTrial()
-        }
-
-        override fun signClassic(message: ByteArray, step: TrialStep): ByteArray =
-            sign(ApprovalKeyKind.Classic, message, step)
-
-        override fun signQuantum(message: ByteArray, step: TrialStep): ByteArray =
-            sign(ApprovalKeyKind.Quantum, message, step)
-
-        override fun clock(): TrialClock =
-            TrialClock(
-                SystemClock.elapsedRealtime().toULong(),
-                System.currentTimeMillis().toULong(),
-            )
-
-        private fun sign(
-            kind: ApprovalKeyKind,
-            message: ByteArray,
-            step: TrialStep,
-            management: Boolean = false,
-        ): ByteArray = fromSigner {
-            val action = activeAction.get() ?: throw DecisionException(DecisionFailure.Unavailable)
-            val purpose = action.forKey(management)
-            val prompt = AuthorizationStep(step.position.toInt(), step.total.toInt())
-            stepListener.get()?.invoke(prompt)
-            signer.value.sign(kind, message, purpose, prompt)
-        }
-
-        @Suppress("TooGenericExceptionCaught", "SwallowedException")
-        private fun <T> fromSigner(block: () -> T): T =
-            try {
-                block()
-            } catch (error: DecisionException) {
-                signerFailure.set(error.failure)
-                throw if (error.failure == DecisionFailure.Cancelled) {
-                    TrialException.Cancelled()
-                } else {
-                    TrialException.Unavailable()
-                }
-            } catch (error: TrialException) {
-                throw error
-            } catch (_: Exception) {
-                signerFailure.compareAndSet(null, DecisionFailure.Unavailable)
-                throw TrialException.Unavailable()
-            }
     }
 }
 

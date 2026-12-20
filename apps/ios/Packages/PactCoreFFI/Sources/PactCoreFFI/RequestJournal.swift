@@ -49,6 +49,8 @@ public struct JournalRecord: Sendable {
 public struct ResumedContact: Sendable {
     /// The contact that owns this inbox.
     public let contact: SavedContact
+    /// This phone awaits a reply, even if the previous route no longer permits redelivery.
+    public let pending: Bool
     /// The original request for redelivery.
     public let outgoing: Data?
     /// A fresh review from the core.

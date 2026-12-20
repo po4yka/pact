@@ -30,4 +30,5 @@ internal fun trialTransfers(
         checkNotNull(trialScanner),
         haptics,
         applyHaptics,
+        MainActivity::class.java,
     )

@@ -166,6 +166,10 @@ class MainActivity : ComponentActivity() {
      * creation, and an open vault stays open.
      */
     private fun handleShortcut(intent: Intent?) {
+        if (TRIAL_AVAILABLE && intent?.action == "dev.po4yka.pact.action.PREPARE_REQUEST") {
+            transferRequests++
+            return
+        }
         if (intent?.action != ACTION_LOCK_VAULT) {
             trialInput(intent)?.let {
                 incoming = it

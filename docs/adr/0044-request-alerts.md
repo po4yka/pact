@@ -6,7 +6,7 @@ Status: candidate for [trial builds](0039-persistent-requests.md). The release g
 
 ## Local alerts
 
-The user can allow notifications in the saved directory. The operating system controls permission. After a new incoming request passes verification and the journal commits it, the app can show **New Pact request** in the system language. An import failure, a reply, a restored review and a second look at a request do not create an alert. An alert opens the app through its usual access checks. It carries no contact, terms, capsule, request identifier, decision action or badge. Permission denial does not affect the exchange.
+The user can allow notifications in the saved directory. The operating system controls permission. After a new incoming request passes verification and the journal commits it, the app can show **New Pact request** in the system language. An import failure, a reply, a restored review and a second look at a request do not create an alert. An alert opens the app through its usual access checks. It carries no contact, terms, capsule, request identifier, decision action or count by default. The [optional trial count](../USER-GUIDE.md#notifications-and-history) uses a separate Android channel or the iOS app icon. Permission denial does not affect the exchange.
 
 Android uses a local channel and an immutable launch intent. It has no remote sender. The iOS trial can also use a [CloudKit query subscription](https://developer.apple.com/documentation/cloudkit/ckquerysubscription.md) in a separately provisioned build.
 
