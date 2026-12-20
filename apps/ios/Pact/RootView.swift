@@ -95,6 +95,7 @@ struct RootView: View {
                 guard open else { return }
                 RequestPreparation.shared.pending = false
                 guard let trial, !trial.captured else { return }
+                showingAbout = false
                 replyExercise = false
                 selection.wrappedValue = .requests
             }
