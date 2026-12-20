@@ -4,14 +4,22 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -49,16 +57,46 @@ fun RequestScreen(
     ) { padding ->
         when (state) {
             DecisionState.Reviewing,
-            DecisionState.Confirming -> {
-                ReviewContent(model, actions.select, padding)
-                if (state == DecisionState.Confirming) {
-                    ConfirmationDialog(model, actions.confirm, actions.cancelConfirmation)
-                }
-            }
+            DecisionState.Confirming -> ActiveReview(model, state, actions, padding)
             is DecisionState.Authorizing -> AuthorizingContent(state, padding)
             is DecisionState.Failed -> FailureContent(model, state.failure, actions, padding)
             is DecisionState.Signed ->
                 SignedContent(model, state, actions.send, actions.close, padding)
+        }
+    }
+}
+
+/** Expiration never submits a decision or interrupts a running system prompt. */
+@Composable
+private fun ActiveReview(
+    model: ReviewModel,
+    state: DecisionState,
+    actions: DecisionActions,
+    padding: PaddingValues,
+) {
+    val deadline = model.request.expiresAt
+    val now = rememberMinuteNow(deadline)
+    val clock = LocalReviewClock.current
+    var closed by remember(model.request.operationId) { mutableStateOf(false) }
+    fun whileOpen(action: () -> Unit) {
+        if (!closed && clock.instant() < deadline) action() else closed = true
+    }
+    if (closed || now >= deadline) {
+        SideEffect { closed = true }
+        OutcomeColumn(padding) {
+            Text(
+                stringResource(R.string.deadline_expired),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+            Text(stringResource(R.string.review_time_up))
+            Button(actions.close, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.review_close))
+            }
+        }
+    } else {
+        ReviewContent(model, now, { decision -> whileOpen { actions.select(decision) } }, padding)
+        if (state == DecisionState.Confirming) {
+            ConfirmationDialog(model, { whileOpen(actions.confirm) }, actions.cancelConfirmation)
         }
     }
 }

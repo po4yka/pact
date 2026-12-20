@@ -269,4 +269,7 @@
     <string name="device_fingerprint">Device fingerprint</string>
     <string name="request_origin">Request from</string>
     <string name="send_recipient">Recipient device</string>
+    <string name="result_approve">Answer — approval</string>
+    <string name="result_decline">Answer — refusal</string>
+    <string name="review_time_up">The time to answer has passed. No decision was made.</string>
 </resources>

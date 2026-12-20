@@ -75,6 +75,8 @@ private fun rememberClockChanges(): Int {
                 addAction(Intent.ACTION_TIMEZONE_CHANGED)
             }
         context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        // The wall clock can change while the screen is stopped.
+        changes++
         onStopOrDispose { context.unregisterReceiver(receiver) }
     }
     return changes

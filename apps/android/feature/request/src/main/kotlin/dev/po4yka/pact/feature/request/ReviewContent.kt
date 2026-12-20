@@ -35,15 +35,20 @@ import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestTerms
 import dev.po4yka.pact.core.ffi.TrustState
+import java.time.Instant
 
 /**
  * The review screen of docs/DESIGN.md §5.2, in its order: the contact header, the question, the
  * terms, the facts before the decision, the transferability explanation, and the decision bar.
  */
 @Composable
-internal fun ReviewContent(model: ReviewModel, select: (Decision) -> Unit, padding: PaddingValues) {
+internal fun ReviewContent(
+    model: ReviewModel,
+    now: Instant,
+    select: (Decision) -> Unit,
+    padding: PaddingValues,
+) {
     val request = model.request
-    val now = rememberMinuteNow(request.expiresAt)
     val deadline = deadlineText(request.freshness, request.expiresAt, now)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
         item {

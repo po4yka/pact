@@ -271,4 +271,7 @@
     <string name="device_fingerprint">Отпечаток устройства</string>
     <string name="request_origin">Отправитель запроса</string>
     <string name="send_recipient">Устройство получателя</string>
+    <string name="result_approve">Ответ — согласие</string>
+    <string name="result_decline">Ответ — отказ</string>
+    <string name="review_time_up">Время для ответа истекло. Решение не принято.</string>
 </resources>

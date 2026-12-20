@@ -154,7 +154,7 @@ internal fun SignedContent(
 }
 
 @Composable
-private fun OutcomeColumn(padding: PaddingValues, content: @Composable () -> Unit) {
+internal fun OutcomeColumn(padding: PaddingValues, content: @Composable () -> Unit) {
     Column(
         Modifier.fillMaxSize()
             .padding(padding)

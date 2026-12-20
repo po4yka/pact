@@ -278,8 +278,9 @@ class ResultScreenTest {
     }
 
     @Test
-    fun aConfirmedResultHasNoHeadlineAndKeepsTheFactOrder() {
+    fun aConfirmedResultNamesTheAnswerAndKeepsTheFactOrder() {
         showResult(confirmedResult())
+        compose.onNodeWithText("Answer — approval").assertIsDisplayed()
         compose.onNodeWithText("The keys were verified in person").assertIsDisplayed()
         compose.onNodeWithText("The device answered the contact check").assertIsDisplayed()
         compose.onNodeWithText("The key data is current").assertIsDisplayed()
@@ -290,6 +291,8 @@ class ResultScreenTest {
     @Test
     fun aRejectedResultRepeatsTheFailedCheckFirst() {
         showResult(REJECTED_RESULT)
+        compose.onNodeWithText("Answer — approval").assertDoesNotExist()
+        compose.onNodeWithText("Answer — refusal").assertDoesNotExist()
         val headline =
             compose.onAllNodes(hasTextExactly("The response is not from the permitted device"))
         assertEquals(2, headline.fetchSemanticsNodes().size)
@@ -364,6 +367,7 @@ class ResultScreenTest {
     @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
     fun theRussianDeferredDeclinedResult() {
         showResult(DEFERRED_DECLINED_RESULT, dark = true)
+        compose.onNodeWithText("Ответ — отказ").assertIsDisplayed()
         compose.onNodeWithText("Устройство отклонило запрос").assertIsDisplayed()
         compose
             .onNodeWithText(
@@ -396,6 +400,8 @@ class ResultScreenTest {
     @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
     fun theRussianRejectedResult() {
         showResult(REJECTED_RESULT)
+        compose.onNodeWithText("Answer — approval").assertDoesNotExist()
+        compose.onNodeWithText("Answer — refusal").assertDoesNotExist()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/result_rejected_ru.png")
     }
