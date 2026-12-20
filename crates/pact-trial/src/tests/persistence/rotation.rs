@@ -505,3 +505,27 @@ fn offline_closure_and_device_clock_leave_space_for_revocation_in_a_full_journal
     super::revoke_then_apply_event(&a, &c, ac);
     super::revoke_then_apply_event(&a, &b, ab);
 }
+
+#[test]
+fn a_later_old_route_check_moves_the_clock_for_every_contact() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    let late = c.selected(&ac).request_deferred().unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &b, &ab);
+    rotate(&a, &c, &ac);
+    let exchange = a.selected(&ab);
+    exchange
+        .run(|session| {
+            a.clock.store(100, Ordering::SeqCst);
+            session.check_previous(crate::journal::reading(crate::signer::local_time(
+                &exchange,
+            )?)?)
+        })
+        .unwrap();
+    a.clock.store(90, Ordering::SeqCst);
+    assert!(!a.open().device_rotation().unwrap().overlap);
+    assert!(a.selected(&ac).review(late).is_err());
+    check(&a, &c, &ac);
+}

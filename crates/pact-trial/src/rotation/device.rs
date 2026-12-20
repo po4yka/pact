@@ -125,7 +125,11 @@ impl Journal {
                 .filter(|p| !p.revoked && p.rotation.pending)
                 .map(|p| p.id.to_vec())
                 .collect(),
-            overlap: self.device_keys.overlap.is_some(),
+            overlap: self.device_keys.overlap.is_some()
+                && self
+                    .pins
+                    .iter()
+                    .any(|pin| pin.rotation.retain || pin.rotation.retired.is_some()),
         }
     }
 }
