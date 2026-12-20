@@ -5606,7 +5606,7 @@ data class TrialContact (
     val `relationshipId`: kotlin.ByteArray
     ,
     /**
-     * The version of the trust head of the peer: 1 in the trial path.
+     * The peer trust version. It starts at 1 and can advance for linked devices.
      */
     val `trustVersion`: kotlin.ULong
     ,

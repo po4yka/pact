@@ -3412,7 +3412,7 @@ public struct TrialContact: Equatable, Hashable {
      */
     public let relationshipId: Data
     /**
-     * The version of the trust head of the peer: 1 in the trial path.
+     * The peer trust version. It starts at 1 and can advance for linked devices.
      */
     public let trustVersion: UInt64
     /**
@@ -3437,7 +3437,7 @@ public struct TrialContact: Equatable, Hashable {
          * The identifier of the relationship (32 bytes).
          */relationshipId: Data,
         /**
-         * The version of the trust head of the peer: 1 in the trial path.
+         * The peer trust version. It starts at 1 and can advance for linked devices.
          */trustVersion: UInt64,
         /**
          * The hash of the trust head of the peer (64 bytes).
