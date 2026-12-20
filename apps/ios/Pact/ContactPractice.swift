@@ -73,20 +73,7 @@ struct ContactPractice: View {
     var body: some View {
         NavigationStack {
             PracticePage(answered: answer != .pending) {
-                PracticeGroup {
-                    PracticeHeader(
-                        title: "Compare two codes",
-                        notice: "Practice only. These codes do not link devices or save contacts."
-                    )
-                    Text(
-                        "Compare each pair. Select the row that differs or confirm that all rows match."
-                    )
-                    .font(.headline)
-                    .lineSpacing(3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityFocused($startFocused)
-                }
+                instructions
                 codeRows
                 if case .chosen(let chosen) = answer {
                     PracticeGroup {
@@ -117,6 +104,23 @@ struct ContactPractice: View {
                     }
                 }
             }
+        }
+    }
+
+    private var instructions: some View {
+        PracticeGroup {
+            PracticeHeader(
+                title: "Compare two codes",
+                notice: "Practice only. These codes do not link devices or save contacts."
+            )
+            Text(
+                "Compare each pair. Select the row that differs or confirm that all rows match."
+            )
+            .font(.headline)
+            .lineSpacing(3)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityFocused($startFocused)
         }
     }
 

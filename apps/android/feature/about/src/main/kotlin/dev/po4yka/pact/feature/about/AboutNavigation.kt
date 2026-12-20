@@ -77,7 +77,7 @@ fun EntryProviderScope<NavKey>.aboutEntries(
 ) {
     val open: (ProfileId) -> Unit = { onOpenProfile(ProfileKey(it.value)) }
     entry<ContactsKey> { contacts()?.invoke() ?: ContactPractice() }
-    entry<CodesKey> { ContactPractice(finish = finishCodes) }
+    entry<CodesKey> { ContactPractice(content = finishCodes) }
     entry<ReplyPracticeKey> { RequestPractice(finishReplies) }
     entry<RequestsKey> { requests()?.invoke() ?: RequestPractice() }
     entry<AboutKey> {
