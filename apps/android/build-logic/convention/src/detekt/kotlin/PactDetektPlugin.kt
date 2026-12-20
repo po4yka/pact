@@ -43,16 +43,13 @@ class PactDetektPlugin : Plugin<Project> {
         tasks.withType<Detekt>().configureEach {
             exclude("dev/po4yka/pact/core/ffi/generated/**")
             reports.sarif.required.set(true)
-            if (!name.contains(RELEASE_VARIANT)) {
-                finalizedBy(reportMerge)
-                val sarif = reports.sarif.outputLocation
-                reportMerge.configure { input.from(sarif) }
-            }
+            finalizedBy(reportMerge)
+            val sarif = reports.sarif.outputLocation
+            reportMerge.configure { input.from(sarif) }
         }
     }
 
     private companion object {
         const val REPORT_MERGE_TASK = "detektReportMerge"
-        const val RELEASE_VARIANT = "Release"
     }
 }

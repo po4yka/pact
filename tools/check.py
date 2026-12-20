@@ -156,6 +156,8 @@ CHECKS: tuple[Check, ...] = (
     ),
     Check("android", "detekt (advisory)", "./gradlew -Ppact.detekt=true detektMain detektTest",
           cwd="apps/android", slow=True, ci=_same("./gradlew -Ppact.detekt=true detektMain detektTest")),
+    Check("android", "detekt SARIF", "python3 ../../tools/android_sarif.py --detekt",
+          cwd="apps/android", slow=True, ci=_same("python3 ../../tools/android_sarif.py --detekt")),
     Check("ios", "XCFramework", "tools/packaging/build-xcframework.sh",
           ci=_same("tools/packaging/build-xcframework.sh")),
     Check("ios", "Release app with the release framework", "apps/ios/check-enhanced-security.sh", slow=True,
