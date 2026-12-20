@@ -17,6 +17,7 @@ same for the release profile.
 The trial path of ADR-038 MUST NOT be in a release build either
 (ARCHITECTURE.md §18.2). The script also fails when the graph contains the
 package `pact-trial` or `hpke`, or a package with the feature `trial`.
+The test cases in `pact-test-vectors` must also stay out of this graph.
 
 Exit status: 0 when no test feature and no trial part is enabled, 1 when one
 is enabled, 2 when `cargo tree` fails or its output cannot be read. Standard library only
@@ -33,7 +34,7 @@ from dataclasses import dataclass
 RELEASE_PACKAGE: str = "pact-ffi"
 TEST_FEATURE_PREFIX: str = "test-"
 TRIAL_FEATURE: str = "trial"
-TRIAL_PACKAGES: frozenset[str] = frozenset({"pact-trial", "hpke"})
+BLOCKED_PACKAGES: frozenset[str] = frozenset({"pact-trial", "hpke", "pact-test-vectors"})
 SEPARATOR: str = "|"
 
 CARGO_TREE: tuple[str, ...] = (
@@ -64,7 +65,7 @@ class Finding:
 
     def __str__(self) -> str:
         if not self.feature:
-            return f"{self.package}: trial package is in the release graph"
+            return f"{self.package}: test or trial package is in the release graph"
         if self.feature == TRIAL_FEATURE:
             return f"{self.package}: trial feature `{self.feature}` is enabled"
         return f"{self.package}: test feature `{self.feature}` is enabled"
@@ -87,15 +88,14 @@ def parse_tree(text: str) -> list[tuple[str, list[str]]]:
 
 
 def find_test_features(entries: Iterable[tuple[str, Sequence[str]]]) -> list[Finding]:
-    """Return each enabled test feature and each trial part, once.
+    """Return each enabled test or trial feature and blocked package once.
 
-    A test feature has a name that starts with `test-`. A trial part is the
-    feature `trial` or a package of `TRIAL_PACKAGES`. A trial package gives a
-    finding with an empty feature.
+    A test feature has a name that starts with `test-`. A package from
+    `BLOCKED_PACKAGES` gives a finding with an empty feature.
     """
     findings: set[Finding] = set()
     for package, features in entries:
-        if package.split(" ", 1)[0] in TRIAL_PACKAGES:
+        if package.split(" ", 1)[0] in BLOCKED_PACKAGES:
             findings.add(Finding(package, ""))
         for feature in features:
             if feature.startswith(TEST_FEATURE_PREFIX) or feature == TRIAL_FEATURE:
@@ -129,7 +129,7 @@ def main(argv: Sequence[str]) -> int:
         print(finding)
     if findings:
         return 1
-    print(f"{len(entries)} packages of {RELEASE_PACKAGE}: no test feature, no trial part")
+    print(f"{len(entries)} packages of {RELEASE_PACKAGE}: no test or trial dependency or feature")
     return 0
 
 
