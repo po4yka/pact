@@ -8,6 +8,7 @@ use pact_types::RequestId;
 use zeroize::Zeroizing;
 
 enum Write {
+    Unlock,
     Prepare,
     Recover,
     Append(Box<Entry>),
@@ -20,6 +21,7 @@ impl Write {
         payload.text("vault-journal")?;
         payload.uint(now)?;
         match self {
+            Self::Unlock => payload.text("unlock")?,
             Self::Prepare => payload.null()?,
             Self::Recover => payload.text("recover")?,
             Self::Append(event) => {
@@ -50,6 +52,16 @@ impl Vault {
             },
         )
         .map(|(_, journal)| journal)
+    }
+
+    /// Opens the vault and commits any deadlines reached at the start of
+    /// unlock. A legacy manifest remains unchanged. No second prompt is needed.
+    ///
+    /// # Errors
+    /// Rejects a failed authorization or an unconfirmed recovery write.
+    pub fn unlock_at(&self, now: u64) -> Result<VaultStatus> {
+        self.write_journal(Write::Unlock, now)
+            .map(|(status, _)| status)
     }
 
     /// Upgrades only an authenticated local vault. No input from the trial store.
@@ -104,8 +116,12 @@ impl Vault {
 
     fn write_journal(&self, entry: Write, now: u64) -> Result<(VaultStatus, Journal)> {
         let hash = entry.hash(now)?;
-        self.perform(hash, false, false, |op, lease| {
-            let (db, mut snapshot, key) = op.authenticated(lease, false)?;
+        let unlock = matches!(entry, Write::Unlock);
+        self.perform(hash, unlock, false, |op, lease| {
+            let (db, mut snapshot, key) = op.authenticated(lease, unlock)?;
+            if unlock {
+                op.delete(super::other(super::slot(snapshot.boot.generation)))?;
+            }
             let original = snapshot.journal()?;
             let legacy = original.is_none();
             let mut journal = original.unwrap_or_default();
@@ -113,7 +129,7 @@ impl Vault {
                 Write::Append(event) => journal.apply(*event, now)?,
                 Write::Prepare => legacy,
                 Write::Recover if legacy => return Err(ErrorCategory::StaleState),
-                Write::Recover => journal.expire(now)?,
+                Write::Unlock | Write::Recover => journal.expire(now)?,
             };
             if !changed {
                 return Ok((snapshot, journal));

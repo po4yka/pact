@@ -903,7 +903,7 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_set_vault_label(`ptr`: Long,`label`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(`ptr`: Long,uniffi_out_err: Pointer,
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(`ptr`: Long,`now`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_vault_entry(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1077,7 +1077,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() and 0xFFFF) != 25421) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() and 0xFFFF) != 57717) {
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() and 0xFFFF) != 10796) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_vault_entry() and 0xFFFF) != 40764) {
@@ -1666,13 +1666,13 @@ public interface VaultControllerInterface {
     fun `setVaultLabel`(`label`: kotlin.String): VaultStatus
 
     /**
-     * Opens and authenticates the complete current snapshot.
+     * Opens the snapshot and closes requests due at the supplied Unix second.
      *
      * # Errors
      *
      * Returns the typed authorization, cancellation or integrity failure.
      */
-    fun `unlockVault`(): VaultStatus
+    fun `unlockVault`(`now`: kotlin.ULong): VaultStatus
 
     /**
      * Checks local metadata without requesting user presence.
@@ -1951,19 +1951,20 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
 
 
     /**
-     * Opens and authenticates the complete current snapshot.
+     * Opens the snapshot and closes requests due at the supplied Unix second.
      *
      * # Errors
      *
      * Returns the typed authorization, cancellation or integrity failure.
      */
-    @Throws(PactException::class)override fun `unlockVault`(): VaultStatus {
+    @Throws(PactException::class)override fun `unlockVault`(`now`: kotlin.ULong): VaultStatus {
             return FfiConverterTypeVaultStatus.lift(
     callWithHandle {
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(
         it,
-        _status)
+
+        FfiConverterULong.lower(`now`),_status)
 }
     }
     )

@@ -362,7 +362,7 @@ RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_set_vault_label(uint64_t pt
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_UNLOCK_VAULT
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_UNLOCK_VAULT
-RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(uint64_t ptr, RustCallStatus *_Nonnull out_status
+RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(uint64_t ptr, uint64_t now, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_VAULT_ENTRY

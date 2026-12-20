@@ -732,13 +732,13 @@ public protocol VaultControllerProtocol: AnyObject, Sendable {
     func setVaultLabel(label: String) throws  -> VaultStatus
 
     /**
-     * Opens and authenticates the complete current snapshot.
+     * Opens the snapshot and closes requests due at the supplied Unix second.
      *
      * # Errors
      *
      * Returns the typed authorization, cancellation or integrity failure.
      */
-    func unlockVault() throws  -> VaultStatus
+    func unlockVault(now: UInt64) throws  -> VaultStatus
 
     /**
      * Checks local metadata without requesting user presence.
@@ -931,17 +931,18 @@ open func setVaultLabel(label: String)throws  -> VaultStatus  {
 }
 
     /**
-     * Opens and authenticates the complete current snapshot.
+     * Opens the snapshot and closes requests due at the supplied Unix second.
      *
      * # Errors
      *
      * Returns the typed authorization, cancellation or integrity failure.
      */
-open func unlockVault()throws  -> VaultStatus  {
+open func unlockVault(now: UInt64)throws  -> VaultStatus  {
     return try  FfiConverterTypeVaultStatus_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
         uniffiCallStatus in
     uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(
-            self.uniffiCloneHandle(),uniffiCallStatus
+            self.uniffiCloneHandle(),
+        FfiConverterUInt64.lower(now),uniffiCallStatus
     )
 })
 }
@@ -5143,7 +5144,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() != 25421) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() != 57717) {
+    if (uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() != 10796) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_vault_entry() != 40764) {

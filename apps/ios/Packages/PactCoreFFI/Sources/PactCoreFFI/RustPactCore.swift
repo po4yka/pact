@@ -351,7 +351,9 @@ public final class RustPactVault: PactVault {
             let result: PactCoreBindings.VaultStatus
             switch action {
             case .create: result = try controller.createVault()
-            case .unlock: result = try controller.unlockVault()
+            case .unlock:
+                let now = UInt64(max(0, Date().timeIntervalSince1970))
+                result = try controller.unlockVault(now: now)
             case .rotateDataKey: result = try controller.rotateDek()
             case .rotateRecipientSeed: result = try controller.rotateRecipientSeed()
             case .verifyRecipientSeed: result = try controller.verifyRecipientSeed()

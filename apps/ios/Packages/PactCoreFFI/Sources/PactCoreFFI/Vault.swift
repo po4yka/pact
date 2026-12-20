@@ -74,20 +74,28 @@ public protocol PactVault: AnyObject, Sendable {
 
 /// A local restriction is not evidence of the identity of a contact.
 public struct VaultContact: Sendable, Equatable {
+    /// Current local restriction.
     public enum Access: Sendable, Equatable { case active, suspended, revoked }
 
+    /// The local display label.
     public let label: String
+    /// Last committed access for this relationship.
     public let access: Access
+    /// Operations in commit order.
     public let operations: [VaultRecord]
 }
 
 /// A committed state for display. It cannot authorize a transfer.
 public struct VaultRecord: Sendable, Equatable {
+    /// Last committed transition.
     public enum Phase: Sendable, Equatable {
         case awaitingReview, awaitingReply, approved, declined, cancelled, expired, invalidated
     }
 
+    /// True for requests received by this device.
     public let incoming: Bool
+    /// The exclusive deadline in Unix seconds.
     public let deadline: UInt64
+    /// Saved state on the device.
     public let phase: Phase
 }

@@ -153,13 +153,13 @@ impl VaultController {
     pub fn create_vault(&self) -> Result<VaultStatus, PactError> {
         self.call(pact_vault::Vault::create)
     }
-    /// Opens and authenticates the complete current snapshot.
+    /// Opens the snapshot and closes requests due at the supplied Unix second.
     ///
     /// # Errors
     ///
     /// Returns the typed authorization, cancellation or integrity failure.
-    pub fn unlock_vault(&self) -> Result<VaultStatus, PactError> {
-        self.call(pact_vault::Vault::unlock)
+    pub fn unlock_vault(&self, now: u64) -> Result<VaultStatus, PactError> {
+        self.call(|v| v.unlock_at(now))
     }
     /// Rotates the DEK of an unlocked vault.
     ///

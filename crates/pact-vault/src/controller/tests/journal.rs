@@ -394,3 +394,30 @@ fn request_id_collision_never_replaces_the_first_packet() -> TestResult {
     assert_eq!(core.saved_output(id(), 4)?.as_slice(), vec![17; 16_384]);
     Ok(())
 }
+
+#[test]
+fn native_unlock_commits_due_operations_without_upgrading_legacy_data() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    core.create()?;
+    let old = version(&dir)?;
+    assert!(core.unlock_at(10)?.journal.is_none());
+    assert_eq!(old, version(&dir)?);
+    core.record(pair(), 10)?;
+    core.record(begin(false), 11)?;
+    core.lock()?;
+    let reopened = vault(&dir.0, "")?;
+    let states = reopened.unlock_at(200)?.journal.ok_or("journal")?;
+    let op = states
+        .first()
+        .and_then(|s| s.operations.first())
+        .ok_or("missing")?;
+    assert_eq!(op.phase, Phase::Expired);
+    let saved = version(&dir)?;
+    reopened.lock()?;
+    let next = vault(&dir.0, "")?;
+    next.unlock_at(199)?;
+    assert_eq!(version(&dir)?, saved);
+    assert!(next.saved_output(id(), 199).is_err());
+    Ok(())
+}

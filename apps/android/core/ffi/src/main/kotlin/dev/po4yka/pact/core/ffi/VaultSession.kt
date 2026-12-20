@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.generated.VaultController
 import dev.po4yka.pact.core.ffi.generated.VaultEntry as GeneratedVaultEntry
 import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.ffi.generated.VaultStatus as GeneratedVaultStatus
+import java.time.Instant
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.collections.immutable.ImmutableList
@@ -206,7 +207,8 @@ private class RustVaultSession(private val handle: VaultHandle) : VaultSession {
 
     override suspend fun createVault(): VaultStatus = execute { it.createVault() }
 
-    override suspend fun unlockVault(): VaultStatus = execute { it.unlockVault() }
+    override suspend fun unlockVault(): VaultStatus =
+        execute { it.unlockVault(Instant.now().epochSecond.coerceAtLeast(0).toULong()) }
 
     override suspend fun rotateDek(): VaultStatus = execute { it.rotateDek() }
 
