@@ -35,6 +35,7 @@ android {
         getByName("androidTest") {
             kotlin.directories += "src/testShared/kotlin"
             assets.directories += "../../../crates/pact-trial/vectors"
+            assets.directories += "../../../crates/pact-test-vectors/vectors"
         }
     }
 }

@@ -9,3 +9,10 @@ dependencies {
     implementation(project(":core:platform"))
     "testReleaseImplementation"(libs.compose.ui.test.manifest)
 }
+
+tasks.withType<Test>().configureEach {
+    inputs
+        .file(rootProject.file("../../crates/pact-test-vectors/vectors/deadlines.txt"))
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+        .withPropertyName("deadlineVectors")
+}
