@@ -2,9 +2,13 @@
 
 package dev.po4yka.pact.feature.vault
 
+import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -15,18 +19,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultCapacity
 import dev.po4yka.pact.core.ffi.VaultContact
 import dev.po4yka.pact.core.ffi.VaultRecord
 import dev.po4yka.pact.core.ffi.VaultStatus
-import java.text.DateFormat
 import java.time.Instant
-import java.util.Date
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 @Composable
 internal fun JournalSettings(
@@ -64,7 +73,11 @@ internal fun JournalSettings(
                     ConfirmChange(status, operation, false, actions.clean)
                 if (contacts.isEmpty()) Text(stringResource(R.string.journal_empty))
                 contacts.forEachIndexed { index, item ->
-                    TextButton(onClick = { selected = item }, enabled = operation == null) {
+                    TextButton(
+                        onClick = { selected = item },
+                        enabled = operation == null,
+                        modifier = Modifier.sensitiveData(),
+                    ) {
                         Text(
                             stringResource(
                                 R.string.journal_contact,
@@ -72,6 +85,7 @@ internal fun JournalSettings(
                                 item.label,
                                 stringResource(item.access.label()),
                             ),
+                            Modifier.sensitiveData(),
                         )
                     }
                 }
@@ -87,6 +101,7 @@ private fun Capacity(capacity: VaultCapacity) {
         if (capacity.nearLimit) {
             Text(
                 stringResource(R.string.journal_near_limit),
+                Modifier.sensitiveData(),
                 style = MaterialTheme.typography.titleMedium,
             )
         }
@@ -97,6 +112,7 @@ private fun Capacity(capacity: VaultCapacity) {
                 capacity.eventLimit.toString(),
                 capacity.reservedEvents.toString(),
             ),
+            Modifier.sensitiveData(),
         )
         Text(
             stringResource(
@@ -105,6 +121,7 @@ private fun Capacity(capacity: VaultCapacity) {
                 capacity.byteLimit.toString(),
                 capacity.reservedBytes.toString(),
             ),
+            Modifier.sensitiveData(),
         )
         Text(
             stringResource(
@@ -112,6 +129,7 @@ private fun Capacity(capacity: VaultCapacity) {
                 capacity.retentionDays.toString(),
                 capacity.removableBytes.toString(),
             ),
+            Modifier.sensitiveData(),
         )
     }
 }
@@ -124,32 +142,39 @@ private fun ConfirmChange(
     commit: () -> Unit,
 ) {
     var confirming by remember(status, operation) { mutableStateOf(false) }
-    if (confirming) {
-        Text(
-            stringResource(
-                if (prepare) R.string.journal_warning else R.string.journal_remove_warning,
-            ),
+    TextButton(onClick = { confirming = true }, enabled = operation == null) {
+        VaultActionLabel(
+            operation != null,
+            R.string.journal_busy,
+            if (prepare) R.string.journal_start else R.string.journal_clean,
         )
-        Button(
-            onClick = {
-                confirming = false
-                commit()
-            },
-        ) {
-            Text(stringResource(if (prepare) R.string.journal_upgrade else R.string.journal_remove))
-        }
-        TextButton(onClick = { confirming = false }) {
-            Text(stringResource(R.string.journal_cancel))
-        }
-    } else {
-        TextButton(onClick = { confirming = true }, enabled = operation == null) {
-            VaultActionLabel(
-                operation != null,
-                R.string.journal_busy,
-                if (prepare) R.string.journal_start else R.string.journal_clean,
-            )
-        }
     }
+    if (!confirming) return
+    AlertDialog(
+        onDismissRequest = { confirming = false },
+        properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
+        text = {
+            val warning = if (prepare) R.string.journal_warning else R.string.journal_remove_warning
+            Text(stringResource(warning), Modifier.verticalScroll(rememberScrollState()))
+        },
+        confirmButton = {
+            ProtectDialogWindow()
+            Button(
+                onClick = {
+                    confirming = false
+                    commit()
+                },
+            ) {
+                val label = if (prepare) R.string.journal_upgrade else R.string.journal_remove
+                Text(stringResource(label))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { confirming = false }) {
+                Text(stringResource(R.string.journal_cancel))
+            }
+        },
+    )
 }
 
 @Composable
@@ -160,22 +185,29 @@ private fun ContactDetail(contact: VaultContact) {
             Modifier.semantics { heading() }.sensitiveData(),
             style = MaterialTheme.typography.titleMedium,
         )
-        Text(stringResource(R.string.journal_access, stringResource(contact.access.label())))
+        Text(
+            stringResource(R.string.journal_access, stringResource(contact.access.label())),
+            Modifier.sensitiveData(),
+        )
         Text(stringResource(R.string.journal_history), Modifier.semantics { heading() })
         contact.trustHistory.forEachIndexed { index, access ->
-            Text(stringResource(R.string.journal_item, index + 1, stringResource(access.label())))
+            Text(
+                stringResource(R.string.journal_item, index + 1, stringResource(access.label())),
+                Modifier.sensitiveData(),
+            )
         }
         Text(stringResource(R.string.journal_operations), Modifier.semantics { heading() })
         if (contact.operations.isEmpty()) Text(stringResource(R.string.journal_no_operations))
         contact.operations.forEachIndexed { index, record ->
             var expanded by remember(record) { mutableStateOf(false) }
-            TextButton(onClick = { expanded = !expanded }) {
+            TextButton(onClick = { expanded = !expanded }, modifier = Modifier.sensitiveData()) {
                 Text(
                     stringResource(
                         R.string.journal_item,
                         index + 1,
                         stringResource(record.phase.label()),
                     ),
+                    Modifier.sensitiveData(),
                 )
             }
             if (expanded) RecordDetail(record)
@@ -186,21 +218,30 @@ private fun ContactDetail(contact: VaultContact) {
 @Composable
 private fun RecordDetail(record: VaultRecord) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(if (record.incoming) R.string.journal_in else R.string.journal_out))
+        Text(
+            stringResource(if (record.incoming) R.string.journal_in else R.string.journal_out),
+            Modifier.sensitiveData(),
+        )
+        val locale = LocalConfiguration.current.locales[0]
+        val hours = if (DateFormat.is24HourFormat(LocalContext.current)) "Hm" else "hma"
         val deadline = runCatching {
-            DateFormat.getDateTimeInstance()
-                .format(Date.from(Instant.ofEpochSecond(record.deadline.toLong())))
+            require(record.deadline <= Long.MAX_VALUE.toULong())
+            val pattern = DateFormat.getBestDateTimePattern(locale, "dMMMyyyy$hours")
+            DateTimeFormatter.ofPattern(pattern, locale)
+                .withZone(ZoneId.systemDefault())
+                .format(Instant.ofEpochSecond(record.deadline.toLong()))
         }
             .getOrNull()
-            ?.takeIf { record.deadline <= Long.MAX_VALUE.toULong() }
         Text(
             stringResource(
                 R.string.journal_deadline,
                 deadline ?: stringResource(R.string.journal_date_unknown),
             ),
+            Modifier.sensitiveData(),
         )
-        Text(stringResource(record.nextAction.label()))
-        if (record.bodiesRemoved) Text(stringResource(R.string.journal_removed))
+        Text(stringResource(record.nextAction.label()), Modifier.sensitiveData())
+        if (record.bodiesRemoved)
+            Text(stringResource(R.string.journal_removed), Modifier.sensitiveData())
     }
 }
 

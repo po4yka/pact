@@ -22,9 +22,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
 import dev.po4yka.pact.core.ffi.CoreInfo
 import dev.po4yka.pact.core.ffi.ProfileStatus
 
@@ -128,6 +131,7 @@ private fun DiagnosticsDialog(
                 }
         },
         dismissButton = {
+            ProtectDialogWindow()
             TextButton(onClick = close) {
                 Text(stringResource(R.string.diagnostics_close))
             }
@@ -139,6 +143,7 @@ private fun DiagnosticsDialog(
 private fun ReportPreview(report: String?, unavailable: Boolean, retry: () -> Unit) {
     Text(
         stringResource(R.string.diagnostics_report),
+        Modifier.semantics { heading() },
         style = MaterialTheme.typography.titleMedium,
     )
     when {

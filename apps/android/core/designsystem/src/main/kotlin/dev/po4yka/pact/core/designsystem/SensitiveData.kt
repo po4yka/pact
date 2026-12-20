@@ -2,9 +2,16 @@
 
 package dev.po4yka.pact.core.designsystem
 
+import android.view.View
+import android.view.Window
+import android.view.WindowManager
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.window.DialogWindowProvider
 
 /**
  * Marks the semantics node as sensitive data: Compose gives the node and its accessibility events
@@ -16,3 +23,17 @@ import androidx.compose.ui.semantics.semantics
  * merges them.
  */
 public fun Modifier.sensitiveData(): Modifier = semantics { isSensitiveData = true }
+
+/** The activity window cannot protect the separate window of a Compose dialog. */
+@Composable
+public fun ProtectDialogWindow(): Unit {
+    val window = (LocalView.current.parent as DialogWindowProvider).window
+    SideEffect { window.protect() }
+}
+
+private fun Window.protect() {
+    addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    setHideOverlayWindows(true)
+    decorView.filterTouchesWhenObscured = true
+    decorView.setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)
+}
