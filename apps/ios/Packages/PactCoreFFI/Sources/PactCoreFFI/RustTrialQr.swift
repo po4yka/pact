@@ -80,6 +80,7 @@
             case .introduction: self = .introduction
             case .capsule: self = .capsule
             case .reply: self = .reply
+            case .emergency: self = .emergency
             }
         }
     }

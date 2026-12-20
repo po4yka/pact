@@ -21,6 +21,7 @@
         case inspectReport(Data, Data), applyReport(Data, Data, Data)
         case remote(RemoteCommand, Data, String, Data)
         case links, proof(Data), admit(Data, Data), accept(Data)
+        case emergencyCopy(Data)
         case checkLostDevice(Data)
         case export(haptics: Bool), restore(file: Data, key: String), recovered, clear
 
@@ -94,6 +95,7 @@
         case remote(RemoteProgress)
         case links([DeviceLink]), proof(Data), admission(Data)
         case archive(file: Data, key: String), recovered(ArchivedData)
+        case emergency(Data)
         case checkedLostDevice(Bool)
     }
 #endif

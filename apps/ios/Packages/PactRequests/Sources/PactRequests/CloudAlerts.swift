@@ -231,7 +231,7 @@
                 else { return }
                 let action = PortableAction.notificationTag(id, target.code, packet)
                 guard
-                    case .notificationTag(let tag?) = await directory.alertOperation(action),
+                    case .notificationTag(let tag?) = await directory.readOperation(action),
                     start == generation, UIApplication.shared.applicationState == .active
                 else { return }
                 let record = AlertBook.Resource(owner: owner, name: UUID().uuidString)

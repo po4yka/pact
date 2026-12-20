@@ -1,6 +1,176 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Pact · Emergency revocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact · Emergency revocation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact · Аварийный отзыв"
+          }
+        }
+      }
+    },
+    "Anyone with this set can revoke the phone. Keep all pages together. Store them separately from the archive and key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anyone with this set can revoke the phone. Keep all pages together. Store them separately from the archive and key."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С этим комплектом любой может отозвать телефон. Храните все листы вместе, отдельно от архива и ключа."
+          }
+        }
+      }
+    },
+    "Save printable emergency copy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save printable emergency copy"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить аварийную копию для печати"
+          }
+        }
+      }
+    },
+    "Save PDF" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить PDF"
+          }
+        }
+      }
+    },
+    "After printing, scan all codes and check the device ID. Use a private printer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After printing, scan all codes and check the device ID. Use a private printer."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте личный принтер. После печати отсканируйте все коды и проверьте идентификатор устройства."
+          }
+        }
+      }
+    },
+    "Signed copy verified. Compare this ID with the printed phone ID." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signed copy verified. Compare this ID with the printed phone ID."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подпись копии проверена. Сравните идентификатор телефона с напечатанным."
+          }
+        }
+      }
+    },
+    "Share recovered revocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share recovered revocation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передать восстановленный отзыв"
+          }
+        }
+      }
+    },
+    "Only distribute this file to revoke the lost phone. Each contact must verify and apply it separately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only distribute this file to revoke the lost phone. Each contact must verify and apply it separately."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передавайте файл только для отзыва потерянного телефона. Каждый контакт должен проверить и применить отзыв самостоятельно."
+          }
+        }
+      }
+    },
+    "Scan emergency copy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan emergency copy"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканировать аварийную копию"
+          }
+        }
+      }
+    },
+    "Scan each printed code once. Scanning does not revoke a device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan each printed code once. Scanning does not revoke a device."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсканируйте каждый напечатанный код один раз. Сканирование не отзывает устройство."
+          }
+        }
+      }
+    },
     "Show QR codes" : {
       "extractionState" : "manual",
       "localizations" : {

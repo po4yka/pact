@@ -99,6 +99,8 @@
             exchange: TrialExchange
         ) throws -> PortableResult {
             switch action {
+            case .emergencyCopy(let event):
+                return try .emergency(exchange.emergencyCopy(event: event))
             case .notificationInvitation(let id):
                 let value = try exchange.notificationInvitation(relationshipId: id)
                 return .invitation(code: value.code, tag: value.tag)

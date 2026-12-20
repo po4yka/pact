@@ -6,6 +6,25 @@
         internal import PactTrialBindings
     #endif
 
+    /// A self-revocation checked against the enclosed device card.
+    public struct EmergencyRecord: Sendable {
+        /// Compare this ID with the original paper copy before distribution.
+        public let fingerprint: String
+        /// Transfer this event only after explicit consent.
+        public let event: Data
+
+        /// The paper set does not need a local identity or a saved contact.
+        public init(_ bytes: Data) throws {
+            #if canImport(PactTrialRustFFI)
+                let value = try trialReadEmergency(bytes: bytes)
+                fingerprint = value.deviceId
+                event = value.event
+            #else
+                throw TrialFailure.unavailable
+            #endif
+        }
+    }
+
     /// A carrier hands these bytes to the selected exchange for verification.
     public struct TrialTransfer: Sendable {
         /// The original capsule or revocation.

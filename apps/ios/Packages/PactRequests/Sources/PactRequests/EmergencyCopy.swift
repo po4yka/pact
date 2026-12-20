@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import Foundation
+    import PactCoreFFI
+    import SwiftUI
+    import UIKit
+
+    enum EmergencyPaper {
+        private static let page = CGRect(x: 0, y: 0, width: 595, height: 842)
+
+        static func make(_ bytes: Data) async throws -> Data {
+            let verified = try EmergencyRecord(bytes)
+            let parts = try TrialQr.parts(.emergency, bytes: bytes)
+            var codes: [UIImage] = []
+            for _ in 0..<parts.total {
+                try Task.checkCancellation()
+                guard let image = await QrMatrix.render(try parts.next())?.image(moduleScale: 5)
+                else { throw TrialFailure.rejected }
+                codes.append(UIImage(cgImage: image))
+            }
+            return render(codes, fingerprint: verified.fingerprint)
+        }
+
+        static func render(_ codes: [UIImage], fingerprint: String) -> Data {
+            let renderer = UIGraphicsPDFRenderer(bounds: page)
+            let heading = String(localized: requestsText("Pact · Emergency revocation"))
+            let warning = String(
+                localized: requestsText(
+                    "Anyone with this set can revoke the phone. Keep all pages together. Store them separately from the archive and key."
+                )
+            )
+            let style: [NSAttributedString.Key: Any] = [
+                .font: UIFont.systemFont(ofSize: 12), .foregroundColor: UIColor.black,
+            ]
+            return renderer.pdfData { context in
+                for (index, code) in codes.enumerated() {
+                    let slot = index % 4
+                    if slot == 0 {
+                        context.beginPage()
+                        (heading as NSString).draw(at: CGPoint(x: 36, y: 36), withAttributes: style)
+                        (fingerprint as NSString).draw(
+                            in: CGRect(x: 36, y: 59, width: 523, height: 56),
+                            withAttributes: [
+                                .font: UIFont.monospacedSystemFont(ofSize: 10, weight: .regular),
+                                .foregroundColor: UIColor.black,
+                            ]
+                        )
+                        (warning as NSString).draw(
+                            in: CGRect(x: 36, y: 118, width: 523, height: 64),
+                            withAttributes: style
+                        )
+                    }
+                    let x = 36 + (slot % 2) * 270
+                    let y = 185 + (slot / 2) * 306
+                    context.cgContext.interpolationQuality = .none
+                    code.draw(in: CGRect(x: x, y: y, width: 250, height: 250))
+                    let number = "\(index + 1) / \(codes.count)"
+                    (number as NSString).draw(
+                        at: CGPoint(x: x + 100, y: y + 254),
+                        withAttributes: style
+                    )
+                }
+            }
+        }
+    }
+
+    struct EmergencyExport: View {
+        let model: SavedInbox
+        let event: Data
+        @State private var document: TransferFile?
+        @State private var busy = false
+        @State private var failed = false
+        @State private var consent = false
+
+        var body: some View {
+            Button(requestsText("Save printable emergency copy")) { consent = true }
+                .disabled(busy)
+                .confirmationDialog(
+                    Text(requestsText("Save printable emergency copy")),
+                    isPresented: $consent
+                ) {
+                    Button(requestsText("Save PDF")) { Task { await save() } }
+                } message: {
+                    Text(
+                        requestsText(
+                            "Anyone with this set can revoke the phone. Keep all pages together. Store them separately from the archive and key."
+                        )
+                    )
+                }.modifier(TransferExport(document: $document))
+            if busy { ProgressView() }
+            if failed { Text(requestsText("Could not save the file.")) }
+            Text(
+                requestsText(
+                    "After printing, scan all codes and check the device ID. Use a private printer."
+                )
+            )
+        }
+
+        private func save() async {
+            guard !busy, model.snapshot?.revocation == event else { return }
+            busy = true
+            failed = false
+            defer { busy = false }
+            guard case .emergency(let bytes) = await model.readOperation(.emergencyCopy(event)),
+                let pdf = try? await EmergencyPaper.make(bytes), model.snapshot?.revocation == event
+            else { failed = true; return }
+            document = TransferFile(pdf, type: .paper)
+        }
+    }
+
+    struct EmergencyRecovery: View {
+        let scanner: PairingScanner
+        @State private var scanning = false
+        @State private var record: EmergencyRecord?
+        @State private var document: TransferFile?
+        @State private var confirm = false
+        @Environment(\.scenePhase) private var phase
+
+        var body: some View {
+            if let record {
+                Text(
+                    requestsText("Signed copy verified. Compare this ID with the printed phone ID.")
+                )
+                Text(verbatim: record.fingerprint).font(.caption.monospaced())
+                if let file = try? TrialTransfer.file(record.event, revocation: true) {
+                    Button(requestsText("Share recovered revocation")) { confirm = true }
+                        .confirmationDialog(
+                            Text(requestsText("Share recovered revocation")),
+                            isPresented: $confirm
+                        ) {
+                            Button(requestsText("Share Pact file"), role: .destructive) {
+                                TransferFile(file, type: .capsule).share()
+                            }
+                            Button(requestsText("Save Pact file")) {
+                                document = TransferFile(file, type: .capsule)
+                            }
+                        } message: {
+                            Text(
+                                requestsText(
+                                    "Only distribute this file to revoke the lost phone. Each contact must verify and apply it separately."
+                                )
+                            )
+                        }.modifier(TransferExport(document: $document))
+                }
+                Button(requestsText("Close")) { self.record = nil }
+                    .onChange(of: phase) { _, next in if next == .background { self.record = nil } }
+            } else {
+                Button(requestsText("Scan emergency copy")) { scanning = true }
+                    .sheet(isPresented: $scanning) {
+                        QrScan(
+                            scanner: scanner,
+                            kind: .emergency,
+                            instruction: requestsText(
+                                "Scan each printed code once. Scanning does not revoke a device."
+                            )
+                        ) { bytes in
+                            guard let verified = try? EmergencyRecord(bytes) else { return false }
+                            record = verified
+                            return true
+                        }
+                    }
+            }
+        }
+    }
+#endif

@@ -60,6 +60,7 @@ private struct DirectoryScreen: View {
     @State private var confirmClear = false
     @State private var event: String?
     #if DEBUG
+        @Environment(\.nearbyScanner) private var scanner
         @State private var circle = false
         @State private var devices = false
         @State private var remote = false
@@ -292,6 +293,7 @@ private struct DirectoryScreen: View {
             if let data = snapshot.revocation {
                 #if DEBUG
                     RevocationFile(data: data)
+                    EmergencyExport(model: model, event: data)
                 #endif
                 Button(requestsText("Save revocation elsewhere")) {
                     SharePresenter.present(RevocationText.encode(data))
@@ -299,6 +301,9 @@ private struct DirectoryScreen: View {
             } else if snapshot.hasIdentity {
                 Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
             }
+            #if DEBUG
+                if let scanner { EmergencyRecovery(scanner: scanner) }
+            #endif
             if model.invalidEvent {
                 Text(requestsText("This is not a Pact revocation code."))
             }

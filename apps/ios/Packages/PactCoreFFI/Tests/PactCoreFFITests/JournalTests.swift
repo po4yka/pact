@@ -428,6 +428,33 @@
             await #expect(throws: TrialFailure.self) { try await a.perform(.select(id)) }
         }
 
+        @Test func printedRevocationCanBeCheckedOnAFreshPhone() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            _ = try await pair(a, b)
+            let contacts = try await a.perform(.list)
+            let created = try await b.perform(.createRevocation)
+            let event = try #require(created.revocation)
+            guard
+                case .emergency(let bytes) = try await b.portable(
+                    .emergencyCopy(event),
+                    deviceName: "B"
+                )
+            else { Issue.record("Missing emergency copy"); return }
+            b.lock()
+            let parts = try TrialQr.parts(.emergency, bytes: bytes)
+            let reader = try TrialQr.reader(.emergency)
+            for _ in 1..<parts.total { _ = try reader.receive(parts.next()) }
+            #expect(try reader.message() == nil)
+            _ = try reader.receive(parts.next())
+            let decoded = try #require(try reader.message())
+            let checked = try EmergencyRecord(decoded)
+            #expect(checked.event == event)
+            #expect(checked.fingerprint == contacts.contacts.first?.fingerprint)
+            #expect(throws: (any Error).self) { try EmergencyRecord(decoded.dropLast()) }
+            #expect(try await a.perform(.list).contacts == contacts.contacts)
+        }
+
         @Test func aCircleMemberCanForwardButCannotRevokeAnotherPhone() async throws {
             let a = try await open(true)
             let b = try await open(false)

@@ -56,8 +56,8 @@ public final class SavedInbox {
             }
         }
 
-        /// A failed journal transaction closes the exchange. A rejected QR returns a nil tag.
-        func alertOperation(_ action: PortableAction) async -> PortableResult? {
+        /// A failed journal transaction closes the exchange. Read-only operations keep the selected inbox.
+        func readOperation(_ action: PortableAction) async -> PortableResult? {
             guard snapshot != nil else { return nil }
             let start = generation
             do {
