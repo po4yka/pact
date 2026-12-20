@@ -105,7 +105,10 @@ internal class TrialRequestSession(
 
     override suspend fun select(contact: SavedContact): ResumedContact? = call {
         val id = contact.id()
-        if (it.currentRotation(id).display().pausesRequests) {
+        if (
+            it.deviceRotation().pending.any { peer -> peer.contentEquals(id) } ||
+                it.currentRotation(id).display().pausesRequests
+        ) {
             it.beginPairing()
             return@call null
         }
@@ -239,6 +242,16 @@ internal class TrialRequestSession(
 
     override suspend fun checkLostDevice(event: ByteArray): Boolean = call {
         it.checkLostDevice(event)
+    }
+
+    override suspend fun deviceRotation(): DeviceGeneration = call {
+        val keys = it.deviceRotation()
+        DeviceGeneration(keys.generation, keys.pending, keys.overlap)
+    }
+
+    override suspend fun startDeviceRotation(emergency: Boolean): DeviceGeneration = call {
+        val keys = it.startDeviceRotation(emergency)
+        DeviceGeneration(keys.generation, keys.pending, keys.overlap)
     }
 
     override suspend fun currentRotation(contact: SavedContact): DeviceRotation = call {

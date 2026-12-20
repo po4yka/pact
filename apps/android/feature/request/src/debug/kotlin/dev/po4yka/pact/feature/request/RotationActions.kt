@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
+import dev.po4yka.pact.core.ffi.DeviceGeneration
 import dev.po4yka.pact.core.ffi.DeviceRotation
 import dev.po4yka.pact.core.ffi.RotationPhase
 import dev.po4yka.pact.core.ffi.SavedContact
@@ -26,11 +27,23 @@ internal fun RotationActions(
     output: (DeviceDocument) -> Unit,
 ) {
     if (book.devices.isEmpty()) return
-    var opened by remember(book) { mutableStateOf(false) }
+    var generation by remember(book) { mutableStateOf<DeviceGeneration?>(null) }
     var selected by remember(book) { mutableStateOf<SavedContact?>(null) }
     var step by remember(book) { mutableStateOf<DeviceRotation?>(null) }
-    TransferButton(R.string.rotation_title) { opened = !opened }
-    if (!opened) return
+    TransferButton(R.string.rotation_title) {
+        step = null
+        selected = null
+        if (generation != null) generation = null
+        else operation.run(R.string.rotation_failure) { generation = devices.deviceRotation() }
+    }
+    val keys = generation ?: return
+    GenerationControls(keys.generation, keys.count, keys.overlap) { emergency ->
+        operation.run(R.string.rotation_failure) {
+            step = null
+            selected = null
+            generation = devices.startDeviceRotation(emergency)
+        }
+    }
     book.devices.forEach { contact ->
         TextButton(
             onClick = {
@@ -43,14 +56,23 @@ internal fun RotationActions(
             },
             modifier = Modifier.sensitiveData(),
         ) {
-            Text(contact.label, Modifier.sensitiveData())
+            val label =
+                if (keys.needsOffer(contact))
+                    stringResource(R.string.generation_pending, contact.label)
+                else contact.label
+            Text(label, Modifier.sensitiveData())
         }
     }
     val contact = selected
     val display = step
     if (contact != null && display != null) {
         key(contact, display) {
-            RotationStep(contact, display, output) {
+            RotationStep(
+                contact,
+                display,
+                output,
+                keys.generation == 1uL || keys.needsOffer(contact),
+            ) {
                 step = null
                 operation.run(R.string.rotation_failure) { step = devices.startRotation(contact) }
             }
@@ -62,6 +84,7 @@ internal fun RotationActions(
             ) { packet ->
                 step = null
                 step = devices.advanceRotation(contact, packet)
+                generation = devices.deviceRotation()
             }
         }
     }
@@ -72,6 +95,7 @@ internal fun RotationStep(
     contact: SavedContact,
     step: DeviceRotation,
     output: (DeviceDocument) -> Unit,
+    allowOffer: Boolean = true,
     start: () -> Unit,
 ) {
     var confirm by remember(contact, step) { mutableStateOf(false) }
@@ -91,7 +115,7 @@ internal fun RotationStep(
             output(DeviceDocument(instructions, step.packet, contact.label))
         }
     }
-    if (!step.pausesRequests) {
+    if (allowOffer && !step.pausesRequests) {
         TransferButton(R.string.rotation_start) { confirm = true }
     }
     if (confirm) {
@@ -103,5 +127,30 @@ internal fun RotationStep(
             },
             { confirm = false },
         )
+    }
+}
+
+@Composable
+internal fun GenerationControls(
+    generation: ULong,
+    pending: Int,
+    overlap: Boolean,
+    start: (Boolean) -> Unit,
+) {
+    var choice by remember(generation) { mutableStateOf<Boolean?>(null) }
+    Text(
+        stringResource(R.string.generation_status, generation.toString(), pending),
+        Modifier.sensitiveData(),
+    )
+    if (overlap) Text(stringResource(R.string.generation_overlap), Modifier.sensitiveData())
+    if (pending > 0) Text(stringResource(R.string.generation_steps), Modifier.sensitiveData())
+    TransferButton(R.string.generation_start) { choice = false }
+    TransferButton(R.string.generation_emergency) { choice = true }
+    choice?.let { emergency ->
+        val body = if (emergency) R.string.generation_stop else R.string.generation_plan
+        TrustConfirmation(stringResource(body), { choice = null }) {
+            choice = null
+            start(emergency)
+        }
     }
 }

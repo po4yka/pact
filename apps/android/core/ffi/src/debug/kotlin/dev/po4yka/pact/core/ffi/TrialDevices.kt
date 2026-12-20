@@ -4,7 +4,25 @@ package dev.po4yka.pact.core.ffi
 
 import dev.po4yka.pact.core.ffi.generated.trial.TrialDeviceLink
 
+public class DeviceGeneration
+internal constructor(
+    public val generation: ULong,
+    private val pending: List<ByteArray>,
+    public val overlap: Boolean,
+) {
+    public val count: Int
+        get() = pending.size
+
+    public fun needsOffer(contact: SavedContact): Boolean = pending.any {
+        it.contentEquals(contact.id())
+    }
+}
+
 public interface DeviceRotations {
+    public suspend fun deviceRotation(): DeviceGeneration
+
+    public suspend fun startDeviceRotation(emergency: Boolean): DeviceGeneration
+
     public suspend fun currentRotation(contact: SavedContact): DeviceRotation
 
     public suspend fun startRotation(contact: SavedContact): DeviceRotation
