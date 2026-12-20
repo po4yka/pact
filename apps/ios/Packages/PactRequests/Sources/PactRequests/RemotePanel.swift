@@ -304,7 +304,6 @@
             code = ""
             channel = ""
             view = next
-            if next.stage == "saved" || command == .close { await model.update(.list) }
         }
     }
 

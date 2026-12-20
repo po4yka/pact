@@ -80,9 +80,7 @@ private struct DirectoryScreen: View {
                 #endif
                 contactActions(snapshot)
                 #if DEBUG
-                    FilteredContacts(model: model, snapshot: snapshot) { contact in
-                        contactSection(contact, in: snapshot)
-                    }
+                    savedContacts(snapshot)
                 #else
                     ForEach(snapshot.contacts) { contact in contactSection(contact, in: snapshot) }
                 #endif
@@ -216,6 +214,19 @@ private struct DirectoryScreen: View {
     }
 
     #if DEBUG
+        @ViewBuilder private func savedContacts(_ snapshot: JournalSnapshot) -> some View {
+            RecoveryCenter(
+                model: model,
+                snapshot: snapshot,
+                showRequests: showRequests,
+                openRemote: { remote = true },
+                openDevices: { devices = true }
+            )
+            FilteredContacts(model: model, snapshot: snapshot) { contact in
+                contactSection(contact, in: snapshot)
+            }
+        }
+
         @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {
             Section {
                 if snapshot.hasIdentity {

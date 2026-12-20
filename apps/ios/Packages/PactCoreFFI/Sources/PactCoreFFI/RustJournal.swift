@@ -354,10 +354,27 @@
                     records: try exchange.history().map(JournalRecord.init),
                     selected: selected,
                     pausedRelationship: pausedRelationship,
+                    recoveryTasks: try exchange.recoveryTasks().map(RecoveryTask.init),
                     revocation: event,
                     revocationPreview: preview
                 )
             }
+        }
+    }
+
+    private extension RecoveryTask {
+        init(_ value: TrialRecoveryTask) {
+            relationship = value.relationshipId
+            kind =
+                switch value.kind {
+                case .review: .review
+                case .awaitReply: .awaitReply
+                case .resendRequest: .resendRequest
+                case .resendReply: .resendReply
+                case .remotePairing: .remotePairing
+                case .rotation: .rotation
+                case .introduction: .introduction
+                }
         }
     }
 

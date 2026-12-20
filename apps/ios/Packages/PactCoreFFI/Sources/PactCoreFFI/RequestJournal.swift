@@ -91,6 +91,8 @@ public struct JournalSnapshot: Sendable {
     #if DEBUG
         /// The selected relationship needs a key exchange before it can open.
         public let pausedRelationship: Data?
+        /// Only hints to open a fresh review, never permission to send.
+        public let recoveryTasks: [RecoveryTask]
     #endif
     /// The signed event for the user to save separately.
     public let revocation: Data?
@@ -99,6 +101,20 @@ public struct JournalSnapshot: Sendable {
 }
 
 #if DEBUG
+    /// An unfinished exchange that the core can resume while the journal is open.
+    public struct RecoveryTask: Sendable, Equatable {
+        /// The next step available for inspection.
+        public enum Kind: Sendable {
+            case review, awaitReply, resendRequest, resendReply, remotePairing, rotation,
+                introduction
+        }
+
+        /// Empty for directory-wide operations.
+        public let relationship: Data
+        /// The task must be rechecked when the user opens it.
+        public let kind: Kind
+    }
+
     /// The native side of the authenticated candidate journal.
     public protocol TrialJournal: Sendable {
         /// Reads the current state, or empty bytes on first use.
