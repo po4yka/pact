@@ -3,6 +3,7 @@
 package dev.po4yka.pact
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -77,6 +78,18 @@ class QrDecoderSelectionTest {
         assertTrue(mlKit.closed)
         decoder.close()
         assertTrue(zxing.closed)
+    }
+
+    @Test
+    fun aClosedDecoderReadsNoFrame() {
+        val mlKit = FakeDecoder("ml kit")
+        val decoder =
+            openQrDecoder(playServices = true, mlKit = { mlKit }, zxing = { FakeDecoder("zxing") })
+
+        decoder.close()
+
+        assertNull(decoder.decode(frame))
+        assertTrue(mlKit.closed)
     }
 
     @Test

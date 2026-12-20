@@ -3,6 +3,9 @@
 package dev.po4yka.pact
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.Intent
+import android.content.ServiceConnection
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailabilityLight
 import com.google.android.gms.tasks.Tasks
@@ -18,6 +21,9 @@ import com.google.zxing.ReaderException
 import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.qrcode.QRCodeReader
 import java.util.concurrent.ExecutionException
+import java.util.concurrent.Executor
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 
 /**
  * The luminance plane of one camera frame: [width] x [height] pixels, [rowStride] bytes for each
@@ -110,8 +116,11 @@ internal class FallbackQrDecoder(primary: () -> QrDecoder, private val fallback:
         kind = if (opened != null) QrDecoderKind.MlKit else QrDecoderKind.Zxing
     }
 
-    override fun decode(frame: LumaFrame): String? =
-        try {
+    private var closed = false
+
+    override fun decode(frame: LumaFrame): String? {
+        if (closed) return null
+        return try {
             current.decode(frame)
         } catch (failure: QrDecoderUnavailable) {
             if (kind == QrDecoderKind.Zxing) throw failure
@@ -120,8 +129,13 @@ internal class FallbackQrDecoder(primary: () -> QrDecoder, private val fallback:
             kind = QrDecoderKind.Zxing
             current.decode(frame)
         }
+    }
 
-    override fun close() = current.close()
+    /** Closes the decoder. A frame that comes after [close] gives no text. */
+    override fun close() {
+        closed = true
+        current.close()
+    }
 }
 
 /** Reads QR codes with ZXing core. It holds no native code. */
@@ -156,9 +170,14 @@ internal class ZxingQrDecoder : QrDecoder {
  * the scan does not use the network. The decoder accepts only the QR format. It gives ML Kit an
  * NV21 image with the luminance of the frame and neutral chroma. NV21 has one chroma pair for each
  * 2 x 2 block, so the image drops the last column and row of a frame with an odd size.
+ *
+ * The decoder scans a blank image when it opens. Thus a failure to load the native library or the
+ * model occurs in the constructor, and [openQrDecoder] selects ZXing.
  */
 internal class MlKitQrDecoder(context: Context) : QrDecoder {
     private val scanner: BarcodeScanner
+
+    private var image = ByteArray(0)
 
     init {
         startMlKit(context)
@@ -166,13 +185,26 @@ internal class MlKitQrDecoder(context: Context) : QrDecoder {
             BarcodeScanning.getClient(
                 BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_QR_CODE).build(),
             )
+        try {
+            decode(
+                LumaFrame(
+                    ByteArray(WARM_UP_SIDE * WARM_UP_SIDE),
+                    WARM_UP_SIDE,
+                    WARM_UP_SIDE,
+                    WARM_UP_SIDE,
+                ),
+            )
+        } catch (failure: QrDecoderUnavailable) {
+            scanner.close()
+            throw IllegalStateException("ML Kit cannot scan.", failure)
+        }
     }
 
-    private var image = ByteArray(0)
-
+    @Suppress("TooGenericExceptionCaught") // ML Kit gives no list of its run-time exceptions.
     override fun decode(frame: LumaFrame): String? {
         val width = frame.width and 1.inv()
         val height = frame.height and 1.inv()
+        if (width == 0 || height == 0) return null
         val luma = width * height
         val size = luma + luma / 2
         if (image.size != size) {
@@ -182,12 +214,20 @@ internal class MlKitQrDecoder(context: Context) : QrDecoder {
         for (row in 0 until height) {
             System.arraycopy(frame.bytes, row * frame.rowStride, image, row * width, width)
         }
-        val input = InputImage.fromByteArray(image, width, height, 0, InputImage.IMAGE_FORMAT_NV21)
         return try {
-            Tasks.await(scanner.process(input)).firstNotNullOfOrNull { it.rawValue }
+            val input =
+                InputImage.fromByteArray(image, width, height, 0, InputImage.IMAGE_FORMAT_NV21)
+            Tasks.await(scanner.process(input), SCAN_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                .firstNotNullOfOrNull { it.rawValue }
         } catch (failure: ExecutionException) {
             throw QrDecoderUnavailable(failure.cause ?: failure)
+        } catch (failure: TimeoutException) {
+            image = ByteArray(0)
+            throw QrDecoderUnavailable(failure)
+        } catch (failure: RuntimeException) {
+            throw QrDecoderUnavailable(failure)
         } catch (_: InterruptedException) {
+            image = ByteArray(0)
             Thread.currentThread().interrupt()
             null
         }
@@ -197,18 +237,62 @@ internal class MlKitQrDecoder(context: Context) : QrDecoder {
 
     private companion object {
         const val NEUTRAL_CHROMA: Byte = 0x80.toByte()
+        const val WARM_UP_SIDE = 32
+        const val SCAN_TIMEOUT_SECONDS = 5L
 
         private var started = false
 
         /**
-         * The debug manifest removes the ML Kit start provider, so ML Kit starts only when the
-         * scanner opens, not at each start of the application.
+         * Starts ML Kit once in the process, with [NoPlayServicesBinding]. The debug manifest
+         * removes the ML Kit start provider, so ML Kit starts only when the scanner opens, not at
+         * each start of the application.
          */
         @Synchronized
         fun startMlKit(context: Context) {
             if (started) return
-            MlKit.initialize(context.applicationContext)
+            MlKit.initialize(NoPlayServicesBinding(context.applicationContext))
             started = true
         }
+    }
+}
+
+/**
+ * The application context of ML Kit. After each scan, ML Kit sends a record of the call (API
+ * `mlkit:vision`, a method key, the status, and the start and end times) to the telemetry service
+ * of Google Play Services through a bound service. The bundled model needs no service of Google
+ * Play Services, so this context refuses each binding to Google Play Services. The telemetry client
+ * then fails and sends nothing (ADR-047).
+ */
+internal class NoPlayServicesBinding(base: Context) : ContextWrapper(base) {
+    override fun getApplicationContext(): Context = this
+
+    override fun bindService(service: Intent, conn: ServiceConnection, flags: Int): Boolean =
+        !service.isPlayServices() && super.bindService(service, conn, flags)
+
+    override fun bindService(
+        service: Intent,
+        conn: ServiceConnection,
+        flags: Context.BindServiceFlags,
+    ): Boolean = !service.isPlayServices() && super.bindService(service, conn, flags)
+
+    override fun bindService(
+        service: Intent,
+        flags: Int,
+        executor: Executor,
+        conn: ServiceConnection,
+    ): Boolean = !service.isPlayServices() && super.bindService(service, flags, executor, conn)
+
+    override fun bindService(
+        service: Intent,
+        flags: Context.BindServiceFlags,
+        executor: Executor,
+        conn: ServiceConnection,
+    ): Boolean = !service.isPlayServices() && super.bindService(service, flags, executor, conn)
+
+    private fun Intent.isPlayServices(): Boolean =
+        (`package` ?: component?.packageName) == PLAY_SERVICES_PACKAGE
+
+    private companion object {
+        const val PLAY_SERVICES_PACKAGE = "com.google.android.gms"
     }
 }
