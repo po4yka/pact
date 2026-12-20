@@ -178,7 +178,7 @@ private fun ReceiveFiles(
                     {
                         received = null
                         model.withSelection(book) {
-                            model.applyRevocation(RevocationText.encode(packet.packet))
+                            model.previewRevocation(packet.packet)
                         }
                     },
                     { received = null },

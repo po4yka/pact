@@ -11,6 +11,7 @@ import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResumedContact
+import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -72,7 +73,7 @@ class PersistentRequestsTest {
                 override suspend fun request(): ByteArray =
                     throw RequestException(RequestFailure.OutcomeUnknown)
 
-                override suspend fun applyRevocation(event: ByteArray): Unit =
+                override suspend fun applyRevocation(preview: RevocationPreview): Unit =
                     throw RequestException(RequestFailure.OutcomeUnknown)
             }
         val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
@@ -90,10 +91,48 @@ class PersistentRequestsTest {
         model.unlock()
         runCurrent()
         assertTrue(model.book.value != null)
-        model.applyRevocation(RevocationText.encode(byteArrayOf(1)))
+        model.previewRevocation(byteArrayOf(1))
+        runCurrent()
+        model.applyRevocation(checkNotNull(model.revocation.value))
         runCurrent()
         assertEquals(InboxMessage.StorageFailed, model.state.value.message)
         assertNull(model.book.value)
+    }
+
+    @Test
+    fun aRevocationRequiresTheExactPreviewAndAnUnlockedDirectory() = runTest {
+        val engine = Directory()
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.previewRevocation(null)
+        runCurrent()
+        assertEquals(InboxMessage.RevocationFailed, model.state.value.message)
+        assertNull(model.revocation.value)
+        model.previewRevocation(byteArrayOf(1))
+        runCurrent()
+        val cancelled = checkNotNull(model.revocation.value)
+        assertEquals("B", cancelled.deviceId)
+        model.dismissRevocation(cancelled)
+        model.applyRevocation(cancelled)
+        runCurrent()
+        assertEquals(2, engine.contacts().size)
+        model.previewRevocation(byteArrayOf(2))
+        runCurrent()
+        val old = checkNotNull(model.revocation.value)
+        model.lock()
+        assertNull(model.revocation.value)
+        model.unlock()
+        runCurrent()
+        model.previewRevocation(byteArrayOf(3))
+        runCurrent()
+        model.applyRevocation(old)
+        runCurrent()
+        assertEquals(2, engine.contacts().size)
+        model.applyRevocation(checkNotNull(model.revocation.value))
+        runCurrent()
+        assertEquals(listOf(engine.first), engine.contacts())
+        assertEquals(InboxMessage.Revoked, model.state.value.message)
     }
 
     @Test
@@ -367,5 +406,10 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
 
     override suspend fun selfRevocation() = byteArrayOf(7)
 
-    override suspend fun applyRevocation(event: ByteArray) = error("Unexpected code")
+    override suspend fun previewRevocation(event: ByteArray) = RevocationPreview(event, second)
+
+    override suspend fun applyRevocation(preview: RevocationPreview) {
+        check(preview.deviceId == second.deviceId)
+        revoke(second)
+    }
 }

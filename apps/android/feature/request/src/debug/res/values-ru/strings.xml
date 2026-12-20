@@ -11,7 +11,7 @@
     <string name="transfer_select">Сначала выберите контакт и откройте файл снова.</string>
     <string name="transfer_error">Не удалось передать или проверить данные. Проверьте файл и повторите попытку.</string>
     <string name="transfer_saved">Файл сохранён.</string>
-    <string name="transfer_block">Проверить подписанный отзыв? Pact заблокирует соответствующее сохранённое устройство на этом телефоне.</string>
+    <string name="transfer_block">Проверить подпись отзыва и показать найденное устройство?</string>
     <string name="radio_denied">Разрешите доступ к устройствам поблизости для Bluetooth.</string>
     <string name="radio_failed">Передача прервана. Оставьте оба приложения открытыми, проверьте Bluetooth и разрешения и начните заново.</string>
     <string name="radio_sent">Передача завершена. Это не подтверждение решения.</string>

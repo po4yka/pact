@@ -183,8 +183,8 @@
     <string name="book_history">Request history</string>
     <string name="book_export">Prepare a revocation code</string>
     <string name="book_export_body">Save the signed code away from this phone. If you lose the phone, give the code to your contacts. Anyone with this code can revoke this device.</string>
-    <string name="book_import">Apply a revocation code</string>
-    <string name="book_import_body">Read the code from the clipboard? If the signatures match a saved device, Pact will block it on this phone.</string>
+    <string name="book_import">Check a revocation code</string>
+    <string name="book_import_body">Read the code from the clipboard and check its signatures? You can review the device before blocking it.</string>
     <string name="book_save">Share code for safekeeping</string>
     <string name="book_paste_rejected">Pact could not open this message. Check the selected device and the message.</string>
     <string name="book_request_failed">Pact could not create the request. Check the selected device and its current requests.</string>
@@ -272,4 +272,6 @@
     <string name="result_approve">Answer — approval</string>
     <string name="result_decline">Answer — refusal</string>
     <string name="review_time_up">The time to answer has passed. No decision was made.</string>
+    <string name="book_verified_revocation">Signed revocation verified</string>
+    <string name="book_revoke_effect">Block this device and its pending requests on this phone? Other phones will not receive this change.</string>
 </resources>

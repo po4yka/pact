@@ -126,6 +126,8 @@ private fun InboxRoute(
 ) {
     val state by model.state.collectAsState()
     val book by model.book.collectAsState()
+    val target by model.revocation.collectAsState()
+    target?.let { RevocationDialog(it, model) }
     InboxScreen(
         state,
         book?.selected?.label ?: stringResource(R.string.inbox_contact_label),

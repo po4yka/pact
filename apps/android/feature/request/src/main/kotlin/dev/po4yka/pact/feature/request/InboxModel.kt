@@ -11,6 +11,7 @@ import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
+import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -469,8 +470,19 @@ class InboxModel(
         }
     }
 
-    internal fun applyRevocation(text: String?) = withBook {
-        contents.applyRevocation(it, text)
+    internal val revocation = contents.revocation.asStateFlow()
+
+    internal fun previewRevocation(event: ByteArray?) = withBook {
+        dismissMessage()
+        contents.previewRevocation(it, event)
+    }
+
+    internal fun dismissRevocation(preview: RevocationPreview) {
+        contents.revocation.compareAndSet(preview, null)
+    }
+
+    internal fun applyRevocation(preview: RevocationPreview) = withBook {
+        contents.applyRevocation(it, preview)
     }
 
     private fun withBook(block: suspend (PersistentRequests) -> Unit) {

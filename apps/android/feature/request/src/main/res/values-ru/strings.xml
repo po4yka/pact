@@ -185,8 +185,8 @@
     <string name="book_history">История запросов</string>
     <string name="book_export">Подготовить код отзыва</string>
     <string name="book_export_body">Сохраните подписанный код отдельно от телефона. Если потеряете телефон, передайте код контактам. Любой обладатель кода может отозвать доверие к этому устройству.</string>
-    <string name="book_import">Применить код отзыва</string>
-    <string name="book_import_body">Прочитать код из буфера обмена? Если подписи принадлежат сохранённому устройству, Pact заблокирует его на этом телефоне.</string>
+    <string name="book_import">Проверить код отзыва</string>
+    <string name="book_import_body">Прочитать код из буфера обмена и проверить подписи? Перед блокировкой вы увидите данные устройства.</string>
     <string name="book_save">Передать код на хранение</string>
     <string name="book_paste_rejected">Pact не удалось открыть сообщение. Проверьте выбранное устройство и сообщение.</string>
     <string name="book_request_failed">Pact не удалось создать запрос. Проверьте выбранное устройство и его текущие запросы.</string>
@@ -274,4 +274,6 @@
     <string name="result_approve">Ответ — согласие</string>
     <string name="result_decline">Ответ — отказ</string>
     <string name="review_time_up">Время для ответа истекло. Решение не принято.</string>
+    <string name="book_verified_revocation">Подпись отзыва проверена</string>
+    <string name="book_revoke_effect">Заблокировать это устройство и его незавершённые запросы на этом телефоне? На других телефонах ничего не изменится.</string>
 </resources>

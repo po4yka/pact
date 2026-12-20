@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ListItem
@@ -34,6 +36,7 @@ import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
+import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
 import java.text.DateFormat
 import java.util.Date
@@ -187,10 +190,38 @@ private fun JournalActions(model: InboxModel, book: ContactBook) {
         }
         if (book.devices.isNotEmpty()) {
             ConfirmAction(R.string.book_import, stringResource(R.string.book_import_body)) {
-                model.applyRevocation(readClipboardText(context))
+                model.withSelection(book) {
+                    model.previewRevocation(RevocationText.decode(readClipboardText(context)))
+                }
             }
         }
     }
+}
+
+@Composable
+internal fun RevocationDialog(target: RevocationPreview, model: InboxModel) {
+    val dismiss = { model.dismissRevocation(target) }
+    AlertDialog(
+        onDismissRequest = dismiss,
+        title = { Text(stringResource(R.string.book_verified_revocation)) },
+        text = {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                DialogTerm(stringResource(R.string.device_reported), target.name)
+                DialogTerm(stringResource(R.string.device_fingerprint), target.deviceId)
+                Text(stringResource(R.string.book_revoke_effect))
+            }
+        },
+        confirmButton = {
+            ProtectWindow()
+            TextButton({ model.applyRevocation(target) }) {
+                Text(stringResource(R.string.book_revoke))
+            }
+        },
+        dismissButton = { TextButton(dismiss) { Text(stringResource(R.string.confirm_cancel)) } },
+    )
 }
 
 @Composable
@@ -205,7 +236,7 @@ private fun ConfirmAction(label: Int, body: String, target: String? = null, acti
         AlertDialog(
             onDismissRequest = { showing = false },
             title = { Text(title) },
-            text = { Text(body, Modifier.sensitiveData()) },
+            text = { Text(body, Modifier.verticalScroll(rememberScrollState()).sensitiveData()) },
             confirmButton = {
                 ProtectWindow()
                 TextButton({
