@@ -213,9 +213,7 @@ internal fun Welcome(
         Spacer(Modifier.weight(1f).heightIn(min = 28.dp))
         WelcomeDrawing(page, if (manual) null else press) { frame.value }
         WelcomeText(type)
-        if (page == WelcomeStep.Ready && mode != null) {
-            Text(mode, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyMedium)
-        }
+        WelcomeMode(page, mode)
         Spacer(Modifier.weight(1f).heightIn(min = 32.dp))
         Box(
             Modifier.fillMaxWidth().heightIn(min = 122.dp),
@@ -227,6 +225,13 @@ internal fun Welcome(
                 ::go,
             )
         }
+    }
+}
+
+@Composable
+private fun WelcomeMode(page: WelcomeStep, mode: String?) {
+    if (page == WelcomeStep.Ready && mode != null) {
+        Text(mode, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyMedium)
     }
 }
 

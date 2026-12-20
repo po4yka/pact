@@ -137,7 +137,17 @@ class MainActivity : ComponentActivity() {
         val key = secure to session
         if (key == requestsKey) return
         requestsKey = key
-        fun area(directory: Boolean): (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
+        val areas = RequestAreas(secure, session)
+        requests = areas.content(directory = false)
+        contacts =
+            if (session?.model?.hasDirectory == true) areas.content(directory = true) else null
+    }
+
+    private inner class RequestAreas(
+        private val secure: Boolean,
+        private val session: TrialSession?,
+    ) {
+        fun content(directory: Boolean): (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
             when {
                 !TRIAL_AVAILABLE -> { onTask ->
                     if (!recording) LocalRequests(dispatcher, previewEpoch, onTask)
@@ -170,9 +180,6 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
-
-        requests = area(false)
-        contacts = if (session?.model?.hasDirectory == true) area(true) else null
     }
 
     override fun onNewIntent(intent: Intent) {
