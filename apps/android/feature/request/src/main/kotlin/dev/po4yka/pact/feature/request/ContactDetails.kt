@@ -42,12 +42,13 @@ internal class DirectoryFilter {
     var open by mutableStateOf(false)
 
     fun matching(devices: List<SavedContact>): List<SavedContact> {
-        val search = query.trim()
+        val search = query.filterNot(Char::isWhitespace)
+        fun String.matchesQuery() = filterNot(Char::isWhitespace).contains(search, true)
         return devices.filter {
             (access == null || it.effectiveAccess == access) &&
-                (it.deviceId.contains(search, true) ||
-                    it.name.contains(search, true) ||
-                    it.localAlias?.contains(search, true) == true)
+                (it.deviceId.matchesQuery() ||
+                    it.name.matchesQuery() ||
+                    it.localAlias?.matchesQuery() == true)
         }
     }
 

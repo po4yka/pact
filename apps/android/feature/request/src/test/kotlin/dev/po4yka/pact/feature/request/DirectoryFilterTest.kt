@@ -42,7 +42,7 @@ class DirectoryFilterTest {
         val filter = DirectoryFilter()
         filter.query = " даЧА "
         assertEquals(listOf(first), filter.matching(devices))
-        filter.query = "ef0"
+        filter.query = "eF 0"
         assertEquals(listOf(remote, paused), filter.matching(devices))
         filter.access = ContactAccess.Checks
         assertEquals(listOf(remote), filter.matching(devices))
