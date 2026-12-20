@@ -56,6 +56,44 @@
             )
         }
 
+        @Test func historyKeepsTheRemoteRouteAfterAnInPersonUpgrade() {
+            let phone = SavedContact(id: Data([2]), name: "Phone", fingerprint: "AA")
+            let other = SavedContact(id: Data([3]), name: "Phone", fingerprint: "BB")
+            func record(_ id: Data, _ device: SavedContact, remote: String? = nil) -> JournalRecord
+            {
+                JournalRecord(
+                    relationship: id,
+                    device: device.name,
+                    fingerprint: device.fingerprint,
+                    incoming: false,
+                    created: .now,
+                    status: .cancelled,
+                    intent: .contactCheck,
+                    extra: nil,
+                    payment: nil,
+                    remote: remote
+                )
+            }
+            let previous = Data([1])
+            let snapshot = JournalSnapshot(
+                contacts: [phone, other],
+                hasIdentity: true,
+                records: [
+                    record(phone.id, phone),
+                    record(other.id, other),
+                    record(previous, phone, remote: "Signal"),
+                ],
+                selected: nil,
+                pausedRelationship: nil,
+                recoveryTasks: [],
+                revocation: nil,
+                revocationPreview: nil
+            )
+            let history = snapshot.history(for: phone)
+            #expect(history.map(\.relationship) == [phone.id, previous])
+            #expect(history.last?.remote == "Signal")
+        }
+
         @Test func aPendingKeyChangePausesOnlyTheAffectedContactBeforeSelection() {
             let first = SavedContact(id: Data([1]), name: "A", fingerprint: "11")
             let second = SavedContact(id: Data([2]), name: "B", fingerprint: "22")

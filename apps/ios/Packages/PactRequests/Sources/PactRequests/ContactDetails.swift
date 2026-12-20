@@ -7,6 +7,11 @@
     import SwiftUI
 
     extension JournalSnapshot {
+        /// An in-person upgrade changes the route but keeps the device identity.
+        func history(for contact: SavedContact) -> [JournalRecord] {
+            records.filter { $0.fingerprint == contact.fingerprint }
+        }
+
         func rotating(_ contact: SavedContact) -> Bool {
             pausedRelationship == contact.id
                 || recoveryTasks.contains {
@@ -111,12 +116,13 @@
                         editing = true
                     }
                 }
-                let records = snapshot.records.filter { $0.relationship == contact.id }
+                let records = snapshot.history(for: contact)
                 if records.isEmpty { Text(requestsText("No requests.")) }
                 ForEach(records.indices, id: \.self) { index in
                     let record = records[index]
                     VStack(alignment: .leading) {
                         Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
+                        RemoteVerificationLabel(method: record.remote)
                         Text(record.status.text(for: record.intent))
                         Text(
                             record.created,
