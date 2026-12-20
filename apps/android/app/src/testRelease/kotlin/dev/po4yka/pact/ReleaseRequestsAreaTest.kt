@@ -3,6 +3,7 @@
 package dev.po4yka.pact
 
 import android.app.Application
+import android.content.Intent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -14,6 +15,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -38,6 +40,19 @@ class ReleaseRequestsAreaTest {
                 compose.onAllNodes(hasText("Set a screen lock")).fetchSemanticsNodes().size,
             )
         }
+    }
+
+    @Test
+    fun releaseDoesNotInstallTrialTransfers() {
+        val intent =
+            Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "pact1:AQ")
+        assertNull(trialInput(intent))
+        val fixture = TrialFixture(trialBackgroundLimit())
+        assertNull(
+            trialTransfers(fixture.model, null, { error("Consumed input") }, false) {
+                error("Changed haptics")
+            },
+        )
     }
 
     @Test
