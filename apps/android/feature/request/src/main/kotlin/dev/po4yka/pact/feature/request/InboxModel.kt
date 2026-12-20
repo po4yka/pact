@@ -230,7 +230,13 @@ class InboxModel(
         val parent = scope.coroutineContext[Job]
         val flowScope = CoroutineScope(scope.coroutineContext + SupervisorJob(parent))
         val flow =
-            PairingModel(session, flowScope, exit = ::finishPairing, uncertain = ::storageFailed)
+            PairingModel(
+                session,
+                flowScope,
+                exit = ::finishPairing,
+                uncertain = ::storageFailed,
+                lockSession = ::lockSession,
+            )
         pairingScope = flowScope
         pairing = flow
         mutableRoute.value = RequestRoute.Pairing(flow)
@@ -311,16 +317,20 @@ class InboxModel(
      * Ends the session and clears all that the model keeps: the host calls it in the background.
      */
     fun lock() {
-        badgeForSession(null)
         task?.cancel()
         task = null
         busy = false
         mutableBook.value = null
         stopReview()
         stopPairing()
-        session.lock()
+        lockSession()
         contents.clear()
         mutableRoute.value = RequestRoute.Inbox
+    }
+
+    private fun lockSession() {
+        badgeForSession(null)
+        session.lock()
     }
 
     private suspend fun sync(leaveRoute: Boolean = true) {
@@ -368,7 +378,7 @@ class InboxModel(
                 contents.incomingOpen = false
                 if (persistent == null) scope.launch { sync(leaveRoute = false) }
                 else if (state.failure == DecisionFailure.OutcomeUnknown) {
-                    session.lock()
+                    lockSession()
                     contents.clear()
                     mutableBook.value = null
                 } else launchExclusive { contents.reload(persistent, book.value?.selected) }
