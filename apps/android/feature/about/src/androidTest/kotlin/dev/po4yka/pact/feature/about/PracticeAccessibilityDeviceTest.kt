@@ -7,6 +7,7 @@ import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -62,10 +63,13 @@ class PracticeAccessibilityDeviceTest {
         compose.waitForIdle()
 
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
-        val screenshot = checkNotNull(automation.takeScreenshot())
+        val screenshot =
+            checkNotNull(automation.takeScreenshot()).copy(Bitmap.Config.ARGB_8888, false)
         val root = checkNotNull(automation.rootInActiveWindow)
         val row = Rect().also { checkNotNull(root.find(label)).getBoundsInScreen(it) }
         assertSameColor(highlight, screenshot, row.left - EDGE, row.centerY())
+        val contrast = textContrast(screenshot, row)
+        assertTrue("text contrast $contrast", contrast >= MINIMUM_TEXT_CONTRAST)
 
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val hierarchy = AccessibilityHierarchyAndroid.newBuilder(root, context).build()
@@ -99,6 +103,29 @@ class PracticeAccessibilityDeviceTest {
         assertEquals(message, BYTE, pixel ushr ALPHA)
     }
 
+    /**
+     * The text contrast in [rect] of [screenshot], as the text contrast check of ATF measures it:
+     * the most frequent color is the background, and the color with the largest luminance
+     * difference is the text. ATF does not check the code row, because the row has a content
+     * description and no text.
+     */
+    private fun textContrast(screenshot: Bitmap, rect: Rect): Float {
+        val pixels = IntArray(rect.width() * rect.height())
+        screenshot.getPixels(
+            pixels,
+            0,
+            rect.width(),
+            rect.left,
+            rect.top,
+            rect.width(),
+            rect.height(),
+        )
+        val background = Color(pixels.groupBy { it }.maxBy { it.value.size }.key).luminance()
+        val text = pixels.map { Color(it).luminance() }.maxBy { abs(it - background) }
+        return (maxOf(text, background) + CONTRAST_OFFSET) /
+            (minOf(text, background) + CONTRAST_OFFSET)
+    }
+
     /** Returns the first node in this tree with a content description that starts with [prefix]. */
     private fun AccessibilityNodeInfo.find(prefix: String): AccessibilityNodeInfo? {
         if (contentDescription?.startsWith(prefix) == true) return this
@@ -115,5 +142,7 @@ class PracticeAccessibilityDeviceTest {
         const val ALPHA = 24
         const val BYTE = 0xFF
         const val TOLERANCE = 2
+        const val CONTRAST_OFFSET = 0.05f
+        const val MINIMUM_TEXT_CONTRAST = 4.5f
     }
 }
