@@ -28,7 +28,6 @@ internal fun RotationActions(
     operation: DirectoryOperation,
     output: (DeviceDocument) -> Unit,
 ) {
-    if (book.devices.isEmpty()) return
     var generation by remember(book) { mutableStateOf<DeviceGeneration?>(null) }
     var selected by remember(book) { mutableStateOf<SavedContact?>(null) }
     var step by remember(book) { mutableStateOf<DeviceRotation?>(null) }
@@ -42,21 +41,52 @@ internal fun RotationActions(
     GenerationControls(keys.generation, keys.count, keys.overlap) { emergency ->
         operation.run(R.string.rotation_failure) {
             step = null
-            selected = null
             generation = devices.startDeviceRotation(emergency)
         }
     }
+    RotationTargets(book, keys) { contact ->
+        step = null
+        operation.run(R.string.rotation_failure) {
+            step = devices.currentRotation(contact)
+            selected = contact
+        }
+    }
+    val contact = selected
+    val display = step
+    if (contact == null || display == null) return
+    key(contact, display) {
+        RotationStep(
+            contact,
+            display,
+            output,
+            keys.generation == 1uL || keys.needsOffer(contact),
+        ) {
+            step = null
+            operation.run(R.string.rotation_failure) { step = devices.startRotation(contact) }
+        }
+        OpenDeviceDocument(
+            R.string.rotation_open,
+            contact.label + "\n" + stringResource(R.string.rotation_open_note),
+            operation,
+            failure = R.string.rotation_failure,
+        ) { packet ->
+            step = null
+            step = devices.advanceRotation(contact, packet)
+            generation = devices.deviceRotation()
+        }
+    }
+}
+
+@Composable
+private fun RotationTargets(
+    book: ContactBook,
+    keys: DeviceGeneration,
+    choose: (SavedContact) -> Unit,
+) {
     book.devices.forEach { contact ->
         TextButton(
             enabled = contact.access != ContactAccess.Paused,
-            onClick = {
-                selected = null
-                step = null
-                operation.run(R.string.rotation_failure) {
-                    step = devices.currentRotation(contact)
-                    selected = contact
-                }
-            },
+            onClick = { choose(contact) },
             modifier = Modifier.sensitiveData(),
         ) {
             val label =
@@ -66,31 +96,6 @@ internal fun RotationActions(
                     stringResource(R.string.generation_pending, contact.label)
                 else contact.label
             Text(label, Modifier.sensitiveData())
-        }
-    }
-    val contact = selected
-    val display = step
-    if (contact != null && display != null) {
-        key(contact, display) {
-            RotationStep(
-                contact,
-                display,
-                output,
-                keys.generation == 1uL || keys.needsOffer(contact),
-            ) {
-                step = null
-                operation.run(R.string.rotation_failure) { step = devices.startRotation(contact) }
-            }
-            OpenDeviceDocument(
-                R.string.rotation_open,
-                contact.label + "\n" + stringResource(R.string.rotation_open_note),
-                operation,
-                failure = R.string.rotation_failure,
-            ) { packet ->
-                step = null
-                step = devices.advanceRotation(contact, packet)
-                generation = devices.deviceRotation()
-            }
         }
     }
 }

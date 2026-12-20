@@ -53,7 +53,8 @@ internal fun DeviceActions(model: InboxModel, book: ContactBook) {
             ) {
                 output = it
             }
-            RotationActions(book, devices, operation) { output = it }
+            if (book.devices.isNotEmpty())
+                RotationActions(book, devices, operation) { output = it }
             IntroductionActions(book, devices, operation) { output = it }
             EnrollmentActions(book, devices, operation, { output = it }) {
                 links = it
@@ -142,6 +143,15 @@ private fun EnrollmentActions(
             output(DeviceDocument(R.string.device_event_ready, event))
         }
     } else Text(stringResource(R.string.device_select))
+    AcceptDeviceLink(devices, operation, updated)
+}
+
+@Composable
+private fun AcceptDeviceLink(
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    updated: (List<DeviceAssociation>) -> Unit,
+) {
     var candidate by remember { mutableStateOf<DeviceAssociation?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

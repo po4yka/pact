@@ -62,6 +62,11 @@ class InboxModel(
         pendingBadge = post
     }
 
+    private suspend fun notifyReview() {
+        if (persistent == null) return
+        if (pendingBadge == null) onNewRequest() else refreshBadge(true)
+    }
+
     private suspend fun refreshBadge(newRequest: Boolean) {
         val post = pendingBadge ?: return
         val engine = persistent
@@ -164,9 +169,7 @@ class InboxModel(
                     mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
                 } else {
                     startReview(session.review(capsule), capsule)
-                    if (persistent != null) {
-                        if (pendingBadge == null) onNewRequest() else refreshBadge(true)
-                    }
+                    notifyReview()
                 }
             } catch (error: RequestException) {
                 fail(error, InboxMessage.CouldNotOpen)

@@ -3,6 +3,42 @@
 package dev.po4yka.pact.core.ffi
 
 import dev.po4yka.pact.core.ffi.generated.trial.TrialDeviceLink
+import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
+
+internal fun TrialExchange.savedContacts(): ImmutableList<SavedContact> {
+    val members = circleMembers()
+    val links = trustHistory().map { link -> link.display() }
+    return contacts()
+        .map { device ->
+            val origin = members.firstOrNull { member ->
+                member.id.contentEquals(device.relationshipId)
+            }
+            device.toModel(origin?.introduced, links.accessFor(device.deviceId))
+        }
+        .toImmutableList()
+}
+
+internal fun TrialExchange.resumeContact(contact: SavedContact): ResumedContact? {
+    val id = contact.id()
+    if (
+        contact.access == ContactAccess.Paused ||
+            deviceRotation().pending.any { peer -> peer.contentEquals(id) } ||
+            currentRotation(id).display().pausesRequests
+    ) {
+        beginPairing()
+        return null
+    }
+    val restored = select(id)
+    return ResumedContact(
+        restored.contact.toModel(contact.introduced, contact.access),
+        restored.outgoing,
+        restored.review?.toModel(),
+        restored.reply,
+        restored.pending,
+    )
+}
 
 public class DeviceGeneration
 internal constructor(

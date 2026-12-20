@@ -34,6 +34,7 @@ import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
+import dev.po4yka.pact.core.ffi.SavedContact
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.collections.immutable.ImmutableList
@@ -130,34 +131,7 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
                             Text(stringResource(R.string.book_selected), Modifier.sensitiveData())
                     },
                 ) {
-                    Column {
-                        Text(device.name, Modifier.sensitiveData())
-                        device.introduced?.let { introduced ->
-                            val origin =
-                                if (introduced) R.string.contact_introduced
-                                else R.string.contact_person
-                            Text(stringResource(origin), Modifier.sensitiveData())
-                        }
-                        if (device.access != ContactAccess.Ordinary) {
-                            val status =
-                                if (device.access == ContactAccess.Paused) R.string.contact_paused
-                                else R.string.contact_checks
-                            Text(stringResource(status), Modifier.sensitiveData())
-                        }
-                        device.remote?.let {
-                            Text(
-                                stringResource(R.string.remote_status, it) +
-                                    device.verifiedAt
-                                        ?.let { instant ->
-                                            "\n" +
-                                                DateFormat.getDateTimeInstance()
-                                                    .format(Date.from(instant))
-                                        }
-                                        .orEmpty(),
-                                Modifier.sensitiveData(),
-                            )
-                        }
-                    }
+                    DeviceTrust(device)
                 }
                 ConfirmAction(
                     R.string.book_revoke,
@@ -167,6 +141,34 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
                     model.revoke(device)
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun DeviceTrust(device: SavedContact) {
+    Column {
+        Text(device.name, Modifier.sensitiveData())
+        device.introduced?.let { introduced ->
+            val origin = if (introduced) R.string.contact_introduced else R.string.contact_person
+            Text(stringResource(origin), Modifier.sensitiveData())
+        }
+        if (device.access != ContactAccess.Ordinary) {
+            val status =
+                if (device.access == ContactAccess.Paused) R.string.contact_paused
+                else R.string.contact_checks
+            Text(stringResource(status), Modifier.sensitiveData())
+        }
+        device.remote?.let {
+            Text(
+                stringResource(R.string.remote_status, it) +
+                    device.verifiedAt
+                        ?.let { instant ->
+                            "\n" + DateFormat.getDateTimeInstance().format(Date.from(instant))
+                        }
+                        .orEmpty(),
+                Modifier.sensitiveData(),
+            )
         }
     }
 }

@@ -236,6 +236,8 @@ private fun Comparison(exchange: Exchange, state: RemoteProgress) {
     var channel by remember { mutableStateOf(state.method) }
     var code by remember { mutableStateOf("") }
     val first = state.stage == "first"
+    val command = if (first) RemoteCommand.COMPARE else RemoteCommand.SIGN
+    val action = if (first) R.string.remote_check else R.string.remote_sign
     Column {
         TransferButton(R.string.remote_code) { shareText(context, state.code) }
         if (!first && state.stage != "second") return@Column
@@ -251,15 +253,11 @@ private fun Comparison(exchange: Exchange, state: RemoteProgress) {
         )
         TextButton(
             onClick = {
-                exchange.run(
-                    if (first) RemoteCommand.COMPARE else RemoteCommand.SIGN,
-                    code.toByteArray(),
-                    channel,
-                )
+                exchange.run(command, code.toByteArray(), channel)
             },
             enabled = channel.isNotEmpty() && code.isNotEmpty(),
         ) {
-            Text(stringResource(if (first) R.string.remote_check else R.string.remote_sign))
+            Text(stringResource(action))
         }
     }
 }

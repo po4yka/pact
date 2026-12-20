@@ -9,6 +9,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +38,7 @@ internal val TrustPermission.label: Int
         }
 
 @Composable
+@ReadOnlyComposable
 private fun identity(link: TrustHistory): String =
     stringResource(
         R.string.policy_devices,
@@ -47,6 +49,7 @@ private fun identity(link: TrustHistory): String =
     )
 
 @Composable
+@ReadOnlyComposable
 private fun status(link: TrustHistory): String =
     when (link.status) {
         "current" -> stringResource(R.string.policy_current, link.version.toString())
@@ -58,6 +61,7 @@ private fun status(link: TrustHistory): String =
     }
 
 @Composable
+@ReadOnlyComposable
 private fun summary(event: TrustEvent) =
     stringResource(
         R.string.policy_event,
@@ -170,6 +174,7 @@ private fun TrustEntry(
 }
 
 @Composable
+@ReadOnlyComposable
 private fun previewText(link: TrustHistory, saved: TrustHistory): String {
     val incoming = link.events.last()
     val waiting = saved.waiting
