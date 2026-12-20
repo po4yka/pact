@@ -11,12 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
@@ -30,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -126,44 +123,19 @@ private fun LazyListScope.savedDevices(
     book: ContactBook,
     filter: DirectoryFilter?,
 ) {
-    if (book.devices.isNotEmpty()) {
-        item { SectionTitle(stringResource(R.string.book_devices)) }
-        val visible = filter?.matching(book.devices) ?: book.devices
-        if (filter != null) item { SearchDevices(filter, visible.isEmpty()) }
-        items(visible.size) { index ->
-            val device = visible[index]
-            val selected = book.selected?.deviceId == device.deviceId
-            val available = device.access != ContactAccess.Paused
+    if (book.devices.isEmpty()) return
+    item { SectionTitle(stringResource(R.string.book_devices)) }
+    val visible = filter?.matching(book.devices) ?: book.devices
+    if (filter != null) item { SearchDevices(filter, visible.isEmpty()) }
+    items(visible.size) { index ->
+        val device = visible[index]
+        key(book, device) {
             OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                ListItem(
-                    modifier =
-                        Modifier.sensitiveData().selectable(
-                            selected = selected,
-                            enabled = available,
-                            role = Role.RadioButton,
-                        ) {
-                            model.withSelection(book) { model.select(device) }
-                        },
-                    supportingContent = {
-                        Column {
-                            Text(device.deviceId, Modifier.sensitiveData(), style = tabular())
-                            if (available) {
-                                Text(
-                                    stringResource(
-                                        if (selected) R.string.book_selected
-                                        else R.string.book_choose,
-                                    ),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-                        }
-                    },
-                ) {
-                    DeviceTrust(device)
+                ContactChoice(device, book.selected?.deviceId == device.deviceId) {
+                    model.withSelection(book) { model.select(device) }
                 }
                 FlowRow {
-                    if (filter != null) key(book, device) { ContactDetails(model, book, device) }
+                    if (filter != null) ContactDetails(model, book, device)
                     ConfirmAction(
                         R.string.book_revoke,
                         stringResource(R.string.book_revoke_body, device.name, device.deviceId),
@@ -173,37 +145,6 @@ private fun LazyListScope.savedDevices(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-internal fun DeviceTrust(device: SavedContact) {
-    Column {
-        device.localAlias?.let {
-            Text(stringResource(R.string.alias_label, it), Modifier.sensitiveData())
-        }
-        Text(device.name, Modifier.sensitiveData())
-        device.introduced?.let { introduced ->
-            val origin = if (introduced) R.string.contact_introduced else R.string.contact_person
-            Text(stringResource(origin), Modifier.sensitiveData())
-        }
-        if (device.access != ContactAccess.Ordinary) {
-            val status =
-                if (device.access == ContactAccess.Paused) R.string.contact_paused
-                else R.string.contact_checks
-            Text(stringResource(status), Modifier.sensitiveData())
-        }
-        device.remote?.let {
-            Text(
-                stringResource(R.string.remote_status, it) +
-                    device.verifiedAt
-                        ?.let { instant ->
-                            "\n" + DateFormat.getDateTimeInstance().format(Date.from(instant))
-                        }
-                        .orEmpty(),
-                Modifier.sensitiveData(),
-            )
         }
     }
 }

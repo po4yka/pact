@@ -10,7 +10,6 @@ import dev.po4yka.pact.core.ffi.ProfileStatus
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BuildDiagnosticsTest {
@@ -43,8 +42,18 @@ class BuildDiagnosticsTest {
                 persistentListOf(sign.copy(status = ProfileStatus.IMPLEMENTED_CANDIDATE)),
             )
         val report = buildReport(info, true, "1".repeat(33), 7)
-        assertTrue(report.startsWith("Pact Android ? (7)\nCore ?\nMode: trial\n"))
-        assertTrue(report.endsWith("Pact-Sign-1: implemented candidate"))
+        assertEquals(
+            """
+            Pact Android ? (7)
+            Core ?
+            Mode: trial
+            Public exchange: off
+            Supported vault formats: 2, 3
+            Pact-Sign-1: implemented candidate
+            """
+                .trimIndent(),
+            report,
+        )
         assertFalse(report.contains("private"))
     }
 }

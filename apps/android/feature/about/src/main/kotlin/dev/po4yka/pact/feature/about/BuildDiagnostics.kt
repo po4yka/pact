@@ -32,7 +32,8 @@ private val knownProfiles = setOf("Pact-Sign-1", "Pact-Seal-2", "Pact-Vault-1")
 private const val MAX_VERSION_LENGTH = 32
 
 private fun String.number(): String =
-    takeIf { length in 1..MAX_VERSION_LENGTH && all { it in '0'..'9' || it == '.' } } ?: "?"
+    takeIf { length in 1..MAX_VERSION_LENGTH && all { char -> char in '0'..'9' || char == '.' } }
+        ?: "?"
 
 /**
  * Export only public build metadata. This function has no access to the session or device checks.

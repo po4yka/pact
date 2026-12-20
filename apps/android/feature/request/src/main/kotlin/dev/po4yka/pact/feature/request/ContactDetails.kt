@@ -72,20 +72,22 @@ internal fun SearchDevices(filter: DirectoryFilter, empty: Boolean) {
         if (filter.open) {
             Field(R.string.directory_query, filter.query, true) { filter.query = it }
             ContactAccess.entries.forEach { access ->
-                val label = stringResource(access.filterLabel())
-                TextButton({ filter.access = if (filter.access == access) null else access }) {
-                    Text(
-                        if (filter.access == access)
-                            stringResource(R.string.directory_applied, label)
-                        else label,
-                    )
-                }
+                AccessFilterButton(filter, access)
             }
             if (empty) Text(stringResource(R.string.directory_empty))
             TextButton(filter::reset) { Text(stringResource(R.string.directory_reset)) }
         } else {
             TextButton({ filter.open = true }) { Text(stringResource(R.string.directory_search)) }
         }
+    }
+}
+
+@Composable
+private fun AccessFilterButton(filter: DirectoryFilter, access: ContactAccess) {
+    val selected = filter.access == access
+    val label = stringResource(access.filterLabel())
+    TextButton({ filter.access = if (selected) null else access }) {
+        Text(if (selected) stringResource(R.string.directory_applied, label) else label)
     }
 }
 
