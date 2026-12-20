@@ -197,7 +197,7 @@ Second %3$s · %4$s</string>
     <string name="paper_help">To check a printed copy or report a lost phone, scan all its codes. You choose whether to share the revocation.</string>
     <string name="paper_scan">Scan emergency copy</string>
     <string name="paper_invalid">Could not verify the emergency copy. Use all pages of one printout.</string>
-    <string name="paper_confirm">Signatures verified for %1$s. Compare this ID with a trusted record of the old phone. For a test, cancel here. Continue to share its signed revocation with contacts only after loss.</string>
+    <string name="paper_confirm">Signatures verified for %1$s. Compare this ID with a trusted record kept separately from the printout. For a test, cancel here. Continue to share its signed revocation with contacts only after loss.</string>
     <string name="policy_history">Trust history and permissions</string>
     <string name="policy_linked">Linked devices. Each phone keeps its own permissions.</string>
     <string name="policy_checks">Contact checks only</string>
@@ -222,13 +222,13 @@ Second %3$s · %4$s</string>
     <string name="policy_sign">Sign this change? It ends affected requests. Send the signed file to the second phone and each contact that knows both phones.</string>
     <string name="policy_remove">This cannot be undone. It ends affected requests. Sign only if this is the phone to revoke. Send the file to each contact that knows both phones.</string>
     <string name="generation_status">Device receive key generation %1$s · Pending contacts: %2$d</string>
-    <string name="generation_overlap">An earlier generation can receive unexpired messages for up to 24 hours on the same boot.</string>
+    <string name="generation_overlap">The previous key may receive unexpired messages for up to 24 hours. A restart or another key change can end this period earlier.</string>
     <string name="generation_steps">For each waiting contact, select the device, send the offer, open the challenge and return the proof. Keep the proof until the contact confirms receipt.</string>
     <string name="generation_start">Change the key for all contacts</string>
     <string name="generation_emergency">Emergency key change</string>
     <string name="generation_pending">%1$s · Needs confirmation</string>
     <string name="generation_stop">Stop all previous routes and cancel pending exchanges now? You must confirm the new key with every contact. This cannot be undone.</string>
-    <string name="generation_plan">Pause new requests for all contacts? You must confirm the new key with each one. An earlier change or separate keys can close old routes immediately. Finish outstanding requests first.</string>
+    <string name="generation_plan">Pause new requests for all contacts? You must confirm the new key with each one. An earlier change or separate keys can close old routes immediately. Finish open requests and obtain all pending proofs from other phones first.</string>
     <string name="badge_help">For this unlocked session, let the launcher show the number of pending requests on new alerts. Some launchers show a dot. The count can become outdated. Locking clears it.</string>
     <string name="badge_channel">Pending Pact requests</string>
     <string name="badge_on">Enable the count for this session</string>
