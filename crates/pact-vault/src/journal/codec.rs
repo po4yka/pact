@@ -145,6 +145,7 @@ impl Journal {
             state.append(Entry::read(&mut r)?)?;
         }
         r.finish()?;
+        state.check_capacity()?;
         Ok(state)
     }
 }

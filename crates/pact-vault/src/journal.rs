@@ -301,6 +301,14 @@ impl Journal {
             _ => {}
         }
         self.append(entry)?;
+        if let Err(error) = self.check_capacity() {
+            self.events.pop();
+            return Err(error);
+        }
+        Ok(true)
+    }
+
+    fn check_capacity(&self) -> Result<()> {
         let pending = self.operations().filter(OperationState::is_pending).count();
         let revocable = self
             .contacts()
@@ -321,7 +329,19 @@ impl Journal {
         {
             return Err(ErrorCategory::StorageFailure);
         }
-        Ok(true)
+        Ok(())
+    }
+
+    pub(crate) fn expire(&mut self, now: u64) -> Result<bool> {
+        let due: Vec<_> = self
+            .operations()
+            .filter(|op| op.is_pending() && op.pending.deadline <= now)
+            .map(|op| op.pending.id)
+            .collect();
+        for id in &due {
+            self.append(Entry::Finish(*id, Outcome::Expired))?;
+        }
+        Ok(!due.is_empty())
     }
 
     /// Returns only previously committed output, with a current trust head and a live deadline.
@@ -329,7 +349,7 @@ impl Journal {
     ///
     /// # Errors
     /// Refuses a stale route, a closed request or an incoming request without an answer.
-    pub fn outgoing(&self, id: RequestId, now: u64) -> Result<&[u8]> {
+    pub(crate) fn outgoing(&self, id: RequestId, now: u64) -> Result<&[u8]> {
         let op = self
             .operations()
             .find(|o| o.pending.id == id)
@@ -348,3 +368,6 @@ impl Journal {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

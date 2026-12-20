@@ -312,3 +312,85 @@ fn multiple_index_pages_survive_rotation_and_detect_schema_downgrade() -> TestRe
     );
     Ok(())
 }
+
+#[test]
+fn resend_checks_current_trust_after_another_session_commits() -> TestResult {
+    let dir = Directory::new()?;
+    let first = vault(&dir.0, "")?;
+    first.create()?;
+    first.record(pair(), 1)?;
+    first.record(begin(false), 2)?;
+    assert_eq!(first.saved_output(id(), 3)?.as_slice(), vec![17; 16_384]);
+    let second = vault(&dir.0, "")?;
+    second.unlock()?;
+    let revoked = second.record(change(1, 2, Access::Revoked), 4)?;
+    assert_eq!(
+        revoked.operations().next().ok_or("missing")?.phase,
+        Phase::Invalidated
+    );
+    assert!(matches!(
+        first.saved_output(id(), 5),
+        Err(ErrorCategory::StaleState)
+    ));
+    assert!(matches!(
+        second.record(change(2, 3, Access::Active), 6),
+        Err(ErrorCategory::StaleState)
+    ));
+    Ok(())
+}
+
+#[test]
+fn recovery_expires_once_and_cannot_resume_an_authorization() -> TestResult {
+    let dir = Directory::new()?;
+    let first = vault(&dir.0, "")?;
+    first.create()?;
+    first.record(pair(), 1)?;
+    first.record(begin(true), 2)?;
+    first.lock()?;
+    let next = vault(&dir.0, "")?;
+    next.unlock()?;
+    let original = version(&dir)?;
+    let live = next.recover_journal(199)?;
+    assert_eq!(
+        live.operations().next().ok_or("missing")?.phase,
+        Phase::AwaitingReview
+    );
+    assert_eq!(original, version(&dir)?);
+    let expired = next.recover_journal(200)?;
+    assert_eq!(
+        expired.operations().next().ok_or("missing")?.phase,
+        Phase::Expired
+    );
+    let final_version = version(&dir)?;
+    assert_ne!(original, final_version);
+    next.recover_journal(201)?;
+    next.record(begin(true), 203)?;
+    assert_eq!(version(&dir)?, final_version);
+    assert!(matches!(
+        next.record(answer(true), 199),
+        Err(ErrorCategory::StaleState)
+    ));
+    Ok(())
+}
+
+#[test]
+fn request_id_collision_never_replaces_the_first_packet() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    core.create()?;
+    core.record(pair(), 1)?;
+    core.record(begin(false), 2)?;
+    let before = version(&dir)?;
+    let Entry::Begin(mut changed) = begin(false) else {
+        return Err("missing request".into());
+    };
+    changed.request.fill(77);
+    assert!(matches!(
+        core.record(Entry::Begin(changed), 3),
+        Err(ErrorCategory::StaleState)
+    ));
+    assert_eq!(version(&dir)?, before);
+    core.unlock()?;
+    assert_eq!(core.saved_output(id(), 4)?.as_slice(), vec![17; 16_384]);
+    Ok(())
+}
