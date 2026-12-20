@@ -77,7 +77,7 @@ internal class TrialRequestSession(
     private val dispatcher: CoroutineDispatcher,
     private val deviceNames: () -> List<String>,
     private val store: RequestStore,
-    private val exchangeFactory: (TrialNative) -> TrialExchange,
+    exchangeFactory: (TrialNative) -> TrialExchange,
 ) : PersistentRequests, DeviceEnrollment, ArchiveOperations, RemotePairing, EmergencyExport {
     private val signer = lazy(signerFactory)
     private val mutex = Mutex()
@@ -90,6 +90,8 @@ internal class TrialRequestSession(
     private val activeAction = AtomicReference<SigningAction?>(null)
     private val stepListener = AtomicReference<((AuthorizationStep) -> Unit)?>(null)
     private val native = SignerNative(signer, signerFailure, activeAction, stepListener)
+
+    private val createExchange = { exchangeFactory(native) }
 
     override suspend fun contact(): String? = call { it.contact()?.deviceId }
 
@@ -407,7 +409,9 @@ internal class TrialRequestSession(
                 stepListener.set(onStep)
                 try {
                     val bytes =
-                        guard(ticket, null) { it.decide(operationId.bytes, decision.toTrial()) }
+                        current.guard(ticket, null, createExchange) {
+                            it.decide(operationId.bytes, decision.toTrial())
+                        }
                     SignedAnswer(bytes, decision)
                 } catch (error: TrialException) {
                     throw DecisionException(error.toDecisionFailure(signerFailure.get()))
@@ -428,27 +432,28 @@ internal class TrialRequestSession(
         val ticket = current.ticket()
         return mutex.withLock {
             withContext(dispatcher) {
-                trialCall { guard(ticket, intent, block) }
+                trialCall { current.guard(ticket, intent, createExchange, block) }
             }
         }
     }
+}
 
-    private fun <T> guard(
-        ticket: AtomicReference<TrialExchange?>,
-        intent: TrialIntent?,
-        block: (TrialExchange) -> T,
-    ): T {
-        val exchange = current.exchange(ticket) { exchangeFactory(native) }
-        return try {
-            block(exchange).also { current.requireCurrent(ticket) }
-        } catch (error: TrialException) {
-            val keep = intent != null && keepsExchange(intent, error)
-            if (!keep && ticket.compareAndSet(exchange, null)) exchange.close()
-            throw error
-        } catch (error: IllegalStateException) {
-            current.requireCurrent(ticket)
-            throw error
-        }
+private fun <T> ExchangeWindow<TrialExchange>.guard(
+    ticket: AtomicReference<TrialExchange?>,
+    intent: TrialIntent?,
+    create: () -> TrialExchange,
+    block: (TrialExchange) -> T,
+): T {
+    val exchange = exchange(ticket, create)
+    return try {
+        block(exchange).also { requireCurrent(ticket) }
+    } catch (error: TrialException) {
+        val keep = intent != null && keepsExchange(intent, error)
+        if (!keep && ticket.compareAndSet(exchange, null)) exchange.close()
+        throw error
+    } catch (error: IllegalStateException) {
+        requireCurrent(ticket)
+        throw error
     }
 }
 
