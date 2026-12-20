@@ -23,6 +23,7 @@ use rusqlite::Connection;
 type TestResult = Result<(), Box<dyn Error>>;
 
 mod anchor;
+mod faults;
 mod recipient;
 mod setup;
 
@@ -296,6 +297,9 @@ fn child_process() -> TestResult {
     let core = vault(Path::new(&dir), &fault)?;
     if fault == "setup" {
         core.create()?;
+    } else if fault == "uncommitted-wal" {
+        core.unlock()?;
+        faults::flush_and_stop(&core)?;
     } else if fault.starts_with("seed-") {
         core.unlock()?;
         core.rotate_recipient()?;
