@@ -2,14 +2,14 @@
 
 # Pact privacy policy (draft)
 
-**Status: draft for review, 20 December 2026. It is not published, and it is not legal advice.** The App Store and Google Play require a privacy policy for each app, with a URL in App Store Connect and the Play Console and a link in the app. Before publication, the owner of the developer accounts:
+**Draft for review, 20 December 2026. This text is unpublished and is not legal advice.** Before publication, the owner of the developer accounts must complete these steps.
 
-1. Fills each placeholder in square brackets: the legal name, the contact address, the effective date, and the decisions marked **Decision**.
-2. Removes each section marked **Trial build only** for a function that the published build does not have, or keeps it when the function ships.
-3. Checks the text against the release build and against [the store answers](#store-answers-for-the-current-release-build) below, and has it reviewed by a lawyer for each country of distribution.
-4. Publishes it at a stable URL, in English and Russian, the two languages of the apps.
+1. Fill in the legal name, postal and contact addresses, effective date and age. Resolve each decision in square brackets.
+2. Remove each paragraph, row or section marked **Trial build only** for a function that the published build omits. For each function that ships, remove the label and update the summary, rights and store answers. Check links after these edits.
+3. Compare the text with the signed builds and [store answers](#store-answers-for-the-current-release-build). Confirm the data practices of each service and SDK. Get legal review for the countries of distribution.
+4. Publish only the policy at a stable public URL in English and Russian. Add the link to each app and its store listing. See the [App Review Guidelines §5.1.1](https://developer.apple.com/app-store/review/guidelines/#privacy) and [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311).
 
-The policy text starts at the next heading. It describes the release build unless a section says otherwise. The facts come from [ARCHITECTURE.md §16](ARCHITECTURE.md#16-carriers-privacy-and-user-interface), [ADR-044](adr/0044-request-alerts.md), [ADR-047](adr/0047-android-qr-decoders.md) and the code of the two apps.
+The policy starts at the next heading. It covers the [main apps](IMPLEMENTATION-STATUS.md#choose-the-build). The [payment preview](adr/0040-release-payment-preview.md), [trial journal](adr/0039-persistent-requests.md), [file transfers](adr/0042-offline-carriers.md), [remote pairing](adr/0046-remote-contacts.md), [alerts](adr/0044-request-alerts.md) and [Android scanner](adr/0047-android-qr-decoders.md) have different data flows.
 
 ---
 
@@ -17,105 +17,100 @@ The policy text starts at the next heading. It describes the release build unles
 
 Effective date: [date]
 
-Pact is an app for iPhone and Android. It helps you verify the people you trust and confirm a specific request with them. This policy explains which data Pact handles, where the data stays, and who can see it.
+Pact is an app for iPhone and Android. This policy explains what Pact does with your data and who can see it.
 
-**Who is responsible.** [Legal name of the developer], [postal address]. Contact: [contact address].
+**Who is responsible.** [Legal name of the developer], [postal address]. Contact us at [contact address].
 
 ### Summary
 
-- Pact has no account, no server and no analytics. We, the developer, receive no data from the app, except in the optional iCloud alerts described [below](#icloud-alerts-iphone-optional).
-- Your contacts, requests, replies and keys are stored on your device, encrypted.
-- What you send to a contact goes through a channel that you choose, for example a messenger, a file or a QR code. The content is encrypted end to end. The service that carries it can see that you sent something, to whom and when.
-- Pact has no advertising, does not track you across apps or websites, and does not sell or share data.
+- The release build has a local vault, practice screens and a payment preview. It cannot pair phones, send requests or sign replies.
+- You do not need a Pact account. We operate no Pact server. The release build sends us no app data and includes no analytics or advertising.
+- We do not sell your data or track you across apps or websites.
 
 ### Data that stays on your device
 
-Pact stores these data in an encrypted vault on your device:
+Pact encrypts the records in your local vault. It uses the iPhone Keychain or Android Keystore to protect access to keys on this device. The vault key and the key for incoming requests have separate functions. Pact excludes the vault files from system backups. On Android, it also excludes them from system transfers to other devices. We cannot restore your vault if you lose your phone.
 
-- the contacts that you paired with Pact, with their device names, public keys and the history of their devices;
-- your requests and replies, their terms (for example an amount, an account and a purpose) and their results;
-- the keys of your device. The private keys stay in the secure hardware of the device (the Secure Enclave on iPhone, the Android Keystore on Android) where the device supports it.
+The practice screens use sample data. The payment preview checks the amount, currency, account and text you enter on your phone. It does not save the draft in request history, sign it, send it or move money.
 
-The vault is excluded from iCloud and Google backups and from device-to-device transfer. A request keeps its full terms in the history for at most [number] days ([ADR-039](adr/0039-persistent-requests.md)).
-
-We cannot read, recover or delete the data on your device. If you lose the device, Pact cannot restore the vault from a server. You can use the recovery steps of the app.
+**Trial build only.** Use test data. A separate encrypted journal stores paired device names, identifiers, public keys, trust history, requests, replies and results. It also contains secret data for receiving messages. The system protects the signing keys separately. Full terms of completed requests stay in history for up to 90 days. You can clear completed entries earlier. This does not delete copies on other phones or in exported archives.
 
 ### Device features that Pact uses
 
-Pact asks for a permission only when you use the function that needs it. You can change each permission in the system settings.
-
-| Feature | What Pact uses it for | What leaves the device |
+| Feature | What Pact uses it for | What other people or services can see |
 | --- | --- | --- |
-| Face ID, Touch ID, fingerprint, face unlock or device passcode | To open the vault and to authorize a reply. The system checks you, and Pact gets only the result | Nothing |
-| Camera (**Trial build only** today) | To scan QR codes for pairing and for transfers. Pact decodes the image on the device and saves no image | Nothing; see [Android QR scanner](#android-qr-scanner) |
-| Bluetooth (**Trial build only** today) | To transfer a file between two nearby phones while both apps are open. On Android, Pact does not use Bluetooth to find your location | Encrypted Pact data to the other phone. A person nearby with radio equipment can detect the transfer |
-| Notifications (**Trial build only** today) | To tell you that a new request arrived. The text never contains a name, an amount or other request data | Nothing |
-| Files and the share sheet | To send and receive Pact files through the app that you select | The file, through the app that you select |
+| Biometrics or device passcode | The system checks your biometric data or passcode to open protected data. Pact receives the result | Pact does not receive or send your biometric data or passcode |
+| Camera (**Trial build only**) | Scan QR codes on the device without saving images | The scanner processes images on the phone. On Android, check the scanner settings below for diagnostic data |
+| Bluetooth (**Trial build only**) | Transfer a file while both apps are open. Pact does not use Bluetooth to find your location | Pact encrypts the file for transfer to the other phone. A nearby observer can detect the transfer and estimate its size |
+| Local notifications (**Trial build only**) | Announce a new verified request without names or terms | People near your phone can see the alert. If you enable the count, they may also see how many requests need a decision |
+| Files and the share sheet (**Trial build only**) | Open, save or send a file that you select | A file provider or another app can keep a copy |
 
-Pact does not use your location, your address book, your microphone or your photo library.
+Pact does not use your location, address book, microphone or photo library.
 
 ### Data that you send to other people
 
-When you pair with a person, or send a request or a reply, Pact creates encrypted data for that person. You decide how it travels: a QR code on the screen, a nearby Bluetooth transfer, a file, or a message in another app.
+**Trial build only.** You choose how to exchange data, for example by QR code, Bluetooth, file or messenger. Keep pairing codes and Bluetooth invitations private.
 
-- **The person.** The device of your contact receives the name of your device, your public keys and the content that you send. A shared change of trust, for example the removal of a lost phone, can be read by each person who receives it.
-- **The carrier.** A messenger, a mail service or a file service that carries the data cannot read its content. It can see the accounts of the sender and the recipient, the time, the size, and that the data comes from Pact. Its own privacy policy applies. Some carriers keep this information or give it to authorities.
-- **A saved copy.** A recovery copy that you print or save contains data that a person with the copy can use. Keep it as the app instructs.
+- **Requests and replies.** Pact encrypts their content end to end for the paired device. Your contact can read and share the signed terms and decision. A signed reply can approve or refuse a request.
+- **Public data.** The first two files in remote pairing reveal the device name, stable identifier and public keys to anyone who can read them. A signed revocation can also be public, even in a file with the same extension as an encrypted request. A device link or permission change can reveal which devices belong together.
+- **The carrier.** A messenger, mail service or file service can see public data. It can also learn the accounts involved, the time, the size and that you used Pact. It can link transfers and keep copies under its own privacy policy.
+- **Recovery.** Anyone with the encrypted archive and its recovery key can read the saved history. Keep them separate. A printed emergency copy contains public device data and a signed revocation. Anyone with the copy can distribute the revocation. An archive cannot restore signing keys or permissions.
 
 ### iCloud alerts (iPhone, optional)
 
-**Trial build only.** **Decision:** keep this section if the published build has iCloud alerts.
+**Trial build only.** This option needs a special iPhone build. Alerts are off by default in both directions. You and your contact enable each direction separately. The sender must still send the request through another channel. An alert cannot open or approve it.
 
-Alerts between two iPhones are off by default. When you and a contact turn them on, Pact uses Apple CloudKit in the public database of the Pact iCloud container:
-
-- Your iPhone saves a short record that contains only a random tag for that contact. CloudKit adds the time and an identifier of your iCloud account for the Pact container. The record contains no name and no request data.
-- Apple processes these data under the [Apple Privacy Policy](https://www.apple.com/legal/privacy/).
-- We, the developer, can see the records in the CloudKit tools of Apple. We do not use them for any purpose other than the alert.
-- Other users of Pact can read the records of the public database. A person who knows your tag can send you unwanted alerts. An alert never opens or approves a request.
-- Pact asks CloudKit to delete each record after it is sent, and it removes your subscriptions when you turn alerts off. The time of deletion depends on Apple.
-
-You can turn alerts off at any time in the app.
+- The receiving phone subscribes to a random tag for that direction. The sending phone writes the tag to the public CloudKit database for Pact. The record contains no name or request terms. Apple adds a time and an identifier for the creator's iCloud account in the Pact container.
+- Apple can see the accounts, tags and times. The [Apple Privacy Policy](https://www.apple.com/legal/privacy/) applies. Pact keeps alert settings and the account identifier in the Keychain on the phone.
+- We can see the records in Apple's CloudKit Console. We use them only for alerts. Other Pact users can read the tags, times and creator identifiers and can link activity across records. Anyone with a tag can cause unwanted alerts.
+- Pact asks Apple to delete each record after it saves it. When you stop receiving alerts, Pact requests removal of the subscription. Pact retries failed deletions with the original iCloud account and a network connection. If you remove the app, records and subscriptions can remain. Turning alerts off cannot erase the tag on the other phone. Ask the sender to stop using it.
 
 ### Android QR scanner
 
-**Trial build only.** **Decision:** select one of the two texts, or remove the section if the published build does not use Google ML Kit.
+**Trial build only.** [Decision: keep the text that matches the verified scanner configuration. Remove this section if the app has no scanner.]
 
-- *Variant A: ML Kit with its network access blocked.* On Android devices with Google Play services, Pact reads QR codes with the on-device Google ML Kit barcode scanner. Pact blocks the network access of the scanner, so it sends no data to Google. The image and the content of the code stay on the device. On other devices Pact uses the open-source ZXing library.
-- *Variant B: ML Kit with its default reporting.* On Android devices with Google Play services, Pact reads QR codes with the on-device Google ML Kit barcode scanner. The image and the content of the code stay on the device. ML Kit sends Google information about the device and the app, and performance metrics of the scanner, for diagnostics and usage analytics. The connection also shows Google the network address of the device. See the [ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure).
+On devices with Google Play services, Pact can use the bundled Google ML Kit scanner. Pact uses ZXing if the services are unavailable or ML Kit fails. Both scanners process images and QR content on the device.
+
+- *Variant A, reporting blocked.* Pact blocks network access for the app and blocks the scanner's connection to the Google Play services telemetry service.
+- *Variant B, default reporting.* Google receives device and app details, an installation identifier, scanner settings and version, input and output sizes, timing, events and error codes. Google uses these data for diagnostics and usage analytics. The connection also reveals the network address of the device. See the [ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure).
 
 ### Children
 
-Pact is not directed to children under [13]. We do not knowingly receive data from children, because we receive no data from the app.
+Pact is not intended for children under [age]. If you think we received data from a child, contact us at [contact address].
 
 ### Security
 
-Pact encrypts the vault and the data that it sends, and it uses the secure hardware of the device. No system is free of risk. A result in Pact shows that the paired device approved the request. It does not show who holds the phone.
+Pact uses encryption and system access controls to protect local records. No system is free of risk.
+
+**Trial build only.** The system asks you to authorize a signed reply. A verified signature identifies the paired device. It cannot tell you who held the phone or whether the person acted freely.
 
 ### Your rights
 
-Depending on where you live, you can have the right to access, correct, delete or export your personal data, and to complain to a data protection authority.
+Depending on where you live, you may have the right to access, correct, delete or export your personal data and to complain to a data protection authority.
 
-- The data in the app stays on your device, and you control it there. To delete it, delete the app. [**Decision:** state whether the app also removes the keys in the system keychain, or how the user removes them.]
-- For iCloud alerts, turn the alerts off in the app. For data that Apple keeps, contact Apple.
-- For data that a carrier keeps, contact that carrier.
-- For each other question, contact us at [contact address].
+- You control the local data. Removing the app deletes its local files. [Decision: verify which system key entries survive removal on each platform and give instructions for deleting them.]
+- **Trial build only.** Remove saved files and archives separately. Contact the recipient or carrier about copies they keep.
+- **Trial build only.** For iCloud alerts, turn off the subscription before you remove the app. Contact us about records that remain in the public database. Contact Apple about data Apple retains.
+- To exercise your rights or ask a question, contact us at [contact address].
 
 ### Changes
 
-If this policy changes, we publish the new text at this address with a new effective date, and the app links to it.
+If this policy changes, we publish the new text at this address with a new effective date.
 
 ---
 
 ## Store answers for the current release build
 
-This section is for the owner and is not part of the policy. It records the answers that match the release build of `main` on 20 December 2026. In that build the camera, Bluetooth, notifications, iCloud alerts and ML Kit compile only in Debug.
+This section is for the owner. Do not publish it with the policy. These proposed answers apply to the main apps at revision `4bb76b18`. They assume the [current release boundary](RELEASE-READINESS.md#verify-the-current-release-boundary). Check the final artifacts, permissions, privacy manifests, SDKs and data flows before submission.
 
-| Form | Answer | Changes when |
+| Form | Current release | If the build changes |
 | --- | --- | --- |
-| App Store, App Privacy | Data Not Collected | iCloud alerts ship: *Identifiers, User ID* (the CloudKit record creator), App Functionality, not linked to the identity of the user, not used for tracking. Confirm the "linked" answer with the definitions of Apple |
-| App Store, Tracking | No | — |
-| Play Console, Data safety | No data collected or shared | ML Kit ships with variant B: *App info and performance* (diagnostics, crash logs) and *Device or other IDs*, collected, by the ML Kit SDK |
-| Play Console, privacy policy URL | Required for each app | — |
-| Play Console, Financial features | No financial features: Pact shows payment terms for a check but moves no money | The app starts a payment |
+| App Store, App Privacy | Data Not Collected | For iCloud alerts, treat the CloudKit creator identifier as a User ID linked to an account for App Functionality. Review tags and timestamps for activity data. A random tag does not anonymize the creator. Apply [Apple's definitions](https://developer.apple.com/app-store/app-privacy-details/) to the records that the developer can access |
+| App Store, Tracking | No | Review if the app or an SDK starts tracking |
+| Play Console, Data safety | No data collected or shared | For ML Kit with reporting, assess Device or other IDs, App info and performance, and App activity under [Google's definitions](https://support.google.com/googleplay/android-developer/answer/10787469). Check the exact SDK version and configuration against the [ML Kit disclosure](https://developers.google.com/ml-kit/android-data-disclosure) |
+| Play Console, privacy policy URL | Required | Keep the link current |
+| Play Console, Financial features | No financial features. The preview checks a draft locally and moves no money | Review any change to payment functions |
+
+Variant A describes the Android debug build. Repeat the checks in [ADR-047](adr/0047-android-qr-decoders.md#network-access-and-telemetry) on the shipping build before relying on blocked reporting. Neither text authorizes a release. Apply the [scanner release conditions](PLATFORM-STACK.md#39-camera-and-qr-decoding).
 
 The export compliance answers are separate ([ARCHITECTURE.md §16.8](ARCHITECTURE.md#168-distribution-of-the-application)).
