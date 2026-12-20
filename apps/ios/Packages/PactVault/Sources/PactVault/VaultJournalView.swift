@@ -63,6 +63,7 @@ struct VaultJournalView: View {
     private func contact(_ contact: VaultContact) -> some View {
         Section {
             Text(verbatim: contact.label).font(.headline)
+            Text(vaultText("A local name does not verify this contact.")).font(.subheadline)
             Text(contact.access.title)
             if !contact.trustHistory.isEmpty {
                 DisclosureGroup {
@@ -92,6 +93,16 @@ struct VaultJournalView: View {
                 )
             } label: {
                 Text(vaultText("Deadline"))
+            }
+            if record.next == .review || record.next == .waitForReply
+                || record.next == .retryDelivery
+            {
+                Text(
+                    vaultText(
+                        "A restart or a clock change can close the time window early. Reopen the vault to check the current state."
+                    )
+                )
+                .font(.subheadline)
             }
         } label: {
             Text(record.phase.title)

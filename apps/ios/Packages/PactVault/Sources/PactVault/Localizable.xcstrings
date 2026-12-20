@@ -2873,6 +2873,40 @@
           }
         }
       }
+    },
+    "A local name does not verify this contact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A local name does not verify this contact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальное имя не подтверждает личность контакта."
+          }
+        }
+      }
+    },
+    "A restart or a clock change can close the time window early. Reopen the vault to check the current state." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A restart or a clock change can close the time window early. Reopen the vault to check the current state."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После перезагрузки или изменения времени срок может истечь раньше. Откройте хранилище заново, чтобы проверить состояние."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
