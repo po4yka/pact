@@ -1,6 +1,142 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Ask for consent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask for consent"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запросить согласие"
+          }
+        }
+      }
+    },
+    "Allow card sharing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow card sharing"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить передачу карточки"
+          }
+        }
+      }
+    },
+    "Share device card" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share device card"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передать карточку устройства"
+          }
+        }
+      }
+    },
+    "Start key check" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start key check"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать проверку ключа"
+          }
+        }
+      }
+    },
+    "Forward signed offer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forward signed offer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переслать подписанное предложение"
+          }
+        }
+      }
+    },
+    "Check linked phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check linked phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить связанный телефон"
+          }
+        }
+      }
+    },
+    "Answer key check" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer key check"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответить на проверку ключа"
+          }
+        }
+      }
+    },
+    "Add this device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add this device"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить это устройство"
+          }
+        }
+      }
+    },
     "Open Link devices → Trust history to review signed changes." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -251,7 +387,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Только проверки контакта"
+            "value" : "Только проверки связи"
           }
         }
       }
@@ -2461,7 +2597,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отправить запрос на проверку контакта на 24 часа"
+            "value" : "Отправить запрос на проверку связи на 24 часа"
           }
         }
       }
@@ -2479,40 +2615,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверка запроса"
-          }
-        }
-      }
-    },
-    "%@ asks this device to answer a contact check." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks this device to answer a contact check."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ просит это устройство ответить на проверку связи."
-          }
-        }
-      }
-    },
-    "%@ asks whether you asked for this payment." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks whether you asked for this payment."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ спрашивает, просили ли вы об этом платеже."
           }
         }
       }
@@ -2853,40 +2955,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подтвердите согласие"
-          }
-        }
-      }
-    },
-    "You answer the contact check of %@." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You answer the contact check of %@."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы отвечаете на проверку связи от %1$@."
-          }
-        }
-      }
-    },
-    "You confirm that you asked %@ for this payment. This is not a payment." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You confirm that you asked %@ for this payment. This is not a payment."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы подтверждаете, что просили %1$@ об этом платеже. Это не платёж."
           }
         }
       }
@@ -3397,23 +3465,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вы отклонили запрос"
-          }
-        }
-      }
-    },
-    "Send the answer to %@ to complete the check." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send the answer to %@ to complete the check."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отправьте ответ контакту %1$@, чтобы завершить проверку."
           }
         }
       }
@@ -4416,23 +4467,6 @@
         }
       }
     },
-    "Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода."
-          }
-        }
-      }
-    },
     "Start pairing" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4943,23 +4977,6 @@
         }
       }
     },
-    "Check all fields. Use a currency code such as GEL and an account without spaces." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check all fields. Use a currency code such as GEL and an account without spaces."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверьте все поля. Укажите код валюты, например GEL, и номер счёта без пробелов."
-          }
-        }
-      }
-    },
     "Sign the payment request" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5245,40 +5262,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Применить подписанный отзыв доверия?"
-          }
-        }
-      }
-    },
-    "Verify and revoke" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verify and revoke"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверить и отозвать доверие"
-          }
-        }
-      }
-    },
-    "Select a device to open its requests. Swipe left to revoke it here." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a device to open its requests. Swipe left to revoke it here."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите устройство, чтобы открыть запросы. Смахните влево, чтобы отозвать доверие на этом телефоне."
           }
         }
       }
@@ -6660,23 +6643,6 @@
         }
       }
     },
-    "64-digit recovery key" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "64-digit recovery key"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ключ восстановления из 64 символов"
-          }
-        }
-      }
-    },
     "Restore data and create new identity" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7612,108 +7578,6 @@
         }
       }
     },
-    "%@ asks for your approval to perform this action." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks for your approval to perform this action."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ просит вашего согласия на это действие."
-          }
-        }
-      }
-    },
-    "%@ asks to add this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks to add this device."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ просит разрешить добавить это устройство."
-          }
-        }
-      }
-    },
-    "%@ asks to revoke this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks to revoke this device."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ просит разрешить отозвать доверие к этому устройству."
-          }
-        }
-      }
-    },
-    "You agree that %@ can perform this action." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You agree that %@ can perform this action."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы согласны, что %@ может выполнить это действие."
-          }
-        }
-      }
-    },
-    "You agree that %@ can add this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You agree that %@ can add this device."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы согласны, что %@ может добавить это устройство."
-          }
-        }
-      }
-    },
-    "You agree that %@ can revoke this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You agree that %@ can revoke this device."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы согласны, что %@ может отозвать доверие к этому устройству."
-          }
-        }
-      }
-    },
     "The device approved the proposed family action." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8509,6 +8373,669 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удалось проверить этот шаг. Проверьте файл, код и контакт. Если коды различаются, остановитесь и свяжитесь с человеком независимо."
+          }
+        }
+      }
+    },
+    "This device asks for a contact check. Do you want to answer?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device asks for a contact check. Do you want to answer?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это устройство просит проверить связь. Ответить?"
+          }
+        }
+      }
+    },
+    "Did you ask for this payment?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you ask for this payment?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы просили об этом платеже?"
+          }
+        }
+      }
+    },
+    "Do you approve this action?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you approve this action?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете это действие?"
+          }
+        }
+      }
+    },
+    "Do you approve adding this device?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you approve adding this device?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете добавление этого устройства?"
+          }
+        }
+      }
+    },
+    "Do you approve revoking this device?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you approve revoking this device?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете отзыв этого устройства?"
+          }
+        }
+      }
+    },
+    "You are about to answer the contact check." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are about to answer the contact check."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы отвечаете на проверку связи."
+          }
+        }
+      }
+    },
+    "You confirm that you asked for this payment. Pact does not transfer money." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You confirm that you asked for this payment. Pact does not transfer money."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы подтверждаете, что просили об этом платеже. Pact не переводит деньги."
+          }
+        }
+      }
+    },
+    "You approve this action." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You approve this action."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете это действие."
+          }
+        }
+      }
+    },
+    "You approve adding this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You approve adding this device."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете добавление этого устройства."
+          }
+        }
+      }
+    },
+    "You approve revoking this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You approve revoking this device."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете отзыв этого устройства."
+          }
+        }
+      }
+    },
+    "Send the signed answer to the requester to complete the check." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the signed answer to the requester to complete the check."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы завершить проверку, отправьте подписанный ответ автору запроса."
+          }
+        }
+      }
+    },
+    "Send as text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send as text"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить как текст"
+          }
+        }
+      }
+    },
+    "Recipient" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipient"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получатель"
+          }
+        }
+      }
+    },
+    "Check signed revocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check signed revocation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить подписанный отзыв"
+          }
+        }
+      }
+    },
+    "Pact could not verify the signed revocation for a saved device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not verify the signed revocation for a saved device."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не удалось проверить подписанный отзыв для сохранённого устройства."
+          }
+        }
+      }
+    },
+    "Pact verified the signature. This phone will block the device below and cancel open requests with it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verified the signature. This phone will block the device below and cancel open requests with it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact проверил подпись. Этот телефон заблокирует указанное ниже устройство и отменит все открытые запросы с ним."
+          }
+        }
+      }
+    },
+    "Open requests" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open requests"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть запросы"
+          }
+        }
+      }
+    },
+    "Pair with a contact before you send your first request." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pair with a contact before you send your first request."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы отправить первый запрос, создайте пару с контактом."
+          }
+        }
+      }
+    },
+    "Devices and settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devices and settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройства и настройки"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уведомления"
+          }
+        }
+      }
+    },
+    "Tap a row to mark your place. A mark does not verify the row." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a row to mark your place. A mark does not verify the row."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите на строку, чтобы отметить её. Сверьте код сами."
+          }
+        }
+      }
+    },
+    "Rows marked: %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rows marked: %lld of %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмечено строк: %lld из %lld"
+          }
+        }
+      }
+    },
+    "Code %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code %lld of %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код %lld из %lld"
+          }
+        }
+      }
+    },
+    "This code is too long. Enter only the code from the other person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This code is too long. Enter only the code from the other person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком длинный код. Введите только код, который прислал собеседник."
+          }
+        }
+      }
+    },
+    "Meet in person for two rounds. In each round, scan each other’s phones and compare 16 rows of eight characters." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet in person for two rounds. In each round, scan each other’s phones and compare 16 rows of eight characters."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встретьтесь лично. Пройдите два этапа. На каждом отсканируйте коды с телефонов друг друга и сверьте 16 строк по 8 знаков."
+          }
+        }
+      }
+    },
+    "Pact could not check the payment details. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not check the payment details. Try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не удалось проверить реквизиты. Попробуйте ещё раз."
+          }
+        }
+      }
+    },
+    "Enter a positive amount without spaces. Check the decimal places for this currency." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a positive amount without spaces. Check the decimal places for this currency."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите сумму больше нуля без пробелов. Проверьте число знаков после запятой для этой валюты."
+          }
+        }
+      }
+    },
+    "Enter a supported three-letter currency code in uppercase, such as GEL." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a supported three-letter currency code in uppercase, such as GEL."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите код поддерживаемой валюты тремя заглавными буквами, например GEL."
+          }
+        }
+      }
+    },
+    "Enter the payee’s name on one line. Remove any hidden formatting." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the payee’s name on one line. Remove any hidden formatting."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите имя получателя в одну строку. Удалите скрытое форматирование."
+          }
+        }
+      }
+    },
+    "Use 1 to 34 Latin letters and digits for the account, without spaces." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use 1 to 34 Latin letters and digits for the account, without spaces."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите номер счёта без пробелов. Используйте от 1 до 34 латинских букв и цифр."
+          }
+        }
+      }
+    },
+    "Enter the payment purpose on one line. Remove any hidden formatting." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the payment purpose on one line. Remove any hidden formatting."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите назначение платежа в одну строку. Удалите скрытое форматирование."
+          }
+        }
+      }
+    },
+    "Recovery key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery key"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ восстановления"
+          }
+        }
+      }
+    },
+    "Enter 64 characters without spaces. Use 0–9 and lowercase a–f." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter 64 characters without spaces. Use 0–9 and lowercase a–f."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите 64 знака без пробелов. Используйте цифры 0–9 и строчные латинские буквы a–f."
+          }
+        }
+      }
+    },
+    "%lld of 64 characters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of 64 characters"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введено знаков: %lld из 64"
+          }
+        }
+      }
+    },
+    "The key contains an invalid character. Check the case and remove spaces." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key contains an invalid character. Check the case and remove spaces."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В ключе недопустимый знак. Проверьте регистр букв и удалите пробелы."
+          }
+        }
+      }
+    },
+    "Device name (self-reported)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device name (self-reported)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя, указанное устройством"
+          }
+        }
+      }
+    },
+    "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите нужный чат в другом приложении. Открытие меню отправки не подтверждает доставку."
+          }
+        }
+      }
+    },
+    "For example, 1200.50. Do not group thousands." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example, 1200.50. Do not group thousands."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Например, 1200,50. Без разделителей тысяч."
+          }
+        }
+      }
+    },
+    "Up to 34 Latin letters and digits, without spaces." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to 34 Latin letters and digits, without spaces."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До 34 латинских букв и цифр без пробелов."
           }
         }
       }

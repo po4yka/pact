@@ -82,7 +82,7 @@ class VaultRussianTest {
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_overview_ru_large.png")
         compose
-            .onNodeWithText("Входящие запросы")
+            .onNodeWithText("Ключ для входящих запросов")
             .performScrollTo()
             .performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Сменить ключ получателя").performScrollTo().assertIsDisplayed()

@@ -30,6 +30,7 @@ struct Welcome: View {
     let progress: WelcomePlayback
     let select: (WelcomeStep?) -> Void
     let practice: (WelcomePractice) -> Void
+    var mode: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.scenePhase) private var phase
@@ -56,6 +57,12 @@ struct Welcome: View {
                         controls(frame).frame(minHeight: 52)
                         Spacer(minLength: 28)
                         WelcomeStory(frame: frame, step: page, pressed: manual ? nil : pressed)
+                        if page == .ready, let mode {
+                            Text(verbatim: mode)
+                                .font(.callout)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding(.top, 12)
+                        }
                         Spacer(minLength: 32)
                         footer(frame).frame(minHeight: 122, alignment: .bottom)
                     }

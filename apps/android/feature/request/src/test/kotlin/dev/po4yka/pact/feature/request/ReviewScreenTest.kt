@@ -74,7 +74,7 @@ class ReviewScreenTest {
         compose.onNodeWithText("Anna").assertIsDisplayed()
         compose.onNodeWithText("Verified in person").assertIsDisplayed()
         compose
-            .onNodeWithText("Anna asks this device to answer a contact check.")
+            .onNodeWithText("This device asks for a contact check. Do you want to answer?")
             .assertIsDisplayed()
         compose.onNodeWithText("The request ends in 4 minutes").assertIsDisplayed()
         compose.onNodeWithText("Live request").assertIsDisplayed()
@@ -85,6 +85,22 @@ class ReviewScreenTest {
         compose.onNodeWithText("Decline request").assertIsEnabled()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/review_contact_check.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h2400dp-xxhdpi")
+    fun trialReviewKeepsTheFingerprintSeparateAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        val id = "01234567 89abcdef 01234567 89abcdef 01234567 89abcdef 01234567 89abcdef"
+        show(
+            model(request().copy(requester = id, requesterFingerprint = id)),
+            DecisionState.Reviewing,
+        )
+        compose
+            .onNodeWithText("This device asks for a contact check. Do you want to answer?")
+            .assertIsDisplayed()
+        compose.onNodeWithText(id).assertIsDisplayed()
+        compose.onRoot().captureRoboImage("$SHOTS/review_fingerprint_large.png")
     }
 
     @Test
@@ -146,9 +162,7 @@ class ReviewScreenTest {
     @Config(qualifiers = "ru-rRU-w390dp-h1800dp-xxhdpi")
     fun theRussianClaimUsesTheSameCriticalValues() {
         show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Reviewing)
-        compose
-            .onNodeWithText("Anna спрашивает, просили ли вы об этом платеже.")
-            .assertIsDisplayed()
+        compose.onNodeWithText("Вы просили об этом платеже?").assertIsDisplayed()
         compose.onNodeWithText("До конца запроса: 4 мин.").assertIsDisplayed()
         compose
             .onNodeWithText("Подтвердить мой запрос на 25\u202F000.00\u00A0GEL")
@@ -397,7 +411,7 @@ class ConfirmationDialogTest {
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
-        compose.onNodeWithText("Вы отвечаете на проверку связи от Anna.").assertIsDisplayed()
+        compose.onNodeWithText("Вы отвечаете на проверку связи.").assertIsDisplayed()
         compose.onNode(isDialog()).assertAccessible()
         captureScreenRoboImage("$SHOTS/confirmation_contact_check_ru.png")
     }

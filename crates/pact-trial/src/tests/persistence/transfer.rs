@@ -57,10 +57,40 @@ fn an_open_revocation_still_requires_both_pinned_signatures() {
     assert!(imported.revocation);
     let mut invalid = imported.packet.clone();
     *invalid.last_mut().unwrap() ^= 1;
-    assert!(b.open().apply_revocation(invalid).is_err());
+    assert!(b.apply_revocation(invalid).is_err());
     assert_eq!(b.open().contacts().unwrap().len(), 1);
-    b.open().apply_revocation(imported.packet).unwrap();
+    b.apply_revocation(imported.packet).unwrap();
     assert_eq!(b.open().contacts().unwrap().len(), 0);
+}
+
+#[test]
+fn a_verified_revocation_only_applies_to_the_reviewed_device() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let id = a.link(&b).unwrap();
+    c.link(&b).unwrap();
+    let event = a.open().self_revocation(a.native()).unwrap();
+    let other = c.open().self_revocation(c.native()).unwrap();
+    let receiver = b.selected(&id);
+    let peer = receiver.contact().unwrap().unwrap();
+    let before = b.store.bytes.lock().unwrap().clone();
+    let target = receiver.preview_revocation(event.clone()).unwrap();
+    assert_eq!(target.relationship_id, id);
+    assert_eq!(target.device_name, peer.device_name);
+    assert_eq!(target.device_id, peer.device_id);
+    assert_eq!(receiver.contact().unwrap().unwrap().relationship_id, id);
+    assert_eq!(*b.store.bytes.lock().unwrap(), before);
+    assert!(receiver.apply_revocation(other, target.clone()).is_err());
+    let mut invalid = event.clone();
+    *invalid.last_mut().unwrap() ^= 1;
+    assert!(b.open().apply_revocation(invalid, target.clone()).is_err());
+    let mut changed = target.clone();
+    changed.device_name.push('!');
+    assert!(b.open().apply_revocation(event.clone(), changed).is_err());
+    assert_eq!(*b.store.bytes.lock().unwrap(), before);
+    b.open().apply_revocation(event, target).unwrap();
+    let contacts = b.open().contacts().unwrap();
+    assert_eq!(contacts.len(), 1);
+    assert_ne!(contacts[0].relationship_id, id);
 }
 
 #[test]

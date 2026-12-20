@@ -60,7 +60,9 @@ class VaultOverviewTest {
             }
         }
         compose.onNodeWithText("Save name").assertIsDisplayed()
-        compose.onNodeWithText("Incoming requests").performSemanticsAction(SemanticsActions.OnClick)
+        compose
+            .onNodeWithText("Key for incoming requests")
+            .performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Open on this device").assertIsDisplayed()
         compose.onNodeWithText("Recipient key generation 2").assertIsDisplayed()
         compose.onRoot().assertAccessible()
@@ -101,7 +103,7 @@ class VaultOverviewTest {
                 }
             }
         }
-        compose.onNodeWithText("Incoming requests").assertIsDisplayed()
+        compose.onNodeWithText("Key for incoming requests").assertIsDisplayed()
         compose.onRoot().assertAccessible(exemptDisabledText = true)
         compose.onRoot().captureRoboImage("src/test/screenshots/$file.png")
     }

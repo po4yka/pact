@@ -31,7 +31,7 @@ fn two_members_exchange_the_original_event_without_transferring_trust() {
             .revocation
     );
     let event = c.open().self_revocation(c.native()).unwrap();
-    b.open().apply_revocation(event).unwrap();
+    b.apply_revocation(event).unwrap();
     let packet = b
         .open()
         .trust_update(ab.clone(), bc.clone(), b.native())

@@ -3,8 +3,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="review_title">Проверка запроса</string>
     <string name="review_close">Закрыть запрос</string>
-    <string name="review_question_contact_check">%1$s просит это устройство ответить на проверку связи.</string>
-    <string name="review_question_claim">%1$s спрашивает, просили ли вы об этом платеже.</string>
+    <string name="review_question_contact_check">Это устройство просит проверить связь. Ответить?</string>
+    <string name="review_question_claim">Вы просили об этом платеже?</string>
     <string name="review_terms_title">Условия</string>
     <string name="terms_amount">Сумма</string>
     <string name="terms_payee">Получатель</string>
@@ -33,8 +33,8 @@
     <string name="decision_decline">Отклонить запрос</string>
 
     <string name="confirm_title">Подтвердите согласие</string>
-    <string name="confirm_contact_check">Вы отвечаете на проверку связи от %1$s.</string>
-    <string name="confirm_claim">Вы подтверждаете, что просили %1$s об этом платеже. Это не платёж.</string>
+    <string name="confirm_contact_check">Вы отвечаете на проверку связи.</string>
+    <string name="confirm_claim">Вы подтверждаете, что просили об этом платеже. Pact не переводит деньги.</string>
     <string name="confirm_cancel">Отмена</string>
 
     <string name="prompt_approve">Подтверждение запроса</string>
@@ -65,7 +65,7 @@
     <string name="signed_title">Ответ подписан</string>
     <string name="signed_approved">Вы подтвердили запрос</string>
     <string name="signed_declined">Вы отклонили запрос</string>
-    <string name="signed_send">Отправьте ответ контакту %1$s, чтобы завершить проверку.</string>
+    <string name="signed_send">Ответ подписан. Передайте его отправителю запроса, чтобы завершить проверку.</string>
     <string name="signed_send_answer">Отправить ответ</string>
     <string name="signed_done">Готово</string>
 
@@ -114,7 +114,7 @@
     <string name="inbox_end_session">Завершить сеанс</string>
     <string name="inbox_end_session_title">Завершить сеанс?</string>
     <string name="inbox_end_session_text">Pact забудет устройство из пары и открытые запросы. Чтобы продолжить, снова создайте пару.</string>
-    <string name="book_close_session">Pact закроет сеанс. Сохранённые контакты и запросы останутся на устройстве.</string>
+    <string name="book_close_session">Pact закроет сеанс контактов и запросов. Сохранённые данные останутся на устройстве. Хранилище блокируется отдельно.</string>
     <string name="inbox_paste_nothing">В буфере обмена нет запроса или ответа Pact.</string>
     <string name="inbox_paste_rejected">Pact не удалось открыть это сообщение. Сеанс с контактом %1$s завершён.</string>
     <string name="inbox_request_failed">Pact не удалось создать запрос. Сеанс с контактом %1$s завершён.</string>
@@ -123,7 +123,7 @@
     <string name="send_title_answer">Отправка ответа</string>
     <string name="send_short_line">Приложение, через которое вы отправляете, видит, что вы отправляете данные Pact и кому.</string>
     <string name="send_candidate_line">Формат сообщения — кандидат.</string>
-    <string name="send_action">Отправить</string>
+    <string name="send_action">Поделиться текстом</string>
     <string name="send_explain_title">Перед отправкой</string>
     <string name="send_explain_text">Приложение, через которое вы отправляете, видит, что вы отправляете данные Pact и кому. Прочитать сообщение оно не может. Компания, которая управляет приложением, может хранить эти сведения и передавать их другим.</string>
     <string name="send_explain_continue">Продолжить</string>
@@ -132,7 +132,7 @@
     <string name="requests_set_lock">Задайте PIN-код, графический ключ или пароль в настройках Android. Pact проверит снова, когда вы вернётесь.</string>
     <string name="pairing_close">Закрыть создание пары</string>
     <string name="pairing_start_title">Создать пару с контактом</string>
-    <string name="pairing_start_text">Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода.</string>
+    <string name="pairing_start_text">Встретьтесь лично. Каждый телефон покажет и отсканирует QR-код. Затем сверьте два кода. В каждом по 16 строк из 8 символов.</string>
     <string name="pairing_start_first">Начать</string>
     <string name="pairing_show_title">Покажите этот код</string>
     <string name="pairing_show_text">Дайте другому телефону отсканировать этот код с вашего экрана. Не отправляйте его фото.</string>
@@ -164,7 +164,7 @@
     <string name="payment_title">Проверить просьбу о переводе</string>
     <string name="payment_local">Только предварительный просмотр. Используйте вымышленные данные. В этой сборке нельзя подписать или отправить запрос.</string>
     <string name="payment_question">Уточните у %1$s, просили ли они об этом переводе. Pact не переводит деньги. Используйте только тестовые данные.</string>
-    <string name="payment_error">Проверьте сумму, код валюты заглавными буквами, получателя, счёт и назначение. Введите счёт без пробелов.</string>
+    <string name="payment_error">Pact не удалось проверить реквизиты. Проверьте черновик и повторите попытку.</string>
     <string name="payment_currency">Код валюты (например, GEL)</string>
     <string name="payment_sign">Подписать вопрос о переводе</string>
     <string name="payment_check">Проверить данные</string>
@@ -185,8 +185,8 @@
     <string name="book_history">История запросов</string>
     <string name="book_export">Подготовить код отзыва</string>
     <string name="book_export_body">Сохраните подписанный код отдельно от телефона. Если потеряете телефон, передайте код контактам. Любой обладатель кода может отозвать доверие к этому устройству.</string>
-    <string name="book_import">Применить код отзыва</string>
-    <string name="book_import_body">Прочитать код из буфера обмена? Если подписи принадлежат сохранённому устройству, Pact заблокирует его на этом телефоне.</string>
+    <string name="book_import">Проверить код отзыва</string>
+    <string name="book_import_body">Прочитать код из буфера обмена и проверить подписи? Перед блокировкой вы увидите данные устройства.</string>
     <string name="book_save">Передать код на хранение</string>
     <string name="book_paste_rejected">Pact не удалось открыть сообщение. Проверьте выбранное устройство и сообщение.</string>
     <string name="book_request_failed">Pact не удалось создать запрос. Проверьте выбранное устройство и его текущие запросы.</string>
@@ -214,7 +214,7 @@
     <string name="history_invalid">Нет проверенного решения</string>
     <string name="inbox_payment_from">Вопрос о переводе от %1$s</string>
     <string name="inbox_request_to">Запрос для %1$s</string>
-    <string name="book_rotation_pending">Запросы этому контакту приостановлены. В разделе «Контакты» откройте «Связать мои устройства» и выберите «Сменить ключ получения», чтобы продолжить.</string>
+    <string name="book_rotation_pending">Запросы этому контакту приостановлены. Чтобы продолжить, в разделе «Контакты» выберите «Сменить ключ получения».</string>
     <string name="book_not_sendable">Срок сообщения истёк или оно изменилось. Перед повторной отправкой проверьте контакт.</string>
     <string name="prompt_device_proof">Подтвердите владение ключами одобрения</string>
     <string name="prompt_management_proof">Подтвердите владение ключами управления</string>
@@ -239,10 +239,10 @@
     <string name="consent_no_change">Сверьте оба идентификатора с владельцем устройства. Согласие не добавляет и не отзывает устройство.</string>
     <string name="consent_choose">Выбрать другое действие</string>
     <string name="consent_error">Проверьте имя, место и дату по UTC. Удалите пробелы в начале и в конце.</string>
-    <string name="consent_collect_question">%1$s просит разрешения забрать ребёнка в указанном месте в указанное время.</string>
-    <string name="consent_keys_question">%1$s просит разрешения передать ключи этому человеку в указанном месте в указанное время.</string>
-    <string name="consent_admit_question">%1$s просит согласия на добавление этого устройства и его ключей.</string>
-    <string name="consent_revoke_question">%1$s просит согласия на отзыв этого устройства и его ключей.</string>
+    <string name="consent_collect_question">Вы разрешаете забрать ребёнка в указанном месте в указанное время?</string>
+    <string name="consent_keys_question">Вы разрешаете передать ключи этому человеку в указанном месте в указанное время?</string>
+    <string name="consent_admit_question">Вы согласны добавить это устройство и его ключи?</string>
+    <string name="consent_revoke_question">Вы согласны отозвать это устройство и его ключи?</string>
     <string name="consent_collect_approve">Разрешить забрать ребёнка</string>
     <string name="consent_keys_approve">Разрешить передачу ключей</string>
     <string name="consent_admit_approve">Согласиться на добавление</string>
@@ -264,6 +264,27 @@
     <string name="prompt_policy">Подпишите изменение прав устройства</string>
     <string name="contact_person">Проверено лично</string>
     <string name="contact_introduced">Знакомство через связанный телефон</string>
-    <string name="contact_paused">Запросы приостановлены. Откройте «История доверия и права» в разделе привязки устройств.</string>
+    <string name="contact_paused">Запросы приостановлены. Откройте «История доверия и права» в разделе «Контакты».</string>
     <string name="contact_checks">Правила устройства разрешают только проверку контакта</string>
+    <string name="send_handoff">Выберите нужный чат в другом приложении. Открытие меню отправки не подтверждает доставку.</string>
+    <string name="device_reported">Имя, указанное устройством</string>
+    <string name="device_fingerprint">Отпечаток устройства</string>
+    <string name="request_origin">Отправитель запроса</string>
+    <string name="send_recipient">Устройство получателя</string>
+    <string name="result_approve">Ответ — согласие</string>
+    <string name="result_decline">Ответ — отказ</string>
+    <string name="review_time_up">Время для ответа истекло. Решение не принято.</string>
+    <string name="book_verified_revocation">Подпись отзыва проверена</string>
+    <string name="book_revoke_effect">Заблокировать это устройство и его незавершённые запросы на этом телефоне? На других телефонах ничего не изменится.</string>
+    <string name="book_lock">Заблокировать контакты</string>
+    <string name="book_lock_title">Заблокировать контакты и запросы?</string>
+    <string name="book_choose">Выбрать устройство</string>
+    <string name="book_count">История запросов (%1$d)</string>
+    <string name="payment_hint_amount">Например, 1200,50. Без разделителей тысяч.</string>
+    <string name="payment_hint_account">До 34 латинских букв и цифр без пробелов.</string>
+    <string name="payment_bad_amount">Проверьте сумму и число знаков после запятой для этой валюты. Уберите разделители тысяч.</string>
+    <string name="payment_bad_currency">Введите код поддерживаемой валюты заглавными латинскими буквами.</string>
+    <string name="payment_bad_beneficiary">Введите имя получателя. Проверьте, нет ли скрытых символов.</string>
+    <string name="payment_bad_account">Введите от 1 до 34 латинских букв и цифр без пробелов.</string>
+    <string name="payment_bad_purpose">Введите назначение. Проверьте, нет ли скрытых символов.</string>
 </resources>

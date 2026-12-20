@@ -49,10 +49,7 @@ fun transferSlots(
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, directory)
                     if (directory) {
-                        DeviceActions(model, book)
-                        CircleActions(model, book)
-                        ArchiveActions(model, book, haptics, applyHaptics)
-                        ScanEmergency(model, radio)
+                        ManagementTools(model, book, radio, haptics, applyHaptics)
                     } else {
                         ReceiveFiles(
                             model,
@@ -81,6 +78,28 @@ fun transferSlots(
             }
         },
     )
+}
+
+@Composable
+private fun ManagementTools(
+    model: InboxModel,
+    book: ContactBook,
+    radio: RadioUi,
+    haptics: Boolean,
+    applyHaptics: (Boolean) -> Unit,
+) {
+    var managing by remember { mutableStateOf(false) }
+    TransferButton(
+        if (managing) R.string.device_hide else R.string.device_manage,
+    ) {
+        managing = !managing
+    }
+    if (managing) {
+        DeviceActions(model, book)
+        CircleActions(model, book)
+        ArchiveActions(model, book, haptics, applyHaptics)
+        ScanEmergency(model, radio)
+    }
 }
 
 @Composable
@@ -178,7 +197,7 @@ private fun ReceiveFiles(
                     {
                         received = null
                         model.withSelection(book) {
-                            model.applyRevocation(RevocationText.encode(packet.packet))
+                            model.previewRevocation(packet.packet)
                         }
                     },
                     { received = null },

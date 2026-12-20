@@ -14,12 +14,16 @@ import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModelProvider
 import dagger.hilt.android.AndroidEntryPoint
 import dev.po4yka.pact.core.designsystem.PactTheme
@@ -50,6 +54,7 @@ class MainActivity : ComponentActivity() {
     @Volatile private var foreground = false
     private var previewEpoch by mutableIntStateOf(0)
     private var recording by mutableStateOf(false)
+    private var importNotice by mutableStateOf<Int?>(null)
     private var incoming by mutableStateOf<IncomingTransfer?>(null)
     private var transferRequests by mutableIntStateOf(0)
     private var vaultRequests by mutableIntStateOf(0)
@@ -86,7 +91,23 @@ class MainActivity : ComponentActivity() {
         refreshRequests()
         setContent {
             PactTheme {
+                importNotice?.let { message ->
+                    AlertDialog(
+                        onDismissRequest = { importNotice = null },
+                        title = { Text(stringResource(R.string.import_retry)) },
+                        text = { Text(stringResource(message)) },
+                        confirmButton = {
+                            TextButton(onClick = { importNotice = null }) {
+                                Text(stringResource(R.string.import_close))
+                            }
+                        },
+                    )
+                }
+                val feedback by vault.hapticsEnabled.collectAsState()
                 PactNavDisplay(
+                    haptics = feedback,
+                    setHaptics = vault::setHapticsEnabled,
+                    openSystem = { openAppSettings() },
                     onLeaveVault = vault::lock,
                     vaultRequests = vaultRequests,
                     transferRequests = transferRequests,
@@ -109,6 +130,10 @@ class MainActivity : ComponentActivity() {
      */
     private fun refreshRequests() {
         val (secure, session) = trial.secureSession()
+        if (incoming != null && (recording || session == null)) {
+            incoming = null
+            importNotice = if (secure) R.string.import_unavailable else R.string.import_lock
+        }
         val key = secure to session
         if (key == requestsKey) return
         requestsKey = key
@@ -172,12 +197,15 @@ class MainActivity : ComponentActivity() {
         }
         if (intent?.action != ACTION_LOCK_VAULT) {
             trialInput(intent)?.let {
+                importNotice = null
                 incoming = it
-                transferRequests++
+                refreshRequests()
+                if (!recording) transferRequests++
             }
             return
         }
         incoming = null
+        importNotice = null
         lockVault()
         trial.end()
         vaultRequests++

@@ -2,6 +2,11 @@
 
 package dev.po4yka.pact.feature.request
 
+import android.provider.Settings
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.QrKind
 import dev.po4yka.pact.core.ffi.ResumedContact
@@ -11,7 +16,11 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 
 class PacketQrTest {
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -51,5 +60,21 @@ class PacketQrTest {
         assertEquals(SendKind.Request.qrKind, paired.copy(answer = true).receiveKind)
         assertEquals(QrKind.Reply, SendKind.Answer.qrKind)
         assertEquals(SendKind.Answer.qrKind, paired.copy(outgoing = true).receiveKind)
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class PacketCameraTest {
+    @get:Rule val compose = createComposeRule()
+    @get:Rule val overlays = GrantHideOverlayWindowsRule()
+
+    @Test
+    fun cameraDenialCanOpenTheAppSettings() {
+        val app = RuntimeEnvironment.getApplication()
+        compose.setContent { Themed { CameraSettingsDialog({}) { error("Settings unavailable") } } }
+        compose.onNodeWithText("Open settings").performClick()
+        val intent = shadowOf(app).nextStartedActivity
+        assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, intent.action)
+        assertEquals("package:" + app.packageName, intent.dataString)
     }
 }

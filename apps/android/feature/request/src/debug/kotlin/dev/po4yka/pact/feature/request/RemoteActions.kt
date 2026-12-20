@@ -4,11 +4,16 @@ package dev.po4yka.pact.feature.request
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -18,9 +23,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RemoteCommand
@@ -145,11 +154,22 @@ internal fun remoteInstruction(stage: String): Int =
 internal fun RemoteGuides(initiallyExpanded: Boolean = false) {
     var expanded by remember { mutableStateOf(initiallyExpanded) }
     Text(stringResource(R.string.remote_safety))
-    TransferButton(R.string.remote_guides) { expanded = !expanded }
+    val description =
+        stringResource(if (expanded) R.string.remote_expanded else R.string.remote_collapsed)
+    TextButton({ expanded = !expanded }, Modifier.semantics { stateDescription = description }) {
+        Text(stringResource(if (expanded) R.string.remote_hide else R.string.remote_guides))
+    }
     if (expanded) {
-        Text(stringResource(R.string.remote_signal))
-        Text(stringResource(R.string.remote_telegram), Modifier.padding(vertical = 12.dp))
-        Text(stringResource(R.string.remote_imessage))
+        var guide by remember { mutableStateOf("Signal") }
+        Text(stringResource(R.string.remote_reference))
+        ChannelSelection(guide) { guide = it }
+        val instructions =
+            when (guide) {
+                "Signal" -> R.string.remote_signal
+                "Telegram" -> R.string.remote_telegram
+                else -> R.string.remote_imessage
+            }
+        Text(stringResource(instructions), Modifier.padding(vertical = 12.dp))
     }
 }
 
@@ -225,8 +245,19 @@ private fun WitnessSelection(book: ContactBook, share: () -> Unit, select: (Save
 
 @Composable
 private fun ChannelSelection(channel: String, select: (String) -> Unit) {
-    listOf("Signal", "Telegram", "iMessage").forEach { name ->
-        TextButton({ select(name) }) { Text(if (name == channel) "✓ $name" else name) }
+    Column(Modifier.selectableGroup()) {
+        listOf("Signal", "Telegram", "iMessage").forEach { name ->
+            val active = name == channel
+            Row(
+                Modifier.fillMaxWidth().selectable(active, role = Role.RadioButton) {
+                    select(name)
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(active, onClick = null, modifier = Modifier.padding(14.dp))
+                Text(name)
+            }
+        }
     }
 }
 
@@ -234,7 +265,6 @@ private fun ChannelSelection(channel: String, select: (String) -> Unit) {
 private fun Comparison(exchange: Exchange, state: RemoteProgress) {
     val context = LocalContext.current
     var channel by remember { mutableStateOf(state.method) }
-    var code by remember { mutableStateOf("") }
     val first = state.stage == "first"
     val command = if (first) RemoteCommand.COMPARE else RemoteCommand.SIGN
     val action = if (first) R.string.remote_check else R.string.remote_sign
@@ -245,17 +275,34 @@ private fun Comparison(exchange: Exchange, state: RemoteProgress) {
         if (first) {
             ChannelSelection(channel) { channel = it }
         }
+        ComparisonCode(channel, action) { code ->
+            exchange.run(command, code.toByteArray(), channel)
+        }
+    }
+}
+
+private const val MAX_CODE_LENGTH = 256
+
+@Composable
+internal fun ComparisonCode(channel: String, action: Int, compare: (String) -> Unit) {
+    var code by remember(channel) { mutableStateOf("") }
+    var tooLong by remember(channel) { mutableStateOf(false) }
+    Column {
         OutlinedTextField(
             value = code,
-            onValueChange = { if (it.length <= 256) code = it },
+            onValueChange = {
+                tooLong = it.length > MAX_CODE_LENGTH
+                if (!tooLong) code = it
+            },
+            isError = tooLong,
+            supportingText =
+                if (tooLong) ({ Text(stringResource(R.string.remote_length)) }) else null,
             label = { Text(stringResource(R.string.remote_paste)) },
             modifier = Modifier.sensitiveData(),
         )
         TextButton(
-            onClick = {
-                exchange.run(command, code.toByteArray(), channel)
-            },
-            enabled = channel.isNotEmpty() && code.isNotEmpty(),
+            onClick = { compare(code) },
+            enabled = !tooLong && channel.isNotEmpty() && code.isNotEmpty(),
         ) {
             Text(stringResource(action))
         }

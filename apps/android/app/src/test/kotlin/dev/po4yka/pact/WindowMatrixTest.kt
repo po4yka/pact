@@ -49,7 +49,7 @@ internal fun ComposeContentTestRule.assertNavigationSuite(
 ) {
     val root = onRoot().getBoundsInRoot()
     val first = onNode(hasText("Vault") and hasClickAction()).getBoundsInRoot()
-    val last = onNode(hasText("About") and hasClickAction()).getBoundsInRoot()
+    val last = onNode(hasText("Settings") and hasClickAction()).getBoundsInRoot()
     val rtl = direction == LayoutDirection.Rtl
     when (expected) {
         NavigationSuiteType.NavigationBar -> {

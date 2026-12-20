@@ -116,30 +116,15 @@ struct PairingCompareStep: View {
 
     var body: some View {
         PairingPage {
-            PairingCard {
-                Text(requestsText("Compare code \(code.position) of \(code.total)"))
-                    .font(.title2.bold())
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityFocused(titleFocused)
-                    .accessibilityIdentifier("pairing.title")
-                Text(
-                    requestsText(
-                        "Compare each row with the same row on the other phone. All characters must match."
-                    )
-                )
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("pairing.compare.text")
-                SplitDisc(stage: code.position)
-                    .frame(width: 96, height: 96)
-                    .frame(maxWidth: .infinity)
-            }
+            comparisonInstructions
             PairingCard {
                 ForEach(Array(code.groups.enumerated()), id: \.offset) { index, group in
                     if index > 0 { Divider() }
                     row(index + 1, group: group)
                 }
             }
+            Text(requestsText("Rows marked: \(marks.count) of \(code.groups.count)"))
+                .accessibilityIdentifier("pairing.marked")
             Group {
                 PairingButton(
                     title: requestsText("The codes match"),
@@ -154,7 +139,32 @@ struct PairingCompareStep: View {
             }
             .disabled(model.busy)
         }
+        .navigationTitle(Text(requestsText("Code \(code.position) of \(code.total)")))
         .id(code.position)
+    }
+
+    private var comparisonInstructions: some View {
+        PairingCard {
+            Text(requestsText("Compare code \(code.position) of \(code.total)"))
+                .font(.title2.bold())
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused(titleFocused)
+                .accessibilityIdentifier("pairing.title")
+            Text(
+                requestsText(
+                    "Compare each row with the same row on the other phone. All characters must match."
+                )
+            )
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("pairing.compare.text")
+            Text(requestsText("Tap a row to mark your place. A mark does not verify the row."))
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+            SplitDisc(stage: code.position)
+                .frame(width: 96, height: 96)
+                .frame(maxWidth: .infinity)
+        }
     }
 
     private func row(_ number: Int, group: String) -> some View {

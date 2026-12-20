@@ -42,7 +42,8 @@ nonisolated final class FakeApprovalService: ApprovalService {
 
 nonisolated func makeReview(
     decisions: [ApprovalDecision] = [.approve, .decline],
-    prompts: Int = 1
+    prompts: Int = 1,
+    expiresAt: Date = .now.addingTimeInterval(600)
 ) -> ApprovalReview {
     ApprovalReview(
         operationID: OperationID(bytes: Data([7])),
@@ -51,7 +52,7 @@ nonisolated func makeReview(
         requesterTrust: .verified,
         terms: .contactCheck,
         freshness: .interactive,
-        expiresAt: Date(timeIntervalSince1970: 0),
+        expiresAt: expiresAt,
         keyDataCurrent: true,
         permittedDecisions: decisions,
         authorizationPrompts: prompts,
@@ -66,6 +67,33 @@ nonisolated func makeReview(
         review: ApprovalReview = makeReview()
     ) -> DecisionFlowModel {
         DecisionFlowModel(review: review, service: service)
+    }
+
+    @Test(arguments: [false, true])
+    func deadlineEndsReviewWithoutSigning(confirming: Bool) async {
+        let service = FakeApprovalService()
+        let flow = model(service)
+        if confirming { flow.requestApproval() }
+        flow.expireIfNeeded(at: flow.review.expiresAt)
+        await flow.confirmApproval()
+        await flow.decline()
+        #expect(flow.state == .failed(.expired))
+        #expect(service.calls.isEmpty)
+    }
+
+    @Test func lateTapsAreRejectedEvenBeforeTheTimerRuns() async {
+        let service = FakeApprovalService()
+        let flow = model(service, review: makeReview(expiresAt: .distantPast))
+        await flow.decline()
+        #expect(flow.state == .failed(.expired))
+        #expect(service.calls.isEmpty)
+    }
+
+    @Test func aLateTimerCannotReplaceTheCommittedAnswer() async {
+        let flow = model(FakeApprovalService())
+        await flow.decline()
+        flow.expireIfNeeded(at: flow.review.expiresAt)
+        #expect(flow.state == .committed(.decline))
     }
 
     @Test func approvalGoesThroughTheConfirmation() async {

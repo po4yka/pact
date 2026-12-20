@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
 import dev.po4yka.pact.core.ffi.generated.trial.TrialNative
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrDecoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrEncoder
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRevocationTarget
 import dev.po4yka.pact.core.ffi.generated.trial.trialActionPreview
 import dev.po4yka.pact.core.ffi.generated.trial.trialCheckArchive
 import dev.po4yka.pact.core.ffi.generated.trial.trialDeviceName
@@ -117,6 +118,9 @@ internal class TrialRequestSession(
 
     override suspend fun clearHistory() = call { it.clearHistory() }
 
+    override suspend fun diagnosePayment(payment: PaymentInput): PaymentField? =
+        invalidPaymentField(dispatcher, payment)
+
     override suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation =
         withContext(dispatcher) {
             trialCall { trialPaymentPreview(payment.toTrial()).toModel() }
@@ -155,7 +159,19 @@ internal class TrialRequestSession(
         it.emergencyCopy(event)
     }
 
-    override suspend fun applyRevocation(event: ByteArray) = call { it.applyRevocation(event) }
+    override suspend fun previewRevocation(event: ByteArray): RevocationPreview = call {
+        val signed = event.copyOf()
+        val target = it.previewRevocation(signed)
+        RevocationPreview(
+            signed,
+            SavedContact(target.relationshipId, target.deviceName, target.deviceId),
+        )
+    }
+
+    override suspend fun applyRevocation(preview: RevocationPreview) = call {
+        val target = TrialRevocationTarget(preview.id(), preview.name, preview.deviceId)
+        it.applyRevocation(preview.event(), target)
+    }
 
     override suspend fun exportArchive(haptics: Boolean): PortableArchive = call {
         val archive = it.exportArchive(haptics)

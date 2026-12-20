@@ -69,11 +69,26 @@ class TrialMappingTest {
     }
 
     @Test
+    fun revocationKeepsTheReviewedEventAndPairing() {
+        val packet = byteArrayOf(1)
+        val relationship = byteArrayOf(2)
+        val preview = RevocationPreview(packet, SavedContact(relationship, "Phone", "ABCD"))
+        packet.fill(0)
+        relationship.fill(0)
+        preview.event().fill(0)
+        preview.id().fill(0)
+        assertEquals(1.toByte(), preview.event().single())
+        assertEquals(2.toByte(), preview.id().single())
+        assertEquals("Phone", preview.name)
+        assertEquals("ABCD", preview.deviceId)
+    }
+
+    @Test
     fun reviewCopiesEachValue() {
         val review =
             TrialReview(
                 operationId = id,
-                requester = "A1B2 C3D4",
+                requesterFingerprint = "A1B2 C3D4",
                 requesterDevice = "Phone",
                 requesterTrust = TrialTrustState.CHANGE_PENDING,
                 terms = TrialReviewTerms.ContactCheck,
@@ -90,6 +105,7 @@ class TrialMappingTest {
 
         assertEquals(OperationId(id), model.operationId)
         assertEquals("A1B2 C3D4", model.requester)
+        assertEquals("A1B2 C3D4", model.requesterFingerprint)
         assertEquals("Phone", model.requesterDevice)
         assertEquals(TrustState.ChangePending, model.requesterTrust)
         assertEquals(RequestTerms.ContactCheck, model.terms)
@@ -113,7 +129,7 @@ class TrialMappingTest {
             TrialTrustState.entries.map { state ->
                 TrialReview(
                         operationId = id,
-                        requester = "A",
+                        requesterFingerprint = "A",
                         requesterDevice = "D",
                         requesterTrust = state,
                         terms = TrialReviewTerms.ContactCheck,

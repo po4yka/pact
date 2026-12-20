@@ -196,7 +196,10 @@ private val exerciseSaver =
     )
 
 @Composable
-internal fun ContactPractice(newExercise: () -> CodeExercise = { CodeExercise() }) {
+internal fun ContactPractice(
+    newExercise: () -> CodeExercise = { CodeExercise() },
+    content: (@Composable () -> Unit)? = null,
+) {
     var exercise by rememberSaveable(stateSaver = exerciseSaver) { mutableStateOf(newExercise()) }
     var chosen by rememberSaveable { mutableStateOf<Int?>(null) }
     val accent = rememberEmphasis(chosen != null)
@@ -206,6 +209,7 @@ internal fun ContactPractice(newExercise: () -> CodeExercise = { CodeExercise() 
         R.string.contact_notice,
         answered = chosen != null,
     ) { summary ->
+        content?.invoke()
         val answer = chosen
         Text(
             stringResource(R.string.contact_instruction),

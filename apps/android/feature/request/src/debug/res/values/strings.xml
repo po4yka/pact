@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 The Pact contributors -->
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <string name="transfer_close">Close</string>
@@ -11,7 +12,7 @@
     <string name="transfer_select">Select the contact first, then open the file again.</string>
     <string name="transfer_error">Could not transfer or verify this data. Check the file and try again.</string>
     <string name="transfer_saved">File saved.</string>
-    <string name="transfer_block">Check the signed revocation? Pact will block the matching saved device on this phone.</string>
+    <string name="transfer_block">Check the signed revocation and show the matching saved device?</string>
     <string name="radio_denied">Allow nearby devices to use Bluetooth.</string>
     <string name="radio_failed">Bluetooth transfer stopped. Keep both apps open, check Bluetooth and permissions, and start again.</string>
     <string name="radio_sent">Transfer ended. This does not confirm a decision.</string>
@@ -115,7 +116,14 @@ Second %3$s · %4$s</string>
     <string name="intro_empty">No current introduction. Start again if five minutes have passed.</string>
     <string name="intro_stop">End introduction</string>
     <string name="intro_discard">Discard the current exchange and its saved file? Contacts already added will remain.</string>
-    <string name="intro_accept">Confirm step</string>
+    <string name="intro_action_start">Ask for consent</string>
+    <string name="intro_action_consent">Allow card sharing</string>
+    <string name="intro_action_disclose">Share device card</string>
+    <string name="intro_action_offer">Start key check</string>
+    <string name="intro_action_forward">Forward signed offer</string>
+    <string name="intro_action_challenge">Check linked phone</string>
+    <string name="intro_action_answer">Answer key check</string>
+    <string name="intro_action_finish">Add this device</string>
     <string name="intro_error">Could not verify this introduction. Check the selected phone, file and time limit.</string>
     <string name="intro_consent">Allow the primary phone to share your device card with this linked phone? The card includes your name, device ID and public keys.</string>
     <string name="intro_disclose">The contact agreed. Share only this contact’s card with your linked phone?</string>
@@ -237,4 +245,19 @@ Second %3$s · %4$s</string>
     <string name="radio_background">The app paused. Start a new Bluetooth invitation and keep both apps open.</string>
     <string name="radio_timeout">Bluetooth timed out. Keep the phones nearby and try again with a new code.</string>
     <string name="radio_mismatch">This code does not match the transfer. One phone must send and the other must receive. Use a new Bluetooth code.</string>
+    <string name="device_manage">Manage devices and recovery</string>
+    <string name="device_hide">Hide device and recovery tools</string>
+    <string name="policy_update">Apply signed update</string>
+    <string name="policy_limit">Allow contact checks only</string>
+    <string name="policy_permit">Allow paired actions</string>
+    <string name="policy_revoke_phone">Revoke phone permanently</string>
+    <string name="device_save_link">Save signed link</string>
+    <string name="generation_confirm">Replace key now</string>
+    <string name="remote_hide">Hide chat instructions</string>
+    <string name="remote_collapsed">Collapsed</string>
+    <string name="remote_expanded">Expanded</string>
+    <string name="remote_reference">Choose a guide. This does not confirm that you verified a chat.</string>
+    <string name="remote_length">Code too long. Enter up to 256 characters.</string>
+    <string name="archive_invalid_digit">Use only digits 0–9 and lowercase letters a–f. Remove spaces.</string>
+    <string name="archive_extra">The key is too long. Enter exactly 64 characters.</string>
 </resources>

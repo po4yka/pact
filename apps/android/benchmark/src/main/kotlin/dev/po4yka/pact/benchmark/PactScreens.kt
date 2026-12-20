@@ -57,7 +57,7 @@ internal enum class Tab(val label: String) {
     Vault("Vault"),
     Requests("Requests"),
     Contacts("Contacts"),
-    About("About"),
+    Settings("Settings"),
 }
 
 internal const val FIND_TIMEOUT_MS: Long = 5_000

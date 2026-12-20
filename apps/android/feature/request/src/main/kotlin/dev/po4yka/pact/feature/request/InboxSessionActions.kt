@@ -27,10 +27,10 @@ internal fun LazyListScope.endSessionAction(
 }
 
 @Composable
-private fun EndSessionAction(endSession: () -> Unit, durable: Boolean) {
+internal fun EndSessionAction(endSession: () -> Unit, durable: Boolean) {
     var confirming by remember { mutableStateOf(false) }
-    TextButton({ confirming = true }, Modifier.padding(horizontal = 16.dp)) {
-        Text(stringResource(R.string.inbox_end_session))
+    TextButton({ confirming = true }, Modifier.padding(horizontal = if (durable) 0.dp else 16.dp)) {
+        Text(stringResource(if (durable) R.string.book_lock else R.string.inbox_end_session))
     }
     if (confirming) {
         EndSessionDialog(
@@ -49,7 +49,13 @@ private fun EndSessionAction(endSession: () -> Unit, durable: Boolean) {
 internal fun EndSessionDialog(confirm: () -> Unit, cancel: () -> Unit, durable: Boolean = false) {
     AlertDialog(
         onDismissRequest = cancel,
-        title = { Text(stringResource(R.string.inbox_end_session_title)) },
+        title = {
+            Text(
+                stringResource(
+                    if (durable) R.string.book_lock_title else R.string.inbox_end_session_title,
+                ),
+            )
+        },
         text = {
             Text(
                 stringResource(
@@ -59,7 +65,11 @@ internal fun EndSessionDialog(confirm: () -> Unit, cancel: () -> Unit, durable: 
         },
         confirmButton = {
             ProtectWindow()
-            TextButton(confirm) { Text(stringResource(R.string.inbox_end_session)) }
+            TextButton(confirm) {
+                Text(
+                    stringResource(if (durable) R.string.book_lock else R.string.inbox_end_session),
+                )
+            }
         },
         dismissButton = { TextButton(cancel) { Text(stringResource(R.string.confirm_cancel)) } },
     )

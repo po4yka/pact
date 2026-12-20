@@ -16,8 +16,8 @@ use std::{fmt, time::SystemTime};
 pub struct TrialReview {
     /// The identifier of the prepared operation (32 bytes).
     pub operation_id: Vec<u8>,
-    /// The name of the contact who asks: the fingerprint of its device.
-    pub requester: String,
+    /// Full fingerprint of the verified device that sent the request.
+    pub requester_fingerprint: String,
     /// The name of the device of the contact who asks: the device name from
     /// its offer, which the pairing confirmed.
     pub requester_device: String,
@@ -380,7 +380,7 @@ impl TryFrom<&protocol::PreparedApproval> for TrialReview {
         };
         Ok(Self {
             operation_id: approval.operation_id().as_bytes().to_vec(),
-            requester: review.requester.as_str().to_owned(),
+            requester_fingerprint: review.requester.as_str().to_owned(),
             requester_device: review.requester_device.as_str().to_owned(),
             requester_trust: review.requester_trust.into(),
             terms,

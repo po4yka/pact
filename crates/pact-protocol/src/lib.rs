@@ -36,7 +36,7 @@ pub use money::{Amount, Currency, FormattingRules};
 pub use outcome::{
     ContactLink, Fact, FactStatus, IntentKind, ResponseResult, ResultContext, ResultFact,
 };
-pub use payment::{BankAccount, PaymentDetails};
+pub use payment::{BankAccount, PaymentDetails, PaymentField};
 pub use request::{ApprovalRequest, ClaimIntent, Intent, RequiredProfiles};
 pub use review::{
     AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, LocalReview, PaymentClaim,

@@ -5,10 +5,21 @@
     <string name="vault_prompt_title">Authorize vault access</string>
     <string name="vault_prompt_subtitle">Use your biometric or device credential for this key operation.</string>
     <string name="tab_vault">Vault</string>
-    <string name="tab_about">About</string>
     <string name="shortcut_open">Open Pact</string>
     <string name="shortcut_lock_short">Lock vault</string>
     <string name="shortcut_lock_long">Lock the vault</string>
     <string name="preview_payment">Preview a payment question</string>
     <string name="contacts_prompt_title">Open saved contacts</string>
+    <string name="tab_settings">Settings</string>
+    <string name="practice_finish">Finish practice</string>
+    <string name="practice_codes">Compare sample codes</string>
+    <string name="practice_replies">Read a sample reply</string>
+    <string name="system_settings">System settings for Pact</string>
+    <string name="about_pact">About Pact</string>
+    <string name="mode_trial">Trial build. Use test requests only.</string>
+    <string name="mode_local">Local mode. You can practise and preview a draft. Exchange is off.</string>
+    <string name="import_lock">Set a screen lock, then open the shared item again.</string>
+    <string name="import_unavailable">Pact could not open this item. Stop screen recording if active, then open the item again.</string>
+    <string name="import_retry">Open again</string>
+    <string name="import_close">Close</string>
 </resources>

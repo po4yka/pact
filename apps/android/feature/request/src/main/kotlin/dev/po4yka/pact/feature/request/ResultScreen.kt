@@ -5,12 +5,14 @@ package dev.po4yka.pact.feature.request
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -20,12 +22,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.FactHeadline
 import dev.po4yka.pact.core.designsystem.FactListItem
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.StatusContent
 import dev.po4yka.pact.core.designsystem.StatusRole
+import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.Decision
+import dev.po4yka.pact.core.ffi.FactStatus
+import dev.po4yka.pact.core.ffi.FactSubject
 import dev.po4yka.pact.core.ffi.ResponseResult
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -49,6 +57,7 @@ fun ResultScreen(
 ) {
     val facts = result.facts.map { it.content() }.toImmutableList()
     val headline = result.headline?.let { facts.getOrNull(it) }
+    val decision = result.verifiedAnswer()
     ResultFeedback(result, facts, haptics)
     Scaffold(
         modifier = modifier,
@@ -73,10 +82,31 @@ fun ResultScreen(
             if (headline != null) {
                 item { FactHeadline(headline) }
             }
+            if (decision != null) {
+                item {
+                    Text(
+                        stringResource(
+                            if (decision == Decision.Approve) R.string.result_approve
+                            else R.string.result_decline,
+                        ),
+                        Modifier.padding(16.dp).semantics { heading() }.sensitiveData(),
+                        style = MaterialTheme.typography.headlineSmall,
+                    )
+                }
+            }
             item { SectionTitle(stringResource(R.string.result_facts_title)) }
             items(facts) { FactListItem(it) }
         }
     }
+}
+
+private fun ResponseResult.verifiedAnswer(): Decision? = decision?.takeIf { answer ->
+    facts.any { fact ->
+        fact.status == FactStatus.Confirmed &&
+            (fact.subject as? FactSubject.Meaning)?.decision == answer
+    } &&
+        headline == null &&
+        facts.none { it.status == FactStatus.Failed || it.status == FactStatus.NeedsAttention }
 }
 
 /**

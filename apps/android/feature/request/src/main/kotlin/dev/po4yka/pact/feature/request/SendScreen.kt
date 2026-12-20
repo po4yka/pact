@@ -32,7 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.SavedContact
 
 /** Opens the system share sheet with [text] as plain text. Pact does not record the chosen app. */
 fun shareText(context: Context, text: String) {
@@ -42,8 +42,8 @@ fun shareText(context: Context, text: String) {
 
 /**
  * The send screen of a capsule (docs/DESIGN.md §5.5): the short line about the carrier, the line
- * about the message format, and the "Send" action. When [firstSend] returns true, "Send" first
- * shows the full explanation, and the share starts only after "Continue". [send] starts the share.
+ * about the message format, and the share action. When [firstSend] returns true, Pact first shows
+ * the full explanation, and the share starts only after "Continue". [send] starts the share.
  * [explanationShown] is the first state of the explanation: a screenshot test opens it without a
  * tap.
  */
@@ -55,7 +55,7 @@ fun SendScreen(
     close: () -> Unit,
     modifier: Modifier = Modifier,
     explanationShown: Boolean = false,
-    contact: String? = null,
+    contact: SavedContact? = null,
     content: (@Composable () -> Unit)? = null,
 ) {
     var explaining by remember { mutableStateOf(explanationShown) }
@@ -72,10 +72,12 @@ fun SendScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (contact != null) {
-                val label =
-                    if (kind == SendKind.Request) R.string.inbox_request_to
-                    else R.string.inbox_answer
-                Text(stringResource(label, contact), Modifier.sensitiveData())
+                Text(
+                    stringResource(R.string.send_recipient),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                DialogTerm(stringResource(R.string.device_reported), contact.name)
+                DialogTerm(stringResource(R.string.device_fingerprint), contact.deviceId)
             }
             Text(
                 stringResource(R.string.send_short_line),
@@ -85,6 +87,7 @@ fun SendScreen(
                 stringResource(R.string.send_candidate_line),
                 style = MaterialTheme.typography.bodyLarge,
             )
+            Text(stringResource(R.string.send_handoff))
             Button(
                 onClick = { if (firstSend()) explaining = true else send() },
                 Modifier.fillMaxWidth(),

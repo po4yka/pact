@@ -6,6 +6,18 @@
     import PactDesign
     import SwiftUI
 
+    struct CameraSettings: View {
+        @Environment(\.openURL) private var open
+
+        var body: some View {
+            Text(requestsText("Allow camera access in Settings to scan the code."))
+            Button(requestsText("Open settings")) {
+                if let url = URL(string: UIApplication.openSettingsURLString) { open(url) }
+            }
+            .accessibilityIdentifier("qr.settings")
+        }
+    }
+
     struct QrSend: View {
         let model: InboxModel
         let kind: SendKind
@@ -97,7 +109,7 @@
                         )
                         .frame(height: denied ? 0 : 330)
                         if denied {
-                            Text(requestsText("Allow camera access in Settings to scan the code."))
+                            CameraSettings()
                         }
                         ScanProgress(
                             accepted: Set(0..<(progress?.read ?? 0)),
@@ -110,7 +122,9 @@
                                 )
                             )
                         }
-                        Button(requestsText("Restart scan")) { reset() }.buttonStyle(.bordered)
+                        if !denied {
+                            Button(requestsText("Restart scan")) { reset() }.buttonStyle(.bordered)
+                        }
                     }.padding()
                 }
                 .navigationTitle(Text(requestsText("Scan QR codes")))

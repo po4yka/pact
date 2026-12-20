@@ -75,7 +75,7 @@
     <string name="vault_unsaved">Leaving the vault discards the unsaved name.</string>
     <string name="vault_data">Stored data</string>
     <string name="vault_data_help">This key protects data on this device. A generation is a version of the key. Rotation creates a new version and keeps your saved data.</string>
-    <string name="vault_incoming">Incoming requests</string>
+    <string name="vault_incoming">Key for incoming requests</string>
     <string name="vault_incoming_help">The recipient key lets this device open encrypted requests. It is separate from the key for stored data. The generation number changes each time you rotate the key.</string>
     <string name="vault_unlock">Unlock vault</string>
     <string name="vault_create">Create vault</string>

@@ -56,7 +56,8 @@ internal fun rememberMinuteNow(deadline: Instant): Instant {
 
 /**
  * The number of changes of the device clock and of the time zone while the screen is started. The
- * user can set the clock by hand, so the time of a delay is then not correct.
+ * user can set the clock by hand, so the time of a delay is then not correct. Read the clock again
+ * on each start to include changes that occurred while the screen was stopped.
  */
 @Composable
 private fun rememberClockChanges(): Int {
@@ -75,6 +76,7 @@ private fun rememberClockChanges(): Int {
                 addAction(Intent.ACTION_TIMEZONE_CHANGED)
             }
         context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        changes++
         onStopOrDispose { context.unregisterReceiver(receiver) }
     }
     return changes

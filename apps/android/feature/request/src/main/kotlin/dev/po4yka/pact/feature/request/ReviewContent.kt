@@ -35,25 +35,44 @@ import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestTerms
 import dev.po4yka.pact.core.ffi.TrustState
+import java.time.Instant
 
 /**
  * The review screen of docs/DESIGN.md §5.2, in its order: the contact header, the question, the
  * terms, the facts before the decision, the transferability explanation, and the decision bar.
  */
 @Composable
-internal fun ReviewContent(model: ReviewModel, select: (Decision) -> Unit, padding: PaddingValues) {
+internal fun ReviewContent(
+    model: ReviewModel,
+    now: Instant,
+    select: (Decision) -> Unit,
+    padding: PaddingValues,
+) {
     val request = model.request
-    val now = rememberMinuteNow(request.expiresAt)
     val deadline = deadlineText(request.freshness, request.expiresAt, now)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
         item {
             ContactHeader(
-                localName = request.requester,
-                deviceName = model.contact.deviceName,
+                localName =
+                    request.requesterFingerprint?.let { stringResource(R.string.request_origin) }
+                        ?: request.requester,
+                deviceName =
+                    request.requesterFingerprint?.let {
+                        stringResource(R.string.device_reported) + "\n" + model.contact.deviceName
+                    } ?: model.contact.deviceName,
                 status = model.contact.trust.presentation(),
             )
         }
-        item { Paragraph(question(request), Modifier.sensitiveData()) }
+        item { Paragraph(question(request)) }
+        request.requesterFingerprint?.let { id ->
+            item {
+                TermsRow(
+                    stringResource(R.string.device_fingerprint),
+                    id,
+                    style = TermsValueStyle.TabularFigures,
+                )
+            }
+        }
         terms(request.terms)
         item { SectionTitle(stringResource(R.string.review_facts_title)) }
         item { ListItem(modifier = Modifier.sensitiveData()) { Text(deadline, style = tabular()) } }
@@ -101,11 +120,9 @@ private fun TrustState.presentation(): StatusContent =
 @ReadOnlyComposable
 private fun question(request: PreparedRequest): String =
     when (val terms = request.terms) {
-        is Consent -> stringResource(terms.question(), request.requester)
-        RequestTerms.ContactCheck ->
-            stringResource(R.string.review_question_contact_check, request.requester)
-        is RequestTerms.ClaimConfirmation ->
-            stringResource(R.string.review_question_claim, request.requester)
+        is Consent -> stringResource(terms.question())
+        RequestTerms.ContactCheck -> stringResource(R.string.review_question_contact_check)
+        is RequestTerms.ClaimConfirmation -> stringResource(R.string.review_question_claim)
     }
 
 internal fun LazyListScope.terms(terms: RequestTerms) {

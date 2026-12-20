@@ -27,6 +27,51 @@ impl fmt::Debug for PaymentDraft {
     }
 }
 
+/// The invalid field of a local payment draft. Contains no input values.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum PaymentField {
+    /// Decimal amount.
+    Amount,
+    /// ISO 4217 code.
+    Currency,
+    /// Payee name.
+    Beneficiary,
+    /// Bank account.
+    Account,
+    /// Payment purpose.
+    Purpose,
+}
+
+/// Checks the same draft as the payment preview. Returns no field on success.
+///
+/// # Errors
+///
+/// A core failure is separate from an invalid field.
+#[uniffi::export]
+pub fn invalid_payment_field(draft: PaymentDraft) -> Result<Option<PaymentField>, PactError> {
+    use pact_protocol::PaymentField as Field;
+    use pact_types::ErrorCategory::{MalformedInput, UnsupportedCapability};
+    guard(move || {
+        match pact_protocol::PaymentClaim::check_draft(
+            &draft.amount,
+            &draft.currency,
+            &draft.beneficiary,
+            &draft.account,
+            &draft.purpose,
+        ) {
+            Ok(_) => Ok(None),
+            Err((field, MalformedInput | UnsupportedCapability)) => Ok(Some(match field {
+                Field::Amount => PaymentField::Amount,
+                Field::Currency => PaymentField::Currency,
+                Field::Beneficiary => PaymentField::Beneficiary,
+                Field::Account => PaymentField::Account,
+                Field::Purpose => PaymentField::Purpose,
+            })),
+            Err((_, error)) => Err(error.into()),
+        }
+    })
+}
+
 /// The release policy of this build. The trial feature cannot change it.
 #[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct ReleaseApprovalPolicy {

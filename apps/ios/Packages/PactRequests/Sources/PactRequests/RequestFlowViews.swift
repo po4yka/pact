@@ -115,7 +115,7 @@ public struct RequestFlowView: View {
             AuthorizationProgressView(step: nil, isCommitting: true)
         case .committed(let decision):
             AnswerCommittedView(
-                requester: model.review.requester,
+                review: model.review,
                 decision: decision,
                 onSendAnswer: onSendAnswer,
                 onDone: onDone
@@ -332,13 +332,13 @@ struct DecisionFailureView: View {
 /// The status is neutral and never green: Pact did not send the answer yet.
 /// The view has no animation and no success haptic.
 struct AnswerCommittedView: View {
-    let requester: String
+    let review: ApprovalReview
     let decision: ApprovalDecision
     var onSendAnswer: (() -> Void)?
     let onDone: () -> Void
 
     private var sendLine: LocalizedStringResource {
-        requestsText("Send the answer to \(requester) to complete the check.")
+        requestsText("Send the signed answer to the requester to complete the check.")
     }
 
     private var status: StatusContent {
@@ -380,6 +380,7 @@ struct AnswerCommittedView: View {
     private func sendPage(_ onSendAnswer: @escaping () -> Void) -> some View {
         ScrollView {
             VStack(spacing: 24) {
+                RequesterIdentity(review: review)
                 StatusView(status)
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("flow.committed")
@@ -415,6 +416,9 @@ struct AnswerCommittedView: View {
     /// The page with "Done" only.
     private var donePage: some View {
         List {
+            Section {
+                RequesterIdentity(review: review)
+            }
             Section {
                 StatusView(status)
                     .statusRow()

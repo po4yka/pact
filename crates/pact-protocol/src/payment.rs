@@ -106,6 +106,21 @@ fn minor_units(raw: &str, currency: Currency) -> Result<u64, ErrorCategory> {
         })
 }
 
+/// The field that failed the draft check. It contains no user input.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PaymentField {
+    /// Decimal amount in major units.
+    Amount,
+    /// ISO 4217 currency code.
+    Currency,
+    /// Name of the payee.
+    Beneficiary,
+    /// Bank account.
+    Account,
+    /// Payment purpose.
+    Purpose,
+}
+
 impl PaymentClaim {
     /// Reads a decimal amount in major units and the exact terms of a transfer.
     /// A comma or full stop separates the fractional part. The value must
@@ -121,21 +136,53 @@ impl PaymentClaim {
         account: &str,
         purpose: &str,
     ) -> Result<Self, ErrorCategory> {
-        if currency.len() != 3
-            || account.len() > BankAccount::MAX_LEN
-            || beneficiary.len() > CriticalText::MAX_LEN
-            || purpose.len() > CriticalText::MAX_LEN
-        {
-            return Err(ErrorCategory::MalformedInput);
+        Self::check_draft(amount, currency, beneficiary, account, purpose)
+            .map_err(|(_, category)| category)
+    }
+
+    /// Checks the same terms as [`Self::from_draft`] and identifies an invalid field.
+    ///
+    /// # Errors
+    ///
+    /// Returns the field and the original error category without the input value.
+    pub fn check_draft(
+        amount: &str,
+        currency: &str,
+        beneficiary: &str,
+        account: &str,
+        purpose: &str,
+    ) -> Result<Self, (PaymentField, ErrorCategory)> {
+        for (invalid, field) in [
+            (currency.len() != 3, PaymentField::Currency),
+            (account.len() > BankAccount::MAX_LEN, PaymentField::Account),
+            (
+                beneficiary.len() > CriticalText::MAX_LEN,
+                PaymentField::Beneficiary,
+            ),
+            (purpose.len() > CriticalText::MAX_LEN, PaymentField::Purpose),
+        ] {
+            if invalid {
+                return Err((field, ErrorCategory::MalformedInput));
+            }
         }
         let rules = FormattingRules::V1;
-        let currency = Currency::from_code(currency, rules)?;
+        let currency = Currency::from_code(currency, rules)
+            .map_err(|error| (PaymentField::Currency, error))?;
+        let amount = minor_units(amount, currency)
+            .and_then(|units| Amount::new(units, currency))
+            .map_err(|error| (PaymentField::Amount, error))?;
+        let payee_name = CriticalText::new(beneficiary.to_owned())
+            .map_err(|error| (PaymentField::Beneficiary, error))?;
+        let account =
+            BankAccount::new(account.to_owned()).map_err(|error| (PaymentField::Account, error))?;
+        let purpose = CriticalText::new(purpose.to_owned())
+            .map_err(|error| (PaymentField::Purpose, error))?;
         Ok(Self {
-            amount: Amount::new(minor_units(amount, currency)?, currency)?,
+            amount,
             rules,
-            payee_name: CriticalText::new(beneficiary.to_owned())?,
-            payment_details: PaymentDetails::BankAccount(BankAccount::new(account.to_owned())?),
-            purpose: CriticalText::new(purpose.to_owned())?,
+            payee_name,
+            payment_details: PaymentDetails::BankAccount(account),
+            purpose,
         })
     }
 }

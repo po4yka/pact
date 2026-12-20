@@ -59,6 +59,7 @@ data class InboxState(
     val message: InboxMessage? = null,
     /** A request on a retired route can only receive an answer. */
     val receiveOnly: Boolean = false,
+    val historyCount: Int? = null,
 )
 
 /** The screen of the request flow that the Requests destination shows (local state only). */

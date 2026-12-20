@@ -349,7 +349,7 @@ fn the_full_flow_gives_an_accepted_result() {
     assert_eq!(review.operation_id.len(), 32);
     assert_eq!(review.requester_trust, TrialTrustState::Verified);
     assert_eq!(review.requester_device, "Phone A");
-    assert_ne!(review.requester_device, review.requester);
+    assert_ne!(review.requester_device, review.requester_fingerprint);
     assert_eq!(review.permitted_decisions.len(), 2);
     assert_eq!(review.authorization_prompts, 1);
     assert!(!review.first_approval_committed);

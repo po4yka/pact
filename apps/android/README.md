@@ -24,7 +24,7 @@ In **Contacts**, select **Add a contact remotely** to exchange a `.pactinvite` f
 
 Use **Request history** to check or clear completed records. To block a lost peer device on this phone, select **Stop trusting this device**. To prepare for loss of this phone, select **Prepare a revocation code**. Sign and save the `.pact` file away from the phone. Anyone with that code can revoke this device. Each contact must apply the code on their own phone. **End session** closes the directory and clears the screens. The debug session also ends on screen lock, capture, or five minutes in the background.
 
-Select **About** to see how Pact uses each profile.
+Select **Settings** → **About Pact** to see how Pact uses each profile.
 
 ### Consent in debug builds
 

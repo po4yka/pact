@@ -11,6 +11,7 @@ nonisolated struct FlowConfiguration: Sendable {
 
     var arguments: [String] {
         var result: [String] = []
+        if dark { result.append("-PactUITestDark") }
         if russian { result += ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"] }
         if largeText {
             result += [

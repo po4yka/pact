@@ -664,19 +664,19 @@
         }
       }
     },
-    "Incoming requests" : {
+    "Key for incoming requests" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incoming requests"
+            "value" : "Key for incoming requests"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Входящие запросы"
+            "value" : "Ключ для входящих запросов"
           }
         }
       }
