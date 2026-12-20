@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 # Stage | next action. These are navigation choices, never authority to sign.
 DRAFT|REVIEW
 PREPARED|REVIEW

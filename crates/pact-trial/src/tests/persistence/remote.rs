@@ -75,7 +75,7 @@ fn restart_each_step_and_restrict_pins_before_signing() {
     let tasks = a.open().recovery_tasks().unwrap();
     assert_eq!(tasks.len(), 1);
     assert_eq!(tasks[0].kind, crate::TrialRecoveryKind::RemotePairing);
-    assert!(tasks[0].relationship_id.is_empty());
+    assert_eq!(tasks[0].relationship_id, Vec::<u8>::new());
     assert!(
         a.remote(Act::Compare, first.code.as_bytes(), "Signal", &[])
             .is_err()

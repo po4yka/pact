@@ -23,3 +23,20 @@ python3 tools/compatibility/storage_probe.py -v
 If the loader cannot locate libsodium, set `PACT_PROBE_SODIUM` to its full library path. All probe inputs are public test data.
 
 The [signature backend spike](signature-backends/README.md) compares RustCrypto, libcrux, and aws-lc-rs for ECDSA P-256 and ML-DSA-87 with the Wycheproof vectors, on the host, the iOS simulator, and an Android emulator. It is a standalone Cargo project outside the release workspace.
+
+## Trial file relay without phones
+
+Use a disposable Android Emulator and a booted iOS Simulator. The relay installs the debug test APK. It rejects a physical target before installation. Select both virtual devices explicitly. Run from the repository root with the Android SDK tools on PATH.
+
+```sh
+export PACT_SIMULATOR_ID="<booted simulator UDID>"
+export PACT_IOS_DESTINATION="platform=iOS Simulator,id=$PACT_SIMULATOR_ID"
+tools/packaging/build-xcframework.sh --trial
+apps/ios/test.sh packages
+(cd apps/android && ./gradlew --warning-mode=fail :core:ffi:assembleDebugAndroidTest)
+python3 tools/compatibility/mobile_exchange.py --emulator emulator-5554 --simulator "$PACT_SIMULATOR_ID"
+```
+
+The [Rust test](../../crates/pact-trial/src/tests/persistence/relay.rs) uses test signers. The host exchanges a fresh payment request and reply. The request goes through the Swift file adapter and then the Android file adapter. The reply goes through the same adapters in reverse order. Each adapter rejects a truncated file and must return the exact bytes. The host reopens both journals, rejects a different contact and verifies the signed response and replay checks.
+
+Run `cargo test --locked -p pact-trial --lib persistence::relay` for the host cases alone. The two-party case checks cancellation and a late reply. The three-party case uses the Rust file adapter alone unless the runner starts it in a temporary relay directory. The mobile check does not test the share sheet, native signing keys, cameras, Bluetooth or physical delivery.

@@ -10,6 +10,7 @@ mod emergency;
 mod introduction;
 mod notifications;
 mod recovery;
+mod relay;
 mod remote;
 mod rotation;
 mod tasks;
