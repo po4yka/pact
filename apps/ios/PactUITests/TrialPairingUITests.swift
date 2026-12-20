@@ -13,7 +13,7 @@ import XCTest
 /// class (see `isMeasuredClippedReport`) and, for the inbox before and
 /// after the pairing, the measured exclusion of `TrialInboxUITests`.
 nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
-    override func setUp() async throws {
+    override func setUp() {
         continueAfterFailure = false
     }
 

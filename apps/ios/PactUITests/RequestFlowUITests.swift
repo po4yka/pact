@@ -8,14 +8,12 @@ import XCTest
 /// `-PactUITestResult <fixture>`. Each test attaches a screenshot of each
 /// screen state, so that a person can review the screens.
 nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
-    @MainActor
-    override func setUp() async throws {
+    override func setUp() {
         continueAfterFailure = false
     }
 
-    @MainActor
-    override func tearDown() async throws {
-        XCUIDevice.shared.appearance = .light
+    override func tearDown() {
+        MainActor.assumeIsolated { XCUIDevice.shared.appearance = .light }
     }
 
     @MainActor

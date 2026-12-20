@@ -6,7 +6,7 @@ import XCTest
 /// before the first send. The audits of the send screen and of the
 /// explanation are in `TrialInboxUITests`.
 nonisolated final class TrialSendUITests: XCTestCase, RequestFlowTesting {
-    override func setUp() async throws {
+    override func setUp() {
         continueAfterFailure = false
     }
 

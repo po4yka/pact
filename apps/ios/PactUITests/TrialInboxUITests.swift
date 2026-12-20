@@ -11,7 +11,7 @@ import XCTest
 /// the exclusions of `auditInClearView` and one measured exclusion: see
 /// `isMeasuredClippedReport`.
 nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
-    override func setUp() async throws {
+    override func setUp() {
         continueAfterFailure = false
     }
 

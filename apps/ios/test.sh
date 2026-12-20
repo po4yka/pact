@@ -66,14 +66,19 @@ warm_up() {
     python3 "$ios/../../tools/ios_results.py" warm-up "$mode" "$((SECONDS - start))" "$rc" || true
 }
 
+test_part() {
+    local action="$1" run="$2" bundle="$3"
+    shift 3
+    rm -rf "$bundle" || return 1
+    timed "$action" xcodebuild test-without-building -quiet -xctestrun "$run" -destination "$destination" \
+        -parallel-testing-enabled NO "$@" -resultBundlePath "$bundle"
+}
+
 run_tests() {
     local scheme="$1"
     local bundle="$results/$scheme.xcresult"
     local runs=("$derived_data/$scheme/Build/Products"/"$scheme"CI_*.xctestrun)
-    local retry=() skip=()
-    if [[ "$scheme" == Pact ]]; then
-        skip=(-skip-testing:PactUITests/WarmUpUITests)
-    fi
+    local retry=() parts=() rc=0
     if [[ "$scheme" == Pact && -n "${GITHUB_ACTIONS:-}" ]]; then
         retry=(-retry-tests-on-failure -test-iterations 2)
     fi
@@ -81,12 +86,29 @@ run_tests() {
         echo "Expected one test run for $scheme ($configuration)" >&2
         return 1
     fi
-    if [[ "$scheme" == Pact && -n "${GITHUB_ACTIONS:-}" ]]; then
-        warm_up "${runs[0]}"
+    rm -rf "$bundle" || return 1
+    if [[ "$scheme" != Pact ]]; then
+        test_part "$scheme test-without-building" "${runs[0]}" "$bundle" || rc=1
+    else
+        if [[ -n "${GITHUB_ACTIONS:-}" ]]; then
+            warm_up "${runs[0]}"
+        fi
+        if [[ "$mode" != variants ]]; then
+            test_part "PactTests test-without-building" "${runs[0]}" "$results/PactTests.xcresult" \
+                -skip-testing:PactUITests || rc=1
+            parts+=("$results/PactTests.xcresult")
+        fi
+        test_part "PactUITests test-without-building" "${runs[0]}" "$results/PactUITests.xcresult" \
+            -skip-testing:PactTests -skip-testing:PactUITests/WarmUpUITests ${retry[@]+"${retry[@]}"} || rc=1
+        parts+=("$results/PactUITests.xcresult")
+        if (( ${#parts[@]} == 1 )); then
+            mv "${parts[0]}" "$bundle" || return 1
+        else
+            xcrun xcresulttool merge "${parts[@]}" --output-path "$bundle" || return 1
+            rm -rf "${parts[@]}" || return 1
+        fi
     fi
-    if ! timed "$scheme test-without-building" xcodebuild test-without-building -quiet \
-        -xctestrun "${runs[0]}" -destination "$destination" -parallel-testing-enabled NO \
-        ${skip[@]+"${skip[@]}"} ${retry[@]+"${retry[@]}"} -resultBundlePath "$bundle"; then
+    if (( rc != 0 )); then
         print_failures "$bundle"
         return 1
     fi
