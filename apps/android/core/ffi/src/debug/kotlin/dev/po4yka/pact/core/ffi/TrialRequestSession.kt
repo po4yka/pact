@@ -191,9 +191,11 @@ internal class TrialRequestSession(
         it.applyRevocation(preview.event(), target)
     }
 
-    override suspend fun exportArchive(haptics: Boolean): PortableArchive = call {
-        it.exportArchive(haptics).portable()
-    }
+    override suspend fun exportArchive(haptics: Boolean): PortableArchive =
+        ArchiveExport().use { export ->
+            val file = call { export.read(it.exportArchive(haptics)) }
+            export.deliver(file)
+        }
 
     override suspend fun checkArchive(file: ByteArray): Unit =
         withContext(dispatcher) {

@@ -3,7 +3,6 @@
 package dev.po4yka.pact.core.ffi
 
 import dev.po4yka.pact.core.ffi.generated.trial.TrialArchive
-import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRecovery
 
 /** The recovery key is never part of a document or a saved UI state. */
@@ -17,13 +16,22 @@ internal constructor(public val file: ByteArray, private val archive: TrialArchi
     }
 }
 
-internal fun TrialArchive.portable(): PortableArchive =
-    try {
-        PortableArchive(file(), this)
-    } catch (error: TrialException) {
-        close()
-        throw error
+/** Own the handle until the ticket check and the return to the caller both succeed. */
+internal class ArchiveExport : AutoCloseable {
+    private var pending: TrialArchive? = null
+
+    fun read(archive: TrialArchive): ByteArray {
+        pending = archive
+        return archive.file()
     }
+
+    fun deliver(file: ByteArray): PortableArchive =
+        PortableArchive(file, checkNotNull(pending)).also { pending = null }
+
+    override fun close() {
+        pending?.close()
+    }
+}
 
 public class HistoricalContact(
     public val deviceId: String,
