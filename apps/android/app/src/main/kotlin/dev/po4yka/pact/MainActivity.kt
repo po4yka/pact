@@ -34,7 +34,6 @@ import dev.po4yka.pact.core.platform.KeystoreSecureStorage
 import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.readVaultBootTime
-import dev.po4yka.pact.feature.about.RequestPractice
 import dev.po4yka.pact.feature.request.IncomingTransfer
 import dev.po4yka.pact.feature.request.RequestsHost
 import dev.po4yka.pact.feature.request.SetLockRequests
@@ -58,8 +57,8 @@ class MainActivity : ComponentActivity() {
     private var incoming by mutableStateOf<IncomingTransfer?>(null)
     private var transferRequests by mutableIntStateOf(0)
     private var vaultRequests by mutableIntStateOf(0)
-    private var contacts: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? by mutableStateOf(null)
-    private var requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? by mutableStateOf(null)
+    private var contacts: RequestArea? by mutableStateOf(null)
+    private var requests: RequestArea? by mutableStateOf(null)
     private var requestsKey: Pair<Boolean, TrialSession?>? = null
 
     /** The action of the shortcut calls this function on the main thread. */
@@ -137,49 +136,35 @@ class MainActivity : ComponentActivity() {
         val key = secure to session
         if (key == requestsKey) return
         requestsKey = key
-        val areas = RequestAreas(secure, session)
-        requests = areas.content(directory = false)
-        contacts =
-            if (session?.model?.hasDirectory == true) areas.content(directory = true) else null
-    }
-
-    private inner class RequestAreas(
-        private val secure: Boolean,
-        private val session: TrialSession?,
-    ) {
-        fun content(directory: Boolean): (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
-            when {
-                !TRIAL_AVAILABLE -> { onTask ->
-                    if (!recording) LocalRequests(dispatcher, previewEpoch, onTask)
-                    else RequestPractice()
-                }
-                !secure -> { _ ->
-                    SetLockRequests()
-                }
-                session == null -> null
-                else -> { onTask ->
-                    val haptics by vault.hapticsEnabled.collectAsState()
-                    val shared = incoming
-                    RequestsHost(
-                        session.model,
-                        onTask = onTask,
-                        onEndSession = { trial.end() },
-                        qrMatrix = trialQrMatrix,
-                        scanner = trialScanner,
-                        onOpenCameraSettings = { openAppSettings() },
-                        haptics = haptics,
-                        directory = directory,
-                        transfers =
-                            trialTransfers(
-                                session.model,
-                                shared,
-                                { if (incoming === shared) incoming = null },
-                                haptics,
-                                vault::setHapticsEnabled,
-                            ),
-                    )
-                }
+        val local: RequestArea = { onTask ->
+            LocalRequests(dispatcher, previewEpoch, recording, onTask)
+        }
+        fun area(directory: Boolean): RequestArea? =
+            requestArea(secure, session, local) { active, onTask ->
+                val haptics by vault.hapticsEnabled.collectAsState()
+                val shared = incoming
+                RequestsHost(
+                    active.model,
+                    onTask = onTask,
+                    onEndSession = { trial.end() },
+                    qrMatrix = trialQrMatrix,
+                    scanner = trialScanner,
+                    onOpenCameraSettings = { openAppSettings() },
+                    haptics = haptics,
+                    directory = directory,
+                    transfers =
+                        trialTransfers(
+                            active.model,
+                            shared,
+                            { if (incoming === shared) incoming = null },
+                            haptics,
+                            vault::setHapticsEnabled,
+                        ),
+                )
             }
+
+        requests = area(directory = false)
+        contacts = if (session?.model?.hasDirectory == true) area(directory = true) else null
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -300,6 +285,25 @@ class MainActivity : ComponentActivity() {
         trial.end()
     }
 }
+
+private typealias RequestArea = @Composable (onTask: (Boolean) -> Unit) -> Unit
+
+internal fun requestArea(
+    secure: Boolean,
+    session: TrialSession?,
+    local: RequestArea,
+    unlocked: @Composable (TrialSession, (Boolean) -> Unit) -> Unit,
+): RequestArea? =
+    when {
+        !TRIAL_AVAILABLE -> local
+        !secure -> { _ ->
+            SetLockRequests()
+        }
+        session == null -> null
+        else -> { onTask ->
+            unlocked(session, onTask)
+        }
+    }
 
 /** Opens the system settings of this app, where the user can allow the camera. */
 internal fun Activity.openAppSettings() {

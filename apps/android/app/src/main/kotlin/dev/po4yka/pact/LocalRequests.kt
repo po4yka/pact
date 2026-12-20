@@ -23,7 +23,16 @@ import kotlinx.coroutines.CoroutineDispatcher
 
 /** This destination cannot open the trial store or sign any draft. */
 @Composable
-internal fun LocalRequests(dispatcher: CoroutineDispatcher, epoch: Int, onTask: (Boolean) -> Unit) {
+internal fun LocalRequests(
+    dispatcher: CoroutineDispatcher,
+    epoch: Int,
+    recording: Boolean,
+    onTask: (Boolean) -> Unit,
+) {
+    if (recording) {
+        RequestPractice()
+        return
+    }
     var editing by remember(epoch) { mutableStateOf(false) }
     val report by rememberUpdatedState(onTask)
     LaunchedEffect(editing) { report(editing) }
