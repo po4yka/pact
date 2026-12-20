@@ -7,6 +7,7 @@ import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
@@ -53,6 +54,21 @@ class InboxModel(
     private var reviewScope: CoroutineScope? = null
     private var pairingScope: CoroutineScope? = null
     private var pairing: PairingModel? = null
+    internal var pendingBadge: ((Int, Boolean) -> Unit)? = null
+        private set
+
+    internal fun badgeForSession(post: ((Int, Boolean) -> Unit)?) {
+        if (post == null) pendingBadge?.invoke(0, false)
+        pendingBadge = post
+    }
+
+    private suspend fun refreshBadge(newRequest: Boolean) {
+        val post = pendingBadge ?: return
+        val engine = persistent ?: return
+        if (book.value == null) return
+        val pending = engine.history().count { it.incoming && it.status == RecordStatus.Reviewing }
+        if (post === pendingBadge) post(pending, newRequest)
+    }
 
     /** The state of the inbox. */
     val state: StateFlow<InboxState> = mutableState.asStateFlow()
@@ -148,7 +164,9 @@ class InboxModel(
                     mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
                 } else {
                     startReview(session.review(capsule), capsule)
-                    if (persistent != null) onNewRequest()
+                    if (persistent != null) {
+                        if (pendingBadge == null) onNewRequest() else refreshBadge(true)
+                    }
                 }
             } catch (error: RequestException) {
                 fail(error, InboxMessage.CouldNotOpen)
@@ -293,6 +311,7 @@ class InboxModel(
      * Ends the session and clears all that the model keeps: the host calls it in the background.
      */
     fun lock() {
+        badgeForSession(null)
         task?.cancel()
         task = null
         busy = false
@@ -341,7 +360,10 @@ class InboxModel(
 
     private fun onDecision(state: DecisionState) {
         when (state) {
-            is DecisionState.Signed -> contents.signed(state.answer.bytes)
+            is DecisionState.Signed -> {
+                contents.signed(state.answer.bytes)
+                if (pendingBadge != null) launchExclusive { refreshBadge(false) }
+            }
             is DecisionState.Failed -> {
                 contents.incomingOpen = false
                 if (persistent == null) scope.launch { sync(leaveRoute = false) }
@@ -458,6 +480,7 @@ class InboxModel(
         task = scope.launch {
             try {
                 block()
+                if (route.value == RequestRoute.Inbox) refreshBadge(false)
             } catch (_: RequestException) {
                 if (isActive) storageFailed()
             } finally {

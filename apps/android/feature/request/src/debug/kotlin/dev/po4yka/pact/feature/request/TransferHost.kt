@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import android.app.Activity
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
@@ -39,6 +40,7 @@ fun transferSlots(
     scanner: PairingScanner,
     haptics: Boolean,
     applyHaptics: (Boolean) -> Unit,
+    activity: Class<out Activity>,
 ): TransferSlots {
     val radio = RadioUi(matrix, scanner)
     return TransferSlots(
@@ -59,7 +61,7 @@ fun transferSlots(
                             consumed,
                             radio,
                         )
-                        NotificationPreference()
+                        NotificationPreference(model, activity)
                     }
                 }
             }

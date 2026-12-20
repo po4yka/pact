@@ -62,6 +62,28 @@ class RequestNotificationTest {
     }
 
     @Test
+    fun pendingBadgeNeedsANewAlertAndStopsOnLock() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val manager = context.getSystemService(NotificationManager::class.java)
+        context.createRequestChannel()
+        shadowOf(context).grantPermissions(POST_NOTIFICATIONS)
+        val model = InboxModel(Directory(), backgroundScope)
+        assertNull(model.pendingBadge)
+        model.badgeForSession { n, fresh -> context.updateBadge(Activity::class.java, n, fresh) }
+        model.pendingBadge?.invoke(3, false)
+        assertTrue(manager.activeNotifications.isEmpty())
+        model.pendingBadge?.invoke(3, true)
+        val notice = manager.activeNotifications.single().notification
+        assertEquals(3, notice.number)
+        assertEquals(Notification.VISIBILITY_SECRET, notice.visibility)
+        model.pendingBadge?.invoke(1, false)
+        assertEquals(1, manager.activeNotifications.single().notification.number)
+        model.lock()
+        assertTrue(manager.activeNotifications.isEmpty())
+        assertNull(model.pendingBadge)
+    }
+
+    @Test
     fun notificationNeedsExplicitOptInAndPermissionAndHasNoRequestData() {
         val context = ApplicationProvider.getApplicationContext<Application>()
         val manager = context.getSystemService(NotificationManager::class.java)

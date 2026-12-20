@@ -45,7 +45,7 @@ Second %3$s · %4$s</string>
     <string name="replace_source">Phone that created this archive</string>
     <string name="replace_new">New device ID</string>
     <string name="replace_old">This archive has no device card. Ask each contact to block your old phone and pair again in person.</string>
-    <string name="replace_guide">Select the .pact revocation file you saved separately for the old phone. If you lost it, ask each contact to block that phone.</string>
+    <string name="replace_guide">If you printed an emergency copy, scan all pages in Contacts and compare the device ID. Otherwise check the separate .pact revocation file. If both are missing, ask each contact to block the lost phone.</string>
     <string name="replace_pick">Check the old revocation file</string>
     <string name="replace_mismatch">Pact could not verify this file for the phone that created the archive.</string>
     <string name="replace_share">Share the verified file</string>
@@ -231,4 +231,12 @@ Second %3$s · %4$s</string>
     <string name="generation_pending">%1$s · Needs confirmation</string>
     <string name="generation_stop">Stop all previous routes and cancel pending exchanges now? You must confirm the new key with every contact. This cannot be undone.</string>
     <string name="generation_plan">Pause new requests for all contacts? You must confirm the new key with each one. An earlier change or separate keys can close old routes immediately. Finish outstanding requests first.</string>
+    <string name="badge_help">For this unlocked session, let the launcher show the number of pending requests on new alerts. Some launchers show a dot. The count can become outdated. Locking clears it.</string>
+    <string name="badge_channel">Pending Pact requests</string>
+    <string name="badge_on">Enable the count for this session</string>
+    <string name="badge_off">Turn off the count</string>
+    <string name="qr_stopped">The app left the foreground. Open the QR transfer again and scan the full set.</string>
+    <string name="radio_background">The app paused. Start a new Bluetooth invitation and keep both apps open.</string>
+    <string name="radio_timeout">Bluetooth timed out. Keep the phones nearby and try again with a new code.</string>
+    <string name="radio_mismatch">This code does not match the transfer. One phone must send and the other must receive. Use a new Bluetooth code.</string>
 </resources>

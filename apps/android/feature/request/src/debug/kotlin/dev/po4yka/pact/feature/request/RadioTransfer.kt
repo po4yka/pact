@@ -125,9 +125,9 @@ internal fun RadioActions(
                 session.stop()
                 active = null
             },
-            {
+            { message ->
                 session.stop()
-                notice = R.string.radio_failed
+                notice = message
                 active = null
             },
         ) { bytes ->
@@ -142,9 +142,10 @@ private fun RadioDialog(
     ui: RadioUi,
     session: RadioSession,
     close: () -> Unit,
-    fail: () -> Unit,
+    stopped: (Int) -> Unit,
     complete: (ByteArray) -> Unit,
 ) {
+    val fail = { stopped(R.string.radio_failed) }
     val sending = session.source != null
     var transferring by remember(session) { mutableStateOf(false) }
     var key by remember(session) { mutableStateOf<String?>(null) }
@@ -152,7 +153,7 @@ private fun RadioDialog(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, session) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) close()
+            if (event == Lifecycle.Event.ON_PAUSE) stopped(R.string.radio_background)
         }
         lifecycle.addObserver(observer)
         onDispose {
@@ -163,7 +164,7 @@ private fun RadioDialog(
     LaunchedEffect(session) {
         if (!session.central) attemptTransfer(fail) { key = TrialRadio.newKey() }
         delay(TIME_LIMIT)
-        fail()
+        stopped(R.string.radio_timeout)
     }
     LaunchedEffect(session, key) {
         val secret = key ?: return@LaunchedEffect
@@ -203,10 +204,11 @@ private fun RadioDialog(
                             { text ->
                                 if (key == null) {
                                     val candidate = invitationKey(text, sending)
-                                    if (candidate != null) key = candidate else fail()
+                                    if (candidate != null) key = candidate
+                                    else stopped(R.string.radio_mismatch)
                                 }
                             },
-                            fail,
+                            { stopped(R.string.pairing_camera_denied) },
                             Modifier.size(240.dp),
                         )
                     }

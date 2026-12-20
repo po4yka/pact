@@ -18,7 +18,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import dev.po4yka.pact.core.ffi.QrKind
 import dev.po4yka.pact.core.ffi.QrProgress
 import dev.po4yka.pact.core.ffi.RequestSession
@@ -86,6 +87,10 @@ internal fun ScanPacket(
             }
         }
     }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        scanning = false
+        notice = R.string.qr_stopped
+    }
     PacketDialog(action, { scanning = false }) {
         radio.scan(
             { frames.trySend(it) },
@@ -137,6 +142,10 @@ internal fun ShowPacket(
             }
         }
     }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        showing = false
+        error = R.string.qr_stopped
+    }
     PacketDialog(R.string.qr_show, { showing = false }) {
         QrImage(image, Modifier.size(240.dp))
         Text(stringResource(R.string.qr_send_help))
@@ -145,7 +154,6 @@ internal fun ShowPacket(
 
 @Composable
 private fun PacketDialog(action: Int, close: () -> Unit, content: @Composable () -> Unit) {
-    LifecycleStartEffect(Unit) { onStopOrDispose { close() } }
     AlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(action)) },
