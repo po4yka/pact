@@ -56,6 +56,7 @@
         var inbox: InboxModel?
         @Environment(\.nearbyScanner) private var scanner
         @State private var nearby = false
+        @State private var scan = false
         @State private var importing = false
         @State private var confirmation = false
 
@@ -84,7 +85,34 @@
                 } else {
                     Button(requestsText("Open a Pact file")) { importing = true }
                     if scanner != nil {
+                        if let inbox, inbox.selectedContact != nil, inbox.incoming == nil {
+                            Button(
+                                inbox.outgoing
+                                    ? requestsText("Scan reply QR")
+                                    : requestsText("Scan request QR")
+                            ) { scan = true }
+                        }
                         Button(requestsText("Receive via Bluetooth")) { nearby = true }
+                    }
+                }
+            }
+            .sheet(isPresented: $scan) {
+                if let scanner, let inbox {
+                    QrScan(
+                        scanner: scanner,
+                        kind: inbox.outgoing ? .reply : .capsule,
+                        instruction: inbox.outgoing
+                            ? requestsText("Scan reply QR") : requestsText("Scan request QR")
+                    ) { packet in
+                        guard directory.inbox === inbox, directory.canSwitch, inbox.route == .inbox
+                        else { return false }
+                        Task {
+                            guard directory.inbox === inbox, directory.canSwitch,
+                                inbox.route == .inbox
+                            else { return }
+                            await inbox.verify(packet)
+                        }
+                        return true
                     }
                 }
             }
