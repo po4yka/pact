@@ -159,6 +159,8 @@ private struct JournalUsage: View {
     let capacity: VaultCapacity
     @State private var cleaning = false
     @Environment(\.scenePhase) private var phase
+    /// The locale of the screen. `formatted()` without a locale uses the locale of the process.
+    @Environment(\.locale) private var locale
 
     var body: some View {
         Section {
@@ -200,9 +202,10 @@ private struct JournalUsage: View {
     private func count(_ label: LocalizedStringResource, _ used: UInt32, _ limit: UInt32? = nil)
         -> some View
     {
-        let maximum = limit.map { " / " + $0.formatted() } ?? ""
+        let number = IntegerFormatStyle<UInt32>(locale: locale)
+        let maximum = limit.map { " / " + $0.formatted(number) } ?? ""
         return LabeledContent {
-            Text(verbatim: used.formatted() + maximum).monospacedDigit()
+            Text(verbatim: used.formatted(number) + maximum).monospacedDigit()
         } label: {
             Text(label)
         }
