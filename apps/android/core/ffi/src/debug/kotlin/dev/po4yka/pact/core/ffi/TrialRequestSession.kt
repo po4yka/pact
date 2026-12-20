@@ -2,17 +2,12 @@
 
 package dev.po4yka.pact.core.ffi
 
-import android.os.SystemClock
-import dev.po4yka.pact.core.ffi.generated.trial.TrialClock
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
-import dev.po4yka.pact.core.ffi.generated.trial.TrialManagement
 import dev.po4yka.pact.core.ffi.generated.trial.TrialNative
-import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrDecoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrEncoder
-import dev.po4yka.pact.core.ffi.generated.trial.TrialStep
 import dev.po4yka.pact.core.ffi.generated.trial.trialActionPreview
 import dev.po4yka.pact.core.ffi.generated.trial.trialCheckArchive
 import dev.po4yka.pact.core.ffi.generated.trial.trialDeviceName
@@ -93,7 +88,7 @@ internal class TrialRequestSession(
     private val signerFailure = AtomicReference<DecisionFailure?>(null)
     private val activeAction = AtomicReference<SigningAction?>(null)
     private val stepListener = AtomicReference<((AuthorizationStep) -> Unit)?>(null)
-    private val native = SignerNative()
+    private val native = SignerNative(signer, signerFailure, activeAction, stepListener)
 
     override suspend fun contact(): String? = call { it.contact()?.deviceId }
 
@@ -426,63 +421,6 @@ internal class TrialRequestSession(
             current.requireCurrent(ticket)
             throw error
         }
-    }
-
-    private inner class SignerNative : TrialNative, TrialManagement {
-        override fun signManagementClassic(message: ByteArray, step: TrialStep): ByteArray =
-            sign(ApprovalKeyKind.Classic, message, step, management = true)
-
-        override fun signManagementQuantum(message: ByteArray, step: TrialStep): ByteArray =
-            sign(ApprovalKeyKind.Quantum, message, step, management = true)
-
-        override fun keys(): TrialPublicKeys = fromSigner { signer.value.approvalKeys().toTrial() }
-
-        override fun managementKeys(): TrialPublicKeys = fromSigner {
-            signer.value.managementKeys().toTrial()
-        }
-
-        override fun signClassic(message: ByteArray, step: TrialStep): ByteArray =
-            sign(ApprovalKeyKind.Classic, message, step)
-
-        override fun signQuantum(message: ByteArray, step: TrialStep): ByteArray =
-            sign(ApprovalKeyKind.Quantum, message, step)
-
-        override fun clock(): TrialClock =
-            TrialClock(
-                SystemClock.elapsedRealtime().toULong(),
-                System.currentTimeMillis().toULong(),
-            )
-
-        private fun sign(
-            kind: ApprovalKeyKind,
-            message: ByteArray,
-            step: TrialStep,
-            management: Boolean = false,
-        ): ByteArray = fromSigner {
-            val action = activeAction.get() ?: throw DecisionException(DecisionFailure.Unavailable)
-            val purpose = action.forKey(management)
-            val prompt = AuthorizationStep(step.position.toInt(), step.total.toInt())
-            stepListener.get()?.invoke(prompt)
-            signer.value.sign(kind, message, purpose, prompt)
-        }
-
-        @Suppress("TooGenericExceptionCaught", "SwallowedException")
-        private fun <T> fromSigner(block: () -> T): T =
-            try {
-                block()
-            } catch (error: DecisionException) {
-                signerFailure.set(error.failure)
-                throw if (error.failure == DecisionFailure.Cancelled) {
-                    TrialException.Cancelled()
-                } else {
-                    TrialException.Unavailable()
-                }
-            } catch (error: TrialException) {
-                throw error
-            } catch (_: Exception) {
-                signerFailure.compareAndSet(null, DecisionFailure.Unavailable)
-                throw TrialException.Unavailable()
-            }
     }
 }
 
