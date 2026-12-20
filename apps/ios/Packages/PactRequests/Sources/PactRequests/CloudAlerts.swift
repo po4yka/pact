@@ -187,7 +187,12 @@
         ) async throws {
             let start = generation
             let settings = await UNUserNotificationCenter.current().notificationSettings()
-            guard settings.authorizationStatus == .authorized else { throw Failure.permission }
+            guard
+                RequestNotifications.alertStatus(
+                    settings.authorizationStatus,
+                    settings.alertSetting
+                ) == .authorized
+            else { throw Failure.permission }
             let owner = try await account()
             guard current(), start == generation else { throw Failure.unavailable }
             let resource = AlertBook.Resource(owner: owner, name: UUID().uuidString)

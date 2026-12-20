@@ -6,6 +6,10 @@
     import PactDesign
     import SwiftUI
 
+    extension DeviceLink {
+        var participants: [String] { [primary, secondary] }
+    }
+
     struct DevicePanel: View {
         let model: SavedInbox
         @Environment(\.dismiss) private var dismiss
@@ -170,11 +174,13 @@
         }
 
         private var forEachLink: some View {
-            ForEach(links, id: \.event) { link in
+            ForEach(links, id: \.participants) { link in
                 Section {
                     Text(verbatim: link.primary).font(.callout.monospaced())
                     Text(verbatim: link.secondary).font(.callout.monospaced())
-                    delivery(TransferFile(link.event, type: .device), proof: false)
+                    if !link.event.isEmpty {
+                        delivery(TransferFile(link.event, type: .device), proof: false)
+                    }
                 } header: {
                     Text(requestsText("Primary and linked phone"))
                 }

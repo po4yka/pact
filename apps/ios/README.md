@@ -154,7 +154,7 @@ In **Contacts**, open **Link devices** to [introduce a linked phone](../../docs/
 
 After a restore, open **Contacts** → **Encrypted archive**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
 
-Open **Link devices** → **Receive keys** to change the receive key for all contacts. Finish outstanding requests first. Select **Change key for all contacts**, then select each waiting phone. Exchange an offer, challenge and proof. Send the proof even if the contact leaves the waiting list. New contacts also need the current key. The previous generation can remain available for less than 24 hours on the same boot. **Close previous routes now** stops old traffic immediately and requires a new exchange with each contact.
+Open **Link devices** → **Receive keys** to change the receive key for all contacts. Finish outstanding requests first. A planned change cannot start until each incoming key challenge has its proof. Select **Change key for all contacts**, then select each waiting phone. Exchange an offer, challenge and proof. Send the proof even if the contact leaves the waiting list. New contacts also need the current key. The previous generation can remain available for less than 24 hours on the same boot. **Close previous routes now** stops old traffic immediately and requires a new exchange with each contact.
 
 ### Second device and archive in trial builds
 
@@ -163,7 +163,7 @@ Open **Link devices** → **Receive keys** to change the receive key for all con
 3. On the primary phone, open the proof. Check the selected device and sign the link. Send the signed link back.
 4. On the new phone, select **Open a signed link**. Verify both device names and IDs before you accept. Another contact can also verify it after separate pairings with both phones. The primary phone can sign changes to the permissions of the linked phone. Each phone keeps its own keys.
 
-Open **Link devices** → **Trust history**. On the primary phone, select **Contact checks only**, **Allow requests on existing pairings** or **Revoke linked phone**. Verify the affected phone before you sign. Revocation is permanent. Open a version to share its signed file. Send it only to contacts who know both devices.
+Open **Link devices** → **Trust history**. On the primary phone, select **Contact checks only**, **Allow requests on existing pairings** or **Revoke linked phone**. Verify the affected phone before you sign. Revocation is permanent. On the primary phone, open a version to share its signed file. Send it only to contacts who know both devices. Both linked phones can share version 2. Other contacts can inspect the history but cannot export it.
 
 On each receiving phone, accept the signed link (version 2) first. Use **Open a trust update** for subsequent files. Check the IDs, version and proposed change before you apply it. Ask for any missing version. Filling a gap can activate later updates already on the phone. Stop if Pact reports a conflict or possible rollback. Local history cannot establish that all changes have arrived.
 

@@ -212,7 +212,7 @@ private struct DirectoryScreen: View {
                 if snapshot.pausedRelationship == contact.id {
                     Text(
                         requestsText(
-                            "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+                            "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange."
                         )
                     )
                 }
@@ -226,23 +226,43 @@ private struct DirectoryScreen: View {
         }
     }
 
+    @ViewBuilder private func contactRow(_ contact: SavedContact, in snapshot: JournalSnapshot)
+        -> some View
+    {
+        #if DEBUG
+            if model.trust.paused(contact) {
+                contactLabel(contact, in: snapshot)
+            } else {
+                openContact(contact, in: snapshot)
+            }
+        #else
+            openContact(contact, in: snapshot)
+        #endif
+    }
+
+    private func openContact(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
+        Button {
+            Task {
+                await model.update(.select(contact.id))
+                if model.inbox != nil { showRequests?() }
+            }
+        } label: {
+            contactLabel(contact, in: snapshot)
+        }
+    }
+
     private func contacts(_ snapshot: JournalSnapshot) -> some View {
         Section {
             ForEach(snapshot.contacts) { contact in
-                Button {
-                    Task {
-                        await model.update(.select(contact.id))
-                        if model.inbox != nil { showRequests?() }
+                contactRow(contact, in: snapshot)
+                    .swipeActions {
+                        Button(requestsText("Revoke device"), role: .destructive) {
+                            revoking = contact
+                        }
                     }
-                } label: {
-                    contactLabel(contact, in: snapshot)
-                }
-                .swipeActions {
-                    Button(requestsText("Revoke device"), role: .destructive) { revoking = contact }
-                }
-                .accessibilityAction(named: Text(requestsText("Revoke device"))) {
-                    revoking = contact
-                }
+                    .accessibilityAction(named: Text(requestsText("Revoke device"))) {
+                        revoking = contact
+                    }
             }
             Button(requestsText("Pair with a contact")) {
                 showRequests?()

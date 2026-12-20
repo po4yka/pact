@@ -52,19 +52,19 @@
         }
       }
     },
-    "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update with each contact." : {
+    "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update only with contacts who know both phones." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update with each contact."
+            "value" : "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update only with contacts who know both phones."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На основном телефоне откройте «Связать устройства» → «История доверия», чтобы отозвать связанный телефон. Передайте обновление каждому контакту."
+            "value" : "На основном телефоне откройте «Связать устройства» → «История доверия», чтобы отозвать связанный телефон. Передайте обновление только контактам, которые знают оба телефона."
           }
         }
       }
@@ -205,19 +205,19 @@
         }
       }
     },
-    "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update to each contact." : {
+    "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update only to contacts who know both phones." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update to each contact."
+            "value" : "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update only to contacts who know both phones."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Изменение касается второго телефона и может закрыть текущие запросы. Отзыв необратим. Отправьте подписанное обновление каждому контакту."
+            "value" : "Изменение касается второго телефона и может закрыть текущие запросы. Отзыв необратим. Отправьте подписанное обновление только контактам, которые знают оба телефона."
           }
         }
       }
@@ -664,19 +664,19 @@
         }
       }
     },
-    "The previous generation is available for less than 24 hours on this boot. Original deadlines still apply." : {
+    "Pact kept the previous key for up to 24 hours. A restart, a clock error or another change can end this period early. Original deadlines still apply." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The previous generation is available for less than 24 hours on this boot. Original deadlines still apply."
+            "value" : "Pact kept the previous key for up to 24 hours. A restart, a clock error or another change can end this period early. Original deadlines still apply."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Предыдущее поколение доступно менее 24 часов до перезагрузки. Сроки запросов сохраняются."
+            "value" : "Pact сохранил предыдущий ключ на срок до 24 часов. Перезагрузка, сбой часов или смена ключа могут сократить этот срок. Сроки запросов сохраняются."
           }
         }
       }
@@ -715,19 +715,19 @@
         }
       }
     },
-    "Requests pause until you exchange keys with each contact. A further change or a previous per-contact key can end the overlap immediately." : {
+    "Finish incoming key changes first. Requests pause until you exchange keys with each contact. Another change or a previous per-contact key can end the overlap immediately." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Requests pause until you exchange keys with each contact. A further change or a previous per-contact key can end the overlap immediately."
+            "value" : "Finish incoming key changes first. Requests pause until you exchange keys with each contact. Another change or a previous per-contact key can end the overlap immediately."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запросы приостановлены до обмена ключами с каждым контактом. Повторная смена ключа или прежний отдельный ключ контакта могут сразу прекратить переходный период."
+            "value" : "Сначала завершите смену ключей, которую начали другие устройства. Запросы приостановятся до обмена ключами с каждым контактом. Повторная смена ключа или прежний отдельный ключ контакта могут сразу прекратить переходный период."
           }
         }
       }
@@ -851,19 +851,19 @@
         }
       }
     },
-    "Signed copy verified. Compare this ID with the printed phone ID." : {
+    "Signature verified. Compare this phone ID with a separate trusted record." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Signed copy verified. Compare this ID with the printed phone ID."
+            "value" : "Signature verified. Compare this phone ID with a separate trusted record."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подпись копии проверена. Сравните идентификатор телефона с напечатанным."
+            "value" : "Подпись проверена. Сверьте идентификатор телефона с отдельной записью, которой вы доверяете."
           }
         }
       }
@@ -1514,19 +1514,19 @@
         }
       }
     },
-    "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange." : {
+    "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+            "value" : "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запросы приостановлены. Откройте «Связать устройства», выберите этот телефон и нажмите «Сменить ключ получения», чтобы завершить обмен."
+            "value" : "Запросы приостановлены. Откройте «Связать устройства» → «Ключи получения» и выберите этот телефон, чтобы завершить обмен."
           }
         }
       }

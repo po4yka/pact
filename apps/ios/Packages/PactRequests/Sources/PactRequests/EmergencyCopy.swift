@@ -120,7 +120,9 @@
         var body: some View {
             if let record {
                 Text(
-                    requestsText("Signed copy verified. Compare this ID with the printed phone ID.")
+                    requestsText(
+                        "Signature verified. Compare this phone ID with a separate trusted record."
+                    )
                 )
                 Text(verbatim: record.fingerprint).font(.caption.monospaced())
                 if let file = try? TrialTransfer.file(record.event, revocation: true) {

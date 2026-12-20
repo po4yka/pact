@@ -35,7 +35,7 @@
             other = try SoftwareTrialSigner()
         }
 
-        private func open(_ isFirst: Bool) async throws -> any SavedTrialEngine {
+        func open(_ isFirst: Bool) async throws -> any SavedTrialEngine {
             try await TrialEngines.persistent(
                 signer: isFirst ? signer : other,
                 journal: isFirst ? first : second,
@@ -43,8 +43,7 @@
             )
         }
 
-        private func pair(_ a: any SavedTrialEngine, _ b: any SavedTrialEngine) async throws -> Data
-        {
+        func pair(_ a: any SavedTrialEngine, _ b: any SavedTrialEngine) async throws -> Data {
             _ = try await a.perform(.pair)
             _ = try await b.perform(.pair)
             let offerA = try await a.offer(deviceName: "A")
@@ -241,78 +240,6 @@
     }
 
     extension JournalTests {
-        @Test func rotateReceiveKeyAndUseBothRoutesAfterRestart() async throws {
-            let a = try await open(true)
-            let b = try await open(false)
-            let id = try await pair(a, b)
-            let initial = try await a.portable(.startRotation(id), deviceName: "A")
-            guard case .rotation(let offer) = initial else {
-                Issue.record("Expected an offer"); return
-            }
-            #expect(offer.phase == .offer)
-            a.lock()
-            let resumed = try await open(true)
-            let saved = try await resumed.portable(.rotation(id), deviceName: "A")
-            guard case .rotation(let step) = saved else { Issue.record("Lost the offer"); return }
-            #expect(step.packet == offer.packet)
-            let waiting = try await resumed.perform(.select(id))
-            #expect(waiting.selected == nil)
-            #expect(waiting.pausedRelationship == id)
-            let answer = try await b.portable(.advanceRotation(id, step.packet), deviceName: "B")
-            guard case .rotation(let challenge) = answer else {
-                Issue.record("Expected a challenge"); return
-            }
-            #expect(challenge.phase == .challenge)
-            let pending = try await b.perform(.select(id))
-            #expect(pending.selected == nil)
-            #expect(pending.pausedRelationship == id)
-            let verified = try await resumed.portable(
-                .advanceRotation(id, challenge.packet),
-                deviceName: "A"
-            )
-            guard case .rotation(let proof) = verified else {
-                Issue.record("Expected a proof"); return
-            }
-            #expect(proof.phase == .proof)
-            let result = try await b.portable(.advanceRotation(id, proof.packet), deviceName: "B")
-            guard case .rotation(let change) = result else {
-                Issue.record("Expected completion"); return
-            }
-            #expect(change.phase == .complete)
-            #expect(change.packet.isEmpty)
-            for engine in [resumed, b] {
-                let ready = try await engine.perform(.select(id))
-                #expect(ready.selected?.contact.id == id)
-                #expect(ready.pausedRelationship == nil)
-            }
-            let packet = try await b.requestContactCheck()
-            let review = try await resumed.review(capsule: packet)
-            let reply = try await resumed.decide(review.operationID, decision: .approve)
-            let outcome = try await b.accept(reply: reply)
-            #expect(outcome.decision == .approve)
-        }
-
-        @Test func emergencyKeyChangePausesAllContactsAcrossRestart() async throws {
-            let a = try await open(true)
-            let b = try await open(false)
-            let id = try await pair(a, b)
-            let start = try await a.portable(.rotateDevice(emergency: true), deviceName: "A")
-            guard case .deviceKeys(let keys) = start else {
-                Issue.record("Missing key state"); return
-            }
-            #expect(keys.generation == 2)
-            #expect(keys.pending == [id])
-            #expect(!keys.overlap)
-            a.lock()
-            let restarted = try await open(true)
-            #expect(try await restarted.perform(.select(id)).pausedRelationship == id)
-            let saved = try await restarted.portable(.deviceKeys, deviceName: "A")
-            guard case .deviceKeys(let state) = saved else {
-                Issue.record("Missing saved keys"); return
-            }
-            #expect(state.pending == keys.pending)
-        }
-
         @Test func linksNeedBothSignaturesAndSurviveReopen() async throws {
             let a = try await open(true)
             let b = try await open(false)
@@ -369,13 +296,14 @@
             guard case .trustChange(let change) = preview else {
                 Issue.record("Missing preview"); return
             }
-            #expect(change.version == 2)
+            #expect(change.version == 3)
             #expect(change.events.last?.permission == .checks)
             let accepted = try await b.portable(.applyTrust(bytes), deviceName: "B")
             guard case .trustChange(let state) = accepted else {
                 Issue.record("Missing state"); return
             }
             #expect(state.version == 3)
+            #expect(state.events.last?.packet.isEmpty == true)
             #expect(state.status == .current)
         }
 

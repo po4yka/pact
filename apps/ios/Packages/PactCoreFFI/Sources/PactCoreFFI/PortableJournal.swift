@@ -46,7 +46,7 @@
         public let primary: String
         /// The admitted device's verified name and fingerprint.
         public let secondary: String
-        /// The signed admission for delivery to another paired device.
+        /// The signed admission. Empty when this phone cannot export the link.
         public let event: Data
     }
 

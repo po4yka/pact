@@ -34,6 +34,19 @@
             primaryName + "\n" + primaryID + "\n\n" + secondaryName + "\n" + secondaryID
         }
 
+        var availableChanges: [TrustEvent.Permission] {
+            guard canManage else { return [] }
+            if revocationOnly { return [.revoked] }
+            return [TrustEvent.Permission.checks, .full, .revoked].filter { $0 != applied }
+        }
+
+        func queuedEvents(in records: [TrustHistory]) -> [TrustEvent] {
+            let stored = records.first {
+                $0.primaryID == primaryID && $0.secondaryID == secondaryID
+            }
+            return events.dropLast().filter { $0.version > (stored?.version ?? 2) }
+        }
+
         var applied: TrustEvent.Permission? { events.first { $0.version == version }?.permission }
     }
 
@@ -101,7 +114,7 @@
             ConfirmationSheet(
                 title: requestsText("Primary and linked phone"),
                 message: requestsText(
-                    "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update to each contact."
+                    "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update only to contacts who know both phones."
                 ),
                 detail: choice.record.participants,
                 action: choice.permission.title,
@@ -137,26 +150,26 @@
                     Text(requestsText("This policy applies to this phone."))
                 }
                 Text(requestsText("Last consecutive version \(record.version.formatted())"))
-                if record.canManage {
-                    ForEach([TrustEvent.Permission.checks, .full, .revoked], id: \.rawValue) {
-                        value in
-                        if record.applied != value, record.status != .blocked || value == .revoked {
-                            Button(value.title, role: value == .revoked ? .destructive : nil) {
-                                change = TrustChoice(record: record, permission: value)
-                            }
-                        }
+                ForEach(record.availableChanges, id: \.rawValue) { value in
+                    Button(value.title, role: value == .revoked ? .destructive : nil) {
+                        change = TrustChoice(record: record, permission: value)
                     }
                 }
                 ForEach(record.events.indices, id: \.self) { index in
                     let event = record.events[index]
-                    DisclosureGroup {
-                        let file = TransferFile(event.packet, type: .device)
-                        Button(requestsText("Save trust update")) { document = file }
-                        Button(requestsText("Share trust update")) { file.share() }
-                    } label: {
-                        VStack(alignment: .leading) {
-                            Text(requestsText("Version \(event.version.formatted())"))
-                            Text(event.permission.title)
+                    let label = VStack(alignment: .leading) {
+                        Text(requestsText("Version \(event.version.formatted())"))
+                        Text(event.permission.title)
+                    }
+                    if event.packet.isEmpty {
+                        label
+                    } else {
+                        DisclosureGroup {
+                            let file = TransferFile(event.packet, type: .device)
+                            Button(requestsText("Save trust update")) { document = file }
+                            Button(requestsText("Share trust update")) { file.share() }
+                        } label: {
+                            label
                         }
                     }
                 }
@@ -166,7 +179,7 @@
         }
 
         private func confirmation(_ record: TrustHistory, _ event: TrustEvent) -> some View {
-            let details = record.events.dropLast().filter { $0.version > record.version }.map {
+            let details = record.queuedEvents(in: records).map {
                 $0.version.formatted() + " · " + String(localized: $0.permission.title)
             }
             let lines =

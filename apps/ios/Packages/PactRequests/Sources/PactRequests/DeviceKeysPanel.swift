@@ -20,7 +20,7 @@
                         if progress.overlap {
                             Text(
                                 requestsText(
-                                    "The previous generation is available for less than 24 hours on this boot. Original deadlines still apply."
+                                    "Pact kept the previous key for up to 24 hours. A restart, a clock error or another change can end this period early. Original deadlines still apply."
                                 )
                             )
                         }
@@ -59,7 +59,7 @@
                             "All contacts will need new key exchanges. Existing requests and saved replies will stop immediately."
                         )
                         : requestsText(
-                            "Requests pause until you exchange keys with each contact. A further change or a previous per-contact key can end the overlap immediately."
+                            "Finish incoming key changes first. Requests pause until you exchange keys with each contact. Another change or a previous per-contact key can end the overlap immediately."
                         )
                 )
             }

@@ -317,6 +317,7 @@
                     let resumed = try exchange.select(relationshipId: id)
                     selected = ResumedContact(
                         contact: SavedContact(resumed.contact),
+                        pending: resumed.pending,
                         outgoing: resumed.outgoing,
                         review: resumed.review.map(ApprovalReview.init),
                         reply: resumed.reply

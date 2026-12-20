@@ -90,7 +90,7 @@
                 )
                 Text(
                     requestsText(
-                        "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update with each contact."
+                        "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update only with contacts who know both phones."
                     )
                 )
                 Text(requestsText("A restored phone has a new identity. Pair again in person."))

@@ -19,23 +19,6 @@ public nonisolated enum InboxMessage: Sendable, Equatable {
     case expired
 }
 
-/// What the send screen sends.
-public nonisolated enum SendKind: Sendable, Hashable {
-    /// The request of this device.
-    case request
-    /// The answer of this device to the request of the contact.
-    case answer
-}
-
-/// The screen of the requests area. The model keeps the data of each
-/// screen, so no capsule goes into a navigation path or saved state.
-public nonisolated enum InboxRoute: Sendable, Hashable {
-    case inbox
-    case review
-    case result
-    case send(SendKind)
-}
-
 /// The first send of each process shows the full carrier explanation
 /// (docs/DESIGN.md §5.5). The mark is in memory only, and it survives the
 /// end of a session.
@@ -90,6 +73,7 @@ public final class InboxModel {
     @ObservationIgnored private let carrier: CarrierExplanation
     @ObservationIgnored private let pairingSession: (any PairingSession)?
     #if DEBUG
+        @ObservationIgnored var onSessionLost: (() -> Void)?
         @ObservationIgnored var onDecisionSaved: (() -> Void)?
         @ObservationIgnored var onNewRequest: (() -> Void)?
         @ObservationIgnored var onOutgoing: ((Data, Data) -> Void)?
@@ -129,7 +113,7 @@ public final class InboxModel {
         selectedContact = selection.contact
         hasContact = true
         outgoingCapsule = selection.outgoing
-        outgoing = selection.outgoing != nil
+        outgoing = selection.pending
         incoming = selection.review
         incomingOpen = incoming != nil
         answerCapsule = selection.reply
@@ -188,7 +172,7 @@ public final class InboxModel {
         await exclusive {
             let start = self.generation
             do throws(RequestFailure) {
-                if self.outgoingCapsule != nil {
+                if self.outgoing {
                     let result = try await self.session.accept(reply: capsule)
                     guard start == self.generation else { return }
                     if result.decision != nil {
@@ -248,13 +232,17 @@ public final class InboxModel {
     /// Opens the send screen of a kept message.
     public func send(_ kind: SendKind) {
         message = nil
-        guard textToSend(kind) != nil else { return }
+        guard canResend(kind) else { return }
         route = .send(kind)
     }
 
     /// The text of a kept message, or `nil`.
     public func textToSend(_ kind: SendKind) -> String? {
         packetToSend(kind).map(CapsuleText.encode)
+    }
+
+    func canResend(_ kind: SendKind) -> Bool {
+        packetToSend(kind) != nil
     }
 
     private func packetToSend(_ kind: SendKind) -> Data? {
@@ -388,6 +376,9 @@ public final class InboxModel {
     }
 
     private func clear() {
+        #if DEBUG
+            if hasContact && !retired { onSessionLost?() }
+        #endif
         generation += 1
         Self.erase(&outgoingCapsule)
         Self.erase(&answerCapsule)
@@ -486,7 +477,7 @@ extension InboxModel {
         _ make: () async throws(RequestFailure) -> Data
     ) async {
         message = nil
-        guard hasContact, outgoingCapsule == nil, incoming == nil else { return }
+        guard hasContact, !outgoing, incoming == nil else { return }
         await exclusive {
             let start = self.generation
             do throws(RequestFailure) {

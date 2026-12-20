@@ -11,7 +11,7 @@
         public let version: UInt64
         /// The signed restriction.
         public let permission: Permission
-        /// The exact verified bytes for a contact who knows both phones.
+        /// The verified bytes. Empty when this phone cannot export the event.
         public let packet: Data
     }
 
@@ -31,11 +31,13 @@
         public let secondaryName: String
         /// True when this phone can change the policy.
         public let canManage: Bool
+        /// Only revocation remains available to the managing phone.
+        public let revocationOnly: Bool
         /// True when the policy affects this phone.
         public let localSecondary: Bool
         /// The result of the local assessment.
         public let status: Status
-        /// The last contiguous accepted version.
+        /// The last contiguous version. Inspection includes the proposed change.
         public let version: UInt64
         /// Inspection appends the incoming event after the stored events.
         public let events: [TrustEvent]
@@ -53,6 +55,7 @@
             secondaryID = value.secondaryId
             secondaryName = value.secondaryName
             canManage = value.canManage
+            revocationOnly = value.revocationOnly
             localSecondary = value.localSecondary
             status = known
             version = value.version

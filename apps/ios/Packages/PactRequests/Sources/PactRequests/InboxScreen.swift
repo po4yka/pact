@@ -250,14 +250,16 @@ struct InboxScreen: View {
                     .font(.subheadline)
                     .foregroundStyle(Color(uiColor: .label))
             }
-            Button(requestsText("Send again")) { model.send(kind) }
-                .buttonStyle(.borderless)
-                .accessibilityLabel(
-                    Text(
-                        "\(String(localized: requestsText("Send again"))). \(String(localized: headline))"
+            if model.canResend(kind) {
+                Button(requestsText("Send again")) { model.send(kind) }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel(
+                        Text(
+                            "\(String(localized: requestsText("Send again"))). \(String(localized: headline))"
+                        )
                     )
-                )
-                .accessibilityIdentifier("\(identifier).sendAgain")
+                    .accessibilityIdentifier("\(identifier).sendAgain")
+            }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(identifier)

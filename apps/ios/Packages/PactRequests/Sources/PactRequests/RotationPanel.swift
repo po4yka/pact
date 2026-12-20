@@ -19,7 +19,11 @@
 
         var body: some View {
             List {
-                if let step {
+                if model.trust.paused(contact) {
+                    Text(verbatim: contact.name)
+                    Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                    ContactTrustLabel(contact: contact, trust: model.trust)
+                } else if let step {
                     Text(instructions(step))
                     Section {
                         Text(verbatim: contact.name)
@@ -138,7 +142,7 @@
         }
 
         private func perform(_ action: PortableAction) async {
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, !model.trust.paused(contact) else { return }
             let reason = String(localized: requestsText("Confirm key change"))
             let result = await model.portable(action, reason: reason)
             guard case .rotation(let value) = result else {

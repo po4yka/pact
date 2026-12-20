@@ -204,6 +204,7 @@ public final class SavedInbox {
         if let selection = next.selected {
             let model = InboxModel(session: session)
             #if DEBUG
+                model.onSessionLost = { [weak self] in self?.badge.stop() }
                 model.onNewRequest = { [weak self] in
                     RequestNotifications.deliver()
                     if let self { badge.refresh(self) }
