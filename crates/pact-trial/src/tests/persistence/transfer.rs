@@ -86,3 +86,55 @@ fn invitation_selects_a_distinct_service_before_connecting() {
     assert_ne!(first, trial_radio_service("1".repeat(64)).unwrap());
     assert!(trial_radio_service("a".repeat(65)).is_err());
 }
+
+fn scan(kind: crate::TrialQrKind, bytes: Vec<u8>) -> Vec<u8> {
+    use crate::{TrialQrDecoder, TrialQrEncoder, TrialQrKind};
+    let frames = TrialQrEncoder::new(kind, bytes.clone()).unwrap();
+    let wrong = TrialQrDecoder::new(if kind == TrialQrKind::Reply {
+        TrialQrKind::Capsule
+    } else {
+        TrialQrKind::Reply
+    });
+    let scan = TrialQrDecoder::new(kind);
+    let sequence: Vec<_> = (0..frames.total())
+        .map(|_| frames.next_part().unwrap())
+        .collect();
+    for frame in sequence.into_iter().rev() {
+        assert!(wrong.receive(frame.clone()).is_err());
+        let progress = scan.receive(frame.clone()).unwrap();
+        assert_eq!(progress, scan.receive(frame).unwrap());
+    }
+    let decoded = scan.message().unwrap().unwrap();
+    assert_eq!(decoded, bytes);
+    decoded
+}
+
+#[test]
+fn direct_qr_round_trip_uses_the_same_replay_boundary_as_a_file() {
+    use crate::TrialQrKind;
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let sent = a.selected(&id).request_payment(draft()).unwrap();
+    let recipient = b.selected(&id);
+    let review = recipient
+        .review(scan(TrialQrKind::Capsule, sent.clone()))
+        .unwrap();
+    let reply = recipient
+        .decide(review.operation_id, TrialDecision::Decline)
+        .unwrap();
+    let result = a
+        .selected(&id)
+        .accept(scan(TrialQrKind::Reply, reply.clone()))
+        .unwrap();
+    assert_eq!(result.decision, Some(TrialDecision::Decline));
+    assert!(
+        b.selected(&id)
+            .review(trial_file(sent, false).unwrap())
+            .is_err()
+    );
+    assert!(
+        a.selected(&id)
+            .accept(trial_file(reply, false).unwrap())
+            .is_err()
+    );
+}
