@@ -175,6 +175,17 @@ struct WelcomeStory: View {
                 )
                 .accessibilityHidden(step != .pair)
             WelcomeText(type: WelcomeTypography(frame))
+            if step.rawValue <= WelcomeStep.ready.rawValue {
+                Text(
+                    vaultText(
+                        "How can you check a request for money? This example does not link phones or send requests."
+                    )
+                )
+                .font(.body)
+                .fixedSize(horizontal: false, vertical: true)
+                .opacity(step == .ready ? 1 : 0)
+                .accessibilityHidden(step != .ready)
+            }
         }
     }
 
@@ -192,6 +203,12 @@ private struct WelcomeDrawing: View {
         Canvas { context, size in
             context.scaleBy(x: size.width / 208, y: size.height / 84)
             WelcomeInk(context: context).draw(frame)
+        }
+        .opacity(Double(frame.sceneOpacity))
+        .overlay(alignment: .leading) {
+            SplitDisc(stage: 0, separation: frame.paperTravel)
+                .frame(width: 84, height: 84)
+                .opacity(Double(frame.paperOpacity))
         }
         .overlay(alignment: .leading) {
             let circle = frame.device(true)

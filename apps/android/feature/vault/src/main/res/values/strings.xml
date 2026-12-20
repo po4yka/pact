@@ -3,6 +3,7 @@
 <resources>
     <string name="vault_title">Vault</string>
     <string name="welcome_help">How Pact works</string>
+    <string name="welcome_example">How can you check a request for money? This example does not link phones or send requests.</string>
     <string name="welcome_brand">Pact</string>
     <string name="welcome_meet">Meet.</string>
     <string name="welcome_compare">Compare.</string>

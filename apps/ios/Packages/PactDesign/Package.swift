@@ -27,7 +27,7 @@ let package = Package(
     targets: [
         .target(
             name: "PactDesign",
-            resources: [.process("Localizable.xcstrings")],
+            resources: [.process("Localizable.xcstrings"), .process("Mark.xcassets")],
             swiftSettings: settings
         ),
         .testTarget(

@@ -42,8 +42,8 @@ internal object PactText {
             "Check again",
         )
 
-    /** `about_token_label` of `:feature:about`: the content description of the About disc. */
-    const val ABOUT_DISC: String = "Split Pact token"
+    /** `about_token_label` of `:feature:about`: the content description of the About seal. */
+    const val ABOUT_DISC: String = "Split Pact seal"
 
     /** `profile_purpose_signature` of `:feature:about`: the first profile row of About. */
     const val PROFILE_ROW: String = "Digital signatures"

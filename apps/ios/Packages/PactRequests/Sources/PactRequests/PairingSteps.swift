@@ -105,8 +105,8 @@ struct PairingScanStep: View {
 /// A comparison: the numbered rows of the code, which the two people read
 /// in the same order on both phones. The user may mark a row while
 /// comparing; the mark is only a memory aid and changes nothing in the
-/// verification. The left half of the disc shows the first code, the right
-/// half the second.
+/// verification. The upper half of the seal marks the first code.
+/// The lower half marks the second code.
 struct PairingCompareStep: View {
     let model: PairingModel
     let code: PairingCode

@@ -3,6 +3,7 @@
 <resources>
     <string name="vault_title">Хранилище</string>
     <string name="welcome_help">Как работает Pact</string>
+    <string name="welcome_example">Как проверить просьбу о переводе денег? В учебном примере телефоны не связываются и запросы не отправляются.</string>
     <string name="welcome_brand">Pact</string>
     <string name="welcome_meet">Встреча.</string>
     <string name="welcome_compare">Сверка.</string>

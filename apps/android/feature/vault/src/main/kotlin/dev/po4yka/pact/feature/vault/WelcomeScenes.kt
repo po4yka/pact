@@ -58,7 +58,7 @@ private fun WelcomeInk.device(frame: WelcomeFrame, right: Boolean, opacity: Floa
             else -> 0f
         }
     at(shape.x, shape.y, shape.scale, shape.turn) {
-        val outline = if (right) 1 - frame.mark else 1f
+        val outline = if (right) (1f - 2f * frame.mark).coerceAtLeast(0f) else 1f
         if (outline > 0f)
             tint(outline * opacity).box(shape.width, shape.height, shape.radius, shape.pen)
         if (bars > 0f) {

@@ -94,7 +94,7 @@ struct VaultAccess: View {
     }
 
     private var accessDisc: some View {
-        SplitDisc(stage: 0, separation: presentedDisc || reduceMotion ? 0 : 0.72)
+        SplitDisc(stage: 0, separation: presentedDisc || reduceMotion ? 0 : 0.34)
             .animation(
                 PactMotion.slowSpatial.animation(reduceMotion: reduceMotion),
                 value: presentedDisc
