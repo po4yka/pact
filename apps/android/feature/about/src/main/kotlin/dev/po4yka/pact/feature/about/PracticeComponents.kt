@@ -43,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -133,6 +134,15 @@ internal fun PracticeGroup(content: @Composable ColumnScope.() -> Unit) {
         Column(Modifier.fillMaxWidth(), content = content)
     }
 }
+
+/**
+ * The fill of a highlighted row in a [PracticeGroup] at [fraction] (0 to 1) of its emphasis:
+ * [highlight] blended over [surface], the color of the group. The fill is opaque at each frame of
+ * the animation, as the fill of iOS is. Thus the text contrast at each frame is between the
+ * contrast on [surface] and the contrast on [highlight]. Use neutral colors only (DESIGN.md §2.1).
+ */
+internal fun practiceHighlight(surface: Color, highlight: Color, fraction: Float): Color =
+    highlight.copy(alpha = fraction.coerceIn(0f, 1f)).compositeOver(surface)
 
 /**
  * One row of an answer list. The row is a button while [onClick] is not null. After the answer, the

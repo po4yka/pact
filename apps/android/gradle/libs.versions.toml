@@ -39,6 +39,9 @@ androidx-test-uiautomator = "2.4.1"
 androidx-benchmark = "1.5.0"
 robolectric = "4.18.1"
 roborazzi = "1.81.0"
+accessibility-test-framework = "4.1.1"
+# The Guava version of accessibility-test-framework 4.1.1. Its API returns Guava types.
+guava-android = "31.0.1-android"
 turbine = "1.2.1"
 
 ktfmt = "0.65.1"
@@ -91,6 +94,8 @@ robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectr
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
 roborazzi-accessibility-check = { module = "io.github.takahirom.roborazzi:roborazzi-accessibility-check", version.ref = "roborazzi" }
+accessibility-test-framework = { module = "com.google.android.apps.common.testing.accessibility.framework:accessibility-test-framework", version.ref = "accessibility-test-framework" }
+guava-android = { module = "com.google.guava:guava", version.ref = "guava-android" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 
 ktfmt = { module = "org.jetbrains.kotlinx:ktfmt", version.ref = "ktfmt" }
