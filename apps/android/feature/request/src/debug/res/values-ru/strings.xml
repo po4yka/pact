@@ -245,4 +245,9 @@
     <string name="policy_revoke_phone">Отозвать телефон навсегда</string>
     <string name="device_save_link">Сохранить подписанную связь</string>
     <string name="generation_confirm">Сменить ключ сейчас</string>
+    <string name="remote_hide">Свернуть инструкцию</string>
+    <string name="remote_collapsed">Свёрнуто</string>
+    <string name="remote_expanded">Развёрнуто</string>
+    <string name="remote_reference">Выберите инструкцию. Этот выбор не подтверждает проверку чата.</string>
+    <string name="remote_length">Код слишком длинный. Введите не более 256 символов.</string>
 </resources>

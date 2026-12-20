@@ -2,6 +2,11 @@
 
 package dev.po4yka.pact.feature.request
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -66,7 +71,9 @@ internal fun ScanPacket(
     var scanning by remember(kind) { mutableStateOf(false) }
     var notice by remember { mutableStateOf<Int?>(null) }
     TransferButton(action) { scanning = true }
-    TransferNotice(notice) { notice = null }
+    if (notice == R.string.pairing_camera_denied) {
+        CameraSettingsDialog({ notice = null }) { notice = R.string.qr_failed }
+    } else TransferNotice(notice) { notice = null }
     if (!scanning) return
     val frames = remember(kind) { Channel<String>(Channel.CONFLATED) }
     var progress by remember(kind) { mutableStateOf<QrProgress?>(null) }
@@ -105,6 +112,28 @@ internal fun ScanPacket(
             Text(stringResource(R.string.qr_progress, current.read, current.total))
         Text(stringResource(if (rejected) R.string.qr_ignored else R.string.qr_keep))
     }
+}
+
+@Composable
+internal fun CameraSettingsDialog(close: () -> Unit, failed: () -> Unit) {
+    val context = LocalContext.current
+    AlertDialog(
+        onDismissRequest = close,
+        text = { Text(stringResource(R.string.pairing_camera_denied)) },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.pairing_camera_settings) {
+                val settings = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                try {
+                    context.startActivity(settings)
+                    close()
+                } catch (_: ActivityNotFoundException) {
+                    failed()
+                }
+            }
+        },
+        dismissButton = { TransferButton(R.string.confirm_cancel, close) },
+    )
 }
 
 private suspend fun QrReader.readPacket(

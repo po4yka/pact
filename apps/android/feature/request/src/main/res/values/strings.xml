@@ -130,7 +130,7 @@
     <string name="requests_set_lock">Set a PIN, pattern or password in Android settings. Pact checks again when you return.</string>
     <string name="pairing_close">Close pairing</string>
     <string name="pairing_start_title">Pair with a contact</string>
-    <string name="pairing_start_text">Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes.</string>
+    <string name="pairing_start_text">Meet in person. Each phone shows and scans a QR code. Then compare two codes. Each code has 16 rows of 8 characters.</string>
     <string name="pairing_start_first">Start pairing</string>
     <string name="pairing_show_title">Show this code</string>
     <string name="pairing_show_text">Let the other phone scan this code from your screen. Do not send a photo of it.</string>

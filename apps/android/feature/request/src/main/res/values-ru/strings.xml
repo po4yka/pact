@@ -132,7 +132,7 @@
     <string name="requests_set_lock">Задайте PIN-код, графический ключ или пароль в настройках Android. Pact проверит снова, когда вы вернётесь.</string>
     <string name="pairing_close">Закрыть создание пары</string>
     <string name="pairing_start_title">Создать пару с контактом</string>
-    <string name="pairing_start_text">Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода.</string>
+    <string name="pairing_start_text">Встретьтесь лично. Каждый телефон покажет и отсканирует QR-код. Затем сверьте два кода. В каждом по 16 строк из 8 символов.</string>
     <string name="pairing_start_first">Начать</string>
     <string name="pairing_show_title">Покажите этот код</string>
     <string name="pairing_show_text">Дайте другому телефону отсканировать этот код с вашего экрана. Не отправляйте его фото.</string>

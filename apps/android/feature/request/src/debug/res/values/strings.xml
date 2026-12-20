@@ -245,4 +245,9 @@ Second %3$s · %4$s</string>
     <string name="policy_revoke_phone">Revoke phone permanently</string>
     <string name="device_save_link">Save signed link</string>
     <string name="generation_confirm">Replace key now</string>
+    <string name="remote_hide">Hide chat instructions</string>
+    <string name="remote_collapsed">Collapsed</string>
+    <string name="remote_expanded">Expanded</string>
+    <string name="remote_reference">Choose a guide. This does not confirm that you verified a chat.</string>
+    <string name="remote_length">Code too long. Enter up to 256 characters.</string>
 </resources>
