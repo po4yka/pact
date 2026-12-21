@@ -5,6 +5,7 @@
     import SwiftUI
     import Testing
 
+    @testable import PactCoreFFI
     @testable import PactRequests
 
     @MainActor
@@ -44,11 +45,59 @@
             #expect(RemoteStep("unexpected").incoming == nil)
         }
 
+        @Test func theInputEndsWithItsStep() {
+            let editor = RemoteEditor()
+            editor.show(progress("first"))
+            editor.check.input.replace("pact-check1:abcdef12", own: own, first: true)
+            editor.check.verified = true
+
+            editor.changePlan()
+            #expect(editor.step == .plan)
+            #expect(editor.check.input.text.isEmpty)
+            #expect(!editor.check.verified)
+            #expect(editor.plan.delivery == .signal)
+            #expect(editor.plan.check == .telegram)
+
+            editor.check.input.replace("pact-check1:abcdef12", own: own, first: true)
+            editor.check.verified = true
+            editor.show(progress("introduction"))
+            #expect(editor.step == .introduction)
+            #expect(editor.check.input.text.isEmpty)
+            #expect(!editor.check.verified)
+        }
+
+        @Test func theExchangeResumesOneTimeForOnePresentation() {
+            let editor = RemoteEditor()
+            #expect(editor.start())
+            #expect(!editor.start())
+        }
+
+        private func progress(_ stage: String) -> RemoteProgress {
+            RemoteProgress(
+                stage: stage,
+                delivery: "Signal",
+                verification: "Telegram",
+                witnesses: [],
+                peer: "",
+                packet: Data(),
+                reference: Data(),
+                code: own,
+                method: "",
+                expires: .distantPast
+            )
+        }
+
         @Test(arguments: [SnapshotVariant.light, .russianLight, .russianLargeText])
         func verification(_ variant: SnapshotVariant) {
             assertScreen(
                 List {
-                    RemoteCheck(first: true, own: own, chat: .signal, peer: "") { _ in }
+                    RemoteCheck(
+                        first: true,
+                        own: own,
+                        chat: .signal,
+                        peer: "",
+                        draft: .constant(RemoteCheckDraft())
+                    ) { _ in }
                 },
                 variant,
                 named: "remote-check"
@@ -57,7 +106,11 @@
 
         @Test func channels() {
             assertScreen(
-                List { RemotePlan(delivery: .telegram, check: .signal) { _, _ in } },
+                List {
+                    RemotePlan(
+                        draft: .constant(RemotePlanDraft(delivery: .telegram, check: .signal))
+                    ) { _, _ in }
+                },
                 .russianLight,
                 named: "remote-plan"
             )
