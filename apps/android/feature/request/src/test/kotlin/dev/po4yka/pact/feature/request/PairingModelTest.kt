@@ -242,7 +242,7 @@ internal class PairingModelTest : PairingModelHarness() {
                 scope,
                 authorizeDirectory = {
                     unlocks++
-                    true
+                    unlocks != 3
                 },
             )
         inbox.unlock()
@@ -269,7 +269,8 @@ internal class PairingModelTest : PairingModelHarness() {
         assertEquals(RequestRoute.Inbox, inbox.route.value)
         assertNull(inbox.book.value)
         assertEquals(2, session.locks)
-        assertEquals(2, unlocks)
+        assertEquals(3, unlocks)
+        assertEquals(InboxMessage.Locked, inbox.state.value.message)
         inbox.unlock()
         runCurrent()
         pairing.back()
@@ -277,6 +278,41 @@ internal class PairingModelTest : PairingModelHarness() {
         runCurrent()
         assertTrue(inbox.book.value != null)
         assertEquals(2, session.locks)
+    }
+
+    @Test
+    fun aMismatchStartsAFreshPairingOnlyAfterANewUnlock() = runModelTest {
+        val session = PairingSession("A")
+        var unlocks = 0
+        val inbox =
+            InboxModel(
+                Directory(session),
+                scope,
+                authorizeDirectory = {
+                    unlocks++
+                    true
+                },
+            )
+        inbox.unlock()
+        runCurrent()
+        inbox.startPairing()
+        runCurrent()
+        val old = (inbox.route.value as RequestRoute.Pairing).model
+        exchange(started(Phone(session, old)), started(phone("B")), 1)
+        old.codesDiffer()
+        assertEquals(1, session.locks)
+        assertNull(inbox.book.value)
+        old.startAgain()
+        old.startAgain()
+        runCurrent()
+        val next = (inbox.route.value as RequestRoute.Pairing).model
+        assertNotEquals(old, next)
+        assertEquals(PairingStep.Start, next.state.value.step)
+        assertEquals(2, unlocks)
+        assertNull(inbox.book.value)
+        assertEquals(0, session.paired)
+        assertTrue(session.allReadersClosed)
+        assertTrue(session.allPartsClosed)
     }
 
     @Test
@@ -327,6 +363,31 @@ internal class PairingModelTest : PairingModelHarness() {
         again.done()
         runCurrent()
         assertNull(inbox.book.value?.added)
+    }
+
+    @Test
+    fun aPairingAfterARestartMarksItsContact() = runModelTest {
+        val session = PairingSession("A")
+        val directory = Directory(session)
+        val inbox = InboxModel(directory, scope, authorizeDirectory = { true })
+        inbox.unlock()
+        runCurrent()
+        inbox.startPairing()
+        runCurrent()
+        val old = (inbox.route.value as RequestRoute.Pairing).model
+        session.failOn = "offer"
+        old.start()
+        runCurrent()
+        session.failOn = null
+        old.startAgain()
+        runCurrent()
+        val fresh = (inbox.route.value as RequestRoute.Pairing).model
+        pairBoth(Phone(session, fresh), phone("B"))
+        val third = SavedContact(byteArrayOf(3), "Phone", "C")
+        directory.add(third)
+        fresh.done()
+        runCurrent()
+        assertTrue(inbox.book.value?.added?.marks(third) == true)
     }
 
     @Test

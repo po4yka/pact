@@ -102,6 +102,7 @@ class PairingModel(
     private val exit: () -> Unit,
     private val partIntervalMillis: Long = PART_INTERVAL_MILLIS,
     private val uncertain: () -> Unit = exit,
+    private val restart: () -> Unit = exit,
     private val lockSession: () -> Unit = session::lock,
 ) {
     private val mutableState = MutableStateFlow(PairingState())
@@ -268,7 +269,7 @@ class PairingModel(
     /** A persistent journal needs a new unlock before the next pairing attempt. */
     fun startAgain() {
         if (!scope.isActive || mutableState.value.step !is PairingStep.Stopped) return
-        if (session is PersistentRequests) exit() else mutableState.value = PairingState()
+        if (session is PersistentRequests) restart() else mutableState.value = PairingState()
     }
 
     /**

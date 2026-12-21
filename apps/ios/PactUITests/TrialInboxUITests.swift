@@ -259,12 +259,13 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         in frame: CGRect,
         window: CGRect,
         largeText: Bool,
-        inset: CGFloat = footerInset
+        inset: CGFloat = footerInset,
+        style: UIFont.TextStyle = .body
     ) -> Bool {
         guard !label.isEmpty, window.contains(frame) else { return false }
         let category: UIContentSizeCategory = largeText ? .accessibilityExtraExtraLarge : .large
         let font: UIFont = .preferredFont(
-            forTextStyle: .body,
+            forTextStyle: style,
             compatibleWith: UITraitCollection(preferredContentSizeCategory: category)
         )
         let width: CGFloat = frame.width - 2 * inset
@@ -278,6 +279,9 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         return needed.height <= frame.height + pixelTolerance
     }
 
+}
+
+extension TrialInboxUITests {
     /// The measured exclusion accepts the reported Russian texts at their
     /// reported frames, and rejects a frame that is too short or outside the
     /// window, and a text that is too long for its frame.

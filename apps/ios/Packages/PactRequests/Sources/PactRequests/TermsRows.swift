@@ -10,6 +10,7 @@ import SwiftUI
 /// §4).
 struct TermsSection: View {
     let terms: ApprovalTerms
+    var place: ReadingPlace?
 
     /// The amount as VoiceOver reads it: the text from Rust, with the ISO
     /// 4217 code at its end replaced by the name of the currency in the
@@ -26,10 +27,10 @@ struct TermsSection: View {
         if terms != .contactCheck {
             Section {
                 if case .claimConfirmation(let claim) = terms {
-                    PaymentTermsRows(claim: claim)
+                    PaymentTermsRows(claim: claim, place: place)
                 }
                 #if DEBUG
-                    ActionTermsRows(terms: terms)
+                    ActionTermsRows(terms: terms, place: place)
                 #endif
             } header: {
                 Text(requestsText("Terms"))
@@ -42,6 +43,7 @@ struct TermsSection: View {
 /// Use the same fields and accessible amount in history and during review.
 struct PaymentTermsRows: View {
     let claim: PaymentClaimText
+    var place: ReadingPlace?
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -51,19 +53,25 @@ struct PaymentTermsRows: View {
             style: .amount,
             spokenValue: TermsSection.spokenAmount(claim, locale: locale)
         )
+        .readingRow(.term(0), in: place)
         TermsRow(requestsText("Payee"), value: claim.payeeName, style: .payee)
+            .readingRow(.term(1), in: place)
         TermsRow(requestsText("Account"), value: claim.account, style: .tabularFigures)
+            .readingRow(.term(2), in: place)
         TermsRow(requestsText("Purpose"), value: claim.purpose)
+            .readingRow(.term(3), in: place)
     }
 }
 
 /// The line about two system prompts. It shows only when the core says 2.
 struct PromptCountLine: View {
     let prompts: Int
+    var place: ReadingPlace?
 
     var body: some View {
         if prompts == 2 {
             Text(requestsText("Your device asks you to confirm 2 times."))
+                .readingRow(.prompts, in: place)
         }
     }
 }

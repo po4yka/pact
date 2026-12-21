@@ -24,12 +24,20 @@ internal class InboxFlows(private val session: RequestSession, private val scope
 
     fun pair(
         exit: () -> Unit,
+        restart: () -> Unit,
         uncertain: () -> Unit,
         lockSession: () -> Unit,
     ): RequestRoute.Pairing {
         val flowScope = childScope()
         val flow =
-            PairingModel(session, flowScope, exit, uncertain = uncertain, lockSession = lockSession)
+            PairingModel(
+                session,
+                flowScope,
+                exit,
+                restart = restart,
+                uncertain = uncertain,
+                lockSession = lockSession,
+            )
         pairingScope = flowScope
         pairing = flow
         return RequestRoute.Pairing(flow)

@@ -96,7 +96,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     /// True for a "Text clipped" report on a text of `measuredClippedTexts`
     /// that its frame holds in full. The audit gives the frame of the lines,
     /// which is only as wide as the longest line, so the check measures the
-    /// label at the width of the text column with the body font of the text
+    /// label at the width of the text column with the font of the text
     /// size of `configuration`. Each other report stays a failure.
     @MainActor
     static func isMeasuredClippedReport(
@@ -104,14 +104,20 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         app: XCUIApplication,
         configuration: FlowConfiguration
     ) -> Bool {
-        guard issue.auditType == .textClipped, let element = issue.element,
-            measuredClippedTexts.contains(element.identifier)
-        else { return false }
+        guard issue.auditType == .textClipped, let element = issue.element else { return false }
+        let hint = element.identifier == "pairing.compare.hint"
+        let measuredRussian =
+            configuration.russian && !configuration.largeText
+            && (hint || element.identifier == "pairing.camera.unsupported")
+        guard measuredClippedTexts.contains(element.identifier) || measuredRussian else {
+            return false
+        }
         return holdsInColumn(
             element.label,
             in: element.frame,
             window: app.windows.firstMatch.frame,
-            largeText: configuration.largeText
+            largeText: configuration.largeText,
+            style: hint ? .subheadline : .body
         )
     }
 
@@ -121,7 +127,8 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         _ label: String,
         in frame: CGRect,
         window: CGRect,
-        largeText: Bool
+        largeText: Bool,
+        style: UIFont.TextStyle = .body
     ) -> Bool {
         let column = CGRect(
             x: window.minX + columnInset,
@@ -135,7 +142,8 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             in: column,
             window: window,
             largeText: largeText,
-            inset: 0
+            inset: 0,
+            style: style
         )
     }
 
@@ -214,7 +222,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
                 try audit(app, "compare-\(exchange)", configuration, still: "pairing.title")
                 tap(app, "pairing.compare.match")
             }
-            try audit(app, "confirm", configuration, still: "pairing.confirm.action")
+            try audit(app, "confirm", configuration, still: "pairing.confirm.message")
             XCTAssertTrue(
                 element(app, "pairing.confirm.message").label.contains("Test iPhone"),
                 configuration.name
@@ -374,5 +382,75 @@ extension TrialPairingUITests {
             XCTAssertFalse(field.exists, configuration.name)
             app.terminate()
         }
+    }
+}
+
+extension TrialPairingUITests {
+    @MainActor
+    func testUnsupportedScannerExplainsWhyAndKeepsTheWayBack() throws {
+        let configuration = FlowConfiguration(name: "ru", russian: true)
+        let app = launch("pairingUnsupported", configuration)
+        tap(app, "inbox.pair")
+        tap(app, "pairing.start")
+        tap(app, "pairing.show.scan")
+        try audit(app, "unsupported", configuration, still: "pairing.camera.unavailable")
+        XCTAssertFalse(element(app, "pairing.camera.settings").exists)
+        XCTAssertFalse(element(app, "pairing.progress").exists)
+        tap(app, "pairing.scan.showCode")
+        XCTAssertTrue(element(app, "pairing.show.scan").waitForExistence(timeout: Self.timeout))
+        app.terminate()
+    }
+}
+
+extension TrialPairingUITests {
+    func testRussianPairingLabelsNeedBothLinesOnThe17Pro() {
+        let window = CGRect(x: 0, y: 0, width: 402, height: 874)
+        func check(_ text: String, style: UIFont.TextStyle, height: CGFloat) {
+            let frame = CGRect(x: 36, y: 174, width: 330, height: height)
+            XCTAssertTrue(
+                Self.holdsInColumn(text, in: frame, window: window, largeText: false, style: style)
+            )
+            XCTAssertFalse(
+                Self.holdsInColumn(
+                    text,
+                    in: frame.insetBy(dx: 0, dy: 5),
+                    window: window,
+                    largeText: false,
+                    style: style
+                )
+            )
+        }
+        check(
+            "Коснитесь строки, чтобы не потерять место. Отметка не подтверждает совпадение.",
+            style: .subheadline,
+            height: 38
+        )
+        check("Это устройство не поддерживает сканирование кодов.", style: .body, height: 42.33)
+    }
+
+    @MainActor
+    func testAddContactAtMaximumTextSize() throws {
+        let app = launch(
+            FlowConfiguration(name: "max"),
+            extra: [
+                "-PactUITestTrial", "pairing",
+                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
+            ]
+        )
+        tap(app, "inbox.pair")
+        tap(app, "pairing.start")
+        for _ in 1...2 {
+            tap(app, "pairing.show.scan")
+            tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
+            tap(app, "pairing.compare.match")
+        }
+        let message = element(app, "pairing.confirm.message")
+        XCTAssertTrue(message.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(message.label.contains("Test iPhone"))
+        waitUntilStill(message)
+        capture(app, name: "pairing-confirm-max")
+        tap(app, "pairing.confirm.action")
+        XCTAssertTrue(element(app, "pairing.waiting.done").waitForExistence(timeout: Self.timeout))
+        app.terminate()
     }
 }

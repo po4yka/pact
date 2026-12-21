@@ -32,6 +32,7 @@
         case pairingNoCamera
         /// The saved directory with a journal in memory, and an in-process peer to pair with.
         case savedPairing
+        case pairingUnsupported
 
         static let argument = "-PactUITestTrial"
 
@@ -46,7 +47,7 @@
         /// The holder of the scenario.
         func holder() -> TrialSessionHolder {
             let scenario = self
-            if [.pairing, .pairingNoCamera, .savedPairing].contains(self) {
+            if [.pairing, .pairingNoCamera, .pairingUnsupported, .savedPairing].contains(self) {
                 return pairingHolder(denied: self == .pairingNoCamera)
             }
             return TrialSessionHolder(
@@ -93,7 +94,9 @@
                 },
                 deviceSecure: { true },
                 scanner: PairingScanner { request in
-                    if let peer = current.peer {
+                    if self == .pairingUnsupported {
+                        PairingCamera(request: request)
+                    } else if let peer = current.peer {
                         UITestPairingScanner(request: request, peer: peer, denied: denied)
                     }
                 }
@@ -118,7 +121,8 @@
                     let capsule = try await peer.requestContactCheck()
                     UIPasteboard.general.string = CapsuleText.encode(capsule)
                     await model.refresh()
-                case .paired, .noPasscode, .noContact, .pairing, .pairingNoCamera, .savedPairing:
+                case .paired, .noPasscode, .noContact, .pairing, .pairingNoCamera,
+                    .pairingUnsupported, .savedPairing:
                     await model.refresh()
                 }
             } catch {
