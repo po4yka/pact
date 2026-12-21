@@ -351,7 +351,9 @@ private struct DirectoryScreen: View {
             #endif
         }
     }
+}
 
+extension DirectoryScreen {
     private func lostDevice(_ snapshot: JournalSnapshot) -> some View {
         Section {
             if let data = snapshot.revocation {
@@ -405,38 +407,3 @@ private struct DirectoryScreen: View {
         }
     }
 #endif
-
-extension JournalRecord.Status {
-    func title(for intent: ApprovalIntent) -> LocalizedStringResource? {
-        self == .revoked && intent == .contactCheck ? nil : intent.title
-    }
-
-    func text(for intent: ApprovalIntent) -> LocalizedStringResource {
-        switch self {
-        case .pending: requestsText("Waiting for an answer")
-        case .reviewing: requestsText("Needs review")
-        case .approved: requestsText("Approved")
-        case .declined: requestsText("Declined")
-        case .cancelled: requestsText("Cancelled")
-        case .expired: requestsText("Expired")
-        case .revoked:
-            intent == .contactCheck
-                ? requestsText("Device revoked")
-                : requestsText("Request cancelled because the contact’s device was revoked.")
-        case .invalid: requestsText("Invalid reply")
-        }
-    }
-}
-
-struct RemoteVerificationLabel: View {
-    let method: String?
-    var verifiedAt: Date?
-
-    var body: some View {
-        if let method {
-            Text(requestsText("Remote · Contact checks only"))
-            Text(verbatim: method)
-            if let verifiedAt { Text(verifiedAt, format: .dateTime) }
-        }
-    }
-}
