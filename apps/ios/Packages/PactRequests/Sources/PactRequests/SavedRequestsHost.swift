@@ -2,6 +2,7 @@
 
 import Foundation
 import PactCoreFFI
+import PactDesign
 public import SwiftUI
 
 /// The directory, with the selected inbox in the Requests tab.
@@ -47,6 +48,7 @@ public struct SavedRequestsHost: View {
         ) {
             if let pairing = model.pairing {
                 PairingFlowView(model: pairing, scanner: scanner, onOpenSettings: openSettings)
+                    .privacyCover()
             }
         }
     }

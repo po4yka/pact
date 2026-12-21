@@ -70,6 +70,7 @@ struct PairingFlowView: View {
                     adding = false
                 }
             }
+            .privacyCover()
         }
     }
 
@@ -125,6 +126,10 @@ struct PairingFlowView: View {
                     )
                 )
             } actions: {
+                if let deviceName = model.deviceName {
+                    PairingCard { DeviceNameField(draft: deviceName) }
+                        .disabled(model.busy)
+                }
                 primary(requestsText("Start pairing"), identifier: "pairing.start") {
                     Task { await model.start() }
                 }

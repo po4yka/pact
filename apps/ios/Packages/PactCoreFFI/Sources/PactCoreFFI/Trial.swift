@@ -74,7 +74,7 @@
 
     /// Candidate of ADR-038. The device name of the pairing offer.
     public enum TrialDeviceName {
-        /// The name when the system gives none that the core accepts.
+        /// The name when the user gives none.
         public static let fallback = "iPhone"
 
         /// The normal form of `raw` that the core accepts in an offer: one

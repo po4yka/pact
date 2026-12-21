@@ -33,8 +33,8 @@
         }
 
         @Test func twoSessionsPairThroughTheQrTransport() async throws {
-            let offerA = try await first.offer()
-            let offerB = try await second.offer()
+            let offerA = try await first.offer(deviceName: nil)
+            let offerB = try await second.offer(deviceName: "Anna’s phone")
             let codeA = try await first.compare(
                 peer: transfer(offerB, .offer, from: second, to: first)
             )
@@ -43,7 +43,7 @@
             )
             #expect(codeA.groups == codeB.groups)
             #expect(codeA.position == 1 && codeA.total == 2)
-            #expect(codeA.deviceName == "Phone B")
+            #expect(codeA.deviceName == "Anna’s phone")
             #expect(codeB.deviceName == "Phone A")
 
             let introA = try await first.introduce()
@@ -64,7 +64,7 @@
         }
 
         @Test func aWrongOfferIsRejectedAndEndsTheEngine() async throws {
-            _ = try await first.offer()
+            _ = try await first.offer(deviceName: nil)
             await #expect(throws: PairingFailure.rejected) {
                 _ = try await first.compare(peer: Data("not an offer".utf8))
             }
@@ -72,7 +72,7 @@
         }
 
         @Test func aReaderOfTheOfferIgnoresAnIntroductionPart() async throws {
-            let offer = try await first.offer()
+            let offer = try await first.offer(deviceName: nil)
             let parts = try first.qrParts(.introduction, bytes: offer)
             let reader = try second.qrReader(.offer)
             #expect(try reader.receive(parts.next()) == nil)

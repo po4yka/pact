@@ -34,6 +34,7 @@
                     if model.busy || reading { ProgressView() }
                 }
                 .id(step)
+                .scrollsToRefusedDeviceName(model.deviceName)
                 .navigationTitle(Text(step.title))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -149,6 +150,9 @@
         }
 
         @ViewBuilder private var entry: some View {
+            if model.snapshot?.hasIdentity == false {
+                Section { DeviceNameField(draft: model.deviceName) }
+            }
             if model.invitation != nil {
                 received
             } else {
@@ -304,6 +308,7 @@
 
     extension RemotePanel {
         private func pick(_ command: RemoteCommand) {
+            if command == .open, !model.acceptsDeviceName() { return }
             if let data = model.invitation {
                 Task { await run(command, data) }
             } else {
@@ -319,6 +324,7 @@
                 error = requestsText("This is your file. Wait for the other file.")
                 return
             }
+            if [.create, .open].contains(command), !model.acceptsDeviceName() { return }
             let action = PortableAction.remote(command, data, method, witness)
             let reason = String(
                 localized: command == .endorse

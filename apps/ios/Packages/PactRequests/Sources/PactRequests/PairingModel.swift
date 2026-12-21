@@ -68,6 +68,10 @@ public final class PairingModel {
     /// True while a call of the core runs.
     public private(set) var busy = false
 
+    /// The name of this device while the user can change it: before the first offer.
+    private(set) var deviceName: DeviceNameDraft?
+
+    @ObservationIgnored private var offeredName: String?
     @ObservationIgnored private let session: any PairingSession
     @ObservationIgnored private let exit: () -> Void
     @ObservationIgnored private let interval: Duration
@@ -84,13 +88,31 @@ public final class PairingModel {
 
     /// Creates the flow. `exit` ends it and returns to the inbox. `sleep`
     /// waits between two QR parts; a test can replace it.
-    public init(
+    public convenience init(
         session: any PairingSession,
         partInterval: Duration = PairingModel.partInterval,
         sleep: @escaping @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) },
         exit: @escaping () -> Void
     ) {
+        self.init(
+            session: session,
+            deviceName: nil,
+            partInterval: partInterval,
+            sleep: sleep,
+            exit: exit
+        )
+    }
+
+    /// Creates the flow with the name of this device, which the user can change on the start step.
+    init(
+        session: any PairingSession,
+        deviceName: DeviceNameDraft?,
+        partInterval: Duration = PairingModel.partInterval,
+        sleep: @escaping @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) },
+        exit: @escaping () -> Void
+    ) {
         self.session = session
+        self.deviceName = deviceName
         self.interval = partInterval
         self.sleep = sleep
         self.exit = exit
@@ -99,7 +121,11 @@ public final class PairingModel {
     /// Starts the first exchange: makes the offer of this phone and shows
     /// its code.
     public func start() async {
-        guard step == .start else { return }
+        guard step == .start, !busy else { return }
+        if let deviceName {
+            guard let name = deviceName.submit() else { return }
+            offeredName = name
+        }
         await exclusive { await self.begin(1) }
     }
 
@@ -250,14 +276,18 @@ public final class PairingModel {
 
     private func begin(_ exchange: Int) async {
         do throws(PairingFailure) {
-            var bytes = try await exchange == 1 ? session.offer() : session.introduce()
+            var bytes =
+                try await exchange == 1
+                ? session.offer(deviceName: offeredName) : session.introduce()
             defer { bytes.resetBytes(in: 0..<bytes.count) }
             guard !disposed else { return }
+            deviceName = nil
             let next = try session.qrParts(Self.message(exchange), bytes: bytes)
             release()
             parts = next
             show(exchange, scanned: false)
         } catch {
+            if error == .outcomeUnknown { deviceName = nil }
             stop(.failure)
         }
     }

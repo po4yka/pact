@@ -82,7 +82,11 @@
             self.peer = peer
         }
 
-        func offer() async throws(PairingFailure) -> Data { try await base.offer() }
+        func normalizedDeviceName(_ raw: String) -> String? { base.normalizedDeviceName(raw) }
+
+        func offer(deviceName: String?) async throws(PairingFailure) -> Data {
+            try await base.offer(deviceName: deviceName)
+        }
 
         func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
             try await base.compare(peer: peer)

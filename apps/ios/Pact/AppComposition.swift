@@ -98,8 +98,6 @@ struct AppComposition {
             return TrialSessionHolder(open: {
                 let requests = TrialRequestSession(
                     signer: DeviceTrialSigner(),
-                    deviceName: TrialDeviceName.normalized(UIDevice.current.name)
-                        ?? TrialDeviceName.fallback,
                     persistent: true
                 )
                 return TrialSession(

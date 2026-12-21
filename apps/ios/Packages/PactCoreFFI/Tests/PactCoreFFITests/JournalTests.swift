@@ -62,6 +62,23 @@
             return try #require(list.contacts.first?.id)
         }
 
+        /// The first offer saves the name in the card of the device. The journal keeps the card, so
+        /// a later offer after a restart has the first name.
+        @Test func theFirstDeviceNameStaysAfterARestart() async throws {
+            let a = try await open(true)
+            _ = try await a.perform(.pair)
+            let first = try await a.offer(deviceName: "Anna’s iPhone")
+            a.lock()
+            let reopened = try await open(true)
+            let state = try await reopened.perform(.pair)
+            #expect(state.hasIdentity)
+            #expect(try await reopened.offer(deviceName: "Other name") == first)
+            let b = try await open(false)
+            _ = try await b.perform(.pair)
+            _ = try await b.offer(deviceName: "B")
+            #expect(try await b.compare(peer: first).deviceName == "Anna’s iPhone")
+        }
+
         @Test func localAliasDoesNotReplaceTheNameOrChangeThePeer() async throws {
             let a = try await open(true)
             let b = try await open(false)
