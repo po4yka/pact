@@ -68,6 +68,20 @@
             #expect(model.takeArrival() == nil)
         }
 
+        /// The device name and fingerprint each fit on one line. The label that
+        /// identifies the device name as self-reported needs a second line.
+        @Test func theDeviceLabelWrapsInACompactRow() {
+            let identity = DeviceIdentity(name: "Test", fingerprint: "0000")
+                .lineLimit(1)
+                .environment(\.locale, Locale(identifier: "en"))
+                .environment(\.dynamicTypeSize, .accessibility4)
+            let host = UIHostingController(rootView: identity)
+            let compact = host.sizeThatFits(in: CGSize(width: 340, height: 1_000))
+            let wide = host.sizeThatFits(in: CGSize(width: 900, height: 1_000))
+            #expect(compact.height > wide.height)
+            #expect(compact.width <= 340)
+        }
+
         /// The highlight is a gray without a tone (DESIGN.md §2.1), and the text of the row keeps
         /// the contrast ratio 7:1 on it.
         @Test(arguments: [UIUserInterfaceStyle.light, .dark])
