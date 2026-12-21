@@ -88,7 +88,9 @@ run_tests() {
     fi
     rm -rf "$bundle" || return 1
     if [[ "$scheme" != Pact ]]; then
-        test_part "$scheme test-without-building" "${runs[0]}" "$bundle" || rc=1
+        rm -rf "$results/Snapshots" || return 1
+        TEST_RUNNER_SNAPSHOT_ARTIFACTS="$results/Snapshots" \
+            test_part "$scheme test-without-building" "${runs[0]}" "$bundle" || rc=1
     else
         if [[ -n "${GITHUB_ACTIONS:-}" ]]; then
             warm_up "${runs[0]}"
