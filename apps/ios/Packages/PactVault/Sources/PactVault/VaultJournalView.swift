@@ -157,6 +157,7 @@ private struct JournalUsage: View {
     let model: VaultModel
     let status: VaultStatus
     let capacity: VaultCapacity
+    @Environment(\.locale) private var locale
     @State private var cleaning = false
     @Environment(\.scenePhase) private var phase
 
@@ -200,9 +201,10 @@ private struct JournalUsage: View {
     private func count(_ label: LocalizedStringResource, _ used: UInt32, _ limit: UInt32? = nil)
         -> some View
     {
-        let maximum = limit.map { " / " + $0.formatted() } ?? ""
+        let format = IntegerFormatStyle<UInt32>.number.locale(locale)
+        let maximum = limit.map { " / " + $0.formatted(format) } ?? ""
         return LabeledContent {
-            Text(verbatim: used.formatted() + maximum).monospacedDigit()
+            Text(verbatim: used.formatted(format) + maximum).monospacedDigit()
         } label: {
             Text(label)
         }

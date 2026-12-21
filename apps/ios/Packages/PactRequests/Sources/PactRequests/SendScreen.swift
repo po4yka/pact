@@ -99,23 +99,24 @@ struct SendScreen: View {
 
     private var sendText: some View {
         Section {
-            Text(
-                requestsText(
-                    "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
+            VStack(alignment: .leading, spacing: 16) {
+                Text(
+                    requestsText(
+                        "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
+                    )
                 )
-            )
-            Button {
-                send(.text)
-            } label: {
-                Text(requestsText("Send as text"))
-                    .font(.title3.bold())
-                    .frame(maxWidth: .infinity)
+                Button {
+                    send(.text)
+                } label: {
+                    Text(requestsText("Send as text"))
+                        .font(.title3.bold())
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .accessibilityIdentifier("send.action")
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
-            .accessibilityIdentifier("send.action")
         }
     }
 

@@ -361,47 +361,16 @@ struct AnswerCommittedView: View {
     }
 
     var body: some View {
-        Group {
-            if let onSendAnswer {
-                sendPage(onSendAnswer)
-            } else {
-                donePage
-            }
-        }
-        .navigationTitle(Text(requestsText("Answer signed")))
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden()
-    }
-
-    /// The page with "Send the answer" first and "Done" second. It has the
-    /// layout of ``DecisionFailureView``: the buttons of a list row reported
-    /// partial Dynamic Type in the accessibility audit. The status has the
-    /// leading and trailing edges of an inset-grouped card.
-    private func sendPage(_ onSendAnswer: @escaping () -> Void) -> some View {
         ScrollView {
             VStack(spacing: 24) {
                 RequesterIdentity(review: review)
                 StatusView(status)
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("flow.committed")
-                VStack(spacing: 12) {
-                    Button(action: onSendAnswer) {
-                        Text(requestsText("Send the answer"))
-                            .font(.title3.bold())
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .accessibilityIdentifier("flow.committed.send")
-                    Button(action: onDone) {
-                        Text(requestsText("Done"))
-                            .font(.title3.bold())
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(Color(uiColor: .label))
-                    .controlSize(.large)
-                    .accessibilityIdentifier("flow.committed.done")
+                if let onSendAnswer {
+                    sendActions(onSendAnswer)
+                } else {
+                    doneButton.buttonStyle(.borderedProminent)
                 }
             }
             .multilineTextAlignment(.center)
@@ -411,31 +380,34 @@ struct AnswerCommittedView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle(Text(requestsText("Answer signed")))
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden()
     }
 
-    /// The page with "Done" only.
-    private var donePage: some View {
-        List {
-            Section {
-                RequesterIdentity(review: review)
+    private func sendActions(_ onSendAnswer: @escaping () -> Void) -> some View {
+        VStack(spacing: 12) {
+            Button(action: onSendAnswer) {
+                Text(requestsText("Send the answer"))
+                    .font(.title3.bold())
+                    .frame(maxWidth: .infinity)
             }
-            Section {
-                StatusView(status)
-                    .statusRow()
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("flow.committed")
-            Section {
-                Button(action: onDone) {
-                    Text(requestsText("Done"))
-                        .font(.title3.bold())
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
-            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .accessibilityIdentifier("flow.committed.send")
+            doneButton
+                .buttonStyle(.bordered)
+                .tint(Color(uiColor: .label))
         }
+    }
+
+    private var doneButton: some View {
+        Button(action: onDone) {
+            Text(requestsText("Done"))
+                .font(.title3.bold())
+                .frame(maxWidth: .infinity)
+        }
+        .controlSize(.large)
+        .accessibilityIdentifier("flow.committed.done")
     }
 }
