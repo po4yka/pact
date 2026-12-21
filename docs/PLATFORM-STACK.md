@@ -360,7 +360,6 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
 | Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls. Declared: file timestamp (the Rust standard library and SQLite), system boot time, and disk space (SQLite). Open: a symbol check of the iOS static library against the list of Apple |
 | CloudKit push | The record schema and security roles, the deletion of triggers, the rotation of notification tags, the rate limits, the quotas, and device tests of delivery ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Infrastructure") |
-| Third-party keyboards on iOS | Whether the application rejects all third-party keyboards with `application(_:shouldAllowExtensionPointIdentifier:)`. A rejection stops a third-party keyboard from getting the keys that the user types. It also removes a keyboard that a user needs for a language or for accessibility ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 | Edit menu and inline predictions on iOS | Whether a sensitive text field removes items of the system edit menu, for example Share and Translate, and turns off inline predictions. SwiftUI has no modifier for this, so it needs a UIKit text field and a change of the UIKit rule of [§4.4](#44-ui-and-design) ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 
 ## 7. Sources
