@@ -1,0 +1,137 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import Foundation
+    import Synchronization
+
+    @testable import PactCoreFFI
+    @testable import PactRequests
+
+    nonisolated func savedContact(_ id: UInt8, _ name: String = "Peer iPhone") -> SavedContact {
+        SavedContact(id: Data([id]), name: name, fingerprint: "0000 000\(id)")
+    }
+
+    /// A journal in memory. The pairing calls go to `pairing`, which has a script. The first offer
+    /// makes the card of this device, and `pair()` adds `next`.
+    nonisolated final class FakeJournalSession: JournalSession {
+        struct State {
+            var contacts: [SavedContact] = []
+            var hasIdentity = false
+            var next = savedContact(1)
+            /// The device name of each call that can make the first card.
+            var names: [String?] = []
+            /// The next portable calls fail.
+            var fails = false
+        }
+
+        let state: Mutex<State>
+        let pairing = FakePairingSession()
+
+        init(contacts: [SavedContact] = [], hasIdentity: Bool = false) {
+            state = Mutex(State(contacts: contacts, hasIdentity: hasIdentity))
+        }
+
+        var names: [String?] { state.withLock { $0.names } }
+
+        func unlock(reason: String) async throws {}
+
+        func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot {
+            state.withLock {
+                JournalSnapshot(
+                    contacts: $0.contacts,
+                    hasIdentity: $0.hasIdentity,
+                    records: [],
+                    selected: nil,
+                    pausedRelationship: nil,
+                    recoveryTasks: [],
+                    revocation: nil,
+                    revocationPreview: nil
+                )
+            }
+        }
+
+        func portable(
+            _ action: PortableAction,
+            deviceName: String?,
+            reason: String
+        ) async throws -> PortableResult {
+            if state.withLock({ $0.fails }) { throw ApprovalError.internalFailure }
+            switch action {
+            case .circle: return .circle([])
+            case .trustHistory: return .trustHistory([])
+            case .restore, .remote:
+                state.withLock {
+                    $0.names.append(deviceName)
+                    $0.hasIdentity = true
+                }
+                return .pendingCount(0)
+            default: return .pendingCount(0)
+            }
+        }
+
+        func normalizedDeviceName(_ raw: String) -> String? { pairing.normalizedDeviceName(raw) }
+
+        func offer(deviceName: String?) async throws(PairingFailure) -> Data {
+            let offer = try await pairing.offer(deviceName: deviceName)
+            state.withLock {
+                $0.names.append(deviceName)
+                $0.hasIdentity = true
+            }
+            return offer
+        }
+
+        func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
+            try await pairing.compare(peer: peer)
+        }
+
+        func introduce() async throws(PairingFailure) -> Data { try await pairing.introduce() }
+
+        func inspect(introduction: Data) async throws(PairingFailure) -> PairingCode {
+            try await pairing.inspect(introduction: introduction)
+        }
+
+        func pair() async throws(PairingFailure) {
+            try await pairing.pair()
+            state.withLock { $0.contacts.append($0.next) }
+        }
+
+        func qrParts(_ message: PairingMessage, bytes: Data) throws(PairingFailure) -> any QrParts {
+            try pairing.qrParts(message, bytes: bytes)
+        }
+
+        func qrReader(_ message: PairingMessage) throws(PairingFailure) -> any QrReader {
+            try pairing.qrReader(message)
+        }
+
+        func lock() { pairing.lock() }
+        func hasContact() async -> Bool { false }
+        func request() async throws(RequestFailure) -> Data { throw RequestFailure() }
+        func review(capsule: Data) async throws(RequestFailure) -> ApprovalReview {
+            throw RequestFailure()
+        }
+        func accept(reply: Data) async throws(RequestFailure) -> ApprovalOutcome {
+            throw RequestFailure()
+        }
+        func decide(
+            _ review: ApprovalReview,
+            decision: ApprovalDecision,
+            reason: @Sendable (AuthorizationStep) -> String,
+            progress: @Sendable (AuthorizationStep) async -> Void
+        ) async throws(ApprovalError) -> Data { throw .unavailable }
+        func preview(_ draft: PaymentDraft) async throws(RequestFailure) -> PaymentClaimText {
+            throw RequestFailure()
+        }
+        func requestDeferred(_ payment: PaymentDraft?) async throws(RequestFailure) -> Data {
+            throw RequestFailure()
+        }
+        func requestPayment(_ draft: PaymentDraft) async throws(RequestFailure) -> Data {
+            throw RequestFailure()
+        }
+        func previewAction(_ draft: ActionDraft) async throws(RequestFailure) -> ApprovalTerms {
+            throw RequestFailure()
+        }
+        func requestAction(_ terms: ApprovalTerms) async throws(RequestFailure) -> Data {
+            throw RequestFailure()
+        }
+    }
+#endif

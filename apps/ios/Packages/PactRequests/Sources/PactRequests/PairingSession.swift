@@ -83,8 +83,11 @@ public protocol QrReader: AnyObject, Sendable {
 /// The pairing calls of the session behind the inbox (ADR-038). The core
 /// takes each protocol decision; the pairing flow only orders the steps.
 public protocol PairingSession: AnyObject, Sendable {
-    /// The first pairing message of this device.
-    func offer() async throws(PairingFailure) -> Data
+    /// The normal form of a device name, or `nil` when the core does not accept the name.
+    func normalizedDeviceName(_ raw: String) -> String?
+    /// The first pairing message of this device. The first offer of a device saves `deviceName` in
+    /// its card. A later offer has the saved name. `nil` is the name that the session has.
+    func offer(deviceName: String?) async throws(PairingFailure) -> Data
     /// Reads the offer of the peer and gives the first code.
     func compare(peer: Data) async throws(PairingFailure) -> PairingCode
     /// The second pairing message of this device.

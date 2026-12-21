@@ -32,7 +32,7 @@
         static let authorizationPrompts = 2
 
         let signer: any TrialDecisionSigner
-        /// The device name in the pairing offer of this device.
+        /// The device name in the first offer of this device when the user gives none.
         let deviceName: String
         let persistent: Bool
         let authorization = Mutex<JournalUnlock?>(nil)
@@ -221,13 +221,15 @@
     /// the engine of the session. Each failure of a call ends the engine,
     /// because the core closes the exchange.
     nonisolated extension TrialRequestSession: PairingSession {
-        func offer() async throws(PairingFailure) -> Data {
+        func normalizedDeviceName(_ raw: String) -> String? { TrialDeviceName.normalized(raw) }
+
+        func offer(deviceName chosen: String?) async throws(PairingFailure) -> Data {
             if persistent, engine.withLock({ $0 == nil }) {
                 do { try await unlock(reason: ApprovalPromptReason.openJournal) } catch {
                     throw .failure
                 }
             }
-            let name = deviceName
+            let name = chosen ?? deviceName
             return try await pairing { engine throws(TrialFailure) in
                 try await engine.offer(deviceName: name)
             }

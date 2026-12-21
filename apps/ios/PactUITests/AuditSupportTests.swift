@@ -79,6 +79,24 @@ nonisolated final class AuditSupportTests: XCTestCase {
         )
     }
 
+    /// The band of the scroll edge effect below the navigation bar is 16 pt high. A pale text
+    /// that starts 15 pt below the bar is in the band, and the exclusion applies. A pale text
+    /// that starts 17 pt below the bar is not in the band, and it fails the audit.
+    @MainActor
+    func testTheBandBelowTheBarExcludesOnlyAnElementInIt() throws {
+        let app = launch("band")
+        let inBand = app.staticTexts["probe.inBand"]
+        let belowBand = app.staticTexts["probe.belowBand"]
+        XCTAssertTrue(inBand.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(belowBand.waitForExistence(timeout: Self.timeout))
+        let edge = app.navigationBars.firstMatch.frame.maxY
+        XCTAssertEqual(inBand.frame.minY - edge, 15, accuracy: 0.5)
+        XCTAssertEqual(belowBand.frame.minY - edge, 17, accuracy: 0.5)
+        let found = try probeIssues(app)
+        XCTAssertEqual(found["probe.inBand"], AuditExclusion.belowBar.rawValue)
+        XCTAssertEqual(found["probe.belowBand"], "none")
+    }
+
     /// The full helper, not only its exclusion rule, fails on the pale
     /// elements of the list probe.
     @MainActor

@@ -80,6 +80,7 @@ nonisolated final class FakeQrReader: QrReader {
 nonisolated final class FakePairingSession: PairingSession {
     struct State {
         var calls: [String] = []
+        var names: [String?] = []
         var locks = 0
         var readers: [FakeQrReader] = []
         var compareResult: Result<PairingCode, PairingFailure> = .success(
@@ -102,14 +103,22 @@ nonisolated final class FakePairingSession: PairingSession {
     }
 
     var calls: [String] { state.withLock { $0.calls } }
+    var names: [String?] { state.withLock { $0.names } }
     var locks: Int { state.withLock { $0.locks } }
 
     private func record(_ call: String) {
         state.withLock { $0.calls.append(call) }
     }
 
-    func offer() async throws(PairingFailure) -> Data {
+    /// A stand-in for the rule of the core: white space only.
+    func normalizedDeviceName(_ raw: String) -> String? {
+        let name = raw.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return name.isEmpty ? nil : name
+    }
+
+    func offer(deviceName: String?) async throws(PairingFailure) -> Data {
         record("offer")
+        state.withLock { $0.names.append(deviceName) }
         if gated {
             for await _ in gate.stream { break }
         }

@@ -18,7 +18,9 @@ public protocol JournalSession: PairingSession, PaymentSession {
         /// Signs the action that the user reviewed.
         func requestAction(_ terms: ApprovalTerms) async throws(RequestFailure) -> Data
         /// Runs a device or archive operation while the journal is open.
-        func portable(_ action: PortableAction, reason: String) async throws -> PortableResult
+        /// `deviceName` is for an action that makes the first card of this device.
+        func portable(_ action: PortableAction, deviceName: String?, reason: String) async throws
+            -> PortableResult
     #endif
     /// Serializes a typed command with the other operations of this session.
     func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot
@@ -33,6 +35,8 @@ public final class SavedInbox {
     private(set) var inbox: InboxModel?
     private(set) var pairing: PairingModel?
     private(set) var busy = false
+    /// The name of this device until its first card exists.
+    private(set) var deviceName: DeviceNameDraft
     private(set) var checkHistoryAfterUnlock = false
 
     private(set) var historyRef: Data?
@@ -61,7 +65,7 @@ public final class SavedInbox {
             } catch {
                 guard inbox === model else { return nil }
                 if case .family = draft, error.reason == nil { return nil }
-                lock()
+                close()
                 failure = (error.reason ?? .unavailable).journalMessage
                 return nil
             }
@@ -72,25 +76,34 @@ public final class SavedInbox {
             guard snapshot != nil else { return nil }
             let start = generation
             do {
-                let result = try await session.portable(action, reason: "")
+                let result = try await session.portable(
+                    action,
+                    deviceName: nil,
+                    reason: ""
+                )
                 return start == generation ? result : nil
             } catch {
                 guard start == generation else { return nil }
-                lock()
+                close()
                 failure = (error as? ApprovalError ?? .internalFailure).journalMessage
                 return nil
             }
         }
 
         func portable(_ action: PortableAction, reason: String = "") async -> PortableResult? {
-            guard snapshot != nil, canSwitch else { return nil }
+            guard let current = snapshot, canSwitch else { return nil }
+            let name = current.hasIdentity ? nil : try? deviceName.checked.get()
             let start = generation
             busy = true
             defer { if generation == start { busy = false } }
             inbox?.retire()
             inbox = nil
             do {
-                let result = try await session.portable(action, reason: reason)
+                let result = try await session.portable(
+                    action,
+                    deviceName: name,
+                    reason: reason
+                )
                 guard generation == start else { return nil }
                 switch action {
                 case .changeTrust, .accept, .admit, .applyTrust, .rotateDevice, .restore,
@@ -112,7 +125,7 @@ public final class SavedInbox {
                 return result
             } catch {
                 guard generation == start else { return nil }
-                lock()
+                close()
                 failure = action.failureMessage(for: error)
                 return nil
             }
@@ -122,10 +135,18 @@ public final class SavedInbox {
     /// Creates a locked directory.
     public init(session: any JournalSession) {
         self.session = session
+        deviceName = DeviceNameDraft(normalize: session.normalizedDeviceName)
     }
 
     /// Stops prompts and removes every visible value from memory.
     public func lock() {
+        close()
+        deviceName = DeviceNameDraft(normalize: session.normalizedDeviceName)
+    }
+
+    /// Locks after a failed operation. The typed name of this device stays for the next attempt,
+    /// because the first card keeps its name for good.
+    private func close() {
         generation += 1
         historyRef = nil
         checkHistoryAfterUnlock = false
@@ -146,6 +167,13 @@ public final class SavedInbox {
         failure = nil
         invalidEvent = false
         busy = false
+    }
+
+    /// False when an action would make the first card of this device with a name that the core does
+    /// not accept. The field of the name then takes the focus.
+    func acceptsDeviceName() -> Bool {
+        guard let snapshot else { return false }
+        return snapshot.hasIdentity || deviceName.submit() != nil
     }
 
     var canSwitch: Bool {
@@ -193,7 +221,7 @@ public final class SavedInbox {
             guard start == generation else { return }
             let retryHistory = checkHistoryAfterUnlock
             let retryRef = historyRef
-            lock()
+            close()
             historyRef = retryRef
             checkHistoryAfterUnlock = retryHistory
             failure = (error as? ApprovalError ?? .internalFailure).journalMessage
@@ -239,7 +267,8 @@ public final class SavedInbox {
             model.restore(selection, records: next.records)
             inbox = model
         } else if case .pair = action {
-            pairing = PairingModel(session: session) { [weak self] in
+            let name = next.hasIdentity ? nil : deviceName
+            pairing = PairingModel(session: session, deviceName: name) { [weak self] in
                 self?.finishPairing()
             }
         }
@@ -274,7 +303,7 @@ public final class SavedInbox {
             return next.revocationPreview
         } catch {
             guard start == generation else { return nil }
-            lock()
+            close()
             failure = requestsText(
                 "Pact could not verify the signed revocation for a saved device."
             )

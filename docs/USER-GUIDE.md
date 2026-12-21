@@ -34,7 +34,7 @@ If you open an invitation without a screen lock, set the lock and open the invit
 ## Pair two phones in person
 
 1. Meet the other person. On both phones, open **Contacts**. Select **Open saved contacts and requests** on iPhone or **Open saved contacts** on Android. Authenticate.
-2. Select **Pair with a contact** and start pairing. Allow camera access. Take turns showing your code and scanning the other phone. Keep the camera on the changing code until the scan finishes. Only scan the screen of the phone in front of you.
+2. Select **Pair with a contact**. Before the first pairing on iPhone, enter the name that your contacts will see. You cannot change it later. Start pairing. Allow camera access. Take turns showing your code and scanning the other phone. Keep the camera on the changing code until the scan finishes. Only scan the screen of the phone in front of you.
 3. Compare every character of every numbered row on both phones. Tap a row to mark your place, as in practice. A mark does not check the row. If any character differs, select **The codes are different** and stop.
 4. If all rows match, select **The codes match**. Repeat the exchange and comparison for the second code. Check the device and select **Add contact** on both phones.
 

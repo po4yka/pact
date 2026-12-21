@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
+import PactDesign
 public import SwiftUI
 
 /// What the send screen sends.
@@ -69,6 +70,7 @@ public struct RequestsHost: View {
         .fullScreenCover(isPresented: pairing) {
             if let flow = model.pairing, let scanner {
                 PairingFlowView(model: flow, scanner: scanner, onOpenSettings: onOpenSettings)
+                    .privacyCover()
             }
         }
     }

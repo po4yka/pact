@@ -306,6 +306,8 @@ Use equal tones for the two halves during transfer and while an operation runs. 
 
 For multipart QR input, count unique accepted parts for the current code only. Show an indeterminate indicator if the total is unknown. A complete scan does not establish trust.
 
+On iOS, the user enters the name of the phone on the first step of the first pairing. The field starts with `iPhone`. Remote pairing and the restore of an archive show the same field until the device has a name. The error is a text below the field, and it states what to change. After the first offer the name is fixed, and the field does not show. Android uses the name from the system settings.
+
 The pairing screen shows the QR code, or the animated series of QR codes, and one sentence of instruction. It tells the user to scan the code directly from the screen of the contact, not from a photo or a forwarded image ([ARCHITECTURE.md §6.1](ARCHITECTURE.md#61-primary-path-verification-in-person)). Before the confirmation, each user sees whom they add and with which permissions, and confirms this. This confirmation is the decision of pairing (step 8 of §6.1). The screen shows success only after Rust stores the trusted link. While one party waits for the last confirmation, the screen says "Waiting for completion", not "Paired" ([ARCHITECTURE.md §6.2](ARCHITECTURE.md#62-transcript-binding)).
 
 ### 5.5. Sending a capsule
