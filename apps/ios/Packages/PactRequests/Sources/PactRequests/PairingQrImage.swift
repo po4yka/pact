@@ -137,29 +137,58 @@ struct PairingQrImage: View {
     @Environment(\.displayScale) private var displayScale
 
     var body: some View {
-        GeometryReader { proxy in
-            if let image {
-                let side = Self.side(
-                    available: min(proxy.size.width, proxy.size.height),
-                    pixels: image.width,
-                    displayScale: displayScale
-                )
-                Image(decorative: image, scale: displayScale)
-                    .interpolation(.none)
-                    .resizable()
-                    .frame(width: side, height: side)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+        Color.clear
+            .aspectRatio(1, contentMode: .fit)
+            .frame(maxWidth: 360)
+            .frame(maxWidth: .infinity)
+            .overlay {
+                GeometryReader { proxy in
+                    if let image {
+                        let area = Self.area(in: proxy)
+                        let side = Self.side(
+                            available: min(area.width, area.height),
+                            pixels: image.width,
+                            displayScale: displayScale
+                        )
+                        Image(decorative: image, scale: displayScale)
+                            .interpolation(.none)
+                            .resizable()
+                            .frame(width: side, height: side)
+                            .position(x: area.midX, y: area.midY)
+                    }
+                }
             }
+            .accessibilityHidden(true)
+            .task(id: part) {
+                guard let matrix = await QrMatrix.render(part), let made = matrix.image(),
+                    !Task.isCancelled
+                else { return }
+                image = made
+            }
+    }
+
+    private static func area(in proxy: GeometryProxy) -> CGRect {
+        let bounds = CGRect(origin: .zero, size: proxy.size)
+        if #available(iOS 27.1, *),
+            let fold = proxy.reservedRegions(kind: .division).first
+        {
+            return pane(in: bounds, avoiding: fold.frame)
         }
-        .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: 360)
-        .accessibilityHidden(true)
-        .task(id: part) {
-            guard let matrix = await QrMatrix.render(part), let made = matrix.image(),
-                !Task.isCancelled
-            else { return }
-            image = made
+        return bounds
+    }
+
+    /// Keep the quiet zone on one side of an active division. A hinge can
+    /// be a line of zero width, so a rectangle intersection is not enough.
+    static func pane(in bounds: CGRect, avoiding fold: CGRect) -> CGRect {
+        let vertical = fold.height > fold.width
+        let start = vertical ? fold.minX - bounds.minX : fold.minY - bounds.minY
+        let end = vertical ? bounds.maxX - fold.maxX : bounds.maxY - fold.maxY
+        guard start > 0, end > 0 else { return bounds }
+        let edge: CGRectEdge = vertical ? .minXEdge : .minYEdge
+        if start >= end {
+            return bounds.divided(atDistance: start, from: edge).slice
         }
+        return bounds.divided(atDistance: end, from: vertical ? .maxXEdge : .maxYEdge).slice
     }
 
     /// The largest side in points that is a whole number of device pixels

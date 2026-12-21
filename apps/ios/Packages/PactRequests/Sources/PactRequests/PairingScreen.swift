@@ -11,6 +11,8 @@ public struct PairingScanRequest {
     public let onText: (String) -> Void
     /// Tells the flow whether the camera is not allowed.
     public let onCameraDenied: (Bool) -> Void
+    /// Hide scan instructions while the scanner shows its recovery steps.
+    public var onScannerUnavailable: ((Bool) -> Void)? = nil
 }
 
 /// The camera of the scan step. The application gives it, because the

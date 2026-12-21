@@ -132,7 +132,9 @@ class PairingScreenTest {
     fun theScanStepShowsThePartsRead() {
         show(PairingState(PairingStep.Scan(1), progress = QrProgress(5, 17, false)))
         compose.onNodeWithText("Scan the code on the other phone").assertIsDisplayed()
-        compose.onNodeWithTag(SCANNER_TAG).assertIsDisplayed()
+        val preview = compose.onNodeWithTag(SCANNER_TAG).assertIsDisplayed().fetchSemanticsNode()
+        val screen = compose.onRoot().fetchSemanticsNode()
+        assertEquals(screen.boundsInRoot.center.x, preview.boundsInRoot.center.x, 1f)
         compose.onNodeWithText("Keep the camera on the code.").assertIsDisplayed()
         compose.onNodeWithText("Code parts read: 5 of 17").assertIsDisplayed()
         shot("pairing_scan")

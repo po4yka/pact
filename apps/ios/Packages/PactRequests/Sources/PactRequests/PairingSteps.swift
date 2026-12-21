@@ -15,6 +15,8 @@ struct PairingScanStep: View {
     let onOpenSettings: () -> Void
     let titleFocused: AccessibilityFocusState<Bool>.Binding
 
+    @State private var scannerUnavailable = false
+
     var body: some View {
         if model.cameraDenied {
             PairingPage {
@@ -49,25 +51,27 @@ struct PairingScanStep: View {
                 scanner.make(request)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .accessibilityIdentifier("pairing.camera")
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
-                        title
-                        scanText
-                        Text(requestsText("Keep the camera on the code."))
-                        ScanProgress(
-                            accepted: Set(0..<(model.progress?.read ?? 0)),
-                            total: model.progress?.total
-                        )
-                        .accessibilityIdentifier("pairing.progress")
+                if !scannerUnavailable {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 12) {
+                            title
+                            scanText
+                            Text(requestsText("Keep the camera on the code."))
+                            ScanProgress(
+                                accepted: Set(0..<(model.progress?.read ?? 0)),
+                                total: model.progress?.total
+                            )
+                            .accessibilityIdentifier("pairing.progress")
+                        }
+                        .font(.body)
+                        .foregroundStyle(Color(uiColor: .label))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding()
                     }
-                    .font(.body)
-                    .foregroundStyle(Color(uiColor: .label))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
+                    .frame(maxHeight: 280)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .background(Color(uiColor: .systemBackground))
                 }
-                .frame(maxHeight: 280)
-                .fixedSize(horizontal: false, vertical: true)
-                .background(Color(uiColor: .systemBackground))
             }
         }
     }
@@ -78,7 +82,8 @@ struct PairingScanStep: View {
         PairingScanRequest(
             message: exchange == 1 ? .offer : .introduction,
             onText: { text in Task { await model.scanned(text) } },
-            onCameraDenied: { model.setCameraDenied($0) }
+            onCameraDenied: { model.setCameraDenied($0) },
+            onScannerUnavailable: { scannerUnavailable = $0 }
         )
     }
 
@@ -113,14 +118,17 @@ struct PairingCompareStep: View {
     let titleFocused: AccessibilityFocusState<Bool>.Binding
 
     @State private var marks: Set<Int> = []
+    @State private var place = ReadingPlace()
 
     var body: some View {
         PairingPage {
             comparisonInstructions
+                .readingRow(.start, in: place)
             PairingCard {
                 ForEach(Array(code.groups.enumerated()), id: \.offset) { index, group in
                     if index > 0 { Divider() }
                     row(index + 1, group: group)
+                        .readingRow(.code(index + 1), in: place)
                 }
             }
             Text(requestsText("Rows marked: \(marks.count) of \(code.groups.count)"))
@@ -139,6 +147,7 @@ struct PairingCompareStep: View {
             }
             .disabled(model.busy)
         }
+        .modifier(place)
         .navigationTitle(Text(requestsText("Code \(code.position) of \(code.total)")))
         .id(code.position)
     }
@@ -161,6 +170,7 @@ struct PairingCompareStep: View {
             Text(requestsText("Tap a row to mark your place. A mark does not verify the row."))
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("pairing.compare.hint")
             SplitDisc(stage: code.position)
                 .frame(width: 96, height: 96)
                 .frame(maxWidth: .infinity)

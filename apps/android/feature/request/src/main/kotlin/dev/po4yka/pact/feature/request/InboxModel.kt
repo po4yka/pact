@@ -13,6 +13,8 @@ import dev.po4yka.pact.core.ffi.SavedContact
 import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -182,19 +184,27 @@ class InboxModel(
     fun startPairing() {
         if (mutableRoute.value != RequestRoute.Inbox || busy) return
         if (persistent == null) openPairing()
-        else if (book.value != null)
-            launchExclusive {
-                persistent.beginPairing()
-                mutableBook.value = null
-                contents.clear()
-                openPairing()
-            }
+        else if (book.value != null) launchExclusive { beginPairing(persistent) }
+    }
+
+    private suspend fun beginPairing(engine: PersistentRequests) {
+        engine.beginPairing()
+        currentCoroutineContext().ensureActive()
+        mutableBook.value = null
+        contents.clear()
+        openPairing()
+    }
+
+    private fun restartPairing() {
+        finishPairing()
+        directory.unlock(authorizeDirectory, ::beginPairing)
     }
 
     private fun openPairing() {
         dismissMessage()
         if (mutableState.value.hasContact || mutableRoute.value != RequestRoute.Inbox) return
-        mutableRoute.value = flows.pair(::finishPairing, ::storageFailed, ::lockSession)
+        mutableRoute.value =
+            flows.pair(::finishPairing, ::restartPairing, ::storageFailed, ::lockSession)
     }
 
     /** Opens the send screen for the capsule of [kind], if the model keeps one. */

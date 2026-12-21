@@ -14,6 +14,15 @@ import Testing
 /// file with its own QR image and scanner. The live camera is not in the
 /// test: the simulator has none.
 struct PairingQrImageTests {
+    @MainActor @Test func aDivisionKeepsTheWholeCodeOnOnePanel() {
+        let bounds = CGRect(x: 0, y: 0, width: 900, height: 360)
+        let vertical = CGRect(x: 450, y: 0, width: 0, height: 360)
+        let horizontal = CGRect(x: 0, y: 108, width: 900, height: 12)
+        #expect(PairingQrImage.pane(in: bounds, avoiding: vertical).maxX == 450)
+        #expect(PairingQrImage.pane(in: bounds, avoiding: horizontal).minY == 120)
+        #expect(PairingQrImage.pane(in: bounds, avoiding: .zero) == bounds)
+    }
+
     private struct Vectors: Decodable {
         let kind: String
         let parts: [String]

@@ -69,6 +69,7 @@ extension ApprovalIntent {
 
     struct ActionTermsRows: View {
         let terms: ApprovalTerms
+        var place: ReadingPlace?
 
         var body: some View {
             switch terms {
@@ -79,30 +80,38 @@ extension ApprovalIntent {
                         : requestsText("The requester will hand over the keys.")
                 )
                 .font(.headline)
+                .readingRow(.term(0), in: place)
                 TermsRow(action.kind.subjectLabel, value: action.subject)
+                    .readingRow(.term(1), in: place)
                 TermsRow(requestsText("Place"), value: action.place)
+                    .readingRow(.term(2), in: place)
                 TermsRow(
                     requestsText("Date and time (UTC)"),
                     value: action.atUTC,
                     style: .tabularFigures
                 )
+                .readingRow(.term(3), in: place)
             case .device(_, let target):
                 Text(terms.intent.title).font(.headline)
+                    .readingRow(.term(0), in: place)
                 TermsRow(
                     requestsText("Device fingerprint"),
                     value: target.deviceID,
                     style: .tabularFigures
                 )
+                .readingRow(.term(1), in: place)
                 TermsRow(
                     requestsText("Key bundle fingerprint"),
                     value: target.bundleHash,
                     style: .tabularFigures
                 )
+                .readingRow(.term(2), in: place)
                 Text(
                     requestsText(
                         "Check both fingerprints against an independent source. Your answer records your decision. It does not change trust."
                     )
                 )
+                .readingRow(.term(3), in: place)
             case .contactCheck, .claimConfirmation: EmptyView()
             }
         }

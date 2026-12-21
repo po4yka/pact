@@ -29,6 +29,8 @@ struct InboxScreen: View {
     #endif
     @State private var confirmingEnd = false
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     private var label: String {
         model.selectedContact?.name ?? String(localized: requestsText("Paired device"))
     }
@@ -53,15 +55,7 @@ struct InboxScreen: View {
                     actions
                 #endif
             } else if directory == nil {
-                Section {
-                } footer: {
-                    Text(
-                        requestsText("Pair with a contact in person to send and receive requests.")
-                    )
-                    .font(.body)
-                    .foregroundStyle(Color(uiColor: .label))
-                    .accessibilityIdentifier("inbox.noContact")
-                }
+                if !textSize.isAccessibilitySize { pairingHint }
                 if canPair, model.canPair {
                     Section {
                         PairingButton(
@@ -69,8 +63,12 @@ struct InboxScreen: View {
                             prominent: true,
                             identifier: "inbox.pair"
                         ) { model.startPairing() }
+                        .buttonBorderShape(
+                            textSize.isAccessibilitySize ? .roundedRectangle : .automatic
+                        )
                     }
                 }
+                if textSize.isAccessibilitySize { pairingHint }
             }
         }
         .safeAreaInset(edge: .bottom) { endSessionButton }
@@ -330,6 +328,18 @@ struct InboxScreen: View {
 }
 
 extension InboxScreen {
+    private var pairingHint: some View {
+        Section {
+        } footer: {
+            Text(
+                requestsText("Pair with a contact in person to send and receive requests.")
+            )
+            .font(.body)
+            .foregroundStyle(Color(uiColor: .label))
+            .accessibilityIdentifier("inbox.noContact")
+        }
+    }
+
     #if DEBUG
         private var paused: Bool {
             guard let contact = model.selectedContact, let directory else { return false }
