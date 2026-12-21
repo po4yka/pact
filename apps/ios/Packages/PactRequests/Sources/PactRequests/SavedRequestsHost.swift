@@ -155,21 +155,13 @@ private struct DirectoryScreen: View {
             guard !Task.isCancelled else { return }
             await model.refreshDirectory()
         }
-        .confirmationDialog(
-            Text(requestsText("Revoke this device here?")),
-            isPresented: Binding(get: { revoking != nil }, set: { if !$0 { revoking = nil } }),
-            presenting: revoking
-        ) { contact in
-            Button(requestsText("Revoke device"), role: .destructive) {
-                Task { await model.update(.revoke(contact.id)) }
+        .sheet(item: $revoking) { contact in
+            if model.snapshot != nil {
+                RevokeContactSheet(contact: contact) {
+                    guard model.canSwitch else { return }
+                    Task { await model.update(.revoke(contact.id)) }
+                }
             }
-        } message: { contact in
-            Text(verbatim: contact.fingerprint)
-            Text(
-                requestsText(
-                    "Pact will reject new requests and replies from \(contact.name) on this phone."
-                )
-            )
         }
         .confirmationDialog(
             Text(requestsText("Create a signed revocation for this device?")),
