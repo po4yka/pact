@@ -5096,19 +5096,19 @@
         }
       }
     },
-    "Pact will reject new requests and replies from %@ on this phone." : {
+    "Pact will reject new requests and replies from the device below on this phone." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact will reject new requests and replies from %@ on this phone."
+            "value" : "Pact will reject new requests and replies from the device below on this phone."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На этом телефоне Pact будет отклонять новые запросы и ответы от устройства «%@»."
+            "value" : "На этом телефоне Pact будет отклонять новые запросы и ответы от указанного ниже устройства."
           }
         }
       }
