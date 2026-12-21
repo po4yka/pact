@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 public import Foundation
+import Observation
 public import PactCoreFFI
 import PactDesign
 public import SwiftUI
@@ -19,7 +20,7 @@ public protocol PaymentSession: RequestSession {
 
 /// A local preview for builds where signing requests is unavailable.
 public struct LocalPaymentPreview: View {
-    @State private var presented = false
+    @State private var editor: PaymentEditor?
 
     /// Creates the local action without an exchange.
     public init() {}
@@ -27,7 +28,7 @@ public struct LocalPaymentPreview: View {
     /// Shows the same input fields and terms as the signed request.
     public var body: some View {
         Button {
-            presented = true
+            editor = PaymentEditor()
         } label: {
             Label {
                 Text(requestsText("Preview a payment request"))
@@ -37,7 +38,9 @@ public struct LocalPaymentPreview: View {
         }
         .labelStyle(.iconOnly)
         .accessibilityIdentifier("requests.preview")
-        .sheet(isPresented: $presented) { PaymentForm() }
+        .sheet(item: $editor) { editor in
+            PaymentForm(editor: editor) { if self.editor === editor { self.editor = nil } }
+        }
     }
 }
 
@@ -51,38 +54,55 @@ struct ReviewedPayment {
     }
 }
 
+/// The state of one payment form. The presenting view owns it: the system builds the content of a
+/// sheet again when the user opens an iPhone Duo, and that drops the `@State` of the form.
+/// The state ends with the presentation, and ``clear()`` removes the input at background entry.
+@Observable
+final class PaymentEditor: Identifiable {
+    var draft = PaymentDraft()
+    var preview: ReviewedPayment?
+    var deferred = false
+    var checking = false
+    var checkingPreview = false
+    var invalid = false
+    var invalidField: PaymentField?
+
+    func clear() {
+        draft = PaymentDraft()
+        preview = nil
+        deferred = false
+        checkingPreview = false
+        invalid = false
+        invalidField = nil
+    }
+}
+
 struct PaymentForm: View {
+    @Bindable var editor: PaymentEditor
     var model: InboxModel?
     var contact: String?
     var session: (any PaymentSession)?
-    @State private var draft = PaymentDraft()
-    @State private var preview: ReviewedPayment?
-    #if DEBUG
-        @State private var deferred = false
-    #endif
-    @State private var checking = false
-    @State private var checkingPreview = false
+    /// Ends the presentation. The dismiss action of the environment does not work after the system
+    /// built the sheet again, because a signature that continues belongs to the earlier view.
+    let close: () -> Void
     @Environment(\.scenePhase) private var scenePhase
-    @State private var invalid = false
-    @State private var invalidField: PaymentField?
     @FocusState private var focusedField: PaymentField?
     @AccessibilityFocusState private var errorFocused: PaymentField?
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             ScrollViewReader { scroll in
                 Form {
                     recipient
-                    if let preview, preview.input == draft {
+                    if let preview = editor.preview, preview.input == editor.draft {
                         reviewedTerms(preview)
                     } else {
                         fields
                     }
                 }
-                .disabled(checking)
-                .task(id: invalidField) {
-                    guard let field = invalidField else { return }
+                .disabled(editor.checking)
+                .task(id: editor.invalidField) {
+                    guard let field = editor.invalidField else { return }
                     scroll.scrollTo(field, anchor: .center)
                     await Task.yield()
                     guard !Task.isCancelled, scenePhase == .active else { return }
@@ -94,30 +114,28 @@ struct PaymentForm: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(requestsText("Cancel")) { dismiss() }.disabled(checking)
+                    Button(requestsText("Cancel")) { close() }.disabled(editor.checking)
                 }
             }
         }
-        .interactiveDismissDisabled(checking)
+        .interactiveDismissDisabled(editor.checking)
         .privacyCover()
-        .onChange(of: draft) { _, _ in
-            preview = nil
-            invalidField = nil
-            invalid = false
+        .onChange(of: editor.draft) { _, _ in
+            editor.preview = nil
+            editor.invalidField = nil
+            editor.invalid = false
         }
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .background {
-                draft = PaymentDraft()
-                preview = nil
-                checkingPreview = false
-                dismiss()
+                editor.clear()
+                close()
             }
         }
-        .task(id: checkingPreview) {
-            guard checkingPreview else { return }
-            let input = draft
+        .task(id: editor.checkingPreview) {
+            guard editor.checkingPreview else { return }
+            let input = editor.draft
             let field = try? await input.invalidField()
-            guard !Task.isCancelled, checkingPreview else { return }
+            guard !Task.isCancelled, editor.checkingPreview else { return }
             let result: PaymentClaimText?
             if field != nil {
                 result = nil
@@ -126,14 +144,14 @@ struct PaymentForm: View {
             } else {
                 result = try? await input.localPreview()
             }
-            guard !Task.isCancelled, checkingPreview else { return }
-            if draft == input {
-                preview = result.map { ReviewedPayment(input: input, terms: $0) }
-                invalidField = field
-                invalid = result == nil && field == nil
+            guard !Task.isCancelled, editor.checkingPreview else { return }
+            if editor.draft == input {
+                editor.preview = result.map { ReviewedPayment(input: input, terms: $0) }
+                editor.invalidField = field
+                editor.invalid = result == nil && field == nil
             }
-            checkingPreview = false
-            checking = false
+            editor.checkingPreview = false
+            editor.checking = false
         }
     }
 
@@ -145,38 +163,38 @@ struct PaymentForm: View {
                     if model.selectedContact != nil {
                         Toggle(
                             requestsText("Allow 24 hours to reply"),
-                            isOn: $deferred
+                            isOn: $editor.deferred
                         )
                         .accessibilityIdentifier("payment.deferred")
-                        if deferred { Text(replyWindowWarning) }
+                        if editor.deferred { Text(replyWindowWarning) }
                     }
                 #endif
                 PromptCountLine(prompts: 2)
                 Button(requestsText("Sign the request")) {
-                    guard let reviewed = preview.reviewedInput(for: draft) else {
+                    guard let reviewed = preview.reviewedInput(for: editor.draft) else {
                         return
                     }
                     sign(reviewed, model: model, session: session)
                 }
             }
-            Button(requestsText("Edit terms")) { self.preview = nil }
+            Button(requestsText("Edit terms")) { editor.preview = nil }
         }
     }
 
     private func sign(_ reviewed: PaymentDraft, model: InboxModel, session: any PaymentSession) {
-        checking = true
+        editor.checking = true
         #if DEBUG
-            if deferred {
+            if editor.deferred {
                 Task {
                     await model.sendDeferred(reviewed)
-                    dismiss()
+                    close()
                 }
                 return
             }
         #endif
         Task {
             await model.sendPayment(reviewed, with: session)
-            dismiss()
+            close()
         }
     }
 
@@ -199,15 +217,15 @@ struct PaymentForm: View {
 
     private var fields: some View {
         Section {
-            field(.amount, requestsText("Amount"), text: $draft.amount)
+            field(.amount, requestsText("Amount"), text: $editor.draft.amount)
                 .keyboardType(.decimalPad)
-            field(.currency, requestsText("Currency code"), text: $draft.currency)
+            field(.currency, requestsText("Currency code"), text: $editor.draft.currency)
                 .textInputAutocapitalization(.characters)
-            field(.beneficiary, requestsText("Payee"), text: $draft.beneficiary)
-            field(.account, requestsText("Account"), text: $draft.account)
+            field(.beneficiary, requestsText("Payee"), text: $editor.draft.beneficiary)
+            field(.account, requestsText("Account"), text: $editor.draft.account)
                 .textInputAutocapitalization(.never)
-            field(.purpose, requestsText("Purpose"), text: $draft.purpose, axis: .vertical)
-            if invalid {
+            field(.purpose, requestsText("Purpose"), text: $editor.draft.purpose, axis: .vertical)
+            if editor.invalid {
                 Text(
                     requestsText(
                         "Pact could not check the payment details. Try again."
@@ -215,10 +233,10 @@ struct PaymentForm: View {
                 )
             }
             Button(requestsText("Review request")) {
-                checking = true
-                invalid = false
-                invalidField = nil
-                checkingPreview = true
+                editor.checking = true
+                editor.invalid = false
+                editor.invalidField = nil
+                editor.checkingPreview = true
             }
         }
     }
@@ -239,7 +257,7 @@ struct PaymentForm: View {
             Text(title)
         }
         .id(field)
-        if invalidField == field {
+        if editor.invalidField == field {
             Text(field.correction)
                 .accessibilityFocused($errorFocused, equals: field)
                 .accessibilityIdentifier("payment.error.\(field)")
