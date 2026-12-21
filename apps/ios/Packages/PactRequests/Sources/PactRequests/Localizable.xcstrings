@@ -2925,19 +2925,19 @@
         }
       }
     },
-    "Confirm that I asked for %@" : {
+    "Confirm that I asked for" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirm that I asked for %@"
+            "value" : "Confirm that I asked for"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подтвердить мой запрос на %1$@"
+            "value" : "Подтвердить мой запрос на"
           }
         }
       }
@@ -3991,6 +3991,23 @@
         }
       }
     },
+    "Meet in person to pair your phones." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet in person to pair your phones."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для этого нужно встретиться лично."
+          }
+        }
+      }
+    },
     "No requests." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4093,19 +4110,36 @@
         }
       }
     },
-    "Send again" : {
+    "Send request again" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Send again"
+            "value" : "Send request again"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отправить снова"
+            "value" : "Снова отправить запрос"
+          }
+        }
+      }
+    },
+    "Send reply again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send reply again"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снова отправить ответ"
           }
         }
       }
@@ -10140,7 +10174,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ответ подписан. Передайте его отправителю."
+            "value" : "Ответ подписан. Отправьте его."
           }
         }
       }
@@ -10191,7 +10225,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подтверждение просьбы"
+            "value" : "Подтверждение"
           }
         }
       }
@@ -10230,19 +10264,19 @@
         }
       }
     },
-    "I confirm I requested %@" : {
+    "I confirm I requested" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I confirm I requested %@"
+            "value" : "I confirm I requested"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подтверждаю просьбу на %@"
+            "value" : "Подтверждаю просьбу на"
           }
         }
       }

@@ -141,7 +141,7 @@ class MainActivity : ComponentActivity() {
             LocalRequests(dispatcher, previewEpoch, recording, onTask)
         }
         fun area(directory: Boolean): RequestArea? =
-            requestArea(secure, session, local) { active, onTask ->
+            requestArea(secure, session, local, directory) { active, onTask ->
                 val haptics by vault.hapticsEnabled.collectAsState()
                 val shared = incoming
                 RequestsHost(
@@ -297,12 +297,13 @@ internal fun requestArea(
     secure: Boolean,
     session: TrialSession?,
     local: RequestArea,
+    directory: Boolean,
     unlocked: @Composable (TrialSession, (Boolean) -> Unit) -> Unit,
 ): RequestArea? =
     when {
         !TRIAL_AVAILABLE -> local
         !secure -> { _ ->
-            SetLockRequests()
+            SetLockRequests(directory = directory)
         }
         session == null -> null
         else -> { onTask ->

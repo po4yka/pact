@@ -2,8 +2,10 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -17,6 +19,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -61,8 +67,12 @@ internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel:
             )
         },
         text = {
+            val scroll = rememberScrollState()
             Column(
-                Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
+                Modifier.termsScrollIndicator(scroll, MaterialTheme.colorScheme.outline)
+                    .verticalScroll(scroll)
+                    .padding(end = 8.dp)
+                    .sensitiveData(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 ConfirmationTerms(model)
@@ -89,9 +99,35 @@ internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel:
     )
 }
 
+/** Keep the scroll position visible while the decision buttons stay fixed. */
+private fun Modifier.termsScrollIndicator(scroll: ScrollState, color: Color): Modifier =
+    drawWithContent {
+        drawContent()
+        val range = scroll.maxValue
+        if (range <= 0 || range == Int.MAX_VALUE || size.height <= 0f) return@drawWithContent
+        val length =
+            (size.height * size.height / (size.height + range))
+                .coerceAtLeast(20.dp.toPx())
+                .coerceAtMost(size.height)
+        val top = (size.height - length) * scroll.value / range
+        val width = 3.dp.toPx()
+        val x = size.width - width / 2
+        drawLine(
+            color,
+            Offset(x, top + width / 2),
+            Offset(x, top + length - width / 2),
+            strokeWidth = width,
+            cap = StrokeCap.Round,
+        )
+    }
+
 @Composable
 private fun ConfirmationTerms(model: ReviewModel) {
     val request = model.request
+    val claim = request.terms as? RequestTerms.ClaimConfirmation
+    if (claim != null) {
+        DialogTerm(stringResource(R.string.terms_payee), claim.payeeName)
+    }
     RequestIdentity(model)
     when (val terms = request.terms) {
         is Consent -> {
@@ -121,7 +157,6 @@ private fun ConfirmationTerms(model: ReviewModel) {
                 amount = true,
                 spokenValue = spokenAmount(terms.amount, terms.currencyCode, currentLocale()),
             )
-            DialogTerm(stringResource(R.string.terms_payee), terms.payeeName)
             DialogTerm(stringResource(R.string.terms_account), terms.account)
             DialogTerm(stringResource(R.string.terms_purpose), terms.purpose)
         }

@@ -19,7 +19,8 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
     @MainActor
     func testTheTermsGrowWithTheTextSize() throws {
         let labels = [
-            "Amount", "Payee", "Account", "Purpose", "Nino Beridze", "GE29 NB00 0000 0101 9049 17",
+            "Terms", "Amount", "Payee", "Account", "Purpose", "Nino Beridze",
+            "GE29 NB00 0000 0101 9049 17",
         ]
         let identifiers = Self.measuredDynamicTypeReports.subtracting(["terms.title"]).sorted()
         var heights: [String: CGFloat] = [:]

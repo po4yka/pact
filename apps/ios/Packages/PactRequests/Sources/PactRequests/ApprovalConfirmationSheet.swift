@@ -87,8 +87,8 @@ struct ApprovalConfirmationContent: View {
     }
 
     private var confirmationLabel: LocalizedStringResource {
-        if case .claimConfirmation(let claim) = review.terms {
-            return requestsText("I confirm I requested \(claim.amount)")
+        if case .claimConfirmation = review.terms {
+            return requestsText("I confirm I requested")
         }
         return review.approveLabel
     }
@@ -123,12 +123,10 @@ struct ApprovalConfirmationContent: View {
                 Section {
                     VStack(spacing: 12) {
                         Button(action: onApprove) {
-                            Text(confirmationLabel)
-                                .font(.title3.bold())
-                                .multilineTextAlignment(.center)
-                                .frame(maxWidth: .infinity)
+                            DecisionLabel(title: confirmationLabel, terms: review.terms)
                         }
                         .buttonStyle(.borderedProminent)
+                        .buttonBorderShape(.roundedRectangle(radius: 16))
                         .disabled(isProtected)
                         .accessibilityIdentifier("confirm.approve")
                     }

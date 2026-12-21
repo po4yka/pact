@@ -34,7 +34,9 @@ struct TermsSection: View {
                 #endif
             } header: {
                 Text(requestsText("Terms"))
+                    .font(.headline)
                     .foregroundStyle(Color(uiColor: .label))
+                    .accessibilityIdentifier("terms.title")
             }
         }
     }
