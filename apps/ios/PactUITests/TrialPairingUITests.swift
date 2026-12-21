@@ -243,44 +243,6 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertEqual(element(app, "pairing.close").label, "Close pairing")
     }
 
-    /// The user changes the name of this phone before the first offer. A blank
-    /// name shows its error next to the field and makes no offer. The keyboard
-    /// moves the page, so the audit starts from the top again. After the first
-    /// offer the name is fixed, so "Start again" shows no field.
-    @MainActor
-    func testTheNameOfThisPhoneIsCheckedBeforeTheOffer() throws {
-        for configuration in Self.configurations {
-            let app = launch("pairing", configuration)
-            tap(app, "inbox.pair")
-            let field = app.textFields["deviceName.field"].firstMatch
-            XCTAssertTrue(field.waitForExistence(timeout: Self.timeout))
-            XCTAssertEqual(field.value as? String, "iPhone", configuration.name)
-            let error = element(app, "deviceName.error")
-            XCTAssertFalse(error.exists, configuration.name)
-            scrollTo(field, in: app)
-            field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "\n")
-            XCTAssertTrue(error.waitForExistence(timeout: Self.timeout), configuration.name)
-            XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout))
-            app.swipeDown()
-            try audit(app, "name-blank", configuration, still: "deviceName.error")
-            tap(app, "pairing.start")
-            XCTAssertTrue(error.exists, configuration.name)
-            XCTAssertFalse(element(app, "pairing.show.scan").exists, configuration.name)
-
-            field.typeText("Anna\n")
-            XCTAssertTrue(error.waitForNonExistence(timeout: Self.timeout), configuration.name)
-            tap(app, "pairing.start")
-            tap(app, "pairing.show.scan")
-            tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
-            tap(app, "pairing.compare.mismatch")
-            tap(app, "pairing.stopped.again")
-            XCTAssertTrue(element(app, "pairing.start").waitForExistence(timeout: Self.timeout))
-            XCTAssertFalse(field.exists, configuration.name)
-            app.terminate()
-        }
-    }
-
     /// "The codes are different" ends the pairing calmly: the stop screen,
     /// and "Start again" opens the first step.
     @MainActor
@@ -372,5 +334,45 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             previous = frame
         }
         XCTFail("\(element.identifier) does not stop moving")
+    }
+}
+
+extension TrialPairingUITests {
+    /// The user changes the name of this phone before the first offer. A blank
+    /// name shows its error next to the field and makes no offer. The keyboard
+    /// moves the page, so the audit starts from the top again. After the first
+    /// offer the name is fixed, so "Start again" shows no field.
+    @MainActor
+    func testTheNameOfThisPhoneIsCheckedBeforeTheOffer() throws {
+        for configuration in Self.configurations {
+            let app = launch("pairing", configuration)
+            tap(app, "inbox.pair")
+            let field = app.textFields["deviceName.field"].firstMatch
+            XCTAssertTrue(field.waitForExistence(timeout: Self.timeout))
+            XCTAssertEqual(field.value as? String, "iPhone", configuration.name)
+            let error = element(app, "deviceName.error")
+            XCTAssertFalse(error.exists, configuration.name)
+            scrollTo(field, in: app)
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "\n")
+            XCTAssertTrue(error.waitForExistence(timeout: Self.timeout), configuration.name)
+            XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout))
+            app.swipeDown()
+            try audit(app, "name-blank", configuration, still: "deviceName.error")
+            tap(app, "pairing.start")
+            XCTAssertTrue(error.exists, configuration.name)
+            XCTAssertFalse(element(app, "pairing.show.scan").exists, configuration.name)
+
+            field.typeText("Anna\n")
+            XCTAssertTrue(error.waitForNonExistence(timeout: Self.timeout), configuration.name)
+            tap(app, "pairing.start")
+            tap(app, "pairing.show.scan")
+            tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
+            tap(app, "pairing.compare.mismatch")
+            tap(app, "pairing.stopped.again")
+            XCTAssertTrue(element(app, "pairing.start").waitForExistence(timeout: Self.timeout))
+            XCTAssertFalse(field.exists, configuration.name)
+            app.terminate()
+        }
     }
 }
