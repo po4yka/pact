@@ -34,7 +34,7 @@
 
     <string name="confirm_title">Подтвердите согласие</string>
     <string name="confirm_contact_check">Вы отвечаете на проверку связи.</string>
-    <string name="confirm_claim">Вы подтверждаете, что просили об этом платеже. Pact не переводит деньги.</string>
+    <string name="confirm_claim">Pact не переводит деньги.</string>
     <string name="confirm_cancel">Отмена</string>
 
     <string name="prompt_approve">Подтверждение запроса</string>
@@ -55,7 +55,8 @@
     <string name="failure_expired_title" tools:ignore="DuplicateStrings">Срок запроса истёк</string>
     <string name="failure_expired">Срок истёк до того, как ответ был готов.</string>
     <string name="failure_unknown_title">Результат неизвестен</string>
-    <string name="failure_unknown">Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно, пока Pact это не проверит.</string>
+    <string name="failure_unknown_session">Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно.</string>
+    <string name="failure_unknown">Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно. Проверьте историю в разделе «Запросы». При необходимости разблокируйте её.</string>
     <string name="failure_internal_title">Pact не смог подписать ответ</string>
     <string name="failure_internal">В Pact произошла внутренняя ошибка.</string>
     <string name="failure_no_answer">Pact не отправил ответ.</string>
@@ -65,9 +66,10 @@
     <string name="signed_title">Ответ подписан</string>
     <string name="signed_approved">Вы подтвердили запрос</string>
     <string name="signed_declined">Вы отклонили запрос</string>
-    <string name="signed_send">Ответ подписан. Передайте его отправителю запроса, чтобы завершить проверку.</string>
+    <string name="signed_send">Ответ подписан. Передайте его отправителю.</string>
     <string name="signed_send_answer">Отправить ответ</string>
     <string name="signed_done">Готово</string>
+    <string name="back_to_requests">К запросам</string>
 
     <string name="result_title">Результат</string>
     <string name="result_close">Закрыть результат</string>
@@ -121,8 +123,8 @@
 
     <string name="send_title_request">Отправка запроса</string>
     <string name="send_title_answer">Отправка ответа</string>
-    <string name="send_short_line">Приложение, через которое вы отправляете, видит, что вы отправляете данные Pact и кому.</string>
-    <string name="send_candidate_line">Формат сообщения — кандидат.</string>
+    <string name="send_short_line">Приложение видит, кому вы отправляете данные Pact.</string>
+    <string name="send_candidate_line">Пробный формат. Используйте только тестовые данные.</string>
     <string name="send_action">Поделиться текстом</string>
     <string name="send_explain_title">Перед отправкой</string>
     <string name="send_explain_text">Приложение, через которое вы отправляете, видит, что вы отправляете данные Pact и кому. Прочитать сообщение оно не может. Компания, которая управляет приложением, может хранить эти сведения и передавать их другим.</string>
@@ -146,6 +148,8 @@
     <string name="pairing_camera_settings">Открыть настройки</string>
     <string name="pairing_compare_title">Сверка кода %1$d из %2$d</string>
     <string name="pairing_compare_text">Сравните каждую строку с той же строкой на другом телефоне. Все символы должны совпадать.</string>
+    <string name="pairing_mark_hint">Коснитесь строки, чтобы не потерять место. Отметка не подтверждает совпадение.</string>
+    <string name="pairing_marked">Отмечено строк: %1$d из %2$d</string>
     <string name="pairing_row">Строка %1$d</string>
     <string name="pairing_compare_match">Коды совпадают</string>
     <string name="pairing_compare_mismatch">Коды различаются</string>
@@ -171,9 +175,10 @@
     <string name="payment_edit">Изменить данные</string>
     <string name="book_title">Контакты</string>
     <string name="book_devices">Связанные устройства</string>
-    <string name="book_continue">Чтобы связаться с %1$s, откройте «Запросы».</string>
+    <string name="book_continue">Выбрано устройство · %1$s</string>
     <string name="book_locked">Контакты закрыты. Подтвердите личность, чтобы открыть их.</string>
     <string name="book_select">Выберите устройство контакта, чтобы обмениваться запросами.</string>
+    <string name="book_check_history">Разблокировать и проверить историю</string>
     <string name="book_open">Открыть сохранённые контакты</string>
     <string name="book_abandon">Закрыть без ответа</string>
     <string name="book_abandon_body">Закрыть проверку на этом телефоне? Ответить позже будет нельзя. Собеседник не получит решения.</string>
@@ -214,7 +219,7 @@
     <string name="history_invalid">Нет проверенного решения</string>
     <string name="inbox_payment_from">Вопрос о переводе от %1$s</string>
     <string name="inbox_request_to">Запрос для %1$s</string>
-    <string name="book_rotation_pending">Запросы этому контакту приостановлены. Чтобы продолжить, в разделе «Контакты» выберите «Сменить ключ получения».</string>
+    <string name="book_rotation_pending">Смена ключа не завершена. В контактах откройте «Устройства и восстановление» → «Сменить ключ получения».</string>
     <string name="book_not_sendable">Срок сообщения истёк или оно изменилось. Перед повторной отправкой проверьте контакт.</string>
     <string name="prompt_device_proof">Подтвердите владение ключами одобрения</string>
     <string name="prompt_management_proof">Подтвердите владение ключами управления</string>
@@ -264,15 +269,13 @@
     <string name="prompt_policy">Подпишите изменение прав устройства</string>
     <string name="contact_person">Проверено лично</string>
     <string name="contact_introduced">Знакомство через связанный телефон</string>
-    <string name="contact_paused">Запросы приостановлены. Откройте «История доверия и права» в разделе «Контакты».</string>
+    <string name="contact_paused">Доверие приостановлено. В контактах откройте «Устройства и восстановление» → «История доверия и права».</string>
     <string name="contact_checks">Правила устройства разрешают только проверку контакта</string>
-    <string name="send_handoff">Выберите нужный чат в другом приложении. Открытие меню отправки не подтверждает доставку.</string>
+    <string name="send_handoff">Проверьте чат. Pact не может проверить доставку.</string>
     <string name="device_reported">Имя, указанное устройством</string>
     <string name="device_fingerprint">Отпечаток устройства</string>
     <string name="request_origin">Отправитель запроса</string>
     <string name="send_recipient">Устройство получателя</string>
-    <string name="result_approve">Ответ — согласие</string>
-    <string name="result_decline">Ответ — отказ</string>
     <string name="review_time_up">Время для ответа истекло. Решение не принято.</string>
     <string name="book_verified_revocation">Подпись отзыва проверена</string>
     <string name="book_revoke_effect">Заблокировать это устройство и его незавершённые запросы на этом телефоне? На других телефонах ничего не изменится.</string>
@@ -303,4 +306,19 @@
     <string name="alias_invalid">Укажите более короткое имя без управляющих символов. Максимум 64 байта в UTF-8.</string>
     <string name="alias_clear">Удалить псевдоним</string>
     <string name="alias_save">Сохранить псевдоним</string>
+    <string name="history_exact">Запрос для проверки</string>
+    <string name="history_missing">Не удалось точно определить запрос. Не подписывайте повторно. Проверьте историю ниже.</string>
+    <string name="loss_title">Если телефон потеряется</string>
+    <string name="loss_prepare">Подготовиться заранее</string>
+    <string name="loss_prepare_hint">На этом телефоне сохраните зашифрованный архив и подписанный отзыв. Храните оба файла и ключ архива в трёх разных местах.</string>
+    <string name="loss_replace">У меня новый телефон</string>
+    <string name="loss_replace_hint">На новом телефоне откройте архив до связывания. Вернутся контакты, история и настройки. Действующие ключи и доверие не переносятся. Встретьтесь с каждым контактом для новой сверки.</string>
+    <string name="loss_lost">Телефон потерян</string>
+    <string name="loss_lost_hint">С другого телефона передайте контактам сохранённый отзыв или попросите заблокировать потерянный телефон. Связанный телефон отзовите в истории доверия на основном. Передайте обновление тем, кто знает оба устройства.</string>
+    <string name="loss_local">В локальном режиме нельзя связать устройства, восстановить контакты или отозвать телефон. Блокировка хранилища защищает только хранилище на этом телефоне.</string>
+    <string name="loss_open">Открыть контакты</string>
+    <string name="loss_locked">Отдельно разблокируйте контакты. Архив находится в разделе «Устройства и восстановление». Блокировка хранилища не отзывает телефон.</string>
+    <string name="confirm_question">Вы просили об этом переводе?</string>
+    <string name="confirm_requested">Подтверждаю просьбу на %1$s</string>
+    <string name="book_open_requests">Открыть запросы</string>
 </resources>

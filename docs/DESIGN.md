@@ -91,7 +91,7 @@ The welcome guide uses the Pact mark from [§2.6](#26-application-icon). The oth
 - A result appears without an animation that suggests success, for example a check mark that draws itself or confetti.
 - When the system setting Reduce Motion (iOS) or Remove animations (Android) is on, Pact uses no custom motion.
 - A result can play a system notification feedback pattern. The pattern follows the status role of the result: `success` only for a `Completed` operation whose facts have no `attention` or `rejected` role, `warning` for `Uncertain`, `Expired`, `Cancelled`, and a result with an `attention` fact, and `error` for a result with a `rejected` fact and for an error ([§5.6](#56-errors)). An `Uncertain` result never plays `success` ([ARCHITECTURE.md §9.2](ARCHITECTURE.md#92-local-invariants), local invariant 8). On iOS, the pattern is `sensoryFeedback(_:trigger:)` with `.success`, `.warning`, or `.error`. On Android, use `HapticFeedbackConstants.CONFIRM` for `success` and `REJECT` for `warning` and `error`.
-- The vault preference can turn feedback off until the application restarts. Pact adds no custom haptic pattern (Core Haptics or a custom vibration waveform). The system setting for haptics controls each pattern.
+- The haptic preference in **Settings** can turn feedback off until the application restarts. Pact adds no custom haptic pattern (Core Haptics or a custom vibration waveform). The system setting for haptics controls each pattern.
 - Custom motion uses only the motion tokens below. A screen does not define a duration, a curve, or a spring of its own. A review, a confirmation, or a result screen uses only the standard tokens, or no motion.
 - A code, an amount, an account number, or another critical value changes in one frame. It never uses `numericText` or another animated replacement. Only a count, for example "Example 2 of 3" or a key generation, can use the numeric transition of the system, through the `countTransition` modifier of `PactDesign`. The test `tools/test_mobile_motion.py` enforces the two rules above. It also permits `countTransition` only in a list of reviewed files.
 - A drag that the user releases continues with the speed of the finger. The spring of the release is a spatial token.
@@ -209,15 +209,15 @@ On the last screen, a press keeps the symbol for the selected exercise at full c
 
 Keep device details in a disclosure below the entry action. Show a required change to device settings above the action. Keep the draft name in the open session only. Show a conflict if the saved name changes. Show the name and the two key generations on the overview. Use a separate detail screen for the name, the data key, and the recipient key. After an uncertain change, check the committed values before another write. Do not repeat the change. A cancelled sign-in leaves the vault locked. Keep the lock action in the top bar. Start a recipient key change in a separate protected dialog at the first line of its warning.
 
-The guide opens practice screens in **Requests** and **Contacts**. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Select **Finish practice** to leave a guided exercise. Leaving **Vault** for any other tab locks the local vault. The saved directory has its own lock.
+The guide identifies the build mode. In the local build, **Examples** opens a sample reply and **Codes** opens a practice comparison. In the trial, the same positions hold **Requests** and **Contacts**. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Select **Finish practice** to leave a guided exercise. Leaving **Vault** for any other tab locks the local vault. The saved directory has its own lock.
 
-Keep the question and the four code rows in place. After a choice, remove the actions from the rows. Show the explanation below them. Apply a neutral background to the row that differs, even if the user chose another row. If all rows match, leave all backgrounds unchanged. In the reply exercise, keep the example and the question in place. Replace the choices with the explanation. A short line marks the explanation.
+Keep the question and the four code rows in place. In practice and in pairing, tap a row to mark your place. A mark does not verify a row or select a decision. Show the number of marked rows. Only the exercise asks which row differs after the user selects **The codes are different**. After a choice, remove the actions from the rows. Show the explanation below them. Apply a neutral background to the row that differs, even if the user chose another row. If all rows match, leave all backgrounds unchanged. In the reply exercise, keep the example and the question in place. Replace the choices with the explanation. A short line marks the explanation.
 
 Show the answer and its text immediately. Use the fast effects token only for the row background, the line, or the background of a vault completion message. Reveal the answer if it lies outside the visible area. Only an explicit action starts the next example. Do not replay the emphasis when the screen restores an answer.
 
 The trial offers a count of incoming requests that need a decision. The user enables it for the unlocked session. The option is off by default. The application updates the count only while it runs, also when the CloudKit push on iOS is on, so the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
 
-In the main trial, opening **Contacts** or **Requests** gives access to the saved directory. The user authenticates and selects a phone to resume its request. A notification opens the app without a decision or any request details. See the [user guide](USER-GUIDE.md) for the exercises and the separate Release path.
+In the main trial, opening **Contacts** or **Requests** gives access to the saved directory. The user authenticates and selects **Open requests** for a phone to resume its request. Keep revocation in the device details with a separate confirmation. A notification opens the app without a decision or any request details. See the [user guide](USER-GUIDE.md) for the exercises and the separate Release path.
 
 ### 5.2. Review
 
@@ -241,7 +241,7 @@ Rules of the decision bar:
 
 Confirmation of a decision (decision of the owner, 3 December 2026):
 
-1. **Approve.** A press of the approve button opens one confirmation step. The step repeats the decision, the intent type, and the critical terms, for example the amount, the currency, and the payee. It has two actions: the approve action, with the same label as the button, and "Cancel". After the approve action, the system authorization prompt follows.
+1. **Approve.** A press of the approve button opens one confirmation step. For a payment request, ask “Did you request this transfer?” and show the amount from the verified terms on the final button. The step repeats the decision, the intent type, and the critical terms, for example the amount, the currency, and the payee. It has two actions: the approve action, with the same label as the button, and "Cancel". After the approve action, the system authorization prompt follows.
 2. **Decline and the other decisions.** The system authorization prompt follows the press directly. Pact shows no confirmation step, so that a decline stays fast when a caller puts pressure on the user.
 3. **No other step.** Pact adds no further confirmation step to a decision ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 
@@ -292,7 +292,7 @@ A decision can need two system prompts in a row, for example one for each key of
 
 ### 5.3. Result
 
-Before the list, repeat the first rejected check. If no check failed, repeat the first fact that needs attention, if any. Use the specific reason and the symbol of that fact. When no check failed or needs attention, repeat a confirmed decision above the list. Keep all facts in their original order.
+Before the list, repeat the first rejected check. If no check failed, repeat the first fact that needs attention, if any. Use the specific reason and the symbol of that fact. When no check failed or needs attention, repeat the confirmed meaning for the same decision above the list. State the intent. For a verified fact, use the verified tone behind the symbol and the normal text color for the label. Keep the full status treatment for a warning or failure. Keep all facts in their original order.
 
 The result screen shows the fact list in the order of [ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results). For the deferred profile, it also shows the delay between the request and the response, and that freshness depends on the clock of the device ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)).
 
@@ -319,6 +319,8 @@ The carrier can see that the user sends Pact data, and to whom ([ARCHITECTURE.md
 A full explanation before each send can cause habituation ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). The short line keeps the fact visible without a new step.
 
 ### 5.6. Errors
+
+If Pact cannot confirm that it saved an answer, do not offer another decision or state that no answer was sent. In a saved session, return to Requests with the directory locked. Offer **Unlock and check history**. Read the saved history only after authorization. Show the single incoming record with the local lookup key. If the key is missing or ambiguous, show a warning and the available history. Do not infer the result from similar names, amounts or dates. A temporary session must not offer history.
 
 Each typed error of [ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries) has its own text. Network loss, expiry, a biometric failure, and missing permissions have different explanations ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). An error text states what happened and what the user can do. It does not show internal codes or request data.
 

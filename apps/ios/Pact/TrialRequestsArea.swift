@@ -20,11 +20,11 @@
             case .passcodeRequired:
                 NavigationStack {
                     PasscodeRequiredView()
-                        .navigationTitle(Text("Requests"))
+                        .navigationTitle(showRequests == nil ? Text("Requests") : Text("Contacts"))
                         .navigationBarTitleDisplayMode(.inline)
                 }
             case .practice:
-                RequestPractice()
+                if showRequests == nil { RequestPractice() } else { ContactPractice(finish: nil) }
             case .inbox(let model):
                 if let saved = trial.session?.saved {
                     SavedRequestsHost(

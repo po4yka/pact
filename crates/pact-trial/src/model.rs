@@ -14,6 +14,8 @@ use std::{fmt, time::SystemTime};
 /// ready for the review of the user.
 #[derive(Clone, PartialEq, Eq, uniffi::Record)]
 pub struct TrialReview {
+    /// Local lookup only. This value never authorizes a decision or leaves the device.
+    pub history_ref: Option<Vec<u8>>,
     /// The identifier of the prepared operation (32 bytes).
     pub operation_id: Vec<u8>,
     /// Full fingerprint of the verified device that sent the request.
@@ -379,6 +381,7 @@ impl TryFrom<&protocol::PreparedApproval> for TrialReview {
             }
         };
         Ok(Self {
+            history_ref: None,
             operation_id: approval.operation_id().as_bytes().to_vec(),
             requester_fingerprint: review.requester.as_str().to_owned(),
             requester_device: review.requester_device.as_str().to_owned(),

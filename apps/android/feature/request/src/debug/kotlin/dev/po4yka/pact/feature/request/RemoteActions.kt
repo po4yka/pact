@@ -56,6 +56,7 @@ internal fun RemoteActions(
     }
 
     if (directory || input != null) {
+        if (input == null) Text(stringResource(R.string.remote_limit))
         val label =
             when {
                 input != null -> stringResource(R.string.remote_shared)

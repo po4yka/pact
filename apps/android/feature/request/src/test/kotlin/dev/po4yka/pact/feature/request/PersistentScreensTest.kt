@@ -49,6 +49,7 @@ class PersistentScreensTest {
     @Test
     fun directoryRequiresAnExplicitUnlockAndHidesOnLock() {
         val directory = Directory()
+        var opened = 0
         var prompts = 0
         lateinit var model: InboxModel
         compose.setContent {
@@ -64,7 +65,7 @@ class PersistentScreensTest {
                         },
                     )
                 }
-            Themed { RequestsHost(model, directory = true) }
+            Themed { RequestsHost(model, directory = true, openRequests = { opened++ }) }
         }
         compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
         assertEquals(0, prompts)
@@ -77,14 +78,39 @@ class PersistentScreensTest {
         compose.onNode(hasText("A") and sensitive, useUnmergedTree = true).assertExists()
         listOf("Phone · A", "Phone · B").forEach { target ->
             compose
-                .onNode(hasContentDescription("Stop trusting this device · $target") and sensitive)
+                .onNode(hasContentDescription("Details · $target") and sensitive)
                 .assertIsDisplayed()
         }
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
+        compose.onNodeWithText("Stop trusting this device").assertDoesNotExist()
+        compose.onNode(hasText("B") and hasText("Open requests")).performClick()
+        compose.runOnIdle {
+            assertEquals(1, opened)
+            assertEquals(directory.second, model.book.value?.selected)
+        }
         compose.runOnIdle { model.lock() }
         compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+    }
+
+    @Test
+    fun trialGuideOffersTheDirectoryWithoutUnlockingIt() {
+        var opened = false
+        compose.setContent {
+            Themed { PhoneLossGuide(true) { opened = true } }
+        }
+        compose
+            .onNodeWithText("If you lose your phone")
+            .performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("Prepare in advance").assertIsDisplayed()
+        compose.onNodeWithText("I have a new phone").assertIsDisplayed()
+        compose.onNodeWithText("My phone is lost").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("src/test/screenshots/phone_loss.png")
+        assertEquals(false, opened)
+        compose.onNodeWithText("Open Contacts").performClick()
+        assertEquals(true, opened)
     }
 
     @Test

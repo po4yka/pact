@@ -33,6 +33,15 @@ public final class SavedInbox {
     private(set) var inbox: InboxModel?
     private(set) var pairing: PairingModel?
     private(set) var busy = false
+    private(set) var checkHistoryAfterUnlock = false
+
+    private(set) var historyRef: Data?
+
+    func lockForHistory(_ reference: Data? = nil) {
+        lock()
+        historyRef = reference
+        checkHistoryAfterUnlock = true
+    }
     private(set) var failure: LocalizedStringResource?
     private(set) var invalidEvent = false
 
@@ -118,6 +127,8 @@ public final class SavedInbox {
     /// Stops prompts and removes every visible value from memory.
     public func lock() {
         generation += 1
+        historyRef = nil
+        checkHistoryAfterUnlock = false
         #if DEBUG
             badge.stop()
             trust = .empty
@@ -180,7 +191,11 @@ public final class SavedInbox {
             try await loadPolicy(next, after: action)
         } catch {
             guard start == generation else { return }
+            let retryHistory = checkHistoryAfterUnlock
+            let retryRef = historyRef
             lock()
+            historyRef = retryRef
+            checkHistoryAfterUnlock = retryHistory
             failure = (error as? ApprovalError ?? .internalFailure).journalMessage
         }
     }
@@ -199,6 +214,8 @@ public final class SavedInbox {
 
     private func apply(_ next: JournalSnapshot, after action: JournalAction) {
         snapshot = next
+        historyRef = nil
+        checkHistoryAfterUnlock = false
         #if DEBUG
             badge.refresh(self)
             CloudAlerts.reconcile(contacts: next.contacts)

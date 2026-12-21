@@ -32,7 +32,7 @@
 
     <string name="confirm_title">Confirm your approval</string>
     <string name="confirm_contact_check">You are about to answer the contact check.</string>
-    <string name="confirm_claim">You confirm that you asked for this payment. Pact does not transfer money.</string>
+    <string name="confirm_claim">Pact does not transfer money.</string>
     <string name="confirm_cancel">Cancel</string>
 
     <string name="prompt_approve">Approve the request</string>
@@ -53,7 +53,8 @@
     <string name="failure_expired_title" tools:ignore="DuplicateStrings">The request expired</string>
     <string name="failure_expired">The deadline passed before the answer was ready.</string>
     <string name="failure_unknown_title">Result unknown</string>
-    <string name="failure_unknown">Pact cannot confirm whether the answer was saved. Do not decide again until Pact checks it.</string>
+    <string name="failure_unknown_session">Pact cannot confirm whether the answer was saved. Do not decide again.</string>
+    <string name="failure_unknown">Pact cannot confirm whether the answer was saved. Do not decide again. Check the request history in Requests. Unlock it if asked.</string>
     <string name="failure_internal_title">Pact could not sign the answer</string>
     <string name="failure_internal">Pact had an internal error.</string>
     <string name="failure_no_answer">Pact sent no answer.</string>
@@ -63,9 +64,10 @@
     <string name="signed_title">Answer signed</string>
     <string name="signed_approved">You approved this request</string>
     <string name="signed_declined">You declined this request</string>
-    <string name="signed_send">Your answer is signed. Share it with the requester to complete the check.</string>
+    <string name="signed_send">Answer signed. Send it to the requester.</string>
     <string name="signed_send_answer" tools:ignore="DuplicateStrings">Send the answer</string>
     <string name="signed_done">Done</string>
+    <string name="back_to_requests">Back to requests</string>
 
     <string name="result_title">Result</string>
     <string name="result_close">Close the result</string>
@@ -119,8 +121,8 @@
 
     <string name="send_title_request">Send the request</string>
     <string name="send_title_answer" tools:ignore="DuplicateStrings">Send the answer</string>
-    <string name="send_short_line">The app that you send with can see that you send Pact data, and to whom.</string>
-    <string name="send_candidate_line">The message format is a candidate.</string>
+    <string name="send_short_line">The other app sees who receives your Pact data.</string>
+    <string name="send_candidate_line">Trial format. Use test data only.</string>
     <string name="send_action">Share text</string>
     <string name="send_explain_title">Before you send</string>
     <string name="send_explain_text">The app that you send with can see that you send Pact data, and to whom. It cannot read the message. The company that runs the app can keep this information and give it to others.</string>
@@ -144,6 +146,8 @@
     <string name="pairing_camera_settings">Open settings</string>
     <string name="pairing_compare_title">Compare code %1$d of %2$d</string>
     <string name="pairing_compare_text">Compare each row with the same row on the other phone. All characters must match.</string>
+    <string name="pairing_mark_hint">Tap a row to mark your place. A mark does not verify the row.</string>
+    <string name="pairing_marked">Rows marked: %1$d of %2$d</string>
     <string name="pairing_row">Row %1$d</string>
     <string name="pairing_compare_match">The codes match</string>
     <string name="pairing_compare_mismatch">The codes are different</string>
@@ -169,9 +173,10 @@
     <string name="payment_edit">Edit details</string>
     <string name="book_title">Contacts</string>
     <string name="book_devices">Paired devices</string>
-    <string name="book_continue">Open Requests to contact %1$s.</string>
+    <string name="book_continue">Selected device · %1$s</string>
     <string name="book_locked">Contacts are locked. Confirm your identity to open them.</string>
     <string name="book_select">Select a paired device to send and receive requests.</string>
+    <string name="book_check_history">Unlock and check history</string>
     <string name="book_open">Open saved contacts</string>
     <string name="book_abandon">Close without a reply</string>
     <string name="book_abandon_body">Close this review on this phone? You cannot reply later. The other person will receive no decision.</string>
@@ -212,7 +217,7 @@
     <string name="history_invalid">No verified decision</string>
     <string name="inbox_payment_from">Payment question from %1$s</string>
     <string name="inbox_request_to">Request for %1$s</string>
-    <string name="book_rotation_pending">Requests to this contact are paused. In Contacts, select Change receive key to continue.</string>
+    <string name="book_rotation_pending">Key change unfinished. In Contacts, open Manage devices and recovery → Change receive key.</string>
     <string name="book_not_sendable">This message expired or changed. Check the contact before you send again.</string>
     <string name="prompt_device_proof">Prove control of the approval keys</string>
     <string name="prompt_management_proof">Prove control of the management keys</string>
@@ -262,15 +267,13 @@
     <string name="prompt_policy">Sign a change to device permissions</string>
     <string name="contact_person">Verified in person</string>
     <string name="contact_introduced">Introduced by a linked phone</string>
-    <string name="contact_paused">Requests paused. Open Trust history and permissions in Contacts.</string>
+    <string name="contact_paused">Trust is suspended. In Contacts, open Manage devices and recovery → Trust history and permissions.</string>
     <string name="contact_checks">Device policy allows contact checks only</string>
-    <string name="send_handoff">Choose the correct chat in the other app. Opening the share sheet does not confirm delivery.</string>
+    <string name="send_handoff">Check the chat. Pact cannot verify delivery.</string>
     <string name="device_reported">Device name (self-reported)</string>
     <string name="device_fingerprint">Device fingerprint</string>
     <string name="request_origin">Request from</string>
     <string name="send_recipient">Recipient device</string>
-    <string name="result_approve">Answer — approval</string>
-    <string name="result_decline">Answer — refusal</string>
     <string name="review_time_up">The time to answer has passed. No decision was made.</string>
     <string name="book_verified_revocation">Signed revocation verified</string>
     <string name="book_revoke_effect">Block this device and its pending requests on this phone? Other phones will not receive this change.</string>
@@ -301,4 +304,19 @@
     <string name="alias_invalid">Use a shorter name without control characters. Maximum 64 UTF-8 bytes.</string>
     <string name="alias_clear">Remove alias</string>
     <string name="alias_save">Save alias</string>
+    <string name="history_exact">Request to check</string>
+    <string name="history_missing">This request could not be identified. Do not sign again. Check the history below.</string>
+    <string name="loss_title">If you lose your phone</string>
+    <string name="loss_prepare">Prepare in advance</string>
+    <string name="loss_prepare_hint">On this phone, save an encrypted archive and a signed revocation. Keep the two files and the archive key in three separate places.</string>
+    <string name="loss_replace">I have a new phone</string>
+    <string name="loss_replace_hint">On the new phone, open the archive before pairing. It restores contacts, history and preferences, without active keys or trust. Pair again in person.</string>
+    <string name="loss_lost">My phone is lost</string>
+    <string name="loss_lost_hint">On another phone, send the saved revocation to your contacts or ask them to block the lost phone. For a linked phone, revoke it in Trust history on the primary phone and share the update with contacts who know both phones.</string>
+    <string name="loss_local">This phone runs in local mode. You cannot pair devices, restore contacts or revoke a phone here. A vault lock protects only the vault on this phone.</string>
+    <string name="loss_open">Open Contacts</string>
+    <string name="loss_locked">Unlock Contacts separately. For archives, open Manage devices and recovery. A vault lock does not revoke a phone.</string>
+    <string name="confirm_question">Did you request this transfer?</string>
+    <string name="confirm_requested">I confirm I requested %1$s</string>
+    <string name="book_open_requests">Open requests</string>
 </resources>

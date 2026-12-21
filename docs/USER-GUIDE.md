@@ -8,7 +8,7 @@ Use test data only. Pact checks whether a device that you trust signed an answer
 
 | What you want to do | Where to start |
 | --- | --- |
-| Try Pact on one phone | In a release build, open **Contacts** to compare sample codes or **Requests** to check a sample reply. The payment preview checks a draft locally. These exercises create no trusted contact or signed request. |
+| Try Pact on one phone | In a release build, open **Codes** to compare sample codes or **Examples** to check a sample reply. The payment preview checks a draft locally. These exercises create no trusted contact or signed request. |
 | Exchange a test request | Use the main app on two phones with compatible trial builds. On Android, use a debug build. On iPhone, use a debug build with the trial framework. The separate Stage B test app uses a different procedure. |
 
 For an exchange, set a screen lock on both phones. The device must support the signing keys. The local **Vault** and the saved contacts have separate locks. The welcome guide and **Settings** show the build mode. In **Settings**, you can change haptic feedback for this run, repeat an exercise or open **About Pact**. Select **Finish practice** to leave a guided exercise. This action cannot unlock your saved contacts. In local mode, open **Requests** to preview a draft. A release build cannot exchange requests.
@@ -35,7 +35,7 @@ If you open an invitation without a screen lock, set the lock and open the invit
 
 1. Meet the other person. On both phones, open **Contacts**. Select **Open saved contacts and requests** on iPhone or **Open saved contacts** on Android. Authenticate.
 2. Select **Pair with a contact** and start pairing. Allow camera access. Take turns showing your code and scanning the other phone. Keep the camera on the changing code until the scan finishes. Only scan the screen of the phone in front of you.
-3. Compare every character of every numbered row on both phones. If any character differs, select **The codes are different** and stop.
+3. Compare every character of every numbered row on both phones. Tap a row to mark your place, as in practice. A mark does not check the row. If any character differs, select **The codes are different** and stop.
 4. If all rows match, select **The codes match**. Repeat the exchange and comparison for the second code. Check the device and select **Add contact** on both phones.
 
 The saved contact identifies a particular device. Check its identifier when two phones have the same name. [Prepare for loss](#prepare-for-loss) while you still have access to the phone.
@@ -52,9 +52,11 @@ A remote contact can exchange contact checks only. To enable other requests, fin
 
 Unlock saved contacts. Search by device name, fingerprint or private alias. Filter the list by the requests that each device can receive. A paused device needs attention before you can use it again.
 
-Check the pairing method in the contact list. Compare the original name and fingerprint before you select a device. Open the details to set a private alias if two names look similar. Use up to 64 UTF-8 bytes. The alias stays in the local trial journal. It does not change the signed name, permissions or fingerprint. Clear the alias to remove it. When you revoke the contact, Pact also removes the alias.
+Check the pairing method in the contact list. Compare the original name and fingerprint before you select a device. Select **Open requests** on the correct phone to open its inbox. Open the details to set a private alias if two names look similar. Use up to 64 UTF-8 bytes. The alias stays in the local trial journal. It does not change the signed name, permissions or fingerprint. Clear the alias to remove it. When you revoke the contact, Pact also removes the alias.
 
 Check the list of saved operations after a restart. Open an item to review the request, check an available reply or continue a device procedure. A saved reply does not prove delivery. Send the original packet again only if the other person needs it and Pact still permits the transfer. If the old route can only receive a reply, wait for that reply. Cancelling on your phone does not cancel a review on another phone.
+
+If the result of a decision is unknown, do not sign again. For saved requests, select **Back to requests**, then **Unlock and check history**. Pact shows the matching entry when it can identify one incoming request. If it cannot, it shows a warning and the available history. Check the device, request and time. If you cannot find the result, do not assume that Pact saved or sent the answer.
 
 ## Send a question and check the answer
 
@@ -101,6 +103,8 @@ In the directory, see **History** on iPhone or open **Request history** on Andro
 
 ## Prepare for loss
 
+In **Settings**, select **If you lose your phone**. In the trial, select **Open Contacts** and unlock the directory. On Android, select **Manage devices and recovery** to find the archive.
+
 After pairing, keep three items in separate safe places away from your phone. Use **Contacts**.
 
 | Item | How to make it | Why to keep it separate |
@@ -118,7 +122,7 @@ After pairing, keep three items in separate safe places away from your phone. Us
 
 ### Replace a lost phone
 
-1. Tell your contacts about the loss through a known channel. If you cannot supply the signed revocation, ask them to block the old phone locally. On iPhone, swipe left on the old device in **Contacts** and select **Revoke device**. On Android, select **Stop trusting this device**. Check the identifier first.
+1. Tell your contacts about the loss through a known channel. If you cannot supply the signed revocation, ask them to block the old phone locally. In **Contacts**, check the name and identifier of the lost phone. On iPhone, open **Contact details and history** and select **Revoke device**. On Android, open **Details** and select **Stop trusting this device**. Confirm only for that phone.
 2. On a fresh installation, open the saved contacts **before you pair**. Select **Encrypted archive** then **Open encrypted archive** on iPhone or **Restore archive** on Android. Select the file, enter the key and confirm. Pact creates a new identity. Reopen **Contacts** and authenticate. Select **Encrypted archive** on iPhone or **Recovered data** on Android to see the historical records and the replacement steps.
 3. If the archive contains the old device card, compare the old and new device identifiers under **Replace a lost phone**. Select **Check the old revocation file** and open the separate `.pact` file. Share the verified file with the old phone's contacts. Each contact must receive, verify and apply it. Older archives without a device card cannot guide this check.
 4. Pair again in person. If you have no usable archive, you can still pair the new phone in person. The list of contacts to pair again cannot tell you who blocked the old phone.
@@ -173,7 +177,7 @@ Complete the offer, challenge and proof separately with each waiting contact. If
 | What you see | What to do |
 | --- | --- |
 | The directory locked | Unlock it and select the contact again. A 24-hour deadline does not keep Pact unlocked. |
-| **Result unknown** | Reopen the directory and check the saved request and history before you decide again. If you cannot establish the outcome, stop. |
+| **Result unknown** | Do not sign again. Unlock the saved requests and check the history. If the outcome is still unknown, stop. |
 | A file is rejected | Check the recipient, file type and step. Open `.pactdevice` files in the matching device or circle screen. Ask for the original file again. |
 | The request expired | Start a fresh request. Check all details again. |
 | The phone cannot sign | Check the device lock and authorization settings. If the required hardware is unavailable, stop the trial on this phone. |

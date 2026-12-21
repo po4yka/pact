@@ -300,6 +300,22 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(model.textToSend(.answer) == nil)
     }
 
+    @Test func anUncertainDecisionCannotReopenEvenIfTheContactStaysOpen() async {
+        let model = await ready()
+        await model.paste("pact1:AQID")
+        session.state.withLock {
+            $0.decideResult = .failure(.outcomeUnknown)
+            $0.keepContact = true
+        }
+        await model.flow?.decline()
+        #expect(model.flow?.state == .failed(.outcomeUnknown))
+        #expect(!model.reviewable)
+        model.back()
+        await model.reviewAgain()
+        #expect(model.route == .inbox)
+        #expect(session.calls == ["review 1,2,3", "decide decline"])
+    }
+
     @Test func aFailureOnAnOpenSessionKeepsTheRequestForReviewAgain() async {
         let model = await ready()
         await model.paste("pact1:AQID")

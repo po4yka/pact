@@ -12,8 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -110,8 +108,7 @@ class VaultOverviewTest {
 
     @Test
     @Config(qualifiers = "w390dp-h780dp")
-    fun theOverviewUsesTheLastSnapshotAndOffersAFeedbackPreference() {
-        val feedback = mutableStateOf(true)
+    fun theOverviewShowsProtectionAndLeavesFeedbackInSettings() {
         compose.setContent {
             PactTheme(darkTheme = true) {
                 VaultContent(VaultUiState(status = current, reconciled = true), null, {}, {}) {
@@ -121,8 +118,6 @@ class VaultOverviewTest {
                         null,
                         VaultActions({}, {}, {}, {}),
                         reconciled = true,
-                        hapticsEnabled = feedback.value,
-                        onHapticsChange = { enabled -> feedback.value = enabled },
                     )
                 }
             }
@@ -131,14 +126,13 @@ class VaultOverviewTest {
         compose.onNodeWithText("Key generation 2").assertIsDisplayed()
         compose.onNodeWithText("Review the current name", substring = true).assertIsDisplayed()
         val option = compose.onNodeWithText("Haptic feedback")
-        option.assertIsOn()
+        option.assertDoesNotExist()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_recovered_dark.png")
-        option.performScrollTo().performClick()
-        option.assertIsOff()
+        option.assertDoesNotExist()
         compose.onNodeWithText("Vault name").performScrollTo().performClick()
         compose.onNodeWithText("Personal").assertIsSelected()
         compose.onNodeWithContentDescription("Back to vault").performClick()
-        option.assertIsOff()
+        option.assertDoesNotExist()
     }
 }

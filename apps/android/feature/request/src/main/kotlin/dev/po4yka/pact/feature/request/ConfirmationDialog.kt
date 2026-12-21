@@ -49,10 +49,17 @@ internal const val INPUT_PROTECTION_MILLIS: Long = 1_000L
 @Composable
 internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel: () -> Unit) {
     val request = model.request
+    val claim = request.terms as? RequestTerms.ClaimConfirmation
     AlertDialog(
         onDismissRequest = cancel,
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
-        title = { Text(stringResource(R.string.confirm_title)) },
+        title = {
+            Text(
+                stringResource(
+                    if (claim == null) R.string.confirm_title else R.string.confirm_question,
+                ),
+            )
+        },
         text = {
             Column(
                 Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
@@ -67,7 +74,8 @@ internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel:
         confirmButton = {
             ProtectWindow()
             DecisionButton(
-                request.decisionLabel(Decision.Approve),
+                if (claim == null) request.decisionLabel(Decision.Approve)
+                else stringResource(R.string.confirm_requested, claim.amount),
                 Decision.Approve,
                 enabled = rememberInputReady(rememberStepVisible()),
                 onClick = approve,
@@ -99,6 +107,13 @@ private fun ConfirmationTerms(model: ReviewModel) {
             Text(
                 stringResource(R.string.confirm_claim),
                 Modifier.sensitiveData(),
+            )
+            Text(
+                deadlineText(
+                    request.freshness,
+                    request.expiresAt,
+                    rememberMinuteNow(request.expiresAt),
+                ),
             )
             DialogTerm(
                 stringResource(R.string.terms_amount),

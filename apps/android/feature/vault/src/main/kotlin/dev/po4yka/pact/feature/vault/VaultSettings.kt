@@ -68,8 +68,6 @@ internal fun VaultSettings(
     modifier: Modifier = Modifier,
     reconciled: Boolean = false,
     compression: State<Float>? = null,
-    hapticsEnabled: Boolean = true,
-    onHapticsChange: (Boolean) -> Unit = {},
 ) {
     var draft by remember { mutableStateOf<NameDraft?>(null) }
     val current = draft?.takeUnless { it.selection == status.label }
@@ -82,8 +80,6 @@ internal fun VaultSettings(
             status,
             reconciled,
             current != null,
-            hapticsEnabled,
-            onHapticsChange,
             compression,
         )
     VaultLayout(overview, modifier) { section ->

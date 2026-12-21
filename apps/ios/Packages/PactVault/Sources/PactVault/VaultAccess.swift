@@ -16,6 +16,7 @@ struct VaultAccess: View {
     var opening = false
     var signInCancelled = false
     var presentedDisc = true
+    var mode: String?
     var onDiscAppearance: () -> Void = {}
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -23,6 +24,9 @@ struct VaultAccess: View {
         ScrollView {
             VStack(spacing: 24) {
                 introduction
+                if let mode, !opening, failure == nil {
+                    Text(verbatim: mode).font(.subheadline).multilineTextAlignment(.center)
+                }
                 action
                 if let readiness {
                     support(readiness)

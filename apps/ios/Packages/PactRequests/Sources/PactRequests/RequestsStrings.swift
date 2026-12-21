@@ -92,7 +92,7 @@ extension RequesterTrust {
 }
 
 extension ApprovalReview {
-    /// The label of the approve button, also on the confirmation sheet.
+    /// The label of the first approval action.
     var approveLabel: LocalizedStringResource {
         switch terms {
         case .contactCheck: requestsText("Answer the contact check")

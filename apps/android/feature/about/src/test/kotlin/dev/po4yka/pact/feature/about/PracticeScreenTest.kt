@@ -41,7 +41,7 @@ class PracticeScreenTest {
     fun theReplyExerciseShowsTheChosenAndTheRightAnswerTogether() {
         composeRule.setContent { PactTheme(darkTheme = false) { RequestPractice() } }
 
-        composeRule.onNodeWithText("Requests").assertIsDisplayed()
+        composeRule.onNodeWithText("Sample reply").assertIsDisplayed()
         capture("requests")
         composeRule.onNodeWithText("Request approved").performClick()
         composeRule.onNodeWithText("Your answer: Request approved").assertIsDisplayed()
@@ -65,7 +65,7 @@ class PracticeScreenTest {
             PactTheme(darkTheme = false) { ContactPractice(newExercise = { sampleExercise }) }
         }
 
-        composeRule.onNodeWithText("Contacts").assertIsDisplayed()
+        composeRule.onNodeWithText("Sample codes").assertIsDisplayed()
         capture("contacts")
         composeRule.onNodeWithText("All rows match").performClick()
         composeRule.onNodeWithText("Your answer: All rows match").assertIsDisplayed()
@@ -95,7 +95,7 @@ class PracticeScreenTest {
     fun theRussianReplyExerciseUsesTheSameLayout() {
         composeRule.setContent { PactTheme(darkTheme = false) { RequestPractice() } }
 
-        composeRule.onNodeWithText("Запросы").assertIsDisplayed()
+        composeRule.onNodeWithText("Пример ответа").assertIsDisplayed()
         composeRule.onNodeWithText("Запрос подтверждён").performClick()
         composeRule.onNodeWithText("Ваш ответ: Запрос подтверждён").assertIsDisplayed()
         capture("requests_answered_ru")
@@ -111,7 +111,9 @@ class PracticeScreenTest {
             it.fetchSemanticsNode().config[SemanticsProperties.ContentDescription]
         }
         composeRule.mainClock.autoAdvance = false
-        rows.first().performSemanticsAction(SemanticsActions.OnClick)
+        composeRule
+            .onNodeWithText("All rows match")
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.mainClock.advanceTimeUntil(timeoutMillis = 500) {
             composeRule.onNodeWithText("Check the explanation").isDisplayed()
         }
@@ -137,6 +139,10 @@ class PracticeScreenTest {
             .onNodeWithContentDescription("Row 1", substring = true)
             .performScrollTo()
             .performClick()
+        composeRule.onNodeWithText("Check the explanation").assertDoesNotExist()
+        composeRule.onNodeWithText("Rows marked: 1 of 4").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("The codes are different").performScrollTo().performClick()
+        composeRule.onNodeWithText("Row 1").performClick()
         composeRule.onNodeWithText("Check the explanation").assertIsDisplayed()
         composeRule.onNodeWithText("New codes").performScrollTo().performClick()
         composeRule.onNodeWithText("Compare two codes").assertIsDisplayed()
@@ -178,10 +184,15 @@ class PracticeScreenTest {
         cases.forEachIndexed { position, row ->
             composeRule.onNodeWithText("Correct").assertDoesNotExist()
             if (row == null) composeRule.onNodeWithText("All rows match").performClick()
-            else
+            else {
+                composeRule.onNodeWithText("Rows marked: 0 of 4").assertExists()
                 composeRule
                     .onNodeWithContentDescription("Row $row", substring = true)
                     .performClick()
+                composeRule.onNodeWithText("Rows marked: 1 of 4").assertExists()
+                composeRule.onNodeWithText("The codes are different").performClick()
+                composeRule.onNodeWithText("Row $row").performClick()
+            }
             composeRule.onNodeWithText("Correct").assertIsDisplayed()
             if (position < cases.lastIndex) {
                 index++

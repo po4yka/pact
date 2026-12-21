@@ -159,6 +159,7 @@ nonisolated func makeReview(
         await flow.confirmApproval()
 
         #expect(flow.state == .failed(error))
+        #expect(flow.hidesBack == (error == .outcomeUnknown))
     }
 
     @Test func aFailedDeclineGivesAFailureAndCanGoBack() async {

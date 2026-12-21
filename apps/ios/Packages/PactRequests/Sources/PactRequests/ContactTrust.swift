@@ -75,28 +75,4 @@
         }
     }
 
-    struct RecoveryGuide: View {
-        var body: some View {
-            DisclosureGroup {
-                Text(
-                    requestsText(
-                        "Before loss, save an encrypted archive and a signed revocation separately. Keep the archive key in a third place."
-                    )
-                )
-                Text(
-                    requestsText(
-                        "After loss, restore the archive before pairing. Scan the paper copy or use the saved revocation file. Ask each contact to block the lost phone."
-                    )
-                )
-                Text(
-                    requestsText(
-                        "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update only with contacts who know both phones."
-                    )
-                )
-                Text(requestsText("A restored phone has a new identity. Pair again in person."))
-            } label: {
-                Text(requestsText("Prepare for or recover from phone loss"))
-            }
-        }
-    }
 #endif

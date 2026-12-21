@@ -4,9 +4,7 @@ import Foundation
 import PactAbout
 import PactCoreFFI
 import PactDesign
-#if DEBUG
-    import PactRequests
-#endif
+import PactRequests
 import PactVault
 import SwiftUI
 
@@ -44,10 +42,11 @@ struct RootView: View {
 
     private var mode: String {
         if trialEnabled {
-            return String(localized: "Trial build. Use test requests only.")
+            return String(localized: "Trial mode. Open Contacts to pair or resume a test exchange.")
         }
         return String(
-            localized: "Local mode. You can practise and preview a draft. Exchange is off."
+            localized:
+                "Local mode. Try a sample reply. You can preview drafts, but you cannot send them."
         )
     }
 
@@ -66,10 +65,18 @@ struct RootView: View {
             Tab("Vault", systemImage: "lock", value: RootTab.vault) {
                 VaultScreen(model: vault, mode: mode, practice: practice)
             }
-            Tab("Requests", systemImage: "tray", value: RootTab.requests) { requestsRoot }
-            Tab("Contacts", systemImage: "person.2", value: RootTab.contacts) {
+            Tab(
+                trialEnabled ? "Requests" : "Examples",
+                systemImage: "tray",
+                value: RootTab.requests
+            ) { requestsRoot }
+            Tab(
+                trialEnabled ? "Contacts" : "Codes",
+                systemImage: "person.2",
+                value: RootTab.contacts
+            ) {
                 #if DEBUG
-                    if let trial, trial.session?.saved != nil, !codeExercise {
+                    if let trial, !codeExercise {
                         TrialRequestsArea(
                             trial: trial,
                             showRequests: { selection.wrappedValue = .requests }
@@ -168,6 +175,10 @@ struct RootView: View {
                 Section("Practice") {
                     Button("Compare sample codes") { practice(.codes) }
                     Button("Read a sample reply") { practice(.replies) }
+                }
+                PhoneLossGuide(trial: trialEnabled) {
+                    codeExercise = false
+                    tab.select(.contacts, vault: vault)
                 }
                 NavigationLink("Diagnostics") { VaultDiagnostics(trial: trialEnabled) }
                 Button("About Pact") { showingAbout = true }

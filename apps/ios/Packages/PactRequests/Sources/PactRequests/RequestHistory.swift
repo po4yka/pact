@@ -3,17 +3,38 @@
 import PactCoreFFI
 import SwiftUI
 
+struct HistoryLookup {
+    let reference: Data?
+
+    func match(in records: [JournalRecord]) -> JournalRecord? {
+        guard let reference else { return nil }
+        let matches = records.filter { $0.incoming && $0.historyRef == reference }
+        return matches.count == 1 ? matches.first : nil
+    }
+}
+
 struct RequestHistory: View {
     let model: SavedInbox
+    var lookup: HistoryLookup? = nil
     @State private var confirmClear = false
 
     var body: some View {
         List {
             if let snapshot = model.snapshot {
+                let match = lookup?.match(in: snapshot.records)
+                if lookup != nil {
+                    Text(
+                        match == nil
+                            ? requestsText(
+                                "This request could not be identified. Do not sign again. Check the history below."
+                            ) : requestsText("Request to check")
+                    )
+                    .font(.headline)
+                }
                 if snapshot.records.isEmpty {
                     Text(requestsText("No requests."))
                 } else {
-                    history(snapshot)
+                    history(match.map { [$0] } ?? snapshot.records)
                 }
             }
         }
@@ -31,10 +52,10 @@ struct RequestHistory: View {
         }
     }
 
-    @ViewBuilder private func history(_ snapshot: JournalSnapshot) -> some View {
+    @ViewBuilder private func history(_ records: [JournalRecord]) -> some View {
         Section {
-            ForEach(snapshot.records.indices, id: \.self) { index in
-                let record = snapshot.records[index]
+            ForEach(records.indices, id: \.self) { index in
+                let record = records[index]
                 DisclosureGroup {
                     Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
                     RemoteVerificationLabel(method: record.remote)
@@ -60,8 +81,10 @@ struct RequestHistory: View {
                     }
                 }
             }
-            Button(requestsText("Delete completed history"), role: .destructive) {
-                confirmClear = true
+            if lookup == nil {
+                Button(requestsText("Delete completed history"), role: .destructive) {
+                    confirmClear = true
+                }
             }
         }
     }

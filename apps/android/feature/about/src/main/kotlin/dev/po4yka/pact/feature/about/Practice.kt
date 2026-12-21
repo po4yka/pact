@@ -7,11 +7,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.State
@@ -28,6 +36,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -202,6 +211,7 @@ internal fun ContactPractice(
 ) {
     var exercise by rememberSaveable(stateSaver = exerciseSaver) { mutableStateOf(newExercise()) }
     var chosen by rememberSaveable { mutableStateOf<Int?>(null) }
+    var marks by rememberSaveable { mutableStateOf(listOf<Int>()) }
     val accent = rememberEmphasis(chosen != null)
     Practice(
         R.string.contacts_title,
@@ -215,7 +225,12 @@ internal fun ContactPractice(
             stringResource(R.string.contact_instruction),
             style = MaterialTheme.typography.titleMedium,
         )
-        CodeChoices(exercise, answer, accent) { if (chosen == null) chosen = it }
+        CodeChoices(exercise, answer, accent, marks::contains) { row ->
+            marks = if (row in marks) marks - row else marks + row
+        }
+        if (answer == null) {
+            CodeDecisions(marks.size) { if (chosen == null) chosen = it }
+        }
         if (answer != null) {
             FeedbackGroup(
                 AnswerResult(
@@ -226,6 +241,7 @@ internal fun ContactPractice(
                 summary = summary,
                 action = R.string.contact_retry,
                 onAction = {
+                    marks = emptyList()
                     exercise = newExercise()
                     chosen = null
                 },
@@ -236,13 +252,14 @@ internal fun ContactPractice(
     }
 }
 
-/** The code rows and "All rows match". They are buttons until the user answers. */
+/** A mark only records the reading position, as in the pairing flow. */
 @Composable
 private fun CodeChoices(
     exercise: CodeExercise,
     answer: Int?,
     accent: State<Float>,
-    onChoose: (Int) -> Unit,
+    isMarked: (Int) -> Boolean,
+    onMark: (Int) -> Unit,
 ) {
     val surface = practiceGroupColor()
     val highlight = MaterialTheme.colorScheme.secondaryContainer
@@ -251,9 +268,13 @@ private fun CodeChoices(
             val number = index + 1
             if (index > 0) ChoiceDivider()
             ChoiceRow(
-                onClick = if (answer == null) ({ onChoose(number) }) else null,
+                onClick = null,
                 modifier =
-                    if (answer != null && number == exercise.difference)
+                    if (answer == null)
+                        Modifier.toggleable(isMarked(number), role = Role.Checkbox) {
+                            onMark(number)
+                        }
+                    else if (number == exercise.difference)
                         Modifier.drawBehind {
                             drawRect(
                                 practiceHighlight(surface, highlight, accent.value),
@@ -261,15 +282,45 @@ private fun CodeChoices(
                         }
                     else Modifier,
             ) {
-                CodeRow(number, row)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(Modifier.weight(1f)) { CodeRow(number, row) }
+                    if (answer == null) Checkbox(isMarked(number), onCheckedChange = null)
+                    else Spacer(Modifier.width(24.dp))
+                }
             }
         }
-        if (answer == null) {
-            ChoiceDivider()
-            ChoiceRow(onClick = { onChoose(ALL_MATCH) }) {
-                Text(stringResource(R.string.contact_same))
-            }
-        }
+    }
+}
+
+@Composable
+private fun CodeDecisions(count: Int, choose: (Int) -> Unit) {
+    var picking by rememberSaveable { mutableStateOf(false) }
+    Text(stringResource(R.string.contact_marked, count, CODE_ROWS))
+    PracticeGroup {
+        ChoiceRow(onClick = { choose(ALL_MATCH) }) { Text(stringResource(R.string.contact_same)) }
+        ChoiceDivider()
+        ChoiceRow(onClick = { picking = true }) { Text(stringResource(R.string.contact_different)) }
+    }
+    if (picking) {
+        AlertDialog(
+            onDismissRequest = { picking = false },
+            title = { Text(stringResource(R.string.contact_which)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    for (row in 1..CODE_ROWS) {
+                        TextButton({ choose(row) }, Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.contact_row, row))
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton({ picking = false }) { Text(stringResource(R.string.contact_back)) }
+            },
+        )
     }
 }
 

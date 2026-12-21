@@ -32,6 +32,7 @@ class TrialConsentTest {
         val entry =
             TrialHistory(
                 null,
+                null,
                 ByteArray(32),
                 "Phone",
                 true,

@@ -205,36 +205,36 @@
         }
       }
     },
-    "Trial build. Use test requests only." : {
+    "Trial mode. Open Contacts to pair or resume a test exchange." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trial build. Use test requests only."
+            "value" : "Trial mode. Open Contacts to pair or resume a test exchange."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пробная сборка. Используйте только тестовые запросы."
+            "value" : "Пробный режим. Откройте «Контакты», чтобы связать телефоны или продолжить тестовый обмен."
           }
         }
       }
     },
-    "Local mode. You can practise and preview a draft. Exchange is off." : {
+    "Local mode. Try a sample reply. You can preview drafts, but you cannot send them." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local mode. You can practise and preview a draft. Exchange is off."
+            "value" : "Local mode. Try a sample reply. You can preview drafts, but you cannot send them."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Локальный режим. Доступны тренировки и просмотр черновика. Обмен отключён."
+            "value" : "Локальный режим. Разберите пример ответа. Черновики можно просматривать, обмен отключён."
           }
         }
       }
@@ -409,19 +409,19 @@
         }
       }
     },
-    "Compare each pair. Select the row that differs or confirm that all rows match." : {
+    "Compare each pair. Marks help you keep your place only." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compare each pair. Select the row that differs or confirm that all rows match."
+            "value" : "Compare each pair. Marks help you keep your place only."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите строку с отличием. Если отличий нет, подтвердите совпадение."
+            "value" : "Сверьте пары. Отметки лишь помогают не потерять строку."
           }
         }
       }
@@ -660,23 +660,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тренировка"
-          }
-        }
-      }
-    },
-    "Practice only. These codes do not link devices or save contacts." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Practice only. These codes do not link devices or save contacts."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пример. Контакт не сохранится."
           }
         }
       }
@@ -1085,6 +1068,142 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Диагностика"
+          }
+        }
+      }
+    },
+    "Rows marked: %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rows marked: %lld of %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмечено строк: %lld из %lld"
+          }
+        }
+      }
+    },
+    "The codes are different" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The codes are different"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коды различаются"
+          }
+        }
+      }
+    },
+    "Which row differs?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which row differs?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В какой строке отличие?"
+          }
+        }
+      }
+    },
+    "Examples" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Examples"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Примеры"
+          }
+        }
+      }
+    },
+    "Codes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коды"
+          }
+        }
+      }
+    },
+    "Sample reply" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample reply"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пример ответа"
+          }
+        }
+      }
+    },
+    "Sample codes. No devices are linked." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample codes. No devices are linked."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Учебные коды. Связь не создаётся."
+          }
+        }
+      }
+    },
+    "Sample codes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample codes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Учебные коды"
           }
         }
       }

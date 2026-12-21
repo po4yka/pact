@@ -285,10 +285,10 @@ class InboxScreenTest {
     }
 
     @Test
-    fun theSignedAnswerOffersToSendItBeforeDone() {
+    fun theSignedAnswerOffersToSendItBeforeReturning() {
         compose.setContent { SignedScreen() }
         compose.onNodeWithText("Send the answer").assertIsDisplayed()
-        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onNodeWithText("Back to requests").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/signed_send.png")
     }
@@ -298,7 +298,7 @@ class InboxScreenTest {
     fun theRussianSignedAnswerInTheDarkTheme() {
         compose.setContent { SignedScreen(dark = true) }
         compose.onNodeWithText("Отправить ответ").assertIsDisplayed()
-        compose.onNodeWithText("Готово").assertIsDisplayed()
+        compose.onNodeWithText("К запросам").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/signed_send_ru_dark.png")
     }

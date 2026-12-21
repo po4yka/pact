@@ -53,6 +53,7 @@ data class DecisionActions(
     val expire: () -> Unit,
     val send: () -> Unit = {},
     val reviewable: Boolean = true,
+    val hasHistory: Boolean = false,
 ) {
     companion object {
         /**
@@ -64,6 +65,7 @@ data class DecisionActions(
             close: () -> Unit,
             send: () -> Unit = {},
             reviewable: Boolean = true,
+            hasHistory: Boolean = false,
         ): DecisionActions =
             DecisionActions(
                 flow::select,
@@ -74,6 +76,7 @@ data class DecisionActions(
                 flow::expire,
                 send,
                 reviewable,
+                hasHistory,
             )
     }
 }

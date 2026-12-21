@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import Foundation
-import PactCoreFFI
+@testable import PactCoreFFI
 import PactDesign
 import SwiftUI
 import Testing
@@ -320,6 +320,26 @@ import Testing
     }
 }
 
+extension PresentationTests {
+    #if DEBUG
+        @Test(
+            arguments: [
+                ApprovalIntent.contactCheck, .claimConfirmation, .actionApproval, .deviceAdmission,
+                .deviceRevocation,
+            ],
+            [ApprovalDecision.approve, .decline]
+        )
+        func theSummaryKeepsTheExactIntent(_ intent: ApprovalIntent, _ decision: ApprovalDecision) {
+            let fact = ResultFact(
+                subject: .meaning(intent: intent, decision: decision),
+                status: .confirmed
+            )
+            let result = outcome([confirmed, fact], decision: decision)
+            #expect(ResultPresentation.decisionSummary(for: result) == fact)
+        }
+    #endif
+}
+
 @Suite struct RequestInputTests {
     @Test func paymentExamplesUseTheLocalDecimalSeparator() throws {
         for (language, amount) in [("en", "1200.50"), ("ru", "1200,50")] {
@@ -366,4 +386,29 @@ import Testing
             #expect(RemotePanel.codeTooLong(String(repeating: "я", count: 129)))
         }
     #endif
+}
+
+@Suite struct HistoryLookupTests {
+    @Test func aHistoryLookupRequiresOneIncomingRecordWithTheExactLocalKey() {
+        func record(_ key: UInt8, incoming: Bool = true) -> JournalRecord {
+            JournalRecord(
+                historyRef: Data([key]),
+                relationship: Data([2]),
+                device: "Phone",
+                fingerprint: "A",
+                incoming: incoming,
+                created: Date(timeIntervalSince1970: 100),
+                status: .declined,
+                intent: .contactCheck,
+                extra: nil,
+                payment: nil,
+                remote: nil
+            )
+        }
+        let lookup = HistoryLookup(reference: Data([1]))
+        #expect(lookup.match(in: [record(2), record(1)])?.historyRef == Data([1]))
+        #expect(lookup.match(in: [record(1), record(1)]) == nil)
+        #expect(lookup.match(in: [record(1, incoming: false)]) == nil)
+        #expect(HistoryLookup(reference: nil).match(in: [record(2)]) == nil)
+    }
 }

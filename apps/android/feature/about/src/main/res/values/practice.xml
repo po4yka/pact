@@ -6,8 +6,8 @@
     <string name="request_notice">Practice only. This exercise sends no requests.</string>
     <string name="request_question">What can you conclude?</string>
     <string name="contact_lesson">Compare two codes</string>
-    <string name="contact_notice">Practice only. These codes do not link devices or save contacts.</string>
-    <string name="contact_instruction">Compare each pair. Select the row that differs or confirm that all rows match.</string>
+    <string name="contact_notice">Sample codes. No devices are linked.</string>
+    <string name="contact_instruction">Compare each pair. Marks help you keep your place only.</string>
     <string name="contact_same">All rows match</string>
     <string name="contact_explain">When you meet, compare the full codes on both phones. If any character differs, stop.</string>
     <string name="contact_equal">All rows match. A real check also requires you to confirm who is with you.</string>
@@ -34,8 +34,12 @@
     <string name="invalid">Reply could not be verified</string>
     <string name="expired">Deadline passed</string>
     <string name="unknown">Outcome unknown</string>
-    <string name="requests_title">Requests</string>
-    <string name="contacts_title">Contacts</string>
+    <string name="requests_title">Sample reply</string>
+    <string name="contacts_title">Sample codes</string>
     <string name="lesson_your_answer">Your answer: %1$s</string>
     <string name="lesson_correct_answer">Correct answer: %1$s</string>
+    <string name="contact_marked">Rows marked: %1$d of %2$d</string>
+    <string name="contact_different">The codes are different</string>
+    <string name="contact_which">Which row differs?</string>
+    <string name="contact_back">Back to the codes</string>
 </resources>

@@ -95,7 +95,15 @@ public struct RequestsHost: View {
                 RequestFlowView(
                     model: flow,
                     reviewable: model.reviewable,
-                    onDone: { model.back() },
+                    hasHistory: directory != nil,
+                    onDone: {
+                        if flow.state == .failed(.outcomeUnknown), let directory {
+                            guard directory.inbox === model else { return }
+                            directory.lockForHistory(flow.review.historyRef)
+                        } else {
+                            model.back()
+                        }
+                    },
                     onReviewAgain: { Task { await model.reviewAgain() } },
                     onSendAnswer: { model.send(.answer) }
                 )
@@ -121,10 +129,11 @@ extension DecisionFlowModel {
         }
     }
 
-    /// True while the flow is busy and after the commit. The committed page
-    /// offers "Send the answer" and "Done", and no back button.
+    /// An uncertain outcome must leave through the recovery action.
     var hidesBack: Bool {
-        if case .committed = state { return true }
-        return isBusy
+        switch state {
+        case .committed, .failed(.outcomeUnknown): true
+        default: isBusy
+        }
     }
 }

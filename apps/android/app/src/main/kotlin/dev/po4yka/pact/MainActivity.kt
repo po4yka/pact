@@ -153,6 +153,7 @@ class MainActivity : ComponentActivity() {
                     onOpenCameraSettings = { openAppSettings() },
                     haptics = haptics,
                     directory = directory,
+                    openRequests = if (directory) ({ transferRequests++ }) else null,
                     transfers =
                         trialTransfers(
                             active.model,
@@ -165,7 +166,10 @@ class MainActivity : ComponentActivity() {
             }
 
         requests = area(directory = false)
-        contacts = if (session?.model?.hasDirectory == true) area(directory = true) else null
+        contacts =
+            if (TRIAL_AVAILABLE && (!secure || session?.model?.hasDirectory == true))
+                area(directory = true)
+            else null
     }
 
     override fun onNewIntent(intent: Intent) {

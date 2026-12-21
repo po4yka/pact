@@ -41,7 +41,7 @@ public protocol RequestSession: AnyObject, Sendable {
 nonisolated struct InboxApprovalService: ApprovalService {
     let session: any RequestSession
     let onSigned: @MainActor @Sendable (Data) -> Void
-    let onFailed: @MainActor @Sendable () async -> Void
+    let onFailed: @MainActor @Sendable (ApprovalError) async -> Void
 
     func decide(
         _ review: ApprovalReview,
@@ -58,7 +58,7 @@ nonisolated struct InboxApprovalService: ApprovalService {
             )
             await onSigned(answer)
         } catch {
-            await onFailed()
+            await onFailed(error)
             throw error
         }
     }

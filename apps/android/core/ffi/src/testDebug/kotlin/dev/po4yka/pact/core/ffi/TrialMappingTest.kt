@@ -40,6 +40,7 @@ class TrialMappingTest {
         val payment = TrialPayment("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent")
         val history =
             TrialHistory(
+                id,
                 null,
                 id,
                 "Phone",
@@ -52,6 +53,13 @@ class TrialMappingTest {
                 TrialIntentKind.CLAIM_CONFIRMATION,
                 null,
             )
+        val ref = HistoryRef(id.copyOf())
+        val incoming = history.copy(incoming = true).toModel()
+        val other = history.copy(incoming = true, historyRef = ByteArray(id.size)).toModel()
+        assertEquals(ref, incoming.historyRef)
+        assertEquals(incoming, ref.match(listOf(other, incoming)))
+        assertNull(ref.match(listOf(incoming, incoming)))
+        assertNull(ref.match(listOf(history.toModel(), other)))
         assertEquals("A1B2 C3D4", history.toModel().deviceId)
         assertEquals(payment.toModel(), history.toModel().terms)
         val expired = history.copy(payment = null)
@@ -87,6 +95,7 @@ class TrialMappingTest {
     fun reviewCopiesEachValue() {
         val review =
             TrialReview(
+                historyRef = id,
                 operationId = id,
                 requesterFingerprint = "A1B2 C3D4",
                 requesterDevice = "Phone",
@@ -103,6 +112,7 @@ class TrialMappingTest {
 
         val model = review.toModel()
 
+        assertEquals(HistoryRef(id.copyOf()), model.historyRef)
         assertEquals(OperationId(id), model.operationId)
         assertEquals("A1B2 C3D4", model.requester)
         assertEquals("A1B2 C3D4", model.requesterFingerprint)
@@ -128,6 +138,7 @@ class TrialMappingTest {
         val mapped =
             TrialTrustState.entries.map { state ->
                 TrialReview(
+                        historyRef = null,
                         operationId = id,
                         requesterFingerprint = "A",
                         requesterDevice = "D",

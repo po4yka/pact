@@ -44,7 +44,7 @@ class TaskScreenNavigationTest {
 
     @Test
     @Config(qualifiers = "w360dp-h800dp")
-    fun settingsExercisesReturnToTheLiveDestinationWithoutOpeningTheVault() {
+    fun settingsExercisesReturnToTheDestinationForThisMode() {
         compose.setContent {
             PactTheme {
                 PactNavDisplay(
@@ -62,12 +62,19 @@ class TaskScreenNavigationTest {
         tap("Settings")
         tap("Read a sample reply")
         tap("Finish practice")
-        compose.onNodeWithText("Live inbox").assertIsDisplayed()
+        compose
+            .onNodeWithText(if (TRIAL_AVAILABLE) "Live inbox" else "Locked vault")
+            .assertIsDisplayed()
         tap("Settings")
         tap("Compare sample codes")
         tap("Finish practice")
-        compose.onNodeWithText("Locked contacts").assertIsDisplayed()
-        compose.onNodeWithText("Locked vault").assertDoesNotExist()
+        if (TRIAL_AVAILABLE) {
+            compose.onNodeWithText("Locked contacts").assertIsDisplayed()
+            compose.onNodeWithText("Locked vault").assertDoesNotExist()
+        } else {
+            compose.onNodeWithText("Locked contacts").assertDoesNotExist()
+            compose.onNodeWithText("Locked vault").assertIsDisplayed()
+        }
     }
 
     private fun checkHiding() {
@@ -84,14 +91,14 @@ class TaskScreenNavigationTest {
                 ) {}
             }
         }
-        compose.onNodeWithText("Requests").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText(requestsTab).performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Inbox screen").assertIsDisplayed()
-        compose.onNodeWithText("Contacts").assertIsDisplayed()
+        compose.onNodeWithText(contactsTab).assertIsDisplayed()
         compose.runOnIdle { task.value = true }
         compose.onNodeWithText("Review screen").assertIsDisplayed()
-        compose.onNodeWithText("Contacts").assertDoesNotExist()
+        compose.onNodeWithText(contactsTab).assertDoesNotExist()
         compose.runOnIdle { task.value = false }
         compose.onNodeWithText("Inbox screen").assertIsDisplayed()
-        compose.onNodeWithText("Contacts").assertIsDisplayed()
+        compose.onNodeWithText(contactsTab).assertIsDisplayed()
     }
 }

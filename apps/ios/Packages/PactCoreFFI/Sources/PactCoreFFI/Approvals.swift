@@ -100,6 +100,8 @@ public enum ApprovalIntent: Sendable, Equatable, Hashable {
 
 /// A request that is ready for the review of the user.
 public struct ApprovalReview: Sendable, Equatable {
+    /// An opaque lookup key for the local journal only.
+    public let historyRef: Data?
     /// The identifier of the prepared operation.
     public let operationID: OperationID
     /// The contact label, or the device fingerprint for a trial request.
@@ -129,6 +131,7 @@ public struct ApprovalReview: Sendable, Equatable {
 
     /// Creates a review.
     public init(
+        historyRef: Data? = nil,
         operationID: OperationID,
         requester: String,
         requesterDevice: String,
@@ -143,6 +146,7 @@ public struct ApprovalReview: Sendable, Equatable {
         trustedConfirmationRequired: Bool,
         requesterFingerprint: String? = nil
     ) {
+        self.historyRef = historyRef
         self.operationID = operationID
         self.requester = requester
         self.requesterFingerprint = requesterFingerprint

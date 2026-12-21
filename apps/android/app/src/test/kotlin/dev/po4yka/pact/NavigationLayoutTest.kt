@@ -54,13 +54,13 @@ class NavigationLayoutTest {
     fun compactWindowShowsTheNavigationBar() {
         checkLayout("bar", NavigationSuiteType.NavigationBar)
         compose.onNodeWithContentDescription("How Pact works").performClick()
-        compose.onNodeWithText("Contacts").assertDoesNotExist()
+        compose.onNodeWithText(contactsTab).assertDoesNotExist()
         compose.mainClock.advanceTimeBy(3300)
         compose.onNodeWithText("See an example").performClick()
         repeat(5) { compose.onNodeWithContentDescription("Next scene").performClick() }
         compose.onNodeWithText("Try sample codes").performClick()
         compose.onNodeWithText("Compare two codes").assertIsDisplayed()
-        compose.onNode(hasText("Contacts") and hasClickAction()).assertIsSelected()
+        compose.onNode(hasText(contactsTab) and hasClickAction()).assertIsSelected()
         compose.onNodeWithText("Vault").performClick()
         compose.onNodeWithText("See an example").assertDoesNotExist()
         compose.onNodeWithContentDescription("How Pact works").performClick()
@@ -69,7 +69,7 @@ class NavigationLayoutTest {
         compose.mainClock.advanceTimeBy(42000)
         compose.onNodeWithText("Read a sample reply").performClick()
         compose.onNodeWithText("Read a reply").assertIsDisplayed()
-        compose.onNode(hasText("Requests") and hasClickAction()).assertIsSelected()
+        compose.onNode(hasText(requestsTab) and hasClickAction()).assertIsSelected()
     }
 
     @Test
@@ -80,7 +80,7 @@ class NavigationLayoutTest {
     @Config(qualifiers = "w800dp-h360dp")
     fun compactHeightWindowShowsTheNavigationBar() {
         compose.setContent { PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} } }
-        compose.onNodeWithText("Requests").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText(requestsTab).performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Read a reply").assertIsDisplayed()
         compose.assertNavigationSuite(NavigationSuiteType.NavigationBar)
         compose.onRoot().assertAccessible()
@@ -129,7 +129,9 @@ class NavigationLayoutTest {
         compose.setContent {
             PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} }
         }
-        compose.onNodeWithText("Запросы").performSemanticsAction(SemanticsActions.OnClick)
+        compose
+            .onNodeWithText(if (TRIAL_AVAILABLE) "Запросы" else "Примеры")
+            .performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Запрос отклонён").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/navigation_requests_ru.png")
@@ -140,7 +142,7 @@ class NavigationLayoutTest {
         compose.onNodeWithText("Срок истёк").performScrollTo().performClick()
         compose.onNodeWithText("Верно").assertIsDisplayed()
         compose.onRoot().assertAccessible()
-        compose.onNodeWithText("Контакты").performClick()
+        compose.onNodeWithText(if (TRIAL_AVAILABLE) "Контакты" else "Коды").performClick()
         compose.onNodeWithText("Все строки совпадают").performScrollTo().performClick()
         compose.onNodeWithText("Новые коды").performScrollTo().performClick()
         compose.onNodeWithText("Все строки совпадают").performScrollTo().assertIsDisplayed()
@@ -151,15 +153,15 @@ class NavigationLayoutTest {
     @Config(qualifiers = "w360dp-h800dp")
     fun switchingAndInterruptingTabsNeverComposesTwoExercisesAtOnce() {
         compose.setContent { PactTheme { PactNavDisplay(onLeaveVault = {}) {} } }
-        compose.onNodeWithText("Requests").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText(requestsTab).performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Read a reply").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.mainClock.autoAdvance = false
         for ((tab, title, previous) in
             listOf(
-                Triple("Contacts", "Compare two codes", "Read a reply"),
-                Triple("Requests", "Read a reply", "Compare two codes"),
-                Triple("Contacts", "Compare two codes", "Read a reply"),
+                Triple(contactsTab, "Compare two codes", "Read a reply"),
+                Triple(requestsTab, "Read a reply", "Compare two codes"),
+                Triple(contactsTab, "Compare two codes", "Read a reply"),
             )) {
             compose.onNodeWithText(tab).performSemanticsAction(SemanticsActions.OnClick)
             repeat(4) {
@@ -186,8 +188,8 @@ class NavigationLayoutTest {
                 PactNavDisplay(onLeaveVault = { leaves++ }, vaultRequests = requests.intValue) {}
             }
         }
-        compose.onNodeWithText("Requests").performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNode(hasText("Requests") and hasClickAction()).assertIsSelected()
+        compose.onNodeWithText(requestsTab).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasText(requestsTab) and hasClickAction()).assertIsSelected()
         assertEquals(1, leaves)
 
         requests.intValue++

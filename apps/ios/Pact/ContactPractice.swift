@@ -67,8 +67,10 @@ struct ContactPractice: View {
     /// The answer of the user: a row number, or `nil` for "All rows match".
     private enum Answer: Equatable { case pending, chosen(Int?) }
     @State private var answer = Answer.pending
+    @State private var marks: Set<Int> = []
+    @State private var pickingRow = false
     @AccessibilityFocusState private var resultFocused: Bool
-    @AccessibilityFocusState private var startFocused: Bool
+    @AccessibilityFocusState private var focusedRow: Int?
 
     var body: some View {
         NavigationStack {
@@ -79,21 +81,25 @@ struct ContactPractice: View {
                     PracticeGroup {
                         feedback(chosen)
                         Button {
+                            marks.removeAll()
                             exercise = CodeExercise()
                             answer = .pending
-                            startFocused = true
+                            focusedRow = 1
                         } label: {
                             Text("New codes")
                                 .font(.title3.bold())
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(Color(uiColor: .label))
+                        .foregroundStyle(Color(uiColor: .systemBackground))
                         .controlSize(.large)
                     }
                     .id(PracticeAnchor.feedback)
                 }
             }
-            .navigationTitle("Contacts")
+            .navigationTitle("Sample codes")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if let finish {
                     ToolbarItem(placement: .cancellationAction) {
@@ -111,38 +117,61 @@ struct ContactPractice: View {
         PracticeGroup {
             PracticeHeader(
                 title: "Compare two codes",
-                notice: "Practice only. These codes do not link devices or save contacts."
+                notice: "Sample codes. No devices are linked."
             )
-            Text(
-                "Compare each pair. Select the row that differs or confirm that all rows match."
-            )
-            .font(.headline)
-            .lineSpacing(3)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityFocused($startFocused)
+            if answer == .pending {
+                Text("Compare each pair. Marks help you keep your place only.")
+                    .font(.headline)
+                    .lineSpacing(3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
-    private var codeRows: some View {
+    @ViewBuilder private var codeRows: some View {
         PracticeGroup(spacing: 4) {
             ForEach(Array(exercise.rows.enumerated()), id: \.offset) { index, row in
                 if index > 0 { Divider() }
                 comparison(index + 1, row: row)
             }
-            if answer == .pending {
-                Divider()
+        }
+        if answer == .pending {
+            Text("Rows marked: \(marks.count) of \(exercise.rows.count)")
+                .font(.subheadline)
+                .accessibilityIdentifier("practice.marked")
+            PracticeGroup(spacing: 4) {
                 Button {
                     choose(nil)
                 } label: {
-                    Text("All rows match")
-                        .font(.body)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
+                    decisionLabel("All rows match")
+                }
+                Divider()
+                Button {
+                    pickingRow = true
+                } label: {
+                    decisionLabel("The codes are different")
+                }
+                .confirmationDialog(
+                    "Which row differs?",
+                    isPresented: $pickingRow,
+                    titleVisibility: .visible
+                ) {
+                    ForEach(1...exercise.rows.count, id: \.self) { number in
+                        Button("Row \(number)") { choose(number) }
+                            .accessibilityIdentifier("practice.difference.\(number)")
+                    }
                 }
             }
         }
+    }
+
+    private func decisionLabel(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.body)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
     }
 
     private func choose(_ index: Int?) {
@@ -159,13 +188,15 @@ struct ContactPractice: View {
         return ZStack(alignment: .leading) {
             if answer == .pending {
                 Button {
-                    choose(number)
+                    if marks.contains(number) { marks.remove(number) } else { marks.insert(number) }
                 } label: {
                     comparisonContent(number, row: row)
                 }
                 .foregroundStyle(.primary)
+                .accessibilityAddTraits(marks.contains(number) ? .isSelected : [])
                 .accessibilityLabel(Text("Row \(number)"))
                 .accessibilityValue(Text(verbatim: row.reading))
+                .accessibilityFocused($focusedRow, equals: number)
             } else {
                 let label = String(localized: "Row \(number)")
                 comparisonContent(number, row: row)
@@ -195,17 +226,29 @@ struct ContactPractice: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
             : AnyLayout(HStackLayout(spacing: 14))
         return layout {
-            Text("Row \(number)")
-                .font(.body)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Text("Row \(number)")
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                if vertical { mark(number) }
+            }
+            .font(.body)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
             Text(verbatim: row.first).monospaced()
             Text(verbatim: row.second).monospaced()
+            if !vertical { mark(number) }
         }
         .font(.body)
         .padding(.vertical, 4)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
+    }
+
+    private func mark(_ number: Int) -> some View {
+        Image(systemName: marks.contains(number) ? "checkmark.circle.fill" : "circle")
+            .opacity(answer == .pending ? 1 : 0)
+            .accessibilityHidden(true)
     }
 
     private func label(_ answer: Int?) -> Text {

@@ -26,7 +26,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.FactHeadline
-import dev.po4yka.pact.core.designsystem.FactListItem
+import dev.po4yka.pact.core.designsystem.ResultFactItem
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.StatusContent
 import dev.po4yka.pact.core.designsystem.StatusRole
@@ -35,6 +35,7 @@ import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.FactStatus
 import dev.po4yka.pact.core.ffi.FactSubject
 import dev.po4yka.pact.core.ffi.ResponseResult
+import dev.po4yka.pact.core.ffi.ResultFact
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
@@ -57,7 +58,7 @@ fun ResultScreen(
 ) {
     val facts = result.facts.map { it.content() }.toImmutableList()
     val headline = result.headline?.let { facts.getOrNull(it) }
-    val decision = result.verifiedAnswer()
+    val decision = result.verifiedAnswer()?.content()
     ResultFeedback(result, facts, haptics)
     Scaffold(
         modifier = modifier,
@@ -85,28 +86,29 @@ fun ResultScreen(
             if (decision != null) {
                 item {
                     Text(
-                        stringResource(
-                            if (decision == Decision.Approve) R.string.result_approve
-                            else R.string.result_decline,
-                        ),
+                        decision.label,
                         Modifier.padding(16.dp).semantics { heading() }.sensitiveData(),
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
             }
             item { SectionTitle(stringResource(R.string.result_facts_title)) }
-            items(facts) { FactListItem(it) }
+            items(facts) { ResultFactItem(it) }
         }
     }
 }
 
-private fun ResponseResult.verifiedAnswer(): Decision? = decision?.takeIf { answer ->
-    facts.any { fact ->
+internal fun ResponseResult.verifiedAnswer(): ResultFact? {
+    val answer = decision ?: return null
+    if (
+        headline != null ||
+            facts.any { it.status == FactStatus.Failed || it.status == FactStatus.NeedsAttention }
+    )
+        return null
+    return facts.firstOrNull { fact ->
         fact.status == FactStatus.Confirmed &&
             (fact.subject as? FactSubject.Meaning)?.decision == answer
-    } &&
-        headline == null &&
-        facts.none { it.status == FactStatus.Failed || it.status == FactStatus.NeedsAttention }
+    }
 }
 
 /**

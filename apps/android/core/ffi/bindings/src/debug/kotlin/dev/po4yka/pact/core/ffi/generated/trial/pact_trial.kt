@@ -6096,6 +6096,11 @@ public object FfiConverterTypeTrialFile: FfiConverterRustBuffer<TrialFile> {
  */
 data class TrialHistory (
     /**
+     * Local lookup only. This value never authorizes a decision or leaves the device.
+     */
+    val `historyRef`: kotlin.ByteArray?
+    ,
+    /**
      * The original remote check, when available in the local journal.
      */
     val `remote`: TrialRemoteVerification?
@@ -6165,6 +6170,7 @@ data class TrialHistory (
 public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory> {
     override fun read(buf: ByteBuffer): TrialHistory {
         return TrialHistory(
+            FfiConverterOptionalByteArray.read(buf),
             FfiConverterOptionalTypeTrialRemoteVerification.read(buf),
             FfiConverterByteArray.read(buf),
             FfiConverterString.read(buf),
@@ -6180,6 +6186,7 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
     }
 
     override fun allocationSize(value: TrialHistory) = (
+            FfiConverterOptionalByteArray.allocationSize(value.`historyRef`) +
             FfiConverterOptionalTypeTrialRemoteVerification.allocationSize(value.`remote`) +
             FfiConverterByteArray.allocationSize(value.`relationshipId`) +
             FfiConverterString.allocationSize(value.`deviceName`) +
@@ -6194,6 +6201,7 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
     )
 
     override fun write(value: TrialHistory, buf: ByteBuffer) {
+            FfiConverterOptionalByteArray.write(value.`historyRef`, buf)
             FfiConverterOptionalTypeTrialRemoteVerification.write(value.`remote`, buf)
             FfiConverterByteArray.write(value.`relationshipId`, buf)
             FfiConverterString.write(value.`deviceName`, buf)
@@ -7112,6 +7120,11 @@ public object FfiConverterTypeTrialResume: FfiConverterRustBuffer<TrialResume> {
  */
 data class TrialReview (
     /**
+     * Local lookup only. This value never authorizes a decision or leaves the device.
+     */
+    val `historyRef`: kotlin.ByteArray?
+    ,
+    /**
      * The identifier of the prepared operation (32 bytes).
      */
     val `operationId`: kotlin.ByteArray
@@ -7188,6 +7201,7 @@ data class TrialReview (
 public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
     override fun read(buf: ByteBuffer): TrialReview {
         return TrialReview(
+            FfiConverterOptionalByteArray.read(buf),
             FfiConverterByteArray.read(buf),
             FfiConverterString.read(buf),
             FfiConverterString.read(buf),
@@ -7204,6 +7218,7 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
     }
 
     override fun allocationSize(value: TrialReview) = (
+            FfiConverterOptionalByteArray.allocationSize(value.`historyRef`) +
             FfiConverterByteArray.allocationSize(value.`operationId`) +
             FfiConverterString.allocationSize(value.`requesterFingerprint`) +
             FfiConverterString.allocationSize(value.`requesterDevice`) +
@@ -7219,6 +7234,7 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
     )
 
     override fun write(value: TrialReview, buf: ByteBuffer) {
+            FfiConverterOptionalByteArray.write(value.`historyRef`, buf)
             FfiConverterByteArray.write(value.`operationId`, buf)
             FfiConverterString.write(value.`requesterFingerprint`, buf)
             FfiConverterString.write(value.`requesterDevice`, buf)

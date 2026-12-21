@@ -306,10 +306,10 @@ class InboxModel(
     }
 
     private fun openReview(request: PreparedRequest) {
-        mutableRoute.value = flows.review(request, ::onDecision)
+        mutableRoute.value = flows.review(request) { onDecision(it, request) }
     }
 
-    private fun onDecision(state: DecisionState) {
+    private fun onDecision(state: DecisionState, request: PreparedRequest) {
         when (state) {
             is DecisionState.Signed -> {
                 contents.signed(state.answer.bytes)
@@ -317,11 +317,16 @@ class InboxModel(
             }
             is DecisionState.Failed -> {
                 contents.incomingOpen = false
-                if (persistent == null) scope.launch { sync(leaveRoute = false) }
-                else if (state.failure == DecisionFailure.OutcomeUnknown) {
+                if (persistent == null) {
+                    if (state.failure == DecisionFailure.OutcomeUnknown) contents.clear()
+                    scope.launch { sync(leaveRoute = false) }
+                } else if (state.failure == DecisionFailure.OutcomeUnknown) {
                     lockSession()
                     contents.clear()
                     mutableBook.value = null
+                    mutableState.update {
+                        it.copy(checkHistoryAfterUnlock = true, historyRef = request.historyRef)
+                    }
                 } else launchExclusive { contents.reload(persistent, book.value?.selected) }
             }
             else -> Unit
@@ -353,7 +358,8 @@ class InboxModel(
         else if (saved) launchExclusive { contents.reload(persistent) }
     }
 
-    internal fun select(contact: SavedContact) = directory.select(contact)
+    internal fun select(contact: SavedContact, opened: (() -> Unit)? = null) =
+        directory.select(contact, opened)
 
     internal suspend fun resumeDirectory(selected: SavedContact?) =
         directory.resumeDirectory(selected)

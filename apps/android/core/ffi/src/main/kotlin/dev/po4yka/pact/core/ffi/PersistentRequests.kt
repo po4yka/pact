@@ -75,6 +75,7 @@ internal constructor(
     intent: RecordedIntent,
     public val deviceId: String,
     public val remote: String? = null,
+    public val historyRef: HistoryRef? = null,
 ) {
     public val kind: RequestKind = intent.kind
     public val terms: RequestTerms? = intent.terms
@@ -137,4 +138,21 @@ public interface PersistentRequests : RequestSession, SavedDevices {
 
     /** With no payment, the 24-hour request checks the selected contact. */
     public suspend fun requestDeferred(payment: PaymentInput?): ByteArray
+}
+
+/** A local journal key. It cannot authorize a request. */
+public class HistoryRef internal constructor(bytes: ByteArray) {
+    private val value = bytes.copyOf()
+
+    /** Ambiguous and missing keys must leave the full history available. */
+    public fun match(records: List<RequestRecord>): RequestRecord? = records.singleOrNull {
+        it.incoming && it.historyRef == this
+    }
+
+    override fun equals(other: Any?): Boolean =
+        other is HistoryRef && value.contentEquals(other.value)
+
+    override fun hashCode(): Int = value.contentHashCode()
+
+    override fun toString(): String = "HistoryRef(..)"
 }
