@@ -76,10 +76,18 @@ fn rejects_malformed_text() {
     }
 }
 
-/// U+2800 is an assigned character that is not white space and shows as empty space.
+/// Each of these is an assigned character that is not white space and shows as empty space.
 #[test]
-fn rejects_the_blank_braille_pattern() {
-    for text in ["\u{2800}", "\u{2800}\u{2800}", "a\u{2800}b"] {
+fn rejects_the_blank_characters() {
+    for text in [
+        "\u{2800}",
+        "\u{2800}\u{2800}",
+        "a\u{2800}b",
+        "\u{16FE4}",
+        "a\u{16FE4}b",
+        "\u{1D159}",
+        "a\u{1D159}b",
+    ] {
         assert_eq!(
             CriticalText::new(text.to_owned()),
             Err(ErrorCategory::MalformedInput),

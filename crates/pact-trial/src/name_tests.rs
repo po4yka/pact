@@ -95,14 +95,16 @@ fn the_device_name_is_normalized_and_limited() {
     assert_eq!(normal(words).as_deref(), Some("a".repeat(63).as_str()));
 }
 
-/// Names that show as empty space. U+2800 BRAILLE PATTERN BLANK is a
-/// visible-category symbol, and the other characters are invisible.
-const BLANK_NAMES: [&str; 14] = [
+/// Names that show as empty space. U+2800, U+16FE4, and U+1D159 are blank
+/// characters of a visible category, and the other characters are invisible.
+const BLANK_NAMES: [&str; 16] = [
     "\u{2800}",
     "\u{2800}\u{2800}",
     " \u{2800} ",
     "\u{3000}\u{2800}\t",
     "\u{2800}\u{200d}",
+    "\u{16FE4}",
+    " \u{1D159} ",
     "\u{200c}\u{200d}",
     "\u{3164}",
     "\u{115f}\u{1160}",
