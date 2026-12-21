@@ -2,7 +2,7 @@
 
 # What works in Pact
 
-This inventory covers the main apps through [P7](ROADMAP.md#p7-local-journal-and-recovery). Use the [user guide](USER-GUIDE.md) for instructions. See the [roadmap](ROADMAP.md) for proposed work.
+This inventory describes the main apps after [#218](https://github.com/po4yka/pact/pull/218). Use the [user guide](USER-GUIDE.md) for instructions and the [roadmap](ROADMAP.md) for delivered and proposed work.
 
 ## Choose the build
 
@@ -12,7 +12,7 @@ This inventory covers the main apps through [P7](ROADMAP.md#p7-local-journal-and
 | Main app, trial | On iOS use Debug with the trial XCFramework. On Android use debug. Use test data only. The candidate journal is separate from the release vault. |
 | [Stage B apps](../tools/compatibility/approval-exchange/README.md) | Separate development tools for checks on devices. They have their own sessions and formats. A test here does not establish compatibility with the main apps. |
 
-In the tables, **Both** means the feature is in each main app in both build modes. **Trial** means the feature needs the candidate exchange. The entries describe code paths. For observed behavior on hardware, use the [device test plan](DEVICE-TEST-PLAN.md) and record the build and result.
+In the availability column, **Both** means the feature is in each main app in both build modes. **Trial** means the feature needs the candidate exchange. The entries describe code paths. For observed behavior on hardware, use the [device test plan](DEVICE-TEST-PLAN.md) and record the build and result.
 
 ## Local features and requests
 
@@ -22,13 +22,15 @@ In the tables, **Both** means the feature is in each main app in both build mode
 | Local release journal | [Atomic schema upgrade](adr/0048-release-journal.md) | Vault → Local journal | Vault → Local journal | Both. Prepare, inspect and clean local storage. No public exchange or transfer of trial authority. |
 | Clock and operation recovery | [Time checkpoints](../crates/pact-vault/src/journal/timing.rs) and [guidance](../crates/pact-ffi/src/lifecycle.rs) | Boot clock and journal actions | Boot clock and journal actions | Both. Only Rust can record a new timed operation. |
 | Build diagnostics | [Profile registry](../crates/pact-types/src/profile.rs) | Preview and share | Preview and share | Both. Local device checks stay out of the report. |
-| Contact details | [Local alias](../crates/pact-trial/src/persistent.rs) | Search, filter and edit | Search, filter and edit | Trial. The original device identity stays visible. |
+| Contact details | [Local alias](../crates/pact-trial/src/persistent.rs) | Search, filter and edit | Search, filter and edit | Trial. The alias does not replace the device name and fingerprint. The list marks a new contact after pairing. |
 | Resume saved operations | [Recovery tasks](../crates/pact-trial/src/recovery.rs) | Unlocked contacts | Unlocked contacts | Trial. Each transfer still needs a current check. |
 | Local recipient key | [Verify or rotate the vault recipient seed](../crates/pact-ffi/src/vault.rs) | Vault → Key for incoming requests | Vault → Key for incoming requests | Both. This key is separate from the data encryption key and the trial journal. |
-| Practice and shortcuts | No signing operation | Exercises, open app, lock vault | Exercises, open app, lock vault | Both |
+| [Guide and exercises](USER-GUIDE.md#try-pact-without-a-contact) | No signing operation | Replay from Settings, sample codes and replies | Replay from Settings, sample codes and replies | Both. Finish returns to the entry point. Trial actions for contacts and requests keep the normal access checks. |
+| Shortcuts | No signing operation | Open app or lock vault | Open app or lock vault | Both. The request shortcut needs the trial. |
+| Review and repeat delivery | Saved decision and packet | Separate amount line and confirmation sheet | Payee first and scrollable terms in the confirmation dialog | Trial. Repeat delivery uses the saved request or reply. |
 | Payment terms | [Shared draft validation](../crates/pact-ffi/src/approval.rs) | Local preview or trial request | Local preview or trial request | Release preview only. Trial can ask for a signed reply. |
 | Remote pairing | [Invitation and confirmation files](../crates/pact-trial/src/remote.rs) | Contacts → Add a contact remotely | Contacts → Add a contact remotely | Trial. [Contact checks only](USER-GUIDE.md#add-a-contact-remotely). |
-| In-person pairing | [Offers and introductions](../crates/pact-trial/src/pairing.rs) | Animated QR and two comparisons | Animated QR and two comparisons | Trial |
+| In-person pairing | [Offers and introductions](../crates/pact-trial/src/pairing.rs) | Animated QR and two comparisons | Animated QR and two comparisons | Trial. On a partially open iPhone Duo with enough space, the QR code and instructions occupy separate panels. |
 | Contacts, inbox and history | [Persistent exchange](../crates/pact-trial/src/persistent.rs) | Protected journal files | Protected journal files | Trial. One active request per contact. Full terms for up to 90 days. |
 | Contact check or payment claim | [Deadline checks](../crates/pact-trial/src/deferred.rs) | Five minutes or 24 hours | Five minutes or 24 hours | Trial. The longer window depends on the device clock. |
 | Family action or device proposal | [Typed terms](../crates/pact-protocol/src/action.rs) | Review and reply | Review and reply | Trial. Five minutes. Consent alone cannot change trust or execute an action. |

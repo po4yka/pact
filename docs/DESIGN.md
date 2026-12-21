@@ -213,6 +213,8 @@ The guide identifies the build mode. In the local build, **Examples** opens a sa
 
 Keep the question and the four code rows in place. In practice and in pairing, tap a row to mark your place. A mark does not verify a row or select a decision. Show the number of marked rows. Only the exercise asks which row differs after the user selects **The codes are different**. After a choice, remove the actions from the rows. Show the explanation below them. Explain that each phone shows one column during pairing. Compare the rows with the same number. Stop if any character differs. Apply a neutral background to the row that differs, even if the user chose another row. If all rows match, leave all backgrounds unchanged. In the reply exercise, keep the example and the question in place. Replace the choices with the explanation. A short line marks the explanation.
 
+At accessibility text sizes on iOS, put the instruction to compare pairs and the notice that no devices are linked above the first pair. Put the explanation of marks next to the count. Keep both codes in the first row visible without scrolling on the outer display of iPhone Duo.
+
 Show the answer and its text immediately. Use the fast effects token only for the row background, the line, or the background of a vault completion message. Reveal the answer if it lies outside the visible area. Only an explicit action starts the next example. Do not replay the emphasis when the screen restores an answer.
 
 The trial offers a count of incoming requests that need a decision. The user enables it for the unlocked session. The option is off by default. The application updates the count only while it runs, also when the CloudKit push on iOS is on, so the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
@@ -244,6 +246,8 @@ Confirmation of a decision (decision of the owner, 3 December 2026):
 1. **Approve.** A press of the approve button opens one confirmation step. For a payment request, ask “Did you request this transfer?” and show the amount from the verified terms on the final button. The step repeats the decision, the intent type, and the critical terms, for example the amount, the currency, and the payee. It has two actions: the approve action, with the same label as the button, and "Cancel". After the approve action, the system authorization prompt follows.
 2. **Decline and the other decisions.** The system authorization prompt follows the press directly. Pact shows no confirmation step, so that a decline stays fast when a caller puts pressure on the user.
 3. **No other step.** Pact adds no further confirmation step to a decision ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
+
+In the inbox, use **Send request again** for an outgoing request and **Send reply again** for a saved reply. Name the same object in the accessibility label. Reuse the saved packet. A new request is a separate action.
 
 Keep all digits and the currency inside the button background at each text size. On iOS, use a separate line for the amount. In the Android transfer dialog, show the payee first and indicate the scroll position when the terms do not fit.
 
@@ -309,6 +313,8 @@ Use equal tones for the two halves during transfer and while an operation runs. 
 Keep the QR code and its quiet zone on one side of a fold. On a wide, partially open iPhone, put the instructions and the action on the other side.
 
 For multipart QR input, count unique accepted parts for the current code only. Show an indeterminate indicator if the total is unknown. A complete scan does not establish trust.
+
+Keep the device name, its source and the full fingerprint readable at large text sizes. On iOS, let the entire identity block grow in a contact button. The **New contact** mark identifies the entry added by pairing. It does not state how the user verified that device.
 
 On iOS, the user enters the name of the phone on the first step of the first pairing. The field starts with `iPhone`. Remote pairing and the restore of an archive show the same field until the device has a name. The error is a text below the field, and it states what to change. After the first offer the name is fixed, and the field does not show. Android uses the name from the system settings.
 

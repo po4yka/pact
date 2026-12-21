@@ -49,6 +49,30 @@ P6 improved navigation, review screens and accessibility in both clients. Use th
 | P7.9 | [Two and three participants and a virtual file relay](../tools/compatibility/README.md#trial-file-relay-without-phones). | The host uses test signers. |
 | P7.10 | [Readiness checks](../tools/test_mobile_readiness.py) link the documented scope to the code. | Device and release conditions stay open. |
 
+## Mobile changes after P7
+
+These changes apply to the main apps. They do not change the production admission policy.
+
+| Area | Merged behavior | How to check it |
+| --- | --- | --- |
+| Interface and motion | [#198](https://github.com/po4yka/pact/pull/198) and [#200](https://github.com/po4yka/pact/pull/200) use a common seal in the icons, guide and app. | Check [motion and reduced motion](PERFORMANCE.md) separately from the device exchange. |
+| Decisions and display changes | [#205](https://github.com/po4yka/pact/pull/205), [#209](https://github.com/po4yka/pact/pull/209), [#210](https://github.com/po4yka/pact/pull/210) and [#213](https://github.com/po4yka/pact/pull/213) cover request review, pairing and continuity of input on iPhone Duo. | Change the display during entry and review. Verify the terms again before approval. |
+| Directory | [#211](https://github.com/po4yka/pact/pull/211) and [#212](https://github.com/po4yka/pact/pull/212) cover names after unlock and the new contact mark. | Check the name, fingerprint and mark. Lock the directory and check the root screen. |
+| Practice and accessibility | [#214](https://github.com/po4yka/pact/pull/214) and [#218](https://github.com/po4yka/pact/pull/218) add replay, return to the entry point, distinct resend actions and layouts for large text and folds. | Run the [device checks](DEVICE-TEST-PLAN.md#device-and-release-checks) in both languages. |
+
+### Follow-up to the simulator checks
+
+The [21 December report](research/2026-12-21-simulator-checks.md#defects) records the original findings. Use this table to select regression checks on a later build. It does not record physical device acceptance.
+
+| Finding | Change | Repeat on the target build |
+| --- | --- | --- |
+| S1, S2 | [Android pairing](https://github.com/po4yka/pact/pull/210) starts a fresh exchange after unlock and centers the camera preview. | Reject a comparison. Cancel the next unlock, then try again. Check the preview in both orientations. |
+| S3, S4 | [iOS pairing](https://github.com/po4yka/pact/pull/210) explains scanner failure and scrolls to the final action in the large text test. | Check denied camera access separately from an unavailable scanner. Complete both comparisons at maximum text size. |
+| S5 | [Payment and proposal drafts](https://github.com/po4yka/pact/pull/209) survive a display change. [Remote checks](https://github.com/po4yka/pact/pull/213) also keep input within the current step. | Open Duo during entry. Check that a change of display and a lock have different effects. |
+| S6, S7, S8 | [Reading position and pairing](https://github.com/po4yka/pact/pull/210) and [fold layout](https://github.com/po4yka/pact/pull/218) address the fold, scroll position and first action. | Check the QR margin, current row and first pairing action. Repeat on the outer display in Russian. |
+
+The [archive key](../apps/ios/Packages/PactRequests/Sources/PactRequests/ArchivePanel.swift) stays in the sheet. Do not assume that it survives a change of display. Test this separately from payment drafts.
+
 ## P5 · Proposed release work
 
 Use the [release checklist](RELEASE-READINESS.md) to track evidence. The order below describes dependencies. It does not authorize a change to the profile registry.
@@ -63,4 +87,4 @@ Use the [release checklist](RELEASE-READINESS.md) to track evidence. The order b
 
 ## Separate projects
 
-[Architecture §2.2](ARCHITECTURE.md#22-functions-that-need-a-separate-specification) lists work outside the first version. Remote initial pairing, group quorum, guardian recovery, messaging, a voice code, a duress signal and third-party integrations each need a separate design and review. The [quorum experiment](../tools/compatibility/approval-exchange/QUORUM.md) is a development tool. A signed payment claim never moves money.
+[Architecture §2.2](ARCHITECTURE.md#22-functions-that-need-a-separate-specification) lists work outside the first version. Production remote pairing, group quorum, guardian recovery, messaging, a voice code, a duress signal and third-party integrations each need a separate design and review. The [trial remote procedure](adr/0046-remote-contacts.md) permits contact checks only. The [quorum experiment](../tools/compatibility/approval-exchange/QUORUM.md) is a development tool. A signed payment claim never moves money.

@@ -4,6 +4,15 @@
 
 For a device experiment, use the [Stage B exchange](approval-exchange/README.md) and the [hardware cases](../../docs/DEVICE-TEST-PLAN.md#stage-b). The main apps use a separate [trial journal](../../docs/adr/0039-persistent-requests.md). A host check below does not establish that either app can authorize a key on a physical device.
 
+| Question | Check |
+| --- | --- |
+| Do the native clients use the same payment, deadline and lifecycle examples as Rust? | [Shared behavior cases](../../protocol/README.md#shared-behavior-cases) |
+| Can the trial exchange files between simulated phones? | [Trial file relay](#trial-file-relay-without-phones) |
+| Can the separate device experiment complete a contact check? | [Stage B instructions](approval-exchange/README.md#run-one-check) |
+| Can installed main apps exchange requests on real phones? | [Main app trial plan](../../docs/DEVICE-TEST-PLAN.md#main-app-trial) |
+
+## Host checks
+
 The [Pact-Seal-2 capsule check](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) checks the candidate format with the Go standard library and Apple CryptoKit. Run the host check with Go 1.27.4 from the repository root:
 
 ```sh

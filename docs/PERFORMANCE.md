@@ -3,7 +3,7 @@
 # Pact: Motion Performance
 
 - **Document version:** 0.2
-- **Date:** 18 December 2026
+- **Initial measurement plan:** 18 December 2026
 - **Status:** Device benchmarks are optional.
 - **Scope:** Motion in the Android and iOS applications, including the practice screens.
 
@@ -32,9 +32,15 @@ The module `apps/android/benchmark` has the Macrobenchmark tests. The class `Mot
 | `vaultEntry` | On the Welcome lesson, tap "Go to vault". The vault seal plays its entrance on the screen that creates the vault. The measure block also contains the exit of the lesson and the entrance of the navigation bar. Each iteration starts a new process in the setup block, because the seal plays the entrance once for each vault view model. |
 | `profileOpenAndPredictiveBack` | On About, open the "Digital signatures" profile, then close it with a back swipe from the left edge. |
 | `predictiveBackFromAbout` | On About, go back to Settings with a back swipe from the left edge. |
-| `tabSwitches` | Select Requests, Contacts, Settings, and Vault in the navigation bar. |
-| `codeComparison` | In Contacts, choose "All rows match", read the result, and select "New codes". |
-| `replyPractice` | In Requests, choose "Request declined" for all five examples and start again. |
+| `tabSwitches` | Select Examples, Codes, Settings, and Vault in the navigation bar. |
+| `codeComparison` | In Codes, choose "All rows match", read the result, and select "New codes". |
+| `replyPractice` | In Examples, choose "Request declined" for all five examples and start again. |
+
+### Android selector compatibility
+
+The table gives the intended journeys as of [#218](https://github.com/po4yka/pact/pull/218). The [benchmark variant](../apps/android/app/build.gradle.kts) uses the [release policy](../apps/android/app/src/release/kotlin/dev/po4yka/pact/TrialPolicy.kt). The [navigation labels](../apps/android/app/src/main/kotlin/dev/po4yka/pact/PactNavDisplay.kt) are **Examples** and **Codes**. The [benchmark selectors](../apps/android/benchmark/src/main/kotlin/dev/po4yka/pact/benchmark/PactScreens.kt) still search for **Requests** and **Contacts**.
+
+Check the selectors before measuring `tabSwitches`, `codeComparison` or `replyPractice`. A missing tab means the journey did not run. Do not report a timing for that run.
 
 The tests measure the `benchmark` build type of `:app`. This build type has the R8 settings and the sources of `release`, it is profileable, and the debug key signs it. The benchmark module has only the `benchmark` variant. Thus `assembleDebug`, `assembleRelease`, and the release APK do not contain benchmark code. CI does not compile the module; it runs only the format, module-rule, and detekt checks on it. The application under test has no `INTERNET` permission; `verifyBenchmarkForbiddenPermissions` of `:app` checks the `benchmark` build. Only the test APK of the module has `INTERNET`, from the Macrobenchmark library: the library reads the traces through a trace processor on a localhost socket of the device. The test APK sends no data off the device.
 
@@ -89,9 +95,9 @@ The class `MotionPerformanceUITests` in `apps/ios/PactUITests` measures the two 
 | `testAboutDiscDragAndRelease` | `XCTHitchMetric` | On About, two fast drags of the seal, then two taps. |
 | `testVaultEntry` | `XCTHitchMetric` | On the Welcome lesson, tap "Go to vault". The vault seal plays its entrance on the screen that creates the vault. The measured interval also contains the exit of the lesson and the entrance of the tab bar. Each iteration launches the application again; the launch is not in the measured interval. |
 | `testProfileZoomAndBackSwipe` | `XCTHitchMetric`, `XCTOSSignpostMetric.navigationTransitionMetric`, `XCTOSSignpostMetric.customNavigationTransitionMetric` | On About, open the "Digital signatures" profile with the zoom transition, then close it with a swipe from the leading edge. |
-| `testTabSwitches` | `XCTHitchMetric` | Select Requests, Contacts, Settings, and Vault in the tab bar. |
-| `testCodeComparison` | `XCTHitchMetric` | In Contacts, choose "All rows match", read the result, and select "New codes". |
-| `testReplyPractice` | `XCTHitchMetric` | In Requests, choose "Request declined" for all five examples and start again. |
+| `testTabSwitches` | `XCTHitchMetric` | Select Examples, Codes, Settings, and Vault in the tab bar. |
+| `testCodeComparison` | `XCTHitchMetric` | In Codes, choose "All rows match", read the result, and select "New codes". |
+| `testReplyPractice` | `XCTHitchMetric` | In Examples, choose "Request declined" for all five examples and start again. |
 
 The `Pact` test plan skips the class, so `test.sh` and CI do not run it. The test plan `PactPerformance` runs only this class. The tests use the normal application, not the fake core, so they also run with the Release configuration.
 
