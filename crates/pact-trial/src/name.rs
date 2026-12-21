@@ -17,8 +17,9 @@ pub(crate) const MAX_DEVICE_NAME: usize = 64;
 /// the cut drops each character after it. A joiner (U+200C, U+200D) at the
 /// end goes too, because a cut can leave one. The result must then be a valid
 /// [`CriticalText`]: each other control, invisible, or unassigned character
-/// in the result rejects the name. [`CriticalText`] also rejects U+2800
-/// BRAILLE PATTERN BLANK. Thus a name that shows as empty space is rejected,
+/// in the result rejects the name. [`CriticalText`] also rejects the blank
+/// characters, such as U+2800 BRAILLE PATTERN BLANK and U+16FE4 KHITAN SMALL
+/// SCRIPT FILLER. Thus a name that shows as empty space is rejected,
 /// as a name of white space is.
 pub(crate) fn normalize(raw: &str) -> Option<String> {
     let mut text = raw.split_whitespace().collect::<Vec<_>>().join(" ");

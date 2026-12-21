@@ -69,14 +69,21 @@ impl fmt::Debug for CriticalText {
     }
 }
 
+/// The assigned characters that fonts draw as empty space although no Unicode
+/// property puts them in the invisible table: U+2800 BRAILLE PATTERN BLANK
+/// (So), U+16FE4 KHITAN SMALL SCRIPT FILLER (Mn), and U+1D159 MUSICAL SYMBOL
+/// NULL NOTEHEAD (So). A new member needs a review of its glyph, so the list
+/// is written by hand.
+const BLANK: [char; 3] = ['\u{2800}', '\u{16FE4}', '\u{1D159}'];
+
 /// Returns true for a control character (Unicode category Cc), a line or
-/// paragraph separator, U+2800 BRAILLE PATTERN BLANK, each character of the
+/// paragraph separator, each character of [`BLANK`], each character of the
 /// table of invisible characters, and each code point of the table of code
-/// points without an assigned character. U+2800 is a visible-category symbol
-/// (So) that fonts draw as empty space, so no Unicode property excludes it.
+/// points without an assigned character.
 fn is_prohibited(c: char) -> bool {
     c.is_control()
-        || matches!(c, '\u{2028}' | '\u{2029}' | '\u{2800}')
+        || matches!(c, '\u{2028}' | '\u{2029}')
+        || BLANK.contains(&c)
         || in_table(&invisible::RANGES, c)
         || in_table(&unassigned::RANGES, c)
 }
