@@ -9,7 +9,7 @@
     <string name="contact_notice">Учебные коды. Связь не создаётся.</string>
     <string name="contact_instruction">Сверьте пары. Отметки лишь помогают не потерять строку.</string>
     <string name="contact_same">Все строки совпадают</string>
-    <string name="contact_explain">При встрече сравните коды целиком на обоих телефонах. Если различается хотя бы один символ, остановитесь.</string>
+    <string name="contact_explain">При встрече на каждом телефоне свой столбец. Сверяйте строки с одинаковым номером. Если хоть один знак отличается, остановитесь.</string>
     <string name="contact_equal">Все строки совпадают. При настоящей сверке также убедитесь, что перед вами нужный человек.</string>
     <string name="contact_difference">В строке %1$d есть отличие. Остановите сверку.</string>
     <string name="contact_row">Строка %1$d</string>

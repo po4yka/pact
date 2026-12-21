@@ -180,36 +180,73 @@ struct PairingFlowView: View {
     }
 
     private func showStep(exchange: Int, scanned: Bool) -> some View {
-        page {
-            heading(requestsText("Show this code"))
+        GeometryReader { proxy in
+            if #available(iOS 27.1, *),
+                let fold = proxy.reservedRegions(kind: .division).first?.frame,
+                fold.height > fold.width, fold.minX >= 320, proxy.size.width - fold.maxX >= 280
+            {
+                HStack(spacing: fold.width) {
+                    PairingLiveCode(model: model)
+                        .padding(.horizontal, 16)
+                        .frame(width: fold.minX)
+                    ScrollView {
+                        showInstructions(exchange: exchange, scanned: scanned)
+                            .padding(20)
+                    }
+                    .frame(width: proxy.size.width - fold.maxX)
+                }
+                .frame(maxHeight: .infinity)
+            } else {
+                ScrollView {
+                    VStack(spacing: 12) {
+                        showHeading(exchange: exchange)
+                        PairingLiveCode(model: model)
+                        scanAction(scanned)
+                    }
+                    .padding(16)
+                }
+            }
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+
+    private func showInstructions(exchange: Int, scanned: Bool) -> some View {
+        VStack(spacing: 20) {
+            showHeading(exchange: exchange)
+            scanAction(scanned)
+        }
+    }
+
+    private func showHeading(exchange: Int) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 12) {
+                SplitDisc(stage: 0)
+                    .frame(width: 36, height: 36)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    heading(requestsText("Show this code"))
+                    Text(requestsText("Compare code \(exchange) of \(PairingModel.exchanges)"))
+                        .font(.subheadline)
+                }
+            }
             paragraph(
                 requestsText(
                     "Let the other phone scan this code from your screen. Do not send a photo of it."
                 )
             )
-        } actions: {
-            PairingLiveCode(model: model)
-                .frame(maxWidth: .infinity)
-            HStack(spacing: 16) {
-                SplitDisc(stage: 0)
-                    .frame(width: 44, height: 44)
-                Text(
-                    requestsText("Compare code \(exchange) of \(PairingModel.exchanges)")
-                )
-                .font(.headline)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .padding(.horizontal, 20)
-            .accessibilityElement(children: .combine)
-            if scanned {
-                primary(
-                    requestsText("The other phone has scanned it"),
-                    identifier: "pairing.show.done"
-                ) { model.otherScanned() }
-            } else {
-                primary(requestsText("Scan the other code"), identifier: "pairing.show.scan") {
-                    model.scan()
-                }
+        }
+    }
+
+    @ViewBuilder
+    private func scanAction(_ scanned: Bool) -> some View {
+        if scanned {
+            primary(
+                requestsText("The other phone has scanned it"),
+                identifier: "pairing.show.done"
+            ) { model.otherScanned() }
+        } else {
+            primary(requestsText("Scan the other code"), identifier: "pairing.show.scan") {
+                model.scan()
             }
         }
     }

@@ -26,6 +26,7 @@ struct RootView: View {
         @State private var importNotice: String?
     #endif
     @State private var tab = RootTab.vault
+    @State private var practiceOrigin = RootTab.vault
     @State private var replyExercise = false
     @State private var codeExercise = false
 
@@ -54,9 +55,11 @@ struct RootView: View {
         let selection = Binding(get: { tab }) { next in
             if next != .contacts { codeExercise = false }
             if next != .requests { replyExercise = false }
+            if !replyExercise && !codeExercise { practiceOrigin = .vault }
             tab.select(next, vault: vault)
         }
         let practice: (WelcomePractice) -> Void = { exercise in
+            if tab == .about || tab == .vault { practiceOrigin = tab }
             replyExercise = exercise == .replies
             codeExercise = exercise == .codes
             selection.wrappedValue = exercise == .codes ? .contacts : .requests
@@ -83,15 +86,15 @@ struct RootView: View {
                         )
                     } else {
                         ContactPractice(
-                            finish: finishCodes,
-                            trial: trialEnabled,
+                            finish: finishPractice,
+                            openContacts: contactsAction,
                             next: { practice(.replies) }
                         )
                     }
                 #else
                     ContactPractice(
-                        finish: finishCodes,
-                        trial: trialEnabled,
+                        finish: finishPractice,
+                        openContacts: contactsAction,
                         next: { practice(.replies) }
                     )
                 #endif
@@ -149,14 +152,27 @@ struct RootView: View {
         #endif
     }
 
-    private func finishCodes() {
+    private func finishPractice() {
         codeExercise = false
-        if !trialEnabled { tab = .vault }
+        replyExercise = false
+        tab.select(practiceOrigin, vault: vault)
+        practiceOrigin = .vault
     }
 
-    private func finishReplies() {
-        replyExercise = false
-        if !trialEnabled { tab = .vault }
+    private var contactsAction: (() -> Void)? {
+        guard trialEnabled else { return nil }
+        return {
+            codeExercise = false
+            practiceOrigin = .vault
+        }
+    }
+
+    private var requestsAction: (() -> Void)? {
+        guard trialEnabled else { return nil }
+        return {
+            replyExercise = false
+            practiceOrigin = .vault
+        }
     }
 
     private func settings(practice: @escaping (WelcomePractice) -> Void) -> some View {
@@ -208,7 +224,10 @@ struct RootView: View {
     @ViewBuilder private var requestsRoot: some View {
         #if DEBUG
             if replyExercise {
-                RequestPractice(finish: finishReplies, trial: trialEnabled)
+                RequestPractice(
+                    finish: finishPractice,
+                    openRequests: requestsAction
+                )
             } else if let layout = UITestAuditProbeLayout.layout(
                 arguments: ProcessInfo.processInfo.arguments
             ) {
@@ -220,10 +239,13 @@ struct RootView: View {
             } else if let trial {
                 TrialRequestsArea(trial: trial)
             } else {
-                RequestPractice(finish: finishReplies, trial: trialEnabled)
+                RequestPractice(
+                    finish: finishPractice,
+                    openRequests: requestsAction
+                )
             }
         #else
-            RequestPractice(finish: finishReplies, trial: trialEnabled)
+            RequestPractice(finish: finishPractice, openRequests: requestsAction)
         #endif
     }
 }

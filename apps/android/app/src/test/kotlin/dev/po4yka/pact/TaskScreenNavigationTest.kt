@@ -45,7 +45,7 @@ class TaskScreenNavigationTest {
 
     @Test
     @Config(qualifiers = "w360dp-h800dp")
-    fun settingsExercisesReturnToTheDestinationForThisMode() {
+    fun closingPracticeReturnsToSettingsAndContinuationOpensTheChosenDestination() {
         compose.setContent {
             PactTheme {
                 PactNavDisplay(
@@ -66,10 +66,14 @@ class TaskScreenNavigationTest {
         tap("Close")
         tap("Read a sample reply")
         tap("Finish practice")
-        compose
-            .onNodeWithText(if (TRIAL_AVAILABLE) "Live inbox" else "Locked vault")
-            .assertIsDisplayed()
-        tap("Settings")
+        compose.onNodeWithText("How Pact works").assertIsDisplayed()
+        if (TRIAL_AVAILABLE) {
+            tap("Read a sample reply")
+            tap("Request declined")
+            tap("Open requests")
+            compose.onNodeWithText("Live inbox").assertIsDisplayed()
+            tap("Settings")
+        }
         tap("Compare sample codes")
         tap("All rows match")
         tap(if (TRIAL_AVAILABLE) "Open contacts" else "Read a sample reply")
@@ -79,7 +83,7 @@ class TaskScreenNavigationTest {
             compose.onNodeWithText("Locked vault").assertDoesNotExist()
         } else {
             compose.onNodeWithText("Locked contacts").assertDoesNotExist()
-            compose.onNodeWithText("Locked vault").assertIsDisplayed()
+            compose.onNodeWithText("How Pact works").assertIsDisplayed()
         }
     }
 

@@ -177,6 +177,11 @@ nonisolated final class PracticeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Request declined"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["Requests"].isSelected)
         app.buttons["practice.finish"].tap()
+        XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: 5))
+        app.tabBars.buttons["Settings"].tap()
+        app.buttons["Read a sample reply"].tap()
+        app.buttons["Request declined"].tap()
+        app.buttons["Open requests"].tap()
         XCTAssertTrue(
             app.descendants(matching: .any)["requests.passcode"].waitForExistence(timeout: 5)
         )
@@ -294,6 +299,45 @@ nonisolated final class PracticeUITests: XCTestCase {
 }
 
 extension PracticeUITests {
+    @MainActor
+    func testFirstPairIsVisibleAtMaximumTextSize() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU", "-PactUITestPractice",
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
+        ]
+        app.launch()
+        openVaultIfNeeded(app)
+        let codes = app.tabBars.buttons["Коды"]
+        XCTAssertTrue(codes.waitForExistence(timeout: 15))
+        codes.tap()
+        let first = app.buttons["Строка 1"]
+        XCTAssertTrue(first.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        XCTAssertTrue(app.frame.contains(first.frame))
+        XCTAssertTrue(app.staticTexts["Сверьте пары. Связь не создаётся."].exists)
+        capture(app, name: "codes-ax5")
+    }
+
+    @MainActor
+    func testClosingAnExerciseReturnsToSettings() {
+        continueAfterFailure = false
+        let app = guide("unlock")
+        let settings = app.tabBars.buttons["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 15))
+        settings.tap()
+        for action in ["Compare sample codes", "Read a sample reply"] {
+            let start = app.buttons[action]
+            XCTAssertTrue(start.waitForExistence(timeout: 5))
+            start.tap()
+            let close = app.buttons["practice.finish"]
+            XCTAssertTrue(close.waitForExistence(timeout: 5))
+            close.tap()
+            XCTAssertTrue(start.waitForExistence(timeout: 5))
+            XCTAssertTrue(settings.isSelected)
+        }
+    }
+
     @MainActor
     func testSettingsCanReplayAndDismissTheExampleWithoutOpeningTheVault() {
         continueAfterFailure = false

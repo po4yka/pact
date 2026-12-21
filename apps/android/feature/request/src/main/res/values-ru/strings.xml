@@ -112,7 +112,8 @@
     <string name="inbox_outgoing_waiting">Ожидание ответа</string>
     <string name="inbox_answer">Ваш ответ для: %1$s</string>
     <string name="inbox_review_request">Проверить запрос</string>
-    <string name="inbox_send_again">Отправить снова</string>
+    <string name="inbox_resend_request">Снова отправить запрос</string>
+    <string name="inbox_resend_answer">Снова отправить ответ</string>
     <string name="inbox_end_session">Завершить сеанс</string>
     <string name="inbox_end_session_title">Завершить сеанс?</string>
     <string name="inbox_end_session_text">Pact забудет устройство из пары и открытые запросы. Чтобы продолжить, снова создайте пару.</string>

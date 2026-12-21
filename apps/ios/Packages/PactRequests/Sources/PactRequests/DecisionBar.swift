@@ -21,15 +21,20 @@ struct DecisionBar: View {
                 switch decision {
                 case .approve:
                     Button(action: onApprove) {
-                        label(Text(review.approveLabel))
+                        DecisionLabel(title: review.approveLabel, terms: review.terms)
                     }
                     .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.roundedRectangle(radius: 16))
                     .accessibilityIdentifier("review.decision.approve")
                 case .decline:
                     Button(action: onDecline) {
-                        label(Text(requestsText("Decline request")))
+                        DecisionLabel(
+                            title: requestsText("Decline request"),
+                            terms: review.terms
+                        )
                     }
                     .buttonStyle(.bordered)
+                    .buttonBorderShape(.roundedRectangle(radius: 16))
                     .tint(Color(uiColor: .label))
                     .accessibilityIdentifier("review.decision.decline")
                 }
@@ -37,11 +42,23 @@ struct DecisionBar: View {
         }
         .controlSize(.large)
     }
+}
 
-    private func label(_ text: Text) -> some View {
-        text
-            .font(.title3.bold())
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity)
+/// Keep the amount in the same button. Each line grows with Dynamic Type.
+struct DecisionLabel: View {
+    let title: LocalizedStringResource
+    let terms: ApprovalTerms
+
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(title)
+            if case .claimConfirmation(let claim) = terms {
+                Text(verbatim: claim.amount)
+            }
+        }
+        .font(.title3.bold())
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
     }
 }
