@@ -41,6 +41,8 @@ struct SendScreen: View {
                     Text(requestsText("Check the chat. Pact cannot verify delivery."))
                         .font(.headline)
                     Text(requestsText("The other app sees who receives your Pact data."))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("send.deliveryNotice")
                     Text(requestsText("Trial format. Use test data only."))
                         .font(.body)
                         .fixedSize(horizontal: false, vertical: true)
