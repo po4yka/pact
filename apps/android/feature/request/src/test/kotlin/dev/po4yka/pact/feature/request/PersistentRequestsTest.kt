@@ -347,6 +347,11 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
     private var pending = true
     private var reviewing = true
 
+    /** The contact that a pairing adds. */
+    fun add(contact: SavedContact) {
+        devices = devices.mutate { it.add(contact) }
+    }
+
     override suspend fun accept(reply: ByteArray) = REJECTED_RESULT
 
     override suspend fun contact(): String? = active?.deviceId

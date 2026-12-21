@@ -188,7 +188,7 @@ struct PairingModelTests {
     }
 
     /// Scans all parts of the reader of `exchange`.
-    func scanAll(_ model: PairingModel, exchange: Int) async {
+    static func scanAll(_ model: PairingModel, exchange: Int) async {
         let prefix = exchange == 1 ? "B-O" : "B-I"
         for number in 1...3 { await model.scanned("\(prefix)\(number)") }
     }
@@ -204,7 +204,7 @@ struct PairingModelTests {
         model.scan()
         #expect(model.step == .scan(exchange: 1))
         #expect(model.progress == nil)
-        await scanAll(model, exchange: 1)
+        await Self.scanAll(model, exchange: 1)
         #expect(model.step == .show(exchange: 1, scanned: true))
         #expect(model.part == "A-O2")
 
@@ -222,7 +222,7 @@ struct PairingModelTests {
         #expect(model.step == .show(exchange: 2, scanned: false))
         #expect(model.part == "A-I1")
         model.scan()
-        await scanAll(model, exchange: 2)
+        await Self.scanAll(model, exchange: 2)
         model.otherScanned()
         let second = PairingCode(
             position: 2,
@@ -307,7 +307,7 @@ struct PairingModelTests {
         let model = makeModel()
         await model.start()
         model.scan()
-        await scanAll(model, exchange: 1)
+        await Self.scanAll(model, exchange: 1)
         model.otherScanned()
         model.codesDiffer()
         #expect(model.step == .stopped(.mismatch))
@@ -325,7 +325,7 @@ struct PairingModelTests {
         let model = makeModel()
         await model.start()
         model.scan()
-        await scanAll(model, exchange: 1)
+        await Self.scanAll(model, exchange: 1)
         #expect(model.step == .stopped(.code))
         #expect(session.locks == 1)
     }
@@ -335,11 +335,11 @@ struct PairingModelTests {
         let model = makeModel()
         await model.start()
         model.scan()
-        await scanAll(model, exchange: 1)
+        await Self.scanAll(model, exchange: 1)
         model.otherScanned()
         await model.codesMatch()
         model.scan()
-        await scanAll(model, exchange: 2)
+        await Self.scanAll(model, exchange: 2)
         #expect(model.step == .stopped(.failure))
         #expect(session.locks == 1)
     }
@@ -347,7 +347,7 @@ struct PairingModelTests {
     @Test func aFailedPairStopsAndSavesNothingOnThisPhone() async {
         session.state.withLock { $0.pairResult = .failure(.failure) }
         let model = makeModel()
-        await reachTheDecision(model)
+        await Self.reachTheDecision(model)
         await model.add()
         #expect(model.step == .stopped(.failure))
         #expect(session.locks == 1)
@@ -356,7 +356,7 @@ struct PairingModelTests {
     @Test func anUncertainCommitRequiresCheckingTheSavedContactBeforeRetry() async {
         session.state.withLock { $0.pairResult = .failure(.outcomeUnknown) }
         let model = makeModel()
-        await reachTheDecision(model)
+        await Self.reachTheDecision(model)
         await model.add()
         model.startAgain()
         #expect(model.step == .stopped(.outcomeUnknown))
@@ -365,7 +365,7 @@ struct PairingModelTests {
 
     @Test func cancellingTheDecisionReturnsToTheSecondComparison() async {
         let model = makeModel()
-        await reachTheDecision(model)
+        await Self.reachTheDecision(model)
         model.cancelConfirm()
         #expect(
             model.step
@@ -423,7 +423,7 @@ struct PairingModelTests {
 
     @Test func closeAtTheWaitIsDoneAndKeepsTheContact() async {
         let model = makeModel()
-        await reachTheDecision(model)
+        await Self.reachTheDecision(model)
         await model.add()
         model.close()
         #expect(session.locks == 0)
@@ -457,14 +457,14 @@ struct PairingModelTests {
         #expect(model.part == stopped)
     }
 
-    private func reachTheDecision(_ model: PairingModel) async {
+    static func reachTheDecision(_ model: PairingModel) async {
         await model.start()
         model.scan()
-        await scanAll(model, exchange: 1)
+        await Self.scanAll(model, exchange: 1)
         model.otherScanned()
         await model.codesMatch()
         model.scan()
-        await scanAll(model, exchange: 2)
+        await Self.scanAll(model, exchange: 2)
         model.otherScanned()
         await model.codesMatch()
     }

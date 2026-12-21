@@ -263,6 +263,7 @@
     <string name="remote_contact_check">Удалённо · Только проверка связи</string>
     <string name="prompt_policy">Подпишите изменение прав устройства</string>
     <string name="contact_person">Проверено лично</string>
+    <string name="contact_new">Новый контакт</string>
     <string name="contact_introduced">Знакомство через связанный телефон</string>
     <string name="contact_paused">Запросы приостановлены. Откройте «История доверия и права» в разделе «Контакты».</string>
     <string name="contact_checks">Правила устройства разрешают только проверку контакта</string>

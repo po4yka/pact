@@ -143,7 +143,16 @@ internal class InboxContents(
         mutableState.update { it.copy(message = message) }
     }
 
-    suspend fun reload(engine: PersistentRequests, requested: SavedContact? = null) {
+    /**
+     * [known] has the ids of the contacts before a pairing. [kept] is the mark that a reload
+     * without an operation keeps, for example after a tab switch. All other reloads end the mark.
+     */
+    suspend fun reload(
+        engine: PersistentRequests,
+        requested: SavedContact? = null,
+        known: Set<String>? = null,
+        kept: NewContact? = null,
+    ) {
         val devices = engine.contacts()
         val hasIdentity = devices.isNotEmpty() || engine.hasIdentity()
         val current = if (requested == null) engine.contact() else null
@@ -152,7 +161,14 @@ internal class InboxContents(
         }
         val active = selected?.let { engine.select(it) }
         clear(mutableState.value.historyCount)
-        mutableBook.value = ContactBook(devices, active?.contact, hasIdentity, engine.remoteStage())
+        mutableBook.value =
+            ContactBook(
+                devices,
+                active?.contact,
+                hasIdentity,
+                engine.remoteStage(),
+                NewContact.of(devices, known) ?: kept?.takeIf { it.isIn(devices) },
+            )
         if (active != null) resume(active)
         else if (selected != null)
             mutableState.update { it.copy(message = InboxMessage.RotationPending) }

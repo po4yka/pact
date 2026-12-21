@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -66,6 +68,7 @@ fun InboxScreen(
     durable: Boolean = false,
     unlocked: Boolean = false,
     hasDevices: Boolean = false,
+    list: LazyListState = rememberLazyListState(),
     saved: LazyListScope.() -> Unit = {},
 ) {
     val context = LocalContext.current
@@ -91,6 +94,7 @@ fun InboxScreen(
     ) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
+            list,
             contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

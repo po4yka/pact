@@ -10280,6 +10280,23 @@
           }
         }
       }
+    },
+    "New contact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New contact"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый контакт"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

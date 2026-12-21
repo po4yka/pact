@@ -37,6 +37,9 @@ public final class SavedInbox {
     private(set) var busy = false
     /// The name of this device until its first card exists.
     private(set) var deviceName: DeviceNameDraft
+    /// The contact that the last pairing added, until the next operation.
+    private(set) var newContact: Data?
+    @ObservationIgnored private var arrivalShown = false
     private(set) var failure: LocalizedStringResource?
     private(set) var invalidEvent = false
 
@@ -86,6 +89,7 @@ public final class SavedInbox {
             let name = current.hasIdentity ? nil : try? deviceName.checked.get()
             let start = generation
             busy = true
+            newContact = nil
             defer { if generation == start { busy = false } }
             inbox?.retire()
             inbox = nil
@@ -153,6 +157,7 @@ public final class SavedInbox {
         session.lock()
         inbox = nil
         snapshot = nil
+        newContact = nil
         failure = nil
         invalidEvent = false
         busy = false
@@ -183,6 +188,7 @@ public final class SavedInbox {
         guard canSwitch else { return }
         let start = generation
         busy = true
+        newContact = nil
         failure = nil
         invalidEvent = false
         defer { if generation == start { busy = false } }
@@ -263,13 +269,33 @@ public final class SavedInbox {
         pairing = nil
         if saved {
             let start = generation
+            let known = Set(snapshot?.contacts.map(\.fingerprint) ?? [])
             Task {
                 guard generation == start else { return }
                 await update(.list)
+                guard generation == start else { return }
+                markNewContact(known)
             }
         } else {
             lock()
         }
+    }
+
+    /// The pairing gives no id, so the new contact is the only device that the list did not have.
+    /// A device that the user pairs again is not new.
+    private func markNewContact(_ known: Set<String>) {
+        let added = snapshot?.contacts.filter { !known.contains($0.fingerprint) } ?? []
+        guard added.count == 1 else { return }
+        arrivalShown = false
+        newContact = added.first?.id
+    }
+
+    /// The new contact on the first call only. The list can appear again, for example after a tab
+    /// switch, and must not highlight and announce the contact again.
+    func takeArrival() -> Data? {
+        guard !arrivalShown else { return nil }
+        arrivalShown = newContact != nil
+        return newContact
     }
 
     /// Keep the selected inbox in place until the user confirms the verified target.

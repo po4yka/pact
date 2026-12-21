@@ -261,6 +261,7 @@
     <string name="remote_contact_check">Remote · Contact checks only</string>
     <string name="prompt_policy">Sign a change to device permissions</string>
     <string name="contact_person">Verified in person</string>
+    <string name="contact_new">New contact</string>
     <string name="contact_introduced">Introduced by a linked phone</string>
     <string name="contact_paused">Requests paused. Open Trust history and permissions in Contacts.</string>
     <string name="contact_checks">Device policy allows contact checks only</string>
