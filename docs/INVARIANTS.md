@@ -37,13 +37,15 @@ Pact never claims absolute security. Text such as "unbreakable", "fraud is impos
 
 ## Checks
 
-`python3 tools/check.py` runs the checks of each area that a change touches, from the same list as CI. `--list` prints the commands, `--area <name>` selects an area, and `--slow` adds the checks that need a pinned nightly, a simulator, Go, or a long build: Miri, fuzzing, the Go reference exchanges, the simulator tests, the Stage B applications, detekt, and the release builds. The setup of each toolchain is in `apps/android/README.md`, `apps/ios/README.md`, and `tools/README.md`. Each workflow pins its tool versions, and CI decides when a local version gives a different result.
+`python3 tools/check.py` runs the default local checks for each affected area. The runner lists CI-only commands separately. `--list` prints the commands, `--area <name>` selects an area, and `--slow` adds the checks that need a pinned nightly, a simulator, Go, or a long build: Miri, fuzzing, the Go reference exchanges, the simulator tests, the Stage B applications, detekt, and the release builds. The setup of each toolchain is in `apps/android/README.md`, `apps/ios/README.md`, and `tools/README.md`. Each workflow pins its tool versions, and CI decides when a local version gives a different result.
 
 When a change affects a user action, check the [user guide](USER-GUIDE.md) and [implementation status](IMPLEMENTATION-STATUS.md) for both builds. The [device test plan](DEVICE-TEST-PLAN.md) records the physical checks separately from CI. Use the [release checklist](RELEASE-READINESS.md) to distinguish a candidate path from production approval.
+
+For a documentation change, check the [documentation index](README.md), the affected build instructions and the linked source. Keep dated observations and decisions tied to their original scope. Use the [selection rules](../tools/README.md#select-checks) to see which checks a path triggers.
 
 The checks cannot decide these rules:
 
 - After a change of `crates/pact-ffi`, `tools/packaging/generate-bindings.sh --write` regenerates the Kotlin and Swift bindings, and the generated files go into the same commit as the Rust change.
 - A change of protocol, codec, or cryptographic code includes positive and negative test vectors (CRYPTOGRAPHY §15).
 - A change of behavior updates the specification in the same change.
-- A suppression has a reason in the source, and the project has no baseline files. A false finding of typos goes into `_typos.toml` with a reason.
+- A suppression has a reason in the source, and the linters have no baseline files. The [comment budget](STATIC-ANALYSIS.md#67-comments) is a separate limit. A false finding of typos goes into `_typos.toml` with a reason.

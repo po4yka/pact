@@ -13,4 +13,14 @@ The protocol is a candidate. [Stage A](../docs/ARCHITECTURE.md#181-stage-a-freez
 
 The [Rust registry](../crates/pact-types/src/profile.rs) lists all three profiles. The [release policy](../docs/adr/0040-release-payment-preview.md) blocks production exchange even when the core implements a profile for local use.
 
-The [shared vector crate](../crates/pact-test-vectors/src/lib.rs) contains [payment and deadline cases](../crates/pact-test-vectors/vectors) for Rust, Swift and Kotlin. Stage A still requires the [cross-platform suite](../docs/CRYPTOGRAPHY.md#15-mandatory-cross-platform-vectors). Current examples include the [reference capsule](../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) and the [trial QR parts](../crates/pact-trial/vectors/trial_qr_offer_parts.json). These examples do not establish compatibility between trial builds or release profiles.
+## Shared behavior cases
+
+The [test crate](../crates/pact-test-vectors/src/lib.rs) and the native tests use the same UTF-8 files. Preserve empty fields, spaces and nonbreaking spaces. Run the [Rust tests](../crates/pact-test-vectors/tests/compatibility.rs) with `cargo test -p pact-test-vectors --locked`.
+
+| Cases | iOS | Android |
+| --- | --- | --- |
+| [Payments](../crates/pact-test-vectors/vectors/payments.txt) | [Payment and deadline tests](../apps/ios/Packages/PactRequests/Tests/PactRequestsTests/CompatibilityTests.swift) | [App instrumented test](../apps/android/app/src/androidTest/kotlin/dev/po4yka/pact/PaymentCompatibilityTest.kt) |
+| [Deadlines](../crates/pact-test-vectors/vectors/deadlines.txt) | [Payment and deadline tests](../apps/ios/Packages/PactRequests/Tests/PactRequestsTests/CompatibilityTests.swift) | [Request unit test](../apps/android/feature/request/src/test/kotlin/dev/po4yka/pact/feature/request/DeadlineCompatibilityTest.kt) |
+| [Operation lifecycle](../crates/pact-test-vectors/vectors/lifecycle.txt) | [FFI tests](../apps/ios/Packages/PactCoreFFI/Tests/PactCoreFFITests/OperationCompatibilityTests.swift) | [FFI instrumented test](../apps/android/core/ffi/src/androidTest/kotlin/dev/po4yka/pact/core/ffi/OperationCompatibilityTest.kt) |
+
+These cases cover application behavior. Stage A still requires the [cross-platform protocol suite](../docs/CRYPTOGRAPHY.md#15-mandatory-cross-platform-vectors). The [reference capsule](../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) and [trial QR parts](../crates/pact-trial/vectors/trial_qr_offer_parts.json) are separate examples. They do not establish compatibility between trial builds or release profiles.

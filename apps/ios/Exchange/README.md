@@ -4,6 +4,8 @@
 
 Use `Pact Test` for a contact check with two devices, a [quorum test](#quorum-test) with four devices, or a [second-device admission](#second-device-admission) with three devices. Meet in person. This separate Debug project uses the candidate protocol and a temporary pairing. It uses vault v2 in its own protected sandbox and Keychain group. A new session replaces the old test key and routes. The Pact release target does not link this code.
 
+For the main app, use the [framework selection](../README.md#select-a-build) and [trial setup](../../../docs/USER-GUIDE.md#trial-setup). Record these runs separately from [Stage B device checks](../../../docs/DEVICE-TEST-PLAN.md#stage-b).
+
 ## Build
 
 Use the pinned Rust toolchain, both ARM64 iOS targets and Xcode 27.2. Run these commands from the repository root. Set `SIM` to the identifier of an existing iOS 27 simulator.

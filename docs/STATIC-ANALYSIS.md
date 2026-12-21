@@ -314,7 +314,7 @@ The hooks run only fast checks. CI runs Android Lint, the iOS build, Miri and Co
 
 ### 7.2. CI gates
 
-The workflows are in `.github/workflows/`. Each job and its commands are in the workflow file. `python3 tools/check.py` runs the same commands locally ([INVARIANTS.md](INVARIANTS.md#checks)).
+The [workflows](../.github/workflows) define the CI jobs. The [local runner](../tools/check.py) selects checks by changed path. It always includes repository checks. The default run excludes slow checks. Use `python3 tools/check.py --all --slow --list` to inspect the full command list. Entries marked `ci-only` require the CI environment. See the [local procedure](../tools/README.md#select-checks).
 
 The blocking policy:
 
