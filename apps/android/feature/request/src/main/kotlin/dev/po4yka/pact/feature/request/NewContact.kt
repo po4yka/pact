@@ -3,7 +3,6 @@
 package dev.po4yka.pact.feature.request
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
@@ -19,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -93,18 +93,16 @@ internal fun NewContactArrival(book: ContactBook?, list: LazyListState) {
     LaunchedEffect(added) { added.arrive(list) }
 }
 
-/** The highlight ends with a fade, or at once when the user turned the animations off. */
+/** The highlight fades, or changes at once when the user turned the animations off. */
 @Composable
 internal fun newContactCardColors(added: NewContact?): CardColors {
     val scheme = MaterialTheme.colorScheme
-    val container by
-        animateColorAsState(
-            if (added?.highlighted == true) scheme.secondaryContainer else scheme.surface,
-            if (PactTheme.motionEnabled && added?.highlighted == false)
-                MaterialTheme.motionScheme.defaultEffectsSpec()
-            else snap(),
-            label = "new contact",
-        )
+    val target = if (added?.highlighted == true) scheme.secondaryContainer else scheme.surface
+    val container =
+        if (added != null && PactTheme.motionEnabled) {
+            val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
+            animateColorAsState(target, spec, label = "new contact").value
+        } else target
     return CardDefaults.outlinedCardColors(containerColor = container)
 }
 

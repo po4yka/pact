@@ -31,9 +31,10 @@ struct NewContactLabel: View {
 extension View {
     /// The background of the row of a contact. A row that is not new keeps the background of the
     /// list, with its own pressed state.
-    func newContactRow(isNew: Bool, highlighted: Bool) -> some View {
+    func newContactRow(_ contact: Data, new: Data?, highlighted: Data?) -> some View {
         listRowBackground(
-            isNew ? (highlighted ? NewContact.highlight : NewContact.row) : nil
+            new == contact
+                ? (highlighted == contact ? NewContact.highlight : NewContact.row) : nil
         )
     }
 

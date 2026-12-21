@@ -97,14 +97,14 @@
             let list = List {
                 Section {
                     DeviceIdentity(name: "Pixel of Anna", fingerprint: "0000 0001")
-                        .newContactRow(isNew: false, highlighted: false)
+                        .newContactRow(Data([1]), new: Data([2]), highlighted: Data([2]))
                 }
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
                         DeviceIdentity(name: "iPhone of Boris", fingerprint: "0000 0002")
                         NewContactLabel()
                     }
-                    .newContactRow(isNew: true, highlighted: true)
+                    .newContactRow(Data([2]), new: Data([2]), highlighted: Data([2]))
                 }
             }
             assertScreen(list, variant, named: "directory-new-contact")

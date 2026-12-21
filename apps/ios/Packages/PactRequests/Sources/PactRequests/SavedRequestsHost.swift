@@ -190,6 +190,7 @@ private struct DirectoryScreen: View {
         .modifier(RevocationConfirmation(model: model, preview: $preview))
         .highlightsNewContact(model, $highlighted, isActive: showRequests == nil)
         #if DEBUG
+            .onChange(of: model.pairing == nil) { search = DirectorySearch() }
             .sheet(isPresented: $archive) {
                 if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }
             }
@@ -207,9 +208,6 @@ private struct DirectoryScreen: View {
             .sheet(isPresented: $devices) {
                 if model.snapshot != nil { DevicePanel(model: model) }
             }
-        #endif
-        #if DEBUG
-            .onChange(of: model.pairing == nil) { search = DirectorySearch() }
         #endif
         .onChange(of: model.snapshot == nil) { _, locked in
             #if DEBUG
@@ -348,10 +346,7 @@ private struct DirectoryScreen: View {
     {
         Section {
             contactRow(contact, in: snapshot)
-                .newContactRow(
-                    isNew: model.newContact == contact.id,
-                    highlighted: highlighted == contact.id
-                )
+                .newContactRow(contact.id, new: model.newContact, highlighted: highlighted)
             #if DEBUG
                 ContactDetails(contact: contact, model: model, snapshot: snapshot) {
                     revoking = contact
