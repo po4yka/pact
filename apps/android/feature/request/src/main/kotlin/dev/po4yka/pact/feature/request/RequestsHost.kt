@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -138,6 +139,8 @@ private fun InboxRoute(
     val filter = remember(book) { DirectoryFilter() }
     val target by model.revocation.collectAsState()
     target?.let { RevocationDialog(it, model) }
+    val list = rememberLazyListState()
+    NewContactArrival(book, list)
     InboxScreen(
         state,
         book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
@@ -147,6 +150,7 @@ private fun InboxRoute(
         model.hasDirectory,
         unlocked = book != null,
         hasDevices = book?.devices?.isNotEmpty() == true,
+        list = list,
     ) {
         if (model.hasDirectory)
             savedActions(

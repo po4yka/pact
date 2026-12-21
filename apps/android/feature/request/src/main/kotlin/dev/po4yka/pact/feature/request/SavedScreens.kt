@@ -135,10 +135,18 @@ private fun LazyListScope.savedDevices(
     item { SectionTitle(stringResource(R.string.book_devices)) }
     val visible = filter?.matching(book.devices) ?: book.devices
     if (filter != null) item { SearchDevices(filter, visible.isEmpty()) }
-    items(visible.size) { index ->
+    items(
+        visible.size,
+        key = { if (book.added?.marks(visible[it]) == true) NewContact.KEY else it },
+    ) { index ->
         val device = visible[index]
+        val added = book.added?.takeIf { it.marks(device) }
         key(book, device) {
-            OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            OutlinedCard(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                colors = newContactCardColors(added),
+            ) {
+                if (added != null) NewContactLabel(added)
                 ContactChoice(
                     device,
                     book.selected?.deviceId == device.deviceId,

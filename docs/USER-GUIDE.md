@@ -38,7 +38,7 @@ If you open an invitation without a screen lock, set the lock and open the invit
 3. Compare every character of every numbered row on both phones. Tap a row to mark your place, as in practice. A mark does not check the row. If any character differs, select **The codes are different** and stop.
 4. If all rows match, select **The codes match**. Repeat the exchange and comparison for the second code. Check the device and select **Add contact** on both phones.
 
-The saved contact identifies a particular device. Check its identifier when two phones have the same name. [Prepare for loss](#prepare-for-loss) while you still have access to the phone.
+After you add the contact, Pact returns to the list and marks the entry as **New contact**. The saved contact identifies a particular device. Check its identifier when two phones have the same name. [Prepare for loss](#prepare-for-loss) while you still have access to the phone.
 
 ## Add a contact remotely
 

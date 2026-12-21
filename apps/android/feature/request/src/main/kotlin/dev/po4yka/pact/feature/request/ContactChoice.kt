@@ -5,10 +5,12 @@ package dev.po4yka.pact.feature.request
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import dev.po4yka.pact.core.designsystem.sensitiveData
@@ -26,6 +28,7 @@ internal fun ContactChoice(
 ) {
     val available = device.effectiveAccess != ContactAccess.Paused
     ListItem(
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier =
             Modifier.sensitiveData().selectable(
                 selected = selected,

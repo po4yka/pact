@@ -310,6 +310,8 @@ On iOS, the user enters the name of the phone on the first step of the first pai
 
 The pairing screen shows the QR code, or the animated series of QR codes, and one sentence of instruction. It tells the user to scan the code directly from the screen of the contact, not from a photo or a forwarded image ([ARCHITECTURE.md §6.1](ARCHITECTURE.md#61-primary-path-verification-in-person)). Before the confirmation, each user sees whom they add and with which permissions, and confirms this. This confirmation is the decision of pairing (step 8 of §6.1). The screen shows success only after Rust stores the trusted link. While one party waits for the last confirmation, the screen says "Waiting for completion", not "Paired" ([ARCHITECTURE.md §6.2](ARCHITECTURE.md#62-transcript-binding)).
 
+After a successful pairing with a saved journal, the application returns to the list of contacts and scrolls to the new contact. Its entry has the text "New contact" and, for approximately two seconds, a neutral highlight. The highlight has no color with a meaning (§2.1), and the text stays after it until the next operation. With reduced motion the highlight ends without a fade. The screen reader announces the text one time. If the pairing adds no device, or the list does not have the entry, nothing is marked. The names in the list follow the rule for a root screen ([§9.1](#91-rules-for-both-platforms)).
+
 ### 5.5. Sending a capsule
 
 The carrier can see that the user sends Pact data, and to whom ([ARCHITECTURE.md §16.2](ARCHITECTURE.md#162-metadata)). Pact states this as follows (decision of the owner, 3 December 2026):

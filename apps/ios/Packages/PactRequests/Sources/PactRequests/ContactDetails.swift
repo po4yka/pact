@@ -52,24 +52,29 @@
         }
     }
 
+    /// The search field and the access filter of the list.
+    struct DirectorySearch: Equatable {
+        var query = ""
+        var filter = DirectoryFilter.all
+    }
+
     struct FilteredContacts<Row: View>: View {
         let model: SavedInbox
         let snapshot: JournalSnapshot
+        @Binding var search: DirectorySearch
         @ViewBuilder var row: (SavedContact) -> Row
-        @State private var query = ""
-        @State private var filter = DirectoryFilter.all
 
         var body: some View {
             if snapshot.contacts.isEmpty {
                 Text(requestsText("Pair with a contact before you send your first request."))
             } else {
                 Section {
-                    TextField(text: $query) {
+                    TextField(text: $search.query) {
                         Text(requestsText("Name or fingerprint"))
                     }
                     .sensitiveTextEntry()
                     .accessibilityIdentifier("directory.search")
-                    Picker(selection: $filter) {
+                    Picker(selection: $search.filter) {
                         ForEach(DirectoryFilter.allCases, id: \.self) { item in
                             Text(item.title).tag(item)
                         }
@@ -78,11 +83,11 @@
                     }
                 }
                 let shown = snapshot.contacts.filter {
-                    filter.includes(
+                    search.filter.includes(
                         $0,
                         trust: model.trust,
                         paused: snapshot.rotating($0),
-                        query: query
+                        query: search.query
                     )
                 }
                 if shown.isEmpty { Text(requestsText("No matching contacts.")) }

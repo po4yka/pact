@@ -1,0 +1,113 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import XCTest
+
+/// The saved directory of the trial path with the scenario `savedPairing` of `UITestTrial`: the
+/// core with a journal in memory, and an in-process peer to pair with. After the pairing, the
+/// entry of the new contact has a mark. `NewContactTests` measures the contrast of the highlight,
+/// because the audit cannot select the short time in which it shows.
+nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    private static let pairingTimeout: TimeInterval = 30
+
+    @MainActor
+    private func openDirectory(_ configuration: FlowConfiguration) -> XCUIApplication {
+        let app = launch(configuration, extra: ["-PactUITestTrial", "savedPairing"])
+        tapButton(
+            app,
+            configuration.russian
+                ? "Открыть сохранённые контакты и запросы" : "Open saved contacts and requests"
+        )
+        return app
+    }
+
+    @MainActor
+    private func tapButton(_ app: XCUIApplication, _ label: String) {
+        let button = app.buttons[label].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: Self.timeout), label)
+        scrollTo(button, in: app)
+        button.tap()
+    }
+
+    @MainActor
+    private func tap(_ app: XCUIApplication, _ identifier: String) {
+        let target = element(app, identifier)
+        XCTAssertTrue(target.waitForExistence(timeout: Self.pairingTimeout), identifier)
+        scrollTo(target, in: app)
+        XCTAssertTrue(
+            target.wait(for: \.isEnabled, toEqual: true, timeout: Self.pairingTimeout),
+            identifier
+        )
+        target.tap()
+    }
+
+    @MainActor
+    private func pair(_ app: XCUIApplication, _ configuration: FlowConfiguration) {
+        tapButton(app, configuration.russian ? "Создать пару с контактом" : "Pair with a contact")
+        tap(app, "pairing.start")
+        for _ in 1...2 {
+            tap(app, "pairing.show.scan")
+            tap(app, "pairing.show.done")
+            tap(app, "pairing.compare.match")
+        }
+        tap(app, "pairing.confirm.action")
+        tap(app, "pairing.waiting.done")
+    }
+
+    @MainActor
+    private func checkTheNewContact(_ configuration: FlowConfiguration) throws {
+        let app = openDirectory(configuration)
+        if configuration.russian { app.tabBars.buttons.element(boundBy: 2).tap() }
+        pair(app, configuration)
+        let entry = element(app, "directory.openContact")
+        XCTAssertTrue(entry.waitForExistence(timeout: Self.pairingTimeout))
+        let mark = configuration.russian ? "Новый контакт" : "New contact"
+        XCTAssertTrue(entry.label.contains(mark), entry.label)
+        XCTAssertTrue(entry.label.contains("Test iPhone"), entry.label)
+        XCTAssertTrue(entry.isHittable, "The list scrolls to the new contact")
+        capture(app, name: "new-contact-\(configuration.name)")
+        Self.waitUntilDrawn(app.windows.firstMatch)
+        try auditInClearView(app, for: [.hitRegion, .sufficientElementDescription])
+
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        XCTAssertTrue(entry.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(entry.label.contains(mark), entry.label)
+        app.terminate()
+    }
+
+    @MainActor
+    func testTheNewContactIsMarkedInEnglish() throws {
+        try checkTheNewContact(FlowConfiguration(name: "en"))
+        try checkTheNewContact(FlowConfiguration(name: "dark", dark: true))
+    }
+
+    @MainActor
+    func testTheNewContactIsMarkedInRussianAndAtLargeText() throws {
+        try checkTheNewContact(FlowConfiguration(name: "ru", russian: true))
+        try checkTheNewContact(FlowConfiguration(name: "ax", largeText: true))
+    }
+
+    /// At large text the button and the field of the name are on different screens of the list.
+    @MainActor
+    func testARemoteInvitationWithoutANameShowsTheField() throws {
+        let app = openDirectory(FlowConfiguration(name: "ax", largeText: true))
+        tapButton(app, "Add a contact remotely")
+        let field = app.textFields["deviceName.field"].firstMatch
+        XCTAssertTrue(app.navigationBars["Remote contact"].waitForExistence(timeout: Self.timeout))
+        scrollTo(field, in: app)
+        XCTAssertTrue(field.isHittable, "The field is on the page")
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "\n")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout))
+        scrollTo(app.buttons["Create invitation"].firstMatch, in: app)
+        tapButton(app, "Create invitation")
+        let error = element(app, "deviceName.error")
+        XCTAssertTrue(error.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(error.wait(for: \.isHittable, toEqual: true, timeout: Self.timeout))
+        capture(app, name: "remote-name-blank-ax")
+    }
+}

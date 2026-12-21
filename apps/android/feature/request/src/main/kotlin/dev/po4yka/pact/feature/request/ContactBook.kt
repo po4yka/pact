@@ -12,6 +12,7 @@ internal class ContactBook(
     val selected: SavedContact?,
     val hasIdentity: Boolean,
     val remoteStage: String = "",
+    val added: NewContact? = null,
 )
 
 internal val SavedContact.label: String

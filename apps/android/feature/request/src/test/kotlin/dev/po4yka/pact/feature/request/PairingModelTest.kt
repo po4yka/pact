@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -10,6 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -328,6 +330,64 @@ internal class PairingModelTest : PairingModelHarness() {
         assertEquals(RequestRoute.Inbox, inbox.route.value)
         assertTrue(inbox.book.value != null)
         assertEquals(0, session.locks)
+    }
+
+    @Test
+    fun onlyTheContactOfThePairingIsNew() = runModelTest {
+        val session = PairingSession("A")
+        val directory = Directory(session)
+        val inbox = InboxModel(directory, scope, authorizeDirectory = { true })
+        inbox.unlock()
+        runCurrent()
+        assertNull(inbox.book.value?.added)
+        inbox.startPairing()
+        runCurrent()
+        val pairing = (inbox.route.value as RequestRoute.Pairing).model
+        pairBoth(Phone(session, pairing), phone("B"))
+        val third = SavedContact(byteArrayOf(3), "Phone", "C")
+        directory.add(third)
+        pairing.done()
+        runCurrent()
+        assertEquals(3, inbox.book.value?.devices?.size)
+        val added = inbox.book.value?.added
+        assertEquals(listOf(third), inbox.book.value?.devices?.filter { added?.marks(it) == true })
+
+        inbox.refresh()
+        runCurrent()
+        assertSame(added, inbox.book.value?.added)
+
+        inbox.startPairing()
+        runCurrent()
+        val again = (inbox.route.value as RequestRoute.Pairing).model
+        pairBoth(Phone(session, again), phone("B"))
+        again.done()
+        runCurrent()
+        assertNull(inbox.book.value?.added)
+    }
+
+    @Test
+    fun aPairingAfterARestartMarksItsContact() = runModelTest {
+        val session = PairingSession("A")
+        val directory = Directory(session)
+        val inbox = InboxModel(directory, scope, authorizeDirectory = { true })
+        inbox.unlock()
+        runCurrent()
+        inbox.startPairing()
+        runCurrent()
+        val old = (inbox.route.value as RequestRoute.Pairing).model
+        session.failOn = "offer"
+        old.start()
+        runCurrent()
+        session.failOn = null
+        old.startAgain()
+        runCurrent()
+        val fresh = (inbox.route.value as RequestRoute.Pairing).model
+        pairBoth(Phone(session, fresh), phone("B"))
+        val third = SavedContact(byteArrayOf(3), "Phone", "C")
+        directory.add(third)
+        fresh.done()
+        runCurrent()
+        assertTrue(inbox.book.value?.added?.marks(third) == true)
     }
 
     @Test

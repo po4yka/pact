@@ -88,7 +88,9 @@ class InboxModel(
         if (persistent != null && book.value == null) return
         launchExclusive {
             if (persistent == null) sync()
-            else if (mutableRoute.value == RequestRoute.Inbox) contents.reload(persistent)
+            else if (mutableRoute.value == RequestRoute.Inbox) {
+                contents.reload(persistent, kept = book.value?.added)
+            }
         }
     }
 
@@ -190,21 +192,28 @@ class InboxModel(
     private suspend fun beginPairing(engine: PersistentRequests) {
         engine.beginPairing()
         currentCoroutineContext().ensureActive()
+        val known = book.value?.devices?.map { it.deviceId }?.toSet()
         mutableBook.value = null
         contents.clear()
-        openPairing()
+        openPairing(known)
     }
 
     private fun restartPairing() {
-        finishPairing()
+        finishPairing(known = null)
         directory.unlock(authorizeDirectory, ::beginPairing)
     }
 
-    private fun openPairing() {
+    /** [known] has the ids of the contacts before the pairing. Only the pairing keeps them. */
+    private fun openPairing(known: Set<String>? = null) {
         dismissMessage()
         if (mutableState.value.hasContact || mutableRoute.value != RequestRoute.Inbox) return
         mutableRoute.value =
-            flows.pair(::finishPairing, ::restartPairing, ::storageFailed, ::lockSession)
+            flows.pair(
+                { finishPairing(known) },
+                ::restartPairing,
+                ::storageFailed,
+                ::lockSession,
+            )
     }
 
     /** Opens the send screen for the capsule of [kind], if the model keeps one. */
@@ -360,12 +369,12 @@ class InboxModel(
         if (persistent == null) refresh() else book.value?.let(::refreshAfterTask)
     }
 
-    private fun finishPairing() {
+    private fun finishPairing(known: Set<String>?) {
         val saved = flows.pairingSaved
         flows.stopPairing()
         mutableRoute.value = RequestRoute.Inbox
         if (persistent == null) refresh()
-        else if (saved) launchExclusive { contents.reload(persistent) }
+        else if (saved) launchExclusive { contents.reload(persistent, known = known) }
     }
 
     internal fun select(contact: SavedContact, opened: (() -> Unit)? = null) =

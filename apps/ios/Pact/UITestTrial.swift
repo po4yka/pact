@@ -30,6 +30,8 @@
         case pairing
         /// No contact, and the camera is not allowed.
         case pairingNoCamera
+        /// The saved directory with a journal in memory, and an in-process peer to pair with.
+        case savedPairing
         case pairingUnsupported
 
         static let argument = "-PactUITestTrial"
@@ -45,7 +47,7 @@
         /// The holder of the scenario.
         func holder() -> TrialSessionHolder {
             let scenario = self
-            if self == .pairing || self == .pairingNoCamera || self == .pairingUnsupported {
+            if [.pairing, .pairingNoCamera, .pairingUnsupported, .savedPairing].contains(self) {
                 return pairingHolder(denied: self == .pairingNoCamera)
             }
             return TrialSessionHolder(
@@ -63,11 +65,25 @@
         /// peer. Each new session has a new peer.
         private func pairingHolder(denied: Bool) -> TrialSessionHolder {
             let current = UITestPairingCurrent()
+            let saved = self == .savedPairing
             return TrialSessionHolder(
                 open: {
-                    let requests = TrialRequestSession(signer: PromptFreeTrialSigner())
+                    let signer = PromptFreeTrialSigner()
+                    let requests = TrialRequestSession(signer: signer, persistent: saved)
                     guard let peer = try? UITestPairingPeer() else { return nil }
                     current.peer = peer
+                    if saved {
+                        let session = UITestSavedSession(
+                            base: requests,
+                            signer: signer,
+                            peer: peer
+                        )
+                        return TrialSession(
+                            model: InboxModel(session: requests),
+                            requests: requests,
+                            saved: SavedInbox(session: session)
+                        )
+                    }
                     let pairing = UITestPairingSession(base: requests, peer: peer)
                     let model = InboxModel(
                         session: requests,
@@ -106,7 +122,7 @@
                     UIPasteboard.general.string = CapsuleText.encode(capsule)
                     await model.refresh()
                 case .paired, .noPasscode, .noContact, .pairing, .pairingNoCamera,
-                    .pairingUnsupported:
+                    .pairingUnsupported, .savedPairing:
                     await model.refresh()
                 }
             } catch {

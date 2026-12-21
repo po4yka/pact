@@ -83,12 +83,14 @@ private struct DirectoryScreen: View {
     @State private var lookup: HistoryLookup?
     @State private var notifications = false
     @State private var preview: RevocationPreview?
+    @State private var highlighted: Data?
     #if DEBUG
         @Environment(\.nearbyScanner) private var scanner
         @State private var circle = false
         @State private var devices = false
         @State private var remote = false
         @State private var archive = false
+        @State private var search = DirectorySearch()
     #endif
 
     var body: some View {
@@ -178,7 +180,9 @@ private struct DirectoryScreen: View {
             )
         }
         .modifier(RevocationConfirmation(model: model, preview: $preview))
+        .highlightsNewContact(model, $highlighted, isActive: showRequests == nil)
         #if DEBUG
+            .onChange(of: model.pairing == nil) { search = DirectorySearch() }
             .sheet(isPresented: $archive) {
                 if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }
             }
@@ -244,7 +248,7 @@ private struct DirectoryScreen: View {
                 openRemote: { remote = true },
                 openDevices: { devices = true }
             )
-            FilteredContacts(model: model, snapshot: snapshot) { contact in
+            FilteredContacts(model: model, snapshot: snapshot, search: $search) { contact in
                 contactSection(contact, in: snapshot)
             }
         }
@@ -270,6 +274,7 @@ private struct DirectoryScreen: View {
                 Text(verbatim: alias).font(.headline)
             }
             DeviceIdentity(name: contact.name, fingerprint: contact.fingerprint)
+            if model.newContact == contact.id { NewContactLabel() }
             RemoteVerificationLabel(
                 method: contact.remote,
                 verifiedAt: contact.verifiedAt
@@ -325,6 +330,7 @@ private struct DirectoryScreen: View {
                 .font(.headline)
             }
         }
+        .tint(highlighted == contact.id ? Color(uiColor: .label) : nil)
         .accessibilityIdentifier("directory.openContact")
     }
 
@@ -332,6 +338,7 @@ private struct DirectoryScreen: View {
     {
         Section {
             contactRow(contact, in: snapshot)
+                .newContactRow(contact.id, new: model.newContact, highlighted: highlighted)
             #if DEBUG
                 ContactDetails(contact: contact, model: model, snapshot: snapshot) {
                     revoking = contact
