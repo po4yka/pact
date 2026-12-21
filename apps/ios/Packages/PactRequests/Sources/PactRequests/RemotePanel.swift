@@ -2,36 +2,74 @@
 
 #if DEBUG
     import Foundation
+    import Observation
     import PactCoreFFI
     import PactDesign
     import SwiftUI
+
+    /// The state of one remote exchange sheet. The presenting view owns it, for the reason in
+    /// ``PaymentEditor``. The code of the other person ends with the presentation, with a lock of the
+    /// journal, and with the step that it is for.
+    @Observable
+    final class RemoteEditor: Identifiable {
+        var view: RemoteProgress?
+        var importAction: RemoteCommand = .open
+        var witness = Data()
+        var reviewed = Data()
+        var error: LocalizedStringResource?
+        var reading = false
+        var plan = RemotePlanDraft()
+        var check = RemoteCheckDraft()
+        private(set) var editing = false
+        @ObservationIgnored private var started = false
+
+        var step: RemoteStep { editing ? .plan : RemoteStep(view?.stage ?? "") }
+
+        /// True one time. The exchange continues in the editor after the system built the sheet again.
+        func start() -> Bool {
+            defer { started = true }
+            return !started
+        }
+
+        /// Shows the committed step. No input of an earlier step stays.
+        func show(_ next: RemoteProgress) {
+            view = next
+            begin(editing: false)
+        }
+
+        func changePlan() { begin(editing: true) }
+
+        private func begin(editing: Bool) {
+            self.editing = editing
+            plan = RemotePlanDraft(
+                delivery: RemoteChat(rawValue: view?.delivery ?? ""),
+                check: RemoteChat(rawValue: view?.verification ?? "")
+            )
+            check = RemoteCheckDraft()
+        }
+    }
 
     struct RemotePanel: View {
         nonisolated static func codeTooLong(_ value: String) -> Bool {
             value.utf8.count > 256
         }
 
+        @Bindable var editor: RemoteEditor
         let model: SavedInbox
-        @Environment(\.dismiss) private var dismiss
-        @State private var view: RemoteProgress?
+        /// Ends the presentation, for the reason in ``PaymentForm/close``.
+        let close: () -> Void
         @State private var importing = false
-        @State private var importAction: RemoteCommand = .open
-        @State private var witness = Data()
-        @State private var reviewed = Data()
-        @State private var editing = false
         @State private var document: TransferFile?
-        @State private var error: LocalizedStringResource?
         @State private var closing = false
-        @State private var reading = false
         @AccessibilityFocusState private var focused: Bool
 
-        private var step: RemoteStep { editing ? .plan : RemoteStep(view?.stage ?? "") }
+        private var step: RemoteStep { editor.step }
 
         var body: some View {
             NavigationStack {
                 List {
-                    if let view { content(view) }
-                    if model.busy || reading { ProgressView() }
+                    if let view = editor.view { content(view) }
+                    if model.busy || editor.reading { ProgressView() }
                 }
                 .id(step)
                 .scrollsToRefusedDeviceName(model.deviceName)
@@ -40,7 +78,7 @@
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button {
-                            dismiss()
+                            close()
                         } label: {
                             Label {
                                 Text(requestsText("Continue later"))
@@ -52,25 +90,28 @@
                 }
             }
             .privacyCover()
-            .disabled(model.busy || reading)
-            .interactiveDismissDisabled(model.busy || reading)
-            .task { await run(.resume) }
+            .disabled(model.busy || editor.reading)
+            .interactiveDismissDisabled(model.busy || editor.reading)
+            .onAppear {
+                guard editor.start() else { return }
+                Task { await run(.resume) }
+            }
             .modifier(TransferExport(document: $document))
             .fileImporter(
                 isPresented: $importing,
                 allowedContentTypes: [TransferType.invite.content]
             ) { result in
                 guard case .success(let url) = result else { return }
-                reading = true
+                editor.reading = true
                 Task {
                     let data = await Task.detached { try? TransferType.invite.read(url) }.value
-                    reading = false
+                    editor.reading = false
                     guard let data else {
-                        error = requestsText(
+                        editor.error = requestsText(
                             "Check the file and step. Unlock again if necessary. Ask for the original attachment."
                         ); return
                     }
-                    await run(importAction, data)
+                    await run(editor.importAction, data)
                 }
             }
             .confirmationDialog(
@@ -96,12 +137,15 @@
             }
             .alert(
                 Text(
-                    error
+                    editor.error
                         ?? requestsText(
                             "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
                         )
                 ),
-                isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })
+                isPresented: Binding(
+                    get: { editor.error != nil },
+                    set: { if !$0 { editor.error = nil } }
+                )
             ) {}
         }
 
@@ -118,10 +162,7 @@
             switch step {
             case .start, .expired: entry
             case .plan:
-                RemotePlan(
-                    delivery: RemoteChat(rawValue: state.delivery),
-                    check: RemoteChat(rawValue: state.verification)
-                ) { files, checks in
+                RemotePlan(draft: $editor.plan) { files, checks in
                     Task { await run(.plan, Data(checks.rawValue.utf8), files.rawValue) }
                 }
             case .first, .second:
@@ -134,7 +175,8 @@
                         first: first,
                         own: state.code,
                         chat: RemoteChat(rawValue: channel),
-                        peer: state.peer
+                        peer: state.peer,
+                        draft: $editor.check
                     ) { bytes in
                         Task { await run(first ? .compare : .sign, bytes, channel) }
                     }
@@ -174,7 +216,7 @@
             Text(verbatim: state.peer).font(.callout.monospaced())
             if step == .preview {
                 Button(requestsText("Sign this introduction")) {
-                    Task { await run(.endorse, reviewed) }
+                    Task { await run(.endorse, editor.reviewed) }
                 }
                 .buttonStyle(.borderedProminent)
             } else {
@@ -205,7 +247,7 @@
                 Section {
                     ForEach(contacts) { contact in
                         Button {
-                            witness = contact.id; pick(.delegate)
+                            editor.witness = contact.id; pick(.delegate)
                         } label: {
                             Text(verbatim: contact.name + " · " + contact.fingerprint)
                         }
@@ -270,7 +312,7 @@
 
         @ViewBuilder private func details(_ state: RemoteProgress) -> some View {
             if [.offer, .reply, .first].contains(step) {
-                Button(requestsText("Change channels or method")) { editing = true }
+                Button(requestsText("Change channels or method")) { editor.changePlan() }
             }
             recovery(state)
             if !state.peer.isEmpty && ![.preview, .confirm, .second].contains(step) {
@@ -312,7 +354,7 @@
             if let data = model.invitation {
                 Task { await run(command, data) }
             } else {
-                importAction = command
+                editor.importAction = command
                 importing = true
             }
         }
@@ -320,19 +362,19 @@
         private func run(_ command: RemoteCommand, _ data: Data = Data(), _ method: String = "")
             async
         {
-            if command == .open && !data.isEmpty && data == view?.packet {
-                error = requestsText("This is your file. Wait for the other file.")
+            if command == .open && !data.isEmpty && data == editor.view?.packet {
+                editor.error = requestsText("This is your file. Wait for the other file.")
                 return
             }
             if [.create, .open].contains(command), !model.acceptsDeviceName() { return }
-            let action = PortableAction.remote(command, data, method, witness)
+            let action = PortableAction.remote(command, data, method, editor.witness)
             let reason = String(
                 localized: command == .endorse
                     ? requestsText("Sign this introduction")
                     : requestsText("Check and sign for contact checks only")
             )
             guard case .remote(let next) = await model.portable(action, reason: reason) else {
-                error = requestsText(
+                editor.error = requestsText(
                     "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
                 )
                 return
@@ -340,10 +382,9 @@
             if [.open, .preview, .delegate].contains(command) && model.invitation == data {
                 model.invitation = nil
             }
-            reviewed = command == .preview ? data : Data()
-            editing = false
-            view = next
-            if command == .close { dismiss() }
+            editor.reviewed = command == .preview ? data : Data()
+            editor.show(next)
+            if command == .close { close() }
         }
     }
 #endif

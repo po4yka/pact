@@ -87,7 +87,7 @@ private struct DirectoryScreen: View {
         @Environment(\.nearbyScanner) private var scanner
         @State private var circle = false
         @State private var devices = false
-        @State private var remote = false
+        @State private var remote: RemoteEditor?
         @State private var archive = false
     #endif
 
@@ -186,12 +186,16 @@ private struct DirectoryScreen: View {
                 if model.snapshot != nil { CirclePanel(model: model) }
             }
             .sheet(
-                isPresented: $remote,
+                item: $remote,
                 onDismiss: {
                     if model.snapshot != nil { Task { await model.update(.list) } }
                 }
-            ) {
-                if model.snapshot != nil { RemotePanel(model: model) }
+            ) { editor in
+                if model.snapshot != nil {
+                    RemotePanel(editor: editor, model: model) {
+                        if remote === editor { remote = nil }
+                    }
+                }
             }
             .sheet(isPresented: $devices) {
                 if model.snapshot != nil { DevicePanel(model: model) }
@@ -199,7 +203,7 @@ private struct DirectoryScreen: View {
         #endif
         .onChange(of: model.snapshot == nil) { _, locked in
             #if DEBUG
-                if locked { remote = false; devices = false; archive = false; circle = false }
+                if locked { remote = nil; devices = false; archive = false; circle = false }
             #endif
             if locked {
                 revoking = nil; confirmCreate = false; history = false; lookup = nil;
@@ -241,7 +245,7 @@ private struct DirectoryScreen: View {
                 model: model,
                 snapshot: snapshot,
                 showRequests: showRequests,
-                openRemote: { remote = true },
+                openRemote: openRemote,
                 openDevices: { devices = true }
             )
             FilteredContacts(model: model, snapshot: snapshot) { contact in
@@ -383,9 +387,13 @@ extension DirectoryScreen {
 
 #if DEBUG
     extension DirectoryScreen {
+        private func openRemote() {
+            if remote == nil { remote = RemoteEditor() }
+        }
+
         private func remoteEntry(_ snapshot: JournalSnapshot) -> some View {
             Button {
-                remote = true
+                openRemote()
             } label: {
                 if model.invitation != nil {
                     Text(requestsText("Review received file"))

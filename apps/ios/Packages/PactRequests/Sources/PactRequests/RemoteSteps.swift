@@ -215,28 +215,34 @@
         }
     }
 
+    /// The channels that the user selected.
+    struct RemotePlanDraft {
+        var delivery: RemoteChat?
+        var check: RemoteChat?
+    }
+
     struct RemotePlan: View {
-        @State var delivery: RemoteChat?
-        @State var check: RemoteChat?
+        @Binding var draft: RemotePlanDraft
         let choose: (RemoteChat, RemoteChat) -> Void
 
         var body: some View {
             Section {
                 ForEach(RemoteChat.allCases.filter { $0 != .witness }) { chat in
-                    choice(chat, selected: delivery) {
-                        delivery = chat
-                        if check == chat { check = nil }
+                    choice(chat, selected: draft.delivery) {
+                        draft.delivery = chat
+                        if draft.check == chat { draft.check = nil }
                     }
                 }
             } header: {
                 Text(requestsText("Private chat for files"))
             }
             Section {
-                ForEach(RemoteChat.allCases.filter { $0 != .other && $0 != delivery }) { chat in
-                    choice(chat, selected: check) { check = chat }
+                ForEach(RemoteChat.allCases.filter { $0 != .other && $0 != draft.delivery }) {
+                    chat in
+                    choice(chat, selected: draft.check) { draft.check = chat }
                 }
-                if let guide = check?.guide { Text(guide) }
-                if check == .witness {
+                if let guide = draft.check?.guide { Text(guide) }
+                if draft.check == .witness {
                     Text(
                         requestsText(
                             "Send this request to someone who checked both devices in person. Ask them to open it with “Introduce two people” and send the signed file to both of you."
@@ -244,9 +250,13 @@
                     )
                 }
                 Button(requestsText("Use these channels")) {
-                    if let delivery, let check { choose(delivery, check) }
+                    if let delivery = draft.delivery, let check = draft.check {
+                        choose(delivery, check)
+                    }
                 }.buttonStyle(.borderedProminent)
-                    .disabled(delivery == nil || check == nil || delivery == check)
+                    .disabled(
+                        draft.delivery == nil || draft.check == nil || draft.delivery == draft.check
+                    )
                 Text(
                     requestsText(
                         "Open the verified chat yourself. Do not follow a link from the invitation. Use this separate chat for both checks. Without one, use a mutual witness or continue later."
@@ -309,14 +319,19 @@
         }
     }
 
+    /// The input of one check. The user confirms the channel for this code only.
+    struct RemoteCheckDraft {
+        var input = RemoteCodeInput()
+        var verified = false
+    }
+
     struct RemoteCheck: View {
         let first: Bool
         let own: String
         let chat: RemoteChat?
         let peer: String
+        @Binding var draft: RemoteCheckDraft
         let compare: (Data) -> Void
-        @State private var input = RemoteCodeInput()
-        @State private var verified = false
 
         var body: some View {
             Section {
@@ -332,7 +347,7 @@
                 }.buttonStyle(.borderedProminent)
                 RemoteGuides(chat: chat)
                 codeInput
-                Toggle(isOn: $verified) {
+                Toggle(isOn: $draft.verified) {
                     Text(
                         requestsText(
                             "I received this code in a separate chat that I verified earlier"
@@ -348,13 +363,15 @@
                     first
                         ? requestsText("Compare the full code")
                         : requestsText("Check and sign for contact checks only")
-                ) { compare(Data(input.text.utf8)) }
-                .disabled(input.text.isEmpty || input.error != nil || !verified)
+                ) { compare(Data(draft.input.text.utf8)) }
+                .disabled(
+                    draft.input.text.isEmpty || draft.input.error != nil || !draft.verified
+                )
             }
         }
 
         @ViewBuilder private var codeInput: some View {
-            TextField(text: Binding(get: { input.text }, set: replace), axis: .vertical) {
+            TextField(text: Binding(get: { draft.input.text }, set: replace), axis: .vertical) {
                 Text(requestsText("Code from the other person"))
             }
             .autocorrectionDisabled()
@@ -365,14 +382,14 @@
             PasteButton(payloadType: String.self) { values in
                 replace(values.count == 1 ? values[0] : "")
             }
-            if let error = input.error {
+            if let error = draft.input.error {
                 Text(error).foregroundStyle(.red).accessibilityIdentifier("remote.code.error")
             }
         }
 
         private func replace(_ value: String) {
-            verified = false
-            input.replace(value, own: own, first: first)
+            if value != draft.input.text { draft.verified = false }
+            draft.input.replace(value, own: own, first: first)
         }
     }
 #endif
