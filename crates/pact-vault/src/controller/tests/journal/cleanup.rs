@@ -71,7 +71,7 @@ fn manual_cleanup_leaves_no_removed_ciphertext_in_the_vault_files() -> TestResul
     core.lock()?;
     let after = sealed_records(&dir)?;
     let removed: Vec<_> = before.iter().filter(|row| !after.contains(row)).collect();
-    assert!(!removed.is_empty());
+    assert_ne!(removed.len(), 0);
     for suffix in ["", "-wal"] {
         let Ok(file) = std::fs::read(dir.0.join(format!("vault.sqlite3{suffix}"))) else {
             continue;
