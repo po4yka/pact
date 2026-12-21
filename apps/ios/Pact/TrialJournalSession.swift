@@ -82,7 +82,11 @@
             }
         }
 
-        func portable(_ action: PortableAction, reason: String) async throws -> PortableResult {
+        func portable(
+            _ action: PortableAction,
+            deviceName chosen: String?,
+            reason: String
+        ) async throws -> PortableResult {
             guard let saved = engine.withLock({ $0 as? any SavedTrialEngine }) else {
                 throw ApprovalError.cancelled
             }
@@ -94,7 +98,10 @@
                 )
             }
             do throws(TrialFailure) {
-                let result = try await saved.portable(action, deviceName: deviceName)
+                let result = try await saved.portable(
+                    action,
+                    deviceName: chosen ?? deviceName
+                )
                 if action.signs { _ = signer.finish() }
                 return result
             } catch {

@@ -13,9 +13,15 @@
         static let empty = ContactTrust(introduced: [], history: [])
 
         static func read(_ session: any JournalSession) async throws -> ContactTrust {
-            guard case .circle(let pins) = try await session.portable(.circle, reason: ""),
+            guard
+                case .circle(let pins) = try await session.portable(
+                    .circle,
+                    deviceName: nil,
+                    reason: ""
+                ),
                 case .trustHistory(let history) = try await session.portable(
                     .trustHistory,
+                    deviceName: nil,
                     reason: ""
                 )
             else { throw TrialFailure.rejected }

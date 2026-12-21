@@ -114,7 +114,8 @@ public final class InboxModel {
         guard let pairingSession, !hasContact, route == .inbox, pairing == nil, !busy else {
             return
         }
-        pairing = PairingModel(session: pairingSession) { [weak self] in
+        let name = DeviceNameDraft(normalize: pairingSession.normalizedDeviceName)
+        pairing = PairingModel(session: pairingSession, deviceName: name) { [weak self] in
             self?.finishPairing()
         }
     }

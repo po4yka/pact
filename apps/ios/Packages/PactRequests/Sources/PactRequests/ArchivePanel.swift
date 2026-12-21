@@ -54,6 +54,7 @@
         var body: some View {
             NavigationStack {
                 contents
+                    .scrollsToRefusedDeviceName(model.deviceName)
                     .navigationTitle(Text(requestsText("Encrypted archive")))
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
@@ -258,9 +259,12 @@
                     importing = true
                 }
                 if let file {
+                    DeviceNameField(draft: model.deviceName)
                     recoveryKeyInput
                     Button(requestsText("Restore data and create new identity")) {
-                        guard ArchiveKeyEntry.canSubmit(key) else { return }
+                        guard ArchiveKeyEntry.canSubmit(key), model.acceptsDeviceName() else {
+                            return
+                        }
                         let submitted = key
                         key = ""
                         Task { await perform(.restore(file: file, key: submitted)) }
@@ -348,75 +352,6 @@
                     )
                 )
                 .accessibilityIdentifier("archive.key.error")
-            }
-        }
-    }
-
-    private struct ArchivedRows: View {
-        let data: ArchivedData
-        let requestDeletion: () -> Void
-        @Environment(\.archiveHaptics) private var preference
-
-        var body: some View {
-            if data.replacement != nil || !data.contacts.isEmpty || !data.history.isEmpty
-                || data.haptics != nil
-            {
-                Section {
-                    Text(
-                        requestsText(
-                            "These entries are unverified and read-only. They cannot authorize requests."
-                        )
-                    )
-                    if let setting = data.haptics {
-                        Text(
-                            setting == .enabled
-                                ? requestsText("Haptics were on.")
-                                : requestsText("Haptics were off.")
-                        )
-                        if let preference, preference.wrappedValue != (setting == .enabled) {
-                            Button(requestsText("Apply this setting until restart")) {
-                                preference.wrappedValue = setting == .enabled
-                            }
-                        }
-                    }
-                    ForEach(data.contacts.indices, id: \.self) { index in
-                        let contact = data.contacts[index]
-                        VStack(alignment: .leading) {
-                            Text(verbatim: contact.name)
-                            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
-                            if contact.revoked { Text(requestsText("Device revoked")) }
-                        }
-                    }
-                    ForEach(data.history.indices, id: \.self) { index in
-                        archivedRecord(data.history[index])
-                    }
-                    Button(requestsText("Delete restored data"), role: .destructive) {
-                        requestDeletion()
-                    }
-                } header: {
-                    Text(requestsText("Restored data"))
-                }
-            }
-        }
-
-        private func archivedRecord(_ record: JournalRecord) -> some View {
-            DisclosureGroup {
-                Text(verbatim: record.fingerprint).font(.caption.monospaced())
-                Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
-                if let intent = record.status.title(for: record.intent) {
-                    Text(intent)
-                }
-                if let payment = record.payment { PaymentTermsRows(claim: payment) }
-                if let extra = record.extra { ActionTermsRows(terms: extra) }
-            } label: {
-                VStack(alignment: .leading) {
-                    Text(verbatim: record.device)
-                    Text(record.status.text(for: record.intent))
-                    Text(
-                        record.created,
-                        format: Date.FormatStyle(date: .abbreviated, time: .shortened)
-                    )
-                }
             }
         }
     }
