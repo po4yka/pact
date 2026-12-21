@@ -31,6 +31,7 @@ struct Welcome: View {
     let select: (WelcomeStep?) -> Void
     let practice: (WelcomePractice) -> Void
     var mode: String?
+    var replay = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.scenePhase) private var phase
@@ -76,6 +77,10 @@ struct Welcome: View {
                 .frame(maxWidth: 500, minHeight: bounds.size.height)
                 .frame(maxWidth: .infinity)
             }
+            .simultaneousGesture(
+                TapGesture().onEnded { go(.ready) },
+                isEnabled: page.opening
+            )
             .scrollPosition($scroll)
             .onChange(of: page) { scroll.scrollTo(edge: .top) }
         }
@@ -141,7 +146,7 @@ struct Welcome: View {
                             PactMark().frame(width: 28, height: 28)
                                 .opacity(Double(frame.mark))
                         }
-                        Text(vaultText("Go to vault")).font(.headline)
+                        Text(replay ? vaultText("Close") : vaultText("Go to vault")).font(.headline)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .frame(minHeight: 44)

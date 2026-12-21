@@ -11,6 +11,7 @@
     <string name="welcome_start">Разобрать пример</string>
     <string name="welcome_back">Назад</string>
     <string name="welcome_forward">Следующая сцена</string>
+    <string name="welcome_close">Закрыть</string>
     <string name="welcome_skip">К хранилищу</string>
     <string name="welcome_pause">Пауза</string>
     <string name="welcome_play">Продолжить</string>

@@ -32,6 +32,7 @@ import UIKit
         let editor = PaymentEditor()
         editor.draft.amount = "77.10"
         editor.deferred = true
+        editor.editing = .amount
         var closed = 0
         let host = try SheetHost(PaymentForm(editor: editor) { closed += 1 }, phase: .background)
         defer { host.close() }
@@ -40,12 +41,14 @@ import UIKit
         #expect(closed == 1)
         #expect(editor.draft == PaymentDraft())
         #expect(!editor.deferred)
+        #expect(editor.editing == nil)
     }
 
     #if DEBUG
         @Test func theBackgroundClearsTheProposal() async throws {
             let editor = ActionEditor()
             editor.action.place = "School"
+            editor.editing = .place
             editor.reviewed = .contactCheck
             var closed = 0
             let session = TrialRequestSession(signer: PromptFreeTrialSigner())
@@ -60,6 +63,7 @@ import UIKit
             try await host.wait { closed > 0 }
             #expect(closed == 1)
             #expect(editor.action == FamilyAction())
+            #expect(editor.editing == nil)
             #expect(editor.reviewed == nil)
         }
     #endif

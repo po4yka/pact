@@ -21,6 +21,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -34,6 +35,7 @@ import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.collections.immutable.toImmutableList
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -111,6 +113,31 @@ class PersistentScreensTest {
         assertEquals(false, opened)
         compose.onNodeWithText("Open Contacts").performClick()
         assertEquals(true, opened)
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h740dp-xxhdpi")
+    fun aLongAccountWrapsWithoutChangingTheInput() {
+        val account = "GE29NB0000000101904917123456789012"
+        compose.setContent {
+            Themed {
+                PaymentScreen(
+                    preview = { error("The draft was not submitted") },
+                    diagnose = { error("The draft was not submitted") },
+                    close = {},
+                )
+            }
+        }
+        val field = compose.onNodeWithText("Account")
+        field.performScrollTo()
+        val height = field.fetchSemanticsNode().boundsInRoot.height
+        field.performTextInput(account)
+        field.performImeAction()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onNodeWithText(account).assertIsDisplayed()
+        assertTrue(field.fetchSemanticsNode().boundsInRoot.height > height)
+        compose.onRoot().captureRoboImage("src/test/screenshots/payment_long_account.png")
     }
 
     @Test

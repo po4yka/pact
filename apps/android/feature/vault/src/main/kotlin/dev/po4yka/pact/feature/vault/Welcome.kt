@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.vault
 
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -202,6 +204,7 @@ internal fun Welcome(
     practice: (WelcomePractice) -> Unit,
     modifier: Modifier = Modifier,
     mode: String? = null,
+    replay: Boolean = false,
 ) {
     val manual = !PactTheme.motionEnabled || touchExploration()
     val page = if (manual && step.beat != null) WelcomeStep.Ready else step
@@ -235,9 +238,13 @@ internal fun Welcome(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .safeDrawingPadding()
-            .backPreview(progress),
+            .backPreview(progress)
+            .then(
+                if (page.beat == null) Modifier
+                else Modifier.pointerInput(Unit) { detectTapGestures { go(WelcomeStep.Ready) } },
+            ),
     ) {
-        WelcomeControls(page, frame.value, press) { go(it) }
+        WelcomeControls(page, frame.value, press, replay) { go(it) }
         Spacer(Modifier.weight(1f).heightIn(min = 28.dp))
         WelcomeDrawing(page, if (manual) null else press) { frame.value }
         WelcomeText(type)

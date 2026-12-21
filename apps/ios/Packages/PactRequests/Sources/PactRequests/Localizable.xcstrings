@@ -1,6 +1,23 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Draft" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draft"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Черновик"
+          }
+        }
+      }
+    },
     "Ask for consent" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5601,7 +5618,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пример запроса о переводе"
+            "value" : "Черновик запроса о переводе"
           }
         }
       }

@@ -200,6 +200,20 @@ fun PactNavDisplay(
                                 PactSettings(mode, currentHaptics, setHaptics, openSystem, select)
                             }
                             aboutEntries(
+                                afterCodes = {
+                                    NextPracticeStep(
+                                        WelcomePractice.Codes,
+                                        TRIAL_AVAILABLE && contactsHost != null,
+                                        select,
+                                    )
+                                },
+                                afterReplies = {
+                                    NextPracticeStep(
+                                        WelcomePractice.Replies,
+                                        TRIAL_AVAILABLE && requestsHost != null,
+                                        select,
+                                    )
+                                },
                                 finishCodes = { FinishPractice(finishCodes) },
                                 finishReplies = { FinishPractice(finishReplies) },
                                 paneSelection = pane,

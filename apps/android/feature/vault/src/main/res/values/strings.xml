@@ -11,6 +11,7 @@
     <string name="welcome_start">See an example</string>
     <string name="welcome_back">Back</string>
     <string name="welcome_forward">Next scene</string>
+    <string name="welcome_close">Close</string>
     <string name="welcome_skip">Go to vault</string>
     <string name="welcome_pause">Pause</string>
     <string name="welcome_play">Play</string>

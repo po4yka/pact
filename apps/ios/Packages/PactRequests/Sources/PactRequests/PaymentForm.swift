@@ -22,21 +22,25 @@ public protocol PaymentSession: RequestSession {
 public struct LocalPaymentPreview: View {
     @State private var editor: PaymentEditor?
 
-    /// Creates the local action without an exchange.
-    public init() {}
+    private let compact: Bool
+
+    /// Use the short title in the navigation bar.
+    public init(compact: Bool = true) { self.compact = compact }
 
     /// Shows the same input fields and terms as the signed request.
     public var body: some View {
         Button {
             editor = PaymentEditor()
         } label: {
-            Label {
-                Text(requestsText("Preview a payment request"))
-            } icon: {
-                Image(systemName: "square.and.pencil")
+            if compact {
+                Text(requestsText("Draft"))
+            } else {
+                Label(requestsText("Preview a payment request"), systemImage: "square.and.pencil")
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
             }
         }
-        .labelStyle(.iconOnly)
+        .accessibilityLabel(Text(requestsText("Preview a payment request")))
         .accessibilityIdentifier("requests.preview")
         .sheet(item: $editor) { editor in
             PaymentForm(editor: editor) { if self.editor === editor { self.editor = nil } }
@@ -66,8 +70,10 @@ final class PaymentEditor: Identifiable {
     var checkingPreview = false
     var invalid = false
     var invalidField: PaymentField?
+    var editing: PaymentField?
 
     func clear() {
+        editing = nil
         draft = PaymentDraft()
         preview = nil
         deferred = false
@@ -92,23 +98,35 @@ struct PaymentForm: View {
     var body: some View {
         NavigationStack {
             ScrollViewReader { scroll in
-                Form {
-                    recipient
-                    if let preview = editor.preview, preview.input == editor.draft {
-                        reviewedTerms(preview)
-                    } else {
-                        fields
+                content
+                    .disabled(editor.checking)
+                    .onChange(of: focusedField) { _, field in
+                        if !editor.checking { editor.editing = field }
                     }
-                }
-                .disabled(editor.checking)
-                .task(id: editor.invalidField) {
-                    guard let field = editor.invalidField else { return }
-                    scroll.scrollTo(field, anchor: .center)
-                    await Task.yield()
-                    guard !Task.isCancelled, scenePhase == .active else { return }
-                    focusedField = field
-                    errorFocused = field
-                }
+                    .task(id: focusedField) {
+                        guard let field = focusedField, field != .amount, field != .currency else {
+                            return
+                        }
+                        try? await Task.sleep(for: .milliseconds(300))
+                        guard !Task.isCancelled, scenePhase == .active else { return }
+                        scroll.scrollTo(field, anchor: .center)
+                    }
+                    .task {
+                        guard let field = editor.editing, editor.preview == nil,
+                            !editor.checking, editor.invalidField == nil
+                        else { return }
+                        await Task.yield()
+                        guard !Task.isCancelled, scenePhase == .active else { return }
+                        focusedField = field
+                    }
+                    .task(id: editor.invalidField) {
+                        guard let field = editor.invalidField else { return }
+                        scroll.scrollTo(field, anchor: .center)
+                        await Task.yield()
+                        guard !Task.isCancelled, scenePhase == .active else { return }
+                        focusedField = field
+                        errorFocused = field
+                    }
             }
             .navigationTitle(Text(requestsText("Payment request")))
             .navigationBarTitleDisplayMode(.inline)
@@ -152,6 +170,17 @@ struct PaymentForm: View {
             }
             editor.checkingPreview = false
             editor.checking = false
+        }
+    }
+
+    private var content: some View {
+        Form {
+            recipient
+            if let preview = editor.preview, preview.input == editor.draft {
+                reviewedTerms(preview)
+            } else {
+                fields
+            }
         }
     }
 
@@ -224,7 +253,8 @@ struct PaymentForm: View {
             field(.beneficiary, requestsText("Payee"), text: $editor.draft.beneficiary)
             field(.account, requestsText("Account"), text: $editor.draft.account)
                 .textInputAutocapitalization(.never)
-            field(.purpose, requestsText("Purpose"), text: $editor.draft.purpose, axis: .vertical)
+                .keyboardType(.asciiCapable)
+            field(.purpose, requestsText("Purpose"), text: $editor.draft.purpose)
             if editor.invalid {
                 Text(
                     requestsText(
@@ -233,6 +263,7 @@ struct PaymentForm: View {
                 )
             }
             Button(requestsText("Review request")) {
+                editor.editing = nil
                 editor.checking = true
                 editor.invalid = false
                 editor.invalidField = nil
@@ -244,17 +275,28 @@ struct PaymentForm: View {
     @ViewBuilder private func field(
         _ field: PaymentField,
         _ title: LocalizedStringResource,
-        text: Binding<String>,
-        axis: Axis = .horizontal
+        text: Binding<String>
     ) -> some View {
-        LabeledContent {
-            TextField("", text: text, axis: axis)
-                .accessibilityLabel(Text(title))
-                .multilineTextAlignment(.trailing)
-                .sensitiveTextEntry()
-                .focused($focusedField, equals: field)
-        } label: {
-            Text(title)
+        let wide = field == .account || field == .beneficiary || field == .purpose
+        let input = TextField("", text: text, axis: wide ? .vertical : .horizontal)
+            .accessibilityLabel(Text(title))
+            .sensitiveTextEntry()
+            .focused($focusedField, equals: field)
+        Group {
+            if wide {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title).font(.subheadline).accessibilityHidden(true)
+                    input
+                        .monospacedDigit()
+                        .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
+                }
+            } else {
+                LabeledContent {
+                    input.multilineTextAlignment(.trailing)
+                } label: {
+                    Text(title)
+                }
+            }
         }
         .id(field)
         if editor.invalidField == field {

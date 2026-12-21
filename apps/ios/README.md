@@ -179,7 +179,7 @@ To check the printout, unlock **Contacts** and select **Scan emergency copy** un
 
 ### Release builds
 
-In **Requests**, select **Preview a payment request** to check a local draft. The release core checks the profile status and formats sample terms without creating a signing operation. A release build does not include the trial exchange, its journal adapter or its signing keys. The saved inbox uses a separate service interface. It requires a release implementation and admitted profiles before it can serve a production request.
+In **Examples**, select **Draft** to check a local draft. The release core checks the profile status and formats sample terms without creating a signing operation. A release build does not include the trial exchange, its journal adapter or its signing keys. The saved inbox uses a separate service interface. It requires a release implementation and admitted profiles before it can serve a production request.
 
 ### Request notifications in the trial
 
