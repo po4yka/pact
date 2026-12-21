@@ -148,8 +148,12 @@ fun PactNavDisplay(
     val requestsHost by rememberUpdatedState(requests)
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
-    val finishCodes: () -> Unit = { select(if (contactsHost == null) VaultKey else ContactsKey) }
-    val finishReplies: () -> Unit = { select(if (requestsHost == null) VaultKey else RequestsKey) }
+    val finishCodes: () -> Unit = {
+        select(if (!TRIAL_AVAILABLE || contactsHost == null) VaultKey else ContactsKey)
+    }
+    val finishReplies: () -> Unit = {
+        select(if (!TRIAL_AVAILABLE || requestsHost == null) VaultKey else RequestsKey)
+    }
     val mode = stringResource(if (TRIAL_AVAILABLE) R.string.mode_trial else R.string.mode_local)
     val currentHaptics by rememberUpdatedState(haptics)
     val welcome =
@@ -282,8 +286,16 @@ private data class Destination(val key: NavKey, val label: Int, val icon: Int)
 private val destinations =
     listOf(
         Destination(VaultKey, R.string.tab_vault, R.drawable.tab_vault),
-        Destination(RequestsKey, R.string.tab_requests, R.drawable.tab_requests),
-        Destination(ContactsKey, R.string.tab_contacts, R.drawable.tab_contacts),
+        Destination(
+            RequestsKey,
+            if (TRIAL_AVAILABLE) R.string.tab_requests else R.string.tab_examples,
+            R.drawable.tab_requests,
+        ),
+        Destination(
+            ContactsKey,
+            if (TRIAL_AVAILABLE) R.string.tab_contacts else R.string.tab_codes,
+            R.drawable.tab_contacts,
+        ),
         Destination(SettingsKey, R.string.tab_settings, R.drawable.tab_settings),
     )
 

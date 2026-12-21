@@ -231,6 +231,7 @@
                 case .notCurrent: false
                 }
             self.init(
+                historyRef: review.historyRef,
                 operationID: OperationID(bytes: review.operationId),
                 requester: review.requesterFingerprint,
                 requesterDevice: review.requesterDevice,

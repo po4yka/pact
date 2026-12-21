@@ -72,8 +72,8 @@ struct InboxScreen: View {
                     }
                 }
             }
-            endSessionButton
         }
+        .safeAreaInset(edge: .bottom) { endSessionButton }
         .toolbar {
             if let directory { LockJournal(model: directory) }
         }
@@ -160,15 +160,24 @@ struct InboxScreen: View {
 
     @ViewBuilder private var endSessionButton: some View {
         if onEndSession != nil, model.hasSessionState {
-            Section {
-                Button(role: .destructive) {
-                    confirmingEnd = true
-                } label: {
-                    Text(requestsText("End session"))
-                        .foregroundStyle(Color(uiColor: .label))
-                }
-                .accessibilityIdentifier("inbox.endSession")
+            Button {
+                confirmingEnd = true
+            } label: {
+                Text(requestsText("End session"))
+                    .font(.body)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(Color(uiColor: .label))
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .padding(.vertical, 2)
+                    .background(Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("inbox.endSession")
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .padding(.bottom, 20)
+            .background(Color(uiColor: .systemGroupedBackground))
         }
     }
 
@@ -230,29 +239,35 @@ struct InboxScreen: View {
         Button {
             Task { await model.openIncoming() }
         } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(
-                        incoming.terms.intent.headline(label, incoming: true)
-                    )
-                    .font(.headline)
-                    DeadlineText(
-                        expiresAt: incoming.expiresAt,
-                        freshness: incoming.freshness,
-                        now: now
-                    )
-                    .font(.subheadline)
-                    .foregroundStyle(Color(uiColor: .label))
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.forward")
-                    .accessibilityHidden(true)
-            }
-            .contentShape(Rectangle())
+            incomingLabel(incoming)
         }
         .foregroundStyle(Color(uiColor: .label))
         .accessibilityHint(Text(requestsText("Review the request")))
         .accessibilityIdentifier("inbox.incoming")
+    }
+
+    /// The label of the incoming row. VoiceOver reads the chevron as "Forward" if it is not
+    /// hidden and the row is not a button.
+    func incomingLabel(_ incoming: ApprovalReview) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(
+                    incoming.terms.intent.headline(label, incoming: true)
+                )
+                .font(.headline)
+                DeadlineText(
+                    expiresAt: incoming.expiresAt,
+                    freshness: incoming.freshness,
+                    now: now
+                )
+                .font(.subheadline)
+                .foregroundStyle(Color(uiColor: .label))
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Image(systemName: "chevron.forward")
+                .accessibilityHidden(true)
+        }
+        .contentShape(Rectangle())
     }
 
     private func row(

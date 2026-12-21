@@ -166,7 +166,7 @@ class OutcomeScreenTest {
         compose.onNodeWithText("You declined this request").assertIsDisplayed()
         compose
             .onNodeWithText(
-                "Your answer is signed. Share it with the requester to complete the check.",
+                "Answer signed. Send it to the requester.",
             )
             .assertIsDisplayed()
         compose.onRoot().assertAccessible()
@@ -178,8 +178,18 @@ class OutcomeScreenTest {
      * confirm the result. It shows no success and no "Review again".
      */
     @Test
-    fun anUnknownOutcomeIsNotShownAsSuccess() {
+    fun anUnknownOutcomeWithoutStorageDoesNotOfferHistory() {
         show(DecisionState.Failed(DecisionFailure.OutcomeUnknown))
+        compose.onNodeWithText("Check the request history", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Review again").assertDoesNotExist()
+    }
+
+    @Test
+    fun anUnknownOutcomeIsNotShownAsSuccess() {
+        show(
+            DecisionState.Failed(DecisionFailure.OutcomeUnknown),
+            actions = NO_ACTIONS.copy(hasHistory = true),
+        )
         compose.onNodeWithText("Result unknown").assertIsDisplayed()
         compose
             .onNodeWithText("Pact cannot confirm whether the answer was saved.", substring = true)
@@ -199,9 +209,13 @@ class OutcomeScreenTest {
     @Test
     @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
     fun theRussianUnknownOutcomeInTheDark() {
-        show(DecisionState.Failed(DecisionFailure.OutcomeUnknown), dark = true)
+        show(
+            DecisionState.Failed(DecisionFailure.OutcomeUnknown),
+            dark = true,
+            actions = NO_ACTIONS.copy(hasHistory = true),
+        )
         compose.onNodeWithText("Результат неизвестен").assertIsDisplayed()
-        compose.onNodeWithText("Готово").assertIsDisplayed()
+        compose.onNodeWithText("К запросам").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/failure_unknown_ru_dark.png")
     }
@@ -210,8 +224,11 @@ class OutcomeScreenTest {
     @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
     fun anUnknownOutcomeAtLargeText() {
         RuntimeEnvironment.setFontScale(2f)
-        show(DecisionState.Failed(DecisionFailure.OutcomeUnknown))
-        compose.onNodeWithText("Done").assertIsDisplayed()
+        show(
+            DecisionState.Failed(DecisionFailure.OutcomeUnknown),
+            actions = NO_ACTIONS.copy(hasHistory = true),
+        )
+        compose.onNodeWithText("Back to requests").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/failure_unknown_large.png")
     }
@@ -262,7 +279,7 @@ class OutcomeScreenTest {
         RuntimeEnvironment.setFontScale(2f)
         show(DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Approve)))
         compose.onNodeWithText("Send the answer").assertIsDisplayed()
-        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onNodeWithText("Back to requests").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/signed_send_large.png")
     }
@@ -281,19 +298,45 @@ class ResultScreenTest {
     @Test
     fun aConfirmedResultNamesTheAnswerAndKeepsTheFactOrder() {
         showResult(confirmedResult())
-        compose.onNodeWithText("Answer — approval").assertIsDisplayed()
+        assertEquals(
+            2,
+            compose
+                .onAllNodes(hasTextExactly("The device answered the contact check"))
+                .fetchSemanticsNodes()
+                .size,
+        )
         compose.onNodeWithText("The keys were verified in person").assertIsDisplayed()
-        compose.onNodeWithText("The device answered the contact check").assertIsDisplayed()
         compose.onNodeWithText("The key data is current").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/result_confirmed.png")
     }
 
     @Test
+    fun onlyTheConfirmedMeaningOfTheSameDecisionCanLead() {
+        for (kind in RequestKind.entries) {
+            for (answer in Decision.entries) {
+                val meaning = ResultFact(FactSubject.Meaning(kind, answer), FactStatus.Confirmed)
+                val response = ResponseResult(persistentListOf(meaning), null, answer)
+                assertEquals(meaning, response.verifiedAnswer())
+                assertEquals(null, response.copy(headline = 0).verifiedAnswer())
+                assertEquals(null, response.copy(decision = null).verifiedAnswer())
+                for (status in
+                    listOf(FactStatus.Failed, FactStatus.NeedsAttention, FactStatus.NotChecked)) {
+                    assertEquals(
+                        null,
+                        response
+                            .copy(facts = persistentListOf(meaning.copy(status = status)))
+                            .verifiedAnswer(),
+                    )
+                }
+            }
+        }
+    }
+
+    @Test
     fun aRejectedResultRepeatsTheFailedCheckFirst() {
         showResult(REJECTED_RESULT)
-        compose.onNodeWithText("Answer — approval").assertDoesNotExist()
-        compose.onNodeWithText("Answer — refusal").assertDoesNotExist()
+        assertEquals(null, REJECTED_RESULT.verifiedAnswer())
         val headline =
             compose.onAllNodes(hasTextExactly("The response is not from the permitted device"))
         assertEquals(2, headline.fetchSemanticsNodes().size)
@@ -325,7 +368,13 @@ class ResultScreenTest {
             "The response came 3 hours after the request. Freshness depends on the clock of this device."
         assertEquals(2, compose.onAllNodes(hasText(warning)).fetchSemanticsNodes().size)
         compose.onNodeWithText("A fresh check is necessary").assertDoesNotExist()
-        compose.onNodeWithText("Answer — approval").assertDoesNotExist()
+        assertEquals(
+            1,
+            compose
+                .onAllNodes(hasTextExactly("The device answered the contact check"))
+                .fetchSemanticsNodes()
+                .size,
+        )
     }
 
     @Test

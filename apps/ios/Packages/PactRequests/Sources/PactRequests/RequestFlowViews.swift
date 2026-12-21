@@ -14,6 +14,7 @@ public struct RequestFlowView: View {
     private let model: DecisionFlowModel
     private let inputProtection: Duration
     private let reviewable: Bool
+    private var hasHistory = false
     private let onDone: () -> Void
     private let onReviewAgain: () -> Void
     private let onSendAnswer: (() -> Void)?
@@ -47,6 +48,7 @@ public struct RequestFlowView: View {
     public init(
         model: DecisionFlowModel,
         reviewable: Bool,
+        hasHistory: Bool = false,
         onDone: @escaping () -> Void,
         onReviewAgain: @escaping () -> Void,
         onSendAnswer: @escaping () -> Void
@@ -59,6 +61,7 @@ public struct RequestFlowView: View {
             onReviewAgain: onReviewAgain,
             onSendAnswer: onSendAnswer
         )
+        self.hasHistory = hasHistory
     }
 
     #if DEBUG
@@ -129,6 +132,7 @@ public struct RequestFlowView: View {
                 DecisionFailureView(
                     error: error,
                     deadlineValid: reviewable && expiresAt > now,
+                    hasHistory: hasHistory,
                     onReviewAgain: onReviewAgain,
                     onDone: onDone
                 )
@@ -195,6 +199,7 @@ struct AuthorizationProgressView: View {
 struct DecisionFailureView: View {
     let error: ApprovalError
     let deadlineValid: Bool
+    var hasHistory = false
     let onReviewAgain: () -> Void
     let onDone: () -> Void
 
@@ -268,9 +273,12 @@ struct DecisionFailureView: View {
             .accessibilityIdentifier("flow.failure.done")
         } else {
             Button(action: onDone) {
-                Text(requestsText("Done"))
-                    .font(.title3.bold())
-                    .frame(maxWidth: .infinity)
+                Text(
+                    error == .outcomeUnknown && hasHistory
+                        ? requestsText("Back to requests") : requestsText("Done")
+                )
+                .font(.title3.bold())
+                .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
@@ -307,9 +315,13 @@ struct DecisionFailureView: View {
                 "Too many attempts. Unlock the device with its passcode, then review the request again."
             )
         case .expired: requestsText("The deadline passed before the answer was ready.")
+        case .outcomeUnknown where hasHistory:
+            requestsText(
+                "Pact cannot confirm whether the answer was saved. Do not decide again. Unlock saved requests and check History."
+            )
         case .outcomeUnknown:
             requestsText(
-                "Pact cannot confirm whether the answer was saved. Do not decide again until Pact checks it."
+                "Pact cannot confirm whether the answer was saved. Do not decide again."
             )
         }
     }
@@ -338,7 +350,9 @@ struct AnswerCommittedView: View {
     let onDone: () -> Void
 
     private var sendLine: LocalizedStringResource {
-        requestsText("Send the signed answer to the requester to complete the check.")
+        requestsText(
+            "Answer signed. Send it to the requester."
+        )
     }
 
     private var status: StatusContent {
@@ -403,7 +417,7 @@ struct AnswerCommittedView: View {
 
     private var doneButton: some View {
         Button(action: onDone) {
-            Text(requestsText("Done"))
+            Text(onSendAnswer == nil ? requestsText("Done") : requestsText("Back to requests"))
                 .font(.title3.bold())
                 .frame(maxWidth: .infinity)
         }

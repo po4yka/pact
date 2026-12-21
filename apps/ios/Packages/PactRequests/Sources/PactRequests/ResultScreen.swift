@@ -219,6 +219,23 @@ public struct ResultScreen: View {
         return outcome.facts[index]
     }
 
+    private var factList: some View {
+        Section {
+            ForEach(Array(outcome.facts.enumerated()), id: \.offset) { index, fact in
+                StatusView(
+                    ResultPresentation.content(of: fact, locale: locale),
+                    compactVerification: true
+                )
+                .statusRow()
+                .listRowSeparator(.hidden)
+                .accessibilityIdentifier("result.fact.\(index)")
+            }
+        } header: {
+            Text(requestsText("Facts"))
+                .foregroundStyle(Color(uiColor: .label))
+        }
+    }
+
     /// The headline and the facts.
     public var body: some View {
         List {
@@ -251,17 +268,7 @@ public struct ResultScreen: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("result.decision")
             }
-            Section {
-                ForEach(Array(outcome.facts.enumerated()), id: \.offset) { index, fact in
-                    StatusView(ResultPresentation.content(of: fact, locale: locale))
-                        .statusRow()
-                        .listRowSeparator(.hidden)
-                        .accessibilityIdentifier("result.fact.\(index)")
-                }
-            } header: {
-                Text(requestsText("Facts"))
-                    .foregroundStyle(Color(uiColor: .label))
-            }
+            factList
         }
         .navigationTitle(Text(requestsText("Result")))
         .navigationBarTitleDisplayMode(.inline)

@@ -79,15 +79,17 @@ fun SendScreen(
                 DialogTerm(stringResource(R.string.device_reported), contact.name)
                 DialogTerm(stringResource(R.string.device_fingerprint), contact.deviceId)
             }
-            Text(
-                stringResource(R.string.send_short_line),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            Text(
-                stringResource(R.string.send_candidate_line),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            Text(stringResource(R.string.send_handoff))
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    stringResource(R.string.send_handoff),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(stringResource(R.string.send_short_line))
+                Text(
+                    stringResource(R.string.send_candidate_line),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
             Button(
                 onClick = { if (firstSend()) explaining = true else send() },
                 Modifier.fillMaxWidth(),

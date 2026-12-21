@@ -21,9 +21,9 @@ After a trial, rebuild the framework without `--trial` before a release build. K
 
 The app opens the Vault screen. It checks the local store without an authentication prompt. If the check fails, select **Check again**. The app offers **Create vault** only for an empty store.
 
-The system tab bar and toolbar use Liquid Glass. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. You can turn off haptic feedback until you restart Pact.
+The system tab bar and toolbar use Liquid Glass. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. In **Settings**, you can turn off haptic feedback until you restart Pact.
 
-The welcome guide opens practice exercises in **Requests** and **Contacts** in English and Russian. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. In a trial build, leave the exercise tab and return to open saved contacts.
+The welcome guide opens exercises in English and Russian. In a release build, use **Examples** and **Codes**. In a trial build, use **Requests** and **Contacts** to work with paired phones. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. In a trial build, leave the exercise tab and return to open saved contacts.
 
 Select **Settings** → **About Pact** to see how Pact uses each profile.
 

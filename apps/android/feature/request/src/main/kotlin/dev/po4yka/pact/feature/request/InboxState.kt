@@ -60,6 +60,9 @@ data class InboxState(
     /** A request on a retired route can only receive an answer. */
     val receiveOnly: Boolean = false,
     val historyCount: Int? = null,
+    /** An uncertain decision needs a new, explicit unlock before history can open. */
+    val checkHistoryAfterUnlock: Boolean = false,
+    internal val historyRef: dev.po4yka.pact.core.ffi.HistoryRef? = null,
 )
 
 /** The screen of the request flow that the Requests destination shows (local state only). */
@@ -72,8 +75,11 @@ sealed interface RequestRoute {
 
     class Payment(val contact: SavedContact) : RequestRoute
 
-    class History(val records: ImmutableList<RequestRecord>, val contact: SavedContact? = null) :
-        RequestRoute
+    class History(
+        val records: ImmutableList<RequestRecord>,
+        val contact: SavedContact? = null,
+        val lookup: Boolean? = null,
+    ) : RequestRoute
 
     class Export(val text: String) : RequestRoute
 
@@ -111,4 +117,5 @@ internal class SavedActions(
     val canPair: Boolean,
     val directory: Boolean,
     val tools: TransferSlots?,
+    val openRequests: (() -> Unit)? = null,
 )

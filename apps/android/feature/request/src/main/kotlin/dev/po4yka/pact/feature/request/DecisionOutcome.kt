@@ -66,14 +66,7 @@ internal fun AuthorizingContent(state: DecisionState.Authorizing, padding: Paddi
     }
 }
 
-/**
- * A decision without a signed answer (docs/DESIGN.md §5.2.3, items 5 and 6, §5.6): what happened,
- * and that Pact sent no answer. The user can review the request again while its deadline is valid.
- * The note about the deadline is under "Review again", as on iOS. An expired request and an unknown
- * outcome have no such action. "Done" always shows and runs [DecisionActions.close]. It is the
- * primary action when "Review again" is absent, and the secondary action under "Review again"
- * otherwise (docs/DESIGN.md §9.3, §9.4).
- */
+/** Never offer a new decision if the result is unknown. */
 @Composable
 internal fun FailureContent(
     model: ReviewModel,
@@ -93,7 +86,11 @@ internal fun FailureContent(
             Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineSmall,
         )
-        Text(stringResource(failure.sentence), style = MaterialTheme.typography.bodyLarge)
+        val sentence =
+            if (failure == DecisionFailure.OutcomeUnknown && !actions.hasHistory)
+                R.string.failure_unknown_session
+            else failure.sentence
+        Text(stringResource(sentence), style = MaterialTheme.typography.bodyLarge)
         if (failure != DecisionFailure.OutcomeUnknown) {
             Text(
                 stringResource(R.string.failure_no_answer),
@@ -113,7 +110,12 @@ internal fun FailureContent(
             }
         } else {
             Button(actions.close, Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.signed_done))
+                Text(
+                    stringResource(
+                        if (failure == DecisionFailure.OutcomeUnknown) R.string.back_to_requests
+                        else R.string.signed_done,
+                    ),
+                )
             }
         }
     }
@@ -149,7 +151,9 @@ internal fun SignedContent(
         Button(send, Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.signed_send_answer))
         }
-        OutlinedButton(done, Modifier.fillMaxWidth()) { Text(stringResource(R.string.signed_done)) }
+        OutlinedButton(done, Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.back_to_requests))
+        }
     }
 }
 

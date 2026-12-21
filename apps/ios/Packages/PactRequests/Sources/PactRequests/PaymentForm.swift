@@ -26,9 +26,18 @@ public struct LocalPaymentPreview: View {
 
     /// Shows the same input fields and terms as the signed request.
     public var body: some View {
-        Button(requestsText("Preview a payment request")) { presented = true }
-            .accessibilityIdentifier("requests.preview")
-            .sheet(isPresented: $presented) { PaymentForm() }
+        Button {
+            presented = true
+        } label: {
+            Label {
+                Text(requestsText("Preview a payment request"))
+            } icon: {
+                Image(systemName: "square.and.pencil")
+            }
+        }
+        .labelStyle(.iconOnly)
+        .accessibilityIdentifier("requests.preview")
+        .sheet(isPresented: $presented) { PaymentForm() }
     }
 }
 

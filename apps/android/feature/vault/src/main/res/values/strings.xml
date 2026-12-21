@@ -41,7 +41,6 @@
     <string name="vault_draft">Unsaved name</string>
     <string name="vault_key_summary">Key generation %1$s</string>
     <string name="vault_back">Back to vault</string>
-    <string name="vault_preferences">Preferences</string>
     <string name="vault_haptics">Haptic feedback</string>
     <string name="vault_haptics_help">Android settings apply. Your choice resets when Pact restarts.</string>
     <string name="vault_use_saved">Use saved name</string>

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{
-    Ordering, Phone, TrialError, TrialExchange, TrialIntent, TrialStatus, TrialStore, draft, name,
+    Ordering, Phone, TrialDecision, TrialError, TrialExchange, TrialIntent, TrialStatus,
+    TrialStore, draft, name,
 };
 use crate::{
     TrialRemoteAction,
@@ -121,6 +122,10 @@ fn historical_journal_layouts_keep_history_and_replay_state_across_extensions() 
     receiver.review(packet.clone()).unwrap();
     receiver.cancel_pending().unwrap();
     b.selected(&id).cancel_pending().unwrap();
+    let current = Journal::read(Zeroizing::new(a.store.load().unwrap())).unwrap();
+    assert!(current.rows[0].history_ref.is_some());
+    *a.store.bytes.lock().unwrap() = historical(&current, 7, 1).unwrap().to_vec();
+    assert!(a.open().history().unwrap()[0].history_ref.is_none());
     check_layout(&a, 7, 1);
     assert!(a.selected(&id).review(packet).is_err());
 
@@ -254,5 +259,43 @@ fn archive_without_source_card_restores_read_only_terms_and_never_replaces_a_jou
         a.open().recovered_data().unwrap().history[0]
             .payment
             .is_none()
+    );
+}
+
+#[test]
+fn matching_requests_have_distinct_local_keys_that_survive_restart() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let mut keys = Vec::new();
+    for _ in 0..2 {
+        let packet = a.selected(&id).request_payment(draft()).unwrap();
+        let old = b.selected(&id).review(packet).unwrap();
+        let receiver = b.open();
+        let review = receiver.select(id.clone()).unwrap().review.unwrap();
+        let key = review.history_ref.unwrap();
+        assert_eq!(old.history_ref.as_ref(), Some(&key));
+        let reply = receiver
+            .decide(review.operation_id, TrialDecision::Approve)
+            .unwrap();
+        a.selected(&id).accept(reply).unwrap();
+        keys.push(key);
+    }
+    assert_ne!(keys[0], keys[1]);
+    let history = b.open().history().unwrap();
+    for key in keys {
+        assert_eq!(
+            history
+                .iter()
+                .filter(|row| row.history_ref.as_ref() == Some(&key))
+                .count(),
+            1
+        );
+    }
+    assert!(
+        a.open()
+            .history()
+            .unwrap()
+            .iter()
+            .all(|row| row.history_ref.is_none())
     );
 }

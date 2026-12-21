@@ -10,6 +10,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -45,6 +47,18 @@ class PracticeAccessibilityDeviceTest {
     @Test fun theHighlightedRowPassesTheChecksInTheLightScheme() = checkHighlight(dark = false)
 
     @Test fun theHighlightedRowPassesTheChecksInTheDarkScheme() = checkHighlight(dark = true)
+
+    @Test
+    fun markingTheLastRowDoesNotSubmitAnAnswer() {
+        compose.setContent { PactTheme { ContactPractice(newExercise = { CodeExercise(4) }) } }
+        val row = compose.onNodeWithContentDescription("Row 4,", substring = true)
+        row.performScrollTo().assertIsOff().performClick().assertIsOn()
+        compose.onNodeWithText("Rows marked: 1 of 4").performScrollTo().assertExists()
+        compose.onNodeWithText("Correct").assertDoesNotExist()
+        compose.onNodeWithText("The codes are different").performScrollTo().performClick()
+        compose.onNodeWithText("Row 4").performScrollTo().performClick()
+        compose.onNodeWithText("Correct").performScrollTo().assertExists()
+    }
 
     private fun checkHighlight(dark: Boolean) {
         var highlight = Color.Unspecified

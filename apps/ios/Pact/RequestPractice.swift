@@ -14,9 +14,9 @@ struct PracticePage<Content: View>: View {
     var body: some View {
         ScrollViewReader { reader in
             ScrollView {
-                VStack(alignment: .leading, spacing: 20, content: content)
+                VStack(alignment: .leading, spacing: 12, content: content)
                     .frame(maxWidth: 640)
-                    .padding(20)
+                    .padding(16)
                     .frame(maxWidth: .infinity)
                     .id(PracticeAnchor.start)
             }
@@ -178,32 +178,15 @@ struct RequestPractice: View {
     var body: some View {
         NavigationStack {
             PracticePage(answered: choice != nil) {
-                PracticeGroup {
-                    PracticeHeader(
-                        title: "Read a reply",
-                        notice: "Practice only. This exercise sends no requests."
-                    )
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Example \(index + 1) of \(examples.count)")
-                            .font(.subheadline.monospacedDigit())
-                            .countTransition(index, reduceMotion: reduceMotion)
-                        Text(current.example)
-                            .font(.headline)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text("What can you conclude?")
-                            .font(.body)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityFocused($focus, equals: .prompt)
-                }
+                example
                 if let choice {
                     feedback(choice)
                 } else {
                     choices
                 }
             }
-            .navigationTitle("Requests")
+            .navigationTitle("Sample reply")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if let finish {
                     ToolbarItem(placement: .cancellationAction) {
@@ -217,6 +200,28 @@ struct RequestPractice: View {
             .toolbar {
                 ToolbarItem(placement: .primaryAction) { LocalPaymentPreview() }
             }
+        }
+    }
+
+    private var example: some View {
+        PracticeGroup {
+            PracticeHeader(
+                title: "Read a reply",
+                notice: "Practice only. This exercise sends no requests."
+            )
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Example \(index + 1) of \(examples.count)")
+                    .font(.subheadline.monospacedDigit())
+                    .countTransition(index, reduceMotion: reduceMotion)
+                Text(current.example)
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("What can you conclude?")
+                    .font(.body)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityFocused($focus, equals: .prompt)
         }
     }
 

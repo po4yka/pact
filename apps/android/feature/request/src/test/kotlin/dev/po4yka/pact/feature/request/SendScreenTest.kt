@@ -73,10 +73,10 @@ class SendScreenTest {
         compose.onNodeWithText("Send the request").assertIsDisplayed()
         compose
             .onNodeWithText(
-                "The app that you send with can see that you send Pact data, and to whom.",
+                "The other app sees who receives your Pact data.",
             )
             .assertIsDisplayed()
-        compose.onNodeWithText("The message format is a candidate.").assertIsDisplayed()
+        compose.onNodeWithText("Trial format. Use test data only.").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/send_request.png")
         compose.onNodeWithText("Share text").performClick()
@@ -88,7 +88,9 @@ class SendScreenTest {
     fun theRussianAnswerSendScreenInTheDarkTheme() {
         show(SendKind.Answer, first = false, dark = true)
         compose.onNodeWithText("Отправка ответа").assertIsDisplayed()
-        compose.onNodeWithText("Формат сообщения — кандидат.").assertIsDisplayed()
+        compose
+            .onNodeWithText("Пробный формат. Используйте только тестовые данные.")
+            .assertIsDisplayed()
         compose.onNodeWithText("Поделиться текстом").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/send_answer_ru_dark.png")

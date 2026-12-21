@@ -9,6 +9,9 @@ import SwiftUI
         case list
         /// A text that stays below the navigation bar, on a page that does not scroll.
         case pinned
+        /// Two texts below the navigation bar: one in the band of its scroll edge effect, and
+        /// one just below the band.
+        case band
 
         static let launchArgument = "-PactUITestAuditProbe"
 
@@ -89,6 +92,17 @@ import SwiftUI
                 .padding(.horizontal, 20)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .ignoresSafeArea(edges: .top)
+            case .band:
+                HStack(alignment: .top) {
+                    Text(verbatim: "Pale text in the band")
+                        .accessibilityIdentifier("probe.inBand")
+                        .padding(.top, 15)
+                    Text(verbatim: "Pale text below the band")
+                        .accessibilityIdentifier("probe.belowBand")
+                        .padding(.top, 17)
+                }
+                .foregroundStyle(pale)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
         }
     }

@@ -321,4 +321,5 @@ Second %3$s · %4$s</string>
     <string name="pending_intro">Check the saved introduction before the next step.</string>
     <string name="pending_trust">Requests are paused. Check trust history in Contacts.</string>
     <string name="pending_open">Open in Requests</string>
+    <string name="remote_limit">Contact checks only until you meet in person.</string>
 </resources>

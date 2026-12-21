@@ -30,6 +30,7 @@ import Testing
                 DecisionFailureView(
                     error: error,
                     deadlineValid: true,
+                    hasHistory: error == .outcomeUnknown,
                     onReviewAgain: {},
                     onDone: {}
                 )

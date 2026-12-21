@@ -111,8 +111,23 @@ internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: Saved
         onDismissRequest = ::close,
         title = { Text(title) },
         text = {
-            ContactProfile(contact, editor) {
-                model.withSelection(book) { model.journal(contact) }
+            ContactProfile(
+                contact,
+                editor,
+                history = { model.withSelection(book) { model.journal(contact) } },
+            ) {
+                if (!editor.saving)
+                    ConfirmAction(
+                        R.string.book_revoke,
+                        stringResource(
+                            R.string.book_revoke_body,
+                            contact.name,
+                            contact.deviceId,
+                        ),
+                        target = contact.label,
+                    ) {
+                        model.withSelection(book) { model.revoke(contact) }
+                    }
             }
         },
         confirmButton = {
@@ -158,7 +173,12 @@ internal class AliasEditor(initial: String?) {
 }
 
 @Composable
-private fun ContactProfile(contact: SavedContact, editor: AliasEditor, history: () -> Unit) {
+private fun ContactProfile(
+    contact: SavedContact,
+    editor: AliasEditor,
+    history: () -> Unit,
+    content: @Composable () -> Unit,
+) {
     Column(
         Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -179,6 +199,7 @@ private fun ContactProfile(contact: SavedContact, editor: AliasEditor, history: 
             error = R.string.alias_invalid.takeIf { editor.invalid },
             change = editor::edit,
         )
+        content()
     }
 }
 

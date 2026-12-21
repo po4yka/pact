@@ -105,6 +105,7 @@ import Testing
         let sheet = ApprovalConfirmationContent(
             review: sampleReview(prompts: 2),
             inputProtection: .seconds(3600),
+            now: snapshotNow,
             onApprove: {},
             onCancel: {}
         )

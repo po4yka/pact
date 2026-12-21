@@ -45,6 +45,7 @@ struct ApprovalConfirmationContent: View {
     let onCancel: () -> Void
 
     @Environment(\.scenePhase) private var scenePhase
+    private let now: Date?
     @State private var isProtected: Bool
     @State private var activations = 0
 
@@ -52,9 +53,11 @@ struct ApprovalConfirmationContent: View {
         review: ApprovalReview,
         inputProtection: Duration,
         isCovered: Bool = false,
+        now: Date? = nil,
         onApprove: @escaping () -> Void,
         onCancel: @escaping () -> Void
     ) {
+        self.now = now
         self.review = review
         self.inputProtection = inputProtection
         self.isCovered = isCovered
@@ -63,14 +66,44 @@ struct ApprovalConfirmationContent: View {
         _isProtected = State(initialValue: inputProtection > .zero)
     }
 
+    private var summary: some View {
+        Section {
+            if case .claimConfirmation = review.terms {
+                Text(requestsText("Did you request this transfer?"))
+                    .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            }
+            RequesterIdentity(review: review)
+                .accessibilityIdentifier("confirm.requester")
+            Text(sentence)
+            if case .claimConfirmation = review.terms {
+                DeadlineText(
+                    expiresAt: review.expiresAt,
+                    freshness: review.freshness,
+                    now: now
+                )
+            }
+            PromptCountLine(prompts: review.authorizationPrompts)
+        }
+    }
+
+    private var confirmationLabel: LocalizedStringResource {
+        if case .claimConfirmation(let claim) = review.terms {
+            return requestsText("I confirm I requested \(claim.amount)")
+        }
+        return review.approveLabel
+    }
+
+    private var confirmationTitle: LocalizedStringResource {
+        if case .claimConfirmation = review.terms { return requestsText("Confirm request") }
+        return requestsText("Confirm your approval")
+    }
+
     private var sentence: LocalizedStringResource {
         switch review.terms {
         case .contactCheck:
             requestsText("You are about to answer the contact check.")
         case .claimConfirmation:
-            requestsText(
-                "You confirm that you asked for this payment. Pact does not transfer money."
-            )
+            requestsText("Pact does not transfer money.")
         #if DEBUG
             case .family:
                 requestsText("You approve this action.")
@@ -85,17 +118,12 @@ struct ApprovalConfirmationContent: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    RequesterIdentity(review: review)
-                        .accessibilityIdentifier("confirm.requester")
-                    Text(sentence)
-                    PromptCountLine(prompts: review.authorizationPrompts)
-                }
+                summary
                 TermsSection(terms: review.terms)
                 Section {
                     VStack(spacing: 12) {
                         Button(action: onApprove) {
-                            Text(review.approveLabel)
+                            Text(confirmationLabel)
                                 .font(.title3.bold())
                                 .multilineTextAlignment(.center)
                                 .frame(maxWidth: .infinity)
@@ -109,7 +137,7 @@ struct ApprovalConfirmationContent: View {
                     .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                 }
             }
-            .navigationTitle(Text(requestsText("Confirm your approval")))
+            .navigationTitle(Text(confirmationTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

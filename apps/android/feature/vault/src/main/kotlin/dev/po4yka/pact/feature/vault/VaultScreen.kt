@@ -82,7 +82,6 @@ fun VaultScreen(
     onManualLock: () -> Unit = {},
 ) {
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
-    val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
     VaultLifecycle(model.feedbackEvents, state, model::checkEntry)
     WelcomeOrVault(model.welcome, state, welcomeActions, modifier) { vaultModifier ->
         var attempt by remember { mutableIntStateOf(0) }
@@ -107,6 +106,7 @@ fun VaultScreen(
             },
             entrance = model.discEntrance,
             onHelp = model.welcome::openHelp,
+            mode = welcomeActions.mode,
             compression = compression,
             modifier = vaultModifier,
         ) { status ->
@@ -118,8 +118,6 @@ fun VaultScreen(
                     model.actionsFor(status),
                     reconciled = state.reconciled,
                     compression = compression,
-                    hapticsEnabled = hapticsEnabled,
-                    onHapticsChange = model::setHapticsEnabled,
                 )
             }
         }
@@ -166,6 +164,7 @@ internal fun VaultContent(
     entrance: DiscEntrance = remember { DiscEntrance() },
     compression: State<Float>? = null,
     onHelp: (() -> Unit)? = null,
+    mode: String? = null,
     settings: @Composable (VaultStatus) -> Unit,
 ) {
     CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
@@ -183,7 +182,13 @@ internal fun VaultContent(
         ) { insets ->
             Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
                 if (status == null) {
-                    VaultAccess(VaultAccessState(state, support), onAccess, entrance, compression)
+                    VaultAccess(
+                        VaultAccessState(state, support),
+                        onAccess,
+                        entrance,
+                        compression,
+                        mode,
+                    )
                 } else {
                     OverviewEntrance { settings(status) }
                 }
@@ -272,6 +277,7 @@ private fun VaultAccess(
     onAccess: (VaultEntry?) -> Unit,
     entrance: DiscEntrance,
     compression: State<Float>?,
+    mode: String?,
 ) {
     Column(
         Modifier.widthIn(max = 480.dp)
@@ -284,6 +290,9 @@ private fun VaultAccess(
         AccessHeader(access, entrance, compression)
         VaultMessages(access.state)
         AccessGuidance(access)
+        if (mode != null && !access.state.busy && access.state.error == null) {
+            Text(mode, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
+        }
         AccessButton(access, onAccess)
         if (!access.state.busy && access.support != null) {
             DeviceSupportPanel(access.state.error, access.report, access.showGuidance)

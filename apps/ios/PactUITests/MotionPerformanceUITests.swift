@@ -112,7 +112,7 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
     @MainActor
     func testTabSwitches() {
         let app = launchToTab("Vault")
-        let tabs = ["Requests", "Contacts", "Settings", "Vault"].map { app.tabBars.buttons[$0] }
+        let tabs = ["Examples", "Codes", "Settings", "Vault"].map { app.tabBars.buttons[$0] }
         measure(metrics: [XCTHitchMetric(application: app)], options: Self.options()) {
             for tab in tabs {
                 tab.tap()
@@ -123,7 +123,7 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
 
     @MainActor
     func testCodeComparison() {
-        let app = launchToTab("Contacts")
+        let app = launchToTab("Codes")
         let options = Self.options()
         options.iterationCount = 10
         let compare = app.buttons["All rows match"]
@@ -139,7 +139,7 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
 
     @MainActor
     func testReplyPractice() {
-        let app = launchToTab("Requests")
+        let app = launchToTab("Examples")
         let options = Self.options()
         options.iterationCount = 10
         let answer = app.buttons["Request declined"]

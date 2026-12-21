@@ -29,7 +29,9 @@ import androidx.navigation3.runtime.NavKey
 import dev.po4yka.pact.feature.about.AboutKey
 import dev.po4yka.pact.feature.about.BuildDiagnostics
 import dev.po4yka.pact.feature.about.CodesKey
+import dev.po4yka.pact.feature.about.ContactsKey
 import dev.po4yka.pact.feature.about.ReplyPracticeKey
+import dev.po4yka.pact.feature.request.PhoneLossGuide
 import dev.po4yka.pact.feature.vault.DeviceDiagnostics
 import dev.po4yka.pact.feature.vault.R as VaultResources
 
@@ -76,6 +78,7 @@ internal fun PactSettings(
         TextButton(onClick = { select(ReplyPracticeKey) }) {
             Text(stringResource(R.string.practice_replies))
         }
+        PhoneLossGuide(TRIAL_AVAILABLE) { select(ContactsKey) }
         BuildDiagnostics(TRIAL_AVAILABLE) { DeviceDiagnostics() }
         TextButton(onClick = { select(AboutKey) }) { Text(stringResource(R.string.about_pact)) }
     }

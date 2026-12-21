@@ -45,6 +45,7 @@ fun RequestsHost(
     haptics: Boolean = true,
     directory: Boolean = false,
     transfers: TransferSlots? = null,
+    openRequests: (() -> Unit)? = null,
 ) {
     val route by model.route.collectAsState()
     val backProgress = rememberBackProgress()
@@ -56,7 +57,15 @@ fun RequestsHost(
     DisposableEffect(Unit) { onDispose { report(false) } }
     when (val current = route) {
         RequestRoute.Inbox ->
-            InboxRoute(model, onEndSession, pairing != null, modifier, directory, transfers)
+            InboxRoute(
+                model,
+                onEndSession,
+                pairing != null,
+                modifier,
+                directory,
+                transfers,
+                openRequests,
+            )
         is RequestRoute.Proposal ->
             ConsentScreen(current, model, modifier.backPreview(backProgress))
         is RequestRoute.Payment -> PaymentRoute(model, current, modifier.backPreview(backProgress))
@@ -66,6 +75,7 @@ fun RequestsHost(
                 model,
                 modifier.backPreview(backProgress),
                 current.contact,
+                current.lookup,
             )
         is RequestRoute.Export ->
             ExportRevocation(
@@ -116,6 +126,7 @@ private fun InboxRoute(
     modifier: Modifier = Modifier,
     directory: Boolean = false,
     tools: TransferSlots? = null,
+    openRequests: (() -> Unit)? = null,
 ) {
     val state by model.state.collectAsState()
     val book by model.book.collectAsState()
@@ -142,7 +153,13 @@ private fun InboxRoute(
         list = list,
     ) {
         if (model.hasDirectory)
-            savedActions(model, book, state, SavedActions(canPair, directory, tools), filter)
+            savedActions(
+                model,
+                book,
+                state,
+                SavedActions(canPair, directory, tools, openRequests),
+                filter,
+            )
     }
 }
 
@@ -226,6 +243,7 @@ private fun ReviewRoute(
             close = model::back,
             send = { model.send(SendKind.Answer) },
             reviewable = inbox.incoming != null,
+            hasHistory = model.hasDirectory,
         ),
         modifier,
     )

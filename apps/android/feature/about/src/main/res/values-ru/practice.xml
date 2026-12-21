@@ -6,8 +6,8 @@
     <string name="request_notice">Это тренировка. Запросы не отправляются.</string>
     <string name="request_question">Какой вывод можно сделать?</string>
     <string name="contact_lesson">Сверьте два кода</string>
-    <string name="contact_notice">Учебные коды. Контакт не сохраняется.</string>
-    <string name="contact_instruction">Выберите строку с отличием. Если отличий нет, подтвердите совпадение.</string>
+    <string name="contact_notice">Учебные коды. Связь не создаётся.</string>
+    <string name="contact_instruction">Сверьте пары. Отметки лишь помогают не потерять строку.</string>
     <string name="contact_same">Все строки совпадают</string>
     <string name="contact_explain">При встрече сравните коды целиком на обоих телефонах. Если различается хотя бы один символ, остановитесь.</string>
     <string name="contact_equal">Все строки совпадают. При настоящей сверке также убедитесь, что перед вами нужный человек.</string>
@@ -34,8 +34,12 @@
     <string name="invalid">Не удалось проверить ответ</string>
     <string name="expired">Срок истёк</string>
     <string name="unknown">Результат неизвестен</string>
-    <string name="requests_title">Запросы</string>
-    <string name="contacts_title">Контакты</string>
+    <string name="requests_title">Пример ответа</string>
+    <string name="contacts_title">Учебные коды</string>
     <string name="lesson_your_answer">Ваш ответ: %1$s</string>
     <string name="lesson_correct_answer">Правильный ответ: %1$s</string>
+    <string name="contact_marked">Отмечено строк: %1$d из %2$d</string>
+    <string name="contact_different">Коды различаются</string>
+    <string name="contact_which">В какой строке отличие?</string>
+    <string name="contact_back">К кодам</string>
 </resources>

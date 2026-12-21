@@ -20,7 +20,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** A release build has no trial session, so the Requests destination shows the practice. */
+/** A release build has no trial session, so Examples and Codes open only the exercises. */
 @RunWith(AndroidJUnit4::class)
 class ReleaseRequestsAreaTest {
     @get:Rule val hideOverlayWindows = GrantHideOverlayWindowsRule()
@@ -29,7 +29,7 @@ class ReleaseRequestsAreaTest {
     private val application: Application = ApplicationProvider.getApplicationContext()
 
     private fun openRequests() {
-        val requests = compose.onAllNodesWithText("Requests")
+        val requests = compose.onAllNodesWithText("Examples")
         compose.waitUntil(timeoutMillis = 5000) { requests.fetchSemanticsNodes().isNotEmpty() }
         requests.onFirst().performClick()
     }
@@ -45,6 +45,14 @@ class ReleaseRequestsAreaTest {
                 0,
                 compose.onAllNodes(hasText("Set a screen lock")).fetchSemanticsNodes().size,
             )
+            compose.onNodeWithText("Codes").performClick()
+            compose.onNodeWithText("Sample codes").assertIsDisplayed()
+            compose.onNodeWithText("Settings").performClick()
+            compose.onNodeWithText("If you lose your phone").performClick()
+            compose
+                .onNodeWithText("This phone runs in local mode.", substring = true)
+                .assertExists()
+            compose.onNodeWithText("Open Contacts").assertDoesNotExist()
         }
     }
 

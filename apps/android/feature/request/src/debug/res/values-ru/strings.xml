@@ -321,4 +321,5 @@
     <string name="pending_intro">Проверьте сохранённое знакомство перед следующим шагом.</string>
     <string name="pending_trust">Запросы приостановлены. Проверьте историю доверия в разделе «Контакты».</string>
     <string name="pending_open">Открыть в запросах</string>
+    <string name="remote_limit">До личной встречи доступна только проверка связи.</string>
 </resources>

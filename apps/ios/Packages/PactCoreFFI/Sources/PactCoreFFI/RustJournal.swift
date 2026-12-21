@@ -410,6 +410,7 @@
                 case .invalid: .invalid
                 }
             self.init(
+                historyRef: value.historyRef,
                 relationship: value.relationshipId,
                 device: value.deviceName,
                 fingerprint: value.deviceId,

@@ -2,6 +2,7 @@
 
 mod aliases;
 mod clock;
+mod history;
 mod pin;
 
 use super::{
@@ -253,54 +254,6 @@ impl Journal {
 }
 
 impl TrialHistory {
-    fn read(r: &mut Reader<'_>, pins: &[Pin]) -> Result<Self> {
-        r.array(7)?;
-        let relationship_id = r.fixed::<32>()?.to_vec();
-        let pin = pins
-            .iter()
-            .find(|p| {
-                p.id == relationship_id.as_slice()
-                    || p.previous
-                        .as_ref()
-                        .is_some_and(|(id, _)| id.as_slice() == relationship_id)
-            })
-            .ok_or(Rejected)?;
-        let device_name = crate::name::check(r.text(64)?)?.as_str().to_owned();
-        let incoming = flag(r)?;
-        let created_millis = r.uint()?;
-        let status = status(r)?;
-        let (kind, payment, extra) = Self::read_terms(r)?;
-        let is_payment = kind == TrialIntentKind::ClaimConfirmation;
-        let remote = if pin.id == relationship_id.as_slice() {
-            pin.remote.clone()
-        } else {
-            pin.previous.as_ref().map(|(_, check)| check.clone())
-        };
-        Ok(Self {
-            remote,
-            relationship_id,
-            device_id: crate::pairing::fingerprint(pin.device.as_bytes()),
-            device_name,
-            incoming,
-            created_millis,
-            status,
-            payment,
-            kind,
-            extra,
-            is_payment,
-        })
-    }
-
-    fn write(&self, w: &mut Writer) -> Result<()> {
-        w.array(7)?;
-        w.bytes(&self.relationship_id)?;
-        w.text(&self.device_name)?;
-        w.uint(u64::from(self.incoming))?;
-        w.uint(self.created_millis)?;
-        w.uint(tag(self.status)?)?;
-        self.write_terms(w)
-    }
-
     pub(crate) fn read_terms(
         r: &mut Reader<'_>,
     ) -> Result<(

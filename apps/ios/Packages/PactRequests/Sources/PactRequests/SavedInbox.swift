@@ -40,6 +40,15 @@ public final class SavedInbox {
     /// The contact that the last pairing added, until the next operation.
     private(set) var newContact: Data?
     @ObservationIgnored private var arrivalShown = false
+    private(set) var checkHistoryAfterUnlock = false
+
+    private(set) var historyRef: Data?
+
+    func lockForHistory(_ reference: Data? = nil) {
+        lock()
+        historyRef = reference
+        checkHistoryAfterUnlock = true
+    }
     private(set) var failure: LocalizedStringResource?
     private(set) var invalidEvent = false
 
@@ -143,6 +152,8 @@ public final class SavedInbox {
     /// because the first card keeps its name for good.
     private func close() {
         generation += 1
+        historyRef = nil
+        checkHistoryAfterUnlock = false
         #if DEBUG
             badge.stop()
             trust = .empty
@@ -214,7 +225,11 @@ public final class SavedInbox {
             try await loadPolicy(next, after: action)
         } catch {
             guard start == generation else { return }
+            let retryHistory = checkHistoryAfterUnlock
+            let retryRef = historyRef
             close()
+            historyRef = retryRef
+            checkHistoryAfterUnlock = retryHistory
             failure = (error as? ApprovalError ?? .internalFailure).journalMessage
         }
     }
@@ -233,6 +248,8 @@ public final class SavedInbox {
 
     private func apply(_ next: JournalSnapshot, after action: JournalAction) {
         snapshot = next
+        historyRef = nil
+        checkHistoryAfterUnlock = false
         #if DEBUG
             badge.refresh(self)
             CloudAlerts.reconcile(contacts: next.contacts)
