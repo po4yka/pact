@@ -48,6 +48,42 @@ fn manual_cleanup_shrinks_multiple_indexes_and_keeps_replay_protection() -> Test
     Ok(())
 }
 
+fn sealed_records(dir: &Directory) -> Result<Vec<Vec<u8>>, rusqlite::Error> {
+    let db = rusqlite::Connection::open(dir.0.join("vault.sqlite3"))?;
+    let mut rows = db.prepare("SELECT sealed FROM records")?;
+    rows.query_map([], |row| row.get(0))?.collect()
+}
+
+#[test]
+fn manual_cleanup_leaves_no_removed_ciphertext_in_the_vault_files() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    core.create()?;
+    core.record(pair(), 1)?;
+    save_large_history(&core)?;
+    let before = sealed_records(&dir)?;
+    let main = std::fs::read(dir.0.join("vault.sqlite3"))?;
+    for row in &before {
+        let mark = row.get(..64).unwrap_or(row);
+        assert!(main.windows(mark.len()).any(|part| part == mark));
+    }
+    core.clean_journal()?;
+    core.lock()?;
+    let after = sealed_records(&dir)?;
+    let removed: Vec<_> = before.iter().filter(|row| !after.contains(row)).collect();
+    assert_ne!(removed.len(), 0);
+    for suffix in ["", "-wal"] {
+        let Ok(file) = std::fs::read(dir.0.join(format!("vault.sqlite3{suffix}"))) else {
+            continue;
+        };
+        for row in &removed {
+            let mark = row.get(..64).unwrap_or(row);
+            assert!(!file.windows(mark.len()).any(|part| part == mark));
+        }
+    }
+    Ok(())
+}
+
 #[test]
 fn cleanup_cannot_close_a_live_request_or_prevent_a_reply() -> TestResult {
     let dir = Directory::new()?;

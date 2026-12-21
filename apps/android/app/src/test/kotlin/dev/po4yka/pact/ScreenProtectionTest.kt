@@ -63,6 +63,7 @@ class ScreenProtectionTest {
 
         assertSecure(window)
         assertHidesOverlayWindows(window)
+        assertTrue(window.decorView.filterTouchesWhenObscured)
         assertPermitsOnlyAccessibilityTools(window)
     }
 

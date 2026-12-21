@@ -89,6 +89,16 @@ final class PactAppDelegate: NSObject, UIApplicationDelegate {
         return true
     }
 
+    /// Rejects each third-party keyboard (docs/ARCHITECTURE.md §13.8): such a
+    /// keyboard gets each key that the user types into a field of Pact.
+    func application(
+        _ application: UIApplication,
+        shouldAllowExtensionPointIdentifier extensionPointIdentifier:
+            UIApplication.ExtensionPointIdentifier
+    ) -> Bool {
+        extensionPointIdentifier != .keyboard
+    }
+
     #if DEBUG
         /// The end conditions of the trial session (ADR-038). Background entry
         /// and return are per process, not per scene.
