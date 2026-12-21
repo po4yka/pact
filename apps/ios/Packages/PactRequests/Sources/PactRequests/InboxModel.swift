@@ -326,7 +326,7 @@ public final class InboxModel {
         let service = InboxApprovalService(
             session: session,
             onSigned: { [weak self] answer in self?.signed(answer, generation: start) },
-            onFailed: { [weak self] in await self?.decisionFailed(generation: start) }
+            onFailed: { [weak self] in await self?.decisionFailed($0, generation: start) }
         )
         flow = DecisionFlowModel(review: review, service: service)
         route = .review
@@ -345,16 +345,21 @@ public final class InboxModel {
             onDecisionSaved?()
         #endif
         answerCapsule = capsule
-        Self.erase(&incomingCapsule)
-        incomingOpen = false
-        incoming = nil
+        discardIncoming()
         answer = true
     }
 
-    private func decisionFailed(generation start: Int) async {
+    private func decisionFailed(_ error: ApprovalError, generation start: Int) async {
         guard start == generation else { return }
         incomingOpen = false
+        if error == .outcomeUnknown { discardIncoming() }
         await sync(leaveRoute: false)
+    }
+
+    private func discardIncoming() {
+        Self.erase(&incomingCapsule)
+        incomingOpen = false
+        incoming = nil
     }
 
     private func clear() {
@@ -364,11 +369,9 @@ public final class InboxModel {
         generation += 1
         Self.erase(&outgoingCapsule)
         Self.erase(&answerCapsule)
-        Self.erase(&incomingCapsule)
-        incomingOpen = false
+        discardIncoming()
         hasContact = false
         selectedContact = nil
-        incoming = nil
         outgoing = false
         answer = false
     }
@@ -389,9 +392,7 @@ extension InboxModel {
     }
 
     private func discardExpiredRequest() {
-        Self.erase(&incomingCapsule)
-        incomingOpen = false
-        incoming = nil
+        discardIncoming()
         journalChanged = true
         message = .expired
     }

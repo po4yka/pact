@@ -84,7 +84,6 @@ struct VaultOverview: View {
                             .listRowInsets(.horizontal, sidebarInset)
                     }
                 }
-                preferences
             }
             .listStyle(.insetGrouped)
             .navigationTitle(Text(vaultText("Vault")))
@@ -161,28 +160,6 @@ struct VaultOverview: View {
             .countTransition(number, reduceMotion: reduceMotion)
     }
 
-    private var preferences: some View {
-        Section {
-            Toggle(isOn: $model.hapticsEnabled) {
-                Label {
-                    Text(vaultText("Haptic feedback"))
-                } icon: {
-                    Image(systemName: "waveform")
-                }
-            }
-            .tint(.accentColor)
-            .frame(minHeight: 44)
-            .listRowInsets(.horizontal, sidebarInset)
-        } header: {
-            Text(vaultText("Preferences"))
-                .foregroundStyle(Color(uiColor: .label))
-                .listRowInsets(.horizontal, sidebarInset)
-        } footer: {
-            Text(vaultText("This setting applies until you restart Pact."))
-                .foregroundStyle(Color(uiColor: .label))
-                .listRowInsets(.horizontal, sidebarInset)
-        }
-    }
 }
 
 enum VaultName: String, CaseIterable {

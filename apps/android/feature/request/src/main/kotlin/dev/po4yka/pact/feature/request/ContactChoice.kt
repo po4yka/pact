@@ -18,14 +18,19 @@ import java.text.DateFormat
 import java.util.Date
 
 @Composable
-internal fun ContactChoice(device: SavedContact, selected: Boolean, onSelect: () -> Unit) {
+internal fun ContactChoice(
+    device: SavedContact,
+    selected: Boolean,
+    opensRequests: Boolean = false,
+    onSelect: () -> Unit,
+) {
     val available = device.effectiveAccess != ContactAccess.Paused
     ListItem(
         modifier =
             Modifier.sensitiveData().selectable(
                 selected = selected,
                 enabled = available,
-                role = Role.RadioButton,
+                role = if (opensRequests) Role.Button else Role.RadioButton,
             ) {
                 onSelect()
             },
@@ -35,7 +40,8 @@ internal fun ContactChoice(device: SavedContact, selected: Boolean, onSelect: ()
                 if (available) {
                     Text(
                         stringResource(
-                            if (selected) R.string.book_selected else R.string.book_choose,
+                            if (opensRequests) R.string.book_open_requests
+                            else if (selected) R.string.book_selected else R.string.book_choose,
                         ),
                         Modifier.sensitiveData(),
                         style = MaterialTheme.typography.labelLarge,

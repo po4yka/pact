@@ -352,6 +352,22 @@ class InboxModelTest {
     }
 
     @Test
+    fun anUncertainDecisionCannotReopenEvenIfTheContactStaysOpen() = runModelTest {
+        val session = FakeSession().apply { decisionFailure = DecisionFailure.OutcomeUnknown }
+        val model = model(session)
+        model.paste(CapsuleText.encode(REQUEST_BYTES))
+        advanceUntilIdle()
+        (model.route.value as RequestRoute.Review).flow.select(Decision.Decline)
+        advanceUntilIdle()
+        assertNull(model.state.value.incoming)
+        model.back()
+        model.reviewAgain()
+        advanceUntilIdle()
+        assertEquals(RequestRoute.Inbox, model.route.value)
+        assertEquals(listOf("review", "decide"), session.calls)
+    }
+
+    @Test
     fun aFailureOnAnOpenSessionKeepsTheRequestForReviewAgain() = runModelTest {
         val session = FakeSession().apply { decisionFailure = DecisionFailure.Cancelled }
         val model = model(session)

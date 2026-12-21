@@ -149,6 +149,7 @@ public struct VaultScreen: View {
             opening: model.isBusy,
             signInCancelled: model.signInCancelled,
             presentedDisc: model.presentedDisc,
+            mode: mode,
             onDiscAppearance: model.markDiscPresented
         )
     }

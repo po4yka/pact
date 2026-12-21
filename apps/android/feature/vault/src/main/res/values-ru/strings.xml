@@ -41,7 +41,6 @@
     <string name="vault_draft">Имя не сохранено</string>
     <string name="vault_key_summary">Ключ поколения %1$s</string>
     <string name="vault_back">Назад к хранилищу</string>
-    <string name="vault_preferences">Настройки</string>
     <string name="vault_haptics">Тактильные сигналы</string>
     <string name="vault_haptics_help">Учитываются настройки Android. При перезапуске Pact выбор сбросится.</string>
     <string name="vault_use_saved">Использовать сохранённое имя</string>

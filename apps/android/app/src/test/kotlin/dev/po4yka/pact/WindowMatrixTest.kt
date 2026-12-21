@@ -94,13 +94,13 @@ internal fun checkLayout(
         }
     }
     compose.onNode(hasText("Vault") and hasClickAction()).assertDoesNotExist()
-    compose.onNodeWithText("Requests").assertDoesNotExist()
+    compose.onNodeWithText(requestsTab).assertDoesNotExist()
     compose.waitUntil(timeoutMillis = 5000) {
         dispatcher.scheduler.runCurrent()
         compose.onAllNodesWithText("Check again").fetchSemanticsNodes().size == 1
     }
     compose.onNode(hasText("Vault") and hasClickAction()).assertIsSelected()
-    compose.onNodeWithText("Requests").assertIsDisplayed()
+    compose.onNodeWithText(requestsTab).assertIsDisplayed()
     compose.onNodeWithText("Check again").assertIsDisplayed()
     compose.assertNavigationSuite(suite)
     compose.onRoot().assertAccessible()
@@ -172,12 +172,15 @@ class WindowMatrixTest {
     private fun checkRequests(file: String, suite: NavigationSuiteType) {
         compose.setContent { PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} } }
         compose
-            .onNode(hasText("Requests") and hasClickAction())
+            .onNode(hasText(requestsTab) and hasClickAction())
             .performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNode(hasText("Requests") and hasClickAction()).assertIsSelected()
+        compose.onNode(hasText(requestsTab) and hasClickAction()).assertIsSelected()
         compose.waitForIdle()
         compose.assertNavigationSuite(suite)
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/navigation_$file.png")
     }
 }
+
+internal val requestsTab = if (TRIAL_AVAILABLE) "Requests" else "Examples"
+internal val contactsTab = if (TRIAL_AVAILABLE) "Contacts" else "Codes"

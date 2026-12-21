@@ -157,6 +157,8 @@ public data class PreparedRequest(
     public val firstApprovalCommitted: Boolean,
     /** The full verified device fingerprint when the core supplies it separately. */
     public val requesterFingerprint: String? = null,
+    /** An opaque lookup key for local history only. */
+    public val historyRef: HistoryRef? = null,
 ) {
     override fun toString(): String = "PreparedRequest(..)"
 }

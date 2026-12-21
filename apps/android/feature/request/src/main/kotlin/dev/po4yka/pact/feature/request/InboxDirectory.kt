@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
@@ -48,12 +49,28 @@ internal class InboxDirectory(
         val engine = persistent ?: return
         if (book.value == null)
             launchExclusive {
-                if (authorizeDirectory()) contents.reload(engine)
-                else mutableState.update { it.copy(message = InboxMessage.Locked) }
+                val pending = mutableState.value
+                if (!authorizeDirectory()) {
+                    mutableState.update { it.copy(message = InboxMessage.Locked) }
+                    return@launchExclusive
+                }
+                currentCoroutineContext().ensureActive()
+                contents.reload(engine)
+                if (pending.checkHistoryAfterUnlock) openHistory(engine, null, pending = pending)
             }
     }
 
-    fun select(contact: SavedContact) = withBook { contents.reload(it, contact) }
+    fun select(contact: SavedContact, opened: (() -> Unit)? = null) = withBook {
+        contents.reload(it, contact)
+        currentCoroutineContext().ensureActive()
+        val selected = book.value?.selected
+        if (
+            selected?.deviceId == contact.deviceId &&
+                selected.effectiveAccess != ContactAccess.Paused
+        ) {
+            opened?.invoke()
+        }
+    }
 
     /** A cancelled signature can leave the old route suspended in the journal. */
     suspend fun resumeDirectory(selected: SavedContact?) {
@@ -80,11 +97,27 @@ internal class InboxDirectory(
     fun journal(contact: SavedContact?) {
         val displayed = book.value ?: return
         if (contact != null && contact !in displayed.devices) return
-        withBook {
-            val records = it.history()
-            currentCoroutineContext().ensureActive()
-            if (mutableRoute.value == RequestRoute.Inbox && book.value === displayed)
-                mutableRoute.value = RequestRoute.History(records, contact)
+        withBook { openHistory(it, contact, displayed) }
+    }
+
+    private suspend fun openHistory(
+        engine: PersistentRequests,
+        contact: SavedContact?,
+        displayed: ContactBook? = book.value,
+        pending: InboxState? = null,
+    ) {
+        if (displayed == null) return
+        val records = engine.history()
+        currentCoroutineContext().ensureActive()
+        if (mutableRoute.value == RequestRoute.Inbox && book.value === displayed) {
+            mutableState.update { it.copy(historyCount = records.size) }
+            val match = pending?.historyRef?.match(records)
+            mutableRoute.value =
+                RequestRoute.History(
+                    match?.let { kotlinx.collections.immutable.persistentListOf(it) } ?: records,
+                    contact,
+                    pending?.let { match != null },
+                )
         }
     }
 

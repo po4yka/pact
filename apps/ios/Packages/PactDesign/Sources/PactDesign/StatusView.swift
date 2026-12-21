@@ -14,6 +14,7 @@ public import SwiftUI
 /// is hidden from VoiceOver, because the label states the status.
 public struct StatusView: View {
     private let content: StatusContent
+    private let compactVerification: Bool
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -22,8 +23,11 @@ public struct StatusView: View {
     @ScaledMetric(relativeTo: .body) private var symbolWidth = 28
 
     /// Creates a status view that shows `content`.
-    public init(_ content: StatusContent) {
+    /// For a verified result without detail, the compact style colors only the symbol.
+    public init(_ content: StatusContent, compactVerification: Bool = false) {
         self.content = content
+        self.compactVerification =
+            compactVerification && content.role == .verified && content.detail == nil
     }
 
     /// The symbol, the label, and the detail line on the container color.
@@ -33,6 +37,7 @@ public struct StatusView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(content.label)
                     .font(.body.weight(.semibold))
+                    .foregroundStyle(compactVerification ? Color.primary : tone.content.color)
                 if let detail = content.detail {
                     Text(detail)
                         .font(.subheadline)
@@ -42,6 +47,13 @@ public struct StatusView: View {
             Image(systemName: content.symbolName)
                 .symbolRenderingMode(.monochrome)
                 .frame(width: symbolWidth)
+                .background {
+                    if compactVerification {
+                        RoundedRectangle(cornerRadius: 8)
+                            .fill(tone.container.color)
+                            .frame(width: symbolWidth + 4, height: symbolWidth + 4)
+                    }
+                }
                 .accessibilityHidden(true)
         }
         .labelStyle(StatusLabelStyle())
@@ -49,7 +61,10 @@ public struct StatusView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(tone.container.color, in: .rect(cornerRadius: 12))
+        .background(
+            compactVerification ? Color.clear : tone.container.color,
+            in: .rect(cornerRadius: 12)
+        )
         .accessibilityElement(children: .combine)
     }
 }

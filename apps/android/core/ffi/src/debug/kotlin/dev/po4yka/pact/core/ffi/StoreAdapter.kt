@@ -74,6 +74,7 @@ internal fun TrialHistory.toModel(): RequestRecord =
         RecordedIntent(kind.toModel(), extra?.toModel() ?: payment?.toModel()),
         deviceId,
         remote?.method,
+        historyRef?.let(::HistoryRef),
     )
 
 internal fun PaymentInput.toTrial(): TrialPayment =

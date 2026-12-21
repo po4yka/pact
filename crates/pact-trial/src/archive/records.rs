@@ -60,6 +60,7 @@ fn row(r: &mut Reader<'_>) -> Result<(Id, TrialHistory)> {
     Ok((
         device,
         TrialHistory {
+            history_ref: None,
             remote: None,
             relationship_id: Vec::new(),
             device_name: String::new(),

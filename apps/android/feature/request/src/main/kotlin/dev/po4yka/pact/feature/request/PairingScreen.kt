@@ -217,6 +217,7 @@ private fun ColumnScope.CompareStep(
 ) {
     var marks by rememberSaveable(code.position) { mutableStateOf<Set<Int>>(HashSet(initialMarks)) }
     StepText(stringResource(R.string.pairing_compare_text))
+    Text(stringResource(R.string.pairing_mark_hint), style = MaterialTheme.typography.bodyMedium)
     SplitDisc(code.position, Modifier.size(COMPARE_DISC_SIDE).align(Alignment.CenterHorizontally))
     Column {
         code.groups.forEachIndexed { index, group ->
@@ -225,6 +226,7 @@ private fun ColumnScope.CompareStep(
             }
         }
     }
+    Text(stringResource(R.string.pairing_marked, marks.size, code.groups.size))
     Button(actions.codesMatch, Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.pairing_compare_match))
     }

@@ -3367,23 +3367,6 @@
         }
       }
     },
-    "Pact cannot confirm whether the answer was saved. Do not decide again until Pact checks it." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact cannot confirm whether the answer was saved. Do not decide again until Pact checks it."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно, пока Pact это не проверит."
-          }
-        }
-      }
-    },
     "Review again" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4293,40 +4276,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отправить ответ"
-          }
-        }
-      }
-    },
-    "The app that you send with can see that you send Pact data, and to whom." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The app that you send with can see that you send Pact data, and to whom."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Приложение, через которое вы отправляете, видит, что вы отправляете данные Pact и кому."
-          }
-        }
-      }
-    },
-    "The message format is a candidate." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The message format is a candidate."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Формат сообщения — кандидат."
           }
         }
       }
@@ -8275,23 +8224,6 @@
         }
       }
     },
-    "Send the signed answer to the requester to complete the check." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send the signed answer to the requester to complete the check."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Чтобы завершить проверку, отправьте подписанный ответ автору запроса."
-          }
-        }
-      }
-    },
     "Send as text" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8457,7 +8389,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нажмите на строку, чтобы отметить её. Сверьте код сами."
+            "value" : "Коснитесь строки, чтобы не потерять место. Отметка не подтверждает совпадение."
           }
         }
       }
@@ -8713,23 +8645,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Имя, указанное устройством"
-          }
-        }
-      }
-    },
-    "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите нужный чат в другом приложении. Открытие меню отправки не подтверждает доставку."
           }
         }
       }
@@ -10192,6 +10107,431 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Убрать полученный файл"
+          }
+        }
+      }
+    },
+    "Answer signed. Send it to the requester." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer signed. Send it to the requester."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответ подписан. Передайте его отправителю."
+          }
+        }
+      }
+    },
+    "Back to requests" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to requests"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "К запросам"
+          }
+        }
+      }
+    },
+    "Check the chat. Pact cannot verify delivery." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the chat. Pact cannot verify delivery."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте чат. Pact не может проверить доставку."
+          }
+        }
+      }
+    },
+    "Confirm request" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm request"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтверждение просьбы"
+          }
+        }
+      }
+    },
+    "Contact checks only until you meet in person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact checks only until you meet in person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До личной встречи доступна только проверка связи."
+          }
+        }
+      }
+    },
+    "Did you request this transfer?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you request this transfer?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы просили об этом переводе?"
+          }
+        }
+      }
+    },
+    "I confirm I requested %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I confirm I requested %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтверждаю просьбу на %@"
+          }
+        }
+      }
+    },
+    "I have a new phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have a new phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У меня новый телефон"
+          }
+        }
+      }
+    },
+    "If you lose your phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you lose your phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если телефон потеряется"
+          }
+        }
+      }
+    },
+    "My phone is lost" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My phone is lost"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Телефон потерян"
+          }
+        }
+      }
+    },
+    "On another phone, send the saved revocation to your contacts or ask them to block the lost phone. For a linked phone, revoke it in Trust history on the primary phone and share the update with contacts who know both phones." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On another phone, send the saved revocation to your contacts or ask them to block the lost phone. For a linked phone, revoke it in Trust history on the primary phone and share the update with contacts who know both phones."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С другого телефона передайте контактам сохранённый отзыв или попросите заблокировать потерянный телефон. Связанный телефон отзовите в истории доверия на основном. Передайте обновление тем, кто знает оба устройства."
+          }
+        }
+      }
+    },
+    "On the new phone, open the archive before pairing. It restores contacts, history and preferences, without active keys or trust. Pair again in person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the new phone, open the archive before pairing. It restores contacts, history and preferences, without active keys or trust. Pair again in person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На новом телефоне откройте архив до связывания. Вернутся контакты, история и настройки. Действующие ключи и доверие не переносятся. Встретьтесь с каждым контактом для новой сверки."
+          }
+        }
+      }
+    },
+    "On this phone, save an encrypted archive and a signed revocation. Keep the two files and the archive key in three separate places." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On this phone, save an encrypted archive and a signed revocation. Keep the two files and the archive key in three separate places."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этом телефоне сохраните зашифрованный архив и подписанный отзыв. Храните оба файла и ключ архива в трёх разных местах."
+          }
+        }
+      }
+    },
+    "Open Contacts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Contacts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть контакты"
+          }
+        }
+      }
+    },
+    "Pact cannot confirm whether the answer was saved. Do not decide again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cannot confirm whether the answer was saved. Do not decide again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно."
+          }
+        }
+      }
+    },
+    "Pact cannot confirm whether the answer was saved. Do not decide again. Unlock saved requests and check History." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cannot confirm whether the answer was saved. Do not decide again. Unlock saved requests and check History."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно. Разблокируйте сохранённые запросы и откройте «Историю»."
+          }
+        }
+      }
+    },
+    "Pact does not transfer money." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact does not transfer money."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не переводит деньги."
+          }
+        }
+      }
+    },
+    "Prepare in advance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepare in advance"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовиться заранее"
+          }
+        }
+      }
+    },
+    "Request to check" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request to check"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запрос для проверки"
+          }
+        }
+      }
+    },
+    "The other app sees who receives your Pact data." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The other app sees who receives your Pact data."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервис отправки знает получателя."
+          }
+        }
+      }
+    },
+    "This phone runs in local mode. You cannot pair devices, restore contacts or revoke a phone here. A vault lock protects only the vault on this phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This phone runs in local mode. You cannot pair devices, restore contacts or revoke a phone here. A vault lock protects only the vault on this phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В локальном режиме нельзя связать устройства, восстановить контакты или отозвать телефон. Блокировка хранилища защищает только хранилище на этом телефоне."
+          }
+        }
+      }
+    },
+    "This request could not be identified. Do not sign again. Check the history below." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This request could not be identified. Do not sign again. Check the history below."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось точно определить запрос. Не подписывайте повторно. Проверьте историю ниже."
+          }
+        }
+      }
+    },
+    "Trial format. Use test data only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trial format. Use test data only."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пробный формат. Используйте только тестовые данные."
+          }
+        }
+      }
+    },
+    "Unlock Contacts separately to use the archive and device tools. Locking the vault does not revoke a phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Contacts separately to use the archive and device tools. Locking the vault does not revoke a phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для доступа к архиву и устройствам отдельно разблокируйте контакты. Блокировка хранилища не отзывает телефон."
+          }
+        }
+      }
+    },
+    "Unlock and check history" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock and check history"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разблокировать и проверить историю"
           }
         }
       }

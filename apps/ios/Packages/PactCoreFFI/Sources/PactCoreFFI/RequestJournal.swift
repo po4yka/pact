@@ -28,6 +28,8 @@ public struct JournalRecord: Sendable {
         case pending, reviewing, approved, declined, cancelled, expired, revoked, invalid
     }
 
+    /// The local journal key when a record supports exact lookup.
+    public internal(set) var historyRef: Data? = nil
     /// The pinned relationship.
     public let relationship: Data
     /// The name from the verified card.

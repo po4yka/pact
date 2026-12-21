@@ -4009,6 +4009,10 @@ public func FfiConverterTypeTrialFile_lift(_ buf: RustBuffer) throws -> TrialFil
  */
 public struct TrialHistory: Equatable, Hashable {
     /**
+     * Local lookup only. This value never authorizes a decision or leaves the device.
+     */
+    public let historyRef: Data?
+    /**
      * The original remote check, when available in the local journal.
      */
     public let remote: TrialRemoteVerification?
@@ -4057,6 +4061,9 @@ public struct TrialHistory: Equatable, Hashable {
     // declare one manually.
     public init(
         /**
+         * Local lookup only. This value never authorizes a decision or leaves the device.
+         */historyRef: Data?,
+        /**
          * The original remote check, when available in the local journal.
          */remote: TrialRemoteVerification?,
         /**
@@ -4089,6 +4096,7 @@ public struct TrialHistory: Equatable, Hashable {
         /**
          * Retained terms for a family action or a device proposal.
          */extra: TrialReviewTerms?) {
+        self.historyRef = historyRef
         self.remote = remote
         self.relationshipId = relationshipId
         self.deviceName = deviceName
@@ -4118,6 +4126,7 @@ public struct FfiConverterTypeTrialHistory: FfiConverterRustBuffer {
     public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialHistory {
         return
             try TrialHistory(
+                historyRef: FfiConverterOptionData.read(from: &buf),
                 remote: FfiConverterOptionTypeTrialRemoteVerification.read(from: &buf),
                 relationshipId: FfiConverterData.read(from: &buf),
                 deviceName: FfiConverterString.read(from: &buf),
@@ -4133,6 +4142,7 @@ public struct FfiConverterTypeTrialHistory: FfiConverterRustBuffer {
     }
 
     public static func write(_ value: TrialHistory, into buf: inout [UInt8]) {
+        FfiConverterOptionData.write(value.historyRef, into: &buf)
         FfiConverterOptionTypeTrialRemoteVerification.write(value.remote, into: &buf)
         FfiConverterData.write(value.relationshipId, into: &buf)
         FfiConverterString.write(value.deviceName, into: &buf)
@@ -5442,6 +5452,10 @@ public func FfiConverterTypeTrialResume_lift(_ buf: RustBuffer) throws -> TrialR
  */
 public struct TrialReview: Equatable, Hashable {
     /**
+     * Local lookup only. This value never authorizes a decision or leaves the device.
+     */
+    public let historyRef: Data?
+    /**
      * The identifier of the prepared operation (32 bytes).
      */
     public let operationId: Data
@@ -5496,6 +5510,9 @@ public struct TrialReview: Equatable, Hashable {
     // declare one manually.
     public init(
         /**
+         * Local lookup only. This value never authorizes a decision or leaves the device.
+         */historyRef: Data?,
+        /**
          * The identifier of the prepared operation (32 bytes).
          */operationId: Data,
         /**
@@ -5533,6 +5550,7 @@ public struct TrialReview: Equatable, Hashable {
         /**
          * True if the pinned policy requires a trusted confirmation proof.
          */trustedConfirmationRequired: Bool) {
+        self.historyRef = historyRef
         self.operationId = operationId
         self.requesterFingerprint = requesterFingerprint
         self.requesterDevice = requesterDevice
@@ -5563,6 +5581,7 @@ public struct FfiConverterTypeTrialReview: FfiConverterRustBuffer {
     public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialReview {
         return
             try TrialReview(
+                historyRef: FfiConverterOptionData.read(from: &buf),
                 operationId: FfiConverterData.read(from: &buf),
                 requesterFingerprint: FfiConverterString.read(from: &buf),
                 requesterDevice: FfiConverterString.read(from: &buf),
@@ -5579,6 +5598,7 @@ public struct FfiConverterTypeTrialReview: FfiConverterRustBuffer {
     }
 
     public static func write(_ value: TrialReview, into buf: inout [UInt8]) {
+        FfiConverterOptionData.write(value.historyRef, into: &buf)
         FfiConverterData.write(value.operationId, into: &buf)
         FfiConverterString.write(value.requesterFingerprint, into: &buf)
         FfiConverterString.write(value.requesterDevice, into: &buf)

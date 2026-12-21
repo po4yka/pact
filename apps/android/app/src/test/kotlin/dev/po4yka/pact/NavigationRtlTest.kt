@@ -68,9 +68,9 @@ class NavigationRtlTest {
         assertEquals(LayoutDirection.Rtl, direction)
         compose.assertNavigationSuite(suite, LayoutDirection.Rtl)
         compose
-            .onNode(hasText("Requests") and hasClickAction())
+            .onNode(hasText(requestsTab) and hasClickAction())
             .performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNode(hasText("Requests") and hasClickAction()).assertIsSelected()
+        compose.onNode(hasText(requestsTab) and hasClickAction()).assertIsSelected()
         compose.onNodeWithText("Read a reply").assertIsDisplayed()
         compose.assertNavigationSuite(suite, LayoutDirection.Rtl)
         compose.onRoot().assertAccessible()

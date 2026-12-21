@@ -167,7 +167,10 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         send.tap()
         let action = element(app, "send.action")
         XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
+        scrollTo(action, in: app)
         waitUntilStill(action)
+        XCTAssertTrue(action.isHittable)
+        checkDeliveryNotice(app, configuration)
         capture(app, name: "trial-send-\(configuration.name)")
         try auditInClearView(app) { issue in
             Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
@@ -373,5 +376,18 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
             previous = frame
         }
         XCTFail("\(element.identifier) does not stop moving")
+    }
+}
+
+extension TrialInboxUITests {
+    @MainActor
+    private func checkDeliveryNotice(_ app: XCUIApplication, _ configuration: FlowConfiguration) {
+        let notice = element(app, "send.deliveryNotice").label
+        XCTAssertEqual(
+            notice,
+            configuration.russian
+                ? "Сервис отправки знает получателя."
+                : "The other app sees who receives your Pact data."
+        )
     }
 }

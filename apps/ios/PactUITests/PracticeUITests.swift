@@ -85,7 +85,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         try Self.audit(app, for: .all) { _ in false }
         practice.tap()
         XCTAssertTrue(app.buttons["All rows match"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.tabBars.buttons["Contacts"].isSelected)
+        XCTAssertTrue(app.tabBars.buttons["Codes"].isSelected)
         app.buttons["practice.finish"].tap()
         XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["How Pact works"].waitForExistence(timeout: 5))
@@ -125,7 +125,7 @@ nonisolated final class PracticeUITests: XCTestCase {
     func testCodeRowsKeepTheirSpacingAndReadingAfterAChoice() {
         continueAfterFailure = false
         let app = guide("resume")
-        let contacts = app.tabBars.buttons["Contacts"]
+        let contacts = app.tabBars.buttons["Codes"]
         XCTAssertTrue(contacts.waitForExistence(timeout: 15))
         contacts.tap()
         let rows = (1...4).map { "Row \($0)" }
@@ -135,6 +135,13 @@ nonisolated final class PracticeUITests: XCTestCase {
         let readings = buttons.map { $0.value as? String ?? "" }
         XCTAssertTrue(readings.allSatisfy { !$0.isEmpty })
         buttons[1].tap()
+        XCTAssertTrue(buttons[1].isSelected)
+        XCTAssertFalse(app.buttons["New codes"].exists)
+        capture(app, name: "marked")
+        app.buttons["The codes are different"].tap()
+        let choice = app.sheets.buttons.matching(identifier: "practice.difference.2").firstMatch
+        XCTAssertTrue(choice.waitForExistence(timeout: 5))
+        choice.tap()
         XCTAssertTrue(app.buttons["New codes"].waitForExistence(timeout: 5))
         var origin: CGFloat = 0
         for (index, label) in rows.enumerated() {
@@ -176,6 +183,29 @@ nonisolated final class PracticeUITests: XCTestCase {
     }
 
     @MainActor
+    func testRecoveryGuideOpensContactsWithoutBypassingTheScreenLock() {
+        continueAfterFailure = false
+        let app = guide("unlock", extra: ["-PactUITestTrial", "noPasscode"])
+        let settings = app.tabBars.buttons["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 15))
+        settings.tap()
+        let guide = app.descendants(matching: .any)["phone.loss"].firstMatch
+        XCTAssertTrue(guide.waitForExistence(timeout: 5))
+        guide.tap()
+        XCTAssertTrue(app.staticTexts["Prepare in advance"].waitForExistence(timeout: 5))
+        capture(app, name: "settings-trial")
+        let contacts = app.buttons["Open Contacts"]
+        if !contacts.isHittable { app.swipeUp() }
+        XCTAssertTrue(contacts.isHittable)
+        capture(app, name: "settings-recovery")
+        contacts.tap()
+        XCTAssertTrue(
+            app.descendants(matching: .any)["requests.passcode"].waitForExistence(timeout: 5)
+        )
+        XCTAssertTrue(app.tabBars.buttons["Contacts"].isSelected)
+    }
+
+    @MainActor
     func testPaymentPreviewCannotSend() {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -184,7 +214,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         ]
         app.launch()
         openVaultIfNeeded(app)
-        let requests = app.tabBars.buttons["Requests"]
+        let requests = app.tabBars.buttons["Examples"]
         XCTAssertTrue(requests.waitForExistence(timeout: 10))
         requests.tap()
         let preview = app.buttons["requests.preview"]
@@ -219,7 +249,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         openVaultIfNeeded(app)
         let tabs = app.tabBars.buttons
         XCTAssertTrue(tabs["Хранилище"].waitForExistence(timeout: 15))
-        tabs["Запросы"].tap()
+        tabs["Примеры"].tap()
         XCTAssertTrue(app.buttons["Запрос отклонён"].waitForExistence(timeout: 10))
         capture(app, name: "requests")
         try auditInClearView(app)
@@ -238,7 +268,7 @@ nonisolated final class PracticeUITests: XCTestCase {
             app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Верно")).firstMatch
                 .waitForExistence(timeout: 5)
         )
-        tabs["Контакты"].tap()
+        tabs["Коды"].tap()
         let equal = app.buttons["Все строки совпадают"]
         XCTAssertTrue(equal.waitForExistence(timeout: 5))
         capture(app, name: "contacts")
@@ -254,9 +284,27 @@ nonisolated final class PracticeUITests: XCTestCase {
         app.buttons["Новые коды"].tap()
         XCTAssertTrue(equal.waitForExistence(timeout: 5))
         tabs["Настройки"].tap()
+        checkLocalGuide(app)
         app.buttons["О Pact"].tap()
         XCTAssertTrue(app.staticTexts["Криптографические профили"].waitForExistence(timeout: 10))
         capture(app, name: "profiles")
+    }
+
+}
+
+extension PracticeUITests {
+    @MainActor
+    private func checkLocalGuide(_ app: XCUIApplication) {
+        let guide = app.descendants(matching: .any)["phone.loss"].firstMatch
+        XCTAssertTrue(guide.waitForExistence(timeout: 5))
+        guide.tap()
+        XCTAssertTrue(
+            app.staticTexts.matching(
+                NSPredicate(format: "label BEGINSWITH %@", "В локальном режиме")
+            ).firstMatch.waitForExistence(timeout: 5)
+        )
+        capture(app, name: "settings-local")
+        guide.tap()
     }
 
     /// Runs the full audit. The text-clipped check measures a wrapped text at its own frame width,

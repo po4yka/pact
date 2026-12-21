@@ -95,6 +95,7 @@
         let contact: SavedContact
         let model: SavedInbox
         let snapshot: JournalSnapshot
+        let revoke: () -> Void
         @State private var editing = false
         @State private var alias = ""
 
@@ -116,6 +117,7 @@
                         editing = true
                     }
                 }
+                Button(requestsText("Revoke device"), role: .destructive, action: revoke)
                 let records = snapshot.history(for: contact)
                 if records.isEmpty { Text(requestsText("No requests.")) }
                 ForEach(records.indices, id: \.self) { index in

@@ -3,17 +3,20 @@
 package dev.po4yka.pact.core.designsystem
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 
 /**
  * One fact of a result: a [ListItem] row with the view of a [StatusView] (docs/DESIGN.md §4, §9.4).
@@ -28,6 +31,34 @@ import androidx.compose.ui.semantics.semantics
 public fun FactListItem(fact: StatusContent, modifier: Modifier = Modifier) {
     ListItem(modifier = modifier.sensitiveData()) {
         StatusSurface(fact, Modifier.fillMaxWidth())
+    }
+}
+
+/** In results, only the symbol of a confirmed fact needs the verified tone. */
+@Composable
+public fun ResultFactItem(fact: StatusContent, modifier: Modifier = Modifier) {
+    if (fact.role != StatusRole.Verified || fact.detail != null) {
+        FactListItem(fact, modifier)
+        return
+    }
+    val colors = PactTheme.statusColors.colorOf(fact.role)
+    ListItem(
+        modifier = modifier.sensitiveData(),
+        leadingContent = {
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = colors.container,
+                contentColor = colors.content,
+            ) {
+                Icon(
+                    painterResource(fact.symbol.drawable),
+                    contentDescription = null,
+                    modifier = Modifier.padding(8.dp),
+                )
+            }
+        },
+    ) {
+        Text(fact.label, Modifier.sensitiveData(), style = MaterialTheme.typography.bodyLarge)
     }
 }
 

@@ -54,12 +54,33 @@ public struct SavedRequestsHost: View {
     }
 }
 
+extension DirectoryScreen {
+    private var unlockButton: some View {
+        let check = model.checkHistoryAfterUnlock
+        let reference = model.historyRef
+        return Button(
+            check
+                ? requestsText("Unlock and check history")
+                : requestsText("Open saved contacts and requests")
+        ) {
+            Task {
+                await model.update(.list)
+                if check, model.snapshot != nil, model.inbox == nil {
+                    lookup = HistoryLookup(reference: reference)
+                    history = true
+                }
+            }
+        }
+    }
+}
+
 private struct DirectoryScreen: View {
     let model: SavedInbox
     let showRequests: (() -> Void)?
     @State private var revoking: SavedContact?
     @State private var confirmCreate = false
     @State private var history = false
+    @State private var lookup: HistoryLookup?
     @State private var notifications = false
     @State private var preview: RevocationPreview?
     #if DEBUG
@@ -80,6 +101,7 @@ private struct DirectoryScreen: View {
                         FileActions(directory: model)
                     }
                 #endif
+                if snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
                 contactActions(snapshot)
                 #if DEBUG
                     savedContacts(snapshot)
@@ -103,9 +125,7 @@ private struct DirectoryScreen: View {
                 if let failure = model.failure {
                     Text(failure)
                 }
-                Button(requestsText("Open saved contacts and requests")) {
-                    Task { await model.update(.list) }
-                }
+                unlockButton
             }
         }
         .navigationTitle(
@@ -114,7 +134,9 @@ private struct DirectoryScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { LockJournal(model: model) }
         .disabled(!model.canSwitch)
-        .navigationDestination(isPresented: $history) { RequestHistory(model: model) }
+        .navigationDestination(isPresented: $history) {
+            RequestHistory(model: model, lookup: lookup)
+        }
         #if DEBUG
             .navigationDestination(isPresented: $notifications) {
                 List {
@@ -188,7 +210,8 @@ private struct DirectoryScreen: View {
                 if locked { remote = false; devices = false; archive = false; circle = false }
             #endif
             if locked {
-                revoking = nil; confirmCreate = false; history = false; notifications = false
+                revoking = nil; confirmCreate = false; history = false; lookup = nil;
+                notifications = false
             }
         }
     }
@@ -196,6 +219,7 @@ private struct DirectoryScreen: View {
     private func contactActions(_ snapshot: JournalSnapshot) -> some View {
         Section {
             Button {
+                lookup = nil
                 history = true
             } label: {
                 Label {
@@ -212,6 +236,9 @@ private struct DirectoryScreen: View {
             }
             #if DEBUG
                 remoteEntry(snapshot)
+                Text(requestsText("Contact checks only until you meet in person.")).font(
+                    .subheadline
+                )
             #endif
         }
     }
@@ -292,7 +319,7 @@ private struct DirectoryScreen: View {
         Button {
             Task {
                 await model.update(.select(contact.id))
-                if model.inbox != nil { showRequests?() }
+                if model.inbox?.selectedContact?.id == contact.id { showRequests?() }
             }
         } label: {
             VStack(alignment: .leading, spacing: 10) {
@@ -313,25 +340,22 @@ private struct DirectoryScreen: View {
     {
         Section {
             contactRow(contact, in: snapshot)
-                .swipeActions {
-                    Button(requestsText("Revoke device"), role: .destructive) {
-                        revoking = contact
-                    }
-                }
-                .accessibilityAction(named: Text(requestsText("Revoke device"))) {
+            #if DEBUG
+                ContactDetails(contact: contact, model: model, snapshot: snapshot) {
                     revoking = contact
                 }
-                .contextMenu {
-                    Button(requestsText("Revoke device"), role: .destructive) {
-                        revoking = contact
-                    }
+            #else
+                DisclosureGroup {
+                    Button(requestsText("Revoke device"), role: .destructive) { revoking = contact }
+                } label: {
+                    Text(requestsText("Contact details and history"))
                 }
-            #if DEBUG
-                ContactDetails(contact: contact, model: model, snapshot: snapshot)
             #endif
         }
     }
+}
 
+extension DirectoryScreen {
     private func lostDevice(_ snapshot: JournalSnapshot) -> some View {
         Section {
             if let data = snapshot.revocation {
@@ -346,7 +370,7 @@ private struct DirectoryScreen: View {
                 Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
             }
             #if DEBUG
-                RecoveryGuide()
+                if !snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
                 if let scanner { EmergencyRecovery(scanner: scanner) }
             #endif
             if model.invalidEvent {
@@ -385,38 +409,3 @@ private struct DirectoryScreen: View {
         }
     }
 #endif
-
-extension JournalRecord.Status {
-    func title(for intent: ApprovalIntent) -> LocalizedStringResource? {
-        self == .revoked && intent == .contactCheck ? nil : intent.title
-    }
-
-    func text(for intent: ApprovalIntent) -> LocalizedStringResource {
-        switch self {
-        case .pending: requestsText("Waiting for an answer")
-        case .reviewing: requestsText("Needs review")
-        case .approved: requestsText("Approved")
-        case .declined: requestsText("Declined")
-        case .cancelled: requestsText("Cancelled")
-        case .expired: requestsText("Expired")
-        case .revoked:
-            intent == .contactCheck
-                ? requestsText("Device revoked")
-                : requestsText("Request cancelled because the contact’s device was revoked.")
-        case .invalid: requestsText("Invalid reply")
-        }
-    }
-}
-
-struct RemoteVerificationLabel: View {
-    let method: String?
-    var verifiedAt: Date?
-
-    var body: some View {
-        if let method {
-            Text(requestsText("Remote · Contact checks only"))
-            Text(verbatim: method)
-            if let verifiedAt { Text(verifiedAt, format: .dateTime) }
-        }
-    }
-}

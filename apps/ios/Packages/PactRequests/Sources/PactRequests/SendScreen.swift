@@ -4,8 +4,8 @@ import PactCoreFFI
 import SwiftUI
 import UIKit
 
-/// The send screen (docs/DESIGN.md §5.5): the carrier line, the candidate
-/// line and "Send". The first send of the process shows the full carrier
+/// The send screen (docs/DESIGN.md §5.5): the recipient, the carrier notice
+/// and the send action. The first send of the process shows the full carrier
 /// explanation before the share sheet. Pact never records the app that the
 /// user selects.
 struct SendScreen: View {
@@ -37,17 +37,19 @@ struct SendScreen: View {
                 }
             }
             Section {
-                Text(
-                    requestsText(
-                        "The app that you send with can see that you send Pact data, and to whom."
-                    )
-                )
-            } footer: {
-                Text(requestsText("The message format is a candidate."))
-                    .foregroundStyle(Color(uiColor: .label))
-                    .accessibilityIdentifier("send.format")
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(requestsText("Check the chat. Pact cannot verify delivery."))
+                        .font(.headline)
+                    Text(requestsText("The other app sees who receives your Pact data."))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("send.deliveryNotice")
+                    Text(requestsText("Trial format. Use test data only."))
+                        .font(.body)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("send.format")
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
-            sendText
             #if DEBUG
                 if model.selectedContact != nil {
                     Section {
@@ -61,6 +63,7 @@ struct SendScreen: View {
                 }
             #endif
         }
+        .safeAreaInset(edge: .bottom) { sendButton }
         #if DEBUG
             .modifier(TransferExport(document: $document))
             .sheet(isPresented: $showingQR) { QrSend(model: model, kind: kind) }
@@ -97,27 +100,21 @@ struct SendScreen: View {
         }
     }
 
-    private var sendText: some View {
-        Section {
-            VStack(alignment: .leading, spacing: 16) {
-                Text(
-                    requestsText(
-                        "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
-                    )
-                )
-                Button {
-                    send(.text)
-                } label: {
-                    Text(requestsText("Send as text"))
-                        .font(.title3.bold())
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .accessibilityIdentifier("send.action")
-            }
+    private var sendButton: some View {
+        Button {
+            send(.text)
+        } label: {
+            Text(requestsText("Send as text"))
+                .font(.title3.bold())
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
         }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .accessibilityIdentifier("send.action")
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(.bar)
     }
 
     private var title: LocalizedStringResource {

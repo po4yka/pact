@@ -53,6 +53,7 @@ import org.robolectric.shadows.ShadowDialog
 private const val SHOTS = "src/test/screenshots"
 /** Two frames: time for a state change and for the recomposition that reads it. */
 private const val FRAMES = 32L
+private const val CONFIRM_CLAIM = "I confirm I requested 25\u202F000.00\u00A0GEL"
 private const val APPROVE_CLAIM = "Confirm that I asked for 25\u202F000.00\u00A0GEL"
 
 @RunWith(AndroidJUnit4::class)
@@ -380,10 +381,10 @@ class ConfirmationDialogTest {
         }
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
-        val approve = compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog()))
+        val approve = compose.onNode(hasText(CONFIRM_CLAIM) and hasAnyAncestor(isDialog()))
         approve.assertIsNotEnabled()
         compose.onNodeWithText("Cancel").assertIsEnabled()
-        compose.onNodeWithText("Confirm your approval").assertIsDisplayed()
+        compose.onNodeWithText("Did you request this transfer?").assertIsDisplayed()
         compose.onNode(isDialog()).assertAccessible(exemptDisabledText = true)
         captureScreenRoboImage("$SHOTS/confirmation_claim_protected.png")
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS - 2 * FRAMES)
@@ -438,7 +439,7 @@ class ConfirmationDialogTest {
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
-        compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog())).assertIsEnabled()
+        compose.onNode(hasText(CONFIRM_CLAIM) and hasAnyAncestor(isDialog())).assertIsEnabled()
         assertEquals(0, compose.onAllNodes(hasText(PROMPT_LINE)).fetchSemanticsNodes().size)
         compose.onNode(isDialog()).assertAccessible()
     }
@@ -463,7 +464,7 @@ class ConfirmationDialogTest {
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
-        compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog())).assertIsEnabled()
+        compose.onNode(hasText(CONFIRM_CLAIM) and hasAnyAncestor(isDialog())).assertIsEnabled()
         compose.onNode(isDialog()).assertAccessible()
         captureScreenRoboImage("$SHOTS/confirmation_claim_dark.png")
     }
@@ -477,7 +478,7 @@ class ConfirmationDialogTest {
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
-        compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog())).assertIsDisplayed()
+        compose.onNode(hasText(CONFIRM_CLAIM) and hasAnyAncestor(isDialog())).assertIsDisplayed()
         compose.onNodeWithText("Cancel").assertIsDisplayed()
         compose.onNode(isDialog()).assertAccessible()
         captureScreenRoboImage("$SHOTS/confirmation_claim_large.png")

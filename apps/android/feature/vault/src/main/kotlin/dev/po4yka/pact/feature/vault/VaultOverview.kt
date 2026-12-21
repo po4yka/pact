@@ -27,14 +27,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -52,7 +50,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
@@ -77,8 +74,6 @@ internal class VaultOverview(
     val status: VaultStatus,
     val reconciled: Boolean,
     val hasDraft: Boolean,
-    val hapticsEnabled: Boolean,
-    val onHapticsChange: (Boolean) -> Unit,
     val compression: State<Float>?,
 )
 
@@ -265,7 +260,6 @@ private fun Overview(
             KeyLink(active, VaultSection.DATA, state.status.keyGeneration, open)
             KeyLink(active, VaultSection.INCOMING, state.status.recipientGeneration, open)
         }
-        HapticPreferences(state.hapticsEnabled, state.onHapticsChange)
         OverviewLink(active, VaultSection.JOURNAL, open) {
             Text(
                 stringResource(R.string.journal_title),
@@ -307,45 +301,6 @@ private fun RowScope.ProfileSummary(state: VaultOverview) {
                 Modifier.sensitiveData(),
                 style = MaterialTheme.typography.labelMedium,
             )
-        }
-    }
-}
-
-@Composable
-private fun HapticPreferences(hapticsEnabled: Boolean, onHapticsChange: (Boolean) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            stringResource(R.string.vault_preferences),
-            Modifier.padding(start = 4.dp, top = 4.dp).semantics { heading() },
-            style = MaterialTheme.typography.titleSmall,
-        )
-        Surface(
-            shape = MaterialTheme.shapes.extraLarge,
-            color = MaterialTheme.colorScheme.surfaceContainer,
-        ) {
-            Row(
-                Modifier.fillMaxWidth()
-                    .toggleable(
-                        value = hapticsEnabled,
-                        role = Role.Switch,
-                        onValueChange = onHapticsChange,
-                    )
-                    .padding(horizontal = 18.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        stringResource(R.string.vault_haptics),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        stringResource(R.string.vault_haptics_help),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                Switch(checked = hapticsEnabled, onCheckedChange = null)
-            }
         }
     }
 }

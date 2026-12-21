@@ -153,17 +153,28 @@ impl Session {
         };
         let approval = PreparedApproval::for_request(&mut request, now, local, binding)?;
         let mut review = TrialReview::try_from(&approval)?;
-        if remote {
-            review.requester_trust = crate::TrialTrustState::Remote;
-        } else if self
-            .journal
-            .introductions
-            .was_introduced(pair.relationship.as_bytes())
-        {
-            review.requester_trust = crate::TrialTrustState::Introduced;
-        }
+        self.describe_requester(&mut review, pair.relationship.as_bytes(), remote);
         self.operation = Operation::Reviewing(Box::new(Reviewing { request, approval }));
         Ok(review)
+    }
+
+    fn describe_requester(&self, review: &mut TrialReview, relationship: &[u8; 32], remote: bool) {
+        review.history_ref = self
+            .journal
+            .rows
+            .iter()
+            .rev()
+            .find(|row| {
+                row.relationship_id == relationship
+                    && row.incoming
+                    && row.status == crate::TrialStatus::Reviewing
+            })
+            .and_then(|row| row.history_ref.clone());
+        if remote {
+            review.requester_trust = crate::TrialTrustState::Remote;
+        } else if self.journal.introductions.was_introduced(relationship) {
+            review.requester_trust = crate::TrialTrustState::Introduced;
+        }
     }
 
     /// Signs the decision and commits the reply before it returns the bytes.

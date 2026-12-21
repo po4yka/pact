@@ -84,6 +84,8 @@ impl From<TrialDecision> for TrialStatus {
 /// Local history. Older rows keep the intent kind without its full terms.
 #[derive(Clone, uniffi::Record)]
 pub struct TrialHistory {
+    /// Local lookup only. This value never authorizes a decision or leaves the device.
+    pub history_ref: Option<Vec<u8>>,
     /// The original remote check, when available in the local journal.
     pub remote: Option<crate::TrialRemoteVerification>,
     /// The original relationship.
@@ -322,6 +324,10 @@ impl Journal {
             status,
         });
         self.rows.push(TrialHistory {
+            history_ref: incoming
+                .then(pact_crypto::vault::SystemEntropy::public_bytes::<16>)
+                .transpose()?
+                .map(Vec::from),
             remote: pin.remote.clone(),
             relationship_id: id.to_vec(),
             device_name: pairing.peer_name()?.as_str().to_owned(),
@@ -408,6 +414,7 @@ impl Journal {
             }
         }
         self.rows.push(TrialHistory {
+            history_ref: None,
             remote: pin.remote.clone(),
             relationship_id: id.to_vec(),
             device_name,

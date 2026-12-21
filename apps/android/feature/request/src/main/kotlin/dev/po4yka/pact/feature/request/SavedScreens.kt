@@ -4,7 +4,6 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -50,7 +49,12 @@ internal fun LazyListScope.savedActions(
     if (book == null) {
         item {
             TextButton(model::unlock, Modifier.padding(horizontal = 16.dp)) {
-                Text(stringResource(R.string.book_open))
+                Text(
+                    stringResource(
+                        if (state.checkHistoryAfterUnlock) R.string.book_check_history
+                        else R.string.book_open,
+                    ),
+                )
             }
         }
         return
@@ -71,7 +75,9 @@ internal fun LazyListScope.savedActions(
         }
     }
     if (directory && tools != null) item { tools.receive(book, true) }
-    savedDevices(model, book, if (directory) filter else null)
+    if (directory && book.devices.isEmpty())
+        item { PhoneLossGuide(true, Modifier.padding(horizontal = 16.dp)) }
+    savedDevices(model, book, if (directory) filter else null, actions.openRequests)
     if (!directory) item { HistoryAction(model, state.historyCount) }
     item { JournalActions(model, book) }
 }
@@ -123,6 +129,7 @@ private fun LazyListScope.savedDevices(
     model: InboxModel,
     book: ContactBook,
     filter: DirectoryFilter?,
+    openRequests: (() -> Unit)?,
 ) {
     if (book.devices.isEmpty()) return
     item { SectionTitle(stringResource(R.string.book_devices)) }
@@ -132,19 +139,14 @@ private fun LazyListScope.savedDevices(
         val device = visible[index]
         key(book, device) {
             OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                ContactChoice(device, book.selected?.deviceId == device.deviceId) {
-                    model.withSelection(book) { model.select(device) }
+                ContactChoice(
+                    device,
+                    book.selected?.deviceId == device.deviceId,
+                    openRequests != null,
+                ) {
+                    model.withSelection(book) { model.select(device, openRequests) }
                 }
-                FlowRow {
-                    if (filter != null) ContactDetails(model, book, device)
-                    ConfirmAction(
-                        R.string.book_revoke,
-                        stringResource(R.string.book_revoke_body, device.name, device.deviceId),
-                        target = device.label,
-                    ) {
-                        model.withSelection(book) { model.revoke(device) }
-                    }
-                }
+                if (filter != null) ContactDetails(model, book, device)
             }
         }
     }
@@ -208,7 +210,7 @@ internal fun RevocationDialog(target: RevocationPreview, model: InboxModel) {
 }
 
 @Composable
-private fun ConfirmAction(label: Int, body: String, target: String? = null, action: () -> Unit) {
+internal fun ConfirmAction(label: Int, body: String, target: String? = null, action: () -> Unit) {
     var showing by remember(body) { mutableStateOf(false) }
     val title = stringResource(label)
     val button =
@@ -241,14 +243,23 @@ internal fun HistoryScreen(
     model: InboxModel,
     modifier: Modifier = Modifier,
     contact: SavedContact? = null,
+    lookup: Boolean? = null,
 ) {
     val displayed =
         if (contact == null) records else records.filter { it.deviceId == contact.deviceId }
     RequestScaffold(stringResource(R.string.book_history), model::back, modifier) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             if (contact != null) item { Paragraph(contact.label, Modifier.sensitiveData()) }
+            if (lookup != null)
+                item {
+                    Paragraph(
+                        stringResource(
+                            if (lookup) R.string.history_exact else R.string.history_missing,
+                        ),
+                    )
+                }
             if (displayed.isEmpty()) item { Paragraph(stringResource(R.string.history_empty)) }
-            else if (contact == null)
+            else if (contact == null && lookup == null)
                 item {
                     ConfirmAction(
                         R.string.history_clear,
