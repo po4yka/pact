@@ -361,23 +361,20 @@ struct AnswerCommittedView: View {
     }
 
     var body: some View {
-        Group {
-            if let onSendAnswer {
-                sendPage(onSendAnswer)
-            } else {
-                donePage
-            }
-        }
-        .navigationTitle(Text(requestsText("Answer signed")))
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden()
+        page
+            .navigationTitle(Text(requestsText("Answer signed")))
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden()
     }
 
-    /// The page with "Send the answer" first and "Done" second. It has the
-    /// layout of ``DecisionFailureView``: the buttons of a list row reported
-    /// partial Dynamic Type in the accessibility audit. The status has the
-    /// leading and trailing edges of an inset-grouped card.
-    private func sendPage(_ onSendAnswer: @escaping () -> Void) -> some View {
+    /// The identity, the status and the buttons in a scroll view. "Send the
+    /// answer" is first when the flow can send the answer, and "Done" is then
+    /// second. The page has the layout of ``DecisionFailureView`` and is not a
+    /// list: the buttons of a list row reported partial Dynamic Type, and the
+    /// status as a list row reported "Text clipped" in Russian in the
+    /// accessibility audit. The status has the leading and trailing edges of
+    /// an inset-grouped card.
+    private var page: some View {
         ScrollView {
             VStack(spacing: 24) {
                 RequesterIdentity(review: review)
@@ -385,23 +382,22 @@ struct AnswerCommittedView: View {
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("flow.committed")
                 VStack(spacing: 12) {
-                    Button(action: onSendAnswer) {
-                        Text(requestsText("Send the answer"))
-                            .font(.title3.bold())
-                            .frame(maxWidth: .infinity)
+                    if let onSendAnswer {
+                        Button(action: onSendAnswer) {
+                            Text(requestsText("Send the answer"))
+                                .font(.title3.bold())
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .accessibilityIdentifier("flow.committed.send")
+                        doneButton
+                            .buttonStyle(.bordered)
+                            .tint(Color(uiColor: .label))
+                    } else {
+                        doneButton
+                            .buttonStyle(.borderedProminent)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .accessibilityIdentifier("flow.committed.send")
-                    Button(action: onDone) {
-                        Text(requestsText("Done"))
-                            .font(.title3.bold())
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(Color(uiColor: .label))
-                    .controlSize(.large)
-                    .accessibilityIdentifier("flow.committed.done")
                 }
             }
             .multilineTextAlignment(.center)
@@ -413,29 +409,14 @@ struct AnswerCommittedView: View {
         .background(Color(uiColor: .systemGroupedBackground))
     }
 
-    /// The page with "Done" only.
-    private var donePage: some View {
-        List {
-            Section {
-                RequesterIdentity(review: review)
-            }
-            Section {
-                StatusView(status)
-                    .statusRow()
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("flow.committed")
-            Section {
-                Button(action: onDone) {
-                    Text(requestsText("Done"))
-                        .font(.title3.bold())
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
-            }
+    /// The button that closes the flow.
+    private var doneButton: some View {
+        Button(action: onDone) {
+            Text(requestsText("Done"))
+                .font(.title3.bold())
+                .frame(maxWidth: .infinity)
         }
+        .controlSize(.large)
+        .accessibilityIdentifier("flow.committed.done")
     }
 }
