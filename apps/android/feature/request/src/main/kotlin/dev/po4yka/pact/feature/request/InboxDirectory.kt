@@ -45,7 +45,10 @@ internal class InboxDirectory(
         }
     }
 
-    fun unlock(authorizeDirectory: suspend () -> Boolean) {
+    fun unlock(
+        authorizeDirectory: suspend () -> Boolean,
+        afterUnlock: (suspend (PersistentRequests) -> Unit)? = null,
+    ) {
         val engine = persistent ?: return
         if (book.value == null)
             launchExclusive {
@@ -56,7 +59,9 @@ internal class InboxDirectory(
                 }
                 currentCoroutineContext().ensureActive()
                 contents.reload(engine)
+                currentCoroutineContext().ensureActive()
                 if (pending.checkHistoryAfterUnlock) openHistory(engine, null, pending = pending)
+                else afterUnlock?.invoke(engine)
             }
     }
 

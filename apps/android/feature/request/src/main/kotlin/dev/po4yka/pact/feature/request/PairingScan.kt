@@ -178,7 +178,11 @@ internal fun ColumnScope.ScanStep(
         ShowCodeButton(actions.showCode)
         return
     }
-    scanner(actions.scanned, actions.cameraDenied, Modifier.size(QR_SIDE))
+    scanner(
+        actions.scanned,
+        actions.cameraDenied,
+        Modifier.size(QR_SIDE).align(Alignment.CenterHorizontally),
+    )
     StepText(stringResource(R.string.pairing_scan_keep))
     val progress = state.progress
     ScanProgress(
