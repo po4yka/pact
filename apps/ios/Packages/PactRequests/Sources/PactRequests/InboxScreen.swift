@@ -22,9 +22,9 @@ struct InboxScreen: View {
     var now: Date?
 
     @State private var cancelling = false
-    @State private var composing = false
+    @State private var payment: PaymentEditor?
     #if DEBUG
-        @State private var proposing = false
+        @State private var proposal: ActionEditor?
         @State private var confirmingDeferred = false
     #endif
     @State private var confirmingEnd = false
@@ -112,10 +112,19 @@ struct InboxScreen: View {
         } message: {
             Text(requestsText("The other device will not receive a cancellation."))
         }
-        .sheet(isPresented: $composing) {
+        .sheet(item: $payment) { editor in
             if let payments = model.payments, model.hasContact {
-                PaymentForm(model: model, contact: label, session: payments)
+                PaymentForm(editor: editor, model: model, contact: label, session: payments) {
+                    if payment === editor { payment = nil }
+                }
             }
+        }
+        .onChange(of: model.hasContact) { _, hasContact in
+            guard !hasContact else { return }
+            payment = nil
+            #if DEBUG
+                proposal = nil
+            #endif
         }
         #if DEBUG
             .sheet(isPresented: $confirmingDeferred) {
@@ -137,9 +146,11 @@ struct InboxScreen: View {
                     .privacyCover()
                 }
             }
-            .sheet(isPresented: $proposing) {
+            .sheet(item: $proposal) { editor in
                 if let directory, directory.inbox === model {
-                    ActionForm(model: model, directory: directory)
+                    ActionForm(editor: editor, model: model, directory: directory) {
+                        if proposal === editor { proposal = nil }
+                    }
                 }
             }
         #endif
@@ -348,13 +359,13 @@ extension InboxScreen {
                     }
                 #endif
                 if model.payments != nil, permitsProposals {
-                    Button(requestsText("Payment request")) { composing = true }
+                    Button(requestsText("Payment request")) { payment = PaymentEditor() }
                         .tint(Color(uiColor: .label))
                         .accessibilityIdentifier("inbox.payment")
                 }
                 #if DEBUG
                     if directory != nil, permitsProposals {
-                        Button(requestsText("Propose an action")) { proposing = true }
+                        Button(requestsText("Propose an action")) { proposal = ActionEditor() }
                             .accessibilityIdentifier("inbox.action")
                     }
                 #endif
