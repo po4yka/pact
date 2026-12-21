@@ -279,6 +279,7 @@ nonisolated final class PracticeUITests: XCTestCase {
             NSPredicate(format: "label CONTAINS %@", "Ваш ответ: Все строки совпадают")
         ).firstMatch
         XCTAssertTrue(comparison.exists)
+        XCTAssertTrue(app.buttons["Разобрать пример ответа"].exists)
         capture(app, name: "comparison")
         try audit(app, feedback: comparison)
         app.buttons["Новые коды"].tap()
@@ -293,6 +294,34 @@ nonisolated final class PracticeUITests: XCTestCase {
 }
 
 extension PracticeUITests {
+    @MainActor
+    func testSettingsCanReplayAndDismissTheExampleWithoutOpeningTheVault() {
+        continueAfterFailure = false
+        let app = guide("unlock")
+        let settings = app.tabBars.buttons["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 15))
+        settings.tap()
+        let replay = app.buttons["settings.welcome"]
+        XCTAssertTrue(replay.waitForExistence(timeout: 5))
+        replay.tap()
+        let close = app.buttons["Close"]
+        XCTAssertTrue(close.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        let pause = app.buttons["Pause"]
+        if pause.wait(for: \.isHittable, toEqual: true, timeout: 3) {
+            pause.tap()
+            app.buttons["Next scene"].tap()
+            XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 3))
+        }
+        capture(app, name: "story-from-settings")
+        close.tap()
+        XCTAssertTrue(replay.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        XCTAssertTrue(settings.isSelected)
+        replay.tap()
+        XCTAssertTrue(close.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        app.buttons["Back"].tap()
+        XCTAssertTrue(replay.wait(for: \.isHittable, toEqual: true, timeout: 5))
+    }
+
     @MainActor
     private func checkLocalGuide(_ app: XCUIApplication) {
         let guide = app.descendants(matching: .any)["phone.loss"].firstMatch

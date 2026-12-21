@@ -61,6 +61,8 @@ struct CodeExercise {
 
 struct ContactPractice: View {
     var finish: (() -> Void)?
+    var trial = false
+    var next: (() -> Void)?
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var exercise = CodeExercise()
@@ -75,27 +77,15 @@ struct ContactPractice: View {
     var body: some View {
         NavigationStack {
             PracticePage(answered: answer != .pending) {
-                instructions
+                if answer == .pending {
+                    instructions
+                } else {
+                    PracticeText("Sample codes. No devices are linked.")
+                        .font(.subheadline)
+                }
                 codeRows
                 if case .chosen(let chosen) = answer {
-                    PracticeGroup {
-                        feedback(chosen)
-                        Button {
-                            marks.removeAll()
-                            exercise = CodeExercise()
-                            answer = .pending
-                            focusedRow = 1
-                        } label: {
-                            Text("New codes")
-                                .font(.title3.bold())
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color(uiColor: .label))
-                        .foregroundStyle(Color(uiColor: .systemBackground))
-                        .controlSize(.large)
-                    }
-                    .id(PracticeAnchor.feedback)
+                    result(chosen)
                 }
             }
             .navigationTitle("Sample codes")
@@ -113,19 +103,56 @@ struct ContactPractice: View {
         }
     }
 
+    private func result(_ chosen: Int?) -> some View {
+        PracticeGroup {
+            feedback(chosen)
+            Button {
+                marks.removeAll()
+                exercise = CodeExercise()
+                answer = .pending
+                focusedRow = 1
+            } label: {
+                Text("New codes")
+                    .font(.title3.bold())
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(Color(uiColor: .label))
+            .foregroundStyle(Color(uiColor: .systemBackground))
+            .controlSize(.large)
+            if trial, let finish {
+                continuation("Open contacts", action: finish)
+            } else if let next {
+                continuation("Read a sample reply", action: next)
+            }
+        }
+        .buttonStyle(.borderless)
+        .tint(Color(uiColor: .label))
+        .controlSize(.large)
+        .id(PracticeAnchor.feedback)
+    }
+
+    private func continuation(_ title: LocalizedStringKey, action: @escaping () -> Void)
+        -> some View
+    {
+        Button(action: action) {
+            Label(title, systemImage: "arrow.forward")
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: 44)
+        }
+    }
+
     private var instructions: some View {
         PracticeGroup {
             PracticeHeader(
                 title: "Compare two codes",
                 notice: "Sample codes. No devices are linked."
             )
-            if answer == .pending {
-                Text("Compare each pair. Marks help you keep your place only.")
-                    .font(.headline)
-                    .lineSpacing(3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            Text("Compare each pair. Marks help you keep your place only.")
+                .font(.headline)
+                .lineSpacing(3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

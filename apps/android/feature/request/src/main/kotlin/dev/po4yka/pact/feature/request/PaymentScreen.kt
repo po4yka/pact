@@ -31,6 +31,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -221,6 +222,7 @@ private fun PaymentFields(
             R.string.terms_payee,
             input.beneficiary,
             enabled,
+            wrap = true,
             error = R.string.payment_bad_beneficiary.takeIf { invalid == PaymentField.Beneficiary },
         ) {
             change(input.copy(beneficiary = it))
@@ -230,6 +232,7 @@ private fun PaymentFields(
             input.account,
             enabled,
             KeyboardType.Ascii,
+            wrap = true,
             hint = R.string.payment_hint_account,
             error = R.string.payment_bad_account.takeIf { invalid == PaymentField.Account },
         ) {
@@ -239,6 +242,7 @@ private fun PaymentFields(
             R.string.terms_purpose,
             input.purpose,
             enabled,
+            wrap = true,
             error = R.string.payment_bad_purpose.takeIf { invalid == PaymentField.Purpose },
         ) {
             change(input.copy(purpose = it))
@@ -272,6 +276,7 @@ internal fun Field(
     enabled: Boolean,
     type: KeyboardType = KeyboardType.Text,
     capitals: Boolean = false,
+    wrap: Boolean = false,
     hint: Int? = null,
     error: Int? = null,
     change: (String) -> Unit,
@@ -288,10 +293,11 @@ internal fun Field(
         isError = error != null,
         supportingText = if (support == null) null else ({ Text(stringResource(support)) }),
         label = { Text(stringResource(label)) },
-        singleLine = true,
+        singleLine = !wrap,
         enabled = enabled,
         keyboardOptions =
             KeyboardOptions(
+                imeAction = if (wrap) ImeAction.Done else ImeAction.Default,
                 keyboardType = type,
                 autoCorrectEnabled = false,
                 capitalization =

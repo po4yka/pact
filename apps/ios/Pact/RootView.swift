@@ -82,10 +82,18 @@ struct RootView: View {
                             showRequests: { selection.wrappedValue = .requests }
                         )
                     } else {
-                        ContactPractice(finish: finishCodes)
+                        ContactPractice(
+                            finish: finishCodes,
+                            trial: trialEnabled,
+                            next: { practice(.replies) }
+                        )
                     }
                 #else
-                    ContactPractice(finish: finishCodes)
+                    ContactPractice(
+                        finish: finishCodes,
+                        trial: trialEnabled,
+                        next: { practice(.replies) }
+                    )
                 #endif
             }
             Tab("Settings", systemImage: "gearshape", value: RootTab.about) {
@@ -143,10 +151,7 @@ struct RootView: View {
 
     private func finishCodes() {
         codeExercise = false
-        #if DEBUG
-            if trial?.session?.saved != nil { return }
-        #endif
-        tab = .vault
+        if !trialEnabled { tab = .vault }
     }
 
     private func finishReplies() {
@@ -173,6 +178,7 @@ struct RootView: View {
                     }
                 }
                 Section("Practice") {
+                    WelcomeReplay(practice: practice)
                     Button("Compare sample codes") { practice(.codes) }
                     Button("Read a sample reply") { practice(.replies) }
                 }
@@ -202,7 +208,7 @@ struct RootView: View {
     @ViewBuilder private var requestsRoot: some View {
         #if DEBUG
             if replyExercise {
-                RequestPractice(finish: finishReplies)
+                RequestPractice(finish: finishReplies, trial: trialEnabled)
             } else if let layout = UITestAuditProbeLayout.layout(
                 arguments: ProcessInfo.processInfo.arguments
             ) {
@@ -214,10 +220,10 @@ struct RootView: View {
             } else if let trial {
                 TrialRequestsArea(trial: trial)
             } else {
-                RequestPractice(finish: finishReplies)
+                RequestPractice(finish: finishReplies, trial: trialEnabled)
             }
         #else
-            RequestPractice(finish: finishReplies)
+            RequestPractice(finish: finishReplies, trial: trialEnabled)
         #endif
     }
 }

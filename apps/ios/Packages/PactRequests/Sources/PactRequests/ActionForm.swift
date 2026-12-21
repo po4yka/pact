@@ -10,6 +10,8 @@
     /// ``PaymentEditor``.
     @Observable
     final class ActionEditor: Identifiable {
+        enum Field { case subject, place, time }
+        var editing: Field?
         var action = FamilyAction()
         var mode = ApprovalIntent.actionApproval
         var selected: SavedContact?
@@ -19,6 +21,7 @@
         var invalid = false
 
         func clear() {
+            editing = nil
             action = FamilyAction()
             selected = nil
             reviewed = nil
@@ -28,6 +31,7 @@
 
     struct ActionForm: View {
         @Bindable var editor: ActionEditor
+        @FocusState private var focus: ActionEditor.Field?
         let model: InboxModel
         let directory: SavedInbox
         let close: () -> Void
@@ -52,6 +56,15 @@
                     }
                 }
                 .disabled(editor.signing || editor.checking)
+                .onChange(of: focus) { _, field in editor.editing = field }
+                .task {
+                    guard let field = editor.editing, editor.reviewed == nil,
+                        !editor.checking, !editor.signing, editor.mode == .actionApproval
+                    else { return }
+                    await Task.yield()
+                    guard !Task.isCancelled, phase == .active else { return }
+                    focus = field
+                }
                 .navigationTitle(Text(requestsText("Propose an action")))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -105,6 +118,7 @@
                 .onChange(of: editor.mode) { _, _ in
                     editor.invalid = false
                     editor.selected = nil
+                    editor.editing = nil
                 }
             }
             if editor.mode == .actionApproval {
@@ -118,6 +132,7 @@
                 }
                 Button(requestsText("Review request")) {
                     editor.invalid = false
+                    editor.editing = nil
                     editor.checking = true
                 }
                 .disabled(draft == nil)
@@ -133,19 +148,24 @@
                     Text(requestsText("I want to"))
                 }
                 .onChange(of: editor.action.kind) { _, _ in editor.action.subject = "" }
-                field(editor.action.kind.subjectLabel, text: $editor.action.subject)
-                field(requestsText("Place"), text: $editor.action.place)
-                field(requestsText("Date and time (UTC)"), text: $editor.action.atUTC)
+                field(.subject, editor.action.kind.subjectLabel, text: $editor.action.subject)
+                field(.place, requestsText("Place"), text: $editor.action.place)
+                field(.time, requestsText("Date and time (UTC)"), text: $editor.action.atUTC)
                     .keyboardType(.numbersAndPunctuation)
             } footer: {
                 Text(requestsText("Enter UTC time in this format, for example 2027-01-31 19:30."))
             }
         }
 
-        private func field(_ label: LocalizedStringResource, text: Binding<String>) -> some View {
+        private func field(
+            _ key: ActionEditor.Field,
+            _ label: LocalizedStringResource,
+            text: Binding<String>
+        ) -> some View {
             VStack(alignment: .leading) {
                 Text(label)
                 TextField("", text: text, axis: .vertical)
+                    .focused($focus, equals: key)
                     .sensitiveTextEntry()
                     .accessibilityLabel(Text(label))
                     .textFieldStyle(.roundedBorder)

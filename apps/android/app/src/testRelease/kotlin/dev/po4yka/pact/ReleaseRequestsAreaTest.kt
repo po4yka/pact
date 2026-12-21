@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -48,10 +49,11 @@ class ReleaseRequestsAreaTest {
             compose.onNodeWithText("Codes").performClick()
             compose.onNodeWithText("Sample codes").assertIsDisplayed()
             compose.onNodeWithText("Settings").performClick()
-            compose.onNodeWithText("If you lose your phone").performClick()
+            compose.onNodeWithText("If you lose your phone").performScrollTo().performClick()
             compose
                 .onNodeWithText("This phone runs in local mode.", substring = true)
-                .assertExists()
+                .performScrollTo()
+                .assertIsDisplayed()
             compose.onNodeWithText("Open Contacts").assertDoesNotExist()
         }
     }
@@ -74,7 +76,7 @@ class ReleaseRequestsAreaTest {
         application.setDeviceSecure(true)
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             openRequests()
-            compose.onNodeWithText("Preview a payment question").performClick()
+            compose.onNodeWithText("Preview a payment request").performClick()
             compose.onNodeWithText("Local preview only.", substring = true).assertIsDisplayed()
             assertEquals(
                 0,
@@ -86,7 +88,7 @@ class ReleaseRequestsAreaTest {
             )
             scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED)
             scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
-            compose.onNodeWithText("Preview a payment question").assertIsDisplayed()
+            compose.onNodeWithText("Preview a payment request").assertIsDisplayed()
         }
     }
 

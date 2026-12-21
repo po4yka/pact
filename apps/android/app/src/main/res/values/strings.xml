@@ -8,11 +8,13 @@
     <string name="shortcut_open">Open Pact</string>
     <string name="shortcut_lock_short">Lock vault</string>
     <string name="shortcut_lock_long">Lock the vault</string>
-    <string name="preview_payment">Preview a payment question</string>
+    <string name="preview_payment">Preview a payment request</string>
     <string name="contacts_prompt_title">Open saved contacts</string>
     <string name="tab_examples">Examples</string>
     <string name="tab_codes">Codes</string>
     <string name="tab_settings">Settings</string>
+    <string name="practice_contacts">Open contacts</string>
+    <string name="practice_requests">Open requests</string>
     <string name="practice_finish">Finish practice</string>
     <string name="practice_codes">Compare sample codes</string>
     <string name="practice_replies">Read a sample reply</string>

@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
@@ -109,6 +111,20 @@ class WelcomeTest {
         compose.mainClock.advanceTimeBy(800)
         compose.onNodeWithText(mode).assertIsDisplayed()
         assertEquals(position, heading.fetchSemanticsNode().boundsInRoot.top, 1f)
+    }
+
+    @Test
+    fun aTapOverTheFutureVaultButtonOnlyEndsTheOpening() {
+        show()
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(300)
+        compose.onRoot().performTouchInput { click(percentOffset(0.5f, 0.91f)) }
+        compose.mainClock.advanceTimeBy(500)
+        assertEquals(WelcomeStep.Ready, step.value)
+        compose.mainClock.advanceTimeBy(2600)
+        assertEquals(WelcomeStep.Ready, step.value)
+        assertNull(exercise)
+        compose.onNodeWithText("Go to vault").assertIsDisplayed()
     }
 
     @Test
