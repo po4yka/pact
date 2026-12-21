@@ -88,5 +88,16 @@ import UIKit
 
             #expect(vault.entry == nil)
         }
+
+        @MainActor
+        @Test func theDelegateRejectsThirdPartyKeyboards() {
+            let composition = AppComposition.forLaunch(
+                arguments: ["Pact", UITestFakeCore.launchArgument]
+            )
+            let delegate = PactAppDelegate(composition: composition)
+            #expect(
+                !delegate.application(.shared, shouldAllowExtensionPointIdentifier: .keyboard)
+            )
+        }
     #endif
 }

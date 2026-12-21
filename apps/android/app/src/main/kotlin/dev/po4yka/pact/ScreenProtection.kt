@@ -18,6 +18,8 @@ import android.view.WindowManager
  *   The call needs the `HIDE_OVERLAY_WINDOWS` permission of the manifest. Without the permission
  *   the call throws a [SecurityException], so a missing permission stops the activity and does not
  *   remove the protection without a sign.
+ * - `filterTouchesWhenObscured` on the decor view drops a touch that arrives while a window of a
+ *   different application covers this window, also a window that the call above does not hide.
  * - `ACCESSIBILITY_DATA_SENSITIVE_YES` on the decor view makes each view of the window sensitive,
  *   unless the view sets a value of its own. The system then permits interactions with these views
  *   only from an accessibility service that declares `isAccessibilityTool`.
@@ -34,5 +36,6 @@ import android.view.WindowManager
 internal fun Window.applyScreenProtection() {
     addFlags(WindowManager.LayoutParams.FLAG_SECURE)
     setHideOverlayWindows(true)
+    decorView.filterTouchesWhenObscured = true
     decorView.setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)
 }
