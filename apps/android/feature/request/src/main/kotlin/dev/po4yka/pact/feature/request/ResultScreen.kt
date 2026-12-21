@@ -100,8 +100,9 @@ fun ResultScreen(
 
 internal fun ResponseResult.verifiedAnswer(): ResultFact? {
     val answer = decision
-    val hasWarning =
-        facts.any { it.status == FactStatus.Failed || it.status == FactStatus.NeedsAttention }
+    val hasWarning = facts.any {
+        it.status == FactStatus.Failed || it.status == FactStatus.NeedsAttention
+    }
     if (answer == null || headline != null || hasWarning) return null
     return facts.firstOrNull { fact ->
         fact.status == FactStatus.Confirmed &&
