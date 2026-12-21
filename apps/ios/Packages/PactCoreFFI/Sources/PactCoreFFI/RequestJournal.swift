@@ -94,6 +94,8 @@ public struct JournalSnapshot: Sendable {
     #if DEBUG
         /// The selected relationship needs a key exchange before it can open.
         public let pausedRelationship: Data?
+        /// Local progress without the packet or code.
+        public var remoteStage: String = ""
         /// Only hints to open a fresh review, never permission to send.
         public let recoveryTasks: [RecoveryTask]
     #endif

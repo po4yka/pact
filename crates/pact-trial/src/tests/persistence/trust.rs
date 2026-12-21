@@ -99,6 +99,15 @@ fn update_pair_is_verified_before_commit_and_cannot_self_authorize() {
 }
 
 #[test]
+fn checks_only_device_is_not_a_remote_witness() {
+    let f = Family::setup();
+    f.observer.open().apply_trust(f.change("checks")).unwrap();
+    let (view, _) = super::remote::begin(&f.observer, &Phone::new(4));
+    assert!(!view.witnesses.contains(&f.peer));
+    assert_eq!(view.witnesses.len(), 1);
+}
+
+#[test]
 fn gaps_suspend_operations_until_the_exact_missing_event_arrives() {
     let f = Family::setup();
     let checks = f.change("checks");

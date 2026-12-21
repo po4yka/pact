@@ -8,13 +8,19 @@
 
     /// One explicit action on the open journal.
     public enum RemoteCommand: Sendable {
-        case resume, create, open, compare, preview, endorse, delegate, sign, close
+        case resume, create, open, compare, preview, endorse, delegate, sign, close, plan, replySent
     }
 
     /// Only user display data and bytes intended for sharing.
     public struct RemoteProgress: Sendable, CustomStringConvertible {
         /// Current step after the journal commit.
         public let stage: String
+        /// Private channel selected for file delivery.
+        public let delivery: String
+        /// Separate chat or mutual witness selected for verification.
+        public let verification: String
+        /// Eligible relationship identifiers from the current journal.
+        public let witnesses: [Data]
         /// Device names and fingerprints for review.
         public let peer: String
         /// File to send to the other participant.
@@ -61,13 +67,20 @@
                 case .delegate: .delegate
                 case .sign: .sign
                 case .close: .close
+                case .plan: .plan
+                case .replySent: .replySent
                 }
             }
         }
 
         extension RemoteProgress {
             init(_ view: TrialRemoteView) {
-                stage = view.stage
+                stage =
+                    view.delivery.isEmpty && ["offer", "first"].contains(view.stage)
+                    ? "plan" : view.stage
+                delivery = view.delivery
+                verification = view.verification
+                witnesses = view.witnesses
                 peer = view.peer
                 packet = view.packet
                 reference = view.reference

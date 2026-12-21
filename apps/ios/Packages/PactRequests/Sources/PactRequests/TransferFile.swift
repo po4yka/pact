@@ -75,7 +75,10 @@
         let bytes: Data
         let type: TransferType
 
-        init(_ bytes: Data, type: TransferType) {
+        let filename: String
+
+        init(_ bytes: Data, type: TransferType, filename: String = "Pact") {
+            self.filename = filename
             self.bytes = bytes
             self.type = type
         }
@@ -93,7 +96,7 @@
         @MainActor func share() {
             guard (1...type.limit).contains(bytes.count) else { return }
             let provider = NSItemProvider()
-            provider.suggestedName = "Pact." + type.rawValue
+            provider.suggestedName = filename + "." + type.rawValue
             provider.registerDataRepresentation(for: type.content, visibility: .all) { reply in
                 reply(bytes, nil)
                 return nil
@@ -116,7 +119,7 @@
                     ),
                     document: document,
                     contentType: document?.type.content ?? .data,
-                    defaultFilename: "Pact"
+                    defaultFilename: document?.filename ?? "Pact"
                 ) { result in
                     if case .failure = result { failed = true }
                     document = nil

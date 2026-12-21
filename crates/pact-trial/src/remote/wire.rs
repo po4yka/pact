@@ -72,12 +72,16 @@ pub(super) struct Pending {
     pub finished: bool,
     pub last: u64,
     pub witness: Vec<u8>,
+    pub delivery: String,
+    pub verification: String,
+    pub reply_sent: bool,
 }
 
 impl Pending {
     pub(super) fn store(&self) -> Result<Secret> {
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
-        w.array(11)?;
+        let planned = !self.delivery.is_empty();
+        w.array(if planned { 14 } else { 11 })?;
         w.bytes(&self.offer)?;
         w.bytes(&self.answer)?;
         w.uint(u64::from(self.initiator))?;
@@ -89,6 +93,11 @@ impl Pending {
         w.uint(u64::from(self.finished))?;
         w.uint(self.last)?;
         w.bytes(&self.witness)?;
+        if planned {
+            w.text(&self.delivery)?;
+            w.text(&self.verification)?;
+            w.uint(u64::from(self.reply_sent))?;
+        }
         let bytes = Zeroizing::new(w.finish());
         if bytes.len() > 65536 {
             return Err(Rejected);
@@ -97,7 +106,7 @@ impl Pending {
     }
     pub(super) fn load(data: &[u8]) -> Result<Self> {
         let mut r = Reader::new(data);
-        r.array(11)?;
+        let planned = r.array_in(11..=14)? == 14;
         let value = Self {
             offer: r.bytes(9000)?.to_vec(),
             answer: r.bytes(9000)?.to_vec(),
@@ -110,6 +119,17 @@ impl Pending {
             finished: r.uint()? == 1,
             last: r.uint()?,
             witness: r.bytes(32)?.to_vec(),
+            delivery: if planned {
+                r.text(16)?.to_owned()
+            } else {
+                String::new()
+            },
+            verification: if planned {
+                r.text(16)?.to_owned()
+            } else {
+                String::new()
+            },
+            reply_sent: planned && r.uint()? == 1,
         };
         r.finish()?;
         if value.store()?.as_slice() != data {

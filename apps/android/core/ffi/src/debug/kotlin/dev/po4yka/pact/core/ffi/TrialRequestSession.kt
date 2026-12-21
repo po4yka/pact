@@ -108,6 +108,8 @@ internal class TrialRequestSession(
 
     override suspend fun hasIdentity(): Boolean = call { it.hasIdentity() }
 
+    override suspend fun remoteStage(): String = call { it.remoteStage() }
+
     override suspend fun contacts(): ImmutableList<SavedContact> = call { it.savedContacts() }
 
     override suspend fun select(contact: SavedContact): ResumedContact? = call {

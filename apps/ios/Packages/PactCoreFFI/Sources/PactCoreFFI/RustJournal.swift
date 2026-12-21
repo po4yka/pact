@@ -353,6 +353,7 @@
                     records: records,
                     selected: selected?.checked(against: tasks),
                     pausedRelationship: pausedRelationship,
+                    remoteStage: try exchange.remoteStage(),
                     recoveryTasks: tasks,
                     revocation: event,
                     revocationPreview: preview

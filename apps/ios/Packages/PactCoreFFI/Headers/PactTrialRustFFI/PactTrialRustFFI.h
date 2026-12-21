@@ -642,6 +642,11 @@ RustBuffer uniffi_pact_trial_fn_method_trialexchange_recovery_tasks(uint64_t ptr
 RustBuffer uniffi_pact_trial_fn_method_trialexchange_remote_pair(uint64_t ptr, RustBuffer action, RustBuffer input, RustBuffer text, RustBuffer witness, uint64_t signer, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REMOTE_STAGE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REMOTE_STAGE
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_remote_stage(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_APPLY_REVOCATION
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_APPLY_REVOCATION
 void uniffi_pact_trial_fn_method_trialexchange_apply_revocation(uint64_t ptr, RustBuffer event, RustBuffer target, RustCallStatus *_Nonnull out_status
@@ -1501,6 +1506,12 @@ uint16_t uniffi_pact_trial_checksum_method_trialexchange_recovery_tasks(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REMOTE_PAIR
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REMOTE_PAIR
 uint16_t uniffi_pact_trial_checksum_method_trialexchange_remote_pair(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REMOTE_STAGE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REMOTE_STAGE
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_remote_stage(void
 
 );
 #endif

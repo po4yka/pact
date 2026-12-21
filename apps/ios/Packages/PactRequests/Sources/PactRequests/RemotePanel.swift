@@ -7,6 +7,10 @@
     import SwiftUI
 
     struct RemotePanel: View {
+        nonisolated static func codeTooLong(_ value: String) -> Bool {
+            value.utf8.count > 256
+        }
+
         let model: SavedInbox
         @Environment(\.dismiss) private var dismiss
         @State private var view: RemoteProgress?
@@ -14,45 +18,35 @@
         @State private var importAction: RemoteCommand = .open
         @State private var witness = Data()
         @State private var reviewed = Data()
-        @State private var channel = ""
-        @State private var code = ""
+        @State private var editing = false
         @State private var document: TransferFile?
-        @State private var failed = false
-        @State private var cancelling = false
+        @State private var error: LocalizedStringResource?
+        @State private var closing = false
         @State private var reading = false
+        @AccessibilityFocusState private var focused: Bool
+
+        private var step: RemoteStep { editing ? .plan : RemoteStep(view?.stage ?? "") }
 
         var body: some View {
             NavigationStack {
                 List {
-                    if let view {
-                        Section {
-                            Text(Self.instruction(view.stage))
-                            if !view.peer.isEmpty {
-                                Text(verbatim: view.peer).font(.callout.monospaced())
-                            }
-                            if !view.method.isEmpty { Text(verbatim: view.method) }
-                            if view.expires.timeIntervalSince1970 > 0 {
-                                LabeledContent {
-                                    Text(view.expires, format: .dateTime)
-                                } label: {
-                                    Text(requestsText("Valid until"))
-                                }
-                            }
-                        }
-                        RemoteGuides()
-                        actions(view)
-                    } else if failed {
-                        Button(requestsText("Cancel invitation"), role: .destructive) {
-                            cancelling = true
-                        }
-                    }
+                    if let view { content(view) }
                     if model.busy || reading { ProgressView() }
                 }
-                .navigationTitle(Text(requestsText("Add a contact remotely")))
+                .id(step)
+                .navigationTitle(Text(step.title))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(requestsText("Continue later")) { dismiss() }
+                        Button {
+                            dismiss()
+                        } label: {
+                            Label {
+                                Text(requestsText("Continue later"))
+                            } icon: {
+                                Image(systemName: "xmark")
+                            }
+                        }
                     }
                 }
             }
@@ -70,225 +64,261 @@
                 Task {
                     let data = await Task.detached { try? TransferType.invite.read(url) }.value
                     reading = false
-                    guard let data else { failed = true; return }
+                    guard let data else {
+                        error = requestsText(
+                            "Check the file and step. Unlock again if necessary. Ask for the original attachment."
+                        ); return
+                    }
                     await run(importAction, data)
                 }
             }
             .confirmationDialog(
                 Text(
-                    requestsText(
-                        "Stop this exchange on this device? The old invitation cannot be used again here."
-                    )
+                    step == .saved
+                        ? requestsText(
+                            "You cannot send this confirmation again from Pact after closing. The saved contact stays on this device."
+                        )
+                        : requestsText(
+                            "Stop on this device? You cannot use this invitation here again. Files already shared cannot be recalled."
+                        )
                 ),
-                isPresented: $cancelling,
+                isPresented: $closing,
                 titleVisibility: .visible
             ) {
-                Button(requestsText("Cancel invitation"), role: .destructive) {
+                Button(
+                    step == .saved
+                        ? requestsText("Close exchange") : requestsText("Cancel invitation"),
+                    role: .destructive
+                ) {
                     Task { await run(.close) }
                 }
             }
             .alert(
                 Text(
-                    requestsText(
-                        "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
-                    )
+                    error
+                        ?? requestsText(
+                            "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
+                        )
                 ),
-                isPresented: $failed
+                isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })
             ) {}
         }
 
-        static func instruction(_ stage: String) -> LocalizedStringResource {
-            switch stage {
-            case "offer":
-                requestsText(
-                    "Send the invitation. Open the reply here. This device is not verified yet."
-                )
-            case "first":
-                requestsText(
-                    "Check 1 of 2 · Exchange the invitation and reply first. Then send your code in a separate verified chat and paste the other code here."
-                )
-            case "introduction":
-                requestsText(
-                    "Exchange the next files in the original chat. Open the other file here."
-                )
-            case "second":
-                requestsText(
-                    "Check 2 of 2 · Send your new code through the same independent channel. Paste the new code from the other person."
-                )
-            case "confirm":
-                requestsText("Review the device and the witness. Both devices must sign to finish.")
-            case "receipt":
-                requestsText(
-                    "Send your signed confirmation and open the signed confirmation from the other device. The contact is still pending."
-                )
-            case "saved":
-                requestsText(
-                    "Contact saved. Make sure the other person receives your confirmation too."
-                )
-            case "preview":
-                requestsText(
-                    "Both devices match your in-person contacts. Sign only if you know both people and they asked you to introduce them."
-                )
-            case "endorsed":
-                requestsText(
-                    "Send this signed introduction to both people. Each must select you as the witness."
-                )
-            case "expired": requestsText("This invitation expired. Start again.")
-            case "":
-                requestsText(
-                    "Send a 24-hour invitation in a private chat. The file includes your device name and public keys. Only send it to the intended person."
-                )
-            default:
-                requestsText(
-                    "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
-                )
+        @ViewBuilder private func content(_ state: RemoteProgress) -> some View {
+            let asking = step == .first && state.verification == "Witness"
+            Text(
+                asking
+                    ? requestsText(
+                        "Send this request to someone who checked both devices in person. Ask them to open it with “Introduce two people” and send the signed file to both of you."
+                    ) : step.instruction
+            )
+            .accessibilityFocused($focused)
+            .onAppear { focused = true }
+            switch step {
+            case .start, .expired: entry
+            case .plan:
+                RemotePlan(
+                    delivery: RemoteChat(rawValue: state.delivery),
+                    check: RemoteChat(rawValue: state.verification)
+                ) { files, checks in
+                    Task { await run(.plan, Data(checks.rawValue.utf8), files.rawValue) }
+                }
+            case .first, .second:
+                if asking {
+                    witnesses(state)
+                } else {
+                    let first = step == .first
+                    let channel = first ? state.verification : state.method
+                    RemoteCheck(
+                        first: first,
+                        own: state.code,
+                        chat: RemoteChat(rawValue: channel),
+                        peer: state.peer
+                    ) { bytes in
+                        Task { await run(first ? .compare : .sign, bytes, channel) }
+                    }
+                }
+            case .preview, .confirm: authorize(state)
+            case .offer, .reply, .introduction, .receipt, .saved, .endorsed: files(state)
+            case .unknown: EmptyView()
             }
+            if model.invitation != nil {
+                Button(requestsText("Discard received file")) { model.invitation = nil }
+            }
+            details(state)
         }
 
-        @ViewBuilder private func actions(_ state: RemoteProgress) -> some View {
-            let stage = state.stage
-            if stage.isEmpty || stage == "expired" {
+        @ViewBuilder private var entry: some View {
+            if model.invitation != nil {
+                received
+            } else {
                 Button(requestsText("Create invitation")) { Task { await run(.create) } }
-                Button(requestsText("Introduce two people")) { pick(.preview) }
+                    .buttonStyle(.borderedProminent)
+                Button(requestsText("Open a .pactinvite file")) { pick(.open) }
             }
-            filesAndCodes(state)
-            if stage == "first" {
-                Section {
-                    Text(
-                        requestsText(
-                            "Send this request to someone who checked both devices in person. Ask them to open it with “Introduce two people” and send the signed file to both of you."
-                        )
-                    )
-                    Button(requestsText("Ask a mutual contact")) {
-                        TransferFile(state.reference, type: .invite).share()
-                    }
-                    if model.invitation == nil { witnesses(nil) }
-                }
-            }
-            if stage == "confirm" {
-                Button(requestsText("Check and sign for contact checks only")) {
-                    Task { await run(.sign) }
-                }
-            }
-            if stage == "preview" {
+            RemoteGuides(files: true)
+            Section { Button(requestsText("Introduce two people")) { pick(.preview) } }
+        }
+
+        private var received: some View {
+            Button(requestsText("Review received file")) { pick(.open) }.buttonStyle(
+                .borderedProminent
+            )
+        }
+
+        @ViewBuilder private func authorize(_ state: RemoteProgress) -> some View {
+            Text(verbatim: state.peer).font(.callout.monospaced())
+            if step == .preview {
                 Button(requestsText("Sign this introduction")) {
                     Task { await run(.endorse, reviewed) }
                 }
-            }
-            if stage == "saved" {
-                Button(requestsText("Finish sharing")) { Task { await run(.close) } }
-            } else if !["", "expired", "preview", "endorsed"].contains(stage) {
-                Button(requestsText("Cancel invitation"), role: .destructive) { cancelling = true }
+                .buttonStyle(.borderedProminent)
+            } else {
+                LabeledContent {
+                    Text(verbatim: state.method)
+                } label: {
+                    Text(requestsText("Verification method"))
+                }
+                Text(requestsText("Remote · Contact checks only"))
+                Button(requestsText("Check and sign for contact checks only")) {
+                    Task { await run(.sign) }
+                }.buttonStyle(.borderedProminent)
             }
         }
 
-        @ViewBuilder private func filesAndCodes(_ state: RemoteProgress) -> some View {
-            let stage = state.stage
-            if !state.packet.isEmpty {
-                Section {
-                    Button(requestsText("Share current file")) {
-                        TransferFile(state.packet, type: .invite).share()
-                    }
-                    Button(requestsText("Save current file")) {
-                        document = TransferFile(state.packet, type: .invite)
-                    }
-                }
-            }
-            if ["", "expired", "offer", "introduction", "receipt"].contains(stage) {
-                Button(requestsText("Open a .pactinvite file")) { pick(.open) }
-            }
-            sharedFile(stage)
-            if !state.code.isEmpty {
-                if stage == "first" || stage == "second" {
-                    comparison(state)
-                } else {
-                    Button(requestsText("Send my code separately")) {
-                        SharePresenter.present(state.code)
-                    }
-                }
-            }
-        }
-
-        @ViewBuilder private func sharedFile(_ stage: String) -> some View {
-            if let input = model.invitation {
-                if ["", "expired", "offer", "introduction", "receipt"].contains(stage) {
-                    Button(requestsText("Open shared invitation")) {
-                        Task { await run(.open, input) }
-                    }
-                }
-                if stage == "first" {
-                    witnesses(input)
-                }
-                Button(requestsText("Introduce two people")) { Task { await run(.preview, input) } }
-                Button(requestsText("Discard file")) { model.invitation = nil }
-            }
-        }
-
-        @ViewBuilder private func witnesses(_ input: Data?) -> some View {
-            Menu {
-                ForEach(model.snapshot?.contacts.filter { $0.remote == nil } ?? []) { contact in
-                    Button {
-                        witness = contact.id
-                        if let input {
-                            Task { await run(.delegate, input) }
-                        } else {
-                            pick(.delegate)
-                        }
-                    } label: {
-                        Text(verbatim: contact.name + " · " + contact.fingerprint)
-                    }
-                }
-            } label: {
-                Text(requestsText("Select your witness and open their signed file"))
-            }
-        }
-
-        static func codeTooLong(_ value: String) -> Bool {
-            value.utf8.count > 256
-        }
-
-        private func comparison(_ state: RemoteProgress) -> some View {
-            Section {
-                Button(requestsText("Send my code separately")) {
-                    SharePresenter.present(state.code)
-                }
+        @ViewBuilder private func witnesses(_ state: RemoteProgress) -> some View {
+            let contacts = model.snapshot?.contacts.filter { state.witnesses.contains($0.id) } ?? []
+            if contacts.isEmpty {
                 Text(
-                    requestsText("I received this code in a separate chat that I verified earlier")
+                    requestsText(
+                        "No eligible contact. Both people must have paired with the same witness in person. Meet in person or continue later."
+                    )
                 )
-                if state.stage == "first" {
-                    ForEach(["Signal", "Telegram", "iMessage"], id: \.self) { name in
+            } else {
+                Button(requestsText("Ask a mutual contact")) {
+                    TransferFile(state.reference, type: .invite, filename: "Pact-Witness").share()
+                }.buttonStyle(.borderedProminent)
+                Section {
+                    ForEach(contacts) { contact in
                         Button {
-                            channel = name
+                            witness = contact.id; pick(.delegate)
                         } label: {
-                            HStack {
-                                Text(verbatim: name);
-                                if channel == name { Image(systemName: "checkmark") }
-                            }
-                        }.accessibilityAddTraits(channel == name ? .isSelected : [])
+                            Text(verbatim: contact.name + " · " + contact.fingerprint)
+                        }
                     }
+                } header: {
+                    Text(requestsText("Select your witness and open their signed file"))
                 }
-                codeInput
-                let first = state.stage == "first"
-                Button(
-                    first
-                        ? requestsText("Compare the full code")
-                        : requestsText("Check and sign for contact checks only")
-                ) {
-                    guard !Self.codeTooLong(code) else { return }
-                    let input = Data(code.utf8)
-                    Task { await run(first ? .compare : .sign, input) }
-                }
-                .disabled(code.isEmpty || Self.codeTooLong(code) || (first && channel.isEmpty))
             }
         }
 
-        private func pick(_ command: RemoteCommand) {
-            importAction = command
-            importing = true
+        @ViewBuilder private func files(_ state: RemoteProgress) -> some View {
+            let incoming = step.incoming != nil && model.invitation != nil
+            if incoming { received }
+            fileChannel(state)
+            let file = TransferFile(state.packet, type: .invite, filename: step.filename)
+            Button(step.send) { file.share() }.buttonStyle(.borderedProminent)
+            if step == .reply {
+                Button(requestsText("They opened my reply")) { Task { await run(.replySent) } }
+            }
+            if let label = step.incoming, !incoming { Button(label) { pick(.open) } }
+            Button(requestsText("Save this file")) { document = file }
+            RemoteGuides(chat: RemoteChat(rawValue: state.delivery), files: true)
         }
 
-        private func run(_ command: RemoteCommand, _ data: Data = Data()) async {
-            let method = command == .sign ? view?.method ?? "" : channel
+        @ViewBuilder private func fileChannel(_ state: RemoteProgress) -> some View {
+            if let chat = RemoteChat(rawValue: state.delivery) {
+                LabeledContent {
+                    chat.label
+                } label: {
+                    Text(requestsText("Private chat for files"))
+                }
+                if let guide = chat.fileGuide { Text(guide).font(.callout) }
+            }
+        }
+
+        @ViewBuilder private func recovery(_ state: RemoteProgress) -> some View {
+            if [.first, .second, .confirm].contains(step) && !state.packet.isEmpty {
+                DisclosureGroup {
+                    fileChannel(state)
+                    let file = TransferFile(state.packet, type: .invite, filename: step.filename)
+                    Button(step.send) { file.share() }
+                    Button(requestsText("Save this file")) { document = file }
+                } label: {
+                    Text(requestsText("Did they miss the previous step?"))
+                }
+            } else if [.introduction, .receipt].contains(step) && !state.code.isEmpty {
+                DisclosureGroup {
+                    LabeledContent {
+                        Text(verbatim: state.method)
+                    } label: {
+                        Text(requestsText("Previously verified chat for codes"))
+                    }
+                    Button(
+                        step == .introduction
+                            ? requestsText("Send my code 1") : requestsText("Send my code 2")
+                    ) { SharePresenter.present(state.code) }
+                } label: {
+                    Text(requestsText("Did they miss the previous step?"))
+                }
+            }
+        }
+
+        @ViewBuilder private func details(_ state: RemoteProgress) -> some View {
+            if [.offer, .reply, .first].contains(step) {
+                Button(requestsText("Change channels or method")) { editing = true }
+            }
+            recovery(state)
+            if !state.peer.isEmpty && ![.preview, .confirm, .second].contains(step) {
+                DisclosureGroup {
+                    Text(verbatim: state.peer).font(.callout.monospaced())
+                } label: {
+                    Text(requestsText("Device and fingerprint"))
+                }
+            }
+            if !state.method.isEmpty && [.receipt, .saved].contains(step) {
+                LabeledContent {
+                    Text(verbatim: state.method)
+                } label: {
+                    Text(requestsText("Verification method"))
+                }
+            }
+            if state.expires.timeIntervalSince1970 > 0 {
+                LabeledContent {
+                    Text(state.expires, format: .dateTime)
+                } label: {
+                    Text(
+                        step == .saved
+                            ? requestsText("Can send again until") : requestsText("Valid until")
+                    )
+                }
+            }
+            if step == .saved {
+                Button(requestsText("Close exchange")) { closing = true }
+            } else if ![.start, .expired, .preview, .endorsed].contains(step) {
+                Button(requestsText("Cancel invitation"), role: .destructive) { closing = true }
+            }
+        }
+
+    }
+
+    extension RemotePanel {
+        private func pick(_ command: RemoteCommand) {
+            if let data = model.invitation {
+                Task { await run(command, data) }
+            } else {
+                importAction = command
+                importing = true
+            }
+        }
+
+        private func run(_ command: RemoteCommand, _ data: Data = Data(), _ method: String = "")
+            async
+        {
+            if command == .open && !data.isEmpty && data == view?.packet {
+                error = requestsText("This is your file. Wait for the other file.")
+                return
+            }
             let action = PortableAction.remote(command, data, method, witness)
             let reason = String(
                 localized: command == .endorse
@@ -296,73 +326,18 @@
                     : requestsText("Check and sign for contact checks only")
             )
             guard case .remote(let next) = await model.portable(action, reason: reason) else {
-                failed = true
+                error = requestsText(
+                    "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
+                )
                 return
             }
-            if model.invitation == data { model.invitation = nil }
+            if [.open, .preview, .delegate].contains(command) && model.invitation == data {
+                model.invitation = nil
+            }
             reviewed = command == .preview ? data : Data()
-            code = ""
-            channel = ""
+            editing = false
             view = next
+            if command == .close { dismiss() }
         }
-    }
-
-    private extension RemotePanel {
-        @ViewBuilder var codeInput: some View {
-            TextField(text: $code, axis: .vertical) {
-                Text(requestsText("Code from the other person"))
-            }
-            .autocorrectionDisabled()
-            .textInputAutocapitalization(.never)
-            .lineLimit(1...4)
-            .sensitiveTextEntry()
-            .accessibilityIdentifier("remote.code")
-            if Self.codeTooLong(code) {
-                Text(
-                    requestsText(
-                        "This code is too long. Enter only the code from the other person."
-                    )
-                )
-                .accessibilityIdentifier("remote.code.error")
-            }
-        }
-    }
-
-    struct RemoteGuides: View {
-        @State private var expanded: Bool
-
-        init(expanded: Bool = false) {
-            self.expanded = expanded
-        }
-
-        var body: some View {
-            Section {
-                Text(
-                    requestsText(
-                        "Use a different chat that you verified before this exchange for both code checks. Pact cannot check which chat you use. If you only have one chat, return later or ask a mutual contact."
-                    )
-                )
-                DisclosureGroup(isExpanded: $expanded) {
-                    Text(
-                        requestsText(
-                            "Signal · Open the private chat. Tap the name and view the safety number. Stop if it changed. For delivery, tap + and attach the file."
-                        )
-                    )
-                    Text(
-                        requestsText(
-                            "Telegram · Open the profile → … → Start Secret Chat. Attach the file inside that chat. For code checks, use the original secret chat on the same device only if you already checked its encryption key. Do not use a cloud chat."
-                        )
-                    )
-                    Text(
-                        requestsText(
-                            "iMessage · On Apple devices, tap the name in Messages → Verify Contact. Use a previously verified conversation with Contact Key Verification. Stop if you see a warning."
-                        )
-                    )
-                } label: {
-                    Text(requestsText("How to choose a chat"))
-                }
-            }
-        }
-
     }
 #endif

@@ -152,7 +152,7 @@ internal class InboxContents(
         }
         val active = selected?.let { engine.select(it) }
         clear(mutableState.value.historyCount)
-        mutableBook.value = ContactBook(devices, active?.contact, hasIdentity)
+        mutableBook.value = ContactBook(devices, active?.contact, hasIdentity, engine.remoteStage())
         if (active != null) resume(active)
         else if (selected != null)
             mutableState.update { it.copy(message = InboxMessage.RotationPending) }

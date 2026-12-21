@@ -108,6 +108,7 @@ internal suspend fun Context.shareDocument(
     type: Document,
     bytes: ByteArray,
     io: CoroutineDispatcher = Dispatchers.IO,
+    inviteName: InviteName? = null,
     beforeShare: suspend () -> Unit = {},
 ) {
     require(type != Document.Archive && type != Document.Paper && bytes.size in 1..type.limit)
@@ -117,7 +118,8 @@ internal suspend fun Context.shareDocument(
             check(directory.isDirectory || directory.mkdirs())
             val cutoff = System.currentTimeMillis() - KEEP_MILLIS
             directory.listFiles()?.filter { it.lastModified() < cutoff }?.forEach { it.delete() }
-            val file = File(directory, "${UUID.randomUUID()}.${type.extension}")
+            val prefix = inviteName?.let { "Pact-${it.label}-" }.orEmpty()
+            val file = File(directory, "$prefix${UUID.randomUUID()}.${type.extension}")
             file.writeBytes(bytes)
             FileProvider.getUriForFile(this@shareDocument, "$packageName.transfer", file)
         }
