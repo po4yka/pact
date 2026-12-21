@@ -5,7 +5,7 @@ import SwiftUI
 import UIKit
 
 /// The send screen (docs/DESIGN.md §5.5): the carrier line, the candidate
-/// line and "Send as text". The first send of the process shows the full carrier
+/// line and "Send". The first send of the process shows the full carrier
 /// explanation before the share sheet. Pact never records the app that the
 /// user selects.
 struct SendScreen: View {
@@ -25,7 +25,6 @@ struct SendScreen: View {
     #endif
     @State private var explaining = false
     @State private var shareAfterExplanation = false
-    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         List {
@@ -77,7 +76,6 @@ struct SendScreen: View {
                 }
             }
         #endif
-        .safeAreaInset(edge: .bottom) { sendButton }
         .navigationTitle(Text(title))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $explaining, onDismiss: shareAfterDismissal) {
@@ -101,32 +99,25 @@ struct SendScreen: View {
 
     private var sendText: some View {
         Section {
-            Text(
-                requestsText(
-                    "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
+            VStack(alignment: .leading, spacing: 16) {
+                Text(
+                    requestsText(
+                        "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
+                    )
                 )
-            )
+                Button {
+                    send(.text)
+                } label: {
+                    Text(requestsText("Send as text"))
+                        .font(.title3.bold())
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .accessibilityIdentifier("send.action")
+            }
         }
-    }
-
-    /// The button is below the list and is not a row of it. The accessibility audit reports
-    /// partial Dynamic Type for a large button in a list row (see ``PairingPage``). The button
-    /// has the edges of the cards of the list.
-    private var sendButton: some View {
-        Button {
-            send(.text)
-        } label: {
-            Text(requestsText("Send as text"))
-                .font(.title3.bold())
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
-        .accessibilityIdentifier("send.action")
-        .padding(.horizontal, PairingPage<EmptyView>.margin(sizeClass))
-        .padding(.vertical, 8)
-        .background(Color(uiColor: .systemGroupedBackground))
     }
 
     private var title: LocalizedStringResource {

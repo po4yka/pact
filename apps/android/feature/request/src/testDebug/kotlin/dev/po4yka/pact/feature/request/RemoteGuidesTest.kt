@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,17 +36,29 @@ class RemoteGuidesTest {
 
     @Test
     fun overlongPasteCannotSubmitAnEarlierCode() {
+        val own = "pact-check1:" + List(16) { "12345678" }.joinToString(" ")
+        val peer = own.replace("12345678", "abcdef12")
         compose.setContent {
-            Themed { ComparisonCode("Signal", R.string.remote_check) { error("Unexpected check") } }
+            Themed {
+                Column { RemoteCheck(true, own, Chat.Signal, "") { error("Unexpected check") } }
+            }
         }
         val field = compose.onNode(hasSetTextAction())
         val check = compose.onNodeWithText("Сверить код целиком")
-        field.performTextReplacement("abcd")
+        val consent = compose.onNodeWithText("Я получил", substring = true)
+        field.performTextReplacement(peer)
+        consent.performClick()
         check.assertIsEnabled()
         field.performTextReplacement("1".repeat(COMPARISON_CODE_LIMIT + 1))
         check.assertIsNotEnabled()
         compose.onNodeWithText("Код слишком длинный", substring = true).assertIsDisplayed()
-        field.performTextReplacement("2".repeat(COMPARISON_CODE_LIMIT))
+        val limit = "2".repeat(COMPARISON_CODE_LIMIT)
+        field.performTextReplacement(limit)
+        assertEquals(R.string.remote_bad1, RemoteInput.read(limit, own, true).error)
+        check.assertIsNotEnabled()
+        field.performTextReplacement(peer)
+        check.assertIsNotEnabled()
+        consent.performClick()
         check.assertIsEnabled()
     }
 

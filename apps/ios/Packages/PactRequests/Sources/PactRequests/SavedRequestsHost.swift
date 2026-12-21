@@ -169,7 +169,12 @@ private struct DirectoryScreen: View {
             .sheet(isPresented: $circle) {
                 if model.snapshot != nil { CirclePanel(model: model) }
             }
-            .sheet(isPresented: $remote) {
+            .sheet(
+                isPresented: $remote,
+                onDismiss: {
+                    if model.snapshot != nil { Task { await model.update(.list) } }
+                }
+            ) {
                 if model.snapshot != nil { RemotePanel(model: model) }
             }
             .sheet(isPresented: $devices) {
@@ -204,11 +209,7 @@ private struct DirectoryScreen: View {
                 Task { await model.update(.pair) }
             }
             #if DEBUG
-                Button(
-                    model.invitation == nil
-                        ? requestsText("Add a contact remotely")
-                        : requestsText("Open shared invitation")
-                ) { remote = true }
+                remoteEntry(snapshot)
             #endif
         }
     }
@@ -361,6 +362,27 @@ private struct DirectoryScreen: View {
         }
     }
 }
+
+#if DEBUG
+    extension DirectoryScreen {
+        private func remoteEntry(_ snapshot: JournalSnapshot) -> some View {
+            Button {
+                remote = true
+            } label: {
+                if model.invitation != nil {
+                    Text(requestsText("Review received file"))
+                } else if !snapshot.remoteStage.isEmpty {
+                    VStack(alignment: .leading) {
+                        Text(requestsText("Continue exchange"))
+                        Text(RemoteStep(snapshot.remoteStage).title).font(.caption)
+                    }
+                } else {
+                    Text(requestsText("Add a contact remotely"))
+                }
+            }
+        }
+    }
+#endif
 
 extension JournalRecord.Status {
     func title(for intent: ApprovalIntent) -> LocalizedStringResource? {

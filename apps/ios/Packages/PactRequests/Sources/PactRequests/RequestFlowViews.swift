@@ -361,43 +361,16 @@ struct AnswerCommittedView: View {
     }
 
     var body: some View {
-        page
-            .navigationTitle(Text(requestsText("Answer signed")))
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationBarBackButtonHidden()
-    }
-
-    /// The identity, the status and the buttons in a scroll view. "Send the
-    /// answer" is first when the flow can send the answer, and "Done" is then
-    /// second. The page has the layout of ``DecisionFailureView`` and is not a
-    /// list: the buttons of a list row reported partial Dynamic Type, and the
-    /// status as a list row reported "Text clipped" in Russian in the
-    /// accessibility audit. The status has the leading and trailing edges of
-    /// an inset-grouped card.
-    private var page: some View {
         ScrollView {
             VStack(spacing: 24) {
                 RequesterIdentity(review: review)
                 StatusView(status)
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("flow.committed")
-                VStack(spacing: 12) {
-                    if let onSendAnswer {
-                        Button(action: onSendAnswer) {
-                            Text(requestsText("Send the answer"))
-                                .font(.title3.bold())
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-                        .accessibilityIdentifier("flow.committed.send")
-                        doneButton
-                            .buttonStyle(.bordered)
-                            .tint(Color(uiColor: .label))
-                    } else {
-                        doneButton
-                            .buttonStyle(.borderedProminent)
-                    }
+                if let onSendAnswer {
+                    sendActions(onSendAnswer)
+                } else {
+                    doneButton.buttonStyle(.borderedProminent)
                 }
             }
             .multilineTextAlignment(.center)
@@ -407,9 +380,27 @@ struct AnswerCommittedView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle(Text(requestsText("Answer signed")))
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden()
     }
 
-    /// The button that closes the flow.
+    private func sendActions(_ onSendAnswer: @escaping () -> Void) -> some View {
+        VStack(spacing: 12) {
+            Button(action: onSendAnswer) {
+                Text(requestsText("Send the answer"))
+                    .font(.title3.bold())
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .accessibilityIdentifier("flow.committed.send")
+            doneButton
+                .buttonStyle(.bordered)
+                .tint(Color(uiColor: .label))
+        }
+    }
+
     private var doneButton: some View {
         Button(action: onDone) {
             Text(requestsText("Done"))

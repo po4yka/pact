@@ -237,7 +237,9 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
     func testExpiryDismissesAnOpenConfirmationWithoutASignature() throws {
         let app = launch(review: "claim", extra: ["-PactUITestDeadline", "25"])
         try approveOpeningTheSheet(app)
-        XCTAssertTrue(app.buttons["flow.failure.done"].waitForExistence(timeout: 35))
+        let done = app.buttons["flow.failure.done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 35))
+        XCTAssertTrue(done.wait(for: \.isHittable, toEqual: true, timeout: Self.timeout))
         XCTAssertFalse(app.buttons["confirm.approve"].exists)
         XCTAssertFalse(app.buttons["review.decision.decline"].exists)
         XCTAssertTrue(app.staticTexts["The request expired"].exists)

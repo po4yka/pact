@@ -148,12 +148,17 @@ internal fun documentPicker(read: (Uri) -> Unit): () -> Unit {
 }
 
 @Composable
-internal fun savePicker(type: Document, cancel: () -> Unit = {}, write: (Uri) -> Unit): () -> Unit {
+internal fun savePicker(
+    type: Document,
+    cancel: () -> Unit = {},
+    filename: String = "Pact",
+    write: (Uri) -> Unit,
+): () -> Unit {
     val save =
         rememberLauncherForActivityResult(CreateDocument(type.mime)) { uri ->
             if (uri != null) write(uri) else cancel()
         }
-    return { save.launch("Pact.${type.extension}") }
+    return { save.launch("$filename.${type.extension}") }
 }
 
 @Composable
