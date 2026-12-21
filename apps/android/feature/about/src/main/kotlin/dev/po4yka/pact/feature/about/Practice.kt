@@ -211,7 +211,7 @@ internal fun ContactPractice(
 ) {
     var exercise by rememberSaveable(stateSaver = exerciseSaver) { mutableStateOf(newExercise()) }
     var chosen by rememberSaveable { mutableStateOf<Int?>(null) }
-    var marks by rememberSaveable { mutableStateOf(listOf<Int>()) }
+    var marks by rememberSaveable { mutableStateOf(emptyList<Int>()) }
     val accent = rememberEmphasis(chosen != null)
     Practice(
         R.string.contacts_title,

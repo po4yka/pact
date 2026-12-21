@@ -99,9 +99,10 @@ fun ResultScreen(
 }
 
 internal fun ResponseResult.verifiedAnswer(): ResultFact? {
-    val answer = decision ?: return null
+    val answer = decision
     if (
-        headline != null ||
+        answer == null ||
+            headline != null ||
             facts.any { it.status == FactStatus.Failed || it.status == FactStatus.NeedsAttention }
     )
         return null
