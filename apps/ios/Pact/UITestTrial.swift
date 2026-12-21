@@ -30,6 +30,7 @@
         case pairing
         /// No contact, and the camera is not allowed.
         case pairingNoCamera
+        case pairingUnsupported
 
         static let argument = "-PactUITestTrial"
 
@@ -44,7 +45,7 @@
         /// The holder of the scenario.
         func holder() -> TrialSessionHolder {
             let scenario = self
-            if self == .pairing || self == .pairingNoCamera {
+            if self == .pairing || self == .pairingNoCamera || self == .pairingUnsupported {
                 return pairingHolder(denied: self == .pairingNoCamera)
             }
             return TrialSessionHolder(
@@ -77,7 +78,9 @@
                 },
                 deviceSecure: { true },
                 scanner: PairingScanner { request in
-                    if let peer = current.peer {
+                    if self == .pairingUnsupported {
+                        PairingCamera(request: request)
+                    } else if let peer = current.peer {
                         UITestPairingScanner(request: request, peer: peer, denied: denied)
                     }
                 }
@@ -102,7 +105,8 @@
                     let capsule = try await peer.requestContactCheck()
                     UIPasteboard.general.string = CapsuleText.encode(capsule)
                     await model.refresh()
-                case .paired, .noPasscode, .noContact, .pairing, .pairingNoCamera:
+                case .paired, .noPasscode, .noContact, .pairing, .pairingNoCamera,
+                    .pairingUnsupported:
                     await model.refresh()
                 }
             } catch {

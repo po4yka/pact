@@ -73,6 +73,7 @@ struct ReviewContent: View {
     let onApprove: () -> Void
     let onDecline: () -> Void
 
+    @State private var place = ReadingPlace()
     @AccessibilityFocusState private var headerFocused: Bool
 
     private var question: LocalizedStringResource {
@@ -100,6 +101,7 @@ struct ReviewContent: View {
         List {
             Section {
                 StatusView(review.requesterTrust.presentation)
+                    .readingRow(.start, in: place)
                     .statusRow()
                     .accessibilityIdentifier("review.trust")
             } header: {
@@ -110,15 +112,18 @@ struct ReviewContent: View {
             Section {
                 Text(question)
                     .accessibilityIdentifier("review.question")
+                    .readingRow(.question, in: place)
             }
-            TermsSection(terms: review.terms)
+            TermsSection(terms: review.terms, place: place)
             beforeYouDecide
             Section {
                 DecisionBar(review: review, onApprove: onApprove, onDecline: onDecline)
+                    .readingRow(.decision, in: place)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
             }
         }
+        .modifier(place)
         .navigationTitle(Text(requestsText("Review request")))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
@@ -131,7 +136,9 @@ struct ReviewContent: View {
     private var beforeYouDecide: some View {
         Section {
             DeadlineText(expiresAt: review.expiresAt, freshness: review.freshness, now: now)
+                .readingRow(.deadline, in: place)
             Text(freshnessLine)
+                .readingRow(.freshness, in: place)
         } header: {
             Text(requestsText("Before you decide"))
                 .foregroundStyle(Color(uiColor: .label))
@@ -140,6 +147,7 @@ struct ReviewContent: View {
         if !review.keyDataCurrent {
             Section {
                 StatusView(keyDataNotCurrent)
+                    .readingRow(.keyStatus, in: place)
                     .statusRow()
             }
         }
@@ -147,8 +155,9 @@ struct ReviewContent: View {
             Section {
                 if approvePermitted {
                     transferability
+                        .readingRow(.transfer, in: place)
                 }
-                PromptCountLine(prompts: review.authorizationPrompts)
+                PromptCountLine(prompts: review.authorizationPrompts, place: place)
             }
         }
     }

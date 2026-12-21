@@ -17,29 +17,57 @@
         let request: PairingScanRequest
 
         @Environment(\.scenePhase) private var scenePhase
-        @State private var allowed = false
+        private enum StateOfCamera { case waiting, ready, unavailable }
+        @State private var camera = StateOfCamera.waiting
 
-        /// The slot of the pairing flow.
         static let scanner = PairingScanner { PairingCamera(request: $0) }
 
         var body: some View {
             Group {
-                if allowed, DataScannerViewController.isSupported {
-                    DataScannerView(onText: request.onText)
+                switch camera {
+                case .waiting:
+                    ProgressView()
+                case .ready:
+                    DataScannerView(onText: request.onText, failed: unavailable)
                         .ignoresSafeArea(edges: .horizontal)
-                } else {
-                    Color.black
+                        .accessibilityHidden(true)
+                case .unavailable:
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text("Code scanner unavailable")
+                                .font(.title2.bold())
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier("pairing.camera.unavailable")
+                            if DataScannerViewController.isSupported {
+                                Button("Try again") { Task { await check() } }
+                                    .buttonStyle(.borderedProminent)
+                            } else {
+                                Text("This device does not support scanning codes.")
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .accessibilityIdentifier("pairing.camera.unsupported")
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 36)
+                        .padding(.vertical)
+                    }
                 }
             }
-            .accessibilityHidden(true)
-            .task { await check() }
-            .onChange(of: scenePhase) { _, phase in
-                guard phase == .active else { return }
-                Task { await check() }
+            .task(id: scenePhase) {
+                if scenePhase == .active { await check() }
             }
         }
 
+        private func unavailable() {
+            camera = .unavailable
+            request.onScannerUnavailable?(true)
+        }
+
         private func check() async {
+            guard DataScannerViewController.isSupported else {
+                unavailable()
+                return
+            }
             let status = AVCaptureDevice.authorizationStatus(for: .video)
             let granted =
                 switch status {
@@ -47,8 +75,14 @@
                 case .notDetermined: await AVCaptureDevice.requestAccess(for: .video)
                 default: false
                 }
-            allowed = granted
+            guard !Task.isCancelled else { return }
             request.onCameraDenied(!granted)
+            guard !granted || DataScannerViewController.isAvailable else {
+                unavailable()
+                return
+            }
+            camera = granted ? .ready : .waiting
+            request.onScannerUnavailable?(false)
         }
     }
 
@@ -58,8 +92,10 @@
     private struct DataScannerView: UIViewControllerRepresentable {
         let onText: (String) -> Void
 
+        let failed: () -> Void
+
         func makeCoordinator() -> Coordinator {
-            Coordinator(onText: onText)
+            Coordinator(onText: onText, failed: failed)
         }
 
         func makeUIViewController(context: Context) -> DataScannerViewController {
@@ -78,22 +114,42 @@
 
         func updateUIViewController(_ scanner: DataScannerViewController, context: Context) {
             context.coordinator.onText = onText
-            guard !scanner.isScanning, DataScannerViewController.isAvailable else { return }
-            try? scanner.startScanning()
+            guard !scanner.isScanning else { return }
+            do {
+                try scanner.startScanning()
+            } catch {
+                context.coordinator.reportFailure()
+            }
         }
 
         static func dismantleUIViewController(
             _ scanner: DataScannerViewController,
             coordinator: Coordinator
         ) {
+            coordinator.failed = nil
+            scanner.delegate = nil
             scanner.stopScanning()
         }
 
         final class Coordinator: NSObject, DataScannerViewControllerDelegate {
             var onText: (String) -> Void
 
-            init(onText: @escaping (String) -> Void) {
+            var failed: (() -> Void)?
+
+            init(onText: @escaping (String) -> Void, failed: @escaping () -> Void) {
                 self.onText = onText
+                self.failed = failed
+            }
+
+            func reportFailure() {
+                Task { @MainActor [weak self] in self?.failed?() }
+            }
+
+            func dataScanner(
+                _ dataScanner: DataScannerViewController,
+                becameUnavailableWithError error: DataScannerViewController.ScanningUnavailable
+            ) {
+                reportFailure()
             }
 
             func dataScanner(
