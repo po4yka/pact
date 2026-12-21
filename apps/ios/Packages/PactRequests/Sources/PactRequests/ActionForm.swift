@@ -1,21 +1,36 @@
 // SPDX-License-Identifier: MPL-2.0
 
 #if DEBUG
+    import Observation
     import PactCoreFFI
     import PactDesign
     import SwiftUI
 
+    /// The state of one action form. The presenting view owns it, for the reason in
+    /// ``PaymentEditor``.
+    @Observable
+    final class ActionEditor: Identifiable {
+        var action = FamilyAction()
+        var mode = ApprovalIntent.actionApproval
+        var selected: SavedContact?
+        var reviewed: ApprovalTerms?
+        var checking = false
+        var signing = false
+        var invalid = false
+
+        func clear() {
+            action = FamilyAction()
+            selected = nil
+            reviewed = nil
+            checking = false
+        }
+    }
+
     struct ActionForm: View {
+        @Bindable var editor: ActionEditor
         let model: InboxModel
         let directory: SavedInbox
-        @State private var action = FamilyAction()
-        @State private var mode = ApprovalIntent.actionApproval
-        @State private var selected: SavedContact?
-        @State private var reviewed: ApprovalTerms?
-        @State private var checking = false
-        @State private var signing = false
-        @State private var invalid = false
-        @Environment(\.dismiss) private var dismiss
+        let close: () -> Void
         @Environment(\.scenePhase) private var phase
 
         var body: some View {
@@ -28,7 +43,7 @@
                         } header: {
                             Text(requestsText("Ask for approval from"))
                         }
-                        if let reviewed {
+                        if let reviewed = editor.reviewed {
                             TermsSection(terms: reviewed)
                             confirm(reviewed)
                         } else {
@@ -36,48 +51,47 @@
                         }
                     }
                 }
-                .disabled(signing || checking)
+                .disabled(editor.signing || editor.checking)
                 .navigationTitle(Text(requestsText("Propose an action")))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(requestsText("Cancel")) { dismiss() }.disabled(signing)
+                        Button(requestsText("Cancel")) { close() }.disabled(editor.signing)
                     }
                 }
             }
             .privacyCover()
-            .interactiveDismissDisabled(signing)
-            .onChange(of: phase) { _, current in
+            .interactiveDismissDisabled(editor.signing)
+            .onChange(of: phase, initial: true) { _, current in
                 guard current == .background else { return }
-                action = FamilyAction()
-                selected = nil
-                reviewed = nil
-                checking = false
-                dismiss()
+                editor.clear()
+                close()
             }
-            .task(id: checking) {
-                guard checking, let input = draft else { return }
+            .task(id: editor.checking) {
+                guard editor.checking, let input = draft else { return }
                 let terms = await directory.previewAction(input, in: model)
                 guard !Task.isCancelled, directory.inbox === model else { return }
-                checking = false
+                editor.checking = false
                 guard input == draft else { return }
-                reviewed = terms
-                invalid = terms == nil
+                editor.reviewed = terms
+                editor.invalid = terms == nil
             }
         }
 
         private var draft: ActionDraft? {
-            switch mode {
-            case .actionApproval: .family(action)
-            case .deviceAdmission: selected.map { .device(.admission, relationshipID: $0.id) }
-            case .deviceRevocation: selected.map { .device(.revocation, relationshipID: $0.id) }
+            switch editor.mode {
+            case .actionApproval: .family(editor.action)
+            case .deviceAdmission:
+                editor.selected.map { .device(.admission, relationshipID: $0.id) }
+            case .deviceRevocation:
+                editor.selected.map { .device(.revocation, relationshipID: $0.id) }
             case .contactCheck, .claimConfirmation: nil
             }
         }
 
         @ViewBuilder private var fields: some View {
             Section {
-                Picker(selection: $mode) {
+                Picker(selection: $editor.mode) {
                     ForEach(
                         [ApprovalIntent.actionApproval, .deviceAdmission, .deviceRevocation],
                         id: \.self
@@ -88,23 +102,23 @@
                     Text(requestsText("Request type"))
                 }
                 .pickerStyle(.inline)
-                .onChange(of: mode) { _, _ in
-                    invalid = false
-                    selected = nil
+                .onChange(of: editor.mode) { _, _ in
+                    editor.invalid = false
+                    editor.selected = nil
                 }
             }
-            if mode == .actionApproval {
+            if editor.mode == .actionApproval {
                 family
             } else {
                 devices
             }
             Section {
-                if invalid {
+                if editor.invalid {
                     Text(requestsText("Check the name, place and UTC time. Try again."))
                 }
                 Button(requestsText("Review request")) {
-                    invalid = false
-                    checking = true
+                    editor.invalid = false
+                    editor.checking = true
                 }
                 .disabled(draft == nil)
             }
@@ -112,16 +126,16 @@
 
         private var family: some View {
             Section {
-                Picker(selection: $action.kind) {
+                Picker(selection: $editor.action.kind) {
                     Text(requestsText("Pick up a child")).tag(FamilyAction.Kind.collectChild)
                     Text(requestsText("Hand over keys")).tag(FamilyAction.Kind.handOverKeys)
                 } label: {
                     Text(requestsText("I want to"))
                 }
-                .onChange(of: action.kind) { _, _ in action.subject = "" }
-                field(action.kind.subjectLabel, text: $action.subject)
-                field(requestsText("Place"), text: $action.place)
-                field(requestsText("Date and time (UTC)"), text: $action.atUTC)
+                .onChange(of: editor.action.kind) { _, _ in editor.action.subject = "" }
+                field(editor.action.kind.subjectLabel, text: $editor.action.subject)
+                field(requestsText("Place"), text: $editor.action.place)
+                field(requestsText("Date and time (UTC)"), text: $editor.action.atUTC)
                     .keyboardType(.numbersAndPunctuation)
             } footer: {
                 Text(requestsText("Enter UTC time in this format, for example 2027-01-31 19:30."))
@@ -142,15 +156,15 @@
             Section {
                 ForEach(directory.snapshot?.contacts ?? []) { contact in
                     Button {
-                        selected = contact
+                        editor.selected = contact
                     } label: {
                         VStack(alignment: .leading) {
                             Text(verbatim: contact.name).font(.headline)
                             Text(verbatim: contact.fingerprint).font(.caption.monospaced())
-                            if selected == contact { Image(systemName: "checkmark") }
+                            if editor.selected == contact { Image(systemName: "checkmark") }
                         }
                     }
-                    .accessibilityAddTraits(selected == contact ? .isSelected : [])
+                    .accessibilityAddTraits(editor.selected == contact ? .isSelected : [])
                 }
             } header: {
                 Text(requestsText("Select the device in the proposal"))
@@ -161,15 +175,16 @@
             Section {
                 PromptCountLine(prompts: 2)
                 Button(requestsText("Sign the request")) {
-                    guard directory.inbox === model, reviewed == terms, phase == .active, !signing
+                    guard directory.inbox === model, editor.reviewed == terms, phase == .active,
+                        !editor.signing
                     else { return }
-                    signing = true
+                    editor.signing = true
                     Task {
                         await model.sendAction(terms, with: directory.session)
-                        dismiss()
+                        close()
                     }
                 }
-                Button(requestsText("Edit terms")) { reviewed = nil }
+                Button(requestsText("Edit terms")) { editor.reviewed = nil }
             }
         }
     }
