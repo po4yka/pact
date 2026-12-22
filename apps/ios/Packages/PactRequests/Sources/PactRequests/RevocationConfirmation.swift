@@ -42,3 +42,19 @@ struct RevocationConfirmation: ViewModifier {
             }
     }
 }
+
+/// The paste button for a signed revocation of a lost device.
+struct RevocationPaste: View {
+    let model: SavedInbox
+    @Binding var preview: RevocationPreview?
+
+    var body: some View {
+        PasteButton(payloadType: String.self) { values in
+            let text = values.first
+            Task { @MainActor in
+                preview = await model.previewRevocation(text.flatMap(RevocationText.decode))
+            }
+        }
+        .systemAccent()
+    }
+}

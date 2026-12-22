@@ -382,13 +382,7 @@ extension DirectoryScreen {
                 Text(requestsText("This is not a Pact revocation code."))
             }
             Text(requestsText("Paste a signed revocation for a lost device."))
-            PasteButton(payloadType: String.self) { values in
-                let text = values.first
-                Task { @MainActor in
-                    preview = await model.previewRevocation(text.flatMap(RevocationText.decode))
-                }
-            }
-            .systemAccent()
+            RevocationPaste(model: model, preview: $preview)
         } header: {
             Text(requestsText("Lost device"))
                 .foregroundStyle(Color(uiColor: .label))
