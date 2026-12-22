@@ -296,6 +296,9 @@ private class VaultOperations(
         }
         lock()
         report(category, pending.wasOpen)
+        if (category == PactErrorCategory.CANCELLED && pending.kind == VaultOperation.UNLOCK) {
+            state.value = state.value.copy(entry = VaultEntry.UNLOCK)
+        }
         if (
             haptics.value &&
                 pending.kind != VaultOperation.CHECK &&

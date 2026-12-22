@@ -43,11 +43,11 @@ class VaultMotionTest {
                 }
             }
         }
-        compose.onNodeWithText("Recipient key generation 2").assertDoesNotExist()
+        compose.onNodeWithText("Recipient key version 2").assertDoesNotExist()
         compose
             .onNodeWithText("Key for incoming requests")
             .performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithText("Recipient key generation 2").assertExists()
+        compose.onNodeWithText("Recipient key version 2").assertExists()
         compose.onNodeWithText("Stored data").assertDoesNotExist()
         return systemBack
     }
@@ -60,7 +60,7 @@ class VaultMotionTest {
         val systemBack = openIncomingRequests()
         compose.runOnUiThread { systemBack.onBackPressed() }
         compose.waitForIdle()
-        compose.onNodeWithText("Recipient key generation 2").assertDoesNotExist()
+        compose.onNodeWithText("Recipient key version 2").assertDoesNotExist()
         compose.onNodeWithText("Stored data").assertExists()
     }
 
@@ -76,7 +76,7 @@ class VaultMotionTest {
             compose.onNodeWithText("Stored data").assertExists()
             compose.runOnUiThread { systemBack.dispatchOnBackCancelled() }
             compose.waitForIdle()
-            compose.onNodeWithText("Recipient key generation 2").assertExists()
+            compose.onNodeWithText("Recipient key version 2").assertExists()
             compose.onNodeWithText("Stored data").assertDoesNotExist()
         }
     }
@@ -90,7 +90,7 @@ class VaultMotionTest {
             systemBack.onBackPressed()
         }
         compose.waitForIdle()
-        compose.onNodeWithText("Recipient key generation 2").assertDoesNotExist()
+        compose.onNodeWithText("Recipient key version 2").assertDoesNotExist()
         compose.onNodeWithText("Stored data").assertExists()
     }
 
