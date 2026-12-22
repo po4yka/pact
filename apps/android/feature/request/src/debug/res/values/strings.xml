@@ -140,7 +140,7 @@ Second %3$s · %4$s</string>
     <string name="rotation_title">Change receive key</string>
     <string name="rotation_start">Create a key offer</string>
     <string name="rotation_open">Open a key change file</string>
-    <string name="rotation_start_note">Sign the key offer for this contact? A change for all contacts uses the same new generation. Send the proof to finish. Check that any earlier proof arrived before you start again.</string>
+    <string name="rotation_start_note">Sign the key offer for this contact? A change for all contacts uses the same new key version. Send the proof to finish. Check that any earlier proof arrived before you start again.</string>
     <string name="rotation_open_note">Check the device fingerprint first. Accepting an offer cancels open requests and stops delivery of saved replies. You may need to sign the next step.</string>
     <string name="rotation_idle">Create an offer or open the offer from this contact. Exchange files only with the device below.</string>
     <string name="rotation_offer">Send the offer to this contact. Then open the challenge they return. If the previous proof was lost, reopen their previous challenge to send the proof again.</string>
@@ -277,7 +277,7 @@ Second %3$s · %4$s</string>
     <string name="policy_confirm">Save this signed update? A new change ends affected requests and can restrict or permanently block the second phone.</string>
     <string name="policy_sign">Sign this change? It ends affected requests. Send the signed file to the second phone and each contact that knows both phones.</string>
     <string name="policy_remove">This cannot be undone. It ends affected requests. Sign only if this is the phone to revoke. Send the file to each contact that knows both phones.</string>
-    <string name="generation_status">Device receive key generation %1$s · Pending contacts: %2$s</string>
+    <string name="generation_status">Device receive key version %1$s · Pending contacts: %2$s</string>
     <string name="generation_overlap">The previous key may receive unexpired messages for up to 24 hours. A restart or another key change can end this period earlier.</string>
     <string name="generation_steps">For each waiting contact, select the device, send the offer, open the challenge and return the proof. Keep the proof until the contact confirms receipt.</string>
     <string name="generation_start">Change the key for all contacts</string>
@@ -322,4 +322,12 @@ Second %3$s · %4$s</string>
     <string name="pending_trust">Requests are paused. Check trust history in Contacts.</string>
     <string name="pending_open">Open in Requests</string>
     <string name="remote_limit">Contact checks only until you meet in person.</string>
+    <string name="confirm_create_proof">Create proof</string>
+    <string name="confirm_share_revocation">Share revocation</string>
+    <string name="confirm_check_revocation">Check revocation</string>
+    <string name="confirm_check_packet">Check packet</string>
+    <string name="confirm_sign_link">Sign link</string>
+    <string name="confirm_check_file">Check file</string>
+    <string name="confirm_accept_file">Accept file</string>
+    <string name="pact_working">Pact is working. Keep the app open.</string>
 </resources>

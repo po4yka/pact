@@ -22,6 +22,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -109,7 +112,10 @@ internal fun ScanPacket(
         )
         val current = progress
         if (current != null && current.total > 0)
-            Text(stringResource(R.string.qr_progress, current.read, current.total))
+            Text(
+                stringResource(R.string.qr_progress, current.read, current.total),
+                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
         Text(stringResource(if (rejected) R.string.qr_ignored else R.string.qr_keep))
     }
 }

@@ -15,6 +15,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -28,7 +30,13 @@ fun PhoneLossGuide(
 ) {
     var expanded by remember { mutableStateOf(false) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton({ expanded = !expanded }) {
+        TextButton(
+            { expanded = !expanded },
+            Modifier.semantics {
+                if (expanded) collapse { true.also { expanded = false } }
+                else expand { true.also { expanded = true } }
+            },
+        ) {
             Text(stringResource(R.string.loss_title))
         }
         if (expanded) {

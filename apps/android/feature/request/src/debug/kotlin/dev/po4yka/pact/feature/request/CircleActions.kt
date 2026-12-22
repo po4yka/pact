@@ -144,6 +144,7 @@ private fun ExchangeUpdates(
         Identity(peer)
         OpenDeviceDocument(
             R.string.circle_open,
+            R.string.confirm_check_file,
             stringResource(R.string.circle_inspect, isolated(peer.name) + "\n" + peer.fingerprint),
             operation,
             failure = R.string.circle_failed,

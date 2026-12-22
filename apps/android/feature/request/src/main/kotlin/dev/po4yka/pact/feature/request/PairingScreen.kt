@@ -80,6 +80,7 @@ data class PairingActions(
     val startAgain: () -> Unit,
     val openSettings: (() -> Unit)? = null,
     val close: (() -> Unit)? = null,
+    val keepPairing: () -> Unit = {},
 ) {
     companion object {
         /** The actions of [model]. */
@@ -100,6 +101,7 @@ data class PairingActions(
                 startAgain = model::startAgain,
                 openSettings = openSettings,
                 close = model::back,
+                keepPairing = model::keepPairing,
             )
     }
 }
@@ -123,6 +125,7 @@ fun PairingScreen(
     deviceName: DeviceNameDraft? = null,
 ) {
     if (state.step.inProgress) KeepScreenOn()
+    if (state.stopping) StopDialog(actions)
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,

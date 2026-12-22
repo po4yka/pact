@@ -2,13 +2,22 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 
@@ -43,7 +52,15 @@ internal class DirectoryOperation(private val model: InboxModel, private val boo
         if (busy)
             AlertDialog(
                 onDismissRequest = {},
-                text = { CircularProgressIndicator() },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        CircularProgressIndicator()
+                        Text(
+                            stringResource(R.string.pact_working),
+                            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                        )
+                    }
+                },
                 confirmButton = { ProtectWindow() },
             )
         TransferNotice(notice) { notice = null }
