@@ -11,14 +11,14 @@
     <string name="contact_same">Все строки совпадают</string>
     <string name="contact_explain">При встрече на каждом телефоне свой столбец. Сверяйте строки с одинаковым номером. Если хоть один знак отличается, остановитесь.</string>
     <string name="contact_equal">Все строки совпадают. При настоящей сверке также убедитесь, что перед вами нужный человек.</string>
-    <string name="contact_difference">В строке %1$d есть отличие. Остановите сверку.</string>
-    <string name="contact_row">Строка %1$d</string>
+    <string name="contact_difference">В строке %1$s есть отличие. Остановите сверку.</string>
+    <string name="contact_row">Строка %1$s</string>
     <string name="contact_retry">Новые коды</string>
     <string name="lesson_correct">Верно</string>
     <string name="lesson_review">Посмотрите пояснение</string>
     <string name="lesson_next">Следующий пример</string>
     <string name="lesson_reset">Пройти ещё раз</string>
-    <string name="lesson_count">Пример %1$d из %2$d</string>
+    <string name="lesson_count">Пример %1$s из %2$s</string>
     <string name="request_decline">Устройство подписало отказ. Обе подписи верны.</string>
     <string name="request_decline_why">Подписи подтверждают, кто подписал ответ. Устройство отклонило запрос.</string>
     <string name="request_expired">Ответ поступил после истечения срока.</string>
@@ -38,7 +38,7 @@
     <string name="contacts_title">Учебные коды</string>
     <string name="lesson_your_answer">Ваш ответ: %1$s</string>
     <string name="lesson_correct_answer">Правильный ответ: %1$s</string>
-    <string name="contact_marked">Отмечено строк: %1$d из %2$d</string>
+    <string name="contact_marked">Отмечено строк: %1$s из %2$s</string>
     <string name="contact_different">Коды различаются</string>
     <string name="contact_which">В какой строке отличие?</string>
     <string name="contact_back">К кодам</string>

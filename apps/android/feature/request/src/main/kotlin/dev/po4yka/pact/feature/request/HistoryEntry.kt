@@ -7,29 +7,29 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
-import java.text.DateFormat
 import java.util.Date
 
 @Composable
 internal fun HistoryEntry(record: RequestRecord) {
     val direction = if (record.incoming) R.string.history_from else R.string.history_to
-    val time = DateFormat.getDateTimeInstance().format(Date.from(record.created))
+    val time = dateTimeFormat().format(Date.from(record.created))
     ListItem(
         modifier = Modifier.sensitiveData(),
         supportingContent = {
             Text(
                 stringResource(
                     direction,
-                    record.deviceName,
+                    isolated(record.deviceName),
                     time,
                     record.deviceId,
                 ) +
                     record.remote
-                        ?.let { "\n" + stringResource(R.string.remote_status, it) }
+                        ?.let { "\n" + stringResource(R.string.remote_status, remoteMethod(it)) }
                         .orEmpty(),
                 Modifier.sensitiveData(),
             )

@@ -13,10 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.SavedContact
-import java.text.DateFormat
 import java.util.Date
 
 @Composable
@@ -62,7 +62,7 @@ internal fun ContactChoice(
 internal fun DeviceTrust(device: SavedContact) {
     Column {
         device.localAlias?.let {
-            Text(stringResource(R.string.alias_label, it), Modifier.sensitiveData())
+            Text(stringResource(R.string.alias_label, isolated(it)), Modifier.sensitiveData())
         }
         Text(device.name, Modifier.sensitiveData())
         device.introduced?.let { introduced ->
@@ -79,10 +79,10 @@ internal fun DeviceTrust(device: SavedContact) {
         if (status != null) Text(stringResource(status), Modifier.sensitiveData())
         device.remote?.let {
             Text(
-                stringResource(R.string.remote_status, it) +
+                stringResource(R.string.remote_status, remoteMethod(it)) +
                     device.verifiedAt
                         ?.let { instant ->
-                            "\n" + DateFormat.getDateTimeInstance().format(Date.from(instant))
+                            "\n" + dateTimeFormat().format(Date.from(instant))
                         }
                         .orEmpty(),
                 Modifier.sensitiveData(),

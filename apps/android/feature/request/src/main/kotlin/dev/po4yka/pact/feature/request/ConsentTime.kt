@@ -6,6 +6,7 @@ import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalContext
+import dev.po4yka.pact.core.designsystem.textLocale
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -37,7 +38,7 @@ internal object ConsentTime {
 @ReadOnlyComposable
 internal fun localTimeText(atUtc: String): String? {
     val at = ConsentTime.local(atUtc, LocalReviewClock.current.zone) ?: return null
-    val locale = currentLocale()
+    val locale = textLocale()
     val hours = if (DateFormat.is24HourFormat(LocalContext.current)) "Hm" else "hma"
     val pattern = DateFormat.getBestDateTimePattern(locale, "EEEEdMMMMyyyy$hours")
     return DateTimeFormatter.ofPattern("$pattern zzz", locale).format(at)

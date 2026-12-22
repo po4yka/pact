@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.ffi.SavedContact
 import java.util.Base64
 import kotlinx.collections.immutable.ImmutableList
@@ -16,7 +17,16 @@ internal class ContactBook(
 )
 
 internal val SavedContact.label: String
-    get() = "$name · $deviceId"
+    get() = "${isolated(name)} · $deviceId"
+
+/**
+ * The displayed form of a remote verification method. For a witness, the Rust core gives `name ·
+ * fingerprint` as one text. The name then gets an isolate.
+ */
+internal fun remoteMethod(method: String): String {
+    val name = method.substringBeforeLast(" · ", "")
+    return isolated(name) + method.substring(name.length)
+}
 
 internal object RevocationText {
     private const val PREFIX = "pact-revoke1:"

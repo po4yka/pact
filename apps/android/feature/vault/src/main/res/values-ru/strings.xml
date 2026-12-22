@@ -17,7 +17,7 @@
     <string name="welcome_play">Продолжить</string>
     <string name="welcome_practice">Сравнить коды</string>
     <string name="welcome_replies">Разобрать ответ</string>
-    <string name="welcome_step">Пример · %1$d из %2$d</string>
+    <string name="welcome_step">Пример · %1$s из %2$s</string>
     <string name="welcome_call_title">Знакомый голос.</string>
     <string name="welcome_call_focus">Можно верить?</string>
     <string name="welcome_call_text">Анне звонят и просят перевести деньги. Голос как у её друга Бориса. Анна кладёт трубку. Как проверить, что просьба от него?</string>
@@ -142,8 +142,8 @@
     <string name="journal_remove">Удалить содержимое пакетов</string>
     <string name="journal_cancel">Отмена</string>
     <string name="journal_empty">В локальном журнале нет контактов.</string>
-    <string name="journal_contact">%1$d. %2$s · %3$s</string>
-    <string name="journal_item">%1$d. %2$s</string>
+    <string name="journal_contact">%1$s. %2$s · %3$s</string>
+    <string name="journal_item">%1$s. %2$s</string>
     <string name="journal_access">Текущий доступ — %1$s</string>
     <string name="journal_history">История доступа, начиная с первого события</string>
     <string name="journal_operations">Операции</string>

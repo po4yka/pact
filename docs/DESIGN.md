@@ -370,6 +370,7 @@ Languages:
 - A new language comes only as a complete translation of each text, reviewed against [§6](#6-writing) and the Claims rules of [INVARIANTS.md](INVARIANTS.md#claims). A partial translation is not permitted, because the text that Pact supplies on one screen MUST NOT mix two languages. A system component, for example a system authorization prompt or the share sheet, shows its own text in the language of the system.
 - The main applications include English and Russian. Use String Catalogs in each iOS bundle and resource files for both languages on Android. Translate labels, accessibility hints, and prompt reasons. Keep identifiers and the critical values from Rust unchanged.
 - A layout SHOULD use the leading and trailing edges, not left and right, so that a right-to-left language needs no layout change.
+- On a device in a right-to-left language without a translation, the layout mirrors and the text stays in English. The text gives its own direction, not the layout, so that the parts of a critical value and the punctuation of a sentence keep their order. Numbers and dates use the language of the text. A name with right-to-left letters is in a bidirectional isolate when other text is on the same line.
 
 Amounts ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)):
 

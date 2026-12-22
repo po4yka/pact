@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ArchiveOperations
 import dev.po4yka.pact.core.ffi.PortableArchive
@@ -314,7 +315,7 @@ private fun RecoveryDialog(
                         stringResource(
                             if (device.revoked) R.string.archive_revoked
                             else R.string.archive_unverified,
-                            device.deviceName,
+                            isolated(device.deviceName),
                             device.deviceId,
                         ),
                         Modifier.sensitiveData(),

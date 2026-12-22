@@ -28,10 +28,10 @@
     <string name="deadline_passed">Срок действия истёк.</string>
     <string name="deadline_soon">До окончания срока действия запроса меньше минуты.</string>
     <plurals name="deadline_minutes">
-        <item quantity="one">До окончания срока действия запроса %1$d минута.</item>
-        <item quantity="few">До окончания срока действия запроса %1$d минуты.</item>
-        <item quantity="many">До окончания срока действия запроса %1$d минут.</item>
-        <item quantity="other">До окончания срока действия запроса %1$d минуты.</item>
+        <item quantity="one">До окончания срока действия запроса %1$s минута.</item>
+        <item quantity="few">До окончания срока действия запроса %1$s минуты.</item>
+        <item quantity="many">До окончания срока действия запроса %1$s минут.</item>
+        <item quantity="other">До окончания срока действия запроса %1$s минуты.</item>
     </plurals>
     <string name="read_reply">Проверить входящий ответ</string>
     <string name="transferable">Инициатор запроса сможет показать ваше подтверждение другим людям.\n\nЕсли вы согласитесь, устройство подпишет ответ. Инициатор сохранит его и сможет показать другим людям. Они смогут проверить, что это устройство подписало ответ. Отозвать подпись через Pact нельзя. Pact не определяет юридическую силу подписанного ответа.</string>
@@ -85,10 +85,10 @@
     <string name="quorum_disclosure">При пересылке Читатель узнает о тестовой учётной записи и изменении её правил. При запуске заменятся прежний тестовый ключ и маршруты. Оставьте этот экран открытым.</string>
     <string name="start_quorum">Начать тест кворума</string>
     <string name="quorum_settings">Роль устройства — %1$s\nОбласть — %2$s\n%3$s</string>
-    <string name="share_roster">Скопируйте out всем трём участникам. Поместите по очереди их файлы в папку входящих. Прочитано %1$d из 3.</string>
+    <string name="share_roster">Скопируйте out всем трём участникам. Поместите по очереди их файлы в папку входящих. Прочитано %1$s из 3.</string>
     <string name="read_card">Прочитать следующую карточку</string>
     <string name="next_intro">Прочитать следующие данные знакомства</string>
-    <string name="quorum_compare">Сверка %1$d из 2. При личной встрече сверьте весь код на четырёх экранах. Проверьте все роли, область и круг. При любом отличии завершите тест.</string>
+    <string name="quorum_compare">Сверка %1$s из 2. При личной встрече сверьте весь код на четырёх экранах. Проверьте все роли, область и круг. При любом отличии завершите тест.</string>
     <string name="quorum_match">Все четыре кода и настройки совпадают</string>
     <string name="propose_vote">Проголосовать за отзыв тестового права</string>
     <string name="confirm_vote">Проверьте устройство и область. Нужны оба голоса. Для голосования нужны две авторизации. Если вы против, завершите тест.</string>
@@ -113,7 +113,7 @@
     <string name="quorum_quantum">Подписать тестовый голос с помощью ML-DSA-87</string>
     <string name="admission_setup">Добавить второе тестовое устройство</string>
     <string name="admission_terms">D1 может разрешить D2 проверять контакт с Кэрол в рамках теста. D2 не получит прав управления. Прежде чем D1 передаст контактные данные Кэрол устройству D2, нужно согласие Кэрол.</string>
-    <string name="admission_authorizations">Проверок хранилища для этого решения — %1$d. Pact проверит команду, подготовит файл и проверит выгрузку. Оба ключа подписи требуют отдельной авторизации.</string>
+    <string name="admission_authorizations">Проверок хранилища для этого решения — %1$s. Pact проверит команду, подготовит файл и проверит выгрузку. Оба ключа подписи требуют отдельной авторизации.</string>
     <string name="admission_sequence">D1 сначала сверяет оба отпечатка с Кэрол, затем с D2. D2 и Кэрол подтверждают свои ключи X-Wing напрямую. Завершите тест в течение пяти минут после запуска на каждом устройстве.</string>
     <string name="admission_broker">D1 · Текущее устройство</string>
     <string name="admission_device">D2 · Новое устройство</string>
@@ -157,7 +157,7 @@
     <string name="in_time">Ответ получен в течение пяти минут.</string>
     <string name="trusted_display">Доказательство доверенного экрана Android проверено.</string>
     <string name="no_proof">Доказательства доверенного экрана нет.</string>
-    <string name="authorization_progress">Авторизация %1$d из %2$d</string>
+    <string name="authorization_progress">Авторизация %1$s из %2$s</string>
     <string name="authorization_cancelled">Авторизация отменена. Тест завершён.</string>
     <string name="authorization_timeout">Время авторизации истекло. Перед повторной попыткой проверьте сохранённое состояние.</string>
     <string name="admission_interrupted">Авторизация прервана. Откройте хранилище, чтобы продолжить сохранённое добавление.</string>
@@ -166,5 +166,5 @@
     <string name="prepare_packet">Подготовка сохранённого пакета…</string>
     <string name="check_export">Проверка выгрузки перед локальной передачей…</string>
     <string name="highlight_hint">Коснитесь группы для подсветки при чтении. Это не подтверждает совпадение.</string>
-    <string name="fingerprint_group">Группа %1$d из %2$d, %3$s</string>
+    <string name="fingerprint_group">Группа %1$s из %2$s, %3$s</string>
 </resources>

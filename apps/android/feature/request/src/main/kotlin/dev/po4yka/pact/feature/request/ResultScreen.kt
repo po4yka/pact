@@ -88,7 +88,7 @@ fun ResultScreen(
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             if (remote != null)
-                item { SectionTitle(stringResource(R.string.remote_status, remote)) }
+                item { SectionTitle(stringResource(R.string.remote_status, remoteMethod(remote))) }
             if (headline != null) {
                 item { FactHeadline(headline) }
             }

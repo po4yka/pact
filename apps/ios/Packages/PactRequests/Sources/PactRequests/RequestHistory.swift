@@ -140,7 +140,7 @@ struct RemoteVerificationLabel: View {
     var body: some View {
         if let method {
             Text(requestsText("Remote · Contact checks only"))
-            Text(verbatim: method)
+            Text(verbatim: method.isolatedWitness)
             if let verifiedAt { Text(verifiedAt, format: .dateTime) }
         }
     }

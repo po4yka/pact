@@ -36,7 +36,6 @@ import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RemoteCommand
 import dev.po4yka.pact.core.ffi.RemotePairing
 import dev.po4yka.pact.core.ffi.RemoteProgress
-import java.text.DateFormat
 
 @Composable
 internal fun RemoteActions(
@@ -160,10 +159,10 @@ private fun RemoteDetails(state: RemoteProgress) {
         if (expanded) Text(state.peer)
     }
     if (state.stage in listOf("saved", "receipt"))
-        Text(stringResource(R.string.remote_method) + " · " + state.method)
+        Text(stringResource(R.string.remote_method) + " · " + remoteMethod(state.method))
     if (state.expires.time > 0) {
         val label = if (state.stage == "saved") R.string.remote_until else R.string.remote_expires
-        Text(stringResource(label) + " " + DateFormat.getDateTimeInstance().format(state.expires))
+        Text(stringResource(label) + " " + dateTimeFormat().format(state.expires))
     }
 }
 
@@ -184,7 +183,7 @@ private fun RemoteConfirmation(exchange: RemoteExchange, state: RemoteProgress) 
         }
         "confirm" -> {
             Text(state.peer)
-            Text(stringResource(R.string.remote_method) + " · " + state.method)
+            Text(stringResource(R.string.remote_method) + " · " + remoteMethod(state.method))
             Text(stringResource(R.string.remote_contact_check))
             RemotePrimary(R.string.remote_sign) { exchange.run(RemoteCommand.SIGN) }
         }

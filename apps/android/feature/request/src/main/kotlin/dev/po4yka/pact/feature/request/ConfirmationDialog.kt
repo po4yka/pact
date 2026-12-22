@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
@@ -35,6 +36,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.designsystem.textLocale
 import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.RequestTerms
@@ -111,7 +113,7 @@ private fun Modifier.termsScrollIndicator(scroll: ScrollState, color: Color): Mo
                 .coerceAtMost(size.height)
         val top = (size.height - length) * scroll.value / range
         val width = 3.dp.toPx()
-        val x = size.width - width / 2
+        val x = if (layoutDirection == LayoutDirection.Rtl) width / 2 else size.width - width / 2
         drawLine(
             color,
             Offset(x, top + width / 2),
@@ -155,7 +157,7 @@ private fun ConfirmationTerms(model: ReviewModel) {
                 stringResource(R.string.terms_amount),
                 terms.amount,
                 amount = true,
-                spokenValue = spokenAmount(terms.amount, terms.currencyCode, currentLocale()),
+                spokenValue = spokenAmount(terms.amount, terms.currencyCode, textLocale()),
             )
             DialogTerm(stringResource(R.string.terms_account), terms.account)
             DialogTerm(stringResource(R.string.terms_purpose), terms.purpose)

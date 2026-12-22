@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SplitDisc
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PairingCode
 import kotlin.coroutines.CoroutineContext
@@ -277,7 +278,7 @@ private fun ConfirmDialog(deviceName: String, actions: PairingActions) {
         title = { Text(stringResource(R.string.pairing_confirm_title)) },
         text = {
             Text(
-                stringResource(R.string.pairing_confirm_text, deviceName),
+                stringResource(R.string.pairing_confirm_text, isolated(deviceName)),
                 Modifier.sensitiveData(),
             )
         },

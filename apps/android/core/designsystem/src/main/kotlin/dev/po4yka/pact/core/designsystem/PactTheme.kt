@@ -14,6 +14,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.platform.LocalLayoutDirection
 
 /**
  * The theme of Pact (docs/PLATFORM-STACK.md §3.4, docs/DESIGN.md §9.3).
@@ -30,10 +31,13 @@ import androidx.compose.runtime.rememberUpdatedState
 public fun PactTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colorScheme = if (darkTheme) PactDarkColorScheme else PactLightColorScheme
     val statusColors = if (darkTheme) DarkStatusColors else LightStatusColors
+    val layoutDirection = LocalLayoutDirection.current
+    val typography = remember(layoutDirection) { pactTypography(layoutDirection) }
     CompositionLocalProvider(LocalStatusColors provides statusColors) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
             motionScheme = MotionScheme.standard(),
+            typography = typography,
             content = content,
         )
     }
