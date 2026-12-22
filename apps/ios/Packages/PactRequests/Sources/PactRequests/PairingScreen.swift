@@ -56,11 +56,12 @@ struct PairingFlowView: View {
                 .interactiveDismissDisabled()
         }
         .onChange(of: model.step) { titleFocused = true }
+        .keepsScreenOn(model.inProgress)
         .sheet(isPresented: confirming) {
             ConfirmationSheet(
                 title: requestsText("Add this contact?"),
                 message: requestsText(
-                    "You add the device \(deviceName) as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you."
+                    "You add the device “\(deviceName)” as a contact. You can send each other contact checks, payment questions and action proposals. Each answer needs a confirmation on the phone that answers. Add it only if you compared both codes with this person in front of you."
                 ),
                 action: requestsText("Add contact"),
                 destructive: false,

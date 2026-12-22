@@ -200,6 +200,7 @@ private fun PairingRoute(
         slots.qrMatrix,
         slots.scanner,
         modifier,
+        deviceName = model.deviceName,
     )
 }
 
@@ -215,7 +216,10 @@ private fun ResultRoute(
         model::back,
         modifier,
         haptics = haptics,
-        remote = model.book.collectAsState().value?.selected?.remote,
+        remote = current.contact?.remote,
+        contact = current.contact,
+        kind = current.request?.kind,
+        terms = current.request?.terms,
     )
 }
 
@@ -231,7 +235,11 @@ private fun ReviewRoute(
         remember(route.request) {
             ReviewModel(
                 route.request,
-                ReviewContact(route.request.requesterDevice, route.request.requesterTrust),
+                ReviewContact(
+                    route.request.requesterDevice,
+                    route.request.requesterTrust,
+                    model.book.value?.selected?.localAlias,
+                ),
             )
         }
     RequestScreen(

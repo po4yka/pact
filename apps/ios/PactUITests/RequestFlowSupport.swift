@@ -95,6 +95,17 @@ extension RequestFlowTesting {
         )
     }
 
+    /// The first pairing needs a name for this phone.
+    @MainActor
+    func typeDeviceName(_ app: XCUIApplication) {
+        let field = app.textFields["deviceName.field"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        scrollTo(field, in: app)
+        field.tap()
+        field.typeText("Anna\n")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 10))
+    }
+
     /// Scrolls up to twelve times down the page, then up to twelve times back,
     /// until `element` is on the screen. A large text size moves the buttons far
     /// below the visible area, and an audit can scroll the page.

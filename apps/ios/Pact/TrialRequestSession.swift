@@ -24,8 +24,9 @@
     }
 
     /// The session of the inbox on the trial path (ADR-038). It makes the
-    /// engine at the first use. Each failure of the core ends the engine;
-    /// the next call makes a new one, which has no contact.
+    /// engine at the first use. Each failure of the core ends the engine.
+    /// A saved session then reopens its journal, see ``replace(_:after:)``.
+    /// Else the next call makes a new engine, which has no contact.
     nonisolated final class TrialRequestSession: PaymentSession {
         /// The number of system prompts of a decision: one for each signature,
         /// like the Android application.
@@ -37,6 +38,7 @@
         let persistent: Bool
         let authorization = Mutex<JournalUnlock?>(nil)
         let engine = Mutex<(any TrialEngine)?>(nil)
+        private let recovery = Mutex<(failed: any TrialEngine, task: Task<Void, Never>)?>(nil)
 
         init(
             signer: any TrialDecisionSigner,
@@ -173,7 +175,7 @@
             case .success(let answer):
                 return answer
             case .failure(let failure):
-                drop(engine)
+                await replace(engine, after: failure)
                 if failure == .outcomeUnknown { throw .outcomeUnknown }
                 throw signerFailure ?? ApprovalError(failure)
             }
@@ -184,6 +186,7 @@
         func lock() {
             cancelUnlock()
             signer.retire()
+            recovery.withLock { $0 = nil }
             let current = engine.withLock { current in
                 defer { current = nil }
                 return current
@@ -203,16 +206,48 @@
             do {
                 return try await body(engine)
             } catch {
-                drop(engine)
+                await replace(engine, after: error)
                 throw RequestFailure(ApprovalError(error))
             }
         }
 
-        /// A failed exchange must be opened again before another request.
-        fileprivate func drop(_ failed: any TrialEngine) {
-            engine.withLock { current in
-                if current === failed { current = nil }
+        /// The core closed the exchange of `failed`. A saved session continues from its committed
+        /// journal under the same unlock. Calls that fail together share one reopening, because the
+        /// old and the new engine have the same journal. After an unknown outcome, the user must
+        /// unlock again.
+        func replace(_ failed: any TrialEngine, after failure: TrialFailure) async {
+            guard failure != .outcomeUnknown, let saved = failed as? any SavedTrialEngine else {
+                return drop(failed)
             }
+            let task = recovery.withLock { current in
+                if let current, current.failed === failed { return current.task }
+                let task = Task { await self.reopen(saved) }
+                current = (failed, task)
+                return task
+            }
+            await task.value
+        }
+
+        private func reopen(_ failed: any SavedTrialEngine) async {
+            guard engine.withLock({ $0 === failed }) else { return }
+            guard let next = try? await failed.reopened() else { return drop(failed) }
+            let installed = engine.withLock { current in
+                guard current === failed else { return false }
+                current = next
+                return true
+            }
+            if !installed { next.lock() }
+        }
+
+        /// Ends the session of `failed`, also when a parallel failure already reopened it.
+        fileprivate func drop(_ failed: any TrialEngine) {
+            let reopened = recovery.withLock { $0?.failed === failed }
+            let current = engine.withLock { current -> (any TrialEngine)? in
+                guard reopened || current === failed else { return nil }
+                defer { current = nil }
+                return current
+            }
+            current?.lock()
             failed.lock()
         }
     }

@@ -84,10 +84,10 @@ Second %3$s · %4$s</string>
     <string name="archive_restore">Restore archive</string>
     <string name="archive_warning">Anyone with the file and its recovery key can read saved contacts, history and feedback settings, even after you delete the originals. Store the key separately.</string>
     <string name="archive_key">Recovery key</string>
-    <string name="archive_store">File saved. Record these 64 digits without spaces and keep them separate from the file. This key disappears when you leave this screen.</string>
+    <string name="archive_store">File saved. Write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive.</string>
     <string name="archive_recorded">I saved the key</string>
     <string name="archive_fresh">Enter the key to restore read-only data on a new identity. Pair with each contact again. Device keys and permissions stay on the old phone.</string>
-    <string name="archive_digits">%1$s of 64 characters. Use 0–9 and a–f without spaces.</string>
+    <string name="archive_digits">%1$s of 64 characters. Use 0–9 and a–f. You can include spaces.</string>
     <string name="archive_records">Recovered data</string>
     <string name="archive_history">These historical records cannot verify a device or authorize a request. Pair again in person.</string>
     <string name="archive_empty">No recovered data on this phone.</string>
@@ -306,7 +306,7 @@ Second %3$s · %4$s</string>
     <string name="remote_expanded">Expanded</string>
     <string name="remote_reference">Choose a guide. This does not confirm that you verified a chat.</string>
     <string name="remote_length">Code too long. Enter up to 256 characters.</string>
-    <string name="archive_invalid_digit">Use only digits 0–9 and lowercase letters a–f. Remove spaces.</string>
+    <string name="archive_invalid_digit">Use only digits 0–9 and lowercase letters a–f.</string>
     <string name="archive_extra">The key is too long. Enter exactly 64 characters.</string>
     <string name="pending_title">Resume saved operations</string>
     <string name="pending_failure">Pact could not read the saved operations. Reopen your contacts and check again.</string>

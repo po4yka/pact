@@ -67,9 +67,47 @@ extension ApprovalIntent {
         }
     }
 
+    /// The core signs the time as UTC text with minute precision.
+    enum ActionTime {
+        private static var formatter: DateFormatter {
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.calendar = Calendar(identifier: .gregorian)
+            formatter.timeZone = .gmt
+            formatter.isLenient = false
+            formatter.dateFormat = "yyyy-MM-dd HH:mm"
+            return formatter
+        }
+
+        static func text(_ date: Date) -> String { formatter.string(from: date) }
+
+        static func date(_ text: String) -> Date? { formatter.date(from: text) }
+
+        static func apply(_ date: Date, to action: FamilyAction) -> FamilyAction {
+            var action = action
+            action.atUTC = text(date)
+            return action
+        }
+
+        static func nextHour(after date: Date) -> Date {
+            Date(timeIntervalSince1970: (date.timeIntervalSince1970 / 3600).rounded(.down) * 3600)
+                .addingTimeInterval(3600)
+        }
+
+        /// The day of the week and the time zone prevent a wrong day near midnight.
+        static func local(_ text: String, locale: Locale, timeZone: TimeZone) -> String? {
+            date(text)?.formatted(
+                Date.FormatStyle(locale: locale, timeZone: timeZone)
+                    .weekday(.wide).day().month(.wide).year().hour().minute().timeZone()
+            )
+        }
+    }
+
     struct ActionTermsRows: View {
         let terms: ApprovalTerms
         var place: ReadingPlace?
+        @Environment(\.locale) private var locale
+        @Environment(\.timeZone) private var timeZone
 
         var body: some View {
             switch terms {
@@ -85,12 +123,16 @@ extension ApprovalIntent {
                     .readingRow(.term(1), in: place)
                 TermsRow(requestsText("Place"), value: action.place)
                     .readingRow(.term(2), in: place)
+                if let local = ActionTime.local(action.atUTC, locale: locale, timeZone: timeZone) {
+                    TermsRow(requestsText("Date and time on this phone"), value: local)
+                        .readingRow(.term(3), in: place)
+                }
                 TermsRow(
                     requestsText("Date and time (UTC)"),
                     value: action.atUTC,
                     style: .tabularFigures
                 )
-                .readingRow(.term(3), in: place)
+                .readingRow(.term(4), in: place)
             case .device(_, let target):
                 Text(terms.intent.title).font(.headline)
                     .readingRow(.term(0), in: place)

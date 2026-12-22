@@ -256,6 +256,10 @@ private fun Actions(state: InboxState, actions: InboxActions, durable: Boolean, 
             Button(actions.sendContactCheck, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.inbox_action_request))
             }
+            Text(
+                stringResource(R.string.inbox_contact_check_note),
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
         if (!durable || state.incoming == null)
             OutlinedButton(paste, Modifier.fillMaxWidth()) {
@@ -286,6 +290,8 @@ private fun MessageText(message: InboxMessage, contactLabel: String, durable: Bo
         when (message) {
             InboxMessage.NotSendable -> stringResource(R.string.book_not_sendable)
             InboxMessage.RotationPending -> stringResource(R.string.book_rotation_pending)
+            InboxMessage.PairingInterrupted -> stringResource(R.string.pairing_interrupted)
+            InboxMessage.RecoveryKeyLost -> stringResource(R.string.book_key_lost)
             InboxMessage.Restored -> stringResource(R.string.archive_restored)
             InboxMessage.Locked -> stringResource(R.string.book_locked)
             InboxMessage.PromptCancelled -> stringResource(R.string.failure_cancelled)

@@ -38,6 +38,8 @@ enum class InboxMessage {
     Restored,
     NotSendable,
     RotationPending,
+    PairingInterrupted,
+    RecoveryKeyLost,
 }
 
 /**
@@ -86,8 +88,12 @@ sealed interface RequestRoute {
     /** The review of [request] and its decision [flow]. */
     class Review(val request: PreparedRequest, val flow: DecisionFlow) : RequestRoute
 
-    /** The result of an answer. */
-    class Result(val result: ResponseResult) : RequestRoute
+    /** The result of an answer. [contact] and [request] tell which request it is for. */
+    class Result(
+        val result: ResponseResult,
+        val contact: SavedContact? = null,
+        val request: RequestRecord? = null,
+    ) : RequestRoute
 
     /** The send screen of a capsule of [kind]. */
     data class Send(val kind: SendKind, val contact: SavedContact? = null) : RequestRoute

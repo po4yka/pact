@@ -24,6 +24,7 @@ import org.junit.runner.RunWith
 
 private const val SET_LOCK = "Set a screen lock"
 private const val NO_CONTACT = "Pair with a contact in person to send and receive requests."
+private const val RECORDED = "Screen recording is on"
 private const val PRACTICE = "Practice only. This exercise sends no requests."
 
 /** What the Requests destination of `MainActivity` shows (ADR-038, debug and trial builds). */
@@ -118,7 +119,11 @@ class RequestsAreaTest {
         recording = true
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             openRequests()
-            compose.onNodeWithText(PRACTICE).assertIsDisplayed()
+            compose.onNodeWithText(RECORDED).assertIsDisplayed()
+            compose.onNodeWithText(PRACTICE).assertDoesNotExist()
+            compose.onAllNodesWithText("Contacts").onFirst().performClick()
+            compose.onNodeWithText(RECORDED).assertIsDisplayed()
+            openRequests()
             scenario.moveToState(Lifecycle.State.CREATED)
             recording = false
             scenario.moveToState(Lifecycle.State.RESUMED)

@@ -39,6 +39,7 @@
                         }
                     }
                 }
+                if let failure = model.failure { Text(failure) }
                 if model.busy { ProgressView() }
             }
             .disabled(model.busy)
