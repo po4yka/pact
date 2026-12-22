@@ -138,6 +138,7 @@ struct ReviewContent: View {
             DeadlineText(expiresAt: review.expiresAt, freshness: review.freshness, now: now)
                 .readingRow(.deadline, in: place)
             Text(freshnessLine)
+                .accessibilityIdentifier("review.freshness")
                 .readingRow(.freshness, in: place)
         } header: {
             Text(requestsText("Before you decide"))

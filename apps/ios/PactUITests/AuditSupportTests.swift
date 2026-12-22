@@ -95,6 +95,9 @@ nonisolated final class AuditSupportTests: XCTestCase {
         let found = try probeIssues(app)
         XCTAssertEqual(found["probe.inBand"], AuditExclusion.belowBar.rawValue)
         XCTAssertEqual(found["probe.belowBand"], "none")
+        let clear = try Self.labelsInClearView(app)
+        XCTAssertFalse(clear.contains("Pale text in the band"))
+        XCTAssertTrue(clear.contains("Pale text below the band"))
     }
 
     /// The full helper, not only its exclusion rule, fails on the pale
