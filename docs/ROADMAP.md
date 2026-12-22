@@ -68,7 +68,7 @@ The [21 December report](research/2026-12-21-simulator-checks.md#defects) record
 | --- | --- | --- |
 | S1, S2 | [Android pairing](https://github.com/po4yka/pact/pull/210) starts a fresh exchange after unlock and centers the camera preview. | Reject a comparison. Cancel the next unlock, then try again. Check the preview in both orientations. |
 | S3, S4 | [iOS pairing](https://github.com/po4yka/pact/pull/210) explains scanner failure and scrolls to the final action in the large text test. | Check denied camera access separately from an unavailable scanner. Complete both comparisons at maximum text size. |
-| S5 | [Payment and proposal drafts](https://github.com/po4yka/pact/pull/209) survive a display change. [Remote checks](https://github.com/po4yka/pact/pull/213) also keep input within the current step. | Open Duo during entry. Check that a change of display and a lock have different effects. |
+| S5 | [Payment and proposal drafts](https://github.com/po4yka/pact/pull/209) survive a display change. [Remote checks](https://github.com/po4yka/pact/pull/213) and the [archive key](https://github.com/po4yka/pact/pull/223) also stay within the current step. | Open Duo during entry. Check that a change of display and a lock have different effects. |
 | S6, S7, S8 | [Reading position and pairing](https://github.com/po4yka/pact/pull/210) and [fold layout](https://github.com/po4yka/pact/pull/218) address the fold, scroll position and first action. | Check the QR margin, current row and first pairing action. Repeat on the outer display in Russian. |
 
 The [archive key](../apps/ios/Packages/PactRequests/Sources/PactRequests/ArchivePanel.swift) stays in the sheet. Do not assume that it survives a change of display. Test this separately from payment drafts.
