@@ -270,7 +270,7 @@ The application target enables Enhanced Security and signs with `Pact/Pact.entit
 - The [app root](../apps/ios/Pact/RootView.swift) owns tab selection and the return destination of a guided exercise. In local mode, the practice tabs are **Examples** and **Codes**. In the trial, they are **Requests** and **Contacts**.
 - [About](../apps/ios/Packages/PactAbout/Sources/PactAbout/AboutFlow.swift) uses a router. The [request host](../apps/ios/Packages/PactRequests/Sources/PactRequests/RequestsHost.swift) derives its path from the model. The route holds no packet or request terms.
 - [Vault](../apps/ios/Packages/PactVault/Sources/PactVault/VaultOverview.swift) and About can use `NavigationSplitView` for the list and details. The [pairing view](../apps/ios/Packages/PactRequests/Sources/PactRequests/PairingScreen.swift) checks the available space on both sides of a display division on iOS 27.1 or later.
-- The presenting view owns payment and proposal drafts and the input for a remote check. Rebuilding a sheet on a display change must not discard that input. The archive key remains local to its sheet.
+- The presenting view owns payment and proposal drafts and the input for a remote check. Rebuilding a sheet on a display change must not discard that input. The presenting view also holds the archive key, for the [life of its step](adr/0043-trial-data-recovery.md#export) only.
 - **A route MUST contain only opaque identifiers**, as on Android ([§3.5](#35-navigation)). Pact does not store a path in `@SceneStorage`. After a relaunch, the application starts at the lock screen or at the root screen.
 
 ### 4.6. Dependency injection
