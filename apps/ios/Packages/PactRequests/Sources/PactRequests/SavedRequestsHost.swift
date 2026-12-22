@@ -130,6 +130,7 @@ private struct DirectoryScreen: View {
                 unlockButton
             }
         }
+        .tint(Color(uiColor: .label))
         .navigationTitle(
             Text(showRequests == nil ? requestsText("Requests") : requestsText("Contacts"))
         )
@@ -263,6 +264,7 @@ private struct DirectoryScreen: View {
                 Button(requestsText("Notifications")) { notifications = true }
             } header: {
                 Text(requestsText("Devices and settings"))
+                    .foregroundStyle(Color(uiColor: .label))
             }
         }
     #endif
@@ -330,7 +332,6 @@ private struct DirectoryScreen: View {
                 .font(.headline)
             }
         }
-        .tint(highlighted == contact.id ? Color(uiColor: .label) : nil)
         .accessibilityIdentifier("directory.openContact")
     }
 
@@ -382,8 +383,10 @@ extension DirectoryScreen {
                     preview = await model.previewRevocation(text.flatMap(RevocationText.decode))
                 }
             }
+            .tint(Color(uiColor: .systemBlue))
         } header: {
             Text(requestsText("Lost device"))
+                .foregroundStyle(Color(uiColor: .label))
         }
     }
 }

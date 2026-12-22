@@ -69,14 +69,59 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(entry.label.contains("Test iPhone"), entry.label)
         XCTAssertTrue(entry.isHittable, "The list scrolls to the new contact")
         capture(app, name: "new-contact-\(configuration.name)")
-        Self.waitUntilDrawn(app.windows.firstMatch)
-        try auditInClearView(app, for: [.hitRegion, .sufficientElementDescription])
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.upperRows) }
 
         app.tabBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons.element(boundBy: 1).tap()
         XCTAssertTrue(entry.waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(entry.label.contains(mark), entry.label)
+
+        let revocation =
+            configuration.russian
+            ? "Создать код отзыва этого устройства" : "Create a revocation for this device"
+        scrollTo(app.buttons[revocation].firstMatch, in: app)
+        app.swipeUp()
+        capture(app, name: "directory-end-\(configuration.name)")
+        try auditInPlace(app, for: .contrast)
+        if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.lowerRows) }
         app.terminate()
+    }
+
+    /// The rows in clear view after the pairing, and the rows in clear view at the end of the list.
+    private static let upperRows = [
+        "History", "Pair with a contact", "Add a contact remotely", "Open requests",
+    ]
+    private static let lowerRows = [
+        "Open a Pact file", "Receive via Bluetooth", "Devices and settings", "Trust circle",
+        "Link devices", "Encrypted archive", "Notifications", "Lost device",
+        "Create a revocation for this device",
+    ]
+
+    /// Audits the page without a scroll. The page is longer than two screens, so a scroll of
+    /// `auditInClearView` puts other rows below the bars, and they fail there. This audit ignores
+    /// the contrast of an element that is not fully between the bars, and `checkInClearView` checks
+    /// that a stop shows each row there.
+    @MainActor
+    private func auditInPlace(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType) throws
+    {
+        Self.waitUntilDrawn(app.windows.firstMatch)
+        let top = Self.fadedArea(of: app.navigationBars.firstMatch).maxY
+        let bottom = Self.fadedArea(of: app.tabBars.firstMatch).minY
+        try auditInClearView(app, for: types) { issue in
+            guard issue.auditType == .contrast, let frame = issue.element?.frame else {
+                return false
+            }
+            return frame.minY < top || frame.maxY > bottom
+        }
+    }
+
+    @MainActor
+    private func checkInClearView(_ app: XCUIApplication, _ labels: [String]) {
+        for label in labels {
+            XCTAssertTrue(text(app, label).exists, label)
+        }
+        XCTAssertEqual(Self.labelsNotInClearView(app, labels), [])
     }
 
     @MainActor
@@ -110,4 +155,8 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(error.wait(for: \.isHittable, toEqual: true, timeout: Self.timeout))
         capture(app, name: "remote-name-blank-ax")
     }
+}
+
+extension FlowConfiguration {
+    fileprivate var isEnglishAtDefaultSize: Bool { !russian && !largeText }
 }
