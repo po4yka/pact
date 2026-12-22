@@ -28,6 +28,7 @@ import dev.po4yka.pact.core.designsystem.TermsValueStyle
 import dev.po4yka.pact.core.designsystem.TrustStatePresentation
 import dev.po4yka.pact.core.designsystem.content
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.designsystem.textLocale
 import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.Freshness
@@ -138,7 +139,7 @@ internal fun LazyListScope.terms(terms: RequestTerms) {
             stringResource(R.string.terms_amount),
             terms.amount,
             style = TermsValueStyle.Amount,
-            spokenValue = spokenAmount(terms.amount, terms.currencyCode, currentLocale()),
+            spokenValue = spokenAmount(terms.amount, terms.currencyCode, textLocale()),
         )
     }
     item {

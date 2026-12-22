@@ -54,7 +54,7 @@ class NavigationRtlTest {
         checkRtl("medium_rail", NavigationSuiteType.NavigationRail)
 
     @Test
-    @Config(qualifiers = "ar-ldrtl-w1280dp-h800dp")
+    @Config(qualifiers = "ar-ldrtl-w1280dp-h800dp-xhdpi")
     fun expandedWidthShowsTheRailAtTheRightEdge() =
         checkRtl("expanded_rail", NavigationSuiteType.NavigationRail)
 

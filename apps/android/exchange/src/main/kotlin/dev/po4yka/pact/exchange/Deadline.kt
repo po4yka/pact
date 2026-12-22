@@ -15,8 +15,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.designsystem.textLocale
 import java.time.Instant
-import java.util.Date
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.delay
 
 /** A display hint only. Rust enforces both the UTC and the monotonic limits. */
@@ -53,12 +55,20 @@ internal fun Deadline(deadline: Long?) {
             else -> pluralStringResource(R.plurals.deadline_minutes, minutes.toInt(), minutes)
         }
     if (minutes >= 0) {
-        val end = Date.from(Instant.ofEpochSecond(deadline))
+        val end = Instant.ofEpochSecond(deadline).atZone(ZoneId.systemDefault())
+        val locale = textLocale()
+        val hours = if (DateFormat.is24HourFormat(context)) "Hm" else "hma"
+        fun text(skeleton: String): String =
+            DateTimeFormatter.ofPattern(
+                    DateFormat.getBestDateTimePattern(locale, skeleton),
+                    locale,
+                )
+                .format(end)
         Text(
             stringResource(
                 R.string.deadline,
-                DateFormat.getMediumDateFormat(context).format(end),
-                DateFormat.getTimeFormat(context).format(end),
+                text("dMMMyyyy"),
+                text(hours),
             ),
             Modifier.sensitiveData(),
         )

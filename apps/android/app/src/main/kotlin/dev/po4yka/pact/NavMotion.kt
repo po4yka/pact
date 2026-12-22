@@ -13,13 +13,16 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import dev.po4yka.pact.core.designsystem.PactTheme
 
 /** The share of the width that a screen moves in a transition. */
 private const val SLIDE_DISTANCE_DIVISOR = 10
 
 /**
- * The transitions between screens: a shared axis on the X axis (docs/PLATFORM-STACK.md §3.5).
+ * The transitions between screens: a shared axis on the X axis (docs/PLATFORM-STACK.md §3.5). A new
+ * screen comes from the trailing edge.
  *
  * [push] opens a screen. [pop] closes a screen, also during a predictive back gesture. When Remove
  * animations is on, both transitions are empty.
@@ -31,7 +34,8 @@ internal class NavTransitions(val push: ContentTransform, val pop: ContentTransf
 internal fun rememberNavTransitions(): NavTransitions {
     val motion = MaterialTheme.motionScheme
     val enabled = PactTheme.motionEnabled
-    return remember(motion, enabled) {
+    val forward = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+    return remember(motion, enabled, forward) {
         if (!enabled) {
             val none = EnterTransition.None togetherWith ExitTransition.None
             NavTransitions(none, none)
@@ -40,23 +44,23 @@ internal fun rememberNavTransitions(): NavTransitions {
                 push =
                     (fadeIn(motion.defaultEffectsSpec()) +
                             slideInHorizontally(motion.defaultSpatialSpec()) {
-                                it / SLIDE_DISTANCE_DIVISOR
+                                forward * it / SLIDE_DISTANCE_DIVISOR
                             })
                         .togetherWith(
                             fadeOut(motion.fastEffectsSpec()) +
                                 slideOutHorizontally(motion.defaultSpatialSpec()) {
-                                    -it / SLIDE_DISTANCE_DIVISOR
+                                    -forward * it / SLIDE_DISTANCE_DIVISOR
                                 },
                         ),
                 pop =
                     (fadeIn(motion.defaultEffectsSpec()) +
                             slideInHorizontally(motion.defaultSpatialSpec()) {
-                                -it / SLIDE_DISTANCE_DIVISOR
+                                -forward * it / SLIDE_DISTANCE_DIVISOR
                             })
                         .togetherWith(
                             fadeOut(motion.fastEffectsSpec()) +
                                 slideOutHorizontally(motion.defaultSpatialSpec()) {
-                                    it / SLIDE_DISTANCE_DIVISOR
+                                    forward * it / SLIDE_DISTANCE_DIVISOR
                                 },
                         ),
             )

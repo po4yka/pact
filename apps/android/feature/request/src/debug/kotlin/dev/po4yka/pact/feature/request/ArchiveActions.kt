@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.withResumed
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ArchiveOperations
 import dev.po4yka.pact.core.ffi.PortableArchive
@@ -315,7 +316,7 @@ private fun RecoveryDialog(
                         stringResource(
                             if (device.revoked) R.string.archive_revoked
                             else R.string.archive_unverified,
-                            device.deviceName,
+                            isolated(device.deviceName),
                             device.deviceId,
                         ),
                         Modifier.sensitiveData(),

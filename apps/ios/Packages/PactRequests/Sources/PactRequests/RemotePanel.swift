@@ -221,7 +221,7 @@
                 .buttonStyle(.borderedProminent)
             } else {
                 LabeledContent {
-                    Text(verbatim: state.method)
+                    Text(verbatim: state.method.isolatedWitness)
                 } label: {
                     Text(requestsText("Verification method"))
                 }
@@ -249,7 +249,7 @@
                         Button {
                             editor.witness = contact.id; pick(.delegate)
                         } label: {
-                            Text(verbatim: contact.name + " · " + contact.fingerprint)
+                            Text(verbatim: contact.name.isolated + " · " + contact.fingerprint)
                         }
                     }
                 } header: {
@@ -296,7 +296,7 @@
             } else if [.introduction, .receipt].contains(step) && !state.code.isEmpty {
                 DisclosureGroup {
                     LabeledContent {
-                        Text(verbatim: state.method)
+                        Text(verbatim: state.method.isolatedWitness)
                     } label: {
                         Text(requestsText("Previously verified chat for codes"))
                     }
@@ -324,7 +324,7 @@
             }
             if !state.method.isEmpty && [.receipt, .saved].contains(step) {
                 LabeledContent {
-                    Text(verbatim: state.method)
+                    Text(verbatim: state.method.isolatedWitness)
                 } label: {
                     Text(requestsText("Verification method"))
                 }

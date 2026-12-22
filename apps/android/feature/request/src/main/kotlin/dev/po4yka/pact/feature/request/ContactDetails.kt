@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.RequestException
@@ -121,7 +122,7 @@ internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: Saved
                         R.string.book_revoke,
                         stringResource(
                             R.string.book_revoke_body,
-                            contact.name,
+                            isolated(contact.name),
                             contact.deviceId,
                         ),
                         target = contact.label,

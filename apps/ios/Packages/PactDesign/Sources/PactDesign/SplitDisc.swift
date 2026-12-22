@@ -24,7 +24,8 @@ public struct SplitDisc: View {
         self.separation = separation
     }
 
-    /// A fixed drawing area. Only the paper inside it moves.
+    /// A fixed drawing area. Only the paper inside it moves. The images do not mirror in a
+    /// right-to-left layout, so the rotation and the offset of a half must not mirror.
     public var body: some View {
         ZStack {
             ForEach(1...2, id: \.self) { side in
@@ -38,6 +39,7 @@ public struct SplitDisc: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .clipped()
+        .environment(\.layoutDirection, .leftToRight)
         .accessibilityHidden(true)
         .transaction { transaction in
             if reduceMotion { transaction.disablesAnimations = true }

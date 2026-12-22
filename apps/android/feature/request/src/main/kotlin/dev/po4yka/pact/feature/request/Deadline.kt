@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleStartEffect
+import dev.po4yka.pact.core.designsystem.textLocale
 import dev.po4yka.pact.core.ffi.Freshness
 import java.time.Duration
 import java.time.Instant
@@ -110,7 +111,7 @@ internal fun deadlineText(freshness: Freshness, deadline: Instant, now: Instant)
 @ReadOnlyComposable
 private fun formatDeadline(deadline: Instant, now: Instant): String {
     val zone = LocalReviewClock.current.zone
-    val locale = currentLocale()
+    val locale = textLocale()
     val hours = if (DateFormat.is24HourFormat(LocalContext.current)) "Hm" else "hma"
     val at = ZonedDateTime.ofInstant(deadline, zone)
     val today = at.toLocalDate() == ZonedDateTime.ofInstant(now, zone).toLocalDate()
@@ -126,7 +127,7 @@ internal fun delayText(seconds: Long): String {
     val minutes = maxOf(1L, seconds / SECONDS_PER_MINUTE)
     val hours = minutes / MINUTES_PER_HOUR
     val rest = minutes % MINUTES_PER_HOUR
-    val format = MeasureFormat.getInstance(currentLocale(), MeasureFormat.FormatWidth.WIDE)
+    val format = MeasureFormat.getInstance(textLocale(), MeasureFormat.FormatWidth.WIDE)
     val hourMeasure = Measure(hours, MeasureUnit.HOUR)
     val minuteMeasure = Measure(rest, MeasureUnit.MINUTE)
     return when {

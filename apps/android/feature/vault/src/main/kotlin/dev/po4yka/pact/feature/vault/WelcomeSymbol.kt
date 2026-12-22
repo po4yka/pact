@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -28,9 +29,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.TokenDisc
 import kotlinx.coroutines.delay
@@ -137,6 +140,7 @@ internal fun rememberWelcomeFrame(
     }
 }
 
+/** The canvas has fixed positions, so the token keeps its position in a right-to-left layout. */
 @Composable
 internal fun WelcomeDrawing(
     page: WelcomeStep,
@@ -152,15 +156,23 @@ internal fun WelcomeDrawing(
             val code = stringResource(R.string.welcome_pair_code)
             Modifier.semantics { contentDescription = code }
         } else Modifier
-    Box(Modifier.size(VIEWPORT_WIDTH.dp, VIEWPORT_HEIGHT.dp).then(description)) {
-        TokenDisc(
-            separation = { frame().paperTravel },
-            modifier =
-                Modifier.size(VIEWPORT_HEIGHT.dp).graphicsLayer { alpha = frame().paperOpacity },
-        )
-        Canvas(Modifier.matchParentSize().graphicsLayer { alpha = frame().sceneOpacity }) {
-            scale(size.width / VIEWPORT_WIDTH, size.height / VIEWPORT_HEIGHT, pivot = Offset.Zero) {
-                WelcomeInk(this, ink, paper).draw(frame(), emphasis)
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Box(Modifier.size(VIEWPORT_WIDTH.dp, VIEWPORT_HEIGHT.dp).then(description)) {
+            TokenDisc(
+                separation = { frame().paperTravel },
+                modifier =
+                    Modifier.size(VIEWPORT_HEIGHT.dp).graphicsLayer {
+                        alpha = frame().paperOpacity
+                    },
+            )
+            Canvas(Modifier.matchParentSize().graphicsLayer { alpha = frame().sceneOpacity }) {
+                scale(
+                    size.width / VIEWPORT_WIDTH,
+                    size.height / VIEWPORT_HEIGHT,
+                    pivot = Offset.Zero,
+                ) {
+                    WelcomeInk(this, ink, paper).draw(frame(), emphasis)
+                }
             }
         }
     }

@@ -8,6 +8,6 @@
     <string name="trust_state_suspended">Paused on this device</string>
     <string name="trust_state_revoked">Revoked</string>
     <string name="trust_state_recovery_pending">New keys waiting for verification</string>
-    <string name="scan_progress">Code parts read: %1$d of %2$d</string>
+    <string name="scan_progress">Code parts read: %1$s of %2$s</string>
     <string name="scan_reading">Reading code</string>
 </resources>
