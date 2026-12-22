@@ -76,6 +76,7 @@ fun EntryProviderScope<NavKey>.aboutEntries(
     finishReplies: (@Composable () -> Unit)? = null,
     contacts: () -> (@Composable () -> Unit)? = { null },
     requests: () -> (@Composable () -> Unit)? = { null },
+    onUp: (() -> Unit)? = null,
 ) {
     val open: (ProfileId) -> Unit = { onOpenProfile(ProfileKey(it.value)) }
     entry<ContactsKey> { contacts()?.invoke() ?: ContactPractice(afterAnswer = afterCodes) }
@@ -89,6 +90,7 @@ fun EntryProviderScope<NavKey>.aboutEntries(
             list = {
                 AboutScreen(
                     onOpenProfile = open,
+                    onUp = onUp,
                     bounds = bounds,
                     selection = paneSelection?.let { profile -> ProfileId(profile.profileId) },
                 )

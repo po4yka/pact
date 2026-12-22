@@ -85,6 +85,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
+        addOnConfigurationChangedListener { enableEdgeToEdge() }
         super.onCreate(savedInstanceState)
         window.applyScreenProtection()
         pactApplication.attach(this)

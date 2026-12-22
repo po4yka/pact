@@ -17,6 +17,7 @@
         <activity android:name="androidx.activity.ComponentActivity" tools:node="remove" />
         <activity
             android:name=".ExchangeActivity"
+            android:configChanges="colorMode|density|fontScale|fontWeightAdjustment|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode"
             android:exported="true"
             android:launchMode="singleTask">
             <intent-filter>
