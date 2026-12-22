@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.DeviceAssociation
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
@@ -82,9 +83,9 @@ private fun DeviceDialog(
             Text(
                 stringResource(
                     R.string.device_link,
-                    link.primaryName,
+                    isolated(link.primaryName),
                     link.primaryId,
-                    link.secondaryName,
+                    isolated(link.secondaryName),
                     link.secondaryId,
                 ),
                 Modifier.sensitiveData(),
@@ -191,9 +192,9 @@ private fun AcceptDeviceLink(
         val phones =
             stringResource(
                 R.string.policy_devices,
-                link.primaryName,
+                isolated(link.primaryName),
                 link.primaryId,
-                link.secondaryName,
+                isolated(link.secondaryName),
                 link.secondaryId,
             )
         TrustConfirmation(

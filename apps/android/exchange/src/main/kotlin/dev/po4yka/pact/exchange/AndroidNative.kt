@@ -50,8 +50,8 @@ internal class AndroidNative(
         val step =
             activity.getString(
                 R.string.authorization_progress,
-                progress.position.toInt(),
-                progress.total.toInt(),
+                progress.position.toString(),
+                progress.total.toString(),
             )
         report("$step · ${activity.getString(title)}")
         return step

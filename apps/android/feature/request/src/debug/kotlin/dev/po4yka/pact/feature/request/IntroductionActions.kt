@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactIntroduction
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
@@ -61,7 +62,7 @@ internal fun introductionDestination(step: Int): Int? =
 internal fun ContactIntroduction.document(): DeviceDocument? {
     val message = introductionDestination(step)
     if (message == null || packet.isEmpty()) return null
-    return DeviceDocument(message, packet, "$peerName · $peerId")
+    return DeviceDocument(message, packet, "${isolated(peerName)} · $peerId")
 }
 
 @Composable
@@ -187,7 +188,7 @@ private fun ReadIntroduction(
         IntroductionConfirmation(
             introductionQuestion(preview.step) ?: return@let,
             selected.label,
-            "${preview.peerName} · ${preview.peerId}",
+            "${isolated(preview.peerName)} · ${preview.peerId}",
             { pending = null },
         ) {
             pending = null

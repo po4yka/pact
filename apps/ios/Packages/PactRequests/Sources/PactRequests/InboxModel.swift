@@ -4,20 +4,6 @@ import Foundation
 public import Observation
 public import PactCoreFFI
 
-/// A message above the rows of the inbox.
-public nonisolated enum InboxMessage: Sendable, Equatable {
-    /// The pasted text is not a Pact request or answer.
-    case nothingUsable
-    /// The session could not open the pasted message, and it ended.
-    case couldNotOpen
-    /// The session could not make the request, and it ended.
-    case requestFailed
-    /// The session returned a specific failure.
-    case failed(ApprovalError)
-    /// The live request or answer is no longer available.
-    case expired
-}
-
 /// The inbox presents one selected contact and its current operation.
 ///
 /// "Paste" decides by the state, not by trial and error: with a request of
@@ -47,7 +33,7 @@ public final class InboxModel {
     /// The open pairing flow.
     public private(set) var pairing: PairingModel?
 
-    @ObservationIgnored private let session: any RequestSession
+    @ObservationIgnored let session: any RequestSession
     @ObservationIgnored private let carrier: CarrierExplanation
     @ObservationIgnored private let pairingSession: (any PairingSession)?
     #if DEBUG
@@ -194,7 +180,7 @@ public final class InboxModel {
     public func reviewAgain() async {
         message = nil
         guard let capsule = incomingCapsule else {
-            closeReview()
+            await reviewSaved()
             return
         }
         await exclusive {
@@ -437,39 +423,40 @@ extension InboxModel {
         }
     }
 
+    /// A restored request has no capsule here. The journal keeps it and gives a fresh review.
+    private func reviewSaved() async {
+        guard incoming != nil, let contact = selectedContact,
+            let journal = session as? any JournalSession
+        else {
+            closeReview()
+            return
+        }
+        await exclusive {
+            let start = self.generation
+            do {
+                let snapshot = try await journal.perform(.select(contact.id), reason: "")
+                guard start == self.generation else { return }
+                guard let value = snapshot.selected, value.contact.id == contact.id else {
+                    await self.fail(.couldNotOpen)
+                    return
+                }
+                self.restore(value, records: snapshot.records)
+                if let review = value.review {
+                    self.openReview(review)
+                } else {
+                    self.closeReview()
+                    self.discardExpiredRequest()
+                }
+            } catch {
+                guard start == self.generation else { return }
+                await self.fail((error as? ApprovalError).map(InboxMessage.failed) ?? .couldNotOpen)
+            }
+        }
+    }
 }
 
 extension InboxModel {
-    /// Makes a contact check and opens the send screen.
-    public func sendContactCheck() async {
-        await sendRequest(intent: .contactCheck) { () throws(RequestFailure) in
-            try await self.session.request()
-        }
-    }
-
-    func sendPayment(_ draft: PaymentDraft, with payments: any PaymentSession) async {
-        await sendRequest(intent: .claimConfirmation) { () throws(RequestFailure) in
-            try await payments.requestPayment(draft)
-        }
-    }
-
-    #if DEBUG
-        func sendDeferred(_ payment: PaymentDraft? = nil) async {
-            guard let payments, selectedContact != nil else { return }
-            let intent: ApprovalIntent = payment == nil ? .contactCheck : .claimConfirmation
-            await sendRequest(intent: intent) { () throws(RequestFailure) in
-                try await payments.requestDeferred(payment)
-            }
-        }
-
-        func sendAction(_ terms: ApprovalTerms, with journal: any JournalSession) async {
-            await sendRequest(intent: terms.intent) { () throws(RequestFailure) in
-                try await journal.requestAction(terms)
-            }
-        }
-    #endif
-
-    private func sendRequest(
+    func sendRequest(
         intent: ApprovalIntent,
         _ make: () async throws(RequestFailure) -> Data
     ) async {
