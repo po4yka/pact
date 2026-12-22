@@ -38,7 +38,7 @@ import Testing
             #expect(status.title(for: intent) == intent.title)
             #expect(
                 status.text(for: intent)
-                    == requestsText("Request cancelled because the contact’s device was revoked.")
+                    == requestsText("Request canceled because the contact’s device was revoked.")
             )
         }
 

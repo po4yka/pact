@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 #if DEBUG
+    import CoreBluetooth
     import Foundation
     import PactCoreFFI
     import PactDesign
@@ -35,6 +36,16 @@
                                     "Keep both phones unlocked and Pact in front. Check Bluetooth access, then start again with a new code."
                                 )
                             )
+                            if [.denied, .restricted].contains(CBManager.authorization) {
+                                Text(
+                                    requestsText(
+                                        "Allow Bluetooth access in Settings to transfer the file."
+                                    )
+                                )
+                                SettingsButton()
+                            }
+                            Button(requestsText("Start again")) { restart() }
+                                .buttonStyle(.borderedProminent).disabled(busy)
                         } else if scanning {
                             camera
                         } else {
@@ -65,7 +76,7 @@
         @ViewBuilder private var camera: some View {
             Text(requestsText("Scan the Bluetooth code on the other phone."))
             if denied {
-                Text(requestsText("Allow camera access in Settings to scan the code."))
+                CameraSettings()
             }
             scanner.make(
                 PairingScanRequest(
@@ -74,7 +85,9 @@
                     onCameraDenied: { denied = $0 }
                 )
             )
-            .frame(height: 330)
+            .scannerHeight()
+            .frame(height: denied ? 0 : nil)
+            .clipped()
         }
 
         @ViewBuilder private var progress: some View {
@@ -128,6 +141,14 @@
                     radio.start(stream, central: scanned != nil, receive: receive)
                 } catch { failed = true }
             }
+        }
+
+        /// A stopped connection keeps nothing, so a new attempt needs a new one.
+        private func restart() {
+            radio.stop()
+            radio = NearbyConnection()
+            failed = false
+            scanning = false
         }
 
         private func stop() {

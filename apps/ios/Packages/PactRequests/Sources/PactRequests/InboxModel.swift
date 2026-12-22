@@ -24,6 +24,8 @@ public final class InboxModel {
     private(set) var outgoingIntent = ApprovalIntent.contactCheck
     /// What the waiting request asked, while the retention rules still allow the terms.
     private(set) var outgoingTerms: ApprovalTerms?
+    /// `nil` when nobody waits, or when the journal does not tell which window the request has.
+    private(set) var outgoingDeadline: SentDeadline?
     /// True when the answer of this device is ready to send again.
     public private(set) var answer = false
     /// The message above the rows.
@@ -47,6 +49,8 @@ public final class InboxModel {
         @ObservationIgnored var onOutgoing: ((Data, Data) -> Void)?
     #endif
     private var busy = false
+    /// True while this device signs a new request.
+    private(set) var preparing = false
     @ObservationIgnored private(set) var generation = 0
     @ObservationIgnored private var outgoingCapsule: Data?
     @ObservationIgnored private var answerCapsule: Data?
@@ -77,7 +81,11 @@ public final class InboxModel {
         }
     }
 
-    func restore(_ selection: ResumedContact, records: [JournalRecord]) {
+    func restore(
+        _ selection: ResumedContact,
+        records: [JournalRecord],
+        sent: ApprovalFreshness? = nil
+    ) {
         selectedContact = selection.contact
         hasContact = true
         outgoingCapsule = selection.outgoing
@@ -90,6 +98,7 @@ public final class InboxModel {
             $0.relationship == selection.contact.id && !$0.incoming && $0.status == .pending
         }
         outgoingIntent = record?.intent ?? .contactCheck
+        outgoingDeadline = record.flatMap { SentDeadline(restored: $0, known: sent) }
         outgoingTerms = record?.payment.map(ApprovalTerms.claimConfirmation) ?? record?.extra
     }
 
@@ -378,6 +387,7 @@ extension InboxModel {
         selectedContact = nil
         outgoing = false
         outgoingTerms = nil
+        outgoingDeadline = nil
         answer = false
     }
 
@@ -428,7 +438,7 @@ extension InboxModel {
             let packet = kind == .request ? value.outgoing : value.reply
             guard packet == original else {
                 journalChanged = true
-                restore(value, records: snapshot.records)
+                restore(value, records: snapshot.records, sent: outgoingDeadline?.freshness)
                 route = .inbox
                 message = .expired
                 return nil
@@ -445,11 +455,15 @@ extension InboxModel {
 extension InboxModel {
     func sendRequest(
         terms: ApprovalTerms,
+        freshness: ApprovalFreshness = .interactive,
         _ make: () async throws(RequestFailure) -> Data
     ) async {
         message = nil
         guard hasContact, !outgoing, incoming == nil else { return }
         await exclusive {
+            self.preparing = true
+            defer { self.preparing = false }
+            let created = Date.now
             let start = self.generation
             do throws(RequestFailure) {
                 let capsule = try await make()
@@ -461,6 +475,7 @@ extension InboxModel {
                 self.journalChanged = true
                 self.outgoingIntent = terms.intent
                 self.outgoingTerms = terms
+                self.outgoingDeadline = SentDeadline(created: created, freshness: freshness)
                 self.route = .send(.request)
                 #if DEBUG
                     if let contact = self.selectedContact {

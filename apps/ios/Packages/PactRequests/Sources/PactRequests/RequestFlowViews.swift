@@ -288,7 +288,7 @@ struct DecisionFailureView: View {
 
     private var title: LocalizedStringResource {
         switch error {
-        case .cancelled: requestsText("Authorization cancelled")
+        case .cancelled: requestsText("Authorization canceled")
         case .timedOut: requestsText("Authorization timed out")
         case .authorizationUnavailable: requestsText("Authorization is not available")
         case .internalFailure: requestsText("Pact could not sign the answer")
@@ -305,7 +305,7 @@ struct DecisionFailureView: View {
         switch error {
         case .unavailable: nil
         case .cancelled:
-            requestsText("The system prompt was cancelled. Try again when you are ready.")
+            requestsText("The system prompt was canceled. Try again when you are ready.")
         case .timedOut: requestsText("The system prompt closed after its time limit. Try again.")
         case .authorizationUnavailable:
             requestsText(

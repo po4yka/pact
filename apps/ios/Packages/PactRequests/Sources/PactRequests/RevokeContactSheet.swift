@@ -18,12 +18,12 @@ struct RevokeContactSheet: View {
     /// The content below the cover.
     var confirmation: some View {
         ConfirmationSheet(
-            title: requestsText("Revoke this device here?"),
+            title: requestsText("Block this device here?"),
             message: requestsText(
-                "Pact will reject new requests and replies from the device below on this phone."
+                "This phone will reject requests and replies from the device below and close open requests with it. You cannot undo this. The contact and other phones do not get a message."
             ),
             detail: contact.name + "\n" + contact.fingerprint,
-            action: requestsText("Revoke device"),
+            action: requestsText("Block device"),
             destructive: true,
             identifier: "directory.revoke",
             onAction: onRevoke

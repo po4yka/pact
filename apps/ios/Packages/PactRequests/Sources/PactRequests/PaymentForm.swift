@@ -176,6 +176,7 @@ struct PaymentForm: View {
     private var content: some View {
         Form {
             recipient
+            DraftNote()
             if let preview = editor.preview, preview.input == editor.draft {
                 reviewedTerms(preview)
             } else {
@@ -199,6 +200,7 @@ struct PaymentForm: View {
                     }
                 #endif
                 PromptCountLine(prompts: 2)
+                if model.preparing { PreparingRequest() }
                 Button(requestsText("Sign the request")) {
                     guard preview.reviewedInput(for: editor.draft) != nil else { return }
                     sign(preview, model: model, session: session)
@@ -262,6 +264,7 @@ struct PaymentForm: View {
             }
             Button(requestsText("Review request")) {
                 editor.editing = nil
+                editor.draft.account.removeAll(where: \.isWhitespace)
                 editor.checking = true
                 editor.invalid = false
                 editor.invalidField = nil
@@ -307,11 +310,28 @@ struct PaymentForm: View {
     }
 }
 
+/// The background entry clears the form, so the user must know it before typing.
+struct DraftNote: View {
+    var body: some View {
+        Section {
+            Text(requestsText("Pact clears this form when you leave the app."))
+                .font(.subheadline)
+        }
+    }
+}
+
+struct PreparingRequest: View {
+    var body: some View {
+        ProgressView { Text(requestsText("Preparing the request")) }
+            .accessibilityIdentifier("request.preparing")
+    }
+}
+
 extension PaymentField {
     var hint: LocalizedStringResource? {
         switch self {
         case .amount: requestsText("For example, 1200.50. Do not group thousands.")
-        case .account: requestsText("Up to 34 Latin letters and digits, without spaces.")
+        case .account: requestsText("Up to 34 Latin letters and digits. Pact removes spaces.")
         case .currency, .beneficiary, .purpose: nil
         }
     }
@@ -327,7 +347,7 @@ extension PaymentField {
         case .beneficiary:
             requestsText("Enter the payee’s name on one line. Remove any hidden formatting.")
         case .account:
-            requestsText("Use 1 to 34 Latin letters and digits for the account, without spaces.")
+            requestsText("Use 1 to 34 Latin letters and digits for the account.")
         case .purpose:
             requestsText("Enter the payment purpose on one line. Remove any hidden formatting.")
         }

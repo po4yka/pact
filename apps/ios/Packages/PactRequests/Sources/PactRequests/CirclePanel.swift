@@ -146,7 +146,10 @@
                         )
                     )
                     identity(report.subject)
-                    Text(report.issued, format: .dateTime)
+                    Text(
+                        report.issued,
+                        format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                    )
                 }
                 if let output {
                     Button(requestsText("Share update")) { output.share() }

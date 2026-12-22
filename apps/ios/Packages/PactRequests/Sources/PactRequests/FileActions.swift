@@ -9,7 +9,7 @@
         /// Handles a file opened by the system. No file can unlock the journal.
         public func receive(_ url: URL) {
             guard !readingFile, pending == nil, invitation == nil else {
-                invalidFile = true
+                fileWaiting = true
                 return
             }
             let generation = transferGeneration
@@ -54,6 +54,21 @@
         }
     }
 
+    /// Why a second file did not open.
+    struct FileWaitingNote: View {
+        let directory: SavedInbox
+
+        var body: some View {
+            if directory.fileWaiting {
+                Text(
+                    requestsText(
+                        "A file is already waiting. Finish or discard it, then open the new file."
+                    )
+                )
+            }
+        }
+    }
+
     /// Each sheet belongs to one row. A sheet on the section opens once for each row, then closes.
     struct FileActions: View {
         let directory: SavedInbox
@@ -69,6 +84,7 @@
                 if directory.invalidFile {
                     Text(requestsText("Could not open the Pact file."))
                 }
+                FileWaitingNote(directory: directory)
                 if directory.readingFile {
                     ProgressView()
                 } else if let pending = directory.pending {

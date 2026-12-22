@@ -15,6 +15,15 @@
             case .revoked: requestsText("Revoke linked phone")
             }
         }
+
+        var question: LocalizedStringResource {
+            switch self {
+            case .linked: requestsText("Link these phones?")
+            case .checks: requestsText("Limit the linked phone to contact checks?")
+            case .full: requestsText("Allow requests from the linked phone?")
+            case .revoked: requestsText("Revoke the linked phone permanently?")
+            }
+        }
     }
 
     extension TrustHistory {
@@ -113,7 +122,7 @@
 
         private func confirmation(_ choice: TrustChoice) -> some View {
             ConfirmationSheet(
-                title: requestsText("Primary and linked phone"),
+                title: choice.permission.question,
                 message: requestsText(
                     "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update only to contacts who know both phones."
                 ),
@@ -192,7 +201,7 @@
                     String(localized: event.permission.title),
                 ] + details
             return ConfirmationSheet(
-                title: requestsText("Primary and linked phone"),
+                title: event.permission.question,
                 message: requestsText(
                     "Check both IDs and the change to the linked phone. Filling a gap can activate later saved updates listed below. Open requests may close."
                 ),

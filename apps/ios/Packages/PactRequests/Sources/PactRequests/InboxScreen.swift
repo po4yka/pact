@@ -47,7 +47,9 @@ struct InboxScreen: View {
             if model.hasContact {
                 rows
                 #if DEBUG
-                    if !paused {
+                    if paused {
+                        PausedNote()
+                    } else {
                         actions
                         if let directory { FileActions(directory: directory, inbox: model) }
                     }
@@ -99,17 +101,17 @@ struct InboxScreen: View {
             AccessibilityNotification.Announcement(String(localized: text)).post()
         }
         .confirmationDialog(
-            Text(requestsText("Cancel this request locally?")),
+            Text(model.cancelTitle),
             isPresented: $cancelling
         ) {
-            Button(requestsText("Cancel request locally"), role: .destructive) {
+            Button(model.cancelAction, role: .destructive) {
                 Task {
                     guard let directory, directory.inbox === model else { return }
                     await directory.update(.cancel)
                 }
             }
         } message: {
-            Text(requestsText("The other device will not receive a cancellation."))
+            Text(model.cancelEffect)
         }
         .sheet(item: $payment) { editor in
             if let payments = model.payments, model.hasContact {
@@ -200,6 +202,7 @@ struct InboxScreen: View {
                         await directory.update(.list)
                     }
                 }
+                .tint(Color(uiColor: .label))
                 if let selected = model.selectedContact {
                     Text(verbatim: selected.name).font(.headline)
                     RemoteVerificationLabel(method: selected.remote)
@@ -209,9 +212,7 @@ struct InboxScreen: View {
                     Text(verbatim: selected.fingerprint).font(.caption.monospaced())
                 }
                 if model.outgoing || model.incoming != nil {
-                    Button(requestsText("Cancel request locally"), role: .destructive) {
-                        cancelling = true
-                    }
+                    Button(model.cancelAction, role: .destructive) { cancelling = true }
                 }
             }
         }
@@ -229,7 +230,8 @@ struct InboxScreen: View {
             if model.outgoing {
                 row(
                     headline: model.outgoingIntent.headline(label, incoming: false),
-                    detail: requestsText("Waiting for an answer"),
+                    detail: nil,
+                    waiting: true,
                     kind: .request,
                     identifier: "inbox.outgoing"
                 )
@@ -283,6 +285,7 @@ struct InboxScreen: View {
     private func row(
         headline: LocalizedStringResource,
         detail: LocalizedStringResource?,
+        waiting: Bool = false,
         kind: SendKind,
         identifier: String
     ) -> some View {
@@ -294,18 +297,12 @@ struct InboxScreen: View {
                     .font(.subheadline)
                     .foregroundStyle(Color(uiColor: .label))
             }
-            if model.canResend(kind) {
-                let action =
-                    kind == .request
-                    ? requestsText("Send request again") : requestsText("Send reply again")
-                Button(action) { model.send(kind) }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel(
-                        Text(
-                            "\(String(localized: action)). \(String(localized: headline))"
-                        )
-                    )
-                    .accessibilityIdentifier("\(identifier).sendAgain")
+            if waiting {
+                SentStatus(deadline: model.outgoingDeadline, now: now) {
+                    sendAgain(kind, headline: headline, identifier: identifier)
+                }
+            } else {
+                sendAgain(kind, headline: headline, identifier: identifier)
             }
         }
         .accessibilityElement(children: .contain)
@@ -314,6 +311,26 @@ struct InboxScreen: View {
 }
 
 extension InboxScreen {
+    @ViewBuilder
+    private func sendAgain(
+        _ kind: SendKind,
+        headline: LocalizedStringResource,
+        identifier: String
+    ) -> some View {
+        if model.canResend(kind) {
+            let action =
+                kind == .request
+                ? requestsText("Send request again") : requestsText("Send reply again")
+            Button(action) { model.send(kind) }
+                .buttonStyle(.borderless)
+                .tint(Color(uiColor: .label))
+                .accessibilityLabel(
+                    Text("\(String(localized: action)). \(String(localized: headline))")
+                )
+                .accessibilityIdentifier("\(identifier).sendAgain")
+        }
+    }
+
     private var immediateCheck: some View {
         Button {
             Task { await model.sendContactCheck() }
@@ -329,19 +346,6 @@ extension InboxScreen {
         .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
         .listRowSeparator(.hidden)
         .accessibilityIdentifier("inbox.sendContactCheck")
-    }
-
-    private var contactCheckNote: some View {
-        Text(
-            requestsText(
-                "A contact check asks the other phone to confirm that it is still the phone you paired with. It does not identify the person who holds it."
-            )
-        )
-        .font(.footnote)
-        .foregroundStyle(Color(uiColor: .label))
-        .listRowBackground(Color.clear)
-        .listRowSeparator(.hidden)
-        .accessibilityIdentifier("inbox.contactCheckNote")
     }
 
 }
@@ -379,14 +383,16 @@ extension InboxScreen {
 
     @ViewBuilder private var actions: some View {
         Section {
+            if model.preparing { PreparingRequest() }
             if !model.outgoing, model.incoming == nil {
                 immediateCheck
-                contactCheckNote
+                ContactCheckNote()
                 #if DEBUG
                     if directory != nil, model.selectedContact != nil {
                         Button(requestsText("Send a 24-hour contact check")) {
                             confirmingDeferred = true
                         }
+                        .tint(Color(uiColor: .label))
                         .accessibilityIdentifier("inbox.deferred")
                     }
                 #endif
@@ -398,6 +404,7 @@ extension InboxScreen {
                 #if DEBUG
                     if directory != nil, permitsProposals {
                         Button(requestsText("Propose an action")) { proposal = ActionEditor() }
+                            .tint(Color(uiColor: .label))
                             .accessibilityIdentifier("inbox.action")
                     }
                 #endif

@@ -217,7 +217,9 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     /// text in a section footer, which the screenshots show in full. The body
     /// font is the largest font of these texts, so the measurement is
     /// conservative.
-    static let measuredClippedTexts: Set<String> = ["inbox.noContact", "send.format"]
+    static let measuredClippedTexts: Set<String> = [
+        "inbox.noContact", "send.format", "send.deliveryNotice",
+    ]
 
     /// The horizontal inset of the text in its footer frame, on each side.
     static let footerInset: CGFloat = 20
@@ -390,7 +392,7 @@ extension TrialInboxUITests {
         XCTAssertEqual(
             notice,
             configuration.russian
-                ? "Сервис отправки знает получателя."
+                ? "Приложение видит, кому вы отправляете данные Pact."
                 : "The other app sees who receives your Pact data."
         )
     }

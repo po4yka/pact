@@ -55,13 +55,23 @@ public struct SavedRequestsHost: View {
 }
 
 extension DirectoryScreen {
+    @ViewBuilder private var unlockActions: some View {
+        Text(
+            model.failure
+                ?? requestsText(
+                    "Contacts and requests are locked. Unlock them to pair with your first contact or to open saved ones."
+                )
+        )
+        unlockButton
+    }
+
     private var unlockButton: some View {
         let check = model.checkHistoryAfterUnlock
         let reference = model.historyRef
         return Button(
             check
                 ? requestsText("Unlock and check history")
-                : requestsText("Open saved contacts and requests")
+                : requestsText("Unlock contacts and requests")
         ) {
             Task {
                 await model.update(.list)
@@ -104,8 +114,11 @@ private struct DirectoryScreen: View {
                         FileActions(directory: model)
                     }
                 #endif
-                if snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
                 contactActions(snapshot)
+                #if DEBUG
+                    RemoteEntry(model: model, snapshot: snapshot, open: openRemote)
+                #endif
+                if snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
                 #if DEBUG
                     savedContacts(snapshot)
                 #else
@@ -123,12 +136,10 @@ private struct DirectoryScreen: View {
                     if model.pending != nil || model.invitation != nil {
                         Text(requestsText("Unlock to review the file."))
                     }
+                    FileWaitingNote(directory: model)
                     if model.invalidFile { Text(requestsText("Could not open the Pact file.")) }
                 #endif
-                if let failure = model.failure {
-                    Text(failure)
-                }
-                unlockButton
+                unlockActions
             }
         }
         .tint(Color(uiColor: .label))
@@ -236,12 +247,6 @@ private struct DirectoryScreen: View {
                 showRequests?()
                 Task { await model.update(.pair) }
             }
-            #if DEBUG
-                remoteEntry(snapshot)
-                Text(requestsText("Contact checks only until you meet in person.")).font(
-                    .subheadline
-                )
-            #endif
         }
     }
 
@@ -351,7 +356,7 @@ private struct DirectoryScreen: View {
                 }
             #else
                 DisclosureGroup {
-                    Button(requestsText("Revoke device"), role: .destructive) { revoking = contact }
+                    Button(requestsText("Block device"), role: .destructive) { revoking = contact }
                 } label: {
                     Text(requestsText("Contact details and history"))
                 }
@@ -394,23 +399,6 @@ extension DirectoryScreen {
     extension DirectoryScreen {
         private func openRemote() {
             if remote == nil { remote = RemoteEditor() }
-        }
-
-        private func remoteEntry(_ snapshot: JournalSnapshot) -> some View {
-            Button {
-                openRemote()
-            } label: {
-                if model.invitation != nil {
-                    Text(requestsText("Review received file"))
-                } else if !snapshot.remoteStage.isEmpty {
-                    VStack(alignment: .leading) {
-                        Text(requestsText("Continue exchange"))
-                        Text(RemoteStep(snapshot.remoteStage).title).font(.caption)
-                    }
-                } else {
-                    Text(requestsText("Add a contact remotely"))
-                }
-            }
         }
     }
 #endif

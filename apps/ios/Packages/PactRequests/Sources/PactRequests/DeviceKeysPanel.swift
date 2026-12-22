@@ -15,7 +15,7 @@
                 if let progress {
                     Section {
                         Text(
-                            requestsText("Device key generation \(progress.generation.formatted())")
+                            requestsText("Device key version \(progress.generation.formatted())")
                         )
                         if progress.overlap {
                             Text(

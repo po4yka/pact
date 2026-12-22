@@ -21,7 +21,7 @@ extension InboxModel {
         func sendDeferred(_ payment: ReviewedPayment? = nil) async {
             guard let payments, selectedContact != nil else { return }
             let terms = payment.map { ApprovalTerms.claimConfirmation($0.terms) } ?? .contactCheck
-            await sendRequest(terms: terms) { () throws(RequestFailure) in
+            await sendRequest(terms: terms, freshness: .deferred) { () throws(RequestFailure) in
                 try await payments.requestDeferred(payment?.input)
             }
         }

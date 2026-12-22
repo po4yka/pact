@@ -49,6 +49,7 @@
                         } header: {
                             Text(requestsText("Ask for approval from"))
                         }
+                        DraftNote()
                         if let reviewed = editor.reviewed {
                             TermsSection(terms: reviewed)
                             confirm(reviewed)
@@ -139,6 +140,7 @@
                     editor.checking = true
                 }
                 .disabled(draft == nil)
+                if draft == nil { Text(requestsText("Select a device to continue.")) }
             }
         }
 
@@ -203,6 +205,7 @@
         private func confirm(_ terms: ApprovalTerms) -> some View {
             Section {
                 PromptCountLine(prompts: 2)
+                if model.preparing { PreparingRequest() }
                 Button(requestsText("Sign the request")) {
                     guard directory.inbox === model, editor.reviewed == terms, phase == .active,
                         !editor.signing

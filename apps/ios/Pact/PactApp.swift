@@ -6,6 +6,7 @@ import PactVault
 import SwiftUI
 import UIKit
 #if DEBUG
+    import PactRequests
     import UserNotifications
 #endif
 
@@ -140,7 +141,7 @@ final class PactAppDelegate: NSObject, UIApplicationDelegate {
         }
 
         @objc private func screenshotTaken(_ notification: Notification) {
-            composition.trial?.end()
+            composition.trial?.end(.screenshot)
         }
     #endif
 
