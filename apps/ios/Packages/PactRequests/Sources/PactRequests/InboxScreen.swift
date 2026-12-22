@@ -40,7 +40,7 @@ struct InboxScreen: View {
             selection
             if let message = model.message {
                 Section {
-                    Text(text(of: message))
+                    Text(message.text(contact: label, selected: model.selectedContact != nil))
                         .accessibilityIdentifier("inbox.message")
                 }
             }
@@ -95,7 +95,8 @@ struct InboxScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: model.message) { _, message in
             guard let message else { return }
-            AccessibilityNotification.Announcement(String(localized: text(of: message))).post()
+            let text = message.text(contact: label, selected: model.selectedContact != nil)
+            AccessibilityNotification.Announcement(String(localized: text)).post()
         }
         .confirmationDialog(
             Text(requestsText("Cancel this request locally?")),
@@ -310,7 +311,9 @@ struct InboxScreen: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(identifier)
     }
+}
 
+extension InboxScreen {
     private var immediateCheck: some View {
         Button {
             Task { await model.sendContactCheck() }
@@ -326,6 +329,19 @@ struct InboxScreen: View {
         .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
         .listRowSeparator(.hidden)
         .accessibilityIdentifier("inbox.sendContactCheck")
+    }
+
+    private var contactCheckNote: some View {
+        Text(
+            requestsText(
+                "A contact check asks the other phone to confirm that it is still the phone you paired with. It does not identify the person who holds it."
+            )
+        )
+        .font(.footnote)
+        .foregroundStyle(Color(uiColor: .label))
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+        .accessibilityIdentifier("inbox.contactCheckNote")
     }
 
 }
@@ -365,6 +381,7 @@ extension InboxScreen {
         Section {
             if !model.outgoing, model.incoming == nil {
                 immediateCheck
+                contactCheckNote
                 #if DEBUG
                     if directory != nil, model.selectedContact != nil {
                         Button(requestsText("Send a 24-hour contact check")) {
@@ -398,26 +415,4 @@ extension InboxScreen {
                 .foregroundStyle(Color(uiColor: .label))
         }
     }
-
-    private func text(of message: InboxMessage) -> LocalizedStringResource {
-        switch message {
-        case .failed(let failure): failure.journalMessage
-        case .expired:
-            requestsText("The request or answer is no longer available.")
-        case .nothingUsable:
-            requestsText("The clipboard has no Pact request or answer.")
-        case .couldNotOpen:
-            requestsText("Pact could not open this message. The session with \(label) ended.")
-        case .requestFailed:
-            requestsText("Pact could not make the request. The session with \(label) ended.")
-        }
-    }
 }
-
-#if DEBUG
-    var replyWindowWarning: LocalizedStringResource {
-        requestsText(
-            "The request stays open for up to 24 hours instead of 5 minutes. After a restart, the time check depends on the device clock."
-        )
-    }
-#endif

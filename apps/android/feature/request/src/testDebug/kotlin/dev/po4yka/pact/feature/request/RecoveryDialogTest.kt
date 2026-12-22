@@ -35,6 +35,8 @@ class RecoveryDialogTest {
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
     @get:Rule val compose = createComposeRule()
 
+    private val name = DeviceNameDraft(PairingSession("a"))
+
     @Test
     fun olderArchivesOfferPairingWithoutClaimingTheyCanCheckTheLostPhone() {
         val records = RecoveredData(emptyList(), emptyList(), false)
@@ -90,15 +92,17 @@ class RecoveryDialogTest {
 
     @Test
     fun invalidKeyNeverSubmitsThePreviousSecret() {
-        compose.setContent { Themed { RecoveryKeyDialog({}) { error("Unexpected restore") } } }
-        val entry = compose.onNode(hasSetTextAction())
+        compose.setContent {
+            Themed { RecoveryKeyDialog(name, {}) { error("Unexpected restore") } }
+        }
+        val entry = compose.onNode(hasSetTextAction() and hasText("Recovery key"))
         val confirm = compose.onNode(hasClickAction() and hasText("Restore archive"))
         entry.performTextReplacement("a".repeat(RECOVERY_KEY_LENGTH))
         confirm.assertIsEnabled()
         entry.performTextReplacement("b".repeat(RECOVERY_KEY_LENGTH + 1))
         compose.onNodeWithText("The key is too long.", substring = true).assertIsDisplayed()
         confirm.assertIsNotEnabled()
-        listOf("A", " ", "ы").forEach {
+        listOf("A", "ы").forEach {
             entry.performTextReplacement("0".repeat(RECOVERY_KEY_LENGTH - 1) + it)
             compose.onNodeWithText("Use only digits", substring = true).assertIsDisplayed()
             confirm.assertIsNotEnabled()
@@ -109,9 +113,9 @@ class RecoveryDialogTest {
     fun restoreNeedsACompleteKeyAndExplicitConfirmation() {
         val text = "0123456789abcdef".repeat(4)
         var accepted: String? = null
-        compose.setContent { Themed { RecoveryKeyDialog({}) { accepted = it } } }
+        compose.setContent { Themed { RecoveryKeyDialog(name, {}) { accepted = it } } }
         val confirm = compose.onNode(hasClickAction() and hasText("Restore archive"))
-        val entry = compose.onNode(hasSetTextAction())
+        val entry = compose.onNode(hasSetTextAction() and hasText("Recovery key"))
         confirm.assertIsNotEnabled()
         entry.performTextInput(text.dropLast(1))
         confirm.assertIsNotEnabled()
@@ -120,5 +124,28 @@ class RecoveryDialogTest {
         assertNull(accepted)
         confirm.performClick()
         assertEquals(text, accepted)
+    }
+
+    @Test
+    fun aKeyCopiedInGroupsRestoresTheArchive() {
+        val text = "0123456789abcdef".repeat(4)
+        var accepted: String? = null
+        compose.setContent { Themed { RecoveryKeyDialog(name, {}) { accepted = it } } }
+        compose
+            .onNode(hasSetTextAction() and hasText("Recovery key"))
+            .performTextInput(text.chunked(8).joinToString(" ") + "\n")
+        compose.onNode(hasClickAction() and hasText("Restore archive")).performClick()
+        assertEquals(text, accepted)
+    }
+
+    @Test
+    fun aRestoreNeedsANameForThisPhone() {
+        name.edit(" ")
+        compose.setContent { Themed { RecoveryKeyDialog(name, {}) { error("Unexpected") } } }
+        compose
+            .onNode(hasSetTextAction() and hasText("Recovery key"))
+            .performTextInput("0123456789abcdef".repeat(4))
+        compose.onNode(hasClickAction() and hasText("Restore archive")).performClick()
+        compose.onNodeWithText("Enter a name.").assertExists()
     }
 }

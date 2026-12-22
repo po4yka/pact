@@ -41,22 +41,22 @@
     <string name="progress_waiting">Waiting for device authorization</string>
 
     <string name="failure_cancelled_title">Authorization cancelled</string>
-    <string name="failure_cancelled">The system prompt was cancelled.</string>
+    <string name="failure_cancelled">The system prompt was cancelled. Try again when you are ready.</string>
     <string name="failure_failed_title">Authorization failed</string>
-    <string name="failure_failed">The device could not confirm your identity.</string>
+    <string name="failure_failed">The device could not confirm your identity. Try again.</string>
     <string name="failure_timeout_title">Authorization timed out</string>
-    <string name="failure_timeout">The system prompt closed after its time limit.</string>
+    <string name="failure_timeout">The system prompt closed after its time limit. Try again.</string>
     <string name="failure_lockout_title">Authorization is locked</string>
     <string name="failure_lockout">Too many attempts. Unlock the device with its PIN, pattern, or password, then review the request again.</string>
     <string name="failure_unavailable_title">Authorization is not available</string>
-    <string name="failure_unavailable">This device cannot confirm your identity now.</string>
+    <string name="failure_unavailable">This device cannot confirm your identity now. Check the screen lock and biometrics in Android settings, then try again.</string>
     <string name="failure_expired_title" tools:ignore="DuplicateStrings">The request expired</string>
-    <string name="failure_expired">The deadline passed before the answer was ready.</string>
+    <string name="failure_expired">The deadline passed before the answer was ready. Ask the requester for a new request.</string>
     <string name="failure_unknown_title">Result unknown</string>
     <string name="failure_unknown_session">Pact cannot confirm whether the answer was saved. Do not decide again.</string>
     <string name="failure_unknown">Pact cannot confirm whether the answer was saved. Do not decide again. Check the request history in Requests. Unlock it if asked.</string>
     <string name="failure_internal_title">Pact could not sign the answer</string>
-    <string name="failure_internal">Pact had an internal error.</string>
+    <string name="failure_internal">Pact had an internal error. Try again. If it repeats, restart Pact.</string>
     <string name="failure_no_answer">Pact sent no answer.</string>
     <string name="failure_review_again">Review again</string>
     <string name="failure_review_again_note">You can review the request again while it is open.</string>
@@ -153,7 +153,7 @@
     <string name="pairing_compare_match">The codes match</string>
     <string name="pairing_compare_mismatch">The codes are different</string>
     <string name="pairing_confirm_title">Add this contact?</string>
-    <string name="pairing_confirm_text">You add the device “%1$s” as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you.</string>
+    <string name="pairing_confirm_text">You add the device “%1$s” as a contact. You can send each other contact checks, payment questions and action proposals. Each answer needs a confirmation on the phone that answers. Add it only if you compared both codes with this person in front of you.</string>
     <string name="pairing_confirm_add">Add contact</string>
     <string name="pairing_waiting_title">Waiting for completion</string>
     <string name="pairing_waiting_text">This phone saved the contact. Wait until the other phone also adds you, then tap Done.</string>
@@ -235,14 +235,14 @@
     <string name="consent_recipient">Who will receive the keys</string>
     <string name="consent_place">Place</string>
     <string name="consent_at">Date and time (UTC)</string>
-    <string name="consent_format">Use the format YYYY-MM-DD HH:MM in UTC.</string>
+    <string name="consent_format">Use the time zone of this phone. The request also shows the time in UTC.</string>
     <string name="consent_select">Choose the device for your proposal. The recipient will see its device ID and key bundle fingerprint.</string>
     <string name="consent_action">Proposed action</string>
     <string name="consent_device">Device ID</string>
     <string name="consent_bundle">Key bundle fingerprint</string>
     <string name="consent_no_change">Check both identifiers with the device owner. Consent does not add or revoke a device.</string>
     <string name="consent_choose">Choose another action</string>
-    <string name="consent_error">Check the name, place and date in UTC. Remove spaces at the start and end.</string>
+    <string name="consent_error">Check the name and place, and choose a date and time. Remove spaces at the start and end.</string>
     <string name="consent_collect_question">Do you agree to this child being picked up at the specified place and time?</string>
     <string name="consent_keys_question">Do you agree to hand over the keys to this person at the specified place and time?</string>
     <string name="consent_admit_question">Do you agree to add this device and its keys?</string>
@@ -321,4 +321,20 @@
     <string name="confirm_question">Did you request this transfer?</string>
     <string name="confirm_requested">I confirm I requested %1$s</string>
     <string name="book_open_requests">Open requests</string>
+    <string name="device_name">Name of this phone</string>
+    <string name="device_name_hint">Enter a name that your contacts recognize, for example “Anna’s Pixel”. You cannot change it later.</string>
+    <string name="device_name_blank">Enter a name.</string>
+    <string name="device_name_long">This name is too long. Use a shorter name.</string>
+    <string name="device_name_character">This name has a character that Pact cannot use. Use letters, digits and spaces.</string>
+    <string name="result_request_title">Your request</string>
+    <string name="pairing_interrupted">Pairing stopped because Pact locked. If the new contact is not in the list, start again on both phones.</string>
+    <string name="book_key_lost">Pact locked before you confirmed the recovery key. If you did not store the key, nobody can open the saved archive. Create a new archive.</string>
+    <string name="inbox_contact_check_note">A contact check asks the other phone to confirm that it is still the phone you paired with. It does not identify the person who holds it.</string>
+    <string name="requests_recorded_title">Screen recording is on</string>
+    <string name="requests_recorded">Pact hides this area while the screen is recorded. Stop the recording to use your contacts and requests.</string>
+    <string name="consent_when">Date and time</string>
+    <string name="consent_choose_time">Choose date and time</string>
+    <string name="consent_next">Next</string>
+    <string name="consent_set_time">Set time</string>
+    <string name="consent_at_local">Date and time on this phone</string>
 </resources>

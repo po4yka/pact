@@ -108,7 +108,7 @@
                     editor.reading = false
                     guard let data else {
                         editor.error = requestsText(
-                            "Check the file and step. Unlock again if necessary. Ask for the original attachment."
+                            "Check the file and step. Ask for the original attachment."
                         ); return
                     }
                     await run(editor.importAction, data)

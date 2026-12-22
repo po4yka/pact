@@ -41,9 +41,39 @@ import androidx.compose.ui.unit.dp
  * originals in English and Russian. As on the Vault destination, one action opens the security
  * settings. Pact checks the lock again at each return to the foreground.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SetLockRequests(modifier: Modifier = Modifier, directory: Boolean = false) {
+    BlockedArea(
+        R.string.requests_set_lock_title,
+        R.string.requests_set_lock,
+        directory,
+        modifier,
+    ) {
+        val context = LocalContext.current
+        Button(
+            onClick = { openSecuritySettings(context) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        ) {
+            Text(stringResource(R.string.requests_open_security_settings))
+        }
+    }
+}
+
+/** The session is closed while the screen is recorded. A practice would look like the real area. */
+@Composable
+fun RecordedRequests(modifier: Modifier = Modifier, directory: Boolean = false) {
+    BlockedArea(R.string.requests_recorded_title, R.string.requests_recorded, directory, modifier)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BlockedArea(
+    title: Int,
+    text: Int,
+    directory: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit = {},
+) {
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -68,23 +98,17 @@ fun SetLockRequests(modifier: Modifier = Modifier, directory: Boolean = false) {
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         ) {
             Text(
-                stringResource(R.string.requests_set_lock_title),
+                stringResource(title),
                 Modifier.semantics { heading() },
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center,
             )
             Text(
-                stringResource(R.string.requests_set_lock),
+                stringResource(text),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
             )
-            val context = LocalContext.current
-            Button(
-                onClick = { openSecuritySettings(context) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-            ) {
-                Text(stringResource(R.string.requests_open_security_settings))
-            }
+            content()
         }
     }
 }

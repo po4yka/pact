@@ -119,7 +119,9 @@ fun PairingScreen(
     modifier: Modifier = Modifier,
     initialMarks: ImmutableSet<Int> = persistentSetOf(),
     qrContext: CoroutineContext = Dispatchers.Default,
+    deviceName: DeviceNameDraft? = null,
 ) {
+    if (state.step.inProgress) KeepScreenOn()
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -133,7 +135,7 @@ fun PairingScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             when (val step = state.step) {
-                PairingStep.Start -> StartStep(actions)
+                PairingStep.Start -> StartStep(actions, deviceName)
                 is PairingStep.Show -> ShowStep(step, state.part, qrMatrix, qrContext, actions)
                 is PairingStep.Scan -> ScanStep(state, scanner, actions)
                 is PairingStep.Compare,
@@ -201,9 +203,10 @@ internal fun StepText(text: String) {
 }
 
 @Composable
-private fun ColumnScope.StartStep(actions: PairingActions) {
+private fun ColumnScope.StartStep(actions: PairingActions, deviceName: DeviceNameDraft?) {
     StepTitle(stringResource(R.string.pairing_start_title))
     StepText(stringResource(R.string.pairing_start_text))
+    deviceName?.let { DeviceNameField(it) }
     Button(actions.start, Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.pairing_start_first))
     }

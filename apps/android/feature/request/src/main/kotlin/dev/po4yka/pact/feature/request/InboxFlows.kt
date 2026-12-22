@@ -19,6 +19,10 @@ internal class InboxFlows(private val session: RequestSession, private val scope
     val pairingSaved: Boolean
         get() = pairing?.state?.value?.step == PairingStep.Waiting
 
+    /** True while a lock of the session loses the work of both people. */
+    val pairingInProgress: Boolean
+        get() = pairing?.state?.value?.step?.inProgress == true
+
     private fun childScope(): CoroutineScope =
         CoroutineScope(scope.coroutineContext + SupervisorJob(scope.coroutineContext[Job]))
 
@@ -27,6 +31,7 @@ internal class InboxFlows(private val session: RequestSession, private val scope
         restart: () -> Unit,
         uncertain: () -> Unit,
         lockSession: () -> Unit,
+        deviceName: DeviceNameDraft? = null,
     ): RequestRoute.Pairing {
         val flowScope = childScope()
         val flow =
@@ -37,6 +42,7 @@ internal class InboxFlows(private val session: RequestSession, private val scope
                 restart = restart,
                 uncertain = uncertain,
                 lockSession = lockSession,
+                deviceName = deviceName,
             )
         pairingScope = flowScope
         pairing = flow

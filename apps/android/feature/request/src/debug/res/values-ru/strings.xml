@@ -84,10 +84,10 @@
     <string name="archive_restore">Восстановить архив</string>
     <string name="archive_warning">Обладатель файла и ключа сможет прочитать контакты, историю и настройки отклика даже после удаления оригиналов. Храните ключ отдельно.</string>
     <string name="archive_key">Ключ восстановления</string>
-    <string name="archive_store">Файл сохранён. Запишите 64 символа без пробелов и храните их отдельно от файла. Ключ исчезнет при выходе с этого экрана.</string>
+    <string name="archive_store">Файл сохранён. Запишите ключ и храните его отдельно от файла. Pact не сможет показать его снова. Если Pact заблокируется до того, как вы сохраните ключ, создайте новый архив.</string>
     <string name="archive_recorded">Ключ сохранён</string>
     <string name="archive_fresh">Введите ключ для восстановления данных в режиме чтения с новой идентичностью. Заново выполните сопряжение с каждым контактом. Ключи устройства и права останутся на старом телефоне.</string>
-    <string name="archive_digits">Введено %1$d из 64 символов. Используйте цифры 0–9 и буквы a–f без пробелов.</string>
+    <string name="archive_digits">Введено %1$d из 64 символов. Используйте цифры 0–9 и буквы a–f. Пробелы допустимы.</string>
     <string name="archive_records">Восстановленные данные</string>
     <string name="archive_history">Эти записи не подтверждают устройство и не разрешают операции. Выполните сопряжение заново при личной встрече.</string>
     <string name="archive_empty">На этом телефоне нет восстановленных данных.</string>
@@ -256,7 +256,7 @@
     <string name="paper_confirm">Подписи проверены для устройства %1$s. Сверьте код с надёжной записью, которую вы хранили отдельно от распечатки. Для проверки нажмите «Отмена». Продолжайте для отправки подписанного отзыва контактам только при потере телефона.</string>
     <string name="policy_history">История доверия и права</string>
     <string name="policy_linked">Устройства связаны. У каждого телефона свои права.</string>
-    <string name="policy_checks">Только проверка контакта</string>
+    <string name="policy_checks">Только проверка связи</string>
     <string name="policy_full">Все действия в пределах действующих связей</string>
     <string name="policy_revoked">Безвозвратно отозвать второе устройство</string>
     <string name="policy_devices">Основной телефон\n%1$s · %2$s\nВторой телефон\n%3$s · %4$s</string>
@@ -306,7 +306,7 @@
     <string name="remote_expanded">Развёрнуто</string>
     <string name="remote_reference">Выберите инструкцию. Этот выбор не подтверждает проверку чата.</string>
     <string name="remote_length">Код слишком длинный. Введите не более 256 символов.</string>
-    <string name="archive_invalid_digit">Допустимы только цифры 0–9 и строчные латинские буквы a–f. Уберите пробелы.</string>
+    <string name="archive_invalid_digit">Допустимы только цифры 0–9 и строчные латинские буквы a–f.</string>
     <string name="archive_extra">Ключ слишком длинный. Введите ровно 64 символа.</string>
     <string name="pending_title">Продолжить сохранённые операции</string>
     <string name="pending_failure">Не удалось прочитать сохранённые операции. Снова откройте контакты и повторите проверку.</string>

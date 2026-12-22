@@ -4,27 +4,15 @@ import Foundation
 public import Observation
 public import PactCoreFFI
 
-/// A message above the rows of the inbox.
-public nonisolated enum InboxMessage: Sendable, Equatable {
-    /// The pasted text is not a Pact request or answer.
-    case nothingUsable
-    /// The session could not open the pasted message, and it ended.
-    case couldNotOpen
-    /// The session could not make the request, and it ended.
-    case requestFailed
-    /// The session returned a specific failure.
-    case failed(ApprovalError)
-    /// The live request or answer is no longer available.
-    case expired
-}
-
 /// The inbox presents one selected contact and its current operation.
 ///
 /// "Paste" decides by the state, not by trial and error: with a request of
 /// this device that waits, the text is the answer; else it is a request of
-/// the contact. Each failure of the core ends the session, so the inbox
-/// then shows the "no contact" sentence under the message. While a call of
-/// the core runs, a new action that needs the core does nothing.
+/// the contact. Each failure of the core closes its exchange. A saved
+/// session reopens the journal, and the inbox selects the same contact again.
+/// Without a journal, the inbox then shows the "no contact" sentence under the
+/// message. While a call of the core runs, a new action that needs the core
+/// does nothing.
 @Observable
 public final class InboxModel {
     /// True when the session has a paired contact.
@@ -34,6 +22,8 @@ public final class InboxModel {
     /// True when the request of this device waits for an answer.
     public private(set) var outgoing = false
     private(set) var outgoingIntent = ApprovalIntent.contactCheck
+    /// What the waiting request asked, while the retention rules still allow the terms.
+    private(set) var outgoingTerms: ApprovalTerms?
     /// True when the answer of this device is ready to send again.
     public private(set) var answer = false
     /// The message above the rows.
@@ -47,7 +37,7 @@ public final class InboxModel {
     /// The open pairing flow.
     public private(set) var pairing: PairingModel?
 
-    @ObservationIgnored private let session: any RequestSession
+    @ObservationIgnored let session: any RequestSession
     @ObservationIgnored private let carrier: CarrierExplanation
     @ObservationIgnored private let pairingSession: (any PairingSession)?
     #if DEBUG
@@ -96,9 +86,11 @@ public final class InboxModel {
         incomingOpen = incoming != nil
         answerCapsule = selection.reply
         answer = selection.reply != nil
-        outgoingIntent =
-            records.first { $0.relationship == selection.contact.id && $0.status == .pending }?
-            .intent ?? .contactCheck
+        let record = records.first {
+            $0.relationship == selection.contact.id && !$0.incoming && $0.status == .pending
+        }
+        outgoingIntent = record?.intent ?? .contactCheck
+        outgoingTerms = record?.payment.map(ApprovalTerms.claimConfirmation) ?? record?.extra
     }
 
     var payments: (any PaymentSession)? { session as? any PaymentSession }
@@ -171,7 +163,7 @@ public final class InboxModel {
                 }
             } catch {
                 guard start == self.generation else { return }
-                await self.fail(error.reason.map(InboxMessage.failed) ?? .couldNotOpen)
+                await self.fail(error.reason, .couldNotOpen)
             }
         }
     }
@@ -193,6 +185,7 @@ public final class InboxModel {
     /// Opens a new review of the kept request after a failure.
     public func reviewAgain() async {
         message = nil
+        if incomingOpen, let incoming { return openReview(incoming) }
         guard let capsule = incomingCapsule else {
             closeReview()
             return
@@ -205,7 +198,7 @@ public final class InboxModel {
                 self.startReview(review, capsule: capsule)
             } catch {
                 guard start == self.generation else { return }
-                await self.fail(error.reason.map(InboxMessage.failed) ?? .couldNotOpen)
+                await self.fail(error.reason, .couldNotOpen)
             }
         }
     }
@@ -293,7 +286,10 @@ public final class InboxModel {
         guard start == generation else { return }
         if contact {
             hasContact = true
+        } else if await reselect() {
+            return
         } else {
+            guard start == generation else { return }
             clear()
             if leaveRoute {
                 route = .inbox
@@ -302,10 +298,36 @@ public final class InboxModel {
         }
     }
 
-    private func fail(_ failure: InboxMessage) async {
+    /// A parallel failure can have selected the contact again already.
+    func recoverSelection() async -> Bool {
+        if await session.hasContact() { return true }
+        return await reselect()
+    }
+
+    /// Selects the same contact in the journal that the session reopened after a failure.
+    func reselect() async -> Bool {
+        guard let contact = selectedContact, let journal = session as? any JournalSession else {
+            return false
+        }
+        let start = generation
+        guard let snapshot = try? await journal.perform(.select(contact.id), reason: ""),
+            start == generation, let selection = snapshot.selected,
+            selection.contact.id == contact.id
+        else { return false }
+        restore(selection, records: snapshot.records)
+        return true
+    }
+
+    /// `kept` tells what failed when the session is still open. The general texts of `reason` ask
+    /// for a new unlock.
+    private func fail(_ reason: ApprovalError?, _ kept: InboxMessage) async {
         closeReview()
         await sync(leaveRoute: true)
-        message = failure
+        switch reason {
+        case nil: message = kept
+        case .internalFailure where hasContact, .unavailable where hasContact: message = kept
+        case let reason?: message = .failed(reason)
+        }
     }
 
     private func startReview(_ review: ApprovalReview, capsule: Data) {
@@ -331,7 +353,9 @@ public final class InboxModel {
         flow = DecisionFlowModel(review: review, service: service)
         route = .review
     }
+}
 
+extension InboxModel {
     private func closeReview() {
         flow = nil
         route = .inbox
@@ -373,6 +397,7 @@ public final class InboxModel {
         hasContact = false
         selectedContact = nil
         outgoing = false
+        outgoingTerms = nil
         answer = false
     }
 
@@ -431,46 +456,15 @@ extension InboxModel {
             return original
         } catch {
             guard start == generation else { return nil }
-            lock()
-            message = (error as? ApprovalError).map(InboxMessage.failed) ?? .couldNotOpen
+            await fail(error as? ApprovalError, .couldNotOpen)
             return nil
         }
     }
-
 }
 
 extension InboxModel {
-    /// Makes a contact check and opens the send screen.
-    public func sendContactCheck() async {
-        await sendRequest(intent: .contactCheck) { () throws(RequestFailure) in
-            try await self.session.request()
-        }
-    }
-
-    func sendPayment(_ draft: PaymentDraft, with payments: any PaymentSession) async {
-        await sendRequest(intent: .claimConfirmation) { () throws(RequestFailure) in
-            try await payments.requestPayment(draft)
-        }
-    }
-
-    #if DEBUG
-        func sendDeferred(_ payment: PaymentDraft? = nil) async {
-            guard let payments, selectedContact != nil else { return }
-            let intent: ApprovalIntent = payment == nil ? .contactCheck : .claimConfirmation
-            await sendRequest(intent: intent) { () throws(RequestFailure) in
-                try await payments.requestDeferred(payment)
-            }
-        }
-
-        func sendAction(_ terms: ApprovalTerms, with journal: any JournalSession) async {
-            await sendRequest(intent: terms.intent) { () throws(RequestFailure) in
-                try await journal.requestAction(terms)
-            }
-        }
-    #endif
-
-    private func sendRequest(
-        intent: ApprovalIntent,
+    func sendRequest(
+        terms: ApprovalTerms,
         _ make: () async throws(RequestFailure) -> Data
     ) async {
         message = nil
@@ -485,7 +479,8 @@ extension InboxModel {
                 self.outgoingCapsule = capsule
                 self.outgoing = true
                 self.journalChanged = true
-                self.outgoingIntent = intent
+                self.outgoingIntent = terms.intent
+                self.outgoingTerms = terms
                 self.route = .send(.request)
                 #if DEBUG
                     if let contact = self.selectedContact {
@@ -494,7 +489,7 @@ extension InboxModel {
                 #endif
             } catch {
                 guard start == self.generation else { return }
-                await self.fail(error.reason.map(InboxMessage.failed) ?? .requestFailed)
+                await self.fail(error.reason, .requestFailed)
             }
         }
     }

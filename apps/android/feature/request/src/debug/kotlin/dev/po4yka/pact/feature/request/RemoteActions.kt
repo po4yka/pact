@@ -48,7 +48,10 @@ internal fun RemoteActions(
 ) {
     val session = model.persistent as? RemotePairing ?: return
     val operation = remember(model, book) { DirectoryOperation(model, book) }
-    val exchange = remember(operation) { RemoteExchange(operation, session) }
+    val exchange =
+        remember(operation) {
+            RemoteExchange(operation, session) { book.hasIdentity || model.deviceName.accept() }
+        }
     val state = exchange.state
     fun close() {
         exchange.state = null
@@ -71,6 +74,7 @@ internal fun RemoteActions(
     if (input != null) TransferButton(R.string.confirm_cancel, consumed)
     if (state != null)
         RemoteDialog(state, ::close) {
+            if (state.stage.isEmpty() && !book.hasIdentity) DeviceNameField(model.deviceName)
             RemoteContent(book, exchange, state, input?.uri, consumed)
         }
     operation.Status()

@@ -35,6 +35,7 @@ import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.readVaultBootTime
 import dev.po4yka.pact.feature.request.IncomingTransfer
+import dev.po4yka.pact.feature.request.RecordedRequests
 import dev.po4yka.pact.feature.request.RequestsHost
 import dev.po4yka.pact.feature.request.SetLockRequests
 import dev.po4yka.pact.feature.vault.VaultScreen
@@ -59,7 +60,7 @@ class MainActivity : ComponentActivity() {
     private var vaultRequests by mutableIntStateOf(0)
     private var contacts: RequestArea? by mutableStateOf(null)
     private var requests: RequestArea? by mutableStateOf(null)
-    private var requestsKey: Pair<Boolean, TrialSession?>? = null
+    private var requestsKey: Triple<Boolean, TrialSession?, Boolean>? = null
 
     /** The action of the shortcut calls this function on the main thread. */
     internal var lockVault: () -> Unit = { vault.lock() }
@@ -134,14 +135,14 @@ class MainActivity : ComponentActivity() {
             incoming = null
             importNotice = if (secure) R.string.import_unavailable else R.string.import_lock
         }
-        val key = secure to session
+        val key = Triple(secure, session, recording)
         if (key == requestsKey) return
         requestsKey = key
         val local: RequestArea = { onTask ->
             LocalRequests(dispatcher, previewEpoch, recording, onTask)
         }
         fun area(directory: Boolean): RequestArea? =
-            requestArea(secure, session, local, directory) { active, onTask ->
+            requestArea(secure, session, recording, local, directory) { active, onTask ->
                 val haptics by vault.hapticsEnabled.collectAsState()
                 val shared = incoming
                 RequestsHost(
@@ -167,7 +168,7 @@ class MainActivity : ComponentActivity() {
 
         requests = area(directory = false)
         contacts =
-            if (TRIAL_AVAILABLE && (!secure || session?.model?.hasDirectory == true))
+            if (TRIAL_AVAILABLE && (!secure || recording || session?.model?.hasDirectory == true))
                 area(directory = true)
             else null
     }
@@ -296,6 +297,7 @@ private typealias RequestArea = @Composable (onTask: (Boolean) -> Unit) -> Unit
 internal fun requestArea(
     secure: Boolean,
     session: TrialSession?,
+    recording: Boolean,
     local: RequestArea,
     directory: Boolean,
     unlocked: @Composable (TrialSession, (Boolean) -> Unit) -> Unit,
@@ -304,6 +306,9 @@ internal fun requestArea(
         !TRIAL_AVAILABLE -> local
         !secure -> { _ ->
             SetLockRequests(directory = directory)
+        }
+        recording -> { _ ->
+            RecordedRequests(directory = directory)
         }
         session == null -> null
         else -> { onTask ->

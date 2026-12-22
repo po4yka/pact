@@ -200,17 +200,15 @@ struct PaymentForm: View {
                 #endif
                 PromptCountLine(prompts: 2)
                 Button(requestsText("Sign the request")) {
-                    guard let reviewed = preview.reviewedInput(for: editor.draft) else {
-                        return
-                    }
-                    sign(reviewed, model: model, session: session)
+                    guard preview.reviewedInput(for: editor.draft) != nil else { return }
+                    sign(preview, model: model, session: session)
                 }
             }
             Button(requestsText("Edit terms")) { editor.preview = nil }
         }
     }
 
-    private func sign(_ reviewed: PaymentDraft, model: InboxModel, session: any PaymentSession) {
+    private func sign(_ reviewed: ReviewedPayment, model: InboxModel, session: any PaymentSession) {
         editor.checking = true
         #if DEBUG
             if editor.deferred {

@@ -166,6 +166,7 @@ private fun ConfirmationTerms(model: ReviewModel) {
 @Composable
 internal fun RequestIdentity(model: ReviewModel) {
     val id = model.request.requesterFingerprint
+    model.contact.localAlias?.let { DialogTerm(stringResource(R.string.alias_name), it) }
     if (id == null) {
         DialogTerm(stringResource(R.string.request_origin), model.request.requester)
     }

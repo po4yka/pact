@@ -39,8 +39,8 @@ private const val AUTHORIZATION_PROMPTS: UByte = 2u
  * Makes the request session of the trial path (ADR-038). The session loads the native library at
  * its first call, not here. [signer] makes the native signer. The session calls it once, at its
  * first use, so a build without a session never makes a signer. [deviceNames] gives the names of
- * this device in the order of preference. The offer carries the first name that the core accepts,
- * or [FALLBACK_DEVICE_NAME].
+ * this device in the order of preference. The first one is the proposal that the user can change
+ * before the first card of this device exists.
  */
 public fun requestSession(
     signer: () -> ApprovalSigner,
@@ -75,7 +75,7 @@ internal fun offerDeviceName(
 internal class TrialRequestSession(
     signerFactory: () -> ApprovalSigner,
     private val dispatcher: CoroutineDispatcher,
-    private val deviceNames: () -> List<String>,
+    deviceNames: () -> List<String>,
     private val store: RequestStore,
     exchangeFactory: (TrialNative) -> TrialExchange,
 ) :
@@ -85,6 +85,10 @@ internal class TrialRequestSession(
     RemotePairing,
     EmergencyExport,
     RecoveryJournal {
+    @Volatile override var deviceName: String = deviceNames().firstOrNull().orEmpty()
+
+    override fun normalizedDeviceName(name: String): String? = trialDeviceName(name)
+
     private val signer = lazy(signerFactory)
     private val mutex = Mutex()
     private val current =
@@ -206,7 +210,7 @@ internal class TrialRequestSession(
 
     override suspend fun restoreArchive(file: ByteArray, recoveryKey: String): RecoveredData =
         call {
-            it.restoreArchive(file, recoveryKey, offerDeviceName(deviceNames())).historical()
+            it.restoreArchive(file, recoveryKey, offerDeviceName(listOf(deviceName))).historical()
         }
 
     override suspend fun recoveredData(): RecoveredData = call { it.recoveredData().historical() }
@@ -347,7 +351,7 @@ internal class TrialRequestSession(
     ): RemoteProgress = call { exchange ->
         val name =
             if (command == RemoteCommand.CREATE || command == RemoteCommand.OPEN)
-                offerDeviceName(deviceNames())
+                offerDeviceName(listOf(deviceName))
             else text
         val run = { exchange.remoteProgress(command, bytes, name, witness, native) }
         when (command) {
@@ -374,7 +378,7 @@ internal class TrialRequestSession(
         it.accept(reply).toModel()
     }
 
-    override suspend fun offer(): ByteArray = call { it.offer(offerDeviceName(deviceNames())) }
+    override suspend fun offer(): ByteArray = call { it.offer(offerDeviceName(listOf(deviceName))) }
 
     override suspend fun compare(peer: ByteArray): PairingCode = call { it.compare(peer).toModel() }
 

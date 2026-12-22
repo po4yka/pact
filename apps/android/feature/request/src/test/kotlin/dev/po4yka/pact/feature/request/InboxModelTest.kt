@@ -67,6 +67,10 @@ internal class FakeSession : RequestSession {
     override suspend fun accept(reply: ByteArray): ResponseResult =
         guarded("accept") { confirmedResult() }
 
+    override var deviceName = "Test phone"
+
+    override fun normalizedDeviceName(name: String): String? = name.trim().ifEmpty { null }
+
     override suspend fun offer(): ByteArray = throw RequestException(RequestFailure.Unavailable)
 
     override suspend fun compare(peer: ByteArray): PairingCode =

@@ -52,6 +52,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     @MainActor
     private func pair(_ app: XCUIApplication, _ configuration: FlowConfiguration) {
         tapButton(app, configuration.russian ? "Создать пару с контактом" : "Pair with a contact")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         for _ in 1...2 {
             tap(app, "pairing.show.scan")
@@ -105,9 +106,6 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(app.navigationBars["Remote contact"].waitForExistence(timeout: Self.timeout))
         scrollTo(field, in: app)
         XCTAssertTrue(field.isHittable, "The field is on the page")
-        field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "\n")
-        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout))
         scrollTo(app.buttons["Create invitation"].firstMatch, in: app)
         tapButton(app, "Create invitation")
         let error = element(app, "deviceName.error")

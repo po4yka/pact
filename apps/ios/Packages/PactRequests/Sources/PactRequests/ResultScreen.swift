@@ -201,13 +201,22 @@ enum ResultPresentation {
 public struct ResultScreen: View {
     private let outcome: ApprovalOutcome
     private let remote: String?
+    private let contact: SavedContact?
+    private let terms: ApprovalTerms?
 
     @Environment(\.locale) private var locale
     @Environment(\.hapticFeedbackEnabled) private var hapticFeedbackEnabled
     @State private var appeared = false
 
-    /// Creates the screen of `outcome`.
-    public init(outcome: ApprovalOutcome, remote: String? = nil) {
+    /// Creates the screen of `outcome`. `contact` and `terms` tell which request the answer is for.
+    public init(
+        outcome: ApprovalOutcome,
+        remote: String? = nil,
+        contact: SavedContact? = nil,
+        terms: ApprovalTerms? = nil
+    ) {
+        self.contact = contact
+        self.terms = terms
         self.remote = remote
         self.outcome = outcome
     }
@@ -233,6 +242,23 @@ public struct ResultScreen: View {
         } header: {
             Text(requestsText("Facts"))
                 .foregroundStyle(Color(uiColor: .label))
+        }
+    }
+
+    @ViewBuilder private var requestSection: some View {
+        if let contact {
+            Section {
+                DeviceIdentity(
+                    name: contact.name,
+                    fingerprint: contact.fingerprint,
+                    alias: contact.localAlias
+                )
+                .accessibilityIdentifier("result.contact")
+                if let terms { Text(terms.intent.title).font(.headline) }
+            } header: {
+                Text(requestsText("Your request"))
+                    .foregroundStyle(Color(uiColor: .label))
+            }
         }
     }
 
@@ -268,6 +294,8 @@ public struct ResultScreen: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("result.decision")
             }
+            requestSection
+            if let terms { TermsSection(terms: terms) }
             factList
         }
         .navigationTitle(Text(requestsText("Result")))

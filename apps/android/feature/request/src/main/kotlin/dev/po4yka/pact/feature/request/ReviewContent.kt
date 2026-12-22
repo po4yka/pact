@@ -54,7 +54,10 @@ internal fun ReviewContent(
         item {
             ContactHeader(
                 localName =
-                    request.requesterFingerprint?.let { stringResource(R.string.request_origin) }
+                    model.contact.localAlias
+                        ?: request.requesterFingerprint?.let {
+                            stringResource(R.string.request_origin)
+                        }
                         ?: request.requester,
                 deviceName =
                     request.requesterFingerprint?.let {

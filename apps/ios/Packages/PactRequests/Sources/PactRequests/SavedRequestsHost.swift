@@ -98,6 +98,7 @@ private struct DirectoryScreen: View {
             if (model.busy && model.snapshot == nil) || model.needsRefresh {
                 ProgressView()
             } else if let snapshot = model.snapshot {
+                if let failure = model.failure { DirectoryFailure(text: failure) }
                 #if DEBUG
                     if model.pending != nil || model.readingFile || model.invalidFile {
                         FileActions(directory: model)
