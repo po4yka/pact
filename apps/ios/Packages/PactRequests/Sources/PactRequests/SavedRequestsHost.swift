@@ -89,7 +89,7 @@ private struct DirectoryScreen: View {
         @State private var circle = false
         @State private var devices = false
         @State private var remote: RemoteEditor?
-        @State private var archive = false
+        @State private var archive: ArchiveEditor?
         @State private var search = DirectorySearch()
     #endif
 
@@ -183,9 +183,7 @@ private struct DirectoryScreen: View {
         .highlightsNewContact(model, $highlighted, isActive: showRequests == nil)
         #if DEBUG
             .onChange(of: model.pairing == nil) { search = DirectorySearch() }
-            .sheet(isPresented: $archive) {
-                if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }
-            }
+            .modifier(ArchiveSheet(editor: $archive, model: model, showRequests: showRequests))
             .sheet(isPresented: $circle) {
                 if model.snapshot != nil { CirclePanel(model: model) }
             }
@@ -207,7 +205,7 @@ private struct DirectoryScreen: View {
         #endif
         .onChange(of: model.snapshot == nil) { _, locked in
             #if DEBUG
-                if locked { remote = nil; devices = false; archive = false; circle = false }
+                if locked { remote = nil; devices = false; circle = false }
             #endif
             if locked {
                 revoking = nil; confirmCreate = false; history = false; lookup = nil;
@@ -263,7 +261,9 @@ private struct DirectoryScreen: View {
                     Button(requestsText("Trust circle")) { circle = true }
                 }
                 Button(requestsText("Link devices")) { devices = true }
-                Button(requestsText("Encrypted archive")) { archive = true }
+                Button(requestsText("Encrypted archive")) {
+                    if archive == nil { archive = ArchiveEditor() }
+                }
                 Button(requestsText("Notifications")) { notifications = true }
             } header: {
                 Text(requestsText("Devices and settings"))

@@ -2,6 +2,7 @@
 
 #if DEBUG
     import Foundation
+    import Observation
     import PactCoreFFI
     import PactDesign
     public import SwiftUI
@@ -30,26 +31,157 @@
         }
     }
 
-    struct ArchivePanel: View {
+    /// The state of one archive sheet. ``ArchiveSheet`` owns it, for the reason in ``PaymentEditor``.
+    /// The recovery key is a secret. It stays in memory only: ``forget()`` removes it at the end of the
+    /// step, and ``retire()`` removes it when the sheet closes, when the journal locks and when the app
+    /// goes to the background. If a lock removes the presenting view itself, the editor goes with it.
+    @Observable
+    final class ArchiveEditor: Identifiable {
+        private(set) var key = ""
+        private(set) var output: TransferFile?
+        private(set) var recovered: ArchivedData?
+        private(set) var reading = false
+        private(set) var retired = false
+        var file: Data?
+        var checkedFile: TransferFile?
+        var document: TransferFile?
+        var failed = false
+        var wrongFile = false
+        @ObservationIgnored private var started = false
+
+        /// The key that the user types. A closed sheet cannot write it back.
+        var typedKey: String {
+            get { key }
+            set { if !retired { key = newValue } }
+        }
+
+        /// True one time. The first read of the restored data ends the step, so a sheet that the
+        /// system builds again must not repeat it.
+        func start() -> Bool {
+            defer { started = true }
+            return !started
+        }
+
+        func forget() {
+            checkedFile = nil
+            key = ""
+            document = nil
+            output = nil
+            file = nil
+        }
+
+        /// Ends the presentation. The result of an operation that still runs is not kept.
+        func retire() {
+            retired = true
+            forget()
+            recovered = nil
+        }
+
+        /// Takes the typed key at once, so a second tap cannot submit it again.
+        func takeRestore() -> PortableAction? {
+            guard let file, ArchiveKeyEntry.canSubmit(key) else { return nil }
+            defer { key = "" }
+            return .restore(file: file, key: key)
+        }
+
+        func perform(_ action: PortableAction, in model: SavedInbox) async {
+            guard !retired, !Task.isCancelled else { return }
+            let result = await model.portable(action)
+            guard !retired, model.snapshot != nil else { return }
+            switch result {
+            case .recovered(let data):
+                forget()
+                recovered = data
+            case .archive(let bytes, let recoveryKey):
+                output = TransferFile(bytes, type: .archive)
+                key = recoveryKey
+            default: failed = true
+            }
+        }
+
+        func read(_ url: URL, type: TransferType, in model: SavedInbox) {
+            forget()
+            reading = true
+            let generation = model.transferGeneration
+            Task {
+                defer { reading = false }
+                do {
+                    let data = try await Task.detached {
+                        let bytes = try type.read(url)
+                        if type == .archive { try TrialTransfer.checkArchive(bytes) }
+                        return bytes
+                    }.value
+                    guard !retired, generation == model.transferGeneration else { return }
+                    if type == .archive {
+                        file = data
+                    } else if case .checkedLostDevice(true) = await model.portable(
+                        .checkLostDevice(data)
+                    ) {
+                        guard !retired, generation == model.transferGeneration else { return }
+                        checkedFile = TransferFile(data, type: .capsule)
+                    } else {
+                        wrongFile = true
+                    }
+                } catch {
+                    if type == .archive { failed = true } else { wrongFile = true }
+                }
+            }
+        }
+    }
+
+    /// Presents the archive sheet and ends the life of its secrets with the presentation.
+    struct ArchiveSheet: ViewModifier {
+        @Binding var editor: ArchiveEditor?
         let model: SavedInbox
         let showRequests: (() -> Void)?
+        @Environment(\.scenePhase) private var phase
+
+        /// The system sets nil when the user swipes the sheet down.
+        var presented: Binding<ArchiveEditor?> {
+            Binding(get: { editor }, set: { if $0 == nil { end() } })
+        }
+
+        func body(content: Content) -> some View {
+            content
+                .sheet(item: presented) { shown in
+                    if model.snapshot != nil {
+                        ArchivePanel(editor: shown, model: model, showRequests: showRequests) {
+                            close(shown)
+                        }
+                    }
+                }
+                .onChange(of: model.snapshot == nil) { _, locked in
+                    if locked { end() }
+                }
+                .onChange(of: phase) { _, next in
+                    if next == .background { end() }
+                }
+        }
+
+        func close(_ shown: ArchiveEditor) {
+            shown.retire()
+            if editor === shown { editor = nil }
+        }
+
+        /// The sheet can have no content at this time, because the system builds it again.
+        private func end() {
+            editor?.retire()
+            editor = nil
+        }
+    }
+
+    struct ArchivePanel: View {
+        @Bindable var editor: ArchiveEditor
+        let model: SavedInbox
+        let showRequests: (() -> Void)?
+        /// Ends the presentation, for the reason in ``PaymentForm/close``.
+        let close: () -> Void
         @Environment(\.hapticFeedbackEnabled) private var haptics
-        @Environment(\.dismiss) private var dismiss
         @Environment(\.scenePhase) private var phase
         @State private var importing = false
         @State private var importType = TransferType.archive
-        @State private var checkedFile: TransferFile?
-        @State private var wrongFile = false
         @State private var exportConsent = false
         @State private var clearConsent = false
-        @State private var document: TransferFile?
-        @State private var output: TransferFile?
-        @State private var file: Data?
-        @State private var key = ""
-        @State private var recovered: ArchivedData?
-        @State private var reading = false
-        @State private var failed = false
-        @State private var retired = false
 
         var body: some View {
             NavigationStack {
@@ -65,18 +197,19 @@
             }
             .privacyCover()
             .interactiveDismissDisabled(model.busy)
-            .task {
-                if model.snapshot?.hasIdentity == true { await perform(.recovered) }
+            .onAppear {
+                guard editor.start(), model.snapshot?.hasIdentity == true else { return }
+                Task { await editor.perform(.recovered, in: model) }
             }
-            .modifier(TransferExport(document: $document))
+            .modifier(TransferExport(document: $editor.document))
             .fileImporter(
                 isPresented: $importing,
                 allowedContentTypes: [importType.content]
             ) { result in
                 guard let url = try? result.get() else { return }
-                read(url, type: importType)
+                editor.read(url, type: importType, in: model)
             }
-            .onChange(of: phase) { _, next in
+            .onChange(of: phase, initial: true) { _, next in
                 if next == .background { close() }
             }
             .confirmationDialog(
@@ -84,12 +217,12 @@
                 isPresented: $clearConsent
             ) {
                 Button(requestsText("Delete restored data"), role: .destructive) {
-                    Task { await perform(.clear) }
+                    Task { await editor.perform(.clear, in: model) }
                 }
             }
             .alert(
                 Text(requestsText("Could not open or save the archive. Check the file and key.")),
-                isPresented: $failed
+                isPresented: $editor.failed
             ) {}
             .alert(
                 Text(
@@ -97,18 +230,18 @@
                         "Pact could not verify this file for the phone that created the archive."
                     )
                 ),
-                isPresented: $wrongFile
+                isPresented: $editor.wrongFile
             ) {}
         }
 
         private var contents: some View {
             List {
                 if let snapshot = model.snapshot {
-                    if reading || model.busy {
+                    if editor.reading || model.busy {
                         ProgressView()
                     } else if snapshot.hasIdentity {
                         export
-                        if let recovered {
+                        if let recovered = editor.recovered {
                             if let plan = recovered.replacement {
                                 replacement(plan, records: recovered)
                             } else if !recovered.contacts.isEmpty || !recovered.history.isEmpty
@@ -141,18 +274,20 @@
                     )
                 )
                 Button(requestsText("Check the old revocation file")) {
-                    checkedFile = nil
+                    editor.checkedFile = nil
                     importType = .capsule
                     importing = true
                 }
-                if let checkedFile {
+                if let checkedFile = editor.checkedFile {
                     Text(
                         requestsText(
                             "The file matches the old phone. Send it only to those contacts. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block."
                         )
                     )
                     Button(requestsText("Share the verified file")) {
-                        guard !retired, phase == .active, model.snapshot != nil else { return }
+                        guard !editor.retired, phase == .active, model.snapshot != nil else {
+                            return
+                        }
                         checkedFile.share()
                     }
                 }
@@ -209,18 +344,18 @@
 
         private var export: some View {
             Section {
-                if let output {
+                if let output = editor.output {
                     Text(
                         requestsText(
                             "Write down this key and store it separately from the file. Pact cannot show it again."
                         )
                     )
-                    Text(verbatim: ArchiveKeyEntry.grouped(key))
+                    Text(verbatim: ArchiveKeyEntry.grouped(editor.key))
                         .font(.body.monospaced())
                         .privacySensitive()
                         .fixedSize(horizontal: false, vertical: true)
-                    Button(requestsText("Save encrypted archive")) { document = output }
-                    Button(requestsText("Hide key")) { forget() }
+                    Button(requestsText("Save encrypted archive")) { editor.document = output }
+                    Button(requestsText("Hide key")) { editor.forget() }
                 } else {
                     Button(requestsText("Create encrypted archive")) { exportConsent = true }
                         .confirmationDialog(
@@ -228,7 +363,7 @@
                             isPresented: $exportConsent
                         ) {
                             Button(requestsText("Create encrypted archive")) {
-                                Task { await perform(.export(haptics: haptics)) }
+                                Task { await editor.perform(.export(haptics: haptics), in: model) }
                             }
                         } message: {
                             Text(
@@ -258,94 +393,34 @@
                     importType = .archive
                     importing = true
                 }
-                if let file {
+                if editor.file != nil {
                     DeviceNameField(draft: model.deviceName)
                     recoveryKeyInput
                     Button(requestsText("Restore data and create new identity")) {
-                        guard ArchiveKeyEntry.canSubmit(key), model.acceptsDeviceName() else {
+                        guard model.acceptsDeviceName(), let restore = editor.takeRestore()
+                        else {
                             return
                         }
-                        let submitted = key
-                        key = ""
-                        Task { await perform(.restore(file: file, key: submitted)) }
+                        Task { await editor.perform(restore, in: model) }
                     }
-                    .disabled(!ArchiveKeyEntry.canSubmit(key))
+                    .disabled(!ArchiveKeyEntry.canSubmit(editor.key))
                 }
             }
-        }
-
-        private func read(_ url: URL, type: TransferType) {
-            forget()
-            reading = true
-            let generation = model.transferGeneration
-            Task {
-                defer { reading = false }
-                do {
-                    let data = try await Task.detached {
-                        let bytes = try type.read(url)
-                        if type == .archive { try TrialTransfer.checkArchive(bytes) }
-                        return bytes
-                    }.value
-                    guard !retired, generation == model.transferGeneration else { return }
-                    if type == .archive {
-                        file = data
-                    } else if case .checkedLostDevice(true) = await model.portable(
-                        .checkLostDevice(data)
-                    ) {
-                        guard !retired, generation == model.transferGeneration else { return }
-                        checkedFile = TransferFile(data, type: .capsule)
-                    } else {
-                        wrongFile = true
-                    }
-                } catch {
-                    if type == .archive { failed = true } else { wrongFile = true }
-                }
-            }
-        }
-
-        private func perform(_ action: PortableAction) async {
-            guard !retired, !Task.isCancelled else { return }
-            let result = await model.portable(action)
-            guard !retired, model.snapshot != nil else { return }
-            switch result {
-            case .recovered(let data):
-                forget()
-                recovered = data
-            case .archive(let bytes, let recoveryKey):
-                output = TransferFile(bytes, type: .archive)
-                key = recoveryKey
-            default: failed = true
-            }
-        }
-
-        private func forget() {
-            checkedFile = nil
-            key = ""
-            document = nil
-            output = nil
-            file = nil
-        }
-
-        private func close() {
-            retired = true
-            forget()
-            recovered = nil
-            dismiss()
         }
     }
 
     private extension ArchivePanel {
         @ViewBuilder var recoveryKeyInput: some View {
             Text(requestsText("Enter 64 characters without spaces. Use 0–9 and lowercase a–f."))
-            SecureField(text: $key) { Text(requestsText("Recovery key")) }
+            SecureField(text: $editor.typedKey) { Text(requestsText("Recovery key")) }
                 .textInputAutocapitalization(.never)
                 .sensitiveTextEntry()
                 .keyboardType(.asciiCapable)
                 .privacySensitive()
-            Text(requestsText("\(key.count) of 64 characters"))
+            Text(requestsText("\(editor.key.count) of 64 characters"))
                 .monospacedDigit()
                 .accessibilityIdentifier("archive.key.count")
-            if !ArchiveKeyEntry.hasValidCharacters(key) {
+            if !ArchiveKeyEntry.hasValidCharacters(editor.key) {
                 Text(
                     requestsText(
                         "The key contains an invalid character. Check the case and remove spaces."

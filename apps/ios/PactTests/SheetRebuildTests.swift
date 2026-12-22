@@ -114,8 +114,8 @@ import UIKit
 
 /// A window with the content of a sheet.
 @MainActor
-private struct SheetHost {
-    private let window: UIWindow
+struct SheetHost {
+    let window: UIWindow
 
     init(_ content: some View, phase: ScenePhase = .active) throws {
         let scene = try #require(

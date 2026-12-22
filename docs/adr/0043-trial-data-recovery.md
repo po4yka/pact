@@ -10,6 +10,8 @@ Use the [archive envelope](../VAULT-AND-ARCHIVE.md#archive-envelope) with key mo
 
 Keep the key in a Rust secret buffer until the client reads it once. Reject the read after lock. Show the key only in a protected view. Exclude it from diagnostic output. The clients cannot guarantee that they erase all copies of a platform string.
 
+On iOS, the view that presents the archive sheet holds the key, the typed key included. The system builds the content of a sheet again when an iPhone Duo opens or closes, and the sheet would lose a key that it holds itself. Keep the key in memory only. Remove it when the step ends, when the sheet closes, when the journal locks and when the app goes to the background.
+
 The plaintext is an array of 1 to 4,096 maps of the form `{0: class, 1: id, 2: value}`. Each identifier has 32 bytes. The pair of class and identifier must be unique. Flags are unsigned 0 or 1. The closed value schemas below are smaller than the 256 KiB item limit.
 
 | Class | Identifier | Value |
