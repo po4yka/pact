@@ -8,7 +8,7 @@
     @testable import PactRequests
 
     /// An open journal that answers only the archive operations. `hold()` stops the next one until
-    /// `release()`.
+    /// `release()`, for at most 10 seconds.
     nonisolated final class ArchiveSession: JournalSession {
         static let key = String(repeating: "0123456789abcdef", count: 4)
 
@@ -41,9 +41,13 @@
             reason: String
         ) async throws -> PortableResult {
             if case .checkLostDevice = action { checks.withLock { $0 += 1 } }
-            while held.withLock({ $0 }) { try await Task.sleep(for: .milliseconds(5)) }
+            for _ in 0..<2_000 where held.withLock({ $0 }) {
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            if held.withLock({ $0 }) { throw CancellationError() }
             return switch action {
             case .export: .archive(file: Data([1]), key: Self.key)
+            case .circle: .circle([])
             case .trustHistory: .trustHistory([])
             case .checkLostDevice: .checkedLostDevice(true)
             case .recovered, .restore, .clear:

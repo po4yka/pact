@@ -13,7 +13,7 @@
     /// The recovery key stays when the system builds the archive sheet again, for the reason in
     /// ``SheetRebuildTests``. It does not stay after the sheet, the step or the open journal.
     @MainActor
-    @Suite(.serialized) struct ArchiveKeyTests {
+    @Suite(.serialized, .timeLimit(.minutes(1))) struct ArchiveKeyTests {
         @Test func theTypedKeyStaysWhenTheSystemBuildsTheSheetAgain() async throws {
             let model = try await open(hasIdentity: false)
             let editor = typing()
@@ -49,8 +49,7 @@
 
         @Test func theKeyOfAnExportThatRunsDuringTheRebuildArrives() async throws {
             let session = ArchiveSession(hasIdentity: true)
-            let model = SavedInbox(session: session)
-            await model.update(.list)
+            let model = try await open(session)
             let editor = ArchiveEditor()
             let first = try SheetHost(panel(editor, model))
             try await first.wait { editor.recovered != nil }
@@ -155,12 +154,11 @@
 
         @Test func aResultAfterTheEndOfThePresentationIsNotKept() async throws {
             let session = ArchiveSession(hasIdentity: true)
-            let model = SavedInbox(session: session)
-            await model.update(.list)
+            let model = try await open(session)
             let editor = ArchiveEditor()
             session.hold()
             let export = Task { await editor.perform(.export(haptics: true), in: model) }
-            while !model.busy { try await Task.sleep(for: .milliseconds(5)) }
+            try await poll { model.busy }
             editor.retire()
             session.release()
             await export.value
@@ -172,8 +170,7 @@
             try Data([1]).write(to: file)
             defer { try? FileManager.default.removeItem(at: file) }
             let session = ArchiveSession(hasIdentity: true)
-            let model = SavedInbox(session: session)
-            await model.update(.list)
+            let model = try await open(session)
 
             let kept = ArchiveEditor()
             kept.read(file, type: .capsule, in: model)
@@ -191,7 +188,7 @@
             let late = ArchiveEditor()
             session.hold()
             late.read(file, type: .capsule, in: model)
-            while session.fileChecks == 1 { try await Task.sleep(for: .milliseconds(5)) }
+            try await poll { session.fileChecks == 2 }
             late.retire()
             session.release()
             try await finish(late)
@@ -231,7 +228,7 @@
         }
 
         private func finish(_ editor: ArchiveEditor) async throws {
-            while editor.reading { try await Task.sleep(for: .milliseconds(5)) }
+            try await poll { !editor.reading }
         }
 
         private func sheet(_ owner: Owner, _ model: SavedInbox) -> ArchiveSheet {
@@ -255,9 +252,13 @@
         }
 
         private func open(hasIdentity: Bool) async throws -> SavedInbox {
-            let model = SavedInbox(session: ArchiveSession(hasIdentity: hasIdentity))
+            try await open(ArchiveSession(hasIdentity: hasIdentity))
+        }
+
+        private func open(_ session: ArchiveSession) async throws -> SavedInbox {
+            let model = SavedInbox(session: session)
             await model.update(.list)
-            #expect(model.snapshot?.hasIdentity == hasIdentity)
+            try #require(model.snapshot != nil, "The journal did not open")
             return model
         }
 

@@ -13,7 +13,7 @@ import UIKit
 /// presentation, because the simulator of CI cannot change the display. The tests run inside the
 /// application, because a window needs a window scene.
 @MainActor
-@Suite(.serialized) struct SheetRebuildTests {
+@Suite(.serialized, .timeLimit(.minutes(1))) struct SheetRebuildTests {
     @Test func theInputStaysWhenTheSystemBuildsTheSheetAgain() async throws {
         let editor = PaymentEditor()
         let first = try SheetHost(PaymentForm(editor: editor) {})
@@ -112,6 +112,19 @@ import UIKit
     #endif
 }
 
+/// Waits for at most 5 seconds. Then the test fails at the line of the call.
+@MainActor
+func poll(
+    sourceLocation: SourceLocation = #_sourceLocation,
+    until condition: () -> Bool
+) async throws {
+    for _ in 0..<500 {
+        if condition() { return }
+        try await Task.sleep(for: .milliseconds(10))
+    }
+    try #require(condition(), "The wait reached its limit", sourceLocation: sourceLocation)
+}
+
 /// A window with the content of a sheet.
 @MainActor
 struct SheetHost {
@@ -140,10 +153,13 @@ struct SheetHost {
         return try #require(first(type, in: window))
     }
 
-    func wait(for condition: () -> Bool) async throws {
-        for _ in 0..<200 where !condition() {
+    func wait(
+        sourceLocation: SourceLocation = #_sourceLocation,
+        for condition: () -> Bool
+    ) async throws {
+        try await poll(sourceLocation: sourceLocation) {
             window.layoutIfNeeded()
-            try await Task.sleep(for: .milliseconds(10))
+            return condition()
         }
     }
 
