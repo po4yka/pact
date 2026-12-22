@@ -517,7 +517,6 @@ A rule that this document adds later, and that ARCHITECTURE.md and PLATFORM-STAC
 | Candidate rule | Added | Sections |
 | --- | --- | --- |
 | The shared motion tokens; no duration, curve, or spring of a screen; only the standard tokens on a review, a confirmation, or a result screen; a release that continues the speed of the finger; a visible press response on a custom control | 16 December 2026 | [§2.5](#25-motion-and-haptics), [§2.5.1](#251-motion-tokens) |
-| The label color as the tint of a text button in a row of an iOS `List` | 22 December 2026 | [§2.1](#21-color), [§9.2](#92-ios-27-and-liquid-glass) |
 
 ### 10.3. Decisions of the owner
 
@@ -549,6 +548,7 @@ The named sections state the rules.
 | Badges | A badge with the count of pending requests on the application icon only when the user turns it on; off by default. No badge on a tab or a destination. No limit on the number of root tabs | Owner | [§5.1](#51-lock-and-start), [§8](#8-excluded-patterns), [§9.2](#92-ios-27-and-liquid-glass) |
 | Status in a bar | The terms and the facts stay in the content layer; a compact status view of the contact can show in the navigation bar or the top app bar | Owner | [§9.1](#91-rules-for-both-platforms) |
 | Names on a root screen | Contact names and device names can show on the root screen of a tab after unlock, if the screen has the privacy cover or `FLAG_SECURE` | Owner, 21 December 2026 | [§9.1](#91-rules-for-both-platforms) |
+| Text buttons in a list on iOS | A text button in a row of a `List` uses the label color as its tint; a filled control in the list, and a screen that a row opens, keep the system accent | Owner, 22 December 2026 | [§2.1](#21-color), [§9.2](#92-ios-27-and-liquid-glass) |
 | Status color on glass | A status color can tint glass only on an element that also shows the text label of the status | Owner | [§9.2](#92-ios-27-and-liquid-glass) |
 | Empty state | A calm illustration without status colors is permitted | Owner | [§4](#4-components), [§9.4](#94-component-mapping) |
 | Flexible app bars | Permitted on each Android screen except the review screen | Owner | [§9.3](#93-android-and-material-3) |
