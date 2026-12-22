@@ -119,13 +119,14 @@ class PactApplication : Application() {
 }
 
 /**
- * The names of this device for the pairing offer, in the order of preference: the device name of
- * the system settings, then the model name. Both need no permission.
+ * The proposal for the name of this device: the device name of the system settings, which needs no
+ * permission. The model name is no proposal, because contacts cannot tell two such phones apart.
  */
 internal fun Context.deviceNames(): List<String> =
     listOfNotNull(
-        Settings.Global.getString(contentResolver, Settings.Global.DEVICE_NAME),
-        Build.MODEL,
+        Settings.Global.getString(contentResolver, Settings.Global.DEVICE_NAME)?.takeIf {
+            it != Build.MODEL
+        },
     )
 
 private val mainHandler: Handler by lazy { Handler(Looper.getMainLooper()) }

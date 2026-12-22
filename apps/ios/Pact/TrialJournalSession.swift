@@ -56,6 +56,7 @@
                 do throws(TrialFailure) {
                     return try await saved.perform(action)
                 } catch {
+                    await replace(saved, after: error)
                     throw ApprovalError(error)
                 }
             }
@@ -70,6 +71,7 @@
                 return try await engine.previewAction(draft)
             } catch {
                 if case .family = draft, error == .rejected { throw RequestFailure() }
+                await replace(engine, after: error)
                 throw RequestFailure(error == .stale ? .unavailable : ApprovalError(error))
             }
         }
@@ -106,6 +108,7 @@
                 return result
             } catch {
                 let failure = action.signs ? signer.finish() : nil
+                await replace(saved, after: error)
                 if error == .outcomeUnknown { throw ApprovalError.outcomeUnknown }
                 if failure == nil, error == .rejected { throw error }
                 throw failure ?? ApprovalError(error)
@@ -126,6 +129,7 @@
                 return result
             } catch {
                 let failure = signer.finish()
+                await replace(saved, after: error)
                 if error == .outcomeUnknown { throw ApprovalError.outcomeUnknown }
                 throw failure ?? ApprovalError(error)
             }

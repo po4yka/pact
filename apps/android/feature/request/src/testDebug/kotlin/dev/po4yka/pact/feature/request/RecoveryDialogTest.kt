@@ -27,6 +27,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 private const val RECOVERY_KEY_LENGTH = 64
+private const val HEX_DIGITS = "0123456789abcdef"
+private val RECOVERY_KEY = HEX_DIGITS.repeat(RECOVERY_KEY_LENGTH / HEX_DIGITS.length)
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -34,6 +36,8 @@ private const val RECOVERY_KEY_LENGTH = 64
 class RecoveryDialogTest {
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
     @get:Rule val compose = createComposeRule()
+
+    private val name = DeviceNameDraft(PairingSession("a"))
 
     @Test
     fun olderArchivesOfferPairingWithoutClaimingTheyCanCheckTheLostPhone() {
@@ -90,15 +94,17 @@ class RecoveryDialogTest {
 
     @Test
     fun invalidKeyNeverSubmitsThePreviousSecret() {
-        compose.setContent { Themed { RecoveryKeyDialog({}) { error("Unexpected restore") } } }
-        val entry = compose.onNode(hasSetTextAction())
+        compose.setContent {
+            Themed { RecoveryKeyDialog(name, {}) { error("Unexpected restore") } }
+        }
+        val entry = compose.onNode(hasSetTextAction() and hasText("Recovery key"))
         val confirm = compose.onNode(hasClickAction() and hasText("Restore archive"))
         entry.performTextReplacement("a".repeat(RECOVERY_KEY_LENGTH))
         confirm.assertIsEnabled()
         entry.performTextReplacement("b".repeat(RECOVERY_KEY_LENGTH + 1))
         compose.onNodeWithText("The key is too long.", substring = true).assertIsDisplayed()
         confirm.assertIsNotEnabled()
-        listOf("A", " ", "ы").forEach {
+        listOf("A", "ы").forEach {
             entry.performTextReplacement("0".repeat(RECOVERY_KEY_LENGTH - 1) + it)
             compose.onNodeWithText("Use only digits", substring = true).assertIsDisplayed()
             confirm.assertIsNotEnabled()
@@ -107,18 +113,39 @@ class RecoveryDialogTest {
 
     @Test
     fun restoreNeedsACompleteKeyAndExplicitConfirmation() {
-        val text = "0123456789abcdef".repeat(4)
         var accepted: String? = null
-        compose.setContent { Themed { RecoveryKeyDialog({}) { accepted = it } } }
+        compose.setContent { Themed { RecoveryKeyDialog(name, {}) { accepted = it } } }
         val confirm = compose.onNode(hasClickAction() and hasText("Restore archive"))
-        val entry = compose.onNode(hasSetTextAction())
+        val entry = compose.onNode(hasSetTextAction() and hasText("Recovery key"))
         confirm.assertIsNotEnabled()
-        entry.performTextInput(text.dropLast(1))
+        entry.performTextInput(RECOVERY_KEY.dropLast(1))
         confirm.assertIsNotEnabled()
-        entry.performTextInput(text.takeLast(1))
+        entry.performTextInput(RECOVERY_KEY.takeLast(1))
         confirm.assertIsEnabled()
         assertNull(accepted)
         confirm.performClick()
-        assertEquals(text, accepted)
+        assertEquals(RECOVERY_KEY, accepted)
+    }
+
+    @Test
+    fun aKeyCopiedInGroupsRestoresTheArchive() {
+        var accepted: String? = null
+        compose.setContent { Themed { RecoveryKeyDialog(name, {}) { accepted = it } } }
+        compose
+            .onNode(hasSetTextAction() and hasText("Recovery key"))
+            .performTextInput(RECOVERY_KEY.chunked(HEX_DIGITS.length / 2).joinToString(" ") + "\n")
+        compose.onNode(hasClickAction() and hasText("Restore archive")).performClick()
+        assertEquals(RECOVERY_KEY, accepted)
+    }
+
+    @Test
+    fun aRestoreNeedsANameForThisPhone() {
+        name.edit(" ")
+        compose.setContent { Themed { RecoveryKeyDialog(name, {}) { error("Unexpected") } } }
+        compose
+            .onNode(hasSetTextAction() and hasText("Recovery key"))
+            .performTextInput(RECOVERY_KEY)
+        compose.onNode(hasClickAction() and hasText("Restore archive")).performClick()
+        compose.onNodeWithText("Enter a name.").assertExists()
     }
 }

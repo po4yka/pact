@@ -118,6 +118,14 @@ public final class PairingModel {
         self.exit = exit
     }
 
+    /// True while a lock of the session loses the work of both people.
+    var inProgress: Bool {
+        switch step {
+        case .start, .waiting, .stopped: false
+        default: true
+        }
+    }
+
     /// Starts the first exchange: makes the offer of this phone and shows
     /// its code.
     public func start() async {

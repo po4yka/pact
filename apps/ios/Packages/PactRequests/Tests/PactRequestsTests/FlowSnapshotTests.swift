@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import PactCoreFFI
+@testable import PactCoreFFI
 import SnapshotTesting
 import SwiftUI
 import Testing
@@ -160,6 +160,23 @@ import Testing
         headline: 2,
         decision: .decline
     )
+
+    @Test(arguments: SnapshotVariant.appearances + [.russianLight])
+    func theResultNamesTheContactAndTheRequest(variant: SnapshotVariant) {
+        let screen = NavigationStack {
+            ResultScreen(
+                outcome: allConfirmed,
+                contact: SavedContact(
+                    id: Data([1]),
+                    name: "Peer iPhone",
+                    fingerprint: "1234 5678",
+                    localAlias: "Boris"
+                ),
+                terms: .claimConfirmation(claimText)
+            )
+        }
+        assertScreen(screen, variant, named: "result-request")
+    }
 
     @Test(arguments: SnapshotVariant.all)
     func allFactsConfirmed(variant: SnapshotVariant) {

@@ -40,12 +40,12 @@ To share information about the build, open **Settings** and select **Diagnostics
 
 For the build steps, see [iOS](../apps/ios/README.md) or [Android](../apps/android/README.md). The rest of this guide describes the trial. Use the same trial version on both phones. Older builds can reject newer saved data. Do not downgrade a phone with trial data.
 
-If you open an invitation without a screen lock, set the lock and open the invitation again. If screen recording is on, stop it first. Pact does not queue blocked imports for the next session.
+If you open an invitation without a screen lock, set the lock and open the invitation again. If screen recording is on, stop it first. Pact hides contacts and requests during a recording. Pact does not queue blocked imports for the next session.
 
 ## Pair two phones in person
 
 1. Meet the other person. On both phones, open **Contacts**. Select **Open saved contacts and requests** on iPhone or **Open saved contacts** on Android. Authenticate.
-2. Select **Pair with a contact**. Before the first pairing on iPhone, enter the name that your contacts will see. You cannot change it later. Start pairing. Allow camera access. Take turns showing your code and scanning the other phone. Keep the camera on the changing code until the scan finishes. Only scan the screen of the phone in front of you.
+2. Select **Pair with a contact**. Before the first pairing, enter the name that your contacts will see. You cannot change it later. Start pairing. Allow camera access. Take turns showing your code and scanning the other phone. Keep the camera on the changing code until the scan finishes. Only scan the screen of the phone in front of you.
 3. Compare every character of every numbered row on both phones. In practice you saw two groups on one phone. Here each phone shows one group per row. Compare row 1 with row 1, then continue in order. Tap a row to mark your place. A mark does not check the row. If any character differs, select **The codes are different** and stop.
 4. If all rows match, select **The codes match**. Repeat the exchange and comparison for the second code. Check the device and select **Add contact** on both phones.
 
@@ -72,7 +72,7 @@ If the result of a decision is unknown, do not sign again. For saved requests, s
 ## Send a question and check the answer
 
 1. Open **Requests**, unlock the saved contacts and select the other phone. Each contact can have one open request. Select the contact again after a lock to resume.
-2. Select **Send a contact check**. Check the recipient, complete the system prompts and send the message. Signing and delivery are separate steps.
+2. Select **Send a contact check**. It asks the other phone to confirm that it is still the phone that you paired with. It does not identify the person who holds the phone. Check the recipient, complete the system prompts and send the message. Signing and delivery are separate steps.
 3. On the other phone, open **Requests** and select the sender. [Import the message](#transfer-a-request-or-reply). Open the incoming request. Check the sender, how you met, the deadline and all terms. Decline an unexpected request.
 4. If you approve, check the terms again and confirm. For a payment question, scroll through all the terms. Check the payee and account even when the amount looks correct. If you decline, the phone goes directly to authorization. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
 5. On the first phone, open the same contact and import the reply. Read **Result**. Check the device, decision, freshness and key data. A signed refusal is a decision. An invalid or expired reply gives no approval. If the details differ or a warning remains, stop and call the person on a known number.
@@ -84,7 +84,7 @@ The usual deadline is five minutes. For a contact check, you can select **Send a
 | Question | iPhone | Android | What to check |
 | --- | --- | --- | --- |
 | Did you ask for this payment? | **Payment request** | **Check a payment request** | Amount, currency, payee, account and purpose. A reply confirms or denies the claim. |
-| May I pick up a child or hand over keys? | **Propose an action** | **Ask for approval** | The requester will do the action. Check the person, place and time in UTC. |
+| May I pick up a child or hand over keys? | **Propose an action** | **Ask for approval** | The requester will do the action. Check the person, place and time. Pact shows the time of your phone and UTC. |
 | May I add or revoke a device? | **Propose an action** | **Ask for approval** | Compare the full device and key bundle fingerprints with the owner through an independent channel. A reply records consent only. Use a separate procedure to link or revoke a phone. |
 
 Family and device proposals always have a five-minute window. A future date in a proposal does not extend that window.
@@ -134,7 +134,7 @@ After pairing, keep three items in separate safe places away from your phone. Us
 | --- | --- | --- |
 | Signed revocation for this phone | Select **Create a revocation for this device** on iPhone or **Prepare a revocation code** on Android. Sign and save the `.pact` file. | Anyone with this file can cause contacts to revoke this phone. The archive does not contain the file. |
 | Encrypted archive | On iPhone, open **Encrypted archive** and create an archive. On Android, select **Export encrypted archive**. Save the `.pactarchive` file. | It contains historical data. It cannot restore signing keys, pending requests or permissions. |
-| Recovery key | Write down all 64 characters before you close the export screen. | Anyone with both the key and the archive can read the data. |
+| Recovery key | Write down all 64 characters before you close the export screen. You can use another app to store the key. If Pact locks before you store it, create a new archive. | Anyone with both the key and the archive can read the data. |
 
 ### Keep and check a paper copy
 

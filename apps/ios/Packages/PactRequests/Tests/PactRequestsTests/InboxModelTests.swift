@@ -342,6 +342,19 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(!model.hasContact)
     }
 
+    @Test func aCancelledPromptKeepsTheContactAndTheReviewCanStartAgain() async {
+        let model = await ready()
+        await model.paste("pact1:AQID")
+        session.state.withLock {
+            $0.decideResult = .failure(.cancelled)
+            $0.keepContact = true
+        }
+        await model.flow?.decline()
+        #expect(model.flow?.state == .failed(.cancelled))
+        #expect(model.hasContact)
+        #expect(model.reviewable)
+    }
+
     @Test func theBackActionLeavesTheReviewAndTheRequestStaysInTheInbox() async {
         let model = await ready()
         await model.paste("pact1:AQID")

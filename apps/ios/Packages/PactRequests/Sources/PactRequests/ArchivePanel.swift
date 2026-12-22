@@ -12,6 +12,9 @@
     }
 
     enum ArchiveKeyEntry {
+        /// A key copied in groups can contain spaces and line breaks.
+        static func compact(_ input: String) -> String { input.filter { !$0.isWhitespace } }
+
         static func hasValidCharacters(_ input: String) -> Bool {
             input.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
         }
@@ -50,6 +53,10 @@
         @State private var reading = false
         @State private var failed = false
         @State private var retired = false
+        @State private var storedConsent = false
+
+        /// Nobody can open the archive without this key, and Pact cannot show it again.
+        private var keyOnScreen: Bool { output != nil }
 
         var body: some View {
             NavigationStack {
@@ -59,12 +66,16 @@
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(requestsText("Close")) { close() }.disabled(model.busy)
+                            Button(requestsText("Close")) {
+                                if keyOnScreen { storedConsent = true } else { close() }
+                            }
+                            .disabled(model.busy)
                         }
                     }
             }
             .privacyCover()
-            .interactiveDismissDisabled(model.busy)
+            .interactiveDismissDisabled(model.busy || keyOnScreen)
+            .keepsScreenOn(keyOnScreen)
             .task {
                 if model.snapshot?.hasIdentity == true { await perform(.recovered) }
             }
@@ -77,7 +88,19 @@
                 read(url, type: importType)
             }
             .onChange(of: phase) { _, next in
-                if next == .background { close() }
+                if next == .background, !keyOnScreen, file == nil { close() }
+            }
+            .confirmationDialog(
+                Text(requestsText("Did you store the recovery key?")),
+                isPresented: $storedConsent
+            ) {
+                Button(requestsText("I stored the key")) { close() }
+            } message: {
+                Text(
+                    requestsText(
+                        "Nobody can open the archive without this key. Pact cannot show it again."
+                    )
+                )
             }
             .confirmationDialog(
                 Text(requestsText("Delete the restored copy here?")),
@@ -205,6 +228,7 @@
                     await model.update(.pair)
                 }
             }
+            .disabled(keyOnScreen)
         }
 
         private var export: some View {
@@ -212,7 +236,7 @@
                 if let output {
                     Text(
                         requestsText(
-                            "Write down this key and store it separately from the file. Pact cannot show it again."
+                            "Write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive."
                         )
                     )
                     Text(verbatim: ArchiveKeyEntry.grouped(key))
@@ -220,7 +244,7 @@
                         .privacySensitive()
                         .fixedSize(horizontal: false, vertical: true)
                     Button(requestsText("Save encrypted archive")) { document = output }
-                    Button(requestsText("Hide key")) { forget() }
+                    Button(requestsText("I stored the key")) { storedConsent = true }
                 } else {
                     Button(requestsText("Create encrypted archive")) { exportConsent = true }
                         .confirmationDialog(
@@ -246,7 +270,9 @@
                 )
             }
         }
+    }
 
+    extension ArchivePanel {
         private var restore: some View {
             Section {
                 Text(
@@ -262,20 +288,19 @@
                     DeviceNameField(draft: model.deviceName)
                     recoveryKeyInput
                     Button(requestsText("Restore data and create new identity")) {
-                        guard ArchiveKeyEntry.canSubmit(key), model.acceptsDeviceName() else {
-                            return
-                        }
-                        let submitted = key
-                        key = ""
+                        guard ArchiveKeyEntry.canSubmit(ArchiveKeyEntry.compact(key)),
+                            model.acceptsDeviceName()
+                        else { return }
+                        let submitted = ArchiveKeyEntry.compact(key)
                         Task { await perform(.restore(file: file, key: submitted)) }
                     }
-                    .disabled(!ArchiveKeyEntry.canSubmit(key))
+                    .disabled(!ArchiveKeyEntry.canSubmit(ArchiveKeyEntry.compact(key)))
                 }
             }
         }
 
         private func read(_ url: URL, type: TransferType) {
-            forget()
+            if type == .archive { forget() } else { checkedFile = nil }
             reading = true
             let generation = model.transferGeneration
             Task {
@@ -309,16 +334,18 @@
             guard !retired, model.snapshot != nil else { return }
             switch result {
             case .recovered(let data):
-                forget()
+                if !keyOnScreen { forget() }
                 recovered = data
             case .archive(let bytes, let recoveryKey):
                 output = TransferFile(bytes, type: .archive)
                 key = recoveryKey
+                model.archiveKeyPending = true
             default: failed = true
             }
         }
 
         private func forget() {
+            model.archiveKeyPending = false
             checkedFile = nil
             key = ""
             document = nil
@@ -336,19 +363,24 @@
 
     private extension ArchivePanel {
         @ViewBuilder var recoveryKeyInput: some View {
-            Text(requestsText("Enter 64 characters without spaces. Use 0–9 and lowercase a–f."))
+            let entry = ArchiveKeyEntry.compact(key)
+            Text(
+                requestsText(
+                    "Enter the 64 characters. Use 0–9 and lowercase a–f. You can include spaces."
+                )
+            )
             SecureField(text: $key) { Text(requestsText("Recovery key")) }
                 .textInputAutocapitalization(.never)
                 .sensitiveTextEntry()
                 .keyboardType(.asciiCapable)
                 .privacySensitive()
-            Text(requestsText("\(key.count) of 64 characters"))
+            Text(requestsText("\(entry.count) of 64 characters"))
                 .monospacedDigit()
                 .accessibilityIdentifier("archive.key.count")
-            if !ArchiveKeyEntry.hasValidCharacters(key) {
+            if !ArchiveKeyEntry.hasValidCharacters(entry) {
                 Text(
                     requestsText(
-                        "The key contains an invalid character. Check the case and remove spaces."
+                        "The key contains an invalid character. Use only 0–9 and lowercase a–f."
                     )
                 )
                 .accessibilityIdentifier("archive.key.error")

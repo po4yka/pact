@@ -30,8 +30,12 @@ struct SendScreen: View {
         List {
             if let recipient = model.selectedContact {
                 Section {
-                    DeviceIdentity(name: recipient.name, fingerprint: recipient.fingerprint)
-                        .accessibilityIdentifier("send.recipient")
+                    DeviceIdentity(
+                        name: recipient.name,
+                        fingerprint: recipient.fingerprint,
+                        alias: recipient.localAlias
+                    )
+                    .accessibilityIdentifier("send.recipient")
                 } header: {
                     Text(requestsText("Recipient"))
                 }

@@ -182,7 +182,7 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 | Status view | Symbol, label, detail line | [§3.1](#31-status-view) |
 | Fact list | One status view for each fact of the result | The order of [ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results). A fact that Pact did not verify does not use the `verified` role, for example "A fresh check is necessary" uses `attention`. The trusted display fact shows only when Pact verified the proof |
 | Terms block | The fields of the intent, for example the amount, the currency, the payee, the account, and the purpose | The full values, never truncated ([§2.2](#22-typography)). The currency shows as its ISO 4217 code, not only as a symbol |
-| Contact header | The local name of the contact, the device, and the trust state | The name is the name that the user gave during pairing. A name inside a request does not replace it |
+| Contact header | The private alias of the contact if there is one, the reported device name, and the trust state | The user gives the alias on this device. The device reports its own name during pairing. A name inside a request does not replace them |
 | Decision bar | One button for each permitted decision | [§5.2](#52-review) |
 | Privacy cover (iOS) | An opaque view above the content | [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background). Android has no cover: `FLAG_SECURE` on the window protects the screen ([§14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
 | Empty state | One sentence, at most one action, and an optional symbol or illustration | `ContentUnavailableView` on iOS. An illustration is calm and uses no status color ([§2.1](#21-color)) |
@@ -225,7 +225,7 @@ In the main trial, opening **Contacts** or **Requests** gives access to the save
 
 The review screen shows a `PreparedApproval` ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). Its order is:
 
-1. The contact header identifies the requester. Show the reported device name and the full device fingerprint separately. Keep both out of the question.
+1. The contact header identifies the requester. Show the private alias first, if there is one. Then show the reported device name and the full device fingerprint separately. Keep both out of the question.
 2. One sentence that states the question in plain words.
 3. The terms block.
 4. The facts that the user needs before the decision: the freshness profile, the deadline, and a warning if the key data is not current.
@@ -300,6 +300,8 @@ A decision can need two system prompts in a row, for example one for each key of
 
 Before the list, repeat the first rejected check. If no check failed, repeat the first fact that needs attention, if any. Use the specific reason and the symbol of that fact. When no check failed or needs attention, repeat the confirmed meaning for the same decision above the list. State the intent. For a verified fact, use the verified tone behind the symbol and the normal text color for the label. Keep the full status treatment for a warning or failure. Keep all facts in their original order.
 
+Before the fact list, show the contact and the terms of the request that the answer is for. An old answer must not look like the answer to a different request.
+
 The result screen shows the fact list in the order of [ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results). For the deferred profile, it also shows the delay between the request and the response, and that freshness depends on the clock of the device ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)).
 
 ### 5.4. Pairing
@@ -316,7 +318,7 @@ For multipart QR input, count unique accepted parts for the current code only. S
 
 Keep the device name, its source and the full fingerprint readable at large text sizes. On iOS, let the entire identity block grow in a contact button. The **New contact** mark identifies the entry added by pairing. It does not state how the user verified that device.
 
-On iOS, the user enters the name of the phone on the first step of the first pairing. The field starts with `iPhone`. Remote pairing and the restore of an archive show the same field until the device has a name. The error is a text below the field, and it states what to change. After the first offer the name is fixed, and the field does not show. Android uses the name from the system settings.
+The user enters the name of the phone on the first step of the first pairing. On iOS, the field starts empty, because the system gives only the name `iPhone`, and contacts cannot tell two such phones apart. On Android, the field starts with the device name of the system settings, or empty when that name is only the model. The user sees the name before the first offer sends it. Remote pairing and the restore of an archive show the same field until the device has a name. The error is a text below the field, and it states what to change. After the first offer the name is fixed, and the field does not show.
 
 The pairing screen shows the QR code, or the animated series of QR codes, and one sentence of instruction. It tells the user to scan the code directly from the screen of the contact, not from a photo or a forwarded image ([ARCHITECTURE.md §6.1](ARCHITECTURE.md#61-primary-path-verification-in-person)). Before the confirmation, each user sees whom they add and with which permissions, and confirms this. This confirmation is the decision of pairing (step 8 of §6.1). The screen shows success only after Rust stores the trusted link. While one party waits for the last confirmation, the screen says "Waiting for completion", not "Paired" ([ARCHITECTURE.md §6.2](ARCHITECTURE.md#62-transcript-binding)).
 

@@ -7,27 +7,46 @@ import SwiftUI
 /// A trial request carries the key fingerprint in place of a contact name.
 struct RequesterIdentity: View {
     let review: ApprovalReview
+    @Environment(\.requesterAlias) private var alias
 
     var body: some View {
         if let fingerprint = review.requesterFingerprint {
-            DeviceIdentity(name: review.requesterDevice, fingerprint: fingerprint)
+            DeviceIdentity(
+                name: review.requesterDevice,
+                fingerprint: fingerprint,
+                alias: alias
+            )
         } else {
             ContactNames(localName: review.requester, deviceName: review.requesterDevice)
         }
     }
 }
 
+extension EnvironmentValues {
+    /// The private name that the user gave the requester. It is never part of a request.
+    @Entry var requesterAlias: String?
+}
+
+/// The private name of the user comes first, because the other phone chose its own name.
 struct DeviceIdentity: View {
     let name: String
     let fingerprint: String
+    var alias: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
+            if let alias {
+                Text(requestsText("Local name"))
+                    .font(.subheadline)
+                Text(verbatim: alias)
+                    .font(.title3.bold())
+                    .accessibilityAddTraits(.isHeader)
+            }
             Text(requestsText("Device name (self-reported)"))
                 .font(.subheadline)
             Text(verbatim: name)
-                .font(.title3.bold())
-                .accessibilityAddTraits(.isHeader)
+                .font(alias == nil ? .title3.bold() : .body)
+                .accessibilityAddTraits(alias == nil ? .isHeader : [])
             Text(requestsText("Device fingerprint"))
                 .font(.subheadline)
             Text(verbatim: fingerprint)

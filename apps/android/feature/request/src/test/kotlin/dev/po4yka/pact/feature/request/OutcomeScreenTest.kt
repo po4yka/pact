@@ -22,6 +22,7 @@ import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResultFact
+import dev.po4yka.pact.core.ffi.SavedContact
 import dev.po4yka.pact.core.ffi.SignedAnswer
 import java.time.Duration
 import kotlinx.collections.immutable.persistentListOf
@@ -138,7 +139,9 @@ class OutcomeScreenTest {
             model = model(request(expiresIn = Duration.ofMinutes(-1))),
         )
         compose
-            .onNodeWithText("The deadline passed before the answer was ready.")
+            .onNodeWithText(
+                "The deadline passed before the answer was ready. Ask the requester for a new request.",
+            )
             .assertIsDisplayed()
         compose.onNodeWithText("Done").assertIsDisplayed()
         assertEquals(
@@ -293,6 +296,26 @@ class ResultScreenTest {
 
     private fun showResult(result: ResponseResult, dark: Boolean = false) {
         compose.setContent { Themed(dark) { ResultScreen(result, {}) } }
+    }
+
+    @Test
+    fun theResultNamesTheContactAndTheRequest() {
+        val contact = SavedContact(byteArrayOf(1), "Pixel 10", "1234 5678", localAlias = "Boris")
+        compose.setContent {
+            Themed {
+                ResultScreen(
+                    confirmedResult(claim = true),
+                    {},
+                    contact = contact,
+                    kind = RequestKind.ClaimConfirmation,
+                    terms = CLAIM,
+                )
+            }
+        }
+        listOf("Your request", "Boris", "Pixel 10", "1234 5678", CLAIM.amount, CLAIM.account)
+            .forEach { compose.onNodeWithText(it).assertExists() }
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_request.png")
     }
 
     @Test

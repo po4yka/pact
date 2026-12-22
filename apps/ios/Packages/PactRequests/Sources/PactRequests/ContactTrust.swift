@@ -57,14 +57,18 @@
         let trust: ContactTrust
 
         var body: some View {
-            if contact.remote == nil {
+            let records = trust.restrictions(for: contact)
+            if records.contains(where: { !$0.localSecondary && $0.applied == .revoked }) {
+                StatusView(TrustStatePresentation.revoked.content)
+            } else if trust.paused(contact) {
+                StatusView(TrustStatePresentation.suspended.content)
+            } else if contact.remote == nil {
                 if trust.introduced.contains(contact.id) {
                     StatusView(RequesterTrust.introduced.presentation)
                 } else {
                     StatusView(RequesterTrust.verified.presentation)
                 }
             }
-            let records = trust.restrictions(for: contact)
             ForEach(records.indices, id: \.self) { index in
                 let record = records[index]
                 if record.localSecondary {
@@ -72,7 +76,6 @@
                 }
                 Text(record.assessment)
                 if record.applied == .checks { Text(TrustEvent.Permission.checks.title) }
-                if record.applied == .revoked { Text(requestsText("Device revoked")) }
             }
             if !records.isEmpty {
                 Text(requestsText("Open Link devices → Trust history to review signed changes."))

@@ -75,6 +75,7 @@
                     if failed {
                         Text(requestsText("Check the file and accept the signed link first."))
                     }
+                    if !failed, let failure = model.failure { Text(failure) }
                     if model.busy || reading { ProgressView() }
                 } footer: {
                     Text(
