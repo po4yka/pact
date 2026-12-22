@@ -39,6 +39,8 @@ class MobileLocalizationTest(unittest.TestCase):
                     self.assertEqual(target["state"], "translated")
                     self.assertTrue(target["value"].strip())
                     self.assertEqual(arguments(source), arguments(target["value"]))
+                    if len(arguments(key)) == 1:
+                        self.assertNotRegex(key, r"%\d\$", "iOS looks up one argument as %@")
 
     def test_android_labels_and_arguments_match(self) -> None:
         modules = (

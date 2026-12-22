@@ -69,19 +69,19 @@
         }
       }
     },
-    "At the last check, Pact retained recipient key generation %@." : {
+    "At the last check, Pact retained recipient key version %@." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "At the last check, Pact retained recipient key generation %@."
+            "value" : "At the last check, Pact retained recipient key version %@."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Во время последней проверки в Pact ещё хранился ключ получателя поколения %@."
+            "value" : "Во время последней проверки в Pact ещё хранился ключ получателя версии %@."
           }
         }
       }
@@ -120,6 +120,74 @@
         }
       }
     },
+    "Bytes kept for open requests" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytes kept for open requests"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Байты для открытых запросов"
+          }
+        }
+      }
+    },
+    "Canceled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canceled"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменено"
+          }
+        }
+      }
+    },
+    "Cleanup keeps the history of decisions and does not make room for new records." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cleanup keeps the history of decisions and does not make room for new records."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистка сохраняет историю решений и не освобождает место для новых записей."
+          }
+        }
+      }
+    },
+    "Exchange is off in the release version. The protocol profiles still need approval." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exchange is off in the release version. The protocol profiles still need approval."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обмен в релизной версии отключён. Профили протокола ещё не утверждены."
+          }
+        }
+      }
+    },
     "How can you check a request for money? This example does not link phones or send requests." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -133,6 +201,125 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Как проверить просьбу о переводе денег? В учебном примере телефоны не связываются и запросы не отправляются."
+          }
+        }
+      }
+    },
+    "In this test version, you can set up a vault, pair with a contact and send requests. The exercises use sample data. They never link phones or send requests." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In this test version, you can set up a vault, pair with a contact and send requests. The exercises use sample data. They never link phones or send requests."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этой тестовой версии можно создать хранилище, добавить контакт и отправлять запросы. В упражнениях только примеры: они не связывают телефоны и не отправляют запросы."
+          }
+        }
+      }
+    },
+    "Key version %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key version %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия ключа %@"
+          }
+        }
+      }
+    },
+    "Pact encrypts the saved data with a new key. Your data stays. You cannot return to the previous key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact encrypts the saved data with a new key. Your data stays. You cannot return to the previous key."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact зашифрует сохранённые данные новым ключом. Данные сохранятся. Вернуться к прежнему ключу нельзя."
+          }
+        }
+      }
+    },
+    "Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи"
+          }
+        }
+      }
+    },
+    "Records kept for open requests" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records kept for open requests"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи для открытых запросов"
+          }
+        }
+      }
+    },
+    "Rotate the encryption key?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotate the encryption key?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сменить ключ шифрования?"
+          }
+        }
+      }
+    },
+    "Storage, bytes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage, bytes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Место, байт"
           }
         }
       }
@@ -166,7 +353,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отменить"
+            "value" : "Отмена"
           }
         }
       }
@@ -251,7 +438,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверить ключ получателя"
+            "value" : "Проверить хранение ключа получателя"
           }
         }
       }
@@ -732,23 +919,6 @@
         }
       }
     },
-    "Key generation %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Key generation %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ключ поколения %@"
-          }
-        }
-      }
-    },
     "Lock vault" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1067,7 +1237,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разобрать ответ"
+            "value" : "Разобрать пример ответа"
           }
         }
       }
@@ -1378,19 +1548,19 @@
         }
       }
     },
-    "The generation is the key version. The number increases when you change the key." : {
+    "The number increases when you change the key." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The generation is the key version. The number increases when you change the key."
+            "value" : "The number increases when you change the key."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поколение — это версия ключа. При каждой смене ключа номер увеличивается."
+            "value" : "При каждой смене ключа номер увеличивается."
           }
         }
       }
@@ -1594,7 +1764,58 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Настройка действует до перезапуска Pact."
+            "value" : "Эта настройка действует до перезапуска Pact."
+          }
+        }
+      }
+    },
+    "This vault uses an earlier format. Upgrade it to use the journal. After the upgrade, older versions of Pact cannot open it. You cannot undo the upgrade." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This vault uses an earlier format. Upgrade it to use the journal. After the upgrade, older versions of Pact cannot open it. You cannot undo the upgrade."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хранилище в прежнем формате. Обновите его, чтобы вести журнал. После обновления старые версии Pact не смогут его открыть. Отменить обновление нельзя."
+          }
+        }
+      }
+    },
+    "This vault uses the current format. The journal shows only local records. Exchange is off in the release version." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This vault uses the current format. The journal shows only local records. Exchange is off in the release version."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хранилище в текущем формате. В журнале видны только локальные записи. Обмен в релизной версии отключён."
+          }
+        }
+      }
+    },
+    "To see the vault format, unlock the vault and open Local journal. Preparing the journal upgrades a vault in an earlier format." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To see the vault format, unlock the vault and open Local journal. Preparing the journal upgrades a vault in an earlier format."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы узнать формат хранилища, разблокируйте его и откройте «Локальный журнал». При подготовке журнала прежний формат обновится."
           }
         }
       }
@@ -1611,7 +1832,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попробовать снова"
+            "value" : "Повторить"
           }
         }
       }
@@ -2041,23 +2262,6 @@
         }
       }
     },
-    "This vault uses format 3. The journal shows only local records. Public exchange is off." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This vault uses format 3. The journal shows only local records. Public exchange is off."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Хранилище использует формат 3. В журнале видны только локальные записи. Обмен в релизной версии отключён."
-          }
-        }
-      }
-    },
     "No local contacts." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2088,23 +2292,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Создайте на этом устройстве закрытый журнал для ограничений контактов и истории запросов."
-          }
-        }
-      }
-    },
-    "This vault uses format 2. After the upgrade to format 3, older versions of Pact cannot open it. You cannot undo the upgrade." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This vault uses format 2. After the upgrade to format 3, older versions of Pact cannot open it. You cannot undo the upgrade."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Хранилище использует формат 2. После перехода на формат 3 старые версии Pact не смогут его открыть. Отменить переход нельзя."
           }
         }
       }
@@ -2274,7 +2461,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ разрешён"
+            "value" : "Активен"
           }
         }
       }
@@ -2291,7 +2478,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ приостановлен"
+            "value" : "Приостановлен"
           }
         }
       }
@@ -2308,7 +2495,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ отозван"
+            "value" : "Отозван"
           }
         }
       }
@@ -2377,23 +2564,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отклонено"
-          }
-        }
-      }
-    },
-    "Cancelled" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelled"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отменено"
           }
         }
       }
@@ -2568,74 +2738,6 @@
         }
       }
     },
-    "Events" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Events"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "События"
-          }
-        }
-      }
-    },
-    "Bytes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bytes"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Байты"
-          }
-        }
-      }
-    },
-    "Reserved events" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reserved events"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Резерв событий"
-          }
-        }
-      }
-    },
-    "Reserved bytes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reserved bytes"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Резерв байтов"
-          }
-        }
-      }
-    },
     "Bytes eligible for removal" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2670,23 +2772,6 @@
         }
       }
     },
-    "Cleanup keeps the history of decisions and does not free event slots." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cleanup keeps the history of decisions and does not free event slots."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "При очистке история решений сохраняется. Число записей не изменится."
-          }
-        }
-      }
-    },
     "Diagnostics" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2700,40 +2785,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Диагностика"
-          }
-        }
-      }
-    },
-    "Public exchange is off. The protocol profiles still need approval." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Public exchange is off. The protocol profiles still need approval."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Обмен в релизной версии отключён. Профили протокола ещё не утверждены."
-          }
-        }
-      }
-    },
-    "To see the current format, unlock the vault and open Local journal. Preparing the journal changes format 2 to format 3." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To see the current format, unlock the vault and open Local journal. Preparing the journal changes format 2 to format 3."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Чтобы узнать формат, разблокируйте хранилище и откройте «Локальный журнал». При подготовке журнала формат 2 меняется на формат 3."
           }
         }
       }

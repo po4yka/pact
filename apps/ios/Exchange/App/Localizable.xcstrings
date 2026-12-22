@@ -121,7 +121,7 @@
         }
       }
     },
-    "Authorization was cancelled. The test ended.": {
+    "Authorization was canceled. The test ended.": {
       "localizations": {
         "ru": {
           "stringUnit": {
@@ -391,6 +391,16 @@
         }
       }
     },
+    "Continue the test": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить тест"
+          }
+        }
+      }
+    },
     "Copy out to %@ before the next operation. Pact cannot confirm delivery or recall a copy.": {
       "localizations": {
         "ru": {
@@ -597,6 +607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Завершить тест"
+          }
+        }
+      }
+    },
+    "End the test?": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершить тест?"
           }
         }
       }
@@ -1467,6 +1487,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось прочитать или записать защищённый файл. Проверьте файлы и начните заново."
+          }
+        }
+      }
+    },
+    "The unfinished exchange ends. Everyone in the test must then start again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Незавершённый обмен прервётся. Всем участникам теста придётся начать заново."
           }
         }
       }
