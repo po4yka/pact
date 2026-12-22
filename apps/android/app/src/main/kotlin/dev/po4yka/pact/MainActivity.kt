@@ -167,10 +167,8 @@ class MainActivity : ComponentActivity() {
             }
 
         requests = area(directory = false)
-        contacts =
-            if (TRIAL_AVAILABLE && (!secure || recording || session?.model?.hasDirectory == true))
-                area(directory = true)
-            else null
+        val hasContactsArea = !secure || recording || session?.model?.hasDirectory == true
+        contacts = if (TRIAL_AVAILABLE && hasContactsArea) area(directory = true) else null
     }
 
     override fun onNewIntent(intent: Intent) {

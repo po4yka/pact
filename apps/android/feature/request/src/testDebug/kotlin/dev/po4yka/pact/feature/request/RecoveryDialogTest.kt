@@ -27,6 +27,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 private const val RECOVERY_KEY_LENGTH = 64
+private const val HEX_DIGITS = "0123456789abcdef"
+private val RECOVERY_KEY = HEX_DIGITS.repeat(RECOVERY_KEY_LENGTH / HEX_DIGITS.length)
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -111,31 +113,29 @@ class RecoveryDialogTest {
 
     @Test
     fun restoreNeedsACompleteKeyAndExplicitConfirmation() {
-        val text = "0123456789abcdef".repeat(4)
         var accepted: String? = null
         compose.setContent { Themed { RecoveryKeyDialog(name, {}) { accepted = it } } }
         val confirm = compose.onNode(hasClickAction() and hasText("Restore archive"))
         val entry = compose.onNode(hasSetTextAction() and hasText("Recovery key"))
         confirm.assertIsNotEnabled()
-        entry.performTextInput(text.dropLast(1))
+        entry.performTextInput(RECOVERY_KEY.dropLast(1))
         confirm.assertIsNotEnabled()
-        entry.performTextInput(text.takeLast(1))
+        entry.performTextInput(RECOVERY_KEY.takeLast(1))
         confirm.assertIsEnabled()
         assertNull(accepted)
         confirm.performClick()
-        assertEquals(text, accepted)
+        assertEquals(RECOVERY_KEY, accepted)
     }
 
     @Test
     fun aKeyCopiedInGroupsRestoresTheArchive() {
-        val text = "0123456789abcdef".repeat(4)
         var accepted: String? = null
         compose.setContent { Themed { RecoveryKeyDialog(name, {}) { accepted = it } } }
         compose
             .onNode(hasSetTextAction() and hasText("Recovery key"))
-            .performTextInput(text.chunked(8).joinToString(" ") + "\n")
+            .performTextInput(RECOVERY_KEY.chunked(HEX_DIGITS.length / 2).joinToString(" ") + "\n")
         compose.onNode(hasClickAction() and hasText("Restore archive")).performClick()
-        assertEquals(text, accepted)
+        assertEquals(RECOVERY_KEY, accepted)
     }
 
     @Test
@@ -144,7 +144,7 @@ class RecoveryDialogTest {
         compose.setContent { Themed { RecoveryKeyDialog(name, {}) { error("Unexpected") } } }
         compose
             .onNode(hasSetTextAction() and hasText("Recovery key"))
-            .performTextInput("0123456789abcdef".repeat(4))
+            .performTextInput(RECOVERY_KEY)
         compose.onNode(hasClickAction() and hasText("Restore archive")).performClick()
         compose.onNodeWithText("Enter a name.").assertExists()
     }
