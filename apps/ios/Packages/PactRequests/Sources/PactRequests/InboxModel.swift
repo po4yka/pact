@@ -47,7 +47,7 @@ public final class InboxModel {
         @ObservationIgnored var onOutgoing: ((Data, Data) -> Void)?
     #endif
     private var busy = false
-    @ObservationIgnored private var generation = 0
+    @ObservationIgnored private(set) var generation = 0
     @ObservationIgnored private var outgoingCapsule: Data?
     @ObservationIgnored private var answerCapsule: Data?
     @ObservationIgnored private var incomingCapsule: Data?
@@ -187,7 +187,7 @@ public final class InboxModel {
         message = nil
         if incomingOpen, let incoming { return openReview(incoming) }
         guard let capsule = incomingCapsule else {
-            closeReview()
+            await reviewSaved()
             return
         }
         await exclusive {
@@ -273,7 +273,7 @@ public final class InboxModel {
         pairing = nil
     }
 
-    private func exclusive(_ body: () async -> Void) async {
+    func exclusive(_ body: () async -> Void) async {
         guard !busy, !retired else { return }
         busy = true
         defer { busy = false }
@@ -298,29 +298,9 @@ public final class InboxModel {
         }
     }
 
-    /// A parallel failure can have selected the contact again already.
-    func recoverSelection() async -> Bool {
-        if await session.hasContact() { return true }
-        return await reselect()
-    }
-
-    /// Selects the same contact in the journal that the session reopened after a failure.
-    func reselect() async -> Bool {
-        guard let contact = selectedContact, let journal = session as? any JournalSession else {
-            return false
-        }
-        let start = generation
-        guard let snapshot = try? await journal.perform(.select(contact.id), reason: ""),
-            start == generation, let selection = snapshot.selected,
-            selection.contact.id == contact.id
-        else { return false }
-        restore(selection, records: snapshot.records)
-        return true
-    }
-
     /// `kept` tells what failed when the session is still open. The general texts of `reason` ask
     /// for a new unlock.
-    private func fail(_ reason: ApprovalError?, _ kept: InboxMessage) async {
+    func fail(_ reason: ApprovalError?, _ kept: InboxMessage) async {
         closeReview()
         await sync(leaveRoute: true)
         switch reason {
@@ -343,7 +323,7 @@ public final class InboxModel {
         openReview(review)
     }
 
-    private func openReview(_ review: ApprovalReview) {
+    func openReview(_ review: ApprovalReview) {
         let start = generation
         let service = InboxApprovalService(
             session: session,
@@ -356,7 +336,7 @@ public final class InboxModel {
 }
 
 extension InboxModel {
-    private func closeReview() {
+    func closeReview() {
         flow = nil
         route = .inbox
     }
@@ -416,7 +396,7 @@ extension InboxModel {
         discardExpiredRequest()
     }
 
-    private func discardExpiredRequest() {
+    func discardExpiredRequest() {
         discardIncoming()
         journalChanged = true
         message = .expired

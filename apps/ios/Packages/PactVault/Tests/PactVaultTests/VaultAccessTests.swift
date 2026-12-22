@@ -9,7 +9,33 @@ import UIKit
 
 @testable import PactVault
 
+/// Rejects an entry check in a cancelled task, as the native call does.
+private final class CancellableVault: PactVault {
+    func entry() async throws(PactCoreError) -> VaultEntry {
+        if Task.isCancelled { throw .cancelled }
+        return .create
+    }
+    func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
+        throw .unsupportedCapability
+    }
+    func prepareJournal() async throws(PactCoreError) -> VaultStatus {
+        throw .unsupportedCapability
+    }
+    func lock() {}
+}
+
 @Suite struct VaultAccessTests {
+    @Test func aCancelledViewTaskDoesNotFailTheEntryCheck() async {
+        let model = VaultModel(cancelProbes: {}) { CancellableVault() }
+        model.setScreenVisible(true)
+        let check = Task { await model.checkEntry() }
+        check.cancel()
+        await check.value
+        #expect(model.entry == .create)
+        #expect(model.error == nil)
+        #expect(!model.checking)
+    }
+
     @Test(arguments: [VaultEntry.create, .resume, .unlock])
     func theNextActionAgreesWithItsSnapshot(entry: VaultEntry) {
         let screen = NavigationStack {

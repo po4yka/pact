@@ -109,7 +109,13 @@ public final class VaultModel {
     }
 
     /// Reads the next action without opening the vault or prompting the user.
+    /// The check opens no prompt, so it completes even if the view cancels its task when the scene
+    /// becomes inactive. ``lock()`` still rejects its result.
     public func checkEntry() async {
+        await Task { await readEntry() }.value
+    }
+
+    private func readEntry() async {
         guard screenVisible, !checking, !isBusy, status == nil else { return }
         checking = true
         entry = nil
