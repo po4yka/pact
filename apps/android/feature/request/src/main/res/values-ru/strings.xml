@@ -12,10 +12,10 @@
     <string name="terms_purpose">Назначение</string>
     <string name="review_facts_title">Перед решением</string>
     <plurals name="deadline_minutes">
-        <item quantity="one">До конца запроса: %d мин.</item>
-        <item quantity="few">До конца запроса: %d мин.</item>
-        <item quantity="many">До конца запроса: %d мин.</item>
-        <item quantity="other">До конца запроса: %d мин.</item>
+        <item quantity="one">До конца запроса: %s мин.</item>
+        <item quantity="few">До конца запроса: %s мин.</item>
+        <item quantity="many">До конца запроса: %s мин.</item>
+        <item quantity="other">До конца запроса: %s мин.</item>
     </plurals>
     <string name="deadline_under_minute">До конца запроса меньше 1 мин.</string>
     <string name="deadline_answer_by">Ответьте до %1$s</string>
@@ -39,7 +39,7 @@
 
     <string name="prompt_approve">Подтверждение запроса</string>
     <string name="prompt_decline">Отклонение запроса</string>
-    <string name="prompt_step">Шаг %1$d из %2$d</string>
+    <string name="prompt_step">Шаг %1$s из %2$s</string>
     <string name="progress_waiting">Ожидание подтверждения на устройстве</string>
 
     <string name="failure_cancelled_title">Подтверждение отменено</string>
@@ -147,11 +147,11 @@
     <string name="pairing_scan_show">Показать мой код</string>
     <string name="pairing_camera_denied">Pact нужна камера, чтобы отсканировать код. Разрешите доступ к камере в настройках.</string>
     <string name="pairing_camera_settings">Открыть настройки</string>
-    <string name="pairing_compare_title">Сверка кода %1$d из %2$d</string>
+    <string name="pairing_compare_title">Сверка кода %1$s из %2$s</string>
     <string name="pairing_compare_text">Сравните каждую строку с той же строкой на другом телефоне. Все символы должны совпадать.</string>
     <string name="pairing_mark_hint">Коснитесь строки, чтобы не потерять место. Отметка не подтверждает совпадение.</string>
-    <string name="pairing_marked">Отмечено строк: %1$d из %2$d</string>
-    <string name="pairing_row">Строка %1$d</string>
+    <string name="pairing_marked">Отмечено строк: %1$s из %2$s</string>
+    <string name="pairing_row">Строка %1$s</string>
     <string name="pairing_compare_match">Коды совпадают</string>
     <string name="pairing_compare_mismatch">Коды различаются</string>
     <string name="pairing_confirm_title">Добавить контакт?</string>
@@ -284,7 +284,7 @@
     <string name="book_lock">Заблокировать контакты</string>
     <string name="book_lock_title">Заблокировать контакты и запросы?</string>
     <string name="book_choose">Выбрать устройство</string>
-    <string name="book_count">История запросов (%1$d)</string>
+    <string name="book_count">История запросов (%1$s)</string>
     <string name="payment_hint_amount">Например, 1200,50. Без разделителей тысяч.</string>
     <string name="payment_hint_account">До 34 латинских букв и цифр без пробелов.</string>
     <string name="payment_bad_amount">Проверьте сумму и число знаков после запятой для этой валюты. Уберите разделители тысяч.</string>

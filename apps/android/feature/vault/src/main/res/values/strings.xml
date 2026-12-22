@@ -17,7 +17,7 @@
     <string name="welcome_play">Play</string>
     <string name="welcome_practice">Try sample codes</string>
     <string name="welcome_replies">Read a sample reply</string>
-    <string name="welcome_step">Example · %1$d of %2$d</string>
+    <string name="welcome_step">Example · %1$s of %2$s</string>
     <string name="welcome_call_title">Familiar voice.</string>
     <string name="welcome_call_focus">Real request?</string>
     <string name="welcome_call_text">Someone who sounds like Boris calls Anna and asks her to transfer money. She hangs up. How can she check who made the request?</string>
@@ -142,8 +142,8 @@
     <string name="journal_remove">Delete packet contents</string>
     <string name="journal_cancel">Cancel</string>
     <string name="journal_empty">No contacts in the local journal.</string>
-    <string name="journal_contact">%1$d. %2$s · %3$s</string>
-    <string name="journal_item">%1$d. %2$s</string>
+    <string name="journal_contact">%1$s. %2$s · %3$s</string>
+    <string name="journal_item">%1$s. %2$s</string>
     <string name="journal_access">Current access — %1$s</string>
     <string name="journal_history">Access history, oldest first</string>
     <string name="journal_operations">Operations</string>

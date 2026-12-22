@@ -92,7 +92,13 @@ class AuthorizationPrompt(private val activity: Activity) {
             }
         val builder = builder(title)
         if (step.total > 1) {
-            builder.setSubtitle(activity.getString(R.string.prompt_step, step.position, step.total))
+            builder.setSubtitle(
+                activity.getString(
+                    R.string.prompt_step,
+                    step.position.toString(),
+                    step.total.toString(),
+                ),
+            )
         }
         return builder.build()
     }

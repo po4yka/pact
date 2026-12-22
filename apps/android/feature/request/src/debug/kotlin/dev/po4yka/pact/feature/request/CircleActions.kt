@@ -18,11 +18,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.CircleMember
 import dev.po4yka.pact.core.ffi.CircleReport
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
-import java.text.DateFormat
 import java.util.Date
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -144,7 +144,7 @@ private fun ExchangeUpdates(
         Identity(peer)
         OpenDeviceDocument(
             R.string.circle_open,
-            stringResource(R.string.circle_inspect, peer.name + "\n" + peer.fingerprint),
+            stringResource(R.string.circle_inspect, isolated(peer.name) + "\n" + peer.fingerprint),
             operation,
             failure = R.string.circle_failed,
         ) { packet ->
@@ -218,7 +218,7 @@ internal fun CirclePreview(
     CircleDialog(close, if (report.revocation) R.string.circle_apply else null, apply) {
         Text(stringResource(R.string.circle_sender))
         Identity(peer)
-        val time = DateFormat.getDateTimeInstance().format(Date(report.issuedMillis))
+        val time = dateTimeFormat().format(Date(report.issuedMillis))
         Text(stringResource(R.string.circle_time, time), Modifier.sensitiveData())
         Text(
             stringResource(

@@ -12,8 +12,8 @@
     <string name="terms_purpose">Purpose</string>
     <string name="review_facts_title">Before you decide</string>
     <plurals name="deadline_minutes">
-        <item quantity="one">The request ends in %d minute</item>
-        <item quantity="other">The request ends in %d minutes</item>
+        <item quantity="one">The request ends in %s minute</item>
+        <item quantity="other">The request ends in %s minutes</item>
     </plurals>
     <string name="deadline_under_minute">The request ends in less than 1 minute</string>
     <string name="deadline_answer_by">Answer by %1$s</string>
@@ -37,7 +37,7 @@
 
     <string name="prompt_approve">Approve the request</string>
     <string name="prompt_decline">Decline the request</string>
-    <string name="prompt_step">Step %1$d of %2$d</string>
+    <string name="prompt_step">Step %1$s of %2$s</string>
     <string name="progress_waiting">Waiting for device authorization</string>
 
     <string name="failure_cancelled_title">Authorization cancelled</string>
@@ -145,11 +145,11 @@
     <string name="pairing_scan_show">Show my code</string>
     <string name="pairing_camera_denied">Pact needs the camera to scan the code. Allow camera access in Settings.</string>
     <string name="pairing_camera_settings">Open settings</string>
-    <string name="pairing_compare_title">Compare code %1$d of %2$d</string>
+    <string name="pairing_compare_title">Compare code %1$s of %2$s</string>
     <string name="pairing_compare_text">Compare each row with the same row on the other phone. All characters must match.</string>
     <string name="pairing_mark_hint">Tap a row to mark your place. A mark does not verify the row.</string>
-    <string name="pairing_marked">Rows marked: %1$d of %2$d</string>
-    <string name="pairing_row">Row %1$d</string>
+    <string name="pairing_marked">Rows marked: %1$s of %2$s</string>
+    <string name="pairing_row">Row %1$s</string>
     <string name="pairing_compare_match">The codes match</string>
     <string name="pairing_compare_mismatch">The codes are different</string>
     <string name="pairing_confirm_title">Add this contact?</string>
@@ -282,7 +282,7 @@
     <string name="book_lock">Lock contacts</string>
     <string name="book_lock_title">Lock contacts and requests?</string>
     <string name="book_choose">Select device</string>
-    <string name="book_count">Request history (%1$d)</string>
+    <string name="book_count">Request history (%1$s)</string>
     <string name="payment_hint_amount">For example, 1200.50. Do not group thousands.</string>
     <string name="payment_hint_account">Up to 34 Latin letters and digits, without spaces.</string>
     <string name="payment_bad_amount">Check the amount and decimal places for this currency. Do not group thousands.</string>

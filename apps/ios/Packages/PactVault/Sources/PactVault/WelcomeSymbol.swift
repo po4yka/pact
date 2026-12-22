@@ -152,22 +152,10 @@ struct WelcomeStory: View {
     let frame: WelcomeFrame
     let step: WelcomeStep
     let pressed: WelcomeDestination?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            WelcomeDrawing(frame: frame)
-                .frame(width: 208, height: 84)
-                .mask(alignment: .leading) {
-                    if step == .practice {
-                        HStack(spacing: 0) {
-                            slot(.codes).frame(width: 60)
-                            slot(.replies)
-                        }
-                    } else {
-                        Rectangle()
-                    }
-                }
+            WelcomeDrawing(frame: frame, step: step, pressed: pressed)
                 .foregroundStyle(.primary)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(
@@ -188,16 +176,14 @@ struct WelcomeStory: View {
             }
         }
     }
-
-    private func slot(_ destination: WelcomeDestination) -> some View {
-        Rectangle()
-            .opacity(pressed == nil || pressed == destination ? 1 : 0.48)
-            .animation(PactMotion.fastEffects.animation(reduceMotion: reduceMotion), value: pressed)
-    }
 }
 
-private struct WelcomeDrawing: View {
+/// The canvas has fixed positions, so the seal and the mask keep them in a right-to-left layout.
+struct WelcomeDrawing: View {
     let frame: WelcomeFrame
+    let step: WelcomeStep
+    let pressed: WelcomeDestination?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Canvas { context, size in
@@ -210,6 +196,24 @@ private struct WelcomeDrawing: View {
                 .frame(width: 84, height: 84)
                 .opacity(Double(frame.paperOpacity))
         }
+        .frame(width: 208, height: 84)
+        .mask(alignment: .leading) {
+            if step == .practice {
+                HStack(spacing: 0) {
+                    slot(.codes).frame(width: 60)
+                    slot(.replies)
+                }
+            } else {
+                Rectangle()
+            }
+        }
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    private func slot(_ destination: WelcomeDestination) -> some View {
+        Rectangle()
+            .opacity(pressed == nil || pressed == destination ? 1 : 0.48)
+            .animation(PactMotion.fastEffects.animation(reduceMotion: reduceMotion), value: pressed)
     }
 }
 
