@@ -41,8 +41,10 @@ extension XCTestCase {
     /// element gets an audit in clear view. The page moves once for the elements near the tab
     /// bar and once for the elements near a navigation bar. After each move, an element of that
     /// move fails if it is still near a bar. The check ignores a contrast issue near a bar only
-    /// for an element of the other move, which gets its own audit. Two elements with the same
-    /// label thus fail in the safe direction. Each failure is attached with `describe`.
+    /// for an element of the other move, which gets its own audit, or for an element that was in
+    /// clear view in the first audit. The first audit measured that element, and the move then put
+    /// it below a bar. Two elements with the same label thus fail in the safe direction. Each
+    /// failure is attached with `describe`.
     @MainActor
     func auditFailures(
         _ app: XCUIApplication,
@@ -66,6 +68,7 @@ extension XCTestCase {
             covered[bar.elementType == .tabBar, default: []].append(element.label)
             return true
         }
+        let clear = covered.isEmpty ? [] : try Self.labelsInClearView(app)
         for up in covered.keys.sorted(by: { !$0 && $1 }) {
             let mine = covered[up] ?? []
             let others = covered[!up] ?? []
@@ -76,7 +79,8 @@ extension XCTestCase {
             try Self.audit(app, for: types, reset: { failures.removeSubrange(count...) }) { issue in
                 if ignored(issue) || Self.isBarItemIssue(app, issue) { return true }
                 guard Self.coveringBar(app, issue) != nil, let element = issue.element,
-                    !mine.contains(element.label), others.contains(element.label)
+                    !mine.contains(element.label),
+                    others.contains(element.label) || clear.contains(element.label)
                 else {
                     failures.append(self.describe(issue))
                     return true
@@ -180,6 +184,29 @@ extension XCTestCase {
                         || bars.contains { fadedArea(of: $0).intersects(element.frame) }
                 }
         }.map { "\($0) is not in clear view after the scroll" }
+    }
+
+    /// The labels of the elements that are fully inside the window and not near a bar. If one
+    /// element with a label is not in clear view, the label is not in the result.
+    @MainActor
+    static func labelsInClearView(_ app: XCUIApplication) throws -> Set<String> {
+        let window = app.windows.firstMatch.frame
+        let areas =
+            (app.tabBars.allElementsBoundByIndex + app.navigationBars.allElementsBoundByIndex)
+            .filter(\.exists).map(fadedArea)
+        var clear: Set<String> = []
+        var other: Set<String> = [""]
+        var pending: [any XCUIElementSnapshot] = [try app.snapshot()]
+        while let node = pending.popLast() {
+            pending += node.children
+            let covered = areas.contains { $0.intersects(node.frame) }
+            if window.contains(node.frame), !covered {
+                clear.insert(node.label)
+            } else {
+                other.insert(node.label)
+            }
+        }
+        return clear.subtracting(other)
     }
 
     /// The exclusions of the audit helper. Each one applies only to a contrast issue.
