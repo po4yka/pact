@@ -97,7 +97,9 @@ class TrialQrScanTest {
         val decoder =
             object : QrDecoder {
                 override fun decode(frame: LumaFrame): String? {
-                    if (frames++ == 0) throw QrDecoderUnavailable(IllegalStateException())
+                    if (frames++ == 0) {
+                        throw QrDecoderUnavailable(IllegalStateException("No decoder"))
+                    }
                     return null
                 }
             }
