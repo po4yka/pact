@@ -77,7 +77,7 @@ The main trial applications use a [separate encrypted journal](adr/0039-persiste
 
 The [trial introduction](adr/0045-device-continuity.md#introduce-one-linked-phone) requires fresh consent from the selected contact. It uses a separate format from the Stage B admission procedure above.
 
-The [schema 2 vault](VAULT-AND-ARCHIVE.md#recipient-index) implements planned local cutover. It samples the boot clock just before activation. Time spent committing cannot extend the window. Closure removes the previous binding and all its inbound routes in an anchored transaction before seed deletion. An authenticated unlock retries cleanup. A lock or restart cannot restore a closed binding.
+The [local vault recipient index](VAULT-AND-ARCHIVE.md#recipient-index) implements planned local cutover. The [journal upgrade](VAULT-AND-ARCHIVE.md#local-schema-version-3) keeps this index. The [local key action](USER-GUIDE.md#check-the-local-recipient-key) does not update trial relationships. It samples the boot clock just before activation. Time spent committing cannot extend the window. Closure removes the previous binding and all its inbound routes in an anchored transaction before seed deletion. An authenticated unlock retries cleanup. A lock or restart cannot restore a closed binding.
 
 A successful old-key open stores the clock reading taken after decryption. The same session also remembers the final reading after commit. A restart uses the stored reading and the original cutover time.
 

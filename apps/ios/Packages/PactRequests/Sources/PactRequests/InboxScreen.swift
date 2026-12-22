@@ -294,11 +294,14 @@ struct InboxScreen: View {
                     .foregroundStyle(Color(uiColor: .label))
             }
             if model.canResend(kind) {
-                Button(requestsText("Send again")) { model.send(kind) }
+                let action =
+                    kind == .request
+                    ? requestsText("Send request again") : requestsText("Send reply again")
+                Button(action) { model.send(kind) }
                     .buttonStyle(.borderless)
                     .accessibilityLabel(
                         Text(
-                            "\(String(localized: requestsText("Send again"))). \(String(localized: headline))"
+                            "\(String(localized: action)). \(String(localized: headline))"
                         )
                     )
                     .accessibilityIdentifier("\(identifier).sendAgain")
@@ -332,7 +335,9 @@ extension InboxScreen {
         Section {
         } footer: {
             Text(
-                requestsText("Pair with a contact in person to send and receive requests.")
+                canPair && model.canPair && textSize.isAccessibilitySize
+                    ? requestsText("Meet in person to pair your phones.")
+                    : requestsText("Pair with a contact in person to send and receive requests.")
             )
             .font(.body)
             .foregroundStyle(Color(uiColor: .label))

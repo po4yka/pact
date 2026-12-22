@@ -11,7 +11,18 @@ Use test data only. Pact checks whether a device that you trust signed an answer
 | Try Pact on one phone | In a release build, open **Codes** to compare sample codes or **Examples** to check a sample reply. The payment preview checks a draft locally. These exercises create no trusted contact or signed request. |
 | Exchange a test request | Use the main app on two phones with compatible trial builds. On Android, use a debug build. On iPhone, use a debug build with the trial framework. The separate Stage B test app uses a different procedure. |
 
-For an exchange, set a screen lock on both phones. The device must support the signing keys. The local **Vault** and the saved contacts have separate locks. The welcome guide and **Settings** show the build mode. In **Settings**, you can change haptic feedback for this run, repeat an exercise or open **About Pact**. Select **Finish practice** to leave a guided exercise. This action cannot unlock your saved contacts. In local mode, open **Requests** to preview a draft. A release build cannot exchange requests.
+For an exchange, set a screen lock on both phones. The device must support the signing keys. The local **Vault** and the saved contacts have separate locks. The guide and **Settings** show the build mode. In **Settings**, you can change haptic feedback for this run or open **About Pact**.
+
+## Try Pact without a contact
+
+1. On a new installation with an empty store, select **See an example**. To replay the five scenes later, open **Settings** → **How Pact works**. You can pause the example or go back one scene.
+2. Select **Try sample codes**. Compare the two groups in each row. A tap marks your place only. Select **All rows match** or **The codes are different**. If they differ, choose the row. Check the explanation and try **New codes** for another example.
+3. To learn how to read a result, select **Read a sample reply** at the end of the guide or in **Settings**. A signed refusal and a reply that Pact cannot verify have different meanings. Neither gives approval.
+4. Select **Finish practice** to return to the place where you started the guided exercise. If you started in **Settings**, switching exercises keeps that return destination. In a trial build, **Open contacts** and **Open requests** take you to the saved directory or inbox. You still need to unlock it.
+
+In local mode, open **Examples** to preview a payment. Select **Draft** on iPhone or **Preview a payment request** on Android. Check the recipient, amount, currency, account and purpose. Editing a field clears the previous preview. Pact cannot send the draft.
+
+## Check the local recipient key
 
 In either build, open **Vault** and select **Key for incoming requests** to check the local recipient key. Use **Check recipient key storage** to check that it matches the vault. **Rotate recipient key** changes that local key. It does not change the key that protects stored data or update a trial contact. For a paired phone, use [Change a receive key](#change-a-receive-key).
 
@@ -35,10 +46,10 @@ If you open an invitation without a screen lock, set the lock and open the invit
 
 1. Meet the other person. On both phones, open **Contacts**. Select **Open saved contacts and requests** on iPhone or **Open saved contacts** on Android. Authenticate.
 2. Select **Pair with a contact**. Before the first pairing on iPhone, enter the name that your contacts will see. You cannot change it later. Start pairing. Allow camera access. Take turns showing your code and scanning the other phone. Keep the camera on the changing code until the scan finishes. Only scan the screen of the phone in front of you.
-3. Compare every character of every numbered row on both phones. Tap a row to mark your place, as in practice. A mark does not check the row. If any character differs, select **The codes are different** and stop.
+3. Compare every character of every numbered row on both phones. In practice you saw two groups on one phone. Here each phone shows one group per row. Compare row 1 with row 1, then continue in order. Tap a row to mark your place. A mark does not check the row. If any character differs, select **The codes are different** and stop.
 4. If all rows match, select **The codes match**. Repeat the exchange and comparison for the second code. Check the device and select **Add contact** on both phones.
 
-After you add the contact, Pact returns to the list and marks the entry as **New contact**. The saved contact identifies a particular device. Check its identifier when two phones have the same name. [Prepare for loss](#prepare-for-loss) while you still have access to the phone.
+After you add the contact, Pact returns to the list and marks the entry as **New contact**. The device reports its own name. The saved contact identifies a particular device. Check its identifier when two phones have the same name. [Prepare for loss](#prepare-for-loss) while you still have access to the phone.
 
 ## Add a contact remotely
 
@@ -54,7 +65,7 @@ Unlock saved contacts. Search by device name, fingerprint or private alias. Filt
 
 Check the pairing method in the contact list. Compare the original name and fingerprint before you select a device. Select **Open requests** on the correct phone to open its inbox. Open the details to set a private alias if two names look similar. Use up to 64 UTF-8 bytes. The alias stays in the local trial journal. It does not change the signed name, permissions or fingerprint. Clear the alias to remove it. When you revoke the contact, Pact also removes the alias.
 
-Check the list of saved operations after a restart. Open an item to review the request, check an available reply or continue a device procedure. A saved reply does not prove delivery. Send the original packet again only if the other person needs it and Pact still permits the transfer. If the old route can only receive a reply, wait for that reply. Cancelling on your phone does not cancel a review on another phone.
+Check the list of saved operations after a restart. Open an item to review the request, check an available reply or continue a device procedure. A saved reply does not prove delivery. Use **Send request again** or **Send reply again** only if the other person needs the original packet and Pact still permits the transfer. Pact offers the saved packet for transfer. The original deadline still applies. If the old route can only receive a reply, wait for that reply. Cancelling on your phone does not cancel a review on another phone.
 
 If the result of a decision is unknown, do not sign again. For saved requests, select **Back to requests**, then **Unlock and check history**. Pact shows the matching entry when it can identify one incoming request. If it cannot, it shows a warning and the available history. Check the device, request and time. If you cannot find the result, do not assume that Pact saved or sent the answer.
 
@@ -63,7 +74,7 @@ If the result of a decision is unknown, do not sign again. For saved requests, s
 1. Open **Requests**, unlock the saved contacts and select the other phone. Each contact can have one open request. Select the contact again after a lock to resume.
 2. Select **Send a contact check**. Check the recipient, complete the system prompts and send the message. Signing and delivery are separate steps.
 3. On the other phone, open **Requests** and select the sender. [Import the message](#transfer-a-request-or-reply). Open the incoming request. Check the sender, how you met, the deadline and all terms. Decline an unexpected request.
-4. If you approve, check the terms again and confirm. If you decline, the phone goes directly to authorization. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
+4. If you approve, check the terms again and confirm. For a payment question, scroll through all the terms. Check the payee and account even when the amount looks correct. If you decline, the phone goes directly to authorization. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
 5. On the first phone, open the same contact and import the reply. Read **Result**. Check the device, decision, freshness and key data. A signed refusal is a decision. An invalid or expired reply gives no approval. If the details differ or a warning remains, stop and call the person on a known number.
 
 The usual deadline is five minutes. For a contact check, you can select **Send a 24-hour contact check**. For a payment question, select **Allow 24 hours to reply** before signing. A delayed result depends on the phone clock. Check the delay before you rely on it. A reply cannot extend the deadline.
@@ -88,6 +99,18 @@ Family and device proposals always have a five-minute window. A future date in a
 A messenger can see who exchanged a message and when. Keep signed answers private. A recipient can share them with others. Cancelling a request stops acceptance on your phone. It cannot recall a copy you sent.
 
 Before you apply a signed revocation, compare the device name and full identifier on the confirmation screen with the device you want to block. Cancel if they differ. Pact checks the signed data and the saved contact again when you confirm. A preview alone does not change trust.
+
+### Identify a trial file
+
+Check the intended action and the other device before opening a file. The filename cannot prove who sent it.
+
+| Extension | What to expect | Where to use it |
+| --- | --- | --- |
+| `.pact` | A request, reply or public signed revocation | [Transfer a request or reply](#transfer-a-request-or-reply). Check the action before you confirm a revocation. |
+| `.pactinvite` | A step in a remote exchange | [Add a contact remotely](#add-a-contact-remotely) |
+| `.pactdevice` | A device, trust or circle update | [Manage more than one phone](#manage-more-than-one-phone). Select the matching operation. |
+| `.pactarchive` | An encrypted archive | [Replace a lost phone](#replace-a-lost-phone). Keep the recovery key separate. |
+| `.pdf` | A printable emergency copy | [Check the emergency codes](#keep-and-check-a-paper-copy). Anyone with a copy can distribute the revocation. |
 
 ### Notifications and history
 
@@ -123,7 +146,7 @@ After pairing, keep three items in separate safe places away from your phone. Us
 ### Replace a lost phone
 
 1. Tell your contacts about the loss through a known channel. If you cannot supply the signed revocation, ask them to block the old phone locally. In **Contacts**, check the name and identifier of the lost phone. On iPhone, open **Contact details and history** and select **Revoke device**. On Android, open **Details** and select **Stop trusting this device**. Confirm only for that phone.
-2. On a fresh installation, open the saved contacts **before you pair**. Select **Encrypted archive** then **Open encrypted archive** on iPhone or **Restore archive** on Android. Select the file, enter the key and confirm. Pact creates a new identity. Reopen **Contacts** and authenticate. Select **Encrypted archive** on iPhone or **Recovered data** on Android to see the historical records and the replacement steps.
+2. On a fresh installation, open the saved contacts **before you pair**. Select **Encrypted archive** then **Open encrypted archive** on iPhone or **Restore archive** on Android. Select the file, enter the key and confirm. On iPhone Duo, keep the same display open while you enter the key. Changing displays can clear the field. Pact creates a new identity. Reopen **Contacts** and authenticate. Select **Encrypted archive** on iPhone or **Recovered data** on Android to see the historical records and the replacement steps.
 3. If the archive contains the old device card, compare the old and new device identifiers under **Replace a lost phone**. Select **Check the old revocation file** and open the separate `.pact` file. Share the verified file with the old phone's contacts. Each contact must receive, verify and apply it. Older archives without a device card cannot guide this check.
 4. Pair again in person. If you have no usable archive, you can still pair the new phone in person. The list of contacts to pair again cannot tell you who blocked the old phone.
 

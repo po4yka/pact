@@ -2,7 +2,7 @@
 
 # Pact privacy policy (draft)
 
-**Draft for review, 20 December 2026. This text is unpublished and is not legal advice.** Before publication, the owner of the developer accounts must complete these steps.
+**Unpublished draft for review.** The original draft is dated 20 December 2026. This text is not legal advice. Before publication, the owner of the developer accounts must complete these steps.
 
 1. Fill in the legal name, postal and contact addresses, effective date and age. Resolve each decision in square brackets.
 2. Remove each paragraph, row or section marked **Trial build only** for a function that the published build omits. For each function that ships, remove the label and update the summary, rights and store answers. Check links after these edits.
@@ -23,13 +23,15 @@ Pact is an app for iPhone and Android. This policy explains what Pact does with 
 
 ### Summary
 
-- The release build has a local vault, practice screens and a payment preview. It cannot pair phones, send requests or sign replies.
-- You do not need a Pact account. We operate no Pact server. The release build sends us no app data and includes no analytics or advertising.
+- The release build has a local vault, an optional local journal, build diagnostics, practice screens and a payment preview. It cannot pair phones, send requests or sign replies.
+- You do not need a Pact account. We operate no Pact server. The release build does not send us app data automatically. It includes no analytics or advertising.
 - We do not sell your data or track you across apps or websites.
 
 ### Data that stays on your device
 
 Pact encrypts the records in your local vault. It uses the iPhone Keychain or Android Keystore to protect access to keys on this device. The vault key and the key for incoming requests have separate functions. Pact excludes the vault files from system backups. On Android, it also excludes them from system transfers to other devices. We cannot restore your vault if you lose your phone.
+
+You can prepare a local journal inside the vault. Its screen shows the storage format, event count and available space. Removing closed packet contents does not erase the event records. This journal does not import trial contacts.
 
 The practice screens use sample data. The payment preview checks the amount, currency, account and text you enter on your phone. It does not save the draft in request history, sign it, send it or move money.
 
@@ -43,11 +45,14 @@ The practice screens use sample data. The payment preview checks the amount, cur
 | Camera (**Trial build only**) | Scan QR codes on the device without saving images | The scanner processes images on the phone. On Android, check the scanner settings below for diagnostic data |
 | Bluetooth (**Trial build only**) | Transfer a file while both apps are open. Pact does not use Bluetooth to find your location | Pact encrypts the file for transfer to the other phone. A nearby observer can detect the transfer and estimate its size |
 | Local notifications (**Trial build only**) | Announce a new verified request without names or terms | People near your phone can see the alert. If you enable the count, they may also see how many requests need a decision |
-| Files and the share sheet (**Trial build only**) | Open, save or send a file that you select | A file provider or another app can keep a copy |
+| Build report (both builds) | Show the app version, build mode, vault formats and public profile information | If you choose to share the report, the selected app receives the text you reviewed. Device check results stay on your phone |
+| Exchange files (**Trial build only**) | Open, save or send a file that you select | A file provider or another app can keep a copy |
 
 Pact does not use your location, address book, microphone or photo library.
 
 ### Data that you send to other people
+
+In either build, you can share the text of a build report from **Settings** → **Diagnostics**. Review the text and select a recipient. The receiving app or person can keep a copy.
 
 **Trial build only.** You choose how to exchange data, for example by QR code, Bluetooth, file or messenger. Keep pairing codes and Bluetooth invitations private.
 
@@ -101,7 +106,7 @@ If this policy changes, we publish the new text at this address with a new effec
 
 ## Store answers for the current release build
 
-This section is for the owner. Do not publish it with the policy. These proposed answers apply to the main apps at revision `4bb76b18`. They assume the [current release boundary](RELEASE-READINESS.md#verify-the-current-release-boundary). Check the final artifacts, permissions, privacy manifests, SDKs and data flows before submission.
+This section is for the owner. Do not publish it with the policy. These proposed answers were prepared for revision `4bb76b18`. The feature descriptions above reflect the main apps through `a0d9e44f`. Review them again for the local journal and user-initiated sharing of build reports in the current main apps. They assume the [current release boundary](RELEASE-READINESS.md#verify-the-current-release-boundary). Check the final artifacts, permissions, privacy manifests, SDKs and data flows before submission.
 
 | Form | Current release | If the build changes |
 | --- | --- | --- |

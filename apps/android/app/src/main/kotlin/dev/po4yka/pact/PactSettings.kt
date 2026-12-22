@@ -87,6 +87,7 @@ internal fun PactSettings(
         if (TRIAL_AVAILABLE) {
             TextButton(onClick = system) { Text(stringResource(R.string.system_settings)) }
         }
+        SettingsHeading(stringResource(R.string.settings_practice))
         TextButton(onClick = { replay = true }) {
             Text(stringResource(VaultResources.string.welcome_help))
         }
@@ -94,10 +95,20 @@ internal fun PactSettings(
         TextButton(onClick = { select(ReplyPracticeKey) }) {
             Text(stringResource(R.string.practice_replies))
         }
+        SettingsHeading(stringResource(R.string.settings_help))
         PhoneLossGuide(TRIAL_AVAILABLE) { select(ContactsKey) }
         BuildDiagnostics(TRIAL_AVAILABLE) { DeviceDiagnostics() }
         TextButton(onClick = { select(AboutKey) }) { Text(stringResource(R.string.about_pact)) }
     }
+}
+
+@Composable
+private fun SettingsHeading(title: String) {
+    Text(
+        title,
+        Modifier.padding(top = 8.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleMedium,
+    )
 }
 
 @Composable

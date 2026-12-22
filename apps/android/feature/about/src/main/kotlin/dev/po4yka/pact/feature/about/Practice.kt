@@ -336,8 +336,8 @@ private fun CodeDetails(difference: Int?) {
         FeedbackText(stringResource(R.string.contact_equal))
     } else {
         FeedbackText(stringResource(R.string.contact_difference, difference))
-        FeedbackText(stringResource(R.string.contact_explain))
     }
+    FeedbackText(stringResource(R.string.contact_explain))
 }
 
 @Composable

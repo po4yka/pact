@@ -6,6 +6,17 @@
 
 `C(x)` is Pact deterministic CBOR. In the notation below, maps have unsigned integer keys, quoted strings are CBOR text, byte strings are CBOR byte strings, and integers are unsigned and at most 64 bits. Each map has exactly the listed fields. A reader MUST reject trailing bytes, duplicate keys and other noncanonical encodings. The cryptographic operations use existing implementations of [HKDF](https://www.rfc-editor.org/rfc/rfc5869.html) and [XChaCha20-Poly1305-IETF combined mode](https://doc.libsodium.org/secret-key_cryptography/aead/chacha20-poly1305/xchacha20-poly1305_construction). Combined mode appends the full 16-byte tag. [Pact encoding rules](CRYPTOGRAPHY.md#51-deterministic-serialization)
 
+## Which format applies
+
+| Data | Current use |
+| --- | --- |
+| [Local schema 2](#local-schema-version-2) | The initial vault in both main apps. Unlocking alone leaves the format unchanged. |
+| [Local schema 3](#local-schema-version-3) | The user prepares the local journal explicitly. See the [upgrade and cleanup steps](USER-GUIDE.md#local-journal-and-diagnostics). |
+| [Trial journal](adr/0039-persistent-requests.md) | Separate candidate state for contacts and requests. Its version is independent of the SQLite schema. |
+| [Trial archive](adr/0043-trial-data-recovery.md) | A separate exchange format for recovery under a new identity. It cannot grant authority in the release build. |
+
+The [archive envelope](#archive-envelope) below is a design for compatibility work. For the current trial workflow, use the [recovery guide](USER-GUIDE.md#replace-a-lost-phone).
+
 ## Vault records
 
 At setup, generate a random 32-byte vault ID. Each key generation has a fresh random 32-byte DEK and a fresh random 32-byte salt. Generation numbers and record versions start at 1 and MUST NOT wrap. A record has a random 32-byte ID and an immutable registered type. A record ID is unique within a vault. Open the DEK only after user presence. Discard live keys on vault lock. Do not store record type, private lookup fields, or plaintext in filenames, database indexes or diagnostics. [Vault lifecycle](ARCHITECTURE.md#10-local-storage)

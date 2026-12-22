@@ -157,6 +157,7 @@ private fun LazyListScope.inboxRows(
                     else
                         SendAgain(
                             R.string.inbox_outgoing_waiting,
+                            R.string.inbox_resend_request,
                             outgoing,
                             actions.sendRequestAgain,
                         )
@@ -171,7 +172,9 @@ private fun LazyListScope.inboxRows(
             val answer = stringResource(R.string.inbox_answer, contactLabel)
             ListItem(
                 modifier = Modifier.sensitiveData(),
-                supportingContent = { SendAgain(null, answer, actions.sendAnswerAgain) },
+                supportingContent = {
+                    SendAgain(null, R.string.inbox_resend_answer, answer, actions.sendAnswerAgain)
+                },
             ) {
                 Text(answer, Modifier.sensitiveData())
             }
@@ -227,8 +230,8 @@ private val InboxState.holdsSession: Boolean
     get() = hasContact || incoming != null || outgoing || answer
 
 @Composable
-private fun SendAgain(status: Int?, headline: String, onClick: () -> Unit) {
-    val label = stringResource(R.string.inbox_send_again)
+private fun SendAgain(status: Int?, action: Int, headline: String, onClick: () -> Unit) {
+    val label = stringResource(action)
     Column {
         if (status != null) Text(stringResource(status), Modifier.sensitiveData())
         TextButton(onClick, Modifier.sensitiveData()) {

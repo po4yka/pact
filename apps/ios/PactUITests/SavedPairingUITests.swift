@@ -35,6 +35,11 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     @MainActor
     private func tap(_ app: XCUIApplication, _ identifier: String) {
         let target = element(app, identifier)
+        if identifier == "pairing.confirm.action" {
+            let message = element(app, "pairing.confirm.message")
+            XCTAssertTrue(message.waitForExistence(timeout: Self.pairingTimeout))
+            scrollTo(target, in: app)
+        }
         XCTAssertTrue(target.waitForExistence(timeout: Self.pairingTimeout), identifier)
         scrollTo(target, in: app)
         XCTAssertTrue(

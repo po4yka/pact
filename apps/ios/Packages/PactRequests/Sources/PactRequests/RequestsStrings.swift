@@ -92,11 +92,11 @@ extension RequesterTrust {
 }
 
 extension ApprovalReview {
-    /// The label of the first approval action.
+    /// The first approval action. The button adds the claim amount on its own line.
     var approveLabel: LocalizedStringResource {
         switch terms {
         case .contactCheck: requestsText("Answer the contact check")
-        case .claimConfirmation(let claim): requestsText("Confirm that I asked for \(claim.amount)")
+        case .claimConfirmation: requestsText("Confirm that I asked for")
         #if DEBUG
             case .family(let action):
                 action.kind == .collectChild

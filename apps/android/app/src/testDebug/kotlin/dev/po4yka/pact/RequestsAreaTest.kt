@@ -60,6 +60,11 @@ class RequestsAreaTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             openRequests()
             compose.onNodeWithText(SET_LOCK).assertIsDisplayed()
+            assertEquals(2, compose.onAllNodesWithText("Requests").fetchSemanticsNodes().size)
+            compose.onNodeWithText("Contacts").performClick()
+            compose.onNodeWithText(SET_LOCK).assertIsDisplayed()
+            assertEquals(2, compose.onAllNodesWithText("Contacts").fetchSemanticsNodes().size)
+            assertEquals(1, compose.onAllNodesWithText("Requests").fetchSemanticsNodes().size)
             assertEquals(0, compose.onAllNodes(hasText(NO_CONTACT)).fetchSemanticsNodes().size)
             assertEquals(0, fixture.opens)
         }
