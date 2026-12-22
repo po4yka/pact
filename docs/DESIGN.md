@@ -42,7 +42,7 @@ The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the appl
 | Use | iOS | Android |
 | --- | --- | --- |
 | Background, surfaces, text | Semantic system colors | A fixed neutral color scheme of `MaterialTheme`, without dynamic color ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)) |
-| Interactive controls | The system accent color | The neutral primary color role of the scheme |
+| Interactive controls | The system accent color on a filled primary action, the label color on a text button in a list ([§9.2](#92-ios-27-and-liquid-glass)) | The neutral primary color role of the scheme |
 | Trust status | Fixed status colors in `PactDesign` | Fixed status colors in `:core:designsystem` |
 
 - Status colors MUST appear only in a status view ([§3](#3-status-presentation)). A button, an illustration, or a heading MUST NOT use a status color.
@@ -445,6 +445,7 @@ Pact rules:
 - The decision buttons are in the content, after the facts, so that the user reaches them after the terms. They use `.controlSize(.large)` and the same width.
 - The approve button uses `.buttonStyle(.borderedProminent)`. The other decision buttons use `.buttonStyle(.bordered)` ([§5.2](#52-review)).
 - A `.bordered` button uses the label color as its tint. The accent color is only on the filled primary action. The accent text on the gray fill of `.bordered` has a contrast of 2.6:1 in light mode, less than [§2.1](#21-color) permits.
+- A text button in a row of a `List` also uses the label color as its tint. The accent text on the row has a contrast of 3.5:1 in light mode, less than the 4.5:1 of normal text (WCAG 2.2 level AA). A filled control in the list, and a screen that a row opens, keep the system accent.
 - No decision button has `keyboardShortcut(.defaultAction)`. Decline has no role: it does not cancel the screen and it does not destroy data.
 - The confirmation step of an approval ([§5.2](#52-review)) is a sheet, not `confirmationDialog`: the privacy cover covers the root of a sheet, but not a system dialog. The sheet has the privacy cover on its root, the terms, the approve action, and "Cancel". This is an exception to the dialog rule of [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design).
 - Each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`. Under the conditions of the privacy cover, the field loses its focus and the keyboard closes. The field does not get the focus again by itself. Autocorrection and Writing Tools are off. Pact uses no `searchable` field and no text field in an alert. An amount or a payment detail is in a `TextField`, not in a `SecureField`, because the user must read it ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
@@ -516,6 +517,7 @@ A rule that this document adds later, and that ARCHITECTURE.md and PLATFORM-STAC
 | Candidate rule | Added | Sections |
 | --- | --- | --- |
 | The shared motion tokens; no duration, curve, or spring of a screen; only the standard tokens on a review, a confirmation, or a result screen; a release that continues the speed of the finger; a visible press response on a custom control | 16 December 2026 | [§2.5](#25-motion-and-haptics), [§2.5.1](#251-motion-tokens) |
+| The label color as the tint of a text button in a row of an iOS `List` | 22 December 2026 | [§2.1](#21-color), [§9.2](#92-ios-27-and-liquid-glass) |
 
 ### 10.3. Decisions of the owner
 

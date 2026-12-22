@@ -161,6 +161,7 @@
                             record = verified
                             return true
                         }
+                        .systemAccent()
                     }
             }
         }

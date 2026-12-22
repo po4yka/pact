@@ -131,6 +131,7 @@ private struct DirectoryScreen: View {
                 unlockButton
             }
         }
+        .tint(Color(uiColor: .label))
         .navigationTitle(
             Text(showRequests == nil ? requestsText("Requests") : requestsText("Contacts"))
         )
@@ -268,6 +269,7 @@ private struct DirectoryScreen: View {
                 Button(requestsText("Notifications")) { notifications = true }
             } header: {
                 Text(requestsText("Devices and settings"))
+                    .foregroundStyle(Color(uiColor: .label))
             }
         }
     #endif
@@ -335,7 +337,6 @@ private struct DirectoryScreen: View {
                 .font(.headline)
             }
         }
-        .tint(highlighted == contact.id ? Color(uiColor: .label) : nil)
         .accessibilityIdentifier("directory.openContact")
     }
 
@@ -381,14 +382,10 @@ extension DirectoryScreen {
                 Text(requestsText("This is not a Pact revocation code."))
             }
             Text(requestsText("Paste a signed revocation for a lost device."))
-            PasteButton(payloadType: String.self) { values in
-                let text = values.first
-                Task { @MainActor in
-                    preview = await model.previewRevocation(text.flatMap(RevocationText.decode))
-                }
-            }
+            RevocationPaste(model: model, preview: $preview)
         } header: {
             Text(requestsText("Lost device"))
+                .foregroundStyle(Color(uiColor: .label))
         }
     }
 }

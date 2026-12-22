@@ -29,7 +29,7 @@
                     if let scanner {
                         Button(requestsText("Send via Bluetooth")) { nearby = true }
                             .sheet(isPresented: $nearby) {
-                                NearbyTransfer(scanner: scanner, send: { bytes })
+                                NearbyTransfer(scanner: scanner, send: { bytes }).systemAccent()
                             }
                     }
                 }
