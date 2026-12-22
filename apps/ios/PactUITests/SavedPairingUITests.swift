@@ -96,17 +96,18 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     /// The rows in clear view after the pairing, and the rows in clear view at the end of the list.
     private static let upperRows = [
         "History", "Pair with a contact", "Add a contact remotely", "Open requests",
+        "Contact details and history",
     ]
     private static let lowerRows = [
         "Open a Pact file", "Receive via Bluetooth", "Devices and settings", "Trust circle",
         "Link devices", "Encrypted archive", "Notifications", "Lost device",
-        "Create a revocation for this device",
+        "Create a revocation for this device", "If you lose your phone", "Scan emergency copy",
     ]
 
     /// Audits the page without a scroll. The page is longer than two screens, so a scroll of
     /// `auditInClearView` puts other rows below the bars, and they fail there. This audit ignores
-    /// the contrast of an element that is not fully between the bars, and `checkInClearView` checks
-    /// that a stop shows each row there.
+    /// the contrast of an element that is not fully between the bars. `checkInClearView` checks that
+    /// each row of `upperRows` and `lowerRows` is there at its stop.
     @MainActor
     private func auditInPlace(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType) throws
     {
@@ -124,7 +125,9 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     @MainActor
     private func checkInClearView(_ app: XCUIApplication, _ labels: [String]) {
         for label in labels {
-            XCTAssertTrue(text(app, label).exists, label)
+            let exact = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "label == %@", label)).firstMatch
+            XCTAssertTrue(exact.exists, label)
         }
         XCTAssertEqual(Self.labelsNotInClearView(app, labels), [])
     }

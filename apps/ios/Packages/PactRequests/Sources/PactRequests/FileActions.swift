@@ -116,6 +116,7 @@
                         }
                         return true
                     }
+                    .systemAccent()
                 }
             }
             .sheet(isPresented: $nearby) {
@@ -129,6 +130,7 @@
                             directory.receive(bytes: data)
                         }
                     )
+                    .systemAccent()
                 }
             }
             .fileImporter(

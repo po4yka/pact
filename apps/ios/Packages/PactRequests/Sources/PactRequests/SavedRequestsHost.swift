@@ -74,6 +74,13 @@ extension DirectoryScreen {
     }
 }
 
+extension View {
+    /// The system accent on a filled control in a list with the label tint, and on a screen that a
+    /// row of such a list opens. That screen gets the tint of the list from its environment, and
+    /// white text on a button in the label color is not legible in the dark appearance.
+    func systemAccent() -> some View { tint(Color(uiColor: .systemBlue)) }
+}
+
 private struct DirectoryScreen: View {
     let model: SavedInbox
     let showRequests: (() -> Void)?
@@ -387,7 +394,7 @@ extension DirectoryScreen {
                     preview = await model.previewRevocation(text.flatMap(RevocationText.decode))
                 }
             }
-            .tint(Color(uiColor: .systemBlue))
+            .systemAccent()
         } header: {
             Text(requestsText("Lost device"))
                 .foregroundStyle(Color(uiColor: .label))

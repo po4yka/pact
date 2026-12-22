@@ -69,7 +69,7 @@
                         } else if task.kind == .rotation {
                             NavigationLink {
                                 if model.snapshot?.contacts.contains(contact) == true {
-                                    RotationPanel(model: model, contact: contact)
+                                    RotationPanel(model: model, contact: contact).systemAccent()
                                 }
                             } label: {
                                 Text(task.kind.title)

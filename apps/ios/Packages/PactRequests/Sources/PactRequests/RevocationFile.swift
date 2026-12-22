@@ -32,7 +32,7 @@
                 .modifier(TransferExport(document: $document))
                 .sheet(isPresented: $nearby) {
                     if let scanner {
-                        NearbyTransfer(scanner: scanner, send: { bytes })
+                        NearbyTransfer(scanner: scanner, send: { bytes }).systemAccent()
                     }
                 }
             }
