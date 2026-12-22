@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import PactCoreFFI
 import SwiftUI
 import Testing
 import UIKit
 
 @testable import Pact
+@testable import PactCoreFFI
 @testable import PactRequests
 
 /// When the user opens an iPhone Duo, the system drops the content of a sheet and builds it again,
@@ -32,6 +32,7 @@ import UIKit
         let editor = PaymentEditor()
         editor.draft.amount = "77.10"
         editor.deferred = true
+        editor.editing = .amount
         var closed = 0
         let host = try SheetHost(PaymentForm(editor: editor) { closed += 1 }, phase: .background)
         defer { host.close() }
@@ -40,12 +41,14 @@ import UIKit
         #expect(closed == 1)
         #expect(editor.draft == PaymentDraft())
         #expect(!editor.deferred)
+        #expect(editor.editing == nil)
     }
 
     #if DEBUG
         @Test func theBackgroundClearsTheProposal() async throws {
             let editor = ActionEditor()
             editor.action.place = "School"
+            editor.editing = .place
             editor.reviewed = .contactCheck
             var closed = 0
             let session = TrialRequestSession(signer: PromptFreeTrialSigner())
@@ -60,7 +63,51 @@ import UIKit
             try await host.wait { closed > 0 }
             #expect(closed == 1)
             #expect(editor.action == FamilyAction())
+            #expect(editor.editing == nil)
             #expect(editor.reviewed == nil)
+        }
+
+        @Test func theRemoteCodeStaysWhenTheSystemBuildsTheSheetAgain() async throws {
+            let code = checkCode("abcdef12")
+            let editor = RemoteEditor()
+            _ = editor.start()
+            editor.show(remoteCheck)
+            let first = try SheetHost(remotePanel(editor))
+            let field = try await first.view(UITextView.self)
+            field.text = code
+            field.delegate?.textViewDidChange?(field)
+            try await first.wait { editor.check.input.text == code }
+            editor.check.verified = true
+            first.close()
+
+            let rebuilt = try SheetHost(remotePanel(editor))
+            defer { rebuilt.close() }
+            #expect(try await rebuilt.view(UITextView.self).text == code)
+            #expect(try await rebuilt.view(UISwitch.self).isOn)
+        }
+
+        private func checkCode(_ group: String) -> String {
+            "pact-check1:" + Array(repeating: group, count: 16).joined(separator: " ")
+        }
+
+        private var remoteCheck: RemoteProgress {
+            RemoteProgress(
+                stage: "first",
+                delivery: "Signal",
+                verification: "Telegram",
+                witnesses: [],
+                peer: "",
+                packet: Data(),
+                reference: Data(),
+                code: checkCode("12345678"),
+                method: "",
+                expires: .distantPast
+            )
+        }
+
+        private func remotePanel(_ editor: RemoteEditor) -> RemotePanel {
+            let session = TrialRequestSession(signer: PromptFreeTrialSigner())
+            return RemotePanel(editor: editor, model: SavedInbox(session: session)) {}
         }
     #endif
 }
@@ -86,9 +133,11 @@ private struct SheetHost {
         window.rootViewController = nil
     }
 
-    func field() async throws -> UITextField {
-        try await wait { first(in: window) != nil }
-        return try #require(first(in: window))
+    func field() async throws -> UITextField { try await view(UITextField.self) }
+
+    func view<Match: UIView>(_ type: Match.Type) async throws -> Match {
+        try await wait { first(type, in: window) != nil }
+        return try #require(first(type, in: window))
     }
 
     func wait(for condition: () -> Bool) async throws {
@@ -98,8 +147,11 @@ private struct SheetHost {
         }
     }
 
-    private func first(in view: UIView) -> UITextField? {
-        if let field = view as? UITextField { return field }
-        return view.subviews.lazy.compactMap { first(in: $0) }.first
+    private func first<Match: UIView>(_ type: Match.Type, in view: UIView) -> Match? {
+        if let match = view as? Match { return match }
+        for child in view.subviews {
+            if let match = first(type, in: child) { return match }
+        }
+        return nil
     }
 }

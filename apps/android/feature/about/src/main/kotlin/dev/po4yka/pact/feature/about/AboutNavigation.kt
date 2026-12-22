@@ -70,15 +70,17 @@ fun EntryProviderScope<NavKey>.aboutEntries(
     paneModifier: Modifier = Modifier,
     onOpenProfile: (ProfileKey) -> Unit,
     onBack: () -> Unit,
+    afterCodes: (@Composable () -> Unit)? = null,
+    afterReplies: (@Composable () -> Unit)? = null,
     finishCodes: (@Composable () -> Unit)? = null,
     finishReplies: (@Composable () -> Unit)? = null,
     contacts: () -> (@Composable () -> Unit)? = { null },
     requests: () -> (@Composable () -> Unit)? = { null },
 ) {
     val open: (ProfileId) -> Unit = { onOpenProfile(ProfileKey(it.value)) }
-    entry<ContactsKey> { contacts()?.invoke() ?: ContactPractice() }
-    entry<CodesKey> { ContactPractice(content = finishCodes) }
-    entry<ReplyPracticeKey> { RequestPractice(finishReplies) }
+    entry<ContactsKey> { contacts()?.invoke() ?: ContactPractice(afterAnswer = afterCodes) }
+    entry<CodesKey> { ContactPractice(afterAnswer = afterCodes, content = finishCodes) }
+    entry<ReplyPracticeKey> { RequestPractice(afterAnswer = afterReplies, content = finishReplies) }
     entry<RequestsKey> { requests()?.invoke() ?: RequestPractice() }
     entry<AboutKey> {
         AboutLayout(

@@ -32,8 +32,9 @@ struct DeviceIdentity: View {
                 .font(.subheadline)
             Text(verbatim: fingerprint)
                 .font(.callout.monospaced())
-                .fixedSize(horizontal: false, vertical: true)
         }
+        .lineLimit(nil)
+        .fixedSize(horizontal: false, vertical: true)
         .textCase(nil)
         .foregroundStyle(Color(uiColor: .label))
     }

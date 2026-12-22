@@ -15,7 +15,7 @@
 
 This document describes the system: components, trust model, protocols, state, storage, platforms, and release conditions. The companion document [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) describes the algorithms, keys, encodings, and the objects that Pact signs and encrypts.
 
-See [implementation status](IMPLEMENTATION-STATUS.md) for the main apps through P4. The [roadmap](ROADMAP.md) separates the proposed engineering work from the [release conditions](RELEASE-READINESS.md). Use the [device test plan](DEVICE-TEST-PLAN.md) for the checks that need hardware.
+See [implementation status](IMPLEMENTATION-STATUS.md) for the build matrix, including the local journal, recovery and current mobile flows. The [roadmap](ROADMAP.md) separates the proposed engineering work from the [release conditions](RELEASE-READINESS.md). Use the [device test plan](DEVICE-TEST-PLAN.md) for the checks that need hardware.
 
 ## How to read this document
 
@@ -319,6 +319,8 @@ tools/
   compatibility/
 docs/
   adr/
+  research/
+fuzz/
 ```
 
 iOS receives the Rust library and the generated bindings in a verifiable XCFramework / Swift Package. Android receives the native libraries for the necessary ABIs and the Kotlin bindings in an AAR. Simulator builds and hardware builds are separate. Debug keys and test cryptographic profiles are not included in production.
@@ -840,6 +842,8 @@ Pact measures:
 Pact cannot promise a universal hardware monotonic counter for an arbitrary application database on all supported phones. Two offline devices that are rolled back at the same time to a consistent old state stay an important limit of the model.
 
 ## 10. Local storage
+
+The main apps create a [schema 2 vault](VAULT-AND-ARCHIVE.md#local-schema-version-2). The user can explicitly prepare the [schema 3 journal](VAULT-AND-ARCHIVE.md#local-schema-version-3). The release interface exposes preparation, inspection and cleanup. It has no action that submits a production contact or decision. The [trial directory](adr/0039-persistent-requests.md) has separate storage and a separate lock. See [ADR-048](adr/0048-release-journal.md) for the migration and recovery rules.
 
 ### 10.1. Separation of storage areas
 
@@ -1441,10 +1445,14 @@ The application has one activity, and each of its screens shows sensitive data. 
 
 - `FLAG_SECURE` keeps the window out of screenshots, screen recordings, the thumbnail of the recent apps, and displays that are not secure.
 - `setHideOverlayWindows(true)` hides the application overlay windows of other applications while the window is visible. System windows and the overlays of accessibility services stay visible. The manifest declares the `HIDE_OVERLAY_WINDOWS` permission. Its protection level is "normal", so the system grants it at installation, and it gives no access to data. Without the permission the call throws an exception: the activity stops and does not show content without the protection.
-- `filterTouchesWhenObscured` on the decor view makes the system drop a touch that arrives while a window of a different application covers the window of Pact. It covers a window that `setHideOverlayWindows` does not hide. A `Dialog` window sets the same value.
+- `filterTouchesWhenObscured` on the decor view makes the system drop a touch that arrives while a window of a different application covers the window of Pact. It covers a window that `setHideOverlayWindows` does not hide.
 - `setAccessibilityDataSensitive(ACCESSIBILITY_DATA_SENSITIVE_YES)` on the decor view of the window makes each view of the window sensitive, unless the view sets a value of its own. The system then permits interactions with these views only from an accessibility service that declares the property `isAccessibilityTool`. In the Android 17 runtime, a service without the property gets no root node of the window. The system refuses an accessibility action of that service on a view, and it drops a touch that the service injects into a view. [Sensitive accessibility data][s-android-a11y-sensitive].
 
-A Compose `Dialog` or `Popup` has its own window. It keeps the default `SecureFlagPolicy.Inherit`, so its window also gets `FLAG_SECURE`. Pact does not use `SecureFlagPolicy.SecureOff`. The value of the decor view does not reach the window of a `Dialog` or `Popup`. Pact has no such window. A change that adds one MUST set the value on the root view of that window.
+A Compose `Dialog` or `Popup` has its own window, and the values of the activity window reach it only in part. Compose UI 1.13.0 sets one of them, `FLAG_SECURE`: the default `SecureFlagPolicy.Inherit` copies the flag from the window of the parent view, and some dialogs of Pact set `SecureFlagPolicy.SecureOn`. Pact does not use `SecureFlagPolicy.SecureOff`. Compose does not copy the other three values.
+
+Pact shows dialogs, for example to confirm a signature, the end of a session, or a change of the vault. It makes no `Popup`, menu, or modal bottom sheet of its own. The content of a dialog calls `ProtectDialogWindow` of the design system, which sets all four values on the window of the dialog and on its decor view. The separate Stage B application in `exchange/` has its own function for the same values. A dialog that shows sensitive data, or that starts an action on it, MUST call this function. A change that adds a `Popup` with such content MUST set the values on the window or on the root view of that `Popup`.
+
+Two dialogs do not call the function: the notice in `MainActivity` that Pact did not open a received item, and the question in the practice that asks which row is different. They show only fixed texts, and they have only `FLAG_SECURE`. The unit tests `JournalSettingsTest` and `VaultSettingsTest` prove three of the four values for two dialogs: they do not read the value of `setHideOverlayWindows`. No test finds a new dialog that does not call the function.
 
 Compose UI 1.13.0 decides the sensitivity of an accessibility event and of an accessibility node from the semantics property `isSensitiveData` of the node, not from the view. Without the property, Compose does not hide the events of the node, or the node, from a service that is not an accessibility tool. Compose reads the property from the node itself, not from its parent and not from the nodes that it merges. Thus each semantics node that shows the terms of a request, a fact of a result, the data of a contact, or the data of the vault MUST set `isSensitiveData`: each text node, and the node that merges them. This rule applies to a shared component and to a screen that shows such data with its own nodes. The data of the vault are the key generation, the label, and the selected state of a name. The names of the list are fixed texts. The design system has the modifier `sensitiveData` for this purpose. A node without the property stays readable for a service that is not an accessibility tool: the about screens and the fixed texts of the vault screen do not set it. The instrumented test `AccessibilityRestrictionDeviceTest` uses an automation service that is not an accessibility tool. On an Android 17 emulator it proves three statements: the service gets no root node of the window, the system refuses its accessibility action, and Compose hides a merging node with the property. It also proves that an accessibility tool gets the root node and the text of a sensitive node. No device test proves the statements about an injected touch and about accessibility events: they are from the classes of the Android 17 runtime and of Compose UI 1.13.0.
 
@@ -1673,7 +1681,7 @@ During a shutdown with a list of approved services, the carriers that still work
 
 A radio observer near the devices can detect a Bluetooth LE transfer.
 
-On Android, the QR scanner is the bundled Google ML Kit barcode scanner. ML Kit sends device information, application information, and performance metrics to Google for diagnostics and usage analytics. No documented setting disables this. The connection also discloses the network address of the device. The disclosed data does not include the decoded content. The data shows Google that the application uses the scanner. The application states this collection in its privacy text ([PLATFORM-STACK.md §3.9](PLATFORM-STACK.md#39-camera-and-qr-decoding)).
+The main Android Release app has no QR scanner. The debug scanner uses bundled ML Kit or ZXing. The debug manifest removes network permissions and the app restricts service connections. The [decoder decision](adr/0047-android-qr-decoders.md#network-access-and-telemetry) describes these controls and their test scope. Review network behavior, diagnostic data and disclosures for each proposed shipping build under [PLATFORM-STACK.md §3.9](PLATFORM-STACK.md#39-camera-and-qr-decoding).
 
 The forwarding of a trust event has its own disclosure. The event carries the bundle hash of the revoking identity to each party that receives it, and the carrier sees that the forwarder sends Pact data to that party. An open trust event is not encrypted: each party that sees it can read the device references and the permissions in it. The request for certificate revocation data ([§14.5](#145-verification-of-hardware-attestation)) goes to an endpoint of the platform vendor and discloses the network address of the device.
 
@@ -2039,7 +2047,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | ADR-016 | Trust head in each signed message | Honest devices and forwarded events show a contact that a newer trust state exists, without a server |
 | ADR-017 | Two freshness profiles | Without push, a response can take hours; the weaker guarantee is explicit |
 | ADR-018 | SwiftUI with the HIG; Jetpack Compose with Material 3, Navigation 3, and Hilt | Native design on each platform; stable current libraries; minimum OS levels that make most compatibility libraries unnecessary ([PLATFORM-STACK.md](PLATFORM-STACK.md)) |
-| ADR-019 | Bundled ML Kit as the Android QR scanner | Decision of the user over Rust, Java, and C++ decoders; the disclosure of its data collection and the device tests of its byte fidelity are release conditions ([PLATFORM-STACK.md §3.9](PLATFORM-STACK.md#39-camera-and-qr-decoding)) |
+| ADR-019 | Bundled ML Kit for Android QR scanning. See the [debug decoder selection](adr/0047-android-qr-decoders.md) | Decision of the user over Rust, Java, and C++ decoders; the disclosure of its data collection and the device tests of its byte fidelity are release conditions ([PLATFORM-STACK.md §3.9](PLATFORM-STACK.md#39-camera-and-qr-decoding)) |
 | ADR-020 | Strict lints with warnings as errors on each platform | Clippy denies panics, unchecked arithmetic, and undocumented `unsafe` in all crates; the compilers and the blocking linters treat warnings as errors; detekt 2.0 alpha is advisory by decision of the user ([STATIC-ANALYSIS.md](STATIC-ANALYSIS.md)) |
 | [ADR-021](adr/0021-ffi-panic-boundary-and-native-errors.md) | Panic containment and error handling at the FFI boundary | The FFI boundary uses unwinding, never drops a panic payload, hides native error reasons, and invalidates bad transfers. |
 | [ADR-022](adr/0022-vault-setup-and-database-open.md) | Vault setup order and database open rules | Setup order, anchor timing, slot checks, file creation, WAL entry, and epoch snapshots for the local vault. |
@@ -2067,7 +2075,8 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-044](adr/0044-request-alerts.md) | Private request alerts | Local alerts and optional iPhone alerts without request details. |
 | [ADR-045](adr/0045-device-continuity.md) | Deferred requests and device changes | Per-contact consent, manual evidence exchange, receive keys and replacement under a fresh identity. |
 | [ADR-046](adr/0046-remote-contacts.md) | Remote contact checks | Exchange invitation files and verify both devices through a separate channel or a mutual witness. |
-| [ADR-047](adr/0047-trust-and-offline-recovery.md) | Trust changes and offline recovery | Trial trust events, device rotation, emergency copy and direct QR. |
+| [ADR-047, Android](adr/0047-android-qr-decoders.md) | Android QR decoders | Camera frames, decoder selection and network controls in the debug app. |
+| [ADR-047, trust](adr/0047-trust-and-offline-recovery.md) | Trust changes and offline recovery | Trial trust events, device rotation, emergency copy and direct QR. |
 | [ADR-048](adr/0048-release-journal.md) | Local release journal | Explicit upgrade, recovery and projection of committed states. |
 
 ## 21. Glossary

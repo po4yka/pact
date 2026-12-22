@@ -1,6 +1,74 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Compare each pair. No devices are linked." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare each pair. No devices are linked."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сверьте пары. Связь не создаётся."
+          }
+        }
+      }
+    },
+    "Marks help you keep your place only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marks help you keep your place only."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отметки лишь помогают не потерять строку."
+          }
+        }
+      }
+    },
+    "Open contacts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open contacts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть контакты"
+          }
+        }
+      }
+    },
+    "Open requests" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open requests"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть запросы"
+          }
+        }
+      }
+    },
     "Try again" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1038,19 +1106,19 @@
         }
       }
     },
-    "When you meet, compare the full codes on both phones. If any character differs, stop." : {
+    "In person, each phone shows one column. Compare rows with the same number. Stop if any character differs." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When you meet, compare the full codes on both phones. If any character differs, stop."
+            "value" : "In person, each phone shows one column. Compare rows with the same number. Stop if any character differs."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При встрече сравните коды целиком на обоих телефонах. Если различается хотя бы один символ, остановитесь."
+            "value" : "При встрече на каждом телефоне свой столбец. Сверяйте строки с одинаковым номером. Если хоть один знак отличается, остановитесь."
           }
         }
       }
@@ -1225,19 +1293,19 @@
         }
       }
     },
-    "Sample codes. No devices are linked." : {
+    "Practice only. No devices are linked." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sample codes. No devices are linked."
+            "value" : "Practice only. No devices are linked."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Учебные коды. Связь не создаётся."
+            "value" : "Тренировка. Связь не создаётся."
           }
         }
       }

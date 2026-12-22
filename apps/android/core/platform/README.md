@@ -8,6 +8,8 @@ This module supplies the Android Keystore adapters, biometric authorization, the
 
 See the [device test plan](../../../../docs/DEVICE-TEST-PLAN.md#device-and-release-checks) for the separate biometric enrollment probe and the evidence to collect.
 
+The [local vault journal](../../../../docs/adr/0048-release-journal.md) and the [trial directory](../../../../docs/adr/0039-persistent-requests.md) use separate storage. Check local key rotation and trial receive key changes independently. The [user guide](../../../../docs/USER-GUIDE.md#check-the-local-recipient-key) describes the two entry points.
+
 The instrumented tests in `src/androidTest` use a device with a secure lock screen. Answer each system prompt on the device. Run this command in `apps/android` for the vault round trip.
 
 ```bash

@@ -71,7 +71,10 @@ private val answerOrder =
     listOf(Lesson.APPROVE, Lesson.DECLINE, Lesson.INVALID, Lesson.EXPIRED, Lesson.UNKNOWN)
 
 @Composable
-fun RequestPractice(content: (@Composable () -> Unit)? = null) {
+fun RequestPractice(
+    afterAnswer: (@Composable () -> Unit)? = null,
+    content: (@Composable () -> Unit)? = null,
+) {
     var index by rememberSaveable { mutableIntStateOf(0) }
     var choice by rememberSaveable { mutableStateOf<Lesson?>(null) }
     val current = Lesson.entries[index]
@@ -104,6 +107,7 @@ fun RequestPractice(content: (@Composable () -> Unit)? = null) {
             ) {
                 RequestReason(current, accent)
             }
+            afterAnswer?.invoke()
         }
     }
 }
@@ -207,6 +211,7 @@ private val exerciseSaver =
 @Composable
 internal fun ContactPractice(
     newExercise: () -> CodeExercise = { CodeExercise() },
+    afterAnswer: (@Composable () -> Unit)? = null,
     content: (@Composable () -> Unit)? = null,
 ) {
     var exercise by rememberSaveable(stateSaver = exerciseSaver) { mutableStateOf(newExercise()) }
@@ -248,6 +253,7 @@ internal fun ContactPractice(
             ) {
                 CodeDetails(exercise.difference)
             }
+            afterAnswer?.invoke()
         }
     }
 }
@@ -330,8 +336,8 @@ private fun CodeDetails(difference: Int?) {
         FeedbackText(stringResource(R.string.contact_equal))
     } else {
         FeedbackText(stringResource(R.string.contact_difference, difference))
-        FeedbackText(stringResource(R.string.contact_explain))
     }
+    FeedbackText(stringResource(R.string.contact_explain))
 }
 
 @Composable

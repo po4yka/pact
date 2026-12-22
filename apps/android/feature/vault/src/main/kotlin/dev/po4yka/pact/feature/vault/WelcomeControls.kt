@@ -98,6 +98,7 @@ internal fun WelcomeControls(
     page: WelcomeStep,
     frame: WelcomeFrame,
     press: WelcomePress,
+    replay: Boolean,
     select: (WelcomeStep?) -> Unit,
 ) {
     val brand = WelcomeControl.Brand.visibility(frame)
@@ -137,7 +138,11 @@ internal fun WelcomeControls(
                         PactMark(Modifier.size(28.dp).graphicsLayer { alpha = frame.mark })
                         Spacer(Modifier.size(6.dp))
                     }
-                    Text(stringResource(R.string.welcome_skip))
+                    Text(
+                        stringResource(
+                            if (replay) R.string.welcome_close else R.string.welcome_skip,
+                        ),
+                    )
                 }
             }
         }

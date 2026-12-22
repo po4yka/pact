@@ -469,6 +469,41 @@ class ConfirmationDialogTest {
         captureScreenRoboImage("$SHOTS/confirmation_claim_dark.png")
     }
 
+    @Test
+    @Config(qualifiers = "ru-rRU-w320dp-h740dp-xxhdpi")
+    fun thePayeeIsVisibleBeforeScrollingAtLargeTextOnANarrowPhone() {
+        checkRussianTerms("320")
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h850dp-xxhdpi")
+    fun thePayeeIsVisibleBeforeScrollingAtLargeText() {
+        checkRussianTerms("390")
+    }
+
+    private fun checkRussianTerms(width: String) {
+        RuntimeEnvironment.setFontScale(2f)
+        compose.mainClock.autoAdvance = false
+        showConfirmation(model(request(terms = CLAIM, prompts = 2)))
+        compose.mainClock.advanceTimeBy(FRAMES)
+        focusDialog(true)
+        compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
+        val dialog = hasAnyAncestor(isDialog())
+        compose.onNode(hasText("Boris Ivanov") and dialog).assertIsDisplayed()
+        val approve =
+            compose.onNode(hasText("Подтверждаю просьбу на 25\u202F000.00\u00A0GEL") and dialog)
+        approve.assertIsDisplayed().assertIsEnabled()
+        compose.onNode(isDialog()).assertAccessible()
+        captureScreenRoboImage("$SHOTS/confirmation_ru_large_$width.png")
+        compose.mainClock.autoAdvance = true
+        compose
+            .onNode(hasText("GE29 NB00 0000 0101 9049 17") and dialog)
+            .performScrollTo()
+            .assertIsDisplayed()
+        compose.onNodeWithText("Отмена").assertIsDisplayed()
+        approve.assertIsDisplayed()
+    }
+
     /** At a font scale of 2 the terms scroll, and both actions of the step stay on the screen. */
     @Test
     fun theConfirmationStepAtLargeText() {

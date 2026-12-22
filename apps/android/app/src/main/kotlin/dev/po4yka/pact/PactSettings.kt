@@ -18,6 +18,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -31,9 +35,12 @@ import dev.po4yka.pact.feature.about.BuildDiagnostics
 import dev.po4yka.pact.feature.about.CodesKey
 import dev.po4yka.pact.feature.about.ContactsKey
 import dev.po4yka.pact.feature.about.ReplyPracticeKey
+import dev.po4yka.pact.feature.about.RequestsKey
 import dev.po4yka.pact.feature.request.PhoneLossGuide
 import dev.po4yka.pact.feature.vault.DeviceDiagnostics
 import dev.po4yka.pact.feature.vault.R as VaultResources
+import dev.po4yka.pact.feature.vault.WelcomePractice
+import dev.po4yka.pact.feature.vault.WelcomeReplay
 
 @Composable
 internal fun PactSettings(
@@ -43,6 +50,12 @@ internal fun PactSettings(
     system: () -> Unit,
     select: (NavKey) -> Unit,
 ) {
+    var replay by remember { mutableStateOf(false) }
+    if (replay) {
+        WelcomeReplay(close = { replay = false }) {
+            select(if (it == WelcomePractice.Codes) CodesKey else ReplyPracticeKey)
+        }
+    }
     Column(
         Modifier.safeDrawingPadding()
             .widthIn(max = 640.dp)
@@ -74,10 +87,15 @@ internal fun PactSettings(
         if (TRIAL_AVAILABLE) {
             TextButton(onClick = system) { Text(stringResource(R.string.system_settings)) }
         }
+        SettingsHeading(stringResource(R.string.settings_practice))
+        TextButton(onClick = { replay = true }) {
+            Text(stringResource(VaultResources.string.welcome_help))
+        }
         TextButton(onClick = { select(CodesKey) }) { Text(stringResource(R.string.practice_codes)) }
         TextButton(onClick = { select(ReplyPracticeKey) }) {
             Text(stringResource(R.string.practice_replies))
         }
+        SettingsHeading(stringResource(R.string.settings_help))
         PhoneLossGuide(TRIAL_AVAILABLE) { select(ContactsKey) }
         BuildDiagnostics(TRIAL_AVAILABLE) { DeviceDiagnostics() }
         TextButton(onClick = { select(AboutKey) }) { Text(stringResource(R.string.about_pact)) }
@@ -85,6 +103,29 @@ internal fun PactSettings(
 }
 
 @Composable
+private fun SettingsHeading(title: String) {
+    Text(
+        title,
+        Modifier.padding(top = 8.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleMedium,
+    )
+}
+
+@Composable
 internal fun FinishPractice(finish: () -> Unit) {
     TextButton(onClick = finish) { Text(stringResource(R.string.practice_finish)) }
+}
+
+@Composable
+internal fun NextPracticeStep(exercise: WelcomePractice, trial: Boolean, select: (NavKey) -> Unit) {
+    val (target, label) =
+        when (exercise) {
+            WelcomePractice.Codes ->
+                if (trial) ContactsKey to R.string.practice_contacts
+                else ReplyPracticeKey to R.string.practice_replies
+            WelcomePractice.Replies ->
+                if (trial) RequestsKey to R.string.practice_requests
+                else CodesKey to R.string.practice_codes
+        }
+    TextButton(onClick = { select(target) }) { Text(stringResource(label)) }
 }

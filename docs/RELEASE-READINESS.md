@@ -16,9 +16,11 @@ The [Rust policy](../crates/pact-ffi/src/approval.rs) reads the [compiled profil
 | `Pact-Seal-2` | `Candidate` | Test encrypted capsules in the trial. |
 | `Pact-Vault-1` | `ImplementedCandidate` | Use local encrypted storage. This does not admit the other profiles. |
 
-Keep the candidate journal separate from the release vault. Never import trial pins or decisions as trusted production data. The [trial journal version](adr/0045-device-continuity.md#storage-and-acceptance) and the [SQLite vault schema](VAULT-AND-ARCHIVE.md#local-schema-version-2) have separate version numbers and migration rules.
+Keep the candidate journal separate from the release vault. Never import trial pins or decisions as trusted production data. The [trial journal version](adr/0045-device-continuity.md#storage-and-acceptance) and the [local vault formats](VAULT-AND-ARCHIVE.md#which-format-applies) have separate version numbers and migration rules.
 
 The [P7 checks](ROADMAP.md#p7-local-journal-and-recovery) cover local storage, shared guidance and file handling. The [file relay](../tools/compatibility/README.md#trial-file-relay-without-phones) uses host test keys. A passing run gives no evidence of authorization on a phone. The [consistency tests](../tools/test_mobile_readiness.py) compare the profile inventory, build reports and lifecycle cases.
+
+For mobile changes, run the [interface and continuity cases](DEVICE-TEST-PLAN.md#interface-and-continuity-checks) against the intended build. Record the display state, text size and platform. A snapshot can show wrapping or clipping. It cannot establish camera interoperability, spoken output or device authorization.
 
 ## Open conditions and evidence
 

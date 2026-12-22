@@ -61,6 +61,8 @@ struct CodeExercise {
 
 struct ContactPractice: View {
     var finish: (() -> Void)?
+    var openContacts: (() -> Void)?
+    var next: (() -> Void)?
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var exercise = CodeExercise()
@@ -75,27 +77,15 @@ struct ContactPractice: View {
     var body: some View {
         NavigationStack {
             PracticePage(answered: answer != .pending) {
-                instructions
+                if answer == .pending {
+                    instructions
+                } else {
+                    PracticeText("Practice only. No devices are linked.")
+                        .font(.subheadline)
+                }
                 codeRows
                 if case .chosen(let chosen) = answer {
-                    PracticeGroup {
-                        feedback(chosen)
-                        Button {
-                            marks.removeAll()
-                            exercise = CodeExercise()
-                            answer = .pending
-                            focusedRow = 1
-                        } label: {
-                            Text("New codes")
-                                .font(.title3.bold())
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color(uiColor: .label))
-                        .foregroundStyle(Color(uiColor: .systemBackground))
-                        .controlSize(.large)
-                    }
-                    .id(PracticeAnchor.feedback)
+                    result(chosen)
                 }
             }
             .navigationTitle("Sample codes")
@@ -113,13 +103,55 @@ struct ContactPractice: View {
         }
     }
 
+    private func result(_ chosen: Int?) -> some View {
+        PracticeGroup {
+            feedback(chosen)
+            Button {
+                marks.removeAll()
+                exercise = CodeExercise()
+                answer = .pending
+                focusedRow = 1
+            } label: {
+                Text("New codes")
+                    .font(.title3.bold())
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(Color(uiColor: .label))
+            .foregroundStyle(Color(uiColor: .systemBackground))
+            .controlSize(.large)
+            if let openContacts {
+                continuation("Open contacts", action: openContacts)
+            } else if let next {
+                continuation("Read a sample reply", action: next)
+            }
+        }
+        .buttonStyle(.borderless)
+        .tint(Color(uiColor: .label))
+        .controlSize(.large)
+        .id(PracticeAnchor.feedback)
+    }
+
+    private func continuation(_ title: LocalizedStringKey, action: @escaping () -> Void)
+        -> some View
+    {
+        Button(action: action) {
+            Label(title, systemImage: "arrow.forward")
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: 44)
+        }
+    }
+
     private var instructions: some View {
         PracticeGroup {
-            PracticeHeader(
-                title: "Compare two codes",
-                notice: "Sample codes. No devices are linked."
-            )
-            if answer == .pending {
+            if size.isAccessibilitySize {
+                PracticeText("Compare each pair. No devices are linked.")
+                    .font(.subheadline)
+            } else {
+                PracticeHeader(
+                    title: "Compare two codes",
+                    notice: "Practice only. No devices are linked."
+                )
                 Text("Compare each pair. Marks help you keep your place only.")
                     .font(.headline)
                     .lineSpacing(3)
@@ -137,6 +169,10 @@ struct ContactPractice: View {
             }
         }
         if answer == .pending {
+            if size.isAccessibilitySize {
+                PracticeText("Marks help you keep your place only.")
+                    .font(.subheadline)
+            }
             Text("Rows marked: \(marks.count) of \(exercise.rows.count)")
                 .font(.subheadline)
                 .accessibilityIdentifier("practice.marked")
@@ -263,14 +299,14 @@ struct ContactPractice: View {
         ) {
             if let number = exercise.difference {
                 PracticeText("The codes differ in row \(number). Stop the comparison.")
-                PracticeText(
-                    "When you meet, compare the full codes on both phones. If any character differs, stop."
-                )
             } else {
                 PracticeText(
                     "All rows match. A real check also requires you to confirm who is with you."
                 )
             }
+            PracticeText(
+                "In person, each phone shows one column. Compare rows with the same number. Stop if any character differs."
+            )
         }
         .accessibilityElement(children: .combine)
         .accessibilityFocused($resultFocused)

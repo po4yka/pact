@@ -125,6 +125,8 @@ The Android project is in `apps/android/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.
 
 | Module | Content |
 | --- | --- |
+| `:benchmark` | [Optional motion measurements](PERFORMANCE.md#2-optional-android-benchmarks) on the benchmark variant |
+| `:exchange`, `:exchange:bindings` | Separate [Stage B app](../apps/android/README.md#stage-b-test-exchange) and bindings. The [settings file](../apps/android/settings.gradle.kts) includes both with `-Ppact.exchange=true`. |
 | `:app` | `Application`, the single `Activity` and the screen protection of its window, the top-level `NavDisplay`, the Hilt entry point |
 | `:core:ffi` | The dispatcher, the mapping of typed errors, the hand-written provider interfaces |
 | `:core:ffi:bindings` | The generated UniFFI bindings and the `.so` files. Only `:core:ffi` depends on it |
@@ -157,29 +159,29 @@ The table and the byte checks below describe the selected release design. The cu
 | Library | Coordinates | Version |
 | --- | --- | --- |
 | CameraX | `androidx.camera:camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-compose` | 1.7.0 |
-| CameraX and ML Kit analyzer | `androidx.camera:camera-mlkit-vision` | 1.7.0 |
+| ZXing core | `com.google.zxing:core` | 3.5.4 |
 | ML Kit barcode scanning, bundled model | `com.google.mlkit:barcode-scanning` | 17.3.0 |
 
-The preview uses `CameraXViewfinder` from `camera-compose`. An `ImageAnalysis` use case with `MlKitAnalyzer` gives the frames to the ML Kit barcode scanner. The scanner accepts only the QR format.
+The main Release app has no camera scanner. The [trial camera](../apps/android/app/src/debug/kotlin/dev/po4yka/pact/TrialQrSlots.kt) passes the luminance plane of a CameraX frame to the [QR decoders](../apps/android/app/src/debug/kotlin/dev/po4yka/pact/QrDecoders.kt).
 
-The debug scanner of the trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) is CameraX 1.7.0 (`camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-compose`) with two decoders ([ADR-047](adr/0047-android-qr-decoders.md)): ML Kit barcode scanning 17.3.0 with the bundled model on a device with Google Play Services, and ZXing core 3.5.4 (`com.google.zxing:core`, Java, Apache-2.0) on all other devices and when ML Kit fails. It does not use `camera-mlkit-vision`: both decoders read the luminance plane of an `ImageAnalysis` frame. The debug manifest removes the network permissions and the upload components of the ML Kit analytics transport, and ML Kit gets a context that refuses each binding to Google Play Services, so the telemetry of ML Kit is not sent. ZXing also makes the QR image of a part (level M); the pairing screen draws it with a quiet zone of 4 modules, dark on light in each theme. A release build has none of these libraries and no `CAMERA` permission. No build has the `INTERNET` permission: the build checks the merged manifest of each variant.
+When Google Play Services is available, the debug scanner tries the bundled ML Kit model. Otherwise it uses ZXing. If ML Kit cannot start, fails during a scan or exceeds the five-second limit, ZXing takes over until the camera stops. The trial uses QR text. See [ADR-047 for Android](adr/0047-android-qr-decoders.md) for image generation, the manifest and the limits of the telemetry checks.
 
-**Decision of the user:** Pact uses the bundled ML Kit model. The other candidates were the Rust crates rxing 0.9.4 and rqrr 0.11.0, ZXing core 3.5.4 (Java), and zxing-cpp 3.2.0 (C++). The unbundled model and Google Code Scanner are not used, because they need Google Play Services on the device.
+The trial does not download a model or use Google Code Scanner. Check the [Android catalog](../apps/android/gradle/libs.versions.toml) for the versions in the app.
 
-Facts about the bundled model:
+Properties of the bundled dependency before the debug app applies its controls:
 
-- The model and the native library `libbarhopper_v3.so` are in the APK. The library is closed source. The ML Kit terms forbid reverse engineering.
+- The model and the native library `libbarhopper_v3.so` are in the debug APK. The library is closed source. The ML Kit terms forbid reverse engineering.
 - Unless the scanner runs in an isolated process ([§6](#6-open-items)), the library runs in the application process. That process holds the open vault key and decrypted requests ([ARCHITECTURE.md §4.3](ARCHITECTURE.md#43-what-the-native-platform-owns)). The library is therefore part of the trusted code base of the Android application.
-- The last release, 17.3.0, is from 7 August 2024. Its arm64-v8a and x86_64 libraries have 16 KB aligned segments.
+- The selected version is 17.3.0. Its arm64-v8a and x86_64 libraries have 16 KB aligned segments.
 - The artifact adds client libraries of Google Play Services and Firebase datatransport to the APK. The device does not need the Google Play Services application.
-- ML Kit sends device information, application information, and performance metrics to Google for diagnostics and usage analytics. The data disclosure page gives no way to disable this. The merged manifest gets the `INTERNET` and `ACCESS_NETWORK_STATE` permissions and the ML Kit initialization provider.
+- The default ML Kit configuration includes diagnostic reporting. For the debug build, see the [network controls](adr/0047-android-qr-decoders.md#network-access-and-telemetry). Do not assume that a different build has the same behavior.
 - The reference documentation of `Barcode.getRawBytes()` does not state if byte-mode data comes back exactly. Public issues report lost ECI data and changed bytes for other formats.
 
 Release conditions:
 
 1. Device tests decode QR codes that contain each of the 256 byte values, at each QR version that the capsule framing uses, and compare the bytes with the cross-platform vectors. A failure blocks the release of the QR carrier on Android.
 2. The tests include dense codes shown on a phone screen, inverted codes, and an animated sequence, if the framing uses one.
-3. The Play Data safety form and the privacy text of the application state the ML Kit data collection ([ARCHITECTURE.md §16.2](ARCHITECTURE.md#162-metadata)).
+3. Check the final manifest, network behavior and SDK configuration. Match the Play Data safety form and the privacy text to the observed data flows ([ARCHITECTURE.md §16.2](ARCHITECTURE.md#162-metadata)).
 4. The 16 KB alignment check of [§3.2](#32-build) and the MTE device tests ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte), [§17.4](ARCHITECTURE.md#174-device-tests)) include `libbarhopper_v3.so`.
 5. A crash of the scanner does not change the state of the vault. The scanner gives bytes only; it calls no Rust operation that commits a state.
 
@@ -219,7 +221,7 @@ The versions of JUnit 4, AndroidX Test, Robolectric, Roborazzi, the coroutines t
 The iOS 27 SDK has these effects on the application:
 
 - The iOS 27 SDK does not launch an application without the scene-based life cycle. Pact MUST use scenes.
-- `canOpenURL:`, `FileDocument`, `ReferenceFileDocument`, and `PreviewProvider` are deprecated. Pact does not use them.
+- The debug app uses [TransferFile](../apps/ios/Packages/PactRequests/Sources/PactRequests/TransferFile.swift), a SwiftUI `FileDocument`, for trial file exchange.
 - `@State` is a macro in Xcode 27. It does not evaluate its initializer again.
 - The Xcode 27 compiler gives a warning when the default value of an `@Entry` key is a class instance or a closure ([§4.6](#46-dependency-injection)).
 
@@ -233,9 +235,9 @@ The iOS project is in `apps/ios/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-na
 | --- | --- |
 | `Pact` (application target) | `App`, the scenes, the composition root, the top-level navigation |
 | `PactCoreFFI` | The [package](../apps/ios/Packages/PactCoreFFI/Package.swift) includes the Rust XCFramework, separate generated targets for the core and trial bindings, the hand-written wrapper and tests ([STATIC-ANALYSIS.md §5.2](STATIC-ANALYSIS.md#52-swift-compiler)) |
-| `PactPlatform` | Secure Enclave, Keychain, `LAContext`, lifecycle, clock, Core Bluetooth, and file adapters |
+| `PactPlatform` | Keychain access, authentication prompts, boot clock and vault directory |
 | `PactDesign` | Colors, typography, status views, shared components, the privacy cover ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
-| `PactAbout`, `PactVault`, `PactRequests` | Feature views and models. The app supplies the trial session and camera. |
+| `PactAbout`, `PactVault`, `PactRequests` | Feature views and models. The app supplies the trial session and camera. The debug code in `PactRequests` includes the file and Core Bluetooth adapters. |
 
 `PactPlatform` depends on `PactCoreFFI` for the hand-written provider protocols, such as `SecureStorage`. It does not import `PactCoreBindings`.
 
@@ -265,10 +267,10 @@ The application target enables Enhanced Security and signs with `Pact/Pact.entit
 
 ### 4.5. Navigation
 
-- Each flow has a `NavigationStack` with a typed path: an array of `Route` values. `Route` is a `Hashable` enum.
-- An `@Observable` router owns the path of each flow. A view changes the path only through the router.
-- On iPad and in large windows, the root is a `NavigationSplitView`.
-- Sheets and dialogs use the item-based modifiers: `sheet(item:)`, `confirmationDialog(_:item:…)`, and `alert(error:…)`.
+- The [app root](../apps/ios/Pact/RootView.swift) owns tab selection and the return destination of a guided exercise. In local mode, the practice tabs are **Examples** and **Codes**. In the trial, they are **Requests** and **Contacts**.
+- [About](../apps/ios/Packages/PactAbout/Sources/PactAbout/AboutFlow.swift) uses a router. The [request host](../apps/ios/Packages/PactRequests/Sources/PactRequests/RequestsHost.swift) derives its path from the model. The route holds no packet or request terms.
+- [Vault](../apps/ios/Packages/PactVault/Sources/PactVault/VaultOverview.swift) and About can use `NavigationSplitView` for the list and details. The [pairing view](../apps/ios/Packages/PactRequests/Sources/PactRequests/PairingScreen.swift) checks the available space on both sides of a display division on iOS 27.1 or later.
+- The presenting view owns payment and proposal drafts and the input for a remote check. Rebuilding a sheet on a display change must not discard that input. The archive key remains local to its sheet.
 - **A route MUST contain only opaque identifiers**, as on Android ([§3.5](#35-navigation)). Pact does not store a path in `@SceneStorage`. After a relaunch, the application starts at the lock screen or at the root screen.
 
 ### 4.6. Dependency injection
@@ -314,7 +316,7 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 - CI runs the audit, but not the VoiceOver test. On the GitHub runner image `xcode-27`, VoiceOver starts in the simulator, but it refuses each navigation command (observed on 1 December 2026). The test plan `Pact.xctestplan` skips the VoiceOver test, and `apps/ios/voiceover.sh` runs it on a Mac with the test plan `PactVoiceOver.xctestplan`.
 - A UI test launches the application with a fake of the Rust API. The launch argument `-PactUITestFakeCore` selects it in the composition root. Only a debug build compiles the fake, so a release build ignores the argument ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 10).
 - Snapshot tests use swift-snapshot-testing in the test targets only, with an `exact:` version. SwiftPM also resolves swift-custom-dump, swift-issue-reporting (a dependency of swift-custom-dump), and swift-syntax, and `apps/ios/Packages/PactAbout/Package.resolved` pins them. The product `SnapshotTesting` has no dependency, so the build does not compile these packages. The snapshots cover the light and dark appearances, the default text size and the accessibility text size AX2, and the iPhone layout. The change that adds iPad support also adds the iPad snapshots ([§4.5](#45-navigation)).
-- A snapshot is correct only on one simulator: the iPhone 18 Pro Max with the iOS runtime of CI. `apps/ios/README.md` tells how to record the snapshots again.
+- The [CI destination](../.github/workflows/ios.yml) is iPhone 18 Pro Max with iOS 27.2. Four light confirmation references use a separate `ios27_0` name on iOS 27.0. See the [snapshot instructions](../apps/ios/README.md#tests) before recording an image.
 - Previews use `#Preview`, with `#Preview(arguments:)` for variants.
 - Secure Enclave, Face ID, Data Protection, and backup behavior need real devices ([ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests)).
 - The Keychain tests run in `PactTests`, inside the application: a test bundle without a host application gets `errSecMissingEntitlement`. The tests that open an item with `userPresence` run only with `PACT_KEYCHAIN_PROMPT_TESTS=1`. The simulator returns the data without a prompt, so only a device proves the prompt.

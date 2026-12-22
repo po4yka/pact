@@ -9,7 +9,7 @@
     <string name="contact_notice">Sample codes. No devices are linked.</string>
     <string name="contact_instruction">Compare each pair. Marks help you keep your place only.</string>
     <string name="contact_same">All rows match</string>
-    <string name="contact_explain">When you meet, compare the full codes on both phones. If any character differs, stop.</string>
+    <string name="contact_explain">In person, each phone shows one column. Compare rows with the same number. Stop if any character differs.</string>
     <string name="contact_equal">All rows match. A real check also requires you to confirm who is with you.</string>
     <string name="contact_difference">The codes differ in row %1$d. Stop the comparison.</string>
     <string name="contact_row">Row %1$d</string>

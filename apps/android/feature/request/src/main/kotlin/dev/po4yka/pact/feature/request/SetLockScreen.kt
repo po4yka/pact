@@ -43,11 +43,21 @@ import androidx.compose.ui.unit.dp
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SetLockRequests(modifier: Modifier = Modifier) {
+fun SetLockRequests(modifier: Modifier = Modifier, directory: Boolean = false) {
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.inbox_title)) }) },
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        stringResource(
+                            if (directory) R.string.book_title else R.string.inbox_title,
+                        ),
+                    )
+                },
+            )
+        },
     ) { padding ->
         Column(
             Modifier.fillMaxSize()

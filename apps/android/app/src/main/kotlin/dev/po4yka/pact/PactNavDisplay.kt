@@ -79,10 +79,16 @@ internal fun openDestination(stack: MutableList<NavKey>, key: NavKey, onLeaveVau
             if (stack.last() != SettingsKey) stack.subList(1, stack.size).clear()
             stack.add(key)
         }
+        CodesKey,
+        ReplyPracticeKey -> {
+            if (stack.last() == VaultKey) onLeaveVault()
+            if (stack.last() == CodesKey || stack.last() == ReplyPracticeKey)
+                stack.removeAt(stack.lastIndex)
+            if (stack.last() != SettingsKey) stack.subList(1, stack.size).clear()
+            stack.add(key)
+        }
         SettingsKey,
         ContactsKey,
-        CodesKey,
-        ReplyPracticeKey,
         RequestsKey -> {
             if (stack.last() == VaultKey) onLeaveVault()
             stack.subList(1, stack.size).clear()
@@ -148,12 +154,6 @@ fun PactNavDisplay(
     val requestsHost by rememberUpdatedState(requests)
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
-    val finishCodes: () -> Unit = {
-        select(if (!TRIAL_AVAILABLE || contactsHost == null) VaultKey else ContactsKey)
-    }
-    val finishReplies: () -> Unit = {
-        select(if (!TRIAL_AVAILABLE || requestsHost == null) VaultKey else RequestsKey)
-    }
     val mode = stringResource(if (TRIAL_AVAILABLE) R.string.mode_trial else R.string.mode_local)
     val currentHaptics by rememberUpdatedState(haptics)
     val welcome =
@@ -200,8 +200,22 @@ fun PactNavDisplay(
                                 PactSettings(mode, currentHaptics, setHaptics, openSystem, select)
                             }
                             aboutEntries(
-                                finishCodes = { FinishPractice(finishCodes) },
-                                finishReplies = { FinishPractice(finishReplies) },
+                                afterCodes = {
+                                    NextPracticeStep(
+                                        WelcomePractice.Codes,
+                                        TRIAL_AVAILABLE && contactsHost != null,
+                                        select,
+                                    )
+                                },
+                                afterReplies = {
+                                    NextPracticeStep(
+                                        WelcomePractice.Replies,
+                                        TRIAL_AVAILABLE && requestsHost != null,
+                                        select,
+                                    )
+                                },
+                                finishCodes = { FinishPractice(backStack::popDestination) },
+                                finishReplies = { FinishPractice(backStack::popDestination) },
                                 paneSelection = pane,
                                 bounds = bounds,
                                 paneModifier = Modifier.backPreview(backProgress),

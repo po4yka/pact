@@ -12,11 +12,11 @@ From `apps/android`, run `./gradlew :app:assembleDebug` for the trial or `./grad
 
 ## Open the app
 
-The app opens the Vault screen. It checks the local store without an authentication prompt. If the check fails, select **Check again**. The app offers **Create vault** only for an empty store.
+Pact checks the local store without an authentication prompt. An empty store starts the welcome guide. Select **Go to vault** to continue to setup. An existing vault opens the entry screen. If the check fails, select **Check again**. Pact offers **Create vault** only for an empty store.
 
 The navigation bar moves to a side rail in a wide window. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. In **Settings**, you can turn off haptic feedback until you restart Pact.
 
-In a release build, **Examples** and **Codes** offer practice exercises in English and Russian. Select **Preview a payment question** to check example details with the Rust core. The draft stays in memory and closes when the app enters the background. The release application has no trial engine and cannot pair, sign, or send a request. The welcome guide opens practice exercises even in a debug build. Leave the exercise and return to the tab to open saved contacts in that build.
+In a release build, **Examples** and **Codes** offer practice exercises in English and Russian. Select **Preview a payment request** to check example details with the Rust core. The draft stays in memory and closes when the app enters the background. The release application has no trial engine and cannot pair, sign, or send a request. The welcome guide opens practice exercises even in a debug build.
 
 In a debug build, open **Contacts** or **Requests**. The **New request** launcher shortcut also opens **Requests**. It cannot select a contact or sign a request. Select **Open saved contacts** and use a strong biometric or the device credential. Opening a tab does not start a prompt. Pair in person and compare both codes. Select a device to restore its current request, review, or signed reply. In **Requests**, send a contact check or a payment question. Use test data only. Check all terms before signing. Pact does not transfer money. Send the text through a messenger and paste the reply in Pact. Cancellation blocks the reply on this phone. It cannot remove a message from the other device.
 
@@ -24,7 +24,19 @@ In **Contacts**, select **Add a contact remotely** or **Review received file**. 
 
 Use **Request history** to check or clear completed records. To block a lost peer device on this phone, select **Stop trusting this device**. To prepare for loss of this phone, select **Prepare a revocation code**. Sign and save the `.pact` file away from the phone. Anyone with that code can revoke this device. Each contact must apply the code on their own phone. **End session** closes the directory and clears the screens. The debug session also ends on screen lock, capture, or five minutes in the background.
 
+Open **Settings** → **How Pact works** to replay the example. Start either exercise from **Settings**. **Finish practice** returns there even after a switch between exercises. In the trial, use **Open contacts** or **Open requests** to continue to the corresponding protected area. These actions do not unlock it.
+
+The [local journal](../../docs/USER-GUIDE.md#local-journal-and-diagnostics) is available in both builds. Preparation upgrades the vault to format 3. The trial directory uses separate storage. Open **Settings** → **Diagnostics** to inspect the build report before sharing it.
+
 Select **Settings** → **About Pact** to see how Pact uses each profile.
+
+### Layout and navigation checks
+
+- In local mode, the second and third destinations are **Examples** and **Codes**. In the trial they are **Requests** and **Contacts**. Open each trial destination without a screen lock. The selected tab and the heading must agree. Access still requires the lock.
+- Check the payment confirmation in Russian at 320 and 390 dp with a font scale of 2. The payee appears first. Scroll to the account and purpose. Check the scroll indicator and both actions.
+- Check the request and reply rows in the inbox. **Send request again** and **Send reply again** must identify the saved item.
+
+See the [navigation tests](app/src/test/kotlin/dev/po4yka/pact/TaskScreenNavigationTest.kt), [review tests](feature/request/src/test/kotlin/dev/po4yka/pact/feature/request/ReviewScreenTest.kt) and [benchmark limitations](../../docs/PERFORMANCE.md#android-selector-compatibility).
 
 ### Consent in debug builds
 

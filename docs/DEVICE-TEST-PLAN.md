@@ -13,8 +13,8 @@ Use this plan to collect evidence for [release readiness](RELEASE-READINESS.md).
 
 | Installation | What to test | Limit |
 | --- | --- | --- |
-| Main app, Release | Vault, practice and payment preview | Production exchange is closed under [ADR-040](adr/0040-release-payment-preview.md). |
-| Main app, Debug with trial support | Persistent contacts and requests, P0 through P4 | Use the trial XCFramework on iOS. The [optional iCloud build](../apps/ios/README.md#optional-icloud-trial) needs separate provisioning. |
+| Main app, Release | Vault, local journal, diagnostics, practice and payment preview | Production exchange is closed under [ADR-040](adr/0040-release-payment-preview.md). |
+| Main app, Debug with trial support | Persistent contacts, requests, recovery and device changes | Use the trial XCFramework on iOS. The [optional iCloud build](../apps/ios/README.md#optional-icloud-trial) needs separate provisioning. |
 | Separate Stage B Exchange apps | Device compatibility and candidate protocol tests | Use the [Stage B setup](../tools/compatibility/approval-exchange/README.md) and a trusted USB host. Keep these files and results separate from the main app. |
 
 ## Device and release checks
@@ -29,7 +29,22 @@ Use this plan to collect evidence for [release readiness](RELEASE-READINESS.md).
 | H5 | Run Release practice and preview. Enter valid test terms, edit them, then try an invalid amount. Try a trial file. | The preview clears on edit. Invalid terms cannot produce a preview. No signing operation, trusted contact or exchange results from any step. |
 | H6 | In both builds unlock **Vault**. Record the data and recipient key generations. Under **Key for incoming requests**, select **Check recipient key storage**, then **Rotate recipient key**. Confirm, restart, unlock and check storage again. | The check alone changes neither generation. After rotation only the recipient generation advances. The new generation persists and the check succeeds. |
 
+### Interface and continuity checks
+
+Run each applicable case in English and Russian. Record the text size, window size, orientation and screen reader state. Use the [evidence rules](#evidence-for-each-run). Keep capture protection enabled.
+
+| ID | Procedure | Expected result |
+| --- | --- | --- |
+| UI1 | Start the guide on an empty store. Replay it from Settings. Pause, go back, switch exercises and finish. Repeat with reduced motion. | Navigation remains available. The exercise returns to its entry point. Practice creates no contact or request. Opening a trial area preserves its lock. |
+| UI2 | Use the largest text size on iPhone Duo. Compare sample codes on the outer screen. On both platforms, make a wrong choice and try new codes. | The first pair fits on the outer screen. The result identifies the different row. Starting again clears the marks and the previous answer. |
+| UI3 | Pair in person. On Duo repeat with the device closed, partially open and open. On Android change the window size during scanning. | The QR code and its white margin stay together. The scan action remains reachable. After pairing, read the new contact mark, the full device name label and fingerprint. |
+| UI4 | Change the display while entering a payment or a remote check on Duo. In a separate run, review a payment with large text. On Android use 200% text and a narrow window. | The display change preserves input. The user can read the amount and currency and scroll to all terms. Approval requires a second review. Decline opens authorization directly. |
+| UI5 | Resume an outgoing request and a signed reply. Send each again while permitted. Check the selected destination separately on a dedicated Android test phone without a screen lock. Do not remove the lock from a phone with saved data. | The action names the correct packet. A retry cannot extend the deadline. The lock screen heading matches the selected destination. |
+| UI6 | On a separate vault, inspect format 2, cancel preparation, then confirm preparation and reopen. Preview a build report and cancel sharing. | Only confirmation upgrades the vault to format 3. Trial contacts do not appear. The report excludes vault contents and device check results. |
+
 Use the [platform matrix](ARCHITECTURE.md#174-device-tests) for the remaining device coverage. Record file protection and backup exclusions, reboot and restore, native page sizes, memory tagging and attestation separately. Mark a planned feature without an implementation as blocked. Keep [motion measurements](PERFORMANCE.md) separate from protocol results.
+
+Use the [simulator follow-up](ROADMAP.md#follow-up-to-the-simulator-checks) for the original display and pairing cases. Test the archive key field separately. Do not include the key in the evidence.
 
 ## Stage B
 

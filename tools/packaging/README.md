@@ -12,6 +12,17 @@ These tools give the Rust core to the two applications (`docs/ARCHITECTURE.md` Â
 
 The Android application does not use a script of this directory to build the native libraries. The Gradle tasks `:core:ffi:bindings:cargoNdkBuildDebug` and `:core:ffi:bindings:cargoNdkBuildRelease` call `cargo ndk` and fill the generated `jniLibs` directory of each build type. The debug build adds the feature `trial`. The release build has no feature, and it fails when the library exports a symbol with the prefix `uniffi_pact_trial_`.
 
+## Choose the iOS framework
+
+The two commands below replace the same local artifact. Run one at a time from the repository root. Select the framework before opening the Xcode project.
+
+| Command | Intended use |
+| --- | --- |
+| `tools/packaging/build-xcframework.sh` | Main Release build with the normal core |
+| `tools/packaging/build-xcframework.sh --trial` | Main Debug trial, package tests and simulator tests |
+
+The [iOS checks](../../apps/ios/README.md#scripts) also build the Release app with the trial framework to test exclusion. Restore the intended framework before a manual build. The [Stage B app](../../apps/ios/Exchange/README.md#build) has its own build procedure.
+
 ## Release products
 
 After the Android release build, run `python3 tools/check_release_artifacts.py --android apps/android/app/build/outputs` from the repository root. The check requires both the APK and the AAB. It reads the contents of each archive and requires the core for both ABIs. On iOS, `apps/ios/check-enhanced-security.sh` checks the unsigned Release app, including embedded files. CI and `python3 tools/check.py --all --slow` run these checks.

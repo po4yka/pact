@@ -4,11 +4,20 @@ Pact helps people verify trusted contacts and confirm specific intents. The veri
 
 > **Use test data only.** Release builds provide a local encrypted vault, a [local journal](docs/USER-GUIDE.md#local-journal-and-diagnostics), practice exercises and a payment preview. Production exchange is closed. The main apps can exchange signed test requests in Android debug builds and iOS Debug builds with the trial framework.
 
-[User guide](docs/USER-GUIDE.md) · [Features by build](docs/IMPLEMENTATION-STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Release readiness](docs/RELEASE-READINESS.md) · [Remote contact checks](docs/adr/0046-remote-contacts.md)
+[Documentation index](docs/README.md) · [User guide](docs/USER-GUIDE.md) · [Features by build](docs/IMPLEMENTATION-STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Release readiness](docs/RELEASE-READINESS.md) · [Remote contact checks](docs/adr/0046-remote-contacts.md)
+
+## Start here
+
+| Goal | First step |
+| --- | --- |
+| Try Pact on one phone | Open **Settings** → **How Pact works**. [Compare sample codes or read a sample reply](docs/USER-GUIDE.md#try-pact-without-a-contact). |
+| Test an exchange | Install matching trial builds on two phones. [Pair in person](docs/USER-GUIDE.md#pair-two-phones-in-person) and send a contact check in each direction. |
+| Build or change Pact | Follow the [iOS](apps/ios/README.md) or [Android](apps/android/README.md) instructions. Run `python3 tools/check.py` from the repository root. See the [check options](tools/README.md). |
+| Evaluate release readiness | Check the [build matrix](docs/IMPLEMENTATION-STATUS.md), the [device plan](docs/DEVICE-TEST-PLAN.md) and the [open conditions](docs/RELEASE-READINESS.md). |
 
 ## What Pact does
 
-Pact creates verifiable trust links between people. After two devices are paired in person, a user can ask a specific contact a question and receive a signed answer to exactly that question.
+In the trial, Pact records which devices you have verified. After two devices are paired in person, a user can ask a specific contact a question and receive a signed answer to exactly that question.
 
 Example: a caller claims to be Boris and asks Anna to transfer money. Anna opens Boris's card, which she verified earlier in Pact. She creates a request: "Do you ask me to transfer 500 GEL to this account with this purpose?" Boris sees the full terms on his own device and approves or declines them. Anna receives a result that is bound to her request, to her device, and to a limited validity period.
 
@@ -91,20 +100,22 @@ The first version does not include messaging with forward secrecy, remote pairin
 ## Repository layout
 
 ```text
-crates/      Rust core: types, codec, crypto, protocol, policy, trust, vault, transport, ffi, test vectors
+crates/      Rust core, optional trial exchange, FFI and shared test cases
 apps/
   ios/       Native SwiftUI client: one Xcode project and local Swift packages
   android/   Native Kotlin and Jetpack Compose client: one Gradle build with convention plugins
 protocol/    Candidate schemas and the locations for frozen profiles, vectors and threat analysis
-tools/       Packaging and compatibility tools
+tools/       Local checks, packaging, device probes and compatibility tools
 docs/        Guides, specification, decisions, research and test plans
+fuzz/        Fuzz targets and input corpus
+.github/     CI workflows and repository automation
 ```
 
 See the [iOS](apps/ios/README.md) and [Android](apps/android/README.md) build instructions. [crates/README.md](crates/README.md) gives the content of each crate and the dependency direction. The commands to build, test, and lint each part are in [docs/INVARIANTS.md](docs/INVARIANTS.md#checks).
 
 ## Roadmap
 
-[P0 to P4](docs/ROADMAP.md) cover persistent requests, transfers, alerts, trust history, device management and offline recovery in the trial. [Production exchange](docs/RELEASE-READINESS.md) remains closed.
+The [roadmap](docs/ROADMAP.md) covers the trial exchange, the local journal, recovery and the latest changes to both apps. The [production exchange](docs/RELEASE-READINESS.md) remains closed.
 
 | Architecture stage | Current position |
 | --- | --- |

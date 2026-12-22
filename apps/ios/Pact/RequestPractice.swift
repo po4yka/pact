@@ -167,6 +167,7 @@ enum ReplyLesson: CaseIterable {
 
 struct RequestPractice: View {
     var finish: (() -> Void)?
+    var openRequests: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var index = 0
     @State private var choice: ReplyLesson?
@@ -198,7 +199,9 @@ struct RequestPractice: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .primaryAction) { LocalPaymentPreview() }
+                if choice == nil || openRequests != nil {
+                    ToolbarItem(placement: .primaryAction) { LocalPaymentPreview() }
+                }
             }
         }
     }
@@ -269,7 +272,15 @@ struct RequestPractice: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
+            if let openRequests {
+                Button("Open requests", action: openRequests)
+            } else {
+                LocalPaymentPreview(compact: false)
+            }
         }
+        .buttonStyle(.borderless)
+        .tint(Color(uiColor: .label))
+        .controlSize(.large)
     }
 }
 
