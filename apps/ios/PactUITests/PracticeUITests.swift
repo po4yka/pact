@@ -349,21 +349,45 @@ extension PracticeUITests {
         XCTAssertTrue(replay.waitForExistence(timeout: 5))
         replay.tap()
         let close = app.buttons["Close"]
-        XCTAssertTrue(close.wait(for: \.isHittable, toEqual: true, timeout: 5))
-        let pause = app.buttons["Pause"]
-        if pause.wait(for: \.isHittable, toEqual: true, timeout: 3) {
-            pause.tap()
+        XCTAssertTrue(close.wait(for: \.isHittable, toEqual: true, timeout: 5), "first open")
+        if holdFirstScene(app) {
             app.buttons["Next scene"].tap()
-            XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 3))
+            XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 3), "paused scene")
         }
         capture(app, name: "story-from-settings")
         close.tap()
-        XCTAssertTrue(replay.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        XCTAssertTrue(replay.wait(for: \.isHittable, toEqual: true, timeout: 5), "after Close")
         XCTAssertTrue(settings.isSelected)
         replay.tap()
-        XCTAssertTrue(close.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        XCTAssertTrue(close.wait(for: \.isHittable, toEqual: true, timeout: 5), "second open")
+        holdFirstScene(app)
         app.buttons["Back"].tap()
-        XCTAssertTrue(replay.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        XCTAssertTrue(replay.wait(for: \.isHittable, toEqual: true, timeout: 5), "after Back")
+    }
+
+    /// Pauses the example and goes back to its first scene. The example plays on while the test
+    /// waits for the app to become idle, which can take more than 30 s on a slow computer. Then
+    /// the example shows a later scene or the practice page. "Next scene" on the last scene opens
+    /// the practice page, which has no "Play", and "Back" closes the example only on the first
+    /// scene. Gives false when the example does not play, as with Reduce Motion.
+    @MainActor
+    @discardableResult
+    private func holdFirstScene(_ app: XCUIApplication) -> Bool {
+        let first = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Familiar voice.")
+        ).firstMatch
+        let pause = app.buttons["Pause"]
+        var paused = false
+        for _ in 0..<6 {
+            if !paused, pause.wait(for: \.isHittable, toEqual: true, timeout: 3) {
+                pause.tap()
+                paused = true
+            }
+            if first.waitForExistence(timeout: 1) { break }
+            app.buttons["Back"].tap()
+        }
+        XCTAssertTrue(first.exists, "first scene")
+        return paused
     }
 
     @MainActor

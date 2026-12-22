@@ -413,6 +413,7 @@ extension InboxScreen {
         } footer: {
             Text(requestsText("Paste from a message"))
                 .foregroundStyle(Color(uiColor: .label))
+                .accessibilityIdentifier("inbox.pasteNote")
         }
     }
 }
