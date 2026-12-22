@@ -2,4 +2,6 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <string name="shortcut_prepare">New request</string>
+    <string name="camera_unavailable">Pact cannot read codes with the camera now. Close this screen and try again, or use a file if this screen offers one.</string>
+    <string name="welcome_practice_text">In this test version, you can set up a vault, pair with a contact and send requests. The exercises use sample data. They never link phones or send requests.</string>
 </resources>

@@ -2,4 +2,6 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <string name="shortcut_prepare">Новый запрос</string>
+    <string name="camera_unavailable">Сейчас Pact не может читать коды камерой. Закройте этот экран и повторите попытку или передайте файл, если экран это предлагает.</string>
+    <string name="welcome_practice_text">В этой тестовой версии можно создать хранилище, добавить контакт и отправлять запросы. В упражнениях только примеры: они не связывают телефоны и не отправляют запросы.</string>
 </resources>
