@@ -34,6 +34,7 @@ struct RevocationConfirmation: ViewModifier {
                         Task { await model.update(.applyRevocation(preview)) }
                     }
                     .privacyCover()
+                    .systemAccent()
                 }
             }
             .onChange(of: model.snapshot == nil) { _, locked in

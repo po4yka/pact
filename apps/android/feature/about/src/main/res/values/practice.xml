@@ -11,14 +11,14 @@
     <string name="contact_same">All rows match</string>
     <string name="contact_explain">In person, each phone shows one column. Compare rows with the same number. Stop if any character differs.</string>
     <string name="contact_equal">All rows match. A real check also requires you to confirm who is with you.</string>
-    <string name="contact_difference">The codes differ in row %1$d. Stop the comparison.</string>
-    <string name="contact_row">Row %1$d</string>
+    <string name="contact_difference">The codes differ in row %1$s. Stop the comparison.</string>
+    <string name="contact_row">Row %1$s</string>
     <string name="contact_retry">New codes</string>
     <string name="lesson_correct">Correct</string>
     <string name="lesson_review">Check the explanation</string>
     <string name="lesson_next">Next example</string>
     <string name="lesson_reset">Start again</string>
-    <string name="lesson_count">Example %1$d of %2$d</string>
+    <string name="lesson_count">Example %1$s of %2$s</string>
     <string name="request_decline">The device signed a refusal. Both signatures are valid.</string>
     <string name="request_decline_why">The signatures confirm who signed the reply. The decision was to decline.</string>
     <string name="request_expired">The deadline passed before the reply arrived.</string>
@@ -38,7 +38,7 @@
     <string name="contacts_title">Sample codes</string>
     <string name="lesson_your_answer">Your answer: %1$s</string>
     <string name="lesson_correct_answer">Correct answer: %1$s</string>
-    <string name="contact_marked">Rows marked: %1$d of %2$d</string>
+    <string name="contact_marked">Rows marked: %1$s of %2$s</string>
     <string name="contact_different">The codes are different</string>
     <string name="contact_which">Which row differs?</string>
     <string name="contact_back">Back to the codes</string>

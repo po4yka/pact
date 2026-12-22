@@ -28,8 +28,8 @@
     <string name="deadline_passed">The deadline has passed.</string>
     <string name="deadline_soon">The request ends in less than 1 minute.</string>
     <plurals name="deadline_minutes">
-        <item quantity="one">The request ends in %1$d minute.</item>
-        <item quantity="other">The request ends in %1$d minutes.</item>
+        <item quantity="one">The request ends in %1$s minute.</item>
+        <item quantity="other">The request ends in %1$s minutes.</item>
     </plurals>
     <string name="read_reply">Check the incoming answer</string>
     <string name="transferable">The person who asked can show your approval to others.\n\nWhen you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.</string>
@@ -83,10 +83,10 @@
     <string name="quorum_disclosure">Forwarding tells Reader about the test identity and its policy change. Starting replaces the previous test key and routes. Keep this screen open.</string>
     <string name="start_quorum">Start quorum test</string>
     <string name="quorum_settings">This device is %1$s\nScope — %2$s\n%3$s</string>
-    <string name="share_roster">Copy out to all three peers before continuing. Put one peer file at a time in the inbox. Read %1$d of 3.</string>
+    <string name="share_roster">Copy out to all three peers before continuing. Put one peer file at a time in the inbox. Read %1$s of 3.</string>
     <string name="read_card">Read next card</string>
     <string name="next_intro">Read next introduction</string>
-    <string name="quorum_compare">Check %1$d of 2. In person, compare the entire code on all four screens. Check every role, scope and circle. End the test if anything differs.</string>
+    <string name="quorum_compare">Check %1$s of 2. In person, compare the entire code on all four screens. Check every role, scope and circle. End the test if anything differs.</string>
     <string name="quorum_match">All four codes and settings match</string>
     <string name="propose_vote">Vote to remove test permission</string>
     <string name="confirm_vote">Check the device and scope. Both votes are required. This vote needs two authorizations. End the test if you disagree.</string>
@@ -111,7 +111,7 @@
     <string name="quorum_quantum">Sign test vote with ML-DSA-87</string>
     <string name="admission_setup">Add a second test device</string>
     <string name="admission_terms">D1 can admit D2 for a test contact check with Carol. D2 receives no management rights. Carol must agree before D1 shares her contact data with D2.</string>
-    <string name="admission_authorizations">Vault checks for this decision: %1$d. Pact checks the command, prepares the file and checks the export. You also authorize both signing keys.</string>
+    <string name="admission_authorizations">Vault checks for this decision: %1$s. Pact checks the command, prepares the file and checks the export. You also authorize both signing keys.</string>
     <string name="admission_sequence">D1 first checks both fingerprints with Carol, then with D2. D2 and Carol confirm their own X-Wing keys directly. Complete the trial within five minutes of starting on each device.</string>
     <string name="admission_broker">D1 · Existing device</string>
     <string name="admission_device">D2 · New device</string>
@@ -155,7 +155,7 @@
     <string name="in_time">The reply arrived within five minutes.</string>
     <string name="trusted_display">Android trusted display proof verified.</string>
     <string name="no_proof">No trusted display proof.</string>
-    <string name="authorization_progress">Authorization %1$d of %2$d</string>
+    <string name="authorization_progress">Authorization %1$s of %2$s</string>
     <string name="authorization_cancelled">Authorization was cancelled. The test ended.</string>
     <string name="authorization_timeout">Authorization timed out. Check the saved state before you try again.</string>
     <string name="admission_interrupted">Authorization stopped. Unlock the vault to resume a saved admission.</string>
@@ -164,5 +164,5 @@
     <string name="prepare_packet">Preparing the saved packet…</string>
     <string name="check_export">Checking the export before local handoff…</string>
     <string name="highlight_hint">Tap a group to highlight it while you read. This does not confirm a match.</string>
-    <string name="fingerprint_group">Group %1$d of %2$d, %3$s</string>
+    <string name="fingerprint_group">Group %1$s of %2$s, %3$s</string>
 </resources>

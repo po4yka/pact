@@ -20,6 +20,9 @@
             var next = savedContact(1)
             /// The device name of each call that can make the first card.
             var names: [String?] = []
+            /// The contact and the operation that the journal restores.
+            var selected: ResumedContact?
+            var actions: [JournalAction] = []
             /// The next portable calls fail.
             var fails = false
         }
@@ -37,11 +40,12 @@
 
         func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot {
             state.withLock {
-                JournalSnapshot(
+                $0.actions.append(action)
+                return JournalSnapshot(
                     contacts: $0.contacts,
                     hasIdentity: $0.hasIdentity,
                     records: [],
-                    selected: nil,
+                    selected: $0.selected,
                     pausedRelationship: nil,
                     recoveryTasks: [],
                     revocation: nil,
@@ -104,7 +108,7 @@
         }
 
         func lock() { pairing.lock() }
-        func hasContact() async -> Bool { false }
+        func hasContact() async -> Bool { state.withLock { $0.selected != nil } }
         func request() async throws(RequestFailure) -> Data { throw RequestFailure() }
         func review(capsule: Data) async throws(RequestFailure) -> ApprovalReview {
             throw RequestFailure()
