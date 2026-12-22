@@ -201,7 +201,7 @@ private fun ActionFields(input: Consent.Family, enabled: Boolean, edit: (Consent
         Text(stringResource(input.task.label()))
         Field(input.task.subjectLabel(), input.subject, enabled) { edit(input.copy(subject = it)) }
         Field(R.string.consent_place, input.place, enabled) { edit(input.copy(place = it)) }
-        Field(R.string.consent_at, input.atUtc, enabled) { edit(input.copy(atUtc = it)) }
+        ConsentTimeField(input.atUtc, enabled) { edit(input.copy(atUtc = it)) }
         Text(stringResource(R.string.consent_format))
     }
 }

@@ -141,6 +141,7 @@
                         }
                         return true
                     }
+                    .systemAccent()
                 }
         }
 
@@ -156,6 +157,7 @@
                             directory.receive(bytes: data)
                         }
                     )
+                    .systemAccent()
                 }
         }
     }

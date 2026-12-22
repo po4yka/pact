@@ -13,6 +13,7 @@ import dev.po4yka.pact.core.ffi.SavedContact
 internal class RemoteExchange(
     private val operation: DirectoryOperation,
     private val session: RemotePairing,
+    private val acceptsName: () -> Boolean,
 ) {
     var state by mutableStateOf<RemoteProgress?>(null)
     private var reviewed = byteArrayOf()
@@ -25,6 +26,8 @@ internal class RemoteExchange(
         channel: String = "",
         completed: () -> Unit = {},
     ) {
+        val first = action == RemoteCommand.CREATE || action == RemoteCommand.OPEN
+        if (first && !acceptsName()) return
         val selected = witness
         val failure =
             when (action) {

@@ -56,6 +56,7 @@ fun transferSlots(
             key(book) {
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, directory)
+                    RecoveryKeyNotice(model)
                     if (directory) {
                         ManagementTools(model, book, radio, haptics)
                     } else {

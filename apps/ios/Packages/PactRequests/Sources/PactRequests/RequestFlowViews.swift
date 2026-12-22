@@ -304,17 +304,25 @@ struct DecisionFailureView: View {
     private var sentence: LocalizedStringResource? {
         switch error {
         case .unavailable: nil
-        case .cancelled: requestsText("The system prompt was cancelled.")
-        case .timedOut: requestsText("The system prompt closed after its time limit.")
+        case .cancelled:
+            requestsText("The system prompt was cancelled. Try again when you are ready.")
+        case .timedOut: requestsText("The system prompt closed after its time limit. Try again.")
         case .authorizationUnavailable:
-            requestsText("This device cannot confirm your identity now.")
-        case .internalFailure: requestsText("Pact had an internal error.")
-        case .authenticationFailed: requestsText("The device could not confirm your identity.")
+            requestsText(
+                "This device cannot confirm your identity now. Check the passcode and Face ID in Settings, then try again."
+            )
+        case .internalFailure:
+            requestsText("Pact had an internal error. Try again. If it repeats, restart Pact.")
+        case .authenticationFailed:
+            requestsText("The device could not confirm your identity. Try again.")
         case .lockedOut:
             requestsText(
                 "Too many attempts. Unlock the device with its passcode, then review the request again."
             )
-        case .expired: requestsText("The deadline passed before the answer was ready.")
+        case .expired:
+            requestsText(
+                "The deadline passed before the answer was ready. Ask the requester for a new request."
+            )
         case .outcomeUnknown where hasHistory:
             requestsText(
                 "Pact cannot confirm whether the answer was saved. Do not decide again. Unlock saved requests and check History."

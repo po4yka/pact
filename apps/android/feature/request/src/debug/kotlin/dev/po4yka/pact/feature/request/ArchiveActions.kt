@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,10 +27,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.withResumed
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ArchiveOperations
@@ -40,6 +37,9 @@ import kotlinx.coroutines.launch
 
 private const val KEY_LENGTH = 64
 private const val KEY_GROUP_SIZE = 8
+
+/** A key copied in groups can contain spaces and line breaks. */
+internal fun compactKey(text: CharSequence): String = text.filterNot(Char::isWhitespace).toString()
 
 internal fun validRecoveryKey(text: CharSequence): Boolean =
     text.length == KEY_LENGTH && text.all { it in '0'..'9' || it in 'a'..'f' }
@@ -55,27 +55,26 @@ internal fun ArchiveActions(
     val operation = remember { DirectoryOperation(model, book) }
     Column {
         if (book.hasIdentity) {
-            ExportArchive(archive, operation, haptics)
+            ExportArchive(model, archive, operation, haptics)
             HistoricalData(archive, operation, applyHaptics) {
                 model.withSelection(book, model::startPairing)
             }
-        } else RestoreArchive(archive, operation, model::restored)
+        } else RestoreArchive(archive, operation, model.deviceName, model::restored)
     }
     operation.Status()
 }
 
 @Composable
 private fun ExportArchive(
+    model: InboxModel,
     archive: ArchiveOperations,
     operation: DirectoryOperation,
     haptics: Boolean,
 ) {
-    val context = LocalContext.current
+    val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
     var confirm by remember { mutableStateOf(false) }
     var pending by remember { mutableStateOf<PortableArchive?>(null) }
-    var key by remember { mutableStateOf<String?>(null) }
     fun discard() {
         pending?.close()
         pending = null
@@ -84,16 +83,17 @@ private fun ExportArchive(
     val save =
         savePicker(Document.Archive, ::discard) { uri ->
             val result = pending
+            pending = null
             if (result != null)
-                scope.launch {
-                    attemptTransfer({ operation.notice = R.string.archive_failed }) {
-                        try {
+                model.keepRecoveryKey {
+                    var key: String? = null
+                    result.use {
+                        attemptTransfer({ operation.notice = R.string.archive_failed }) {
                             context.writeDocument(uri, Document.Archive) { result.file }
-                            lifecycle.withResumed { key = result.takeRecoveryKey() }
-                        } finally {
-                            discard()
+                            key = result.takeRecoveryKey()
                         }
                     }
+                    key
                 }
         }
     TransferButton(R.string.archive_export) { if (pending == null) confirm = true }
@@ -119,12 +119,17 @@ private fun ExportArchive(
             },
             { confirm = false },
         )
-    key?.let { secret -> RecoveryKeyNotice(secret) { key = null } }
 }
 
+/**
+ * Shows the key until the user confirms that they stored it, also after the user used another
+ * application. Only a lock of the session removes it, and then the inbox tells the user.
+ */
 @Composable
-private fun RecoveryKeyNotice(secret: String, clear: () -> Unit) {
-    ClearOnPause(clear)
+internal fun RecoveryKeyNotice(model: InboxModel) {
+    val key by model.recoveryKey.collectAsState()
+    val secret = key ?: return
+    KeepScreenOn()
     AlertDialog(
         onDismissRequest = {},
         title = { Text(stringResource(R.string.archive_key)) },
@@ -140,7 +145,7 @@ private fun RecoveryKeyNotice(secret: String, clear: () -> Unit) {
         },
         confirmButton = {
             ProtectWindow()
-            TransferButton(R.string.archive_recorded, clear)
+            TransferButton(R.string.archive_recorded) { model.recoveryKey.value = null }
         },
     )
 }
@@ -149,6 +154,7 @@ private fun RecoveryKeyNotice(secret: String, clear: () -> Unit) {
 private fun RestoreArchive(
     archive: ArchiveOperations,
     operation: DirectoryOperation,
+    name: DeviceNameDraft,
     restored: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -165,7 +171,7 @@ private fun RestoreArchive(
     }
     TransferButton(R.string.archive_restore, open)
     input?.let { file ->
-        RecoveryKeyDialog({ input = null }) { key ->
+        RecoveryKeyDialog(name, { input = null }) { key ->
             input = null
             operation.run(R.string.archive_failed) {
                 archive.restoreArchive(file, key)
@@ -176,16 +182,20 @@ private fun RestoreArchive(
 }
 
 @Composable
-internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
+internal fun RecoveryKeyDialog(
+    name: DeviceNameDraft,
+    close: () -> Unit,
+    restore: (String) -> Unit,
+) {
     val key = remember { TextFieldState() }
+    val entry = compactKey(key.text)
     var tooLong by remember { mutableStateOf(false) }
     val error =
         when {
             tooLong -> R.string.archive_extra
-            key.text.any { it !in '0'..'9' && it !in 'a'..'f' } -> R.string.archive_invalid_digit
+            entry.any { it !in '0'..'9' && it !in 'a'..'f' } -> R.string.archive_invalid_digit
             else -> null
         }
-    ClearOnPause(close)
     AlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(R.string.archive_restore)) },
@@ -197,7 +207,7 @@ internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
                     label = { Text(stringResource(R.string.archive_key)) },
                     inputTransformation =
                         InputTransformation {
-                            tooLong = length > KEY_LENGTH
+                            tooLong = compactKey(asCharSequence()).length > KEY_LENGTH
                             if (tooLong) revertAllChanges()
                         },
                     isError = error != null,
@@ -209,32 +219,21 @@ internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
                             autoCorrectEnabled = false,
                         ),
                 )
-                Text(stringResource(R.string.archive_digits, key.text.length))
+                Text(stringResource(R.string.archive_digits, entry.length))
+                DeviceNameField(name)
             }
         },
         confirmButton = {
             ProtectWindow()
             TextButton(
-                onClick = { restore(key.text.toString()) },
-                enabled = !tooLong && validRecoveryKey(key.text),
+                onClick = { if (name.accept()) restore(entry) },
+                enabled = !tooLong && validRecoveryKey(entry),
             ) {
                 Text(stringResource(R.string.archive_restore))
             }
         },
         dismissButton = { TransferButton(R.string.confirm_cancel, close) },
     )
-}
-
-@Composable
-private fun ClearOnPause(clear: () -> Unit) {
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) clear()
-        }
-        lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
-    }
 }
 
 @Composable

@@ -25,6 +25,8 @@ import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.SavedContact
+import java.time.LocalDateTime
+import java.time.ZoneId
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -112,19 +114,35 @@ class ConsentScreenTest {
         compose.onRoot().assertAccessible()
         compose.onNodeWithText("Child").performTextInput("Alex")
         compose.onNodeWithText("Place").performTextInput("School")
-        compose.onNodeWithText("Date and time (UTC)").performTextInput("2027-01-31 19:30")
+        compose.onNodeWithText("Choose date and time").performClick()
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("Set time").performClick()
         compose.onNodeWithText("Review details").performClick()
         compose.onNodeWithText("Alex").assertIsDisplayed()
         compose.onNodeWithText("School").assertIsDisplayed()
-        compose.onNodeWithText("2027-01-31 19:30").assertIsDisplayed()
+        compose.onNodeWithText("Date and time on this phone").assertIsDisplayed()
+        compose.onNodeWithText("2026-12-16 11:00").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/consent_family.png")
         assertNull(sent)
         compose.onNodeWithText("Sign the request").performClick()
+        val terms = sent as Consent.Family
+        assertEquals("Alex" to "School", terms.subject to terms.place)
+        assertEquals(FamilyTask.CollectChild, terms.task)
+        assertEquals("2026-12-16 11:00", terms.atUtc)
+    }
+
+    @Test
+    fun theLocalTimeOfAnActionIsSignedInUtc() {
+        val zone = ZoneId.of("Asia/Tbilisi")
+        val text = ConsentTime.text(LocalDateTime.of(2027, 2, 1, 1, 30), zone)
+        assertEquals("2027-01-31 21:30", text)
         assertEquals(
-            Consent.Family(FamilyTask.CollectChild, "Alex", "School", "2027-01-31 19:30"),
-            sent,
+            LocalDateTime.of(2027, 2, 1, 1, 30),
+            ConsentTime.local(text, zone)?.toLocalDateTime(),
         )
+        assertNull(ConsentTime.local("2027-02-30 10:00", zone))
+        assertNull(ConsentTime.local("tomorrow", zone))
     }
 
     @Test

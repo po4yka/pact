@@ -5,8 +5,10 @@ package dev.po4yka.pact.feature.request
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResumedContact
@@ -70,6 +72,14 @@ internal class InboxContents(
         incomingCapsule = null
         incomingOpen = false
         mutableState.update { it.copy(incoming = null, answer = true) }
+    }
+
+    /** The journal keeps the terms of the waiting request, also after a restart. */
+    suspend fun waitingRequest(engine: PersistentRequests?): RequestRecord? {
+        val device = mutableBook.value?.selected?.deviceId ?: return null
+        return engine?.history()?.firstOrNull {
+            !it.incoming && it.status == RecordStatus.Pending && it.deviceId == device
+        }
     }
 
     suspend fun accept(session: RequestSession, capsule: ByteArray): ResponseResult {

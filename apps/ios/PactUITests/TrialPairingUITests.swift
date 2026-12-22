@@ -220,6 +220,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             try audit(app, "inbox", configuration, still: "inbox.pair")
             tap(app, "inbox.pair")
             try audit(app, "start", configuration, still: "pairing.start")
+            typeDeviceName(app)
             tap(app, "pairing.start")
             for exchange in 1...2 {
                 try audit(app, "show-\(exchange)", configuration, still: "pairing.show.scan")
@@ -256,6 +257,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         let app = launch("pairing")
         tap(app, "inbox.pair")
         XCTAssertEqual(element(app, "pairing.title").label, "Pair with a contact")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         XCTAssertTrue(text(app, "Show this code").waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(text(app, "Compare code 1 of 2").exists)
@@ -270,6 +272,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         for configuration in Self.configurations {
             let app = launch("pairing", configuration)
             tap(app, "inbox.pair")
+            typeDeviceName(app)
             tap(app, "pairing.start")
             tap(app, "pairing.show.scan")
             tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
@@ -296,6 +299,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     func testShowMyCodeLeavesTheScan() throws {
         let app = launch("pairingNoCamera")
         tap(app, "inbox.pair")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         tap(app, "pairing.show.scan")
         let show = element(app, "pairing.scan.showCode")
@@ -311,6 +315,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     func testCancelOnTheDecisionReturnsToTheSecondComparison() throws {
         let app = launch("pairing")
         tap(app, "inbox.pair")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         for _ in 1...2 {
             tap(app, "pairing.show.scan")
@@ -333,6 +338,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         for configuration in Self.configurations {
             let app = launch("pairingNoCamera", configuration)
             tap(app, "inbox.pair")
+            typeDeviceName(app)
             tap(app, "pairing.start")
             tap(app, "pairing.show.scan")
             try audit(app, "no-camera", configuration, still: "pairing.camera.settings")
@@ -369,13 +375,11 @@ extension TrialPairingUITests {
             tap(app, "inbox.pair")
             let field = app.textFields["deviceName.field"].firstMatch
             XCTAssertTrue(field.waitForExistence(timeout: Self.timeout))
-            XCTAssertEqual(field.value as? String, "iPhone", configuration.name)
             let error = element(app, "deviceName.error")
             XCTAssertFalse(error.exists, configuration.name)
-            scrollTo(field, in: app)
-            field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "\n")
+            tap(app, "pairing.start")
             XCTAssertTrue(error.waitForExistence(timeout: Self.timeout), configuration.name)
+            field.typeText("\n")
             XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout))
             app.swipeDown()
             try audit(app, "name-blank", configuration, still: "deviceName.error")
@@ -403,6 +407,7 @@ extension TrialPairingUITests {
         let configuration = FlowConfiguration(name: "ru", russian: true)
         let app = launch("pairingUnsupported", configuration)
         tap(app, "inbox.pair")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         tap(app, "pairing.show.scan")
         try audit(app, "unsupported", configuration, still: "pairing.camera.unavailable")
@@ -469,6 +474,7 @@ extension TrialPairingUITests {
             ]
         )
         tap(app, "inbox.pair")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         for _ in 1...2 {
             tap(app, "pairing.show.scan")

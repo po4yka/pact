@@ -110,11 +110,17 @@ public struct RequestsHost: View {
                     onSendAnswer: { model.send(.answer) }
                 )
                 .navigationBarBackButtonHidden(flow.hidesBack)
+                .environment(\.requesterAlias, model.selectedContact?.localAlias)
             }
         case .result:
             if let outcome = model.outcome {
-                ResultScreen(outcome: outcome, remote: model.selectedContact?.remote)
-                    .toolbarVisibility(.hidden, for: .tabBar)
+                ResultScreen(
+                    outcome: outcome,
+                    remote: model.selectedContact?.remote,
+                    contact: model.selectedContact,
+                    terms: model.outgoingTerms
+                )
+                .toolbarVisibility(.hidden, for: .tabBar)
             }
         case .send(let kind):
             SendScreen(model: model, kind: kind)

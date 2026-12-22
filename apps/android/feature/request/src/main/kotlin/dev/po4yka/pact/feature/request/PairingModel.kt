@@ -45,6 +45,10 @@ enum class StopReason {
 
 /** The step of the pairing flow that the screen shows (ADR-038, docs/DESIGN.md §5.4). */
 sealed interface PairingStep {
+    /** True while a lock of the session loses the work of both people. */
+    val inProgress: Boolean
+        get() = this != Start && this != Waiting && this !is Stopped
+
     /** The first screen: what the pairing does, and the "Start pairing" action. */
     data object Start : PairingStep
 
@@ -104,6 +108,7 @@ class PairingModel(
     private val uncertain: () -> Unit = exit,
     private val restart: () -> Unit = exit,
     private val lockSession: () -> Unit = session::lock,
+    internal val deviceName: DeviceNameDraft? = null,
 ) {
     private val mutableState = MutableStateFlow(PairingState())
     private var busy = false
@@ -118,7 +123,7 @@ class PairingModel(
 
     /** Starts the first exchange: makes the offer of this phone and shows its code. */
     fun start() {
-        if (mutableState.value.step != PairingStep.Start) return
+        if (mutableState.value.step != PairingStep.Start || deviceName?.accept() == false) return
         launchExclusive { begin(1) }
     }
 

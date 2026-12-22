@@ -29,15 +29,15 @@ nonisolated enum DeviceNameIssue: Sendable, Equatable {
 /// The name of this device, which the user can change before the first card of the device exists.
 /// The core keeps the name in that card, in the encrypted journal, and each later offer has the
 /// same card. This draft is only in memory.
+///
+/// The draft starts empty: with a prefilled "iPhone", contacts cannot tell two phones apart. The
+/// system gives the name that the user chose only to an application with a special entitlement.
 @Observable
 final class DeviceNameDraft {
-    /// The prefilled name (decision of the owner, 20 December 2026). The system gives the name
-    /// that the user chose only to an application with a special entitlement.
-    static let initial = "iPhone"
     /// The core cuts a longer name. The draft reports it instead, so that the user sees the change.
     static let maximumBytes = 64
 
-    var text = initial
+    var text = ""
     /// The number of refused attempts to continue. The field takes the focus after each one.
     private(set) var refusals = 0
 
@@ -67,6 +67,9 @@ final class DeviceNameDraft {
         if case .failure(let refusal) = checked { return refusal.issue }
         return nil
     }
+
+    /// The error on the screen. An empty field is an error only after an attempt to continue.
+    var shownIssue: DeviceNameIssue? { issue == .blank && refusals == 0 ? nil : issue }
 
     /// The name for the core. `nil` moves the focus to the field.
     func submit() -> String? {
@@ -116,16 +119,20 @@ struct DeviceNameField: View {
             .background(Color(uiColor: .systemGroupedBackground), in: .rect(cornerRadius: 10))
             .accessibilityLabel(Text(requestsText("Name of this phone")))
             .accessibilityIdentifier("deviceName.field")
-            if let issue = draft.issue {
+            if let issue = draft.shownIssue {
                 Text(issue.text)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityFocused($errorFocused)
                     .accessibilityIdentifier("deviceName.error")
             }
-            Text(requestsText("Your contacts see this name. You cannot change it later."))
-                .font(.subheadline)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("deviceName.note")
+            Text(
+                requestsText(
+                    "Enter a name that your contacts recognize, for example “Anna’s iPhone”. You cannot change it later."
+                )
+            )
+            .font(.subheadline)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("deviceName.note")
         }
         .foregroundStyle(Color(uiColor: .label))
         .frame(maxWidth: .infinity, alignment: .leading)

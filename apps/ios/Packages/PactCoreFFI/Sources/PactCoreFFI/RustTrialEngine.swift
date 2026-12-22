@@ -10,6 +10,7 @@
     final class RustTrialEngine: TrialEngine {
         let management: (any TrialManagementSigner)?
         private let exchange: TrialExchange
+        private let authorizationPrompts: Int
         private let journal: (any TrialJournal)?
         private let queue = DispatchQueue(label: "dev.po4yka.pact.trial", qos: .userInitiated)
 
@@ -19,6 +20,7 @@
             guard let prompts = UInt8(exactly: authorizationPrompts) else { throw .rejected }
             do {
                 self.journal = journal
+                self.authorizationPrompts = authorizationPrompts
                 management = signer as? any TrialManagementSigner
                 let native = TrialNativeBridge(signer: signer)
                 if let journal {
@@ -100,6 +102,16 @@
         func lock() {
             exchange.lock()
             journal?.close()
+        }
+
+        func reopened() async throws(TrialFailure) -> any SavedTrialEngine {
+            guard let management, let journal else { throw .unavailable }
+            exchange.lock()
+            return try await TrialEngines.persistent(
+                signer: management,
+                journal: journal,
+                authorizationPrompts: authorizationPrompts
+            )
         }
 
         func run<Value: Sendable>(

@@ -52,6 +52,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     @MainActor
     private func pair(_ app: XCUIApplication, _ configuration: FlowConfiguration) {
         tapButton(app, configuration.russian ? "Создать пару с контактом" : "Pair with a contact")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         for _ in 1...2 {
             tap(app, "pairing.show.scan")
@@ -74,14 +75,62 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(entry.label.contains("Test iPhone"), entry.label)
         XCTAssertTrue(entry.isHittable, "The list scrolls to the new contact")
         capture(app, name: "new-contact-\(configuration.name)")
-        Self.waitUntilDrawn(app.windows.firstMatch)
-        try auditInClearView(app, for: [.hitRegion, .sufficientElementDescription])
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.upperRows) }
 
         app.tabBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons.element(boundBy: 1).tap()
         XCTAssertTrue(entry.waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(entry.label.contains(mark), entry.label)
+
+        let revocation =
+            configuration.russian
+            ? "Создать код отзыва этого устройства" : "Create a revocation for this device"
+        scrollTo(app.buttons[revocation].firstMatch, in: app)
+        app.swipeUp()
+        capture(app, name: "directory-end-\(configuration.name)")
+        try auditInPlace(app, for: .contrast)
+        if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.lowerRows) }
         app.terminate()
+    }
+
+    /// The rows in clear view after the pairing, and the rows in clear view at the end of the list.
+    private static let upperRows = [
+        "History", "Pair with a contact", "Add a contact remotely", "Open requests",
+        "Contact details and history",
+    ]
+    private static let lowerRows = [
+        "Open a Pact file", "Receive via Bluetooth", "Devices and settings", "Trust circle",
+        "Link devices", "Encrypted archive", "Notifications", "Lost device",
+        "Create a revocation for this device", "If you lose your phone", "Scan emergency copy",
+    ]
+
+    /// Audits the page without a scroll. The page is longer than two screens, so a scroll of
+    /// `auditInClearView` puts other rows below the bars, and they fail there. This audit ignores
+    /// the contrast of an element that is not fully between the bars. `checkInClearView` checks that
+    /// each row of `upperRows` and `lowerRows` is there at its stop.
+    @MainActor
+    private func auditInPlace(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType) throws
+    {
+        Self.waitUntilDrawn(app.windows.firstMatch)
+        let top = Self.fadedArea(of: app.navigationBars.firstMatch).maxY
+        let bottom = Self.fadedArea(of: app.tabBars.firstMatch).minY
+        try auditInClearView(app, for: types) { issue in
+            guard issue.auditType == .contrast, let frame = issue.element?.frame else {
+                return false
+            }
+            return frame.minY < top || frame.maxY > bottom
+        }
+    }
+
+    @MainActor
+    private func checkInClearView(_ app: XCUIApplication, _ labels: [String]) {
+        for label in labels {
+            let exact = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "label == %@", label)).firstMatch
+            XCTAssertTrue(exact.exists, label)
+        }
+        XCTAssertEqual(Self.labelsNotInClearView(app, labels), [])
     }
 
     @MainActor
@@ -105,9 +154,6 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(app.navigationBars["Remote contact"].waitForExistence(timeout: Self.timeout))
         scrollTo(field, in: app)
         XCTAssertTrue(field.isHittable, "The field is on the page")
-        field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "\n")
-        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout))
         scrollTo(app.buttons["Create invitation"].firstMatch, in: app)
         tapButton(app, "Create invitation")
         let error = element(app, "deviceName.error")
@@ -115,4 +161,8 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(error.wait(for: \.isHittable, toEqual: true, timeout: Self.timeout))
         capture(app, name: "remote-name-blank-ax")
     }
+}
+
+extension FlowConfiguration {
+    fileprivate var isEnglishAtDefaultSize: Bool { !russian && !largeText }
 }

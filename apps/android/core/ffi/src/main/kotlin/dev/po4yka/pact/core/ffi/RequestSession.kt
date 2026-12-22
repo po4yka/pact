@@ -243,6 +243,15 @@ public interface RequestSession : RequestDecider, QrTransport {
     public suspend fun accept(reply: ByteArray): ResponseResult
 
     /**
+     * The name in the first card of this device. It starts with the name of the system settings,
+     * and it has no effect after that card exists.
+     */
+    public var deviceName: String
+
+    /** The form of [name] that the core keeps, or null when the core does not accept it. */
+    public fun normalizedDeviceName(name: String): String?
+
+    /**
      * The first message of a pairing exchange: this device offers its keys. Call it once for an
      * exchange.
      *

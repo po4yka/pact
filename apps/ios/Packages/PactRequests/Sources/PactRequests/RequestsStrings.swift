@@ -112,14 +112,24 @@ extension ApprovalError {
     var journalMessage: LocalizedStringResource {
         switch self {
         case .outcomeUnknown: requestsText("Result unknown. Unlock and check the saved state.")
-        case .cancelled: requestsText("Authorization cancelled")
-        case .timedOut: requestsText("Authorization timed out")
-        case .authorizationUnavailable: requestsText("Authorization is not available")
-        case .authenticationFailed: requestsText("Authorization failed")
-        case .lockedOut: requestsText("Authorization is locked")
+        case .cancelled:
+            requestsText("The system prompt was cancelled. Try again when you are ready.")
+        case .timedOut: requestsText("The system prompt closed after its time limit. Try again.")
+        case .authorizationUnavailable:
+            requestsText(
+                "This device cannot confirm your identity now. Check the passcode and Face ID in Settings, then try again."
+            )
+        case .authenticationFailed:
+            requestsText("The device could not confirm your identity. Try again.")
+        case .lockedOut:
+            requestsText(
+                "Too many attempts. Lock the device, unlock it with its passcode, then try again."
+            )
         case .expired: requestsText("The request or answer is no longer available.")
         case .internalFailure, .unavailable:
-            requestsText("The operation failed. Unlock and check the saved state.")
+            requestsText(
+                "Pact could not finish the operation. Check the saved contacts and requests, then try again."
+            )
         }
     }
 }
@@ -147,7 +157,7 @@ extension ApprovalError {
     }
 
     extension PortableAction {
-        /// The journal closes on rejection. Keep the guidance after the sheet closes.
+        /// The guidance for a rejected file. The text shows in the sheet and in the directory.
         func failureMessage(for error: any Error) -> LocalizedStringResource {
             guard error as? TrialFailure == .rejected else {
                 return (error as? ApprovalError ?? .internalFailure).journalMessage
@@ -159,7 +169,7 @@ extension ApprovalError {
                 )
             case .remote:
                 return requestsText(
-                    "Check the file and step. Unlock again if necessary. Ask for the original attachment."
+                    "Check the file and step. Ask for the original attachment."
                 )
             case .previewIntroduction, .advanceIntroduction:
                 return DeviceFileFailure.introduction.message

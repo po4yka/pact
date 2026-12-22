@@ -161,6 +161,9 @@ public struct JournalSnapshot: Sendable {
 
     /// A session that can resume a persistent pairing.
     public protocol SavedTrialEngine: TrialEngine {
+        /// The core closes its exchange on each failure. Closes this engine and opens a new one
+        /// from the committed journal, without a second unlock. No contact is selected in it.
+        func reopened() async throws(TrialFailure) -> any SavedTrialEngine
         /// Signs a contact check or an exact payment with a 24-hour deadline.
         func requestDeferred(_ payment: PaymentDraft?) async throws(TrialFailure) -> Data
         /// Resolves the selected card or validates the family action before signing.
