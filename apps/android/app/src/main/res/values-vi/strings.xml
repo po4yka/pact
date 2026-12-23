@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Cho phép truy cập két</string>
+    <string name="vault_prompt_subtitle">Dùng sinh trắc học hoặc thông tin xác thực thiết bị cho thao tác khóa này.</string>
+    <string name="tab_vault">Két</string>
+    <string name="shortcut_open">Mở Pact</string>
+    <string name="shortcut_lock_short">Khóa két</string>
+    <string name="shortcut_lock_long">Khóa két lại</string>
+    <string name="preview_payment">Xem trước yêu cầu thanh toán</string>
+    <string name="contacts_prompt_title">Mở liên hệ đã lưu</string>
+    <string name="tab_examples">Ví dụ</string>
+    <string name="tab_codes">Mã</string>
+    <string name="tab_settings">Cài đặt</string>
+    <string name="practice_contacts">Mở liên hệ</string>
+    <string name="practice_requests">Mở yêu cầu</string>
+    <string name="settings_practice">Luyện tập</string>
+    <string name="settings_help">Trợ giúp</string>
+    <string name="practice_finish">Kết thúc luyện tập</string>
+    <string name="practice_codes">So sánh mã mẫu</string>
+    <string name="practice_replies">Đọc một phản hồi mẫu</string>
+    <string name="system_settings">Cài đặt hệ thống cho Pact</string>
+    <string name="about_pact">Giới thiệu về Pact</string>
+    <string name="mode_trial">Chế độ dùng thử. Mở Liên hệ để ghép đôi hoặc tiếp tục một lượt trao đổi thử nghiệm.</string>
+    <string name="mode_local">Chế độ cục bộ. Hãy thử một phản hồi mẫu. Bạn có thể xem trước bản nháp nhưng không gửi được.</string>
+    <string name="import_lock">Đặt khóa màn hình, rồi mở lại mục đã chia sẻ.</string>
+    <string name="import_unavailable">Pact không mở được mục này. Nếu đang quay màn hình, hãy dừng lại, rồi mở mục này lần nữa.</string>
+    <string name="import_retry">Mở lại</string>
+    <string name="import_close">Đóng</string>
+</resources>

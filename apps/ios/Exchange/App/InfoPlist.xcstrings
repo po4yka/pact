@@ -99,6 +99,12 @@
             "value": "Pact Test"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -209,6 +215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test використовує Face ID або ваш код допуску, щоб підписати тестове повідомлення на цьому пристрої."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test dùng Face ID hoặc mật mã để ký một tin nhắn thử nghiệm trên thiết bị này."
           }
         },
         "zh-Hans": {

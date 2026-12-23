@@ -100,6 +100,12 @@
             "value" : "%@, тут не використовується, %@"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Không dùng tại đây, %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -211,6 +217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, тут використовується, %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Được dùng tại đây, %@"
           }
         },
         "zh-Hans" : {
@@ -326,6 +338,12 @@
             "value" : "Доказ недійсний. Pact відхилив операцію."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một bằng chứng không hợp lệ. Pact đã từ chối thao tác."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -437,6 +455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Про Pact"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới thiệu về Pact"
           }
         },
         "zh-Hans" : {
@@ -552,6 +576,12 @@
             "value" : "Повернути половини"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đưa hai nửa trở lại"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -663,6 +693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Кандидат"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng viên"
           }
         },
         "zh-Hans" : {
@@ -778,6 +814,12 @@
             "value" : "Криптографічні профілі"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ mã hóa"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -889,6 +931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цифрові підписи"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chữ ký số"
           }
         },
         "zh-Hans" : {
@@ -1004,6 +1052,12 @@
             "value" : "Шифрування капсул"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã hóa gói tin"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1115,6 +1169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Половини роз’єднано"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai nửa đang tách"
           }
         },
         "zh-Hans" : {
@@ -1230,6 +1290,12 @@
             "value" : "Половини суміщено"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai nửa đã khớp"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1341,6 +1407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Реалізований кандидат"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng viên đã triển khai"
           }
         },
         "zh-Hans" : {
@@ -1456,6 +1528,12 @@
             "value" : "Завантаження"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang tải"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1567,6 +1645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Роз’єднати половини"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách hai nửa ra"
           }
         },
         "zh-Hans" : {
@@ -1682,6 +1766,12 @@
             "value" : "Роз’єднує половини та повертає назад."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách hai nửa ra rồi ghép lại."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1793,6 +1883,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не використовується в цій версії"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không dùng trong phiên bản này"
           }
         },
         "zh-Hans" : {
@@ -1908,6 +2004,12 @@
             "value" : "Pact не може показати ці дані"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không hiển thị được dữ liệu này"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2019,6 +2121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact не вдалося підтвердити результат. Відкрийте дані ще раз, щоб побачити поточний стан."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không xác nhận được kết quả. Mở lại dữ liệu để xem trạng thái hiện tại."
           }
         },
         "zh-Hans" : {
@@ -2134,6 +2242,12 @@
             "value" : "Pact не вдалося прочитати або записати свої дані."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không đọc hoặc ghi được dữ liệu của mình."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2245,6 +2359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "У Pact сталася внутрішня помилка. Операція не має результату."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact gặp lỗi nội bộ. Thao tác không có kết quả."
           }
         },
         "zh-Hans" : {
@@ -2360,6 +2480,12 @@
             "value" : "Pact замкнено."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact đang khóa."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2471,6 +2597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact використовує цю конструкцію-кандидата для шифрування локальних даних сховища. Її формат проходить перевірку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact dùng ứng viên này để mã hóa dữ liệu két trên thiết bị. Định dạng của nó đang được thẩm định."
           }
         },
         "zh-Hans" : {
@@ -2586,6 +2718,12 @@
             "value" : "Профіль"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2697,6 +2835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Виберіть профіль"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn một hồ sơ"
           }
         },
         "zh-Hans" : {
@@ -2812,6 +2956,12 @@
             "value" : "Показує профіль"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện hồ sơ"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2923,6 +3073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Розділена печатка Pact"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con dấu Pact tách đôi"
           }
         },
         "zh-Hans" : {
@@ -3038,6 +3194,12 @@
             "value" : "Стан"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trạng thái"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3149,6 +3311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Торкніться печатки або перетягніть її вбік."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm vào con dấu hoặc kéo sang ngang."
           }
         },
         "zh-Hans" : {
@@ -3264,6 +3432,12 @@
             "value" : "Торкніться, щоб повернути половини."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm để đưa hai nửa trở lại."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3375,6 +3549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Торкніться, щоб роз’єднати половини."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm để tách hai nửa."
           }
         },
         "zh-Hans" : {
@@ -3490,6 +3670,12 @@
             "value" : "Технічні відомості"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chi tiết kỹ thuật"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3601,6 +3787,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Розріз і печатка показують, як дві половини угоди підходять одна до одної. У Pact ви з контактом порівнюєте коди."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đường cắt và con dấu cho thấy hai nửa của một thỏa thuận khớp với nhau ra sao. Trong Pact, bạn và liên hệ so sánh mã."
           }
         },
         "zh-Hans" : {
@@ -3716,6 +3908,12 @@
             "value" : "Дані мають неправильний формат. Pact їх відхилив."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu sai định dạng. Pact đã từ chối."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3827,6 +4025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Дані неактуальні. Pact відхилив операцію."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu không còn hiện hành. Pact đã từ chối thao tác."
           }
         },
         "zh-Hans" : {
@@ -3942,6 +4146,12 @@
             "value" : "Операцію скасовано."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thao tác đã bị hủy."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4053,6 +4263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Формати цих профілів проходять перевірку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các định dạng hồ sơ này đang được thẩm định."
           }
         },
         "zh-Hans" : {
@@ -4168,6 +4384,12 @@
             "value" : "Цей пристрій або ця версія Pact не має потрібної можливості."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết bị này hoặc phiên bản Pact này không có khả năng cần thiết."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4279,6 +4501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цей профіль проходить перевірку. Ця версія Pact його не використовує."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ này đang được thẩm định. Phiên bản Pact này không dùng nó."
           }
         },
         "zh-Hans" : {
@@ -4394,6 +4622,12 @@
             "value" : "Ця версія Pact не знає цього профілю."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản Pact này không biết hồ sơ này."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4505,6 +4739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Спробувати ще раз"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử lại"
           }
         },
         "zh-Hans" : {
@@ -4620,6 +4860,12 @@
             "value" : "Невідомий профіль"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ không xác định"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4731,6 +4977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Використовується в цій версії"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Được dùng trong phiên bản này"
           }
         },
         "zh-Hans" : {
@@ -4846,6 +5098,12 @@
             "value" : "Шифрування сховища"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã hóa két"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4959,6 +5217,12 @@
             "value" : "Версія ядра Rust"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản lõi Rust"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5070,6 +5334,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версія ядра Rust, %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản lõi Rust, %@"
           }
         },
         "zh-Hans" : {

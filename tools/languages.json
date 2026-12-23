@@ -234,5 +234,18 @@
     "\\bгарантован\\w*\\s+(?:безпек|захист)",
     "\\bвійськов\\w*\\s+(?:рівн|клас|зразк|ґатунк|шифруванн)",
     "\\b(?:переказ|платіж)\\s+(?:(?:цілком\\s+)?(?:є\\s+|—\\s+)?)безпечн"
+  ],
+  "vi": [
+    "bất\\s+khả\\s+xâm\\s+phạm",
+    "(?:không\\s+thể|không\\s+bao\\s+giờ)\\s+(?:bị\\s+)?(?:hack|tấn\\s+công|xâm\\s+nhập|phá\\s+(?:vỡ|giải|được)|bẻ\\s+khóa|làm\\s+giả|giả\\s+mạo)\\b",
+    "không\\s+(?:ai\\s+)?(?:hack|phá(?:\\s+(?:vỡ|giải))?|bẻ\\s+khóa|làm\\s+giả|giả\\s+mạo)\\s+được\\b|không\\s+thể\\s+bị\\s+phá\\b",
+    "an\\s+toàn\\s+lượng\\s+tử|(?:chống|kháng|(?:an\\s+toàn|miễn\\s+nhiễm)\\s+(?:trước|với|chống))\\s+(?:được\\s+)?(?:các\\s+)?(?:cuộc\\s+tấn\\s+công\\s+|máy\\s+tính\\s+)?lượng\\s+tử",
+    "(?:lừa\\s+đảo|gian\\s+lận|đột\\s+nhập|tấn\\s+công|giả\\s+mạo|làm\\s+giả)\\s+(?:là\\s+)?(?:điều\\s+)?(?:hoàn\\s+toàn\\s+)?(?:bất\\s+khả|không\\s+thể(?:\\s+xảy\\s+ra|(?=\\s*(?:[.!,;:<\\\"”]|$))))",
+    "không\\s+thể\\s+(?:xảy\\s+ra\\s+)?(?:lừa\\s+đảo|gian\\s+lận|đột\\s+nhập|tấn\\s+công|giả\\s+mạo)",
+    "(?:an\\s+toàn|bảo\\s+mật)\\s+(?:100\\s*%|tuyệt\\s+đối|hoàn\\s+toàn(?!\\s+(?:phụ\\s+thuộc|mới|khác))|hoàn\\s+hảo)",
+    "(?:100\\s*%|tuyệt\\s+đối|hoàn\\s+toàn|cực\\s+kỳ)\\s+(?:an\\s+toàn|bảo\\s+mật)",
+    "(?<!không\\s)(?<!không\\sthể\\s)(?<!để\\s)(?:đảm\\s+bảo|bảo\\s+đảm|cam\\s+kết)\\s+(?:là\\s+|sự\\s+)?(?:an\\s+toàn|bảo\\s+mật)|(?:an\\s+toàn|bảo\\s+mật)\\s+(?:được|có)\\s+(?:đảm\\s+bảo|bảo\\s+đảm)",
+    "(?:chuẩn|cấp|cấp\\s+độ|tiêu\\s+chuẩn)\\s+quân\\s+(?:sự|đội)",
+    "(?:chuyển\\s+khoản|chuyển\\s+tiền|giao\\s+dịch|truyền)\\s+(?:này\\s+)?(?:là\\s+|đã\\s+)?an\\s+toàn"
   ]
 }

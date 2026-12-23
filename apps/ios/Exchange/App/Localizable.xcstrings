@@ -99,6 +99,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -211,6 +217,12 @@
             "value": "%1$@. Комплект D2 %2$@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Bộ khóa D2 %2$@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -315,6 +327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Спільне коло означає, що ретранслятор має тестову ідентичність і читача в одному колі."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vòng chung nghĩa là Bên chuyển tiếp xếp danh tính thử nghiệm và Bên đọc vào cùng một vòng."
           }
         },
         "zh-Hans": {
@@ -423,6 +441,12 @@
             "value": "Перевірена пропозиція ключа блокує подальші експорти цієї відповіді. Pact не може відкликати попередні копії."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đề xuất khóa đã xác minh chặn các lần xuất tiếp theo của phản hồi này. Pact không thu lại được các bản trước đó."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -527,6 +551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірена пропозиція ключа закриває цей запит. Після цього ви не зможете підписати відповідь."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đề xuất khóa đã xác minh đóng yêu cầu này. Sau đó bạn không thể ký câu trả lời."
           }
         },
         "zh-Hans": {
@@ -635,6 +665,12 @@
             "value": "Допустити D2 до тестових перевірок контакту"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nạp D2 cho các lượt kiểm tra liên hệ thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -739,6 +775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Допустіть цей пристрій лише до перевірок контакту"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nạp thiết bị này chỉ cho việc kiểm tra liên hệ"
           }
         },
         "zh-Hans": {
@@ -847,6 +889,12 @@
             "value": "Після продовження експортуйте збережений пакет. Скопіюйте out у теку in потрібного учасника. Локальний експорт не дає квитанції."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau khi tiếp tục, hãy xuất gói đã lưu. Sao chép out sang in của bên dự định nhận. Xuất trên thiết bị không cho biên nhận."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -951,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Усі чотири коди й налаштування збігаються"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cả bốn mã và thiết lập đều khớp"
           }
         },
         "zh-Hans": {
@@ -1059,6 +1113,12 @@
             "value": "Дозволити D1 передати мої контактні дані пристрою D2"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép D1 chia sẻ thông tin liên hệ của tôi với D2"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1163,6 +1223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дозвольте посередникові передати цей контакт допущеному пристрою"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép bên trung gian chia sẻ liên hệ này với thiết bị được kết nạp"
           }
         },
         "zh-Hans": {
@@ -1271,6 +1337,12 @@
             "value": "Доказ довіреного екрана Android перевірено."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xác minh bằng chứng màn hình tin cậy của Android."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1375,6 +1447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запросити перевірку контакту"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu kiểm tra liên hệ"
           }
         },
         "zh-Hans": {
@@ -1483,6 +1561,12 @@
             "value": "Авторизація %lld з %lld · %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép lần %lld trên %lld · %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1587,6 +1671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Авторизацію зупинено. Відімкніть сховище, щоб продовжити збережений допуск."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Việc cho phép đã dừng. Mở khóa két để tiếp tục lượt kết nạp đã lưu."
           }
         },
         "zh-Hans": {
@@ -1695,6 +1785,12 @@
             "value": "Час авторизації вичерпано. Перш ніж спробувати знову, перевірте збережений стан."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hết thời gian cho phép. Kiểm tra trạng thái đã lưu trước khi thử lại."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1799,6 +1895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Авторизацію скасовано. Тест завершено."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Việc cho phép đã bị hủy. Thử nghiệm đã kết thúc."
           }
         },
         "zh-Hans": {
@@ -1907,6 +2009,12 @@
             "value": "Авторизуйте тестову операцію з ключем Pact."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép một thao tác khóa thử nghiệm Pact."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2011,6 +2119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Авторизуйте операцію зі сховищем етапу B."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép thao tác két Giai đoạn B."
           }
         },
         "zh-Hans": {
@@ -2119,6 +2233,12 @@
             "value": "Обидва підписи відповідали ключам цього сеансу."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cả hai chữ ký khớp với các khóa của phiên này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2223,6 +2343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скасувати"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy"
           }
         },
         "zh-Hans": {
@@ -2331,6 +2457,12 @@
             "value": "Скасувати допуск на цьому пристрої"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy lượt kết nạp trên thiết bị này"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2435,6 +2567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тестову перевірку контакту підтверджено пристроєм Carol. Обидва підписи перевірено."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol đã xác nhận lượt kiểm tra liên hệ thử nghiệm. Đã xác minh cả hai chữ ký."
           }
         },
         "zh-Hans": {
@@ -2543,6 +2681,12 @@
             "value": "Тестову перевірку контакту відхилено пристроєм Carol. Обидва підписи перевірено."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol đã từ chối lượt kiểm tra liên hệ thử nghiệm. Đã xác minh cả hai chữ ký."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2647,6 +2791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · Контакт"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Liên hệ"
           }
         },
         "zh-Hans": {
@@ -2755,6 +2905,12 @@
             "value": "Перевірити виклик і підписати доказ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra thử thách và ký bằng chứng"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2859,6 +3015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірити пропозицію та підписати виклик"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra đề xuất và ký thử thách"
           }
         },
         "zh-Hans": {
@@ -2967,6 +3129,12 @@
             "value": "Перевірте пристрій і обсяг. Потрібні обидва голоси. Завершіть тест, якщо не згодні."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra thiết bị và phạm vi. Cần cả hai phiếu. Kết thúc thử nghiệm nếu bạn không đồng ý."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3071,6 +3239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірте код допуску пристрою та підтримку P-256 і ML-DSA-87 у Secure Enclave."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra mật mã thiết bị và khả năng Secure Enclave hỗ trợ P-256, ML-DSA-87."
           }
         },
         "zh-Hans": {
@@ -3179,6 +3353,12 @@
             "value": "Перевірте код допуску пристрою та підтримку P-256 і ML-DSA-87 у Secure Enclave. Тест завершено."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra mật mã thiết bị và khả năng Secure Enclave hỗ trợ P-256, ML-DSA-87. Thử nghiệm đã kết thúc."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3283,6 +3463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірка команди в сховищі…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kiểm tra lệnh trong két…"
           }
         },
         "zh-Hans": {
@@ -3391,6 +3577,12 @@
             "value": "Перевірка експорту перед локальною передачею…"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kiểm tra bản xuất trước khi bàn giao trên thiết bị…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3495,6 +3687,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зчитано частин коду: %lld з %lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số phần mã đã đọc: %lld trên %lld"
           }
         },
         "zh-Hans": {
@@ -3603,6 +3801,12 @@
             "value": "Коди різні. Завершити тест"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã khác nhau. Kết thúc thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3707,6 +3911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Збирач"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên thu thập"
           }
         },
         "zh-Hans": {
@@ -3815,6 +4025,12 @@
             "value": "Спільне коло в ретранслятора"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có vòng chung tại Bên chuyển tiếp"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3919,6 +4135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Особисто порівняйте кожен символ на обох екранах. Скасуйте допуск, якщо щось відрізняється."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh từng ký tự trên cả hai màn hình khi gặp trực tiếp. Hủy lượt kết nạp nếu có điểm nào khác."
           }
         },
         "zh-Hans": {
@@ -4027,6 +4249,12 @@
             "value": "Особисто порівняйте кожен символ на обох екранах. Завершіть тест, якщо щось відрізняється."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh từng ký tự trên cả hai màn hình khi gặp trực tiếp. Kết thúc thử nghiệm nếu có điểm nào khác."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4131,6 +4359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Порівняйте повний відбиток приватного зв’язку"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh toàn bộ mã băm của liên kết riêng"
           }
         },
         "zh-Hans": {
@@ -4239,6 +4473,12 @@
             "value": "Порівняйте повний відбиток відкритої картки"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh toàn bộ mã băm của thẻ công khai"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4343,6 +4583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Порівняйте особисто два коди: спочатку для пропозиції, потім для знайомства."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh hai mã khi gặp trực tiếp, trước cho đề nghị rồi cho bản giới thiệu."
           }
         },
         "zh-Hans": {
@@ -4451,6 +4697,12 @@
             "value": "Порівняння 1 з 2 · Відкриті дані"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh 1 trên 2 · Dữ liệu công khai"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4555,6 +4807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Порівняння 2 з 2 · Зашифровані дані"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh 2 trên 2 · Dữ liệu mã hóa"
           }
         },
         "zh-Hans": {
@@ -4663,6 +4921,12 @@
             "value": "Підтвердити тестову перевірку контакту"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác nhận kiểm tra liên hệ thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4767,6 +5031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Суперечливі події. Подальші операції заблоковано. Завершіть тест на всіх пристроях."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các sự kiện xung đột. Mọi thao tác tiếp theo bị chặn. Kết thúc thử nghiệm trên mọi thiết bị."
           }
         },
         "zh-Hans": {
@@ -4875,6 +5145,12 @@
             "value": "Перевірка контакту"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra liên hệ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4979,6 +5255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Оновлення ключа контакту"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cập nhật khóa liên hệ"
           }
         },
         "zh-Hans": {
@@ -5087,6 +5369,12 @@
             "value": "Продовжити тест"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5191,6 +5479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перед наступною операцією скопіюйте out збирачеві. Pact не може підтвердити доставку чи відкликати копію."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên thu thập trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao."
           }
         },
         "zh-Hans": {
@@ -5299,6 +5593,12 @@
             "value": "Скопіюйте out збирачеві. Дочекайтеся повної події. Покладіть її в теку in цього пристрою."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên thu thập. Chờ sự kiện hoàn chỉnh. Đặt sự kiện vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5403,6 +5703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перед наступною операцією скопіюйте out читачеві. Pact не може підтвердити доставку чи відкликати копію."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên đọc trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao."
           }
         },
         "zh-Hans": {
@@ -5511,6 +5817,12 @@
             "value": "Перед наступною операцією скопіюйте out ретранслятору. Pact не може підтвердити доставку чи відкликати копію."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên chuyển tiếp trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5615,6 +5927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перед наступною операцією скопіюйте out учаснику голосування. Pact не може підтвердити доставку чи відкликати копію."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên bỏ phiếu trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao."
           }
         },
         "zh-Hans": {
@@ -5723,6 +6041,12 @@
             "value": "Скопіюйте out у теку in іншого пристрою. Покладіть його відповідь у теку in цього пристрою."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang in của thiết bị kia. Đặt phản hồi của nó vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5827,6 +6151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопіюйте out у теку in іншого пристрою. Цей пристрій не може визначити, чи дійшли дані."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang in của thiết bị kia. Thiết bị này không biết được tệp đã đến hay chưa."
           }
         },
         "zh-Hans": {
@@ -5935,6 +6265,12 @@
             "value": "Скопіюйте виклик з out у теку in іншого учасника. Покладіть його доказ у теку in цього пристрою."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép thử thách từ out sang in của bên kia. Đặt bằng chứng của họ vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6039,6 +6375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопіюйте пропозицію ключа з out у теку in іншого учасника. Покладіть його виклик у теку in цього пристрою."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép đề xuất khóa từ out sang in của bên kia. Đặt thử thách của họ vào in của thiết bị này."
           }
         },
         "zh-Hans": {
@@ -6147,6 +6489,12 @@
             "value": "Скопіюйте доказ з out у теку in іншого учасника. Попросіть перевірити його. Pact не може підтвердити доставку."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép bằng chứng từ out sang in của bên kia. Đề nghị họ xác minh. Pact không thể xác nhận việc chuyển đến."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6251,6 +6599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопіюйте потрібний файл на цей пристрій через USB, а потім спробуйте ще раз."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép tệp cần thiết vào thiết bị này qua USB, rồi thử lại."
           }
         },
         "zh-Hans": {
@@ -6359,6 +6713,12 @@
             "value": "Скопіюйте свою картку з out усім трьом учасникам. У теку in цього пристрою кладіть по одному їхньому файлу."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép thẻ của bạn từ out sang cả ba bên kia. Mỗi lần đặt tệp của một bên vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6463,6 +6823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопіюйте своє знайомство з out усім трьом учасникам. У теку in цього пристрою кладіть по одному їхньому файлу."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép bản giới thiệu của bạn từ out sang cả ba bên kia. Mỗi lần đặt tệp của một bên vào in của thiết bị này."
           }
         },
         "zh-Hans": {
@@ -6571,6 +6937,12 @@
             "value": "D1 налаштовує окремі зв’язки з Carol і D2. D2 може використовувати допущений зв’язок для тестової перевірки контакту. Дозволу на керування D2 не отримує."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 thiết lập liên kết riêng với Carol và D2. D2 có thể dùng liên kết được kết nạp cho một lượt kiểm tra liên hệ thử nghiệm. D2 không nhận quyền quản lý nào."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6675,6 +7047,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 познайомить ваш пристрій і його перевірені ключі з D2. Потім D2 і цей пристрій мають напряму підтвердити власні ключі."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 sẽ giới thiệu thiết bị của bạn và các khóa đã xác minh của nó với D2. Sau đó D2 và thiết bị này phải trực tiếp xác nhận khóa của chính mình."
           }
         },
         "zh-Hans": {
@@ -6783,6 +7161,12 @@
             "value": "D1 · Наявний пристрій"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Thiết bị hiện có"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6887,6 +7271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 просить вас підтвердити отримання цієї тестової перевірки контакту. Жоден платіж не дозволяється."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 yêu cầu bạn xác nhận đã nhận lượt kiểm tra liên hệ thử nghiệm này. Không có khoản thanh toán nào được cho phép."
           }
         },
         "zh-Hans": {
@@ -6995,6 +7385,12 @@
             "value": "Після прямого підтвердження ключів D2 може обмінюватися тестовими перевірками контакту з вибраним контактом. D2 не отримує повноважень керування."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 có thể trao đổi các lượt kiểm tra liên hệ thử nghiệm với liên hệ đã chọn sau khi hai thiết bị xác nhận khóa với nhau. D2 không nhận quyền quản lý nào."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7099,6 +7495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · Новий пристрій"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Thiết bị mới"
           }
         },
         "zh-Hans": {
@@ -7207,6 +7609,12 @@
             "value": "Кінцевий термін %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời hạn %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7311,6 +7719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Відхилити тестову перевірку контакту"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Từ chối kiểm tra liên hệ thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -7419,6 +7833,12 @@
             "value": "Тест для розробки. Порівняйте пристрої особисто. Цей тест не може схвалити платіж."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản thử nghiệm khi phát triển. So sánh thiết bị khi gặp trực tiếp. Thử nghiệm này không thể chấp thuận thanh toán."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7523,6 +7943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прямий маршрут підтверджено для тестової перевірки контакту"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đường truyền trực tiếp đã được xác nhận cho một lượt kiểm tra liên hệ thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -7631,6 +8057,12 @@
             "value": "Відкинути допуск"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ lượt kết nạp"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7735,6 +8167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Відкинути збережений допуск цього пристрою?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ lượt kết nạp đã lưu của thiết bị này?"
           }
         },
         "zh-Hans": {
@@ -7843,6 +8281,12 @@
             "value": "Повторна подія. Локальна політика більше не змінювалася."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sự kiện trùng lặp. Chính sách trên thiết bị này không thay đổi thêm."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7947,6 +8391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Завершити тест"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết thúc thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -8055,6 +8505,12 @@
             "value": "Завершити тест?"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết thúc thử nghiệm?"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8159,6 +8615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обміняйтеся прямими викликами X-Wing і підтвердженнями"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi thử thách và xác nhận X-Wing trực tiếp"
           }
         },
         "zh-Hans": {
@@ -8267,6 +8729,12 @@
             "value": "Обмін файлами через USB"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi tệp qua USB"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8371,6 +8839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обміняйтеся приватними пакетами налаштування зв’язку"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi gói thiết lập liên kết riêng"
           }
         },
         "zh-Hans": {
@@ -8479,6 +8953,12 @@
             "value": "Обміняйтеся відкритими картками з указаним учасником"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi thẻ công khai với bên được chỉ định"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8583,6 +9063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обміняйтеся знайомствами через USB. На кожному пристрої скопіюйте out у теку in іншого."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi bản giới thiệu qua USB. Trên mỗi thiết bị, sao chép out sang in của thiết bị kia."
           }
         },
         "zh-Hans": {
@@ -8691,6 +9177,12 @@
             "value": "Обміняйтеся пропозиціями пари через USB. На кожному пристрої скопіюйте out у теку in іншого."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi đề nghị ghép đôi qua USB. Trên mỗi thiết bị, sao chép out sang in của thiết bị kia."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8795,6 +9287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Експортувати для ретранслятора"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất cho Bên chuyển tiếp"
           }
         },
         "zh-Hans": {
@@ -8903,6 +9401,12 @@
             "value": "Експортувати для учасника голосування"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất cho Bên bỏ phiếu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9007,6 +9511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Експортувати збережений пакет ще раз"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất lại gói đã lưu"
           }
         },
         "zh-Hans": {
@@ -9115,6 +9625,12 @@
             "value": "Експортувати збережену відповідь ще раз"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất lại phản hồi đã lưu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9219,6 +9735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Експортуйте окремо для кожного одержувача. Наступний експорт замінить out."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất riêng cho từng người nhận. Lần xuất tiếp theo sẽ thay out."
           }
         },
         "zh-Hans": {
@@ -9327,6 +9849,12 @@
             "value": "Отримати список Google і перевірити ключ Android"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải danh sách của Google và kiểm tra khóa Android"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9431,6 +9959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Переслати читачеві"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển tiếp cho Bên đọc"
           }
         },
         "zh-Hans": {
@@ -9539,6 +10073,12 @@
             "value": "Пересилання читачеві заблоковано. Потрібні обсяг ідентичності та спільне коло в ретранслятора."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể chuyển tiếp cho Bên đọc. Cần phạm vi danh tính và một vòng chung tại Bên chuyển tiếp."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9643,6 +10183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Група %lld з %lld, %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhóm %lld trên %lld, %@"
           }
         },
         "zh-Hans": {
@@ -9751,6 +10297,12 @@
             "value": "Повний код картки звірено разом з іншим учасником"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi đã so sánh toàn bộ mã thẻ với bên kia"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9855,6 +10407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повний код налаштування звірено разом з іншим учасником"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi đã so sánh toàn bộ mã thiết lập với bên kia"
           }
         },
         "zh-Hans": {
@@ -9963,6 +10521,12 @@
             "value": "Доказ скопійовано"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi đã sao chép bằng chứng"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10067,6 +10631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Якщо надійде переслана подія, покладіть її в теку in цього пристрою."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu có sự kiện được chuyển tiếp đến, đặt vào in của thiết bị này."
           }
         },
         "zh-Hans": {
@@ -10175,6 +10745,12 @@
             "value": "Якщо інший тестувальник зареєстрував ключ підтвердження Android, укажіть підписувача APK з власного довіреного хоста. Під час отримання списку відкликань Google бачить мережеву адресу цього пристрою."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu người thử nghiệm kia đã đăng ký khóa xác nhận Android, hãy cung cấp thông tin bên ký APK từ máy chủ tin cậy của chính bạn. Việc tải danh sách thu hồi chia sẻ địa chỉ mạng của thiết bị này với Google."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10279,6 +10855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Особисто перевірте всі чотири ролі, обсяг і коло. Порівняйте весь код картки на всіх чотирьох екранах. Завершіть тест, якщо щось відрізняється."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi gặp trực tiếp, kiểm tra cả bốn vai trò, phạm vi và vòng. So sánh toàn bộ mã thẻ trên cả bốn màn hình. Kết thúc thử nghiệm nếu có điểm nào khác."
           }
         },
         "zh-Hans": {
@@ -10387,6 +10969,12 @@
             "value": "Особисто перевірте всі чотири ролі, обсяг і коло. Порівняйте весь код знайомства на всіх чотирьох екранах. Завершіть тест, якщо щось відрізняється."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi gặp trực tiếp, kiểm tra cả bốn vai trò, phạm vi và vòng. So sánh toàn bộ mã giới thiệu trên cả bốn màn hình. Kết thúc thử nghiệm nếu có điểm nào khác."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10491,6 +11079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Залишити допуск"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ lượt kết nạp"
           }
         },
         "zh-Hans": {
@@ -10599,6 +11193,12 @@
             "value": "Не закривайте тестові застосунки. Запуск замінить попередній тестовий ключ і маршрути. Підписання може потребувати двох авторизацій."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ các ứng dụng thử nghiệm mở. Khi bắt đầu, khóa và đường truyền thử nghiệm trước đó bị thay thế. Việc ký có thể cần hai lần cho phép."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10703,6 +11303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Замкнути допуск на цьому пристрої"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khóa lượt kết nạp trên thiết bị này"
           }
         },
         "zh-Hans": {
@@ -10811,6 +11417,12 @@
             "value": "Ні"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10915,6 +11527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Доказу довіреного екрана немає."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có bằng chứng màn hình tin cậy."
           }
         },
         "zh-Hans": {
@@ -11023,6 +11641,12 @@
             "value": "Один пристрій просить про тестову перевірку контакту. Інший читає зашифрований запит."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một thiết bị yêu cầu kiểm tra liên hệ thử nghiệm. Thiết bị kia đọc yêu cầu đã mã hóa."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11127,6 +11751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Одна тестова зміна політики. Збирач і учасник голосування належать до однієї тестової ідентичності. Версія 2 прибирає в учасника голосування дозвіл на тестове схвалення для всієї ідентичності."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một thay đổi chính sách thử nghiệm. Bên thu thập và Bên bỏ phiếu thuộc cùng một danh tính thử nghiệm. Phiên bản 2 bỏ quyền chấp thuận thử nghiệm của Bên bỏ phiếu cho toàn bộ danh tính."
           }
         },
         "zh-Hans": {
@@ -11235,6 +11865,12 @@
             "value": "Одна тестова зміна політики. Збирач і учасник голосування належать до однієї тестової ідентичності. Версія 2 прибирає в учасника голосування дозвіл на тестове схвалення лише для стосунку з ретранслятором."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một thay đổi chính sách thử nghiệm. Bên thu thập và Bên bỏ phiếu thuộc cùng một danh tính thử nghiệm. Phiên bản 2 bỏ quyền chấp thuận thử nghiệm của Bên bỏ phiếu chỉ cho quan hệ với Bên chuyển tiếp."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11341,6 +11977,12 @@
             "value": "Один голос не може змінити політику."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một phiếu không thể thay đổi chính sách."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11442,6 +12084,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -11553,6 +12201,12 @@
             "value": "Pact Test"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11657,6 +12311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact приховує свій вміст, коли триває запис, дублювання чи демонстрація екрана."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact ẩn nội dung khi màn hình đang được quay, phản chiếu hoặc chia sẻ."
           }
         },
         "zh-Hans": {
@@ -11765,6 +12425,12 @@
             "value": "Pact відхилив обмін. Розпочніть новий тест з усіма учасниками."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact đã từ chối lượt trao đổi. Bắt đầu thử nghiệm mới với mọi người tham gia."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11869,6 +12535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact відхилив цю операцію. Перш ніж продовжити, перевірте пристрій, роль і вхідний файл."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact đã từ chối thao tác này. Kiểm tra thiết bị, vai trò và tệp đầu vào trước khi tiếp tục."
           }
         },
         "zh-Hans": {
@@ -11977,6 +12649,12 @@
             "value": "Пристрій у парі"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị đã ghép đôi"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12081,6 +12759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Підготовка збереженого пакета…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chuẩn bị gói đã lưu…"
           }
         },
         "zh-Hans": {
@@ -12189,6 +12873,12 @@
             "value": "Покладіть повну подію від збирача в теку in цього пристрою."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt sự kiện hoàn chỉnh của Bên thu thập vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12293,6 +12983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Покладіть зашифрований голос учасника голосування в теку in цього пристрою."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt phiếu đã mã hóa của Bên bỏ phiếu vào in của thiết bị này."
           }
         },
         "zh-Hans": {
@@ -12401,6 +13097,12 @@
             "value": "Покладіть відповідь, експортовану до оновлення, в теку in цього пристрою. Діє початковий кінцевий термін."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt phản hồi đã xuất trước khi cập nhật vào in của thiết bị này. Thời hạn ban đầu vẫn áp dụng."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12505,6 +13207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кворум"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Túc số"
           }
         },
         "zh-Hans": {
@@ -12613,6 +13321,12 @@
             "value": "Прочитано файлів учасників: %lld з 3"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đọc %lld trên 3 tệp của bên kia"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12717,6 +13431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитати наступну картку"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc thẻ tiếp theo"
           }
         },
         "zh-Hans": {
@@ -12825,6 +13545,12 @@
             "value": "Прочитати наступне знайомство"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc bản giới thiệu tiếp theo"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12929,6 +13655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитати зашифроване налаштування учасника"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc phần thiết lập đã mã hóa của bên kia"
           }
         },
         "zh-Hans": {
@@ -13037,6 +13769,12 @@
             "value": "Прочитати відкриту картку учасника"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc thẻ công khai của bên kia"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13141,6 +13879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитайте адресоване знайомство від посередника"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc bản giới thiệu ghi rõ người nhận do bên trung gian gửi"
           }
         },
         "zh-Hans": {
@@ -13249,6 +13993,12 @@
             "value": "Прочитайте пряму відповідь контакту"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc phản hồi trực tiếp của liên hệ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13353,6 +14103,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитайте підписану згоду контакту"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc sự đồng ý đã ký của liên hệ"
           }
         },
         "zh-Hans": {
@@ -13461,6 +14217,12 @@
             "value": "Прочитайте пропозицію нового пристрою для цього контакту"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc đề nghị của thiết bị mới dành cho liên hệ này"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13565,6 +14327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитайте вибраний контакт від посередника"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc liên hệ đã chọn từ bên trung gian"
           }
         },
         "zh-Hans": {
@@ -13673,6 +14441,12 @@
             "value": "Прочитайте підписану відповідь новим маршрутом"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc phản hồi đã ký trên đường truyền mới"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13777,6 +14551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитати отримане знайомство"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc bản giới thiệu của họ"
           }
         },
         "zh-Hans": {
@@ -13885,6 +14665,12 @@
             "value": "Прочитати отриману пропозицію"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc đề nghị của họ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13989,6 +14775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитати отриманий запит"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc yêu cầu của họ"
           }
         },
         "zh-Hans": {
@@ -14097,6 +14889,12 @@
             "value": "Читач"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên đọc"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14201,6 +14999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зчитування коду"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang đọc mã"
           }
         },
         "zh-Hans": {
@@ -14309,6 +15113,12 @@
             "value": "Отримайте докази володіння з нового пристрою"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhận bằng chứng sở hữu khóa của thiết bị mới"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14413,6 +15223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отримайте від посередника підписаний допуск пристрою"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhận bản kết nạp thiết bị đã ký từ bên trung gian"
           }
         },
         "zh-Hans": {
@@ -14521,6 +15337,12 @@
             "value": "Одержувачі можуть зберігати й показувати підписані голоси. Pact не може відкликати копію."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người nhận có thể giữ và cho người khác xem các phiếu đã ký. Pact không thu lại được bản sao."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14625,6 +15447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Видати збережену відповідь на цей вхідний файл ще раз"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cấp lại phản hồi đã lưu cho tệp đầu vào này"
           }
         },
         "zh-Hans": {
@@ -14733,6 +15561,12 @@
             "value": "Стосунок із ретранслятором"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quan hệ với Bên chuyển tiếp"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14837,6 +15671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ретранслятор"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên chuyển tiếp"
           }
         },
         "zh-Hans": {
@@ -14945,6 +15785,12 @@
             "value": "У ретранслятора є спільне коло"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên chuyển tiếp có vòng chung"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -15049,6 +15895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перед наступним передаванням відкрийте сховище допуску ще раз, щоб перевірити збережений крок."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở lại két kết nạp để kiểm tra bước đã lưu trước khi truyền tiếp."
           }
         },
         "zh-Hans": {
@@ -15157,6 +16009,12 @@
             "value": "Надіслати збережену тестову перевірку контакту ще раз"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi lại lượt kiểm tra liên hệ thử nghiệm đã lưu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -15261,6 +16119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Продовжити зі сховища"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục từ két"
           }
         },
         "zh-Hans": {
@@ -15369,6 +16233,12 @@
             "value": "Замінити ключ і підписати пропозицію"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đổi khóa và ký đề xuất"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -15473,6 +16343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обсяг"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phạm vi"
           }
         },
         "zh-Hans": {
@@ -15581,6 +16457,12 @@
             "value": "Другий пристрій"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị thứ hai"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -15685,6 +16567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Надіслати прямий виклик X-Wing"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi thử thách X-Wing trực tiếp"
           }
         },
         "zh-Hans": {
@@ -15793,6 +16681,12 @@
             "value": "Показати поточний код"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện mã hiện tại"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -15897,6 +16791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Підписати відхилення для D2"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký lời từ chối gửi D2"
           }
         },
         "zh-Hans": {
@@ -16005,6 +16905,12 @@
             "value": "Підписати тестову перевірку контакту для Carol"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký lượt kiểm tra liên hệ thử nghiệm cho Carol"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -16109,6 +17015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Підпишіть цей тест Pact за допомогою ML-DSA-87."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký thử nghiệm Pact này bằng ML-DSA-87."
           }
         },
         "zh-Hans": {
@@ -16217,6 +17129,12 @@
             "value": "Підпишіть цей тест Pact за допомогою P-256."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký thử nghiệm Pact này bằng P-256."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -16321,6 +17239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Підпишіть цей тест ключем керування ML-DSA-87."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký thử nghiệm này bằng khóa quản lý ML-DSA-87."
           }
         },
         "zh-Hans": {
@@ -16429,6 +17353,12 @@
             "value": "Підпишіть цей тест ключем керування P-256."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký thử nghiệm này bằng khóa quản lý P-256."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -16533,6 +17463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Підписано підтвердження тестової перевірки контакту"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ký xác nhận lượt kiểm tra liên hệ thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -16641,6 +17577,12 @@
             "value": "Підписано відхилення"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ký lời từ chối"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -16745,6 +17687,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Почати допуск як %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu kết nạp với vai trò %@"
           }
         },
         "zh-Hans": {
@@ -16853,6 +17801,12 @@
             "value": "Почати створення пари"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu ghép đôi"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -16957,6 +17911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Розпочати тест кворуму"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu thử nghiệm túc số"
           }
         },
         "zh-Hans": {
@@ -17065,6 +18025,12 @@
             "value": "Торкніться групи, щоб виділити її під час читання. Це не підтверджує збіг."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm vào một nhóm để làm nổi bật khi đọc. Thao tác này không xác nhận là khớp."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -17169,6 +18135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тест"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -17277,6 +18249,12 @@
             "value": "Тестова перевірка контакту\nВід пристрою в парі «%@»\nПідтвердьте, що ви отримали цей тестовий запит, або відхиліть його. Жоден платіж не дозволяється."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra liên hệ thử nghiệm\nTừ thiết bị đã ghép đôi %@\nXác nhận bạn đã nhận yêu cầu thử nghiệm này, hoặc từ chối. Không có khoản thanh toán nào được cho phép."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -17381,6 +18359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Можливо, зміну збережено. Цей сеанс завершено. Завершіть тест на всіх пристроях і створіть пару ще раз."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thay đổi có thể đã được lưu. Phiên này đã kết thúc. Kết thúc thử nghiệm trên mọi thiết bị và ghép đôi lại."
           }
         },
         "zh-Hans": {
@@ -17489,6 +18473,12 @@
             "value": "Код недоступний. Завершіть цей тест."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có mã. Kết thúc thử nghiệm này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -17593,6 +18583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кінцевий термін минув."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã quá thời hạn."
           }
         },
         "zh-Hans": {
@@ -17701,6 +18697,12 @@
             "value": "Повний код збігається на обох пристроях"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toàn bộ mã khớp trên cả hai thiết bị"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -17805,6 +18807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Операція не вдалася. Розпочніть новий тест."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác không thành công. Bắt đầu thử nghiệm mới."
           }
         },
         "zh-Hans": {
@@ -17913,6 +18921,12 @@
             "value": "Пристрій у парі підтвердив тестову перевірку контакту"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị ghép đôi đã xác nhận lượt kiểm tra liên hệ thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -18017,6 +19031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пристрій у парі відхилив тестову перевірку контакту"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị ghép đôi đã từ chối lượt kiểm tra liên hệ thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -18125,6 +19145,12 @@
             "value": "Той, хто надіслав запит, зможе показати ваше схвалення іншим"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người hỏi có thể cho người khác xem sự chấp thuận của bạn"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -18229,6 +19255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Відповідь надійшла впродовж п’яти хвилин."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phản hồi đến trong vòng năm phút."
           }
         },
         "zh-Hans": {
@@ -18565,6 +19597,12 @@
             }
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu kết thúc sau %lld phút."
+          }
+        },
         "zh-Hans": {
           "variations": {
             "plural": {
@@ -18683,6 +19721,12 @@
             "value": "Запит завершиться через 1 хвилину."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu kết thúc sau 1 phút."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -18787,6 +19831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "До завершення запиту менше 1 хвилини."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu kết thúc sau chưa đầy 1 phút."
           }
         },
         "zh-Hans": {
@@ -18895,6 +19945,12 @@
             "value": "Запит або сеанс уже неактуальний. Розпочніть інший тест."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu hoặc phiên này không còn hiện hành. Bắt đầu một thử nghiệm khác."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -18999,6 +20055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Під час тесту не вдалося отримати свіжі дані про відкликання від Google. Сеанс завершено."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử nghiệm không lấy được dữ liệu thu hồi mới từ Google. Phiên đã kết thúc."
           }
         },
         "zh-Hans": {
@@ -19107,6 +20169,12 @@
             "value": "Під час тесту не вдалося прочитати або записати захищений файл. Перевірте файли та почніть знову."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử nghiệm không đọc hoặc ghi được tệp được bảo vệ. Kiểm tra các tệp và bắt đầu lại."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -19211,6 +20279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Незавершений обмін припиняється. Після цього всім учасникам тесту треба почати знову."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lượt trao đổi chưa xong sẽ kết thúc. Khi đó mọi người trong thử nghiệm phải bắt đầu lại."
           }
         },
         "zh-Hans": {
@@ -19319,6 +20393,12 @@
             "value": "Цей пристрій"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị này"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -19423,6 +20503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Це припиняє локальне відновлення та повторні експорти. Пакети, уже скопійовані на інші пристрої, залишаються там."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác này kết thúc việc khôi phục trên thiết bị và xuất lặp lại. Các gói đã sao chép sang thiết bị khác vẫn còn ở đó."
           }
         },
         "zh-Hans": {
@@ -19531,6 +20617,12 @@
             "value": "Це замінить out. Попередній ключ X-Wing зможе лише приймати щонайбільше 24 години. Перезапуск, непевний годинник або ще одна заміна припиняють цей період. Кінцевий термін запиту не змінюється."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác này thay out. Khóa X-Wing trước chỉ còn nhận được tối đa 24 giờ. Khởi động lại, đồng hồ không chắc chắn hoặc một lần đổi khóa khác sẽ kết thúc thời gian này. Thời hạn của yêu cầu giữ nguyên."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -19635,6 +20727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Цей крок більше недоступний. Продовжте незавершений допуск до його початкового кінцевого терміну або скасуйте його, перш ніж почати знову."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước này không còn khả dụng. Tiếp tục lượt kết nạp đang chờ trước thời hạn ban đầu, hoặc hủy trước khi bắt đầu lại."
           }
         },
         "zh-Hans": {
@@ -19743,6 +20841,12 @@
             "value": "Щоб продовжити після перезапуску, відімкніть цей пристрій у межах того самого запуску впродовж початкових п’яти хвилин."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để tiếp tục sau khi khởi động lại, mở khóa thiết bị này trong cùng lần khởi động, trong năm phút ban đầu."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -19847,6 +20951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Щоб перевірити відповідь без мережі, до заміни ключа збережіть на довіреному хості відповідь, яку експортував інший учасник."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để thử phản hồi ngoại tuyến, trước khi đổi khóa, hãy lưu vào máy chủ tin cậy bản phản hồi mà bên kia đã xuất."
           }
         },
         "zh-Hans": {
@@ -19955,6 +21065,12 @@
             "value": "Передавайте тестові файли через довірений USB-хост. Хост може зберігати копії."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển tệp thử nghiệm qua máy chủ USB tin cậy. Máy chủ có thể giữ bản sao."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -20059,6 +21175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Випробування завершено"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hoàn tất thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -20167,6 +21289,12 @@
             "value": "Ключ контакту оновлено. Pact не може експортувати збережену відповідь ще раз чи відкликати попередню копію."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã cập nhật khóa liên hệ. Pact không thể xuất lại phản hồi đã lưu hay thu lại bản trước đó."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -20271,6 +21399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ключ контакту оновлено. Цей запит закрито. Завершіть цей тест на обох пристроях і створіть пару ще раз."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã cập nhật khóa liên hệ. Yêu cầu này đã đóng. Kết thúc thử nghiệm này trên cả hai thiết bị và ghép đôi lại."
           }
         },
         "zh-Hans": {
@@ -20379,6 +21513,12 @@
             "value": "Використайте чотири пристрої. Дайте кожному окрему роль. Виберіть на всіх чотирьох однакові обсяг і коло."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng bốn thiết bị. Giao cho mỗi thiết bị một vai trò khác nhau. Chọn cùng phạm vi và vòng trên cả bốn."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -20483,6 +21623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірок сховища для цього рішення: %lld. Pact перевіряє команду, готує файл і перевіряє експорт. Ви також авторизуєте обидва ключі підпису."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số lần két kiểm tra cho quyết định này: %lld. Pact kiểm tra lệnh, chuẩn bị tệp và kiểm tra bản xuất. Bạn cũng cho phép cả hai khóa ký."
           }
         },
         "zh-Hans": {
@@ -20591,6 +21737,12 @@
             "value": "Обидва голоси перевірено, версію 2 тут застосовано."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xác minh cả hai phiếu và áp dụng phiên bản 2 tại đây."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -20695,6 +21847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірити й застосувати подію"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh và áp dụng sự kiện"
           }
         },
         "zh-Hans": {
@@ -20803,6 +21961,12 @@
             "value": "Перевірити ще одну копію"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh một bản sao khác"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -20907,6 +22071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірити вхідний пакет"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh gói đến"
           }
         },
         "zh-Hans": {
@@ -21015,6 +22185,12 @@
             "value": "Перевірити доказ і оновити ключ контакту"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh bằng chứng và cập nhật khóa liên hệ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -21119,6 +22295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірити отриману відповідь"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh phản hồi của họ"
           }
         },
         "zh-Hans": {
@@ -21227,6 +22409,12 @@
             "value": "Перевірити голос і застосувати подію"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh phiếu và áp dụng sự kiện"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -21331,6 +22519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Версія 1 → 2 лише для стосунку з ретранслятором. Прибрати дозвіл на тестове схвалення в учасника голосування (%@). Обидва дозволи на керування залишаються. Збирач і учасник голосування мають підписати обидва. Жоден платіж не дозволяється."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản 1 lên 2 chỉ cho quan hệ với Bên chuyển tiếp. Bỏ quyền chấp thuận thử nghiệm của Bên bỏ phiếu (%@). Cả hai quyền quản lý được giữ nguyên. Bên thu thập và Bên bỏ phiếu đều phải ký. Không có khoản thanh toán nào được cho phép."
           }
         },
         "zh-Hans": {
@@ -21439,6 +22633,12 @@
             "value": "Версія 1 → 2 для тестової ідентичності. Прибрати дозвіл на тестове схвалення в учасника голосування (%@). Обидва дозволи на керування залишаються. Збирач і учасник голосування мають підписати обидва. Жоден платіж не дозволяється."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản 1 lên 2 cho danh tính thử nghiệm. Bỏ quyền chấp thuận thử nghiệm của Bên bỏ phiếu (%@). Cả hai quyền quản lý được giữ nguyên. Bên thu thập và Bên bỏ phiếu đều phải ký. Không có khoản thanh toán nào được cho phép."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -21543,6 +22743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проголосувати за вилучення тестового дозволу"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ phiếu gỡ quyền thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -21651,6 +22857,12 @@
             "value": "Учасник голосування"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên bỏ phiếu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -21755,6 +22967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Очікування файлу"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chờ tệp"
           }
         },
         "zh-Hans": {
@@ -21863,6 +23081,12 @@
             "value": "Очікування операції"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chờ thao tác"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -21967,6 +23191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Коли ви схвалюєте запит, цей пристрій підписує вашу відповідь. Той, хто надіслав запит, зберігає підписану відповідь. Її можна показати іншим людям, і вони зможуть перевірити, що її підписав цей пристрій. Pact не може забрати назад підписану відповідь. Pact не визначає, чи має підписана відповідь юридичні наслідки."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi bạn chấp thuận, thiết bị này ký câu trả lời của bạn. Người hỏi giữ câu trả lời đã ký. Họ có thể cho người khác xem, và những người đó có thể kiểm tra rằng thiết bị này đã ký. Pact không thể lấy lại câu trả lời đã ký. Pact không quyết định câu trả lời đã ký có hiệu lực pháp lý hay không."
           }
         },
         "zh-Hans": {
@@ -22075,6 +23305,12 @@
             "value": "Вся тестова ідентичність"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toàn bộ danh tính thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -22179,6 +23415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Так"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có"
           }
         },
         "zh-Hans": {
@@ -22287,6 +23529,12 @@
             "value": "Ви підписали підтвердження для D2."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã ký xác nhận gửi D2."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -22393,6 +23641,12 @@
             "value": "Ви підписали відхилення для D2."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã ký lời từ chối gửi D2."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -22497,6 +23751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "контакт"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "liên hệ"
           }
         },
         "zh-Hans": {

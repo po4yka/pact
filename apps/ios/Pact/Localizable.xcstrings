@@ -100,6 +100,12 @@
             "value" : "Порівняйте кожну пару. Жодні пристрої не прив’язані."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So sánh từng cặp. Không thiết bị nào được liên kết."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -211,6 +217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Позначки лише допомагають не збитися."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dấu chỉ giúp bạn nhớ vị trí đang đọc."
           }
         },
         "zh-Hans" : {
@@ -326,6 +338,12 @@
             "value" : "Відкрити контакти"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở liên hệ"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -437,6 +455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Відкрити запити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở yêu cầu"
           }
         },
         "zh-Hans" : {
@@ -552,6 +576,12 @@
             "value" : "Спробувати ще раз"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử lại"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -663,6 +693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цей пристрій не підтримує сканування кодів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết bị này không hỗ trợ quét mã."
           }
         },
         "zh-Hans" : {
@@ -778,6 +814,12 @@
             "value" : "Сканер кодів недоступний"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không dùng được trình quét mã"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -889,6 +931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Налаштуйте блокування екрана, а потім відкрийте надісланий елемент ще раз."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt khóa màn hình, rồi mở lại mục đã chia sẻ."
           }
         },
         "zh-Hans" : {
@@ -1004,6 +1052,12 @@
             "value" : "Pact не вдалося відкрити цей елемент. Якщо триває запис екрана, зупиніть його, а потім відкрийте елемент ще раз."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không mở được mục này. Nếu đang quay màn hình, hãy dừng lại, rồi mở mục này lần nữa."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1115,6 +1169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Відкрити ще раз"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở lại"
           }
         },
         "zh-Hans" : {
@@ -1230,6 +1290,12 @@
             "value" : "Закрити"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đóng"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1341,6 +1407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Це налаштування діє до перезапуску Pact."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt này áp dụng cho đến khi bạn khởi động lại Pact."
           }
         },
         "zh-Hans" : {
@@ -1456,6 +1528,12 @@
             "value" : "Налаштування"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1567,6 +1645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Завершити вправи"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết thúc luyện tập"
           }
         },
         "zh-Hans" : {
@@ -1682,6 +1766,12 @@
             "value" : "Порівняти зразкові коди"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So sánh mã mẫu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1793,6 +1883,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Прочитати зразкову відповідь"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc một phản hồi mẫu"
           }
         },
         "zh-Hans" : {
@@ -1908,6 +2004,12 @@
             "value" : "Вібровідгук"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rung phản hồi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2019,6 +2121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Системні параметри Pact"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt hệ thống cho Pact"
           }
         },
         "zh-Hans" : {
@@ -2134,6 +2242,12 @@
             "value" : "Про Pact"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới thiệu về Pact"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2245,6 +2359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пробний режим. Відкрийте «Контакти», щоб створити пару або продовжити тестовий обмін."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chế độ dùng thử. Mở Liên hệ để ghép đôi hoặc tiếp tục một lượt trao đổi thử nghiệm."
           }
         },
         "zh-Hans" : {
@@ -2360,6 +2480,12 @@
             "value" : "Локальний режим. Спробуйте зразкову відповідь. Чернетки можна переглядати, але не надсилати."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chế độ cục bộ. Hãy thử một phản hồi mẫu. Bạn có thể xem trước bản nháp nhưng không gửi được."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2471,6 +2597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Готово"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xong"
           }
         },
         "zh-Hans" : {
@@ -2586,6 +2718,12 @@
             "value" : "Підготувати запит"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuẩn bị yêu cầu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2697,6 +2835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Відкрийте «Запити» в Pact, щоб вибрати контакт."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở Yêu cầu trong Pact để chọn liên hệ."
           }
         },
         "zh-Hans" : {
@@ -2812,6 +2956,12 @@
             "value" : "Запізніла відповідь не може підтвердити цей запит. За потреби розпочніть нову перевірку."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phản hồi đến muộn không thể xác nhận yêu cầu này. Nếu cần, hãy bắt đầu lượt kiểm tra mới."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2923,6 +3073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Підпис не відповідає очікуваному ключу."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một chữ ký không khớp với khóa dự kiến."
           }
         },
         "zh-Hans" : {
@@ -3038,6 +3194,12 @@
             "value" : "Про застосунок"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới thiệu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3149,6 +3311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Усі рядки збігаються"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi hàng đều khớp"
           }
         },
         "zh-Hans" : {
@@ -3264,6 +3432,12 @@
             "value" : "Усі рядки збігаються. Справжня перевірка також вимагає, щоб ви підтвердили, хто поруч із вами."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi hàng đều khớp. Khi kiểm tra thật, bạn còn phải xác nhận người đang ở cùng bạn là ai."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3375,6 +3549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перегляньте пояснення"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem giải thích"
           }
         },
         "zh-Hans" : {
@@ -3490,6 +3670,12 @@
             "value" : "Перш ніж спробувати знову, перевірте збережений стан. Переривання не доводить, що надсилання не вдалося."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra trạng thái đã lưu trước khi thử lại. Việc bị gián đoạn không chứng minh rằng gửi không thành công."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3601,6 +3787,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Порівняйте кожну пару. Позначки лише допомагають не збитися."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So sánh từng cặp. Dấu chỉ giúp bạn nhớ vị trí đang đọc."
           }
         },
         "zh-Hans" : {
@@ -3716,6 +3908,12 @@
             "value" : "Порівняти два коди"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So sánh hai mã"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3827,6 +4025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Контакти"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liên hệ"
           }
         },
         "zh-Hans" : {
@@ -3942,6 +4146,12 @@
             "value" : "Правильно"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đúng"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4053,6 +4263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Правильна відповідь: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đáp án đúng: %@"
           }
         },
         "zh-Hans" : {
@@ -4168,6 +4384,12 @@
             "value" : "Кінцевий термін минув"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã quá thời hạn"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4279,6 +4501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приклад %lld з %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ví dụ %lld trên %lld"
           }
         },
         "zh-Hans" : {
@@ -4394,6 +4622,12 @@
             "value" : "Замкнути сховище"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khóa két"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4505,6 +4739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Замикає сховище Pact."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khóa két của Pact."
           }
         },
         "zh-Hans" : {
@@ -4620,6 +4860,12 @@
             "value" : "Нові коди"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã mới"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4731,6 +4977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Наступний приклад"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ví dụ tiếp theo"
           }
         },
         "zh-Hans" : {
@@ -4846,6 +5098,12 @@
             "value" : "Відкрити Pact"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở Pact"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4957,6 +5215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Відкриває Pact."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở Pact."
           }
         },
         "zh-Hans" : {
@@ -5072,6 +5336,12 @@
             "value" : "Результат невідомий"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không rõ kết quả"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5183,6 +5453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вправи"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luyện tập"
           }
         },
         "zh-Hans" : {
@@ -5298,6 +5574,12 @@
             "value" : "Лише вправа. Вона не надсилає жодних запитів."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ để luyện tập. Bài tập này không gửi yêu cầu nào."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5409,6 +5691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Прочитати відповідь"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc một phản hồi"
           }
         },
         "zh-Hans" : {
@@ -5524,6 +5812,12 @@
             "value" : "Відповідь не вдалося перевірити"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không xác minh được phản hồi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5635,6 +5929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Запит схвалено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yêu cầu đã được chấp thuận"
           }
         },
         "zh-Hans" : {
@@ -5750,6 +6050,12 @@
             "value" : "Запит відхилено"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yêu cầu đã bị từ chối"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5861,6 +6167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Запити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yêu cầu"
           }
         },
         "zh-Hans" : {
@@ -5976,6 +6288,12 @@
             "value" : "Рядок %lld"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hàng %lld"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6087,6 +6405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Почати знову"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bắt đầu lại"
           }
         },
         "zh-Hans" : {
@@ -6202,6 +6526,12 @@
             "value" : "Застосунок закрився, перш ніж зміг перевірити результат надсилання відповіді."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng dụng đã đóng trước khi xác minh được kết quả gửi phản hồi."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6313,6 +6643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коди відрізняються в рядку %lld. Припиніть порівняння."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã khác nhau ở hàng %lld. Dừng so sánh."
           }
         },
         "zh-Hans" : {
@@ -6428,6 +6764,12 @@
             "value" : "Кінцевий термін минув до надходження відповіді."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã quá thời hạn trước khi phản hồi đến."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6539,6 +6881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пристрій схвалив цей запит. Це не доводить, що платіж відбувся."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết bị đã chấp thuận yêu cầu này. Điều này không chứng minh rằng đã có thanh toán."
           }
         },
         "zh-Hans" : {
@@ -6654,6 +7002,12 @@
             "value" : "Пристрій підписав відмову. Обидва підписи дійсні."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết bị đã ký lời từ chối. Cả hai chữ ký đều hợp lệ."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6765,6 +7119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пристрій підписав схвалення. Обидва підписи й кінцевий термін пройшли перевірку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết bị đã ký sự chấp thuận. Cả hai chữ ký và việc kiểm tra thời hạn đều đạt."
           }
         },
         "zh-Hans" : {
@@ -6880,6 +7240,12 @@
             "value" : "Підписи показують, які ключі пристрою підписали відповідь. Пристрій відхилив запит."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chữ ký cho biết khóa thiết bị nào đã ký phản hồi. Thiết bị đã từ chối yêu cầu."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6991,6 +7357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сховище замкнено."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Két đang khóa."
           }
         },
         "zh-Hans" : {
@@ -7106,6 +7478,12 @@
             "value" : "Відімкніть захищені дані Pact на цьому пристрої."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở khóa dữ liệu Pact được bảo vệ trên thiết bị này."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7217,6 +7595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сховище"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Két"
           }
         },
         "zh-Hans" : {
@@ -7332,6 +7716,12 @@
             "value" : "Який висновок можна зробити?"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn có thể kết luận gì?"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7443,6 +7833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Під час особистої зустрічі кожен телефон показує один стовпець. Порівняйте рядки з однаковими номерами. Зупиніться, якщо відрізняється хоча б один символ."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi gặp trực tiếp, mỗi điện thoại hiện một cột. So sánh các hàng cùng số. Dừng lại nếu có ký tự nào khác."
           }
         },
         "zh-Hans" : {
@@ -7558,6 +7954,12 @@
             "value" : "На цю відповідь не можна покладатися. Перевірте ключі разом під час особистої зустрічі."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn không thể dựa vào phản hồi này. Hãy gặp trực tiếp để cùng kiểm tra khóa."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7669,6 +8071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ваша відповідь: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câu trả lời của bạn: %@"
           }
         },
         "zh-Hans" : {
@@ -7784,6 +8192,12 @@
             "value" : "Новий запит Pact"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yêu cầu Pact mới"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7895,6 +8309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Діагностика"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chẩn đoán"
           }
         },
         "zh-Hans" : {
@@ -8010,6 +8430,12 @@
             "value" : "Позначено рядків: %lld з %lld"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số hàng đã đánh dấu: %lld trên %lld"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8121,6 +8547,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коди різні"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai mã khác nhau"
           }
         },
         "zh-Hans" : {
@@ -8236,6 +8668,12 @@
             "value" : "Який рядок відрізняється?"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hàng nào khác?"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8347,6 +8785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приклади"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ví dụ"
           }
         },
         "zh-Hans" : {
@@ -8462,6 +8906,12 @@
             "value" : "Коди"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8573,6 +9023,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Зразкова відповідь"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phản hồi mẫu"
           }
         },
         "zh-Hans" : {
@@ -8688,6 +9144,12 @@
             "value" : "Лише вправа. Жодні пристрої не прив’язані."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ để luyện tập. Không thiết bị nào được liên kết."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8799,6 +9261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Зразкові коди"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã mẫu"
           }
         },
         "zh-Hans" : {
