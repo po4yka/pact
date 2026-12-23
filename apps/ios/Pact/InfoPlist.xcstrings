@@ -63,6 +63,12 @@
             "state" : "translated",
             "value" : "Pact eşleştirme, yakın mesafe aktarımı, istekler, yanıtlar ve acil durum kopyaları için QR kodlarını tarar."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 扫描二维码，用于配对、近距离传输、请求、回复和紧急副本。"
+          }
         }
       }
     },
@@ -128,6 +134,12 @@
             "state" : "translated",
             "value" : "Pact bu cihazdaki verisini açmak için Face ID’yi veya parolanızı kullanır."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 使用面容 ID 或你的密码在这台设备上打开其数据。"
+          }
         }
       }
     },
@@ -192,6 +204,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact, iki uygulama da açıkken yakındaki telefonlar arasında dosya aktarmak için Bluetooth kullanır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当两个应用都打开时，Pact 使用蓝牙在附近的手机之间传输文件。"
           }
         }
       }

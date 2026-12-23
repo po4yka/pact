@@ -63,6 +63,12 @@
             "state" : "translated",
             "value" : "%1$@, Burada kullanılmıyor, %2$@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，此处未使用，%@"
+          }
         }
       }
     },
@@ -127,6 +133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, Burada kullanılıyor, %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，此处使用，%@"
           }
         }
       }
@@ -193,6 +205,12 @@
             "state" : "translated",
             "value" : "Bir kanıt geçerli değil. Pact işlemi kabul etmedi."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "某项证明无效。Pact 未接受此操作。"
+          }
         }
       }
     },
@@ -257,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact hakkında"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于 Pact"
           }
         }
       }
@@ -323,6 +347,12 @@
             "state" : "translated",
             "value" : "Yarıları geri birleştir"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把两半合回去"
+          }
         }
       }
     },
@@ -387,6 +417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aday"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "候选"
           }
         }
       }
@@ -453,6 +489,12 @@
             "state" : "translated",
             "value" : "Kriptografik profiller"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密码学配置"
+          }
         }
       }
     },
@@ -517,6 +559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dijital imzalar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数字签名"
           }
         }
       }
@@ -583,6 +631,12 @@
             "state" : "translated",
             "value" : "Kapsüllerin şifrelenmesi"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消息封装加密"
+          }
         }
       }
     },
@@ -647,6 +701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarılar ayrı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "两半已分开"
           }
         }
       }
@@ -713,6 +773,12 @@
             "state" : "translated",
             "value" : "Yarılar hizalı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "两半已对齐"
+          }
         }
       }
     },
@@ -777,6 +843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uygulanmış aday"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已实现的候选方案"
           }
         }
       }
@@ -843,6 +915,12 @@
             "state" : "translated",
             "value" : "Yükleniyor"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在载入"
+          }
         }
       }
     },
@@ -907,6 +985,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarıları ayır"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把两半分开"
           }
         }
       }
@@ -973,6 +1057,12 @@
             "state" : "translated",
             "value" : "Yarıları ayırır ve geri birleştirir."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把两半分开再合回。"
+          }
         }
       }
     },
@@ -1037,6 +1127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu sürümde kullanılmıyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本未使用"
           }
         }
       }
@@ -1103,6 +1199,12 @@
             "state" : "translated",
             "value" : "Pact bu veriyi gösteremiyor"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 无法显示此数据"
+          }
         }
       }
     },
@@ -1167,6 +1269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact sonucu teyit edemedi. Güncel durumu görmek için veriyi yeniden açın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 无法确认结果。重新打开数据以查看当前状态。"
           }
         }
       }
@@ -1233,6 +1341,12 @@
             "state" : "translated",
             "value" : "Pact verisini okuyamadı veya yazamadı."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 无法读取或写入其数据。"
+          }
         }
       }
     },
@@ -1297,6 +1411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact’te bir iç hata oluştu. İşlemin bir sonucu yok."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 发生内部错误。该操作没有结果。"
           }
         }
       }
@@ -1363,6 +1483,12 @@
             "state" : "translated",
             "value" : "Pact kilitli."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 已锁定。"
+          }
         }
       }
     },
@@ -1427,6 +1553,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact, yerel kasa verisini şifrelemek için bu adayı kullanır. Biçimi inceleniyor."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 使用此候选方案加密本地保险库数据。其格式正在审查中。"
           }
         }
       }
@@ -1493,6 +1625,12 @@
             "state" : "translated",
             "value" : "Profil"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配置"
+          }
         }
       }
     },
@@ -1557,6 +1695,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir profil seçin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择一个配置"
           }
         }
       }
@@ -1623,6 +1767,12 @@
             "state" : "translated",
             "value" : "Profili gösterir"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示该配置"
+          }
         }
       }
     },
@@ -1687,6 +1837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İkiye bölünmüş Pact mührü"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分开的 Pact 印章"
           }
         }
       }
@@ -1753,6 +1909,12 @@
             "state" : "translated",
             "value" : "Durum"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "状态"
+          }
         }
       }
     },
@@ -1817,6 +1979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mühre dokunun veya mührü yana sürükleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按印章或向侧面拖动。"
           }
         }
       }
@@ -1883,6 +2051,12 @@
             "state" : "translated",
             "value" : "Yarıları geri birleştirmek için dokunun."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按以把两半合回。"
+          }
         }
       }
     },
@@ -1947,6 +2121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarıları ayırmak için dokunun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按以把两半分开。"
           }
         }
       }
@@ -2013,6 +2193,12 @@
             "state" : "translated",
             "value" : "Teknik ayrıntılar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "技术详情"
+          }
         }
       }
     },
@@ -2077,6 +2263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kesik ve mühür, bir anlaşmanın iki yarısının nasıl birbirine oturduğunu gösterir. Pact’te siz ve eşleştiğiniz kişi kodları karşılaştırırsınız."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切口和印章表示协议的两半如何拼合。在 Pact 中，你和联系人比对代码。"
           }
         }
       }
@@ -2143,6 +2335,12 @@
             "state" : "translated",
             "value" : "Verinin biçimi hatalı. Pact veriyi kabul etmedi."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数据格式不正确。Pact 未接受该数据。"
+          }
         }
       }
     },
@@ -2207,6 +2405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Veri güncel değil. Pact işlemi kabul etmedi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数据并非最新。Pact 未接受此操作。"
           }
         }
       }
@@ -2273,6 +2477,12 @@
             "state" : "translated",
             "value" : "İşlem iptal edildi."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "操作已取消。"
+          }
         }
       }
     },
@@ -2337,6 +2547,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu profil biçimleri inceleniyor."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些配置格式正在审查中。"
           }
         }
       }
@@ -2403,6 +2619,12 @@
             "state" : "translated",
             "value" : "Bu cihaz veya Pact’in bu sürümü gerekli özelliğe sahip değil."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这台设备或此版本的 Pact 不具备所需功能。"
+          }
         }
       }
     },
@@ -2467,6 +2689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu profil inceleniyor. Pact’in bu sürümü onu kullanmıyor."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此配置正在审查中。此版本的 Pact 不使用它。"
           }
         }
       }
@@ -2533,6 +2761,12 @@
             "state" : "translated",
             "value" : "Pact’in bu sürümü bu profili tanımıyor."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本的 Pact 无法识别此配置。"
+          }
         }
       }
     },
@@ -2597,6 +2831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeniden dene"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
           }
         }
       }
@@ -2663,6 +2903,12 @@
             "state" : "translated",
             "value" : "Bilinmeyen profil"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知配置"
+          }
         }
       }
     },
@@ -2727,6 +2973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu sürümde kullanılıyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本已使用"
           }
         }
       }
@@ -2793,6 +3045,12 @@
             "state" : "translated",
             "value" : "Kasa şifrelemesi"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保险库加密"
+          }
         }
       }
     },
@@ -2858,6 +3116,12 @@
             "state" : "translated",
             "value" : "Rust çekirdeğinin sürümü"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust 核心版本"
+          }
         }
       }
     },
@@ -2922,6 +3186,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rust çekirdeğinin sürümü: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust 核心版本：%@"
           }
         }
       }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">新请求</string>
+    <string name="camera_unavailable">Pact 目前无法用摄像头读取代码。关闭此界面后重试；如果此界面提供文件方式，也可使用文件。</string>
+    <string name="welcome_practice_text">在此测试版本中，你可以设置保险库、与联系人配对并发送请求。练习使用示例数据，绝不会配对手机或发送请求。</string>
+</resources>

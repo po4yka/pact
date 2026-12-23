@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">练习</string>
+    <string name="request_lesson">阅读回复</string>
+    <string name="request_notice">仅供练习。本练习不发送任何请求。</string>
+    <string name="request_question">你能得出什么结论？</string>
+    <string name="contact_lesson">比对两个代码</string>
+    <string name="contact_notice">示例代码。不会配对任何设备。</string>
+    <string name="contact_instruction">比对每一组。标记只用于帮助你记住位置。</string>
+    <string name="contact_same">所有行一致</string>
+    <string name="contact_explain">当面进行时，每部手机显示一列。比对编号相同的行。只要有任何字符不同就停止。</string>
+    <string name="contact_equal">所有行一致。真实核查还要求你确认与你在一起的是谁。</string>
+    <string name="contact_difference">第 %1$s 行的代码不同。请停止比对。</string>
+    <string name="contact_row">第 %1$s 行</string>
+    <string name="contact_retry">新代码</string>
+    <string name="lesson_correct">正确</string>
+    <string name="lesson_review">查看解释</string>
+    <string name="lesson_next">下一个示例</string>
+    <string name="lesson_reset">重新开始</string>
+    <string name="lesson_count">示例 %1$s/%2$s</string>
+    <string name="request_decline">该设备签名表示拒绝。两个签名均有效。</string>
+    <string name="request_decline_why">签名显示哪些设备密钥对回复签了名。该设备拒绝了请求。</string>
+    <string name="request_expired">回复送达前已超过截止时间。</string>
+    <string name="request_expired_why">迟到的回复无法确认此请求。如有需要，发起新的核查。</string>
+    <string name="request_invalid">某个签名与预期密钥不匹配。</string>
+    <string name="request_invalid_why">不能依赖此回复。请当面一起检查密钥。</string>
+    <string name="request_unknown">应用在能够验证回复发送结果之前已关闭。</string>
+    <string name="request_unknown_why">重试前先检查已保存的状态。中断并不能证明发送失败。</string>
+    <string name="request_approve">该设备签名表示批准。两个签名和截止时间检查均通过。</string>
+    <string name="request_approve_why">该设备批准了此请求。这不能证明付款已经发生。</string>
+    <string name="approved">请求已批准</string>
+    <string name="declined">请求已拒绝</string>
+    <string name="invalid">无法验证回复</string>
+    <string name="expired">已超过截止时间</string>
+    <string name="unknown">结果未知</string>
+    <string name="requests_title">示例回复</string>
+    <string name="contacts_title">示例代码</string>
+    <string name="lesson_your_answer">你的答案：%1$s</string>
+    <string name="lesson_correct_answer">正确答案：%1$s</string>
+    <string name="contact_marked">已标记行数：%1$s/%2$s</string>
+    <string name="contact_different">代码不同</string>
+    <string name="contact_which">哪一行不同？</string>
+    <string name="contact_back">返回代码</string>
+</resources>

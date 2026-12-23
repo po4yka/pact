@@ -63,6 +63,12 @@
             "state" : "translated",
             "value" : "${applicationName} ile istek hazırla"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 ${applicationName} 中准备请求"
+          }
         }
       }
     },
@@ -127,6 +133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName} uygulamasını kilitle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁定 ${applicationName}"
           }
         }
       }
@@ -193,6 +205,12 @@
             "state" : "translated",
             "value" : "${applicationName} uygulamasında kasayı kilitle"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁定 ${applicationName} 中的保险库"
+          }
         }
       }
     },
@@ -257,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName} uygulamasını aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 ${applicationName}"
           }
         }
       }

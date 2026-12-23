@@ -62,6 +62,12 @@
             "state": "translated",
             "value": "Pact Test"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
         }
       }
     },
@@ -125,6 +131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test, bu cihazda bir test mesajını imzalamak için Face ID’nizi veya parolanızı kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test 使用面容 ID 或你的密码在这台设备上对测试消息签名。"
           }
         }
       }

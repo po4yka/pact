@@ -64,6 +64,12 @@
             "state" : "translated",
             "value" : "Değişiklik önerildi"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已提出更改"
+          }
         }
       }
     },
@@ -128,6 +134,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Okunan kod parçaları: %1$lld/%2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已读取码段：%lld/%lld"
           }
         }
       }
@@ -195,6 +207,12 @@
             "state" : "translated",
             "value" : "Anahtar verisi güncel olmayabilir"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密钥数据可能已过时"
+          }
         }
       }
     },
@@ -260,6 +278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeni anahtarlar doğrulama bekliyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新密钥等待验证"
           }
         }
       }
@@ -327,6 +351,12 @@
             "state" : "translated",
             "value" : "Doğrulanmadı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未验证"
+          }
         }
       }
     },
@@ -391,6 +421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ekran kaydedilirken, yansıtılırken veya paylaşılırken Pact içeriğini gizler."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕被录制、镜像或共享时，Pact 会隐藏其内容。"
           }
         }
       }
@@ -458,6 +494,12 @@
             "state" : "translated",
             "value" : "Bu cihazda duraklatıldı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此设备上已暂停"
+          }
         }
       }
     },
@@ -522,6 +564,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kod okunuyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取代码"
           }
         }
       }
@@ -589,6 +637,12 @@
             "state" : "translated",
             "value" : "Güven geri alındı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已撤销"
+          }
         }
       }
     },
@@ -654,6 +708,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yüz yüze doğrulandı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已当面验证"
           }
         }
       }
