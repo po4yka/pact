@@ -10,6 +10,12 @@
             "value" : "%@, Not used here, %@"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Non usato qui, %@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31,6 +37,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, Used here, %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Usato qui, %@"
           }
         },
         "ja" : {
@@ -56,6 +68,12 @@
             "value" : "A proof is not valid. Pact rejected the operation."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una prova non è valida. Pact ha respinto l’operazione."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -77,6 +95,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "About Pact"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informazioni su Pact"
           }
         },
         "ja" : {
@@ -102,6 +126,12 @@
             "value" : "Bring the halves back"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riunisci le metà"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidate"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Candidato"
           }
         },
         "ja" : {
@@ -148,6 +184,12 @@
             "value" : "Cryptographic profiles"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profili crittografici"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -169,6 +211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digital signatures"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firme digitali"
           }
         },
         "ja" : {
@@ -194,6 +242,12 @@
             "value" : "Encryption of capsules"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cifratura delle capsule"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -215,6 +269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Halves apart"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metà separate"
           }
         },
         "ja" : {
@@ -240,6 +300,12 @@
             "value" : "Halves aligned"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metà allineate"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -261,6 +327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Implemented candidate"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Candidato implementato"
           }
         },
         "ja" : {
@@ -286,6 +358,12 @@
             "value" : "Loading"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -307,6 +385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move the halves apart"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separa le metà"
           }
         },
         "ja" : {
@@ -332,6 +416,12 @@
             "value" : "Moves the halves apart and back."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separa le metà e le riunisce."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -353,6 +443,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not used in this version"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non usato in questa versione"
           }
         },
         "ja" : {
@@ -378,6 +474,12 @@
             "value" : "Pact cannot show this data"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non può mostrare questi dati"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -399,6 +501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact could not confirm the result. Open the data again to see the current state."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non è riuscito a confermare il risultato. Apri di nuovo i dati per vedere lo stato attuale."
           }
         },
         "ja" : {
@@ -424,6 +532,12 @@
             "value" : "Pact could not read or write its data."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non è riuscito a leggere o scrivere i suoi dati."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -445,6 +559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact had an internal error. The operation has no result."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ha avuto un errore interno. L’operazione non ha un risultato."
           }
         },
         "ja" : {
@@ -470,6 +590,12 @@
             "value" : "Pact is locked."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact è bloccato."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -491,6 +617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact uses this candidate to encrypt local vault data. Its format is under review."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact usa questo candidato per cifrare i dati locali della cassaforte. Il suo formato è in fase di revisione."
           }
         },
         "ja" : {
@@ -516,6 +648,12 @@
             "value" : "Profile"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilo"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -537,6 +675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select a profile"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona un profilo"
           }
         },
         "ja" : {
@@ -562,6 +706,12 @@
             "value" : "Shows the profile"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra il profilo"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -583,6 +733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Split Pact seal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigillo Pact diviso"
           }
         },
         "ja" : {
@@ -608,6 +764,12 @@
             "value" : "Status"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -629,6 +791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap the seal or drag it sideways."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca il sigillo o trascinalo di lato."
           }
         },
         "ja" : {
@@ -654,6 +822,12 @@
             "value" : "Tap to bring the halves back."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca per riunire le metà."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -675,6 +849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap to move the halves apart."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca per separare le metà."
           }
         },
         "ja" : {
@@ -700,6 +880,12 @@
             "value" : "Technical details"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dettagli tecnici"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -721,6 +907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The cut and the seal show how the two halves of an agreement fit together. In Pact, you and your contact compare codes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il taglio e il sigillo mostrano come si uniscono le due metà di un accordo. In Pact, tu e il tuo contatto confrontate dei codici."
           }
         },
         "ja" : {
@@ -746,6 +938,12 @@
             "value" : "The data has an incorrect format. Pact rejected it."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il formato dei dati non è corretto. Pact li ha respinti."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -767,6 +965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The data is not current. Pact rejected the operation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati non sono attuali. Pact ha respinto l’operazione."
           }
         },
         "ja" : {
@@ -792,6 +996,12 @@
             "value" : "The operation was canceled."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’operazione è stata annullata."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -813,6 +1023,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "These profile formats are under review."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I formati di questi profili sono in fase di revisione."
           }
         },
         "ja" : {
@@ -838,6 +1054,12 @@
             "value" : "This device or this version of Pact does not have the necessary capability."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo dispositivo o questa versione di Pact non ha la funzionalità necessaria."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -859,6 +1081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This profile is under review. This version of Pact does not use it."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo profilo è in fase di revisione. Questa versione di Pact non lo usa."
           }
         },
         "ja" : {
@@ -884,6 +1112,12 @@
             "value" : "This version of Pact does not know this profile."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa versione di Pact non conosce questo profilo."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -905,6 +1139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try again"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
           }
         },
         "ja" : {
@@ -930,6 +1170,12 @@
             "value" : "Unknown profile"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilo sconosciuto"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -951,6 +1197,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Used in this version"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usato in questa versione"
           }
         },
         "ja" : {
@@ -976,6 +1228,12 @@
             "value" : "Vault encryption"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cifratura della cassaforte"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -999,6 +1257,12 @@
             "value" : "Version of the Rust core"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione del core Rust"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1020,6 +1284,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version of the Rust core, %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione del core Rust, %@"
           }
         },
         "ja" : {

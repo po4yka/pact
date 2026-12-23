@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Informazioni su Pact</string>
+    <string name="about_core_version_label">Versione del core Rust</string>
+    <string name="about_profiles_title">Profili crittografici</string>
+    <string name="about_profiles_note">I formati di questi profili sono in fase di revisione.</string>
+    <string name="about_loading">Caricamento</string>
+    <string name="about_retry">Riprova</string>
+
+    <string name="about_technical">Dettagli tecnici</string>
+    <string name="profile_used">Usato in questa versione</string>
+    <string name="profile_unused">Non usato in questa versione</string>
+    <string name="profile_select">Seleziona un profilo</string>
+    <string name="profile_back">Torna ai profili</string>
+    <string name="profile_title">Profilo</string>
+    <string name="profile_status_label">Stato</string>
+    <string name="profile_unknown">Questa versione di Pact non conosce questo profilo.</string>
+
+    <string name="profile_purpose_signature">Firme digitali</string>
+    <string name="profile_purpose_capsule_encryption">Cifratura delle capsule</string>
+    <string name="profile_purpose_local_storage_encryption">Cifratura della cassaforte</string>
+
+    <string name="profile_status_implemented_candidate">Candidato implementato</string>
+    <string name="profile_status_implemented_candidate_description">Pact usa questo candidato per cifrare i dati locali della cassaforte. Il suo formato è in fase di revisione.</string>
+    <string name="profile_status_candidate">Candidato</string>
+    <string name="profile_status_candidate_description">Questo profilo è in fase di revisione. Questa versione di Pact non lo usa.</string>
+
+    <string name="error_unsupported_capability">Questo dispositivo o questa versione di Pact non ha la funzionalità necessaria.</string>
+    <string name="error_locked">Pact è bloccato.</string>
+    <string name="error_cancelled">L’operazione è stata annullata.</string>
+    <string name="error_invalid_evidence">Una prova non è valida. Pact ha respinto l’operazione.</string>
+    <string name="error_stale_state">I dati non sono attuali. Pact ha respinto l’operazione.</string>
+    <string name="error_storage_failure">Pact non è riuscito a leggere o scrivere i suoi dati.</string>
+    <string name="error_malformed_input">Il formato dei dati non è corretto. Pact li ha respinti.</string>
+    <string name="error_internal_failure">Pact ha avuto un errore interno. L’operazione non ha un risultato.</string>
+    <string name="error_outcome_unknown">Pact non è riuscito a confermare il risultato. Apri di nuovo i dati per vedere lo stato attuale.</string>
+    <string name="about_token_label">Sigillo Pact diviso</string>
+    <string name="about_token_open">Separa le metà</string>
+    <string name="about_token_close">Unisci le metà</string>
+    <string name="about_token_apart">Separate</string>
+    <string name="about_token_aligned">Allineate</string>
+    <string name="about_token_story">Il taglio e il sigillo mostrano come si uniscono le due metà di un accordo. In Pact, tu e il tuo contatto confrontate dei codici.</string>
+    <string name="about_token_hint">Tocca il sigillo o trascinalo di lato.</string>
+    <string name="about_token_tap">Tocca il sigillo per separare o allineare le metà.</string>
+    <string name="diagnostics">Diagnostica</string>
+    <string name="diagnostics_policy">Lo scambio è disattivato nella versione di rilascio. I profili di protocollo devono ancora essere approvati.</string>
+    <string name="diagnostics_format">Sblocca la cassaforte e apri Registro locale per vedere il formato attuale. Per usare il registro, aggiorna una cassaforte con un formato precedente.</string>
+    <string name="diagnostics_report">Report della build</string>
+    <string name="diagnostics_privacy">Viene condiviso solo questo report. I controlli del dispositivo restano su questo telefono.</string>
+    <string name="diagnostics_share">Condividi il report della build</string>
+    <string name="diagnostics_close">Chiudi</string>
+    <string name="diagnostics_unavailable">Pact non è riuscito a leggere la versione del core.</string>
+    <string name="diagnostics_share_failed">Pact non è riuscito ad aprire il menu di condivisione.</string>
+</resources>
