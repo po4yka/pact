@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Yêu cầu mới</string>
+    <string name="camera_unavailable">Hiện Pact không đọc được mã bằng camera. Hãy đóng màn hình này rồi thử lại, hoặc dùng tệp nếu màn hình này có lựa chọn đó.</string>
+    <string name="welcome_practice_text">Trong bản thử nghiệm này, bạn có thể thiết lập két, ghép đôi với một liên hệ và gửi yêu cầu. Các bài tập dùng dữ liệu mẫu. Chúng không bao giờ liên kết điện thoại hay gửi yêu cầu.</string>
+</resources>

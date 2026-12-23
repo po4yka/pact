@@ -65,6 +65,12 @@
             "value" : "Değişiklik önerildi"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có đề xuất thay đổi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -140,6 +146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Okunan kod parçaları: %1$lld/%2$lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số phần mã đã đọc: %lld trên %lld"
           }
         },
         "zh-Hans" : {
@@ -220,6 +232,12 @@
             "value" : "Anahtar verisi güncel olmayabilir"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu khóa có thể đã cũ"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -296,6 +314,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeni anahtarlar doğrulama bekliyor"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khóa mới đang chờ xác minh"
           }
         },
         "zh-Hans" : {
@@ -376,6 +400,12 @@
             "value" : "Doğrulanmadı"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa xác minh"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -451,6 +481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ekran kaydedilirken, yansıtılırken veya paylaşılırken Pact içeriğini gizler."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ẩn nội dung khi màn hình đang được quay, phản chiếu hoặc chia sẻ."
           }
         },
         "zh-Hans" : {
@@ -531,6 +567,12 @@
             "value" : "Bu cihazda duraklatıldı"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạm dừng trên thiết bị này"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -606,6 +648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kod okunuyor"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang đọc mã"
           }
         },
         "zh-Hans" : {
@@ -686,6 +734,12 @@
             "value" : "Güven geri alındı"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã thu hồi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -762,6 +816,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yüz yüze doğrulandı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã xác minh trực tiếp"
           }
         },
         "zh-Hans" : {

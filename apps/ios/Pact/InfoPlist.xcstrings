@@ -64,6 +64,12 @@
             "value" : "Pact eşleştirme, yakın mesafe aktarımı, istekler, yanıtlar ve acil durum kopyaları için QR kodlarını tarar."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact quét mã QR để ghép đôi, truyền ở gần, nhận yêu cầu, phản hồi và bản sao khẩn cấp."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -141,6 +147,12 @@
             "value" : "Pact bu cihazdaki verisini açmak için Face ID’yi veya parolanızı kullanır."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact dùng Face ID hoặc mật mã để mở dữ liệu của mình trên thiết bị này."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -216,6 +228,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact, iki uygulama da açıkken yakındaki telefonlar arasında dosya aktarmak için Bluetooth kullanır."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact dùng Bluetooth để truyền tệp giữa các điện thoại ở gần khi cả hai ứng dụng đang mở."
           }
         },
         "zh-Hans" : {

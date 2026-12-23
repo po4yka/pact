@@ -63,6 +63,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -139,6 +145,12 @@
             "value": "%1$@. D2 anahtar seti %2$@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Bộ khóa D2 %2$@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -207,6 +219,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ortak çevre, Aktarıcı’nın test kimliğini ve Okuyucu’yu aynı çevrede tutması demektir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vòng chung nghĩa là Bên chuyển tiếp xếp danh tính thử nghiệm và Bên đọc vào cùng một vòng."
           }
         },
         "zh-Hans": {
@@ -279,6 +297,12 @@
             "value": "Doğrulanmış bir anahtar önerisi bu yanıtın yeniden dışa aktarılmasını engeller. Pact önceki kopyaları geri alamaz."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đề xuất khóa đã xác minh chặn các lần xuất tiếp theo của phản hồi này. Pact không thu lại được các bản trước đó."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -347,6 +371,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Doğrulanmış bir anahtar önerisi bu isteği kapatır. Sonrasında yanıt imzalayamazsınız."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đề xuất khóa đã xác minh đóng yêu cầu này. Sau đó bạn không thể ký câu trả lời."
           }
         },
         "zh-Hans": {
@@ -419,6 +449,12 @@
             "value": "D2’yi test kişi kontrolleri için kabul et"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nạp D2 cho các lượt kiểm tra liên hệ thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -487,6 +523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu cihazı yalnızca kişi kontrolleri için kabul edin"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nạp thiết bị này chỉ cho việc kiểm tra liên hệ"
           }
         },
         "zh-Hans": {
@@ -559,6 +601,12 @@
             "value": "Sürdürdükten sonra kayıtlı paketi dışa aktarın. “out” dosyasını hedef karşı tarafın “in” dosyasına kopyalayın. Yerel dışa aktarma alındı bilgisi vermez."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau khi tiếp tục, hãy xuất gói đã lưu. Sao chép out sang in của bên dự định nhận. Xuất trên thiết bị không cho biên nhận."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -627,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dört kod ve tüm ayarlar aynı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cả bốn mã và thiết lập đều khớp"
           }
         },
         "zh-Hans": {
@@ -699,6 +753,12 @@
             "value": "D1’in kişi bilgilerimi D2 ile paylaşmasına izin ver"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép D1 chia sẻ thông tin liên hệ của tôi với D2"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -767,6 +827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aracının bu kişiyi kabul edilen cihazla paylaşmasına izin verin"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép bên trung gian chia sẻ liên hệ này với thiết bị được kết nạp"
           }
         },
         "zh-Hans": {
@@ -839,6 +905,12 @@
             "value": "Android güvenilir ekran kanıtı doğrulandı."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xác minh bằng chứng màn hình tin cậy của Android."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -907,6 +979,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kişi kontrolü iste"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu kiểm tra liên hệ"
           }
         },
         "zh-Hans": {
@@ -979,6 +1057,12 @@
             "value": "İzin %1$lld/%2$lld · %3$@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép lần %lld trên %lld · %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1047,6 +1131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yetkilendirme durdu. Kayıtlı bir cihaz kabulünü sürdürmek için kasanın kilidini açın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Việc cho phép đã dừng. Mở khóa két để tiếp tục lượt kết nạp đã lưu."
           }
         },
         "zh-Hans": {
@@ -1119,6 +1209,12 @@
             "value": "Yetkilendirme zaman aşımına uğradı. Yeniden denemeden önce kayıtlı durumu kontrol edin."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hết thời gian cho phép. Kiểm tra trạng thái đã lưu trước khi thử lại."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1187,6 +1283,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yetkilendirme iptal edildi. Test sona erdi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Việc cho phép đã bị hủy. Thử nghiệm đã kết thúc."
           }
         },
         "zh-Hans": {
@@ -1259,6 +1361,12 @@
             "value": "Bir Pact test anahtarı işlemine izin verin."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép một thao tác khóa thử nghiệm Pact."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1327,6 +1435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "B Aşaması kasa işlemine izin verin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép thao tác két Giai đoạn B."
           }
         },
         "zh-Hans": {
@@ -1399,6 +1513,12 @@
             "value": "İki imza da bu oturumdaki anahtarlarla eşleşti."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cả hai chữ ký khớp với các khóa của phiên này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1467,6 +1587,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vazgeç"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy"
           }
         },
         "zh-Hans": {
@@ -1539,6 +1665,12 @@
             "value": "Bu cihazda cihaz kabulünü iptal et"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy lượt kết nạp trên thiết bị này"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1607,6 +1739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol test kişi kontrolünü teyit etti. İki imza da doğrulandı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol đã xác nhận lượt kiểm tra liên hệ thử nghiệm. Đã xác minh cả hai chữ ký."
           }
         },
         "zh-Hans": {
@@ -1679,6 +1817,12 @@
             "value": "Carol test kişi kontrolünü reddetti. İki imza da doğrulandı."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol đã từ chối lượt kiểm tra liên hệ thử nghiệm. Đã xác minh cả hai chữ ký."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1747,6 +1891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · Kişi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Liên hệ"
           }
         },
         "zh-Hans": {
@@ -1819,6 +1969,12 @@
             "value": "Sınamayı kontrol et ve kanıtı imzala"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra thử thách và ký bằng chứng"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1887,6 +2043,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öneriyi kontrol et ve sınamayı imzala"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra đề xuất và ký thử thách"
           }
         },
         "zh-Hans": {
@@ -1959,6 +2121,12 @@
             "value": "Cihazı ve kapsamı kontrol edin. İki oy da gerekli. Katılmıyorsanız testi bitirin."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra thiết bị và phạm vi. Cần cả hai phiếu. Kết thúc thử nghiệm nếu bạn không đồng ý."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2027,6 +2195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cihaz parolasını ve P-256 ile ML-DSA-87 için Secure Enclave desteğini kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra mật mã thiết bị và khả năng Secure Enclave hỗ trợ P-256, ML-DSA-87."
           }
         },
         "zh-Hans": {
@@ -2099,6 +2273,12 @@
             "value": "Cihaz parolasını ve P-256 ile ML-DSA-87 için Secure Enclave desteğini kontrol edin. Test sona erdi."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra mật mã thiết bị và khả năng Secure Enclave hỗ trợ P-256, ML-DSA-87. Thử nghiệm đã kết thúc."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2167,6 +2347,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Komut kasada kontrol ediliyor…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kiểm tra lệnh trong két…"
           }
         },
         "zh-Hans": {
@@ -2239,6 +2425,12 @@
             "value": "Yerel teslimden önce dışa aktarma kontrol ediliyor…"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kiểm tra bản xuất trước khi bàn giao trên thiết bị…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2307,6 +2499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Okunan kod parçaları: %1$lld/%2$lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số phần mã đã đọc: %lld trên %lld"
           }
         },
         "zh-Hans": {
@@ -2379,6 +2577,12 @@
             "value": "Kodlar farklı. Testi bitir"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã khác nhau. Kết thúc thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2447,6 +2651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplayıcı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên thu thập"
           }
         },
         "zh-Hans": {
@@ -2519,6 +2729,12 @@
             "value": "Aktarıcı’da ortak çevre"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có vòng chung tại Bên chuyển tiếp"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2587,6 +2803,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İki ekrandaki her karakteri yüz yüze karşılaştırın. Herhangi bir fark varsa cihaz kabulünü iptal edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh từng ký tự trên cả hai màn hình khi gặp trực tiếp. Hủy lượt kết nạp nếu có điểm nào khác."
           }
         },
         "zh-Hans": {
@@ -2659,6 +2881,12 @@
             "value": "İki ekrandaki her karakteri yüz yüze karşılaştırın. Herhangi bir fark varsa testi bitirin."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh từng ký tự trên cả hai màn hình khi gặp trực tiếp. Kết thúc thử nghiệm nếu có điểm nào khác."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2727,6 +2955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Özel bağlantı parmak izinin tamamını karşılaştırın"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh toàn bộ mã băm của liên kết riêng"
           }
         },
         "zh-Hans": {
@@ -2799,6 +3033,12 @@
             "value": "Açık kart parmak izinin tamamını karşılaştırın"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh toàn bộ mã băm của thẻ công khai"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2867,6 +3107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İki kodu yüz yüze karşılaştırın: önce teklif için, sonra tanıştırma için."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh hai mã khi gặp trực tiếp, trước cho đề nghị rồi cho bản giới thiệu."
           }
         },
         "zh-Hans": {
@@ -2939,6 +3185,12 @@
             "value": "İki karşılaştırmanın ilki · Açık veri"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh 1 trên 2 · Dữ liệu công khai"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3007,6 +3259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İki karşılaştırmanın ikincisi · Şifreli veri"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So sánh 2 trên 2 · Dữ liệu mã hóa"
           }
         },
         "zh-Hans": {
@@ -3079,6 +3337,12 @@
             "value": "Test kişi kontrolünü teyit et"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác nhận kiểm tra liên hệ thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3147,6 +3411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çelişen olaylar. Sonraki işlemler engellendi. Testi tüm cihazlarda bitirin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các sự kiện xung đột. Mọi thao tác tiếp theo bị chặn. Kết thúc thử nghiệm trên mọi thiết bị."
           }
         },
         "zh-Hans": {
@@ -3219,6 +3489,12 @@
             "value": "Kişi kontrolü"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra liên hệ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3287,6 +3563,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kişi anahtarı güncellemesi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cập nhật khóa liên hệ"
           }
         },
         "zh-Hans": {
@@ -3359,6 +3641,12 @@
             "value": "Teste devam et"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3427,6 +3715,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sonraki işlemden önce “out” dosyasını Toplayıcı’ya kopyalayın. Pact teslimatı teyit edemez ve bir kopyayı geri alamaz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên thu thập trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao."
           }
         },
         "zh-Hans": {
@@ -3499,6 +3793,12 @@
             "value": "“out” dosyasını Toplayıcı’ya kopyalayın. Eksiksiz olayı bekleyin ve onu bu cihazın “in” dosyasına yazın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên thu thập. Chờ sự kiện hoàn chỉnh. Đặt sự kiện vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3567,6 +3867,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sonraki işlemden önce “out” dosyasını Okuyucu’ya kopyalayın. Pact teslimatı teyit edemez ve bir kopyayı geri alamaz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên đọc trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao."
           }
         },
         "zh-Hans": {
@@ -3639,6 +3945,12 @@
             "value": "Sonraki işlemden önce “out” dosyasını Aktarıcı’ya kopyalayın. Pact teslimatı teyit edemez ve bir kopyayı geri alamaz."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên chuyển tiếp trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3707,6 +4019,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sonraki işlemden önce “out” dosyasını Oy veren’e kopyalayın. Pact teslimatı teyit edemez ve bir kopyayı geri alamaz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang Bên bỏ phiếu trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao."
           }
         },
         "zh-Hans": {
@@ -3779,6 +4097,12 @@
             "value": "“out” dosyasını diğer cihazın “in” dosyasına kopyalayın. Onun yanıtını bu cihazın “in” dosyasına yazın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang in của thiết bị kia. Đặt phản hồi của nó vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3847,6 +4171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“out” dosyasını diğer cihazın “in” dosyasına kopyalayın. Bu cihaz ulaşıp ulaşmadığını bilemez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép out sang in của thiết bị kia. Thiết bị này không biết được tệp đã đến hay chưa."
           }
         },
         "zh-Hans": {
@@ -3919,6 +4249,12 @@
             "value": "Sınamayı “out” dosyasından karşı tarafın “in” dosyasına kopyalayın. Karşı tarafın kanıtını bu cihazın “in” dosyasına yazın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép thử thách từ out sang in của bên kia. Đặt bằng chứng của họ vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3987,6 +4323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anahtar önerisini “out” dosyasından karşı tarafın “in” dosyasına kopyalayın. Karşı tarafın sınamasını bu cihazın “in” dosyasına yazın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép đề xuất khóa từ out sang in của bên kia. Đặt thử thách của họ vào in của thiết bị này."
           }
         },
         "zh-Hans": {
@@ -4059,6 +4401,12 @@
             "value": "Kanıtı “out” dosyasından karşı tarafın “in” dosyasına kopyalayın. Doğrulamasını isteyin. Pact teslimatı doğrulayamaz."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép bằng chứng từ out sang in của bên kia. Đề nghị họ xác minh. Pact không thể xác nhận việc chuyển đến."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4127,6 +4475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gerekli dosyayı USB ile bu cihaza kopyalayıp yeniden deneyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép tệp cần thiết vào thiết bị này qua USB, rồi thử lại."
           }
         },
         "zh-Hans": {
@@ -4199,6 +4553,12 @@
             "value": "Kartınızı “out” dosyasından üç karşı tarafa da kopyalayın. Karşı taraf dosyalarını bu cihazın “in” dosyasına her seferinde bir tane olacak şekilde yazın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép thẻ của bạn từ out sang cả ba bên kia. Mỗi lần đặt tệp của một bên vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4267,6 +4627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tanıştırmanızı “out” dosyasından üç karşı tarafa da kopyalayın. Karşı taraf dosyalarını bu cihazın “in” dosyasına her seferinde bir tane olacak şekilde yazın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép bản giới thiệu của bạn từ out sang cả ba bên kia. Mỗi lần đặt tệp của một bên vào in của thiết bị này."
           }
         },
         "zh-Hans": {
@@ -4339,6 +4705,12 @@
             "value": "D1, Carol ve D2 ile ayrı bağlantılar kurar. D2 kabul edilen bağlantıyı test kişi kontrolü için kullanabilir. Hiçbir yönetim izni almaz."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 thiết lập liên kết riêng với Carol và D2. D2 có thể dùng liên kết được kết nạp cho một lượt kiểm tra liên hệ thử nghiệm. D2 không nhận quyền quản lý nào."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4407,6 +4779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1, cihazınızı ve doğrulanmış anahtarlarını D2 ile tanıştıracak. Ardından D2 ve bu cihaz kendi anahtarlarını doğrudan teyit etmeli."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 sẽ giới thiệu thiết bị của bạn và các khóa đã xác minh của nó với D2. Sau đó D2 và thiết bị này phải trực tiếp xác nhận khóa của chính mình."
           }
         },
         "zh-Hans": {
@@ -4479,6 +4857,12 @@
             "value": "D1 · Mevcut cihaz"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Thiết bị hiện có"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4547,6 +4931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2, bu test kişi kontrolünü aldığınızı teyit etmenizi istiyor. Bu işlem hiçbir ödemeye izin vermez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 yêu cầu bạn xác nhận đã nhận lượt kiểm tra liên hệ thử nghiệm này. Không có khoản thanh toán nào được cho phép."
           }
         },
         "zh-Hans": {
@@ -4619,6 +5009,12 @@
             "value": "D2, doğrudan anahtar teyidinden sonra seçilen kişiyle test kişi kontrolü alışverişi yapabilir. D2 hiçbir yönetim yetkisi almaz."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 có thể trao đổi các lượt kiểm tra liên hệ thử nghiệm với liên hệ đã chọn sau khi hai thiết bị xác nhận khóa với nhau. D2 không nhận quyền quản lý nào."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4687,6 +5083,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · Yeni cihaz"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Thiết bị mới"
           }
         },
         "zh-Hans": {
@@ -4759,6 +5161,12 @@
             "value": "Son süre %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời hạn %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4827,6 +5235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test kişi kontrolünü reddet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Từ chối kiểm tra liên hệ thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -4899,6 +5313,12 @@
             "value": "Geliştirme testi. Cihazları yüz yüze karşılaştırın. Bu test bir ödemeyi onaylayamaz."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản thử nghiệm khi phát triển. So sánh thiết bị khi gặp trực tiếp. Thử nghiệm này không thể chấp thuận thanh toán."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4967,6 +5387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test kişi kontrolü için doğrudan yol teyit edildi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đường truyền trực tiếp đã được xác nhận cho một lượt kiểm tra liên hệ thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -5039,6 +5465,12 @@
             "value": "Cihaz kabulünü at"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ lượt kết nạp"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5107,6 +5539,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu cihazın kayıtlı cihaz kabulü atılsın mı?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ lượt kết nạp đã lưu của thiết bị này?"
           }
         },
         "zh-Hans": {
@@ -5179,6 +5617,12 @@
             "value": "Yinelenen olay. Yerel politika yeniden değişmedi."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sự kiện trùng lặp. Chính sách trên thiết bị này không thay đổi thêm."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5247,6 +5691,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Testi bitir"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết thúc thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -5319,6 +5769,12 @@
             "value": "Test bitirilsin mi?"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết thúc thử nghiệm?"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5387,6 +5843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Doğrudan X-Wing sınamalarını ve alındı teyitlerini karşılıklı aktarın"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi thử thách và xác nhận X-Wing trực tiếp"
           }
         },
         "zh-Hans": {
@@ -5459,6 +5921,12 @@
             "value": "Dosyaları USB ile aktar"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi tệp qua USB"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5527,6 +5995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Özel bağlantı kurulum paketlerini karşılıklı aktarın"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi gói thiết lập liên kết riêng"
           }
         },
         "zh-Hans": {
@@ -5599,6 +6073,12 @@
             "value": "Açık kartları belirtilen karşı tarafla karşılıklı aktarın"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi thẻ công khai với bên được chỉ định"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5667,6 +6147,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tanıştırmayı USB ile karşılıklı aktarın. Her cihazda “out” dosyasını diğer cihazın “in” dosyasına kopyalayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi bản giới thiệu qua USB. Trên mỗi thiết bị, sao chép out sang in của thiết bị kia."
           }
         },
         "zh-Hans": {
@@ -5739,6 +6225,12 @@
             "value": "Eşleştirme teklifini USB ile karşılıklı aktarın. Her cihazda “out” dosyasını diğer cihazın “in” dosyasına kopyalayın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trao đổi đề nghị ghép đôi qua USB. Trên mỗi thiết bị, sao chép out sang in của thiết bị kia."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5807,6 +6299,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktarıcı için dışa aktar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất cho Bên chuyển tiếp"
           }
         },
         "zh-Hans": {
@@ -5879,6 +6377,12 @@
             "value": "Oy veren için dışa aktar"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất cho Bên bỏ phiếu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5947,6 +6451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtlı paketi yeniden dışa aktar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất lại gói đã lưu"
           }
         },
         "zh-Hans": {
@@ -6019,6 +6529,12 @@
             "value": "Kayıtlı yanıtı yeniden dışa aktar"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất lại phản hồi đã lưu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6087,6 +6603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her alıcı için ayrı dışa aktarın. Sonraki dışa aktarma “out” dosyasının yerine geçer."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất riêng cho từng người nhận. Lần xuất tiếp theo sẽ thay out."
           }
         },
         "zh-Hans": {
@@ -6159,6 +6681,12 @@
             "value": "Google listesini al ve Android anahtarını kontrol et"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải danh sách của Google và kiểm tra khóa Android"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6227,6 +6755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Okuyucu’ya ilet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển tiếp cho Bên đọc"
           }
         },
         "zh-Hans": {
@@ -6299,6 +6833,12 @@
             "value": "Okuyucu’ya iletim engellendi. Kimlik kapsamı ve Aktarıcı’da ortak çevre gerekir."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể chuyển tiếp cho Bên đọc. Cần phạm vi danh tính và một vòng chung tại Bên chuyển tiếp."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6367,6 +6907,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grup %1$lld/%2$lld, %3$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhóm %lld trên %lld, %@"
           }
         },
         "zh-Hans": {
@@ -6439,6 +6985,12 @@
             "value": "Kart kodunun tamamını karşı tarafla karşılaştırdım"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi đã so sánh toàn bộ mã thẻ với bên kia"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6507,6 +7059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kurulum kodunun tamamını karşı tarafla karşılaştırdım"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi đã so sánh toàn bộ mã thiết lập với bên kia"
           }
         },
         "zh-Hans": {
@@ -6579,6 +7137,12 @@
             "value": "Kanıtı kopyaladım"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi đã sao chép bằng chứng"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6647,6 +7211,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İletilen bir olay gelirse onu bu cihazın “in” dosyasına yazın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu có sự kiện được chuyển tiếp đến, đặt vào in của thiết bị này."
           }
         },
         "zh-Hans": {
@@ -6719,6 +7289,12 @@
             "value": "Diğer test kullanıcısı bir Android onay anahtarı kaydettiyse APK imzalayanını kendi güvenilir bilgisayarınızdan sağlayın. İptal listesinin alınması bu cihazın ağ adresini Google ile paylaşır."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu người thử nghiệm kia đã đăng ký khóa xác nhận Android, hãy cung cấp thông tin bên ký APK từ máy chủ tin cậy của chính bạn. Việc tải danh sách thu hồi chia sẻ địa chỉ mạng của thiết bị này với Google."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6787,6 +7363,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dört rolü, kapsamı ve çevreyi yüz yüze kontrol edin. Kart kodunun tamamını dört ekranda karşılaştırın. Herhangi bir fark varsa testi bitirin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi gặp trực tiếp, kiểm tra cả bốn vai trò, phạm vi và vòng. So sánh toàn bộ mã thẻ trên cả bốn màn hình. Kết thúc thử nghiệm nếu có điểm nào khác."
           }
         },
         "zh-Hans": {
@@ -6859,6 +7441,12 @@
             "value": "Dört rolü, kapsamı ve çevreyi yüz yüze kontrol edin. Tanıştırma kodunun tamamını dört ekranda karşılaştırın. Herhangi bir fark varsa testi bitirin."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi gặp trực tiếp, kiểm tra cả bốn vai trò, phạm vi và vòng. So sánh toàn bộ mã giới thiệu trên cả bốn màn hình. Kết thúc thử nghiệm nếu có điểm nào khác."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6927,6 +7515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cihaz kabulünü koru"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ lượt kết nạp"
           }
         },
         "zh-Hans": {
@@ -6999,6 +7593,12 @@
             "value": "Test uygulamalarını açık tutun. Başlatmak önceki test anahtarını ve yollarını değiştirir. İmzalama iki izin gerektirebilir."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ các ứng dụng thử nghiệm mở. Khi bắt đầu, khóa và đường truyền thử nghiệm trước đó bị thay thế. Việc ký có thể cần hai lần cho phép."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7067,6 +7667,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu cihazda cihaz kabulünü kilitle"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khóa lượt kết nạp trên thiết bị này"
           }
         },
         "zh-Hans": {
@@ -7139,6 +7745,12 @@
             "value": "Hayır"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7207,6 +7819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Güvenilir ekran kanıtı yok."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có bằng chứng màn hình tin cậy."
           }
         },
         "zh-Hans": {
@@ -7279,6 +7897,12 @@
             "value": "Bir cihaz test kişi kontrolü ister. Diğeri şifreli isteği okur."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một thiết bị yêu cầu kiểm tra liên hệ thử nghiệm. Thiết bị kia đọc yêu cầu đã mã hóa."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7347,6 +7971,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tek bir test politikası değişikliği. Toplayıcı ve Oy veren aynı test kimliğine aittir. Sürüm 2, Oy veren’in test onayı iznini kimliğin tamamı için kaldırır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một thay đổi chính sách thử nghiệm. Bên thu thập và Bên bỏ phiếu thuộc cùng một danh tính thử nghiệm. Phiên bản 2 bỏ quyền chấp thuận thử nghiệm của Bên bỏ phiếu cho toàn bộ danh tính."
           }
         },
         "zh-Hans": {
@@ -7419,6 +8049,12 @@
             "value": "Tek bir test politikası değişikliği. Toplayıcı ve Oy veren aynı test kimliğine aittir. Sürüm 2, Oy veren’in test onayı iznini yalnızca Aktarıcı ile ilişki için kaldırır."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một thay đổi chính sách thử nghiệm. Bên thu thập và Bên bỏ phiếu thuộc cùng một danh tính thử nghiệm. Phiên bản 2 bỏ quyền chấp thuận thử nghiệm của Bên bỏ phiếu chỉ cho quan hệ với Bên chuyển tiếp."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7489,6 +8125,12 @@
             "value": "Tek oy politikayı değiştiremez."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một phiếu không thể thay đổi chính sách."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7554,6 +8196,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -7629,6 +8277,12 @@
             "value": "Pact Test"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7697,6 +8351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekran kaydedilirken, yansıtılırken veya paylaşılırken Pact içeriğini gizler."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact ẩn nội dung khi màn hình đang được quay, phản chiếu hoặc chia sẻ."
           }
         },
         "zh-Hans": {
@@ -7769,6 +8429,12 @@
             "value": "Pact veri alışverişini kabul etmedi. Tüm katılımcılarla yeni bir test başlatın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact đã từ chối lượt trao đổi. Bắt đầu thử nghiệm mới với mọi người tham gia."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7837,6 +8503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact bu işlemi kabul etmedi. Sürdürmeden önce cihazı, rolü ve girdi dosyasını kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact đã từ chối thao tác này. Kiểm tra thiết bị, vai trò và tệp đầu vào trước khi tiếp tục."
           }
         },
         "zh-Hans": {
@@ -7909,6 +8581,12 @@
             "value": "Eşleştirilen cihaz"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị đã ghép đôi"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7977,6 +8655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtlı paket hazırlanıyor…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chuẩn bị gói đã lưu…"
           }
         },
         "zh-Hans": {
@@ -8049,6 +8733,12 @@
             "value": "Toplayıcı’nın eksiksiz olayını bu cihazın “in” dosyasına yazın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt sự kiện hoàn chỉnh của Bên thu thập vào in của thiết bị này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8117,6 +8807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oy veren’in şifreli oyunu bu cihazın “in” dosyasına yazın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt phiếu đã mã hóa của Bên bỏ phiếu vào in của thiết bị này."
           }
         },
         "zh-Hans": {
@@ -8189,6 +8885,12 @@
             "value": "Güncellemeden önce dışa aktarılan yanıtı bu cihazın “in” dosyasına yazın. Başta belirlenen son süre hâlâ geçerlidir."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt phản hồi đã xuất trước khi cập nhật vào in của thiết bị này. Thời hạn ban đầu vẫn áp dụng."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8257,6 +8959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeterli çoğunluk"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Túc số"
           }
         },
         "zh-Hans": {
@@ -8329,6 +9037,12 @@
             "value": "Okunan karşı taraf dosyası: %lld/3"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đọc %lld trên 3 tệp của bên kia"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8397,6 +9111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sonraki kartı oku"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc thẻ tiếp theo"
           }
         },
         "zh-Hans": {
@@ -8469,6 +9189,12 @@
             "value": "Sonraki tanıştırmayı oku"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc bản giới thiệu tiếp theo"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8537,6 +9263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Karşı tarafın şifreli kurulumunu oku"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc phần thiết lập đã mã hóa của bên kia"
           }
         },
         "zh-Hans": {
@@ -8609,6 +9341,12 @@
             "value": "Karşı tarafın açık kartını oku"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc thẻ công khai của bên kia"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8677,6 +9415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aracının bu cihaza yönelik tanıştırmasını okuyun"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc bản giới thiệu ghi rõ người nhận do bên trung gian gửi"
           }
         },
         "zh-Hans": {
@@ -8749,6 +9493,12 @@
             "value": "Kişinin doğrudan yanıtını okuyun"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc phản hồi trực tiếp của liên hệ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8817,6 +9567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kişinin imzalı rızasını okuyun"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc sự đồng ý đã ký của liên hệ"
           }
         },
         "zh-Hans": {
@@ -8889,6 +9645,12 @@
             "value": "Yeni cihazın bu kişi için teklifini okuyun"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc đề nghị của thiết bị mới dành cho liên hệ này"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8957,6 +9719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seçilen kişiyi aracıdan okuyun"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc liên hệ đã chọn từ bên trung gian"
           }
         },
         "zh-Hans": {
@@ -9029,6 +9797,12 @@
             "value": "Yeni yoldan gelen imzalı yanıtı okuyun"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc phản hồi đã ký trên đường truyền mới"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9097,6 +9871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelen tanıştırmayı oku"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc bản giới thiệu của họ"
           }
         },
         "zh-Hans": {
@@ -9169,6 +9949,12 @@
             "value": "Gelen teklifi oku"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc đề nghị của họ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9237,6 +10023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelen isteği oku"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc yêu cầu của họ"
           }
         },
         "zh-Hans": {
@@ -9309,6 +10101,12 @@
             "value": "Okuyucu"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên đọc"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9377,6 +10175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kod okunuyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang đọc mã"
           }
         },
         "zh-Hans": {
@@ -9449,6 +10253,12 @@
             "value": "Yeni cihazın anahtar sahipliği kanıtlarını alın"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhận bằng chứng sở hữu khóa của thiết bị mới"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9517,6 +10327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aracıdan imzalı cihaz kabulünü alın"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhận bản kết nạp thiết bị đã ký từ bên trung gian"
           }
         },
         "zh-Hans": {
@@ -9589,6 +10405,12 @@
             "value": "Alıcılar imzalı oyları saklayıp gösterebilir. Pact bir kopyayı geri alamaz."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người nhận có thể giữ và cho người khác xem các phiếu đã ký. Pact không thu lại được bản sao."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9657,6 +10479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtlı yanıtı bu girdi dosyasına yeniden ver"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cấp lại phản hồi đã lưu cho tệp đầu vào này"
           }
         },
         "zh-Hans": {
@@ -9729,6 +10557,12 @@
             "value": "Aktarıcı ile ilişki"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quan hệ với Bên chuyển tiếp"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9797,6 +10631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktarıcı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên chuyển tiếp"
           }
         },
         "zh-Hans": {
@@ -9869,6 +10709,12 @@
             "value": "Aktarıcı’da ortak çevre var"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên chuyển tiếp có vòng chung"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9937,6 +10783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Başka bir aktarımdan önce kayıtlı adımı kontrol etmek için cihaz kabulü kasasını yeniden açın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở lại két kết nạp để kiểm tra bước đã lưu trước khi truyền tiếp."
           }
         },
         "zh-Hans": {
@@ -10009,6 +10861,12 @@
             "value": "Kayıtlı test kişi kontrolünü yeniden gönder"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi lại lượt kiểm tra liên hệ thử nghiệm đã lưu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10077,6 +10935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kasadan sürdür"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục từ két"
           }
         },
         "zh-Hans": {
@@ -10149,6 +11013,12 @@
             "value": "Anahtarı yenile ve öneriyi imzala"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đổi khóa và ký đề xuất"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10217,6 +11087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapsam"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phạm vi"
           }
         },
         "zh-Hans": {
@@ -10289,6 +11165,12 @@
             "value": "İkinci cihaz"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị thứ hai"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10357,6 +11239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Doğrudan X-Wing sınaması gönder"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi thử thách X-Wing trực tiếp"
           }
         },
         "zh-Hans": {
@@ -10429,6 +11317,12 @@
             "value": "Şu anki kodu göster"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện mã hiện tại"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10497,6 +11391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 için bir ret imzala"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký lời từ chối gửi D2"
           }
         },
         "zh-Hans": {
@@ -10569,6 +11469,12 @@
             "value": "Carol için bir test kişi kontrolü imzala"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký lượt kiểm tra liên hệ thử nghiệm cho Carol"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10637,6 +11543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu Pact testini ML-DSA-87 ile imzalayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký thử nghiệm Pact này bằng ML-DSA-87."
           }
         },
         "zh-Hans": {
@@ -10709,6 +11621,12 @@
             "value": "Bu Pact testini P-256 ile imzalayın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký thử nghiệm Pact này bằng P-256."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10777,6 +11695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu testi ML-DSA-87 yönetim anahtarıyla imzalayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký thử nghiệm này bằng khóa quản lý ML-DSA-87."
           }
         },
         "zh-Hans": {
@@ -10849,6 +11773,12 @@
             "value": "Bu testi P-256 yönetim anahtarıyla imzalayın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký thử nghiệm này bằng khóa quản lý P-256."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10917,6 +11847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test kişi kontrolü için bir teyit imzalandı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ký xác nhận lượt kiểm tra liên hệ thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -10989,6 +11925,12 @@
             "value": "Bir ret imzalandı"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ký lời từ chối"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11057,6 +11999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cihaz kabulünü şu rolle başlat: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu kết nạp với vai trò %@"
           }
         },
         "zh-Hans": {
@@ -11129,6 +12077,12 @@
             "value": "Eşleştirmeyi başlat"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu ghép đôi"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11197,6 +12151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeterli çoğunluk testini başlat"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu thử nghiệm túc số"
           }
         },
         "zh-Hans": {
@@ -11269,6 +12229,12 @@
             "value": "Okurken vurgulamak için bir gruba dokunun. Bu, kodların aynı olduğunu teyit etmez."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm vào một nhóm để làm nổi bật khi đọc. Thao tác này không xác nhận là khớp."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11337,6 +12303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -11409,6 +12381,12 @@
             "value": "Test kişi kontrolü\nGönderen eşleştirilmiş cihaz: %@\nBu test isteğini aldığınızı teyit edin veya isteği reddedin. Bu işlem hiçbir ödemeye izin vermez."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra liên hệ thử nghiệm\nTừ thiết bị đã ghép đôi %@\nXác nhận bạn đã nhận yêu cầu thử nghiệm này, hoặc từ chối. Không có khoản thanh toán nào được cho phép."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11477,6 +12455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Değişiklik kaydedilmiş olabilir. Bu oturum sona erdi. Testi tüm cihazlarda bitirip yeniden eşleşin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thay đổi có thể đã được lưu. Phiên này đã kết thúc. Kết thúc thử nghiệm trên mọi thiết bị và ghép đôi lại."
           }
         },
         "zh-Hans": {
@@ -11549,6 +12533,12 @@
             "value": "Kod kullanılamıyor. Bu testi bitirin."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có mã. Kết thúc thử nghiệm này."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11617,6 +12607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Süre doldu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã quá thời hạn."
           }
         },
         "zh-Hans": {
@@ -11689,6 +12685,12 @@
             "value": "Kodun tamamı iki cihazda da aynı"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toàn bộ mã khớp trên cả hai thiết bị"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11757,6 +12759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İşlem başarısız oldu. Yeni bir test başlatın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác không thành công. Bắt đầu thử nghiệm mới."
           }
         },
         "zh-Hans": {
@@ -11829,6 +12837,12 @@
             "value": "Eşleştirilen cihaz test kişi kontrolünü teyit etti"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị ghép đôi đã xác nhận lượt kiểm tra liên hệ thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11897,6 +12911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eşleştirilen cihaz test kişi kontrolünü reddetti"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị ghép đôi đã từ chối lượt kiểm tra liên hệ thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -11969,6 +12989,12 @@
             "value": "İsteği gönderen kişi, onayınızı başkalarına gösterebilir"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người hỏi có thể cho người khác xem sự chấp thuận của bạn"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12037,6 +13063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yanıt beş dakika içinde geldi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phản hồi đến trong vòng năm phút."
           }
         },
         "zh-Hans": {
@@ -12259,6 +13291,12 @@
             }
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu kết thúc sau %lld phút."
+          }
+        },
         "zh-Hans": {
           "variations": {
             "plural": {
@@ -12341,6 +13379,12 @@
             "value": "İsteğin bitmesine 1 dakika kaldı."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu kết thúc sau 1 phút."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12409,6 +13453,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İsteğin bitmesine 1 dakikadan az kaldı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu kết thúc sau chưa đầy 1 phút."
           }
         },
         "zh-Hans": {
@@ -12481,6 +13531,12 @@
             "value": "İstek veya oturum artık güncel değil. Başka bir test başlatın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu hoặc phiên này không còn hiện hành. Bắt đầu một thử nghiệm khác."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12549,6 +13605,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test, Google’dan güncel iptal verisini alamadı. Oturum sona erdi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử nghiệm không lấy được dữ liệu thu hồi mới từ Google. Phiên đã kết thúc."
           }
         },
         "zh-Hans": {
@@ -12621,6 +13683,12 @@
             "value": "Test korumalı bir dosyayı okuyamadı veya yazamadı. Dosyaları kontrol edip yeniden başlayın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử nghiệm không đọc hoặc ghi được tệp được bảo vệ. Kiểm tra các tệp và bắt đầu lại."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12689,6 +13757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamamlanmamış veri alışverişi sona erer. Sonrasında testteki herkes yeniden başlamalı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lượt trao đổi chưa xong sẽ kết thúc. Khi đó mọi người trong thử nghiệm phải bắt đầu lại."
           }
         },
         "zh-Hans": {
@@ -12761,6 +13835,12 @@
             "value": "Bu cihaz"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị này"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12829,6 +13909,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu işlem yerel kurtarmayı ve yinelenen dışa aktarmaları sona erdirir. Diğer cihazlara daha önce kopyalanan paketler orada kalır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác này kết thúc việc khôi phục trên thiết bị và xuất lặp lại. Các gói đã sao chép sang thiết bị khác vẫn còn ở đó."
           }
         },
         "zh-Hans": {
@@ -12901,6 +13987,12 @@
             "value": "Bu işlem “out” dosyasının yerine geçer. Önceki X-Wing anahtarı en fazla 24 saat boyunca yalnızca alım yapabilir. Yeniden başlatma, belirsiz bir saat veya yeni bir anahtar yenileme bu süreyi bitirir. İsteğin son süresi aynı kalır."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác này thay out. Khóa X-Wing trước chỉ còn nhận được tối đa 24 giờ. Khởi động lại, đồng hồ không chắc chắn hoặc một lần đổi khóa khác sẽ kết thúc thời gian này. Thời hạn của yêu cầu giữ nguyên."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12969,6 +14061,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu adım artık kullanılamıyor. Bekleyen bir cihaz kabulünü başta belirlenen son süreden önce sürdürün veya yeniden başlamadan önce iptal edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước này không còn khả dụng. Tiếp tục lượt kết nạp đang chờ trước thời hạn ban đầu, hoặc hủy trước khi bắt đầu lại."
           }
         },
         "zh-Hans": {
@@ -13041,6 +14139,12 @@
             "value": "Yeniden başlatmadan sonra devam etmek için bu cihazın kilidini aynı açılışta, ilk beş dakika içinde açın."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để tiếp tục sau khi khởi động lại, mở khóa thiết bị này trong cùng lần khởi động, trong năm phút ban đầu."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13109,6 +14213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çevrimdışı bir yanıtı test etmek için anahtarı yenilemeden önce karşı tarafın dışa aktardığı yanıtı güvenilir bilgisayara kaydedin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để thử phản hồi ngoại tuyến, trước khi đổi khóa, hãy lưu vào máy chủ tin cậy bản phản hồi mà bên kia đã xuất."
           }
         },
         "zh-Hans": {
@@ -13181,6 +14291,12 @@
             "value": "Test dosyalarını güvenilir bir USB ana bilgisayarı üzerinden aktarın. Ana bilgisayar kopya saklayabilir."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển tệp thử nghiệm qua máy chủ USB tin cậy. Máy chủ có thể giữ bản sao."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13249,6 +14365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deneme tamamlandı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hoàn tất thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -13321,6 +14443,12 @@
             "value": "Kişi anahtarı güncellendi. Pact kayıtlı yanıtı yeniden dışa aktaramaz ve önceki bir kopyayı geri alamaz."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã cập nhật khóa liên hệ. Pact không thể xuất lại phản hồi đã lưu hay thu lại bản trước đó."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13389,6 +14517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kişi anahtarı güncellendi. Bu istek kapandı. Testi iki cihazda da bitirip yeniden eşleşin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã cập nhật khóa liên hệ. Yêu cầu này đã đóng. Kết thúc thử nghiệm này trên cả hai thiết bị và ghép đôi lại."
           }
         },
         "zh-Hans": {
@@ -13461,6 +14595,12 @@
             "value": "Dört cihaz kullanın. Her birine farklı bir rol verin. Dördünde de aynı kapsamı ve çevreyi seçin."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng bốn thiết bị. Giao cho mỗi thiết bị một vai trò khác nhau. Chọn cùng phạm vi và vòng trên cả bốn."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13529,6 +14669,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu karar için kasa kontrolleri: %lld. Pact komutu kontrol eder, dosyayı hazırlar ve dışa aktarmayı kontrol eder. Ayrıca iki imzalama anahtarına da izin verirsiniz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số lần két kiểm tra cho quyết định này: %lld. Pact kiểm tra lệnh, chuẩn bị tệp và kiểm tra bản xuất. Bạn cũng cho phép cả hai khóa ký."
           }
         },
         "zh-Hans": {
@@ -13601,6 +14747,12 @@
             "value": "İki oy da doğrulandı ve sürüm 2 bu cihazda uygulandı."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xác minh cả hai phiếu và áp dụng phiên bản 2 tại đây."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13669,6 +14821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Olayı doğrula ve uygula"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh và áp dụng sự kiện"
           }
         },
         "zh-Hans": {
@@ -13741,6 +14899,12 @@
             "value": "Başka bir kopyayı doğrula"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh một bản sao khác"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13809,6 +14973,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelen paketi doğrula"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh gói đến"
           }
         },
         "zh-Hans": {
@@ -13881,6 +15051,12 @@
             "value": "Kanıtı doğrula ve kişi anahtarını güncelle"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh bằng chứng và cập nhật khóa liên hệ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13949,6 +15125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelen yanıtı doğrula"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh phản hồi của họ"
           }
         },
         "zh-Hans": {
@@ -14021,6 +15203,12 @@
             "value": "Oyu doğrula ve olayı uygula"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh phiếu và áp dụng sự kiện"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14089,6 +15277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sürüm 1’den 2’ye, yalnızca Aktarıcı ile ilişki için. Oy veren’in test onayı iznini kaldırın (%@). İki yönetim izni de kalır. Toplayıcı ve Oy veren ikisi de imzalamalıdır. Bu işlem hiçbir ödemeye izin vermez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản 1 lên 2 chỉ cho quan hệ với Bên chuyển tiếp. Bỏ quyền chấp thuận thử nghiệm của Bên bỏ phiếu (%@). Cả hai quyền quản lý được giữ nguyên. Bên thu thập và Bên bỏ phiếu đều phải ký. Không có khoản thanh toán nào được cho phép."
           }
         },
         "zh-Hans": {
@@ -14161,6 +15355,12 @@
             "value": "Test kimliği için sürüm 1’den 2’ye. Oy veren’in test onayı iznini kaldırın (%@). İki yönetim izni de kalır. Toplayıcı ve Oy veren ikisi de imzalamalıdır. Bu işlem hiçbir ödemeye izin vermez."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản 1 lên 2 cho danh tính thử nghiệm. Bỏ quyền chấp thuận thử nghiệm của Bên bỏ phiếu (%@). Cả hai quyền quản lý được giữ nguyên. Bên thu thập và Bên bỏ phiếu đều phải ký. Không có khoản thanh toán nào được cho phép."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14229,6 +15429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test iznini kaldırmak için oy ver"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ phiếu gỡ quyền thử nghiệm"
           }
         },
         "zh-Hans": {
@@ -14301,6 +15507,12 @@
             "value": "Oy veren"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên bỏ phiếu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14369,6 +15581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dosya bekleniyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chờ tệp"
           }
         },
         "zh-Hans": {
@@ -14441,6 +15659,12 @@
             "value": "İşlem bekleniyor"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chờ thao tác"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14509,6 +15733,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Onayladığınızda bu cihaz yanıtınızı imzalar. İsteği gönderen kişi imzalı yanıtı saklar. Yanıtı başkalarına gösterebilir ve onlar bu cihazın imzaladığını kontrol edebilir. Pact imzalı bir yanıtı geri alamaz. Pact imzalı bir yanıtın hukuki sonuç doğurup doğurmadığına karar vermez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi bạn chấp thuận, thiết bị này ký câu trả lời của bạn. Người hỏi giữ câu trả lời đã ký. Họ có thể cho người khác xem, và những người đó có thể kiểm tra rằng thiết bị này đã ký. Pact không thể lấy lại câu trả lời đã ký. Pact không quyết định câu trả lời đã ký có hiệu lực pháp lý hay không."
           }
         },
         "zh-Hans": {
@@ -14581,6 +15811,12 @@
             "value": "Test kimliğinin tamamı"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toàn bộ danh tính thử nghiệm"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14649,6 +15885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Evet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có"
           }
         },
         "zh-Hans": {
@@ -14721,6 +15963,12 @@
             "value": "D2 için bir teyit imzaladınız."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã ký xác nhận gửi D2."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14791,6 +16039,12 @@
             "value": "D2 için bir ret imzaladınız."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã ký lời từ chối gửi D2."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14859,6 +16113,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "kişi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "liên hệ"
           }
         },
         "zh-Hans": {

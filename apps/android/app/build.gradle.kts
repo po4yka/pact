@@ -34,6 +34,7 @@ android {
                 "zh-rCN",
                 "zh-rTW",
                 "b+es+419",
+                "vi",
             )
     }
 

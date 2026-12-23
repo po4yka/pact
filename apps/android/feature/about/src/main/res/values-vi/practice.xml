@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Luyện tập</string>
+    <string name="request_lesson">Đọc một phản hồi</string>
+    <string name="request_notice">Chỉ để luyện tập. Bài tập này không gửi yêu cầu nào.</string>
+    <string name="request_question">Bạn có thể kết luận gì?</string>
+    <string name="contact_lesson">So sánh hai mã</string>
+    <string name="contact_notice">Mã mẫu. Không thiết bị nào được liên kết.</string>
+    <string name="contact_instruction">So sánh từng cặp. Dấu chỉ giúp bạn nhớ vị trí đang đọc.</string>
+    <string name="contact_same">Mọi hàng đều khớp</string>
+    <string name="contact_explain">Khi gặp trực tiếp, mỗi điện thoại hiện một cột. So sánh các hàng cùng số. Dừng lại nếu có ký tự nào khác.</string>
+    <string name="contact_equal">Mọi hàng đều khớp. Khi kiểm tra thật, bạn còn phải xác nhận người đang ở cùng bạn là ai.</string>
+    <string name="contact_difference">Mã khác nhau ở hàng %1$s. Dừng so sánh.</string>
+    <string name="contact_row">Hàng %1$s</string>
+    <string name="contact_retry">Mã mới</string>
+    <string name="lesson_correct">Đúng</string>
+    <string name="lesson_review">Xem giải thích</string>
+    <string name="lesson_next">Ví dụ tiếp theo</string>
+    <string name="lesson_reset">Bắt đầu lại</string>
+    <string name="lesson_count">Ví dụ %1$s trên %2$s</string>
+    <string name="request_decline">Thiết bị đã ký lời từ chối. Cả hai chữ ký đều hợp lệ.</string>
+    <string name="request_decline_why">Chữ ký cho biết khóa thiết bị nào đã ký phản hồi. Thiết bị đã từ chối yêu cầu.</string>
+    <string name="request_expired">Đã quá thời hạn trước khi phản hồi đến.</string>
+    <string name="request_expired_why">Phản hồi đến muộn không thể xác nhận yêu cầu này. Nếu cần, hãy bắt đầu lượt kiểm tra mới.</string>
+    <string name="request_invalid">Một chữ ký không khớp với khóa dự kiến.</string>
+    <string name="request_invalid_why">Bạn không thể dựa vào phản hồi này. Hãy gặp trực tiếp để cùng kiểm tra khóa.</string>
+    <string name="request_unknown">Ứng dụng đã đóng trước khi xác minh được kết quả gửi phản hồi.</string>
+    <string name="request_unknown_why">Kiểm tra trạng thái đã lưu trước khi thử lại. Việc bị gián đoạn không chứng minh rằng gửi không thành công.</string>
+    <string name="request_approve">Thiết bị đã ký sự chấp thuận. Cả hai chữ ký và việc kiểm tra thời hạn đều đạt.</string>
+    <string name="request_approve_why">Thiết bị đã chấp thuận yêu cầu này. Điều này không chứng minh rằng đã có thanh toán.</string>
+    <string name="approved">Yêu cầu đã được chấp thuận</string>
+    <string name="declined">Yêu cầu đã bị từ chối</string>
+    <string name="invalid">Không xác minh được phản hồi</string>
+    <string name="expired">Đã quá thời hạn</string>
+    <string name="unknown">Không rõ kết quả</string>
+    <string name="requests_title">Phản hồi mẫu</string>
+    <string name="contacts_title">Mã mẫu</string>
+    <string name="lesson_your_answer">Câu trả lời của bạn: %1$s</string>
+    <string name="lesson_correct_answer">Đáp án đúng: %1$s</string>
+    <string name="contact_marked">Số hàng đã đánh dấu: %1$s trên %2$s</string>
+    <string name="contact_different">Hai mã khác nhau</string>
+    <string name="contact_which">Hàng nào khác?</string>
+    <string name="contact_back">Quay lại mã</string>
+</resources>
