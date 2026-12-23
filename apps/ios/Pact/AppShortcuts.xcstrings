@@ -10,6 +10,12 @@
             "value" : "تجهيز طلب في ${applicationName}"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připravit žádost v aplikaci ${applicationName}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -133,6 +139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "قفل ${applicationName}"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamknout ${applicationName}"
           }
         },
         "de" : {
@@ -260,6 +272,12 @@
             "value" : "قفل الخزنة في ${applicationName}"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamknout trezor v aplikaci ${applicationName}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فتح ${applicationName}"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít ${applicationName}"
           }
         },
         "de" : {

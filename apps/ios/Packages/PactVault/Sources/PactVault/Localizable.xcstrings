@@ -10,6 +10,12 @@
             "value" : "إغلاق"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavřít"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -133,6 +139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أُلغي الإجراء"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akce zrušena"
           }
         },
         "de" : {
@@ -260,6 +272,12 @@
             "value" : "التقت Anna وBoris لإقران هاتفيهما. تتلاءم حافتا الاتفاق المقسوم. يجب أن يتطابق الرمزان على الهاتفين. إذا اختلف حرف واحد، فيجب التوقف."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna a Boris se scházejí, aby spárovali své telefony. Hrany rozdělené dohody do sebe zapadají. Na obou telefonech se musí shodovat oba kódy. Pokud se liší byť jen jeden znak, skončete."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ترسل Anna طلبًا مشفّرًا إلى الهاتف الذي أقرنته مع Boris. يحدد المستلم والمبلغ والموعد النهائي للرد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna posílá šifrovanou žádost na telefon, který při párování přiřadila Borisovi. Žádost uvádí příjemce, částku a lhůtu pro odpověď."
           }
         },
         "de" : {
@@ -510,6 +534,12 @@
             "value" : "في آخر فحص، احتفظ Pact بإصدار مفتاح الاستلام ⁨%@⁩."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Při poslední kontrole měl Pact stále uloženou verzi %@ klíče příjemce."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -633,6 +663,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "رجوع"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zpět"
           }
         },
         "de" : {
@@ -760,6 +796,12 @@
             "value" : "يعرض الهاتفان الرمز النموذجي نفسه. 2، 4، 7."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oba telefony ukazují stejný ukázkový kód. 2, 4, 7."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -883,6 +925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "البايتات المحتفظ بها للطلبات المفتوحة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajty vyhrazené pro otevřené žádosti"
           }
         },
         "de" : {
@@ -1010,6 +1058,12 @@
             "value" : "ملغى"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušeno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1133,6 +1187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يحتفظ التنظيف بسجل القرارات ولا يوفر مساحة لسجلات جديدة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čištění zachová historii rozhodnutí a neuvolní místo pro nové záznamy."
           }
         },
         "de" : {
@@ -1260,6 +1320,12 @@
             "value" : "التبادل متوقف في نسخة الإصدار. لا تزال ملفات تعريف البروتوكول بحاجة إلى اعتماد."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ve vydané verzi je výměna vypnutá. Profily protokolu teprve čekají na schválení."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1383,6 +1449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "كيف يمكنك التحقق من طلب المال؟ لا يربط هذا المثال أي هواتف ولا يرسل أي طلبات."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak ověřit žádost o peníze? Tento příklad telefony nepáruje ani neposílá žádosti."
           }
         },
         "de" : {
@@ -1510,6 +1582,12 @@
             "value" : "في هذه النسخة التجريبية، يمكن إعداد خزنة، والإقران بجهة اتصال، وإرسال الطلبات. تستخدم التمارين بيانات نموذجية. ولا تربط أي هواتف ولا ترسل أي طلبات."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V této zkušební verzi můžete nastavit trezor, spárovat se s kontaktem a posílat žádosti. Cvičení používají ukázková data. Telefony nikdy nepárují ani neposílají žádosti."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1633,6 +1711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إصدار المفتاح ⁨%@⁩"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verze klíče %@"
           }
         },
         "de" : {
@@ -1760,6 +1844,12 @@
             "value" : "يشفّر Pact البيانات المحفوظة بمفتاح جديد. تبقى بياناتك. لا يمكنك العودة إلى المفتاح السابق."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact zašifruje uložená data novým klíčem. Data zůstanou. K předchozímu klíči se nelze vrátit."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1883,6 +1973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "السجلات"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Záznamy"
           }
         },
         "de" : {
@@ -2010,6 +2106,12 @@
             "value" : "السجلات المحتفظ بها للطلبات المفتوحة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Záznamy vyhrazené pro otevřené žádosti"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2133,6 +2235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هل يتم تدوير مفتاح التشفير؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyměnit šifrovací klíč?"
           }
         },
         "de" : {
@@ -2260,6 +2368,12 @@
             "value" : "التخزين، بالبايت"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Úložiště, bajty"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2383,6 +2497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الرد هو لا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpověď zní ne."
           }
         },
         "de" : {
@@ -2510,6 +2630,12 @@
             "value" : "إلغاء"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušit"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2633,6 +2759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يتم تأكيد التغيير"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Změna není potvrzená"
           }
         },
         "de" : {
@@ -2760,6 +2892,12 @@
             "value" : "جارٍ تغيير مفتاح التشفير"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výměna šifrovacího klíče"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2883,6 +3021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ تغيير مفتاح الاستلام"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výměna klíče příjemce"
           }
         },
         "de" : {
@@ -3010,6 +3154,12 @@
             "value" : "الفحص مرة أخرى"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat znovu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3133,6 +3283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فحص تخزين مفتاح الاستلام"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat uložení klíče příjemce"
           }
         },
         "de" : {
@@ -3260,6 +3416,12 @@
             "value" : "فحص التغيير الأخير"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolujte poslední změnu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3383,6 +3545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب فحص الشروط والموعد النهائي. تسري الموافقة على ذلك الطلب فقط. ولا يمكنها استبعاد الاحتيال."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolujte podmínky a lhůtu. Schválení platí jen pro tuto žádost. Podvod vyloučit nemůže."
           }
         },
         "de" : {
@@ -3510,6 +3678,12 @@
             "value" : "يجب فحص رمز الدخول في الإعدادات. يحتاج Pact إلى رمز دخول لحماية الخزنة على هذا الجهاز."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolujte kód v Nastavení. K ochraně trezoru v tomto zařízení Pact potřebuje kód."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3633,6 +3807,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ فحص تخزين مفتاح الاستلام"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrola uložení klíče příjemce"
           }
         },
         "de" : {
@@ -3760,6 +3940,12 @@
             "value" : "جارٍ فحص الخزنة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrola trezoru"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3883,6 +4069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مقارنة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porovnejte."
           }
         },
         "de" : {
@@ -4010,6 +4202,12 @@
             "value" : "متابعة الإعداد"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračovat v nastavení"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4133,6 +4331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "متابعة الإعداد على هذا الجهاز."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračujte v nastavení na tomto zařízení."
           }
         },
         "de" : {
@@ -4260,6 +4464,12 @@
             "value" : "جارٍ متابعة الإعداد"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračuje se v nastavení"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4383,6 +4593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إنشاء خزنة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vytvořit trezor"
           }
         },
         "de" : {
@@ -4510,6 +4726,12 @@
             "value" : "جارٍ إنشاء الخزنة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vytváření trezoru"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4633,6 +4855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "قرار."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozhodněte."
           }
         },
         "de" : {
@@ -4760,6 +4988,12 @@
             "value" : "مصادقة الجهاز غير متاحة مؤقتًا. يجب الفحص مرة أخرى لاحقًا."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověření zařízení dočasně není k dispozici. Zkuste to znovu později."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4883,6 +5117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "دعم الجهاز"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpora zařízení"
           }
         },
         "de" : {
@@ -5010,6 +5250,12 @@
             "value" : "تم تغيير مفتاح التشفير."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šifrovací klíč je vyměněn."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5133,6 +5379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "شروط دقيقة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přesné podmínky."
           }
         },
         "de" : {
@@ -5260,6 +5512,12 @@
             "value" : "المثال · %lld من %lld"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Příklad · %1$lld z %2$lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5383,6 +5641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "صوت مألوف."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Známý hlas."
           }
         },
         "de" : {
@@ -5510,6 +5774,12 @@
             "value" : "العائلة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rodinný"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5633,6 +5903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الانتقال إلى الخزنة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přejít do trezoru"
           }
         },
         "de" : {
@@ -5760,6 +6036,12 @@
             "value" : "الاستجابة اللمسية"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptická odezva"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5883,6 +6165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "كيف يعمل Pact"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak Pact funguje"
           }
         },
         "de" : {
@@ -6010,6 +6298,12 @@
             "value" : "في الإعدادات، يجب فتح Face ID & Passcode وتفعيل رمز دخول."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Nastavení otevřete Face ID a kód a zapněte kód."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6133,6 +6427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "في الإعدادات، يجب فتح Touch ID & Passcode وتفعيل رمز دخول."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Nastavení otevřete Touch ID a kód a zapněte kód."
           }
         },
         "de" : {
@@ -6260,6 +6560,12 @@
             "value" : "في الإعدادات، يجب تفعيل رمز دخول للجهاز."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Nastavení zapněte kód zařízení."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6383,6 +6689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "في هذا الإصدار، يمكنك إعداد خزنة على هاتفك. تستخدم التمارين بيانات نموذجية. ولا تربط أي هواتف ولا ترسل أي طلبات."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V této verzi můžete v telefonu nastavit trezor. Cvičení používají ukázková data. Telefony nikdy nepárují ani neposílají žádosti."
           }
         },
         "de" : {
@@ -6510,6 +6822,12 @@
             "value" : "مفتاح الطلبات الواردة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klíč pro příchozí žádosti"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6633,6 +6951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تبدأ العملية"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Začíná to"
           }
         },
         "de" : {
@@ -6760,6 +7084,12 @@
             "value" : "قفل الخزنة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamknout trezor"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6883,6 +7213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يؤدي قفل الخزنة إلى تجاهل الاسم غير المحفوظ."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamknutím trezoru se neuložený název zahodí."
           }
         },
         "de" : {
@@ -7010,6 +7346,12 @@
             "value" : "لقاء."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejděte se."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7133,6 +7475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "خزنتي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Můj trezor"
           }
         },
         "de" : {
@@ -7260,6 +7608,12 @@
             "value" : "المشهد التالي"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Další scéna"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7383,6 +7737,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "طلب واحد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedna žádost."
           }
         },
         "de" : {
@@ -7510,6 +7870,12 @@
             "value" : "فتح على هذا الجهاز"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít v tomto zařízení"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7630,6 +7996,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "cs" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -7760,6 +8132,12 @@
             "value" : "لا يمكن لـ Pact الوصول إلى الخزنة. يجب فتح قفل جهازك والفحص مرة أخرى."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemá přístup k trezoru. Odemkněte zařízení a zkontrolujte to znovu."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7883,6 +8261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا يمكن لـ Pact قراءة هذه الصيغة. يجب فحص الخزنة مرة أخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tento formát nedokáže přečíst. Zkontrolujte trezor znovu."
           }
         },
         "de" : {
@@ -8010,6 +8394,12 @@
             "value" : "لا يمكن لـ Pact التحقق من الخزنة. يجب الاحتفاظ بالبيانات وفحص الجهاز مرة أخرى."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemůže trezor ověřit. Data nemažte a zařízení zkontrolujte znovu."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8133,6 +8523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يعيد Pact الفحص عند عودتك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po návratu to Pact znovu zkontroluje."
           }
         },
         "de" : {
@@ -8260,6 +8656,12 @@
             "value" : "تعذر على Pact إكمال العملية. يجب المحاولة مرة أخرى."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemohl operaci dokončit. Zkuste to znovu."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8383,6 +8785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يخزّن Pact بياناتك المشفّرة على هذا الجهاز."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ukládá vaše šifrovaná data v tomto zařízení."
           }
         },
         "de" : {
@@ -8510,6 +8918,12 @@
             "value" : "إيقاف مؤقت"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozastavit"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8633,6 +9047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "شخصية"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osobní"
           }
         },
         "de" : {
@@ -8760,6 +9180,12 @@
             "value" : "تشغيل"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přehrát"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8883,6 +9309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التفضيلات"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Předvolby"
           }
         },
         "de" : {
@@ -9010,6 +9442,12 @@
             "value" : "قراءة رد نموذجي"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přečíst ukázkovou odpověď"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9133,6 +9571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "طلب حقيقي؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skutečná žádost?"
           }
         },
         "de" : {
@@ -9260,6 +9704,12 @@
             "value" : "تم تغيير مفتاح الاستلام."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klíč příjemce je vyměněn."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9383,6 +9833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تدوير مفتاح التشفير"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyměnit šifrovací klíč"
           }
         },
         "de" : {
@@ -9510,6 +9966,12 @@
             "value" : "تدوير المفتاح"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyměnit klíč"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9633,6 +10095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تدوير مفتاح الاستلام"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyměnit klíč příjemce"
           }
         },
         "de" : {
@@ -9760,6 +10228,12 @@
             "value" : "هل يتم تدوير مفتاح الاستلام؟"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyměnit klíč příjemce?"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9883,6 +10357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حفظ الاسم"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložit název"
           }
         },
         "de" : {
@@ -10010,6 +10490,12 @@
             "value" : "الاسم المحفوظ"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložený název"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10133,6 +10619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ حفظ الاسم"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukládání názvu"
           }
         },
         "de" : {
@@ -10260,6 +10752,12 @@
             "value" : "مشاهدة مثال"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazit příklad"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10383,6 +10881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعيين رمز دخول للجهاز"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavte kód zařízení"
           }
         },
         "de" : {
@@ -10510,6 +11014,12 @@
             "value" : "الإعداد غير مكتمل"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavení není dokončené"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10633,6 +11143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أُلغي تسجيل الدخول"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přihlášení zrušeno"
           }
         },
         "de" : {
@@ -10760,6 +11276,12 @@
             "value" : "رد موقّع."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podepsaná odpověď."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10883,6 +11405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يتصل بـ Anna شخص يشبه صوته صوت Boris ويطلب منها تحويل المال. تنهي المكالمة. كيف يمكنها التحقق ممن أرسل الطلب؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Někdo, kdo zní jako Boris, volá Anně a žádá ji o převod peněz. Anna zavěsí. Jak si může ověřit, od koho žádost je?"
           }
         },
         "de" : {
@@ -11010,6 +11538,12 @@
             "value" : "البيانات المخزنة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložená data"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11133,6 +11667,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ربما تم حفظ التغيير. يجب فتح قفل الخزنة لفحصه. لن يكرر Pact التغيير."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Změna se možná uložila. Zkontrolujte ji odemknutím trezoru. Pact změnu nezopakuje."
           }
         },
         "de" : {
@@ -11260,6 +11800,12 @@
             "value" : "يحمي مفتاح التشفير البيانات على هذا الجهاز. يحتفظ تغييره ببياناتك المحفوظة."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šifrovací klíč chrání data v tomto zařízení. Při jeho výměně uložená data zůstanou."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11383,6 +11929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يزداد الرقم عند تغيير المفتاح."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Číslo se zvýší při každé výměně klíče."
           }
         },
         "de" : {
@@ -11510,6 +12062,12 @@
             "value" : "لا يمكن للمفتاح السابق سوى استلام الطلبات لمدة تصل إلى 24 ساعة. تنهي إعادة التشغيل أو عدم دقة الساعة أو تدوير آخر هذه المدة فورًا. بعد ذلك لا يمكن لـ Pact فتح الطلبات المخصصة للمفتاح السابق."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Předchozí klíč může už jen přijímat žádosti, nejdéle 24 hodin. Restart, nejistý čas nebo další výměna toto období okamžitě ukončí. Potom Pact žádosti pro předchozí klíč neotevře."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11633,6 +12191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يفتح مفتاح الاستلام الطلبات الواردة. ويحمي مفتاح منفصل البيانات المخزنة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klíč příjemce otevírá příchozí žádosti. Uložená data chrání samostatný klíč."
           }
         },
         "de" : {
@@ -11760,6 +12324,12 @@
             "value" : "تغير الاسم المحفوظ. يجب اختيار اسم مرة أخرى أو استخدام الاسم المحفوظ."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložený název se změnil. Vyberte název znovu, nebo použijte uložený název."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11883,6 +12453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "وقّع الهاتف الذي أقرنته Anna مع Boris رفضًا لهذا الطلب. لا ترسل Anna أي مال."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon, který Anna při párování přiřadila Borisovi, podepsal odmítnutí této žádosti. Anna žádné peníze neposílá."
           }
         },
         "de" : {
@@ -12010,6 +12586,12 @@
             "value" : "مفتاح الاستلام المخزّن يطابق هذه الخزنة."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložený klíč příjemce odpovídá tomuto trezoru."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12133,6 +12715,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تغيرت الخزنة. يجب فتح قفلها مرة أخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezor se změnil. Odemkněte ho znovu."
           }
         },
         "de" : {
@@ -12260,6 +12848,12 @@
             "value" : "الخزنة مقفلة. يجب فحصها مرة أخرى لفتح قفلها."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezor je zamčený. Chcete-li ho odemknout, zkontrolujte ho znovu."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12383,6 +12977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا تختبر هذه الفحوص الوصول إلى الخزنة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyto kontroly netestují přístup k trezoru."
           }
         },
         "de" : {
@@ -12510,6 +13110,12 @@
             "value" : "لا يوجد في هذا الجهاز عتاد محمي للمفاتيح. تحتفظ الخزنة بمفاتيحها في سلسلة مفاتيح النظام."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto zařízení nemá chráněný hardware pro klíče. Trezor uchovává své klíče v systémové klíčence."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12633,6 +13239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "في هذا الجهاز عتاد محمي للمفاتيح. تحتاج مفاتيح التوقيع إلى فحص منفصل."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto zařízení má chráněný hardware pro klíče. Podpisové klíče vyžadují samostatnou kontrolu."
           }
         },
         "de" : {
@@ -12760,6 +13372,12 @@
             "value" : "يساعدك هذا الاسم على تمييز الخزنة على هذا الجهاز."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento název vám pomůže trezor v tomto zařízení poznat."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12883,6 +13501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يسري هذا الإعداد حتى إعادة تشغيل Pact."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto nastavení platí do restartu aplikace Pact."
           }
         },
         "de" : {
@@ -13010,6 +13634,12 @@
             "value" : "تستخدم هذه الخزنة صيغة أقدم. يجب ترقيتها لاستخدام السجل. بعد الترقية، لن تتمكن الإصدارات الأقدم من Pact من فتحها. لا يمكنك التراجع عن الترقية."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento trezor používá starší formát. Chcete-li používat deník, převeďte trezor na novější formát. Po převodu ho starší verze aplikace Pact neotevřou. Převod nelze vrátit zpět."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13133,6 +13763,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تستخدم هذه الخزنة الصيغة الحالية. يعرض السجل القيود المحلية فقط. التبادل متوقف في نسخة الإصدار."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento trezor používá aktuální formát. Deník ukazuje jen místní záznamy. Ve vydané verzi je výměna vypnutá."
           }
         },
         "de" : {
@@ -13260,6 +13896,12 @@
             "value" : "للاطلاع على صيغة الخزنة، يجب فتح قفل الخزنة وفتح السجل المحلي. يؤدي تجهيز السجل إلى ترقية خزنة ذات صيغة أقدم."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formát trezoru zobrazíte tak, že odemknete trezor a otevřete Místní deník. Přípravou deníku se trezor ve starším formátu převede na novější."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13383,6 +14025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المحاولة مرة أخرى"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkusit znovu"
           }
         },
         "de" : {
@@ -13510,6 +14158,12 @@
             "value" : "التجربة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyzkoušejte si to"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13633,6 +14287,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تجربة رموز نموذجية"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyzkoušet ukázkové kódy"
           }
         },
         "de" : {
@@ -13760,6 +14420,12 @@
             "value" : "فتح قفل الخزنة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odemknout trezor"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13883,6 +14549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ فتح قفل الخزنة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odemykání trezoru"
           }
         },
         "de" : {
@@ -14010,6 +14682,12 @@
             "value" : "تغيير غير محفوظ"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuložená změna"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14133,6 +14811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب استخدام المصادقة بالمقاييس الحيوية أو رمز دخول جهازك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použijte biometrické ověření nebo kód zařízení."
           }
         },
         "de" : {
@@ -14260,6 +14944,12 @@
             "value" : "استخدام الاسم المحفوظ"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použít uložený název"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14383,6 +15073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب استخدام رمز دخول جهازك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použijte kód zařízení."
           }
         },
         "de" : {
@@ -14510,6 +15206,12 @@
             "value" : "الخزنة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezor"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14633,6 +15335,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم فحص الخزنة. يجب مراجعة القيم الحالية. لم يكرر Pact التغيير."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezor je zkontrolovaný. Zkontrolujte aktuální hodnoty. Pact změnu nezopakoval."
           }
         },
         "de" : {
@@ -14760,6 +15468,12 @@
             "value" : "الخزنة مقفلة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezor je zamčený"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14883,6 +15597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اسم الخزنة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Název trezoru"
           }
         },
         "de" : {
@@ -15010,6 +15730,12 @@
             "value" : "تم حفظ اسم الخزنة."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Název trezoru je uložen."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15133,6 +15859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الخزنة غير متاحة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezor není k dispozici"
           }
         },
         "de" : {
@@ -15260,6 +15992,12 @@
             "value" : "وماذا لو كان الرد"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Co když odpověď"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15383,6 +16121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "العمل"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pracovní"
           }
         },
         "de" : {
@@ -15510,6 +16254,12 @@
             "value" : "خزنتك المحلية"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Váš místní trezor"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15633,6 +16383,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "خزنتك مقفلة. يمكنك المحاولة مرة أخرى عند الاستعداد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Váš trezor je zamčený. Můžete to zkusit znovu."
           }
         },
         "de" : {
@@ -15760,6 +16516,12 @@
             "value" : "حضوريًا."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "osobně."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15883,6 +16645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "نعم؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zní ano?"
           }
         },
         "de" : {
@@ -16010,6 +16778,12 @@
             "value" : "بنفسك."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na příkladu."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16133,6 +16907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "السجل المحلي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místní deník"
           }
         },
         "de" : {
@@ -16260,6 +17040,12 @@
             "value" : "غير مجهّز"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepřipraveno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16383,6 +17169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مجهّز"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připraveno"
           }
         },
         "de" : {
@@ -16510,6 +17302,12 @@
             "value" : "تم تجهيز السجل المحلي."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místní deník je připraven."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16633,6 +17431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد جهات اتصال محلية."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádné místní kontakty."
           }
         },
         "de" : {
@@ -16760,6 +17564,12 @@
             "value" : "تجهيز سجل خاص لقيود جهات الاتصال وسجل الطلبات على هذا الجهاز."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připravte na tomto zařízení soukromý deník pro omezení kontaktů a historii žádostí."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16883,6 +17693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ تجهيز السجل"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Příprava deníku"
           }
         },
         "de" : {
@@ -17010,6 +17826,12 @@
             "value" : "تجهيز السجل"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připravit deník"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17133,6 +17955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا تستورد الترقية بيانات تجريبية ولا تفعّل التبادل العام."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Převod na novější formát neimportuje zkušební data ani nezapíná veřejnou výměnu."
           }
         },
         "de" : {
@@ -17260,6 +18088,12 @@
             "value" : "هل تتم ترقية هذه الخزنة؟"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Převést tento trezor na novější formát?"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17383,6 +18217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ترقية الخزنة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Převést trezor na novější formát"
           }
         },
         "de" : {
@@ -17510,6 +18350,12 @@
             "value" : "لن تتمكن الإصدارات الأقدم من Pact من فتح هذه الخزنة بعد الآن."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starší verze aplikace Pact už tento trezor neotevřou."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17633,6 +18479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "طلب مستلم"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přijatá žádost"
           }
         },
         "de" : {
@@ -17760,6 +18612,12 @@
             "value" : "طلب مرسل"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odeslaná žádost"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17883,6 +18741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الموعد النهائي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lhůta"
           }
         },
         "de" : {
@@ -18010,6 +18874,12 @@
             "value" : "نشط"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivní"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18133,6 +19003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "موقوف مؤقتًا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozastaveno"
           }
         },
         "de" : {
@@ -18260,6 +19136,12 @@
             "value" : "الثقة ملغاة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odvoláno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18383,6 +19265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "في انتظار المراجعة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čeká na kontrolu"
           }
         },
         "de" : {
@@ -18510,6 +19398,12 @@
             "value" : "في انتظار الرد"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čeká na odpověď"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18633,6 +19527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تمت الموافقة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schváleno"
           }
         },
         "de" : {
@@ -18760,6 +19660,12 @@
             "value" : "مرفوض"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odmítnuto"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18883,6 +19789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "منتهي الصلاحية"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platnost vypršela"
           }
         },
         "de" : {
@@ -19010,6 +19922,12 @@
             "value" : "أُبطل بسبب تغيير في الثقة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zneplatněno změnou důvěry"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19133,6 +20051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "سجل الوصول"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historie přístupu"
           }
         },
         "de" : {
@@ -19260,6 +20184,12 @@
             "value" : "تلزم مراجعة جديدة. لم يتم حفظ أي رد."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je nutná nová kontrola. Žádná odpověď se neuložila."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19383,6 +20313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب انتظار رد، وعدم تكرار الطلب."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počkejte na odpověď. Žádost neopakujte."
           }
         },
         "de" : {
@@ -19510,6 +20446,12 @@
             "value" : "تم حفظ رد. لا يجوز التوقيع مرة أخرى. التسليم غير متاح هنا."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpověď je uložená. Znovu nepodepisujte. Doručení tu není k dispozici."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19633,6 +20575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب فحص النتيجة المحفوظة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolujte uložený výsledek."
           }
         },
         "de" : {
@@ -19760,6 +20708,12 @@
             "value" : "يجب قفل الخزنة وإعادة فتحها لفحص الحالة المحفوظة."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chcete-li zkontrolovat uložený stav, zamkněte trezor a otevřete ho znovu."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19883,6 +20837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب رفع قيد الوصول قبل طلب جديد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Před novou žádostí vyřešte omezení přístupu."
           }
         },
         "de" : {
@@ -20010,6 +20970,12 @@
             "value" : "السجل ممتلئ تقريبًا. قد لا يتسع لإدخال جديد."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deník je téměř plný. Nový záznam se nemusí vejít."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20133,6 +21099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "البايتات القابلة للإزالة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajty, které lze odstranit"
           }
         },
         "de" : {
@@ -20260,6 +21232,12 @@
             "value" : "سعة السجل"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapacita deníku"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20383,6 +21361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التشخيص"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostika"
           }
         },
         "de" : {
@@ -20510,6 +21494,12 @@
             "value" : "فحوص الجهاز"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroly zařízení"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20633,6 +21623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مشاركة تقرير الإصدار"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sdílet zprávu o sestavení"
           }
         },
         "de" : {
@@ -20760,6 +21756,12 @@
             "value" : "تعذر على Pact قراءة إصدار النواة."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemohl zjistit verzi jádra."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20883,6 +21885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تقرير الإصدار"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zpráva o sestavení"
           }
         },
         "de" : {
@@ -21010,6 +22018,12 @@
             "value" : "تتم مشاركة النص في هذا القسم فقط. تبقى فحوص الجهاز على هذا الهاتف."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sdílí se jen text v tomto oddílu. Kontroly zařízení zůstávají v tomto telefonu."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21133,6 +22147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هل يتم حذف بيانات الطلبات والردود؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smazat data žádostí a odpovědí?"
           }
         },
         "de" : {
@@ -21260,6 +22280,12 @@
             "value" : "حذف بيانات الإدخالات المغلقة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smazat data uzavřených záznamů"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21383,6 +22409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم حذف بيانات الطلبات والردود."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data žádostí a odpovědí jsou smazána."
           }
         },
         "de" : {
@@ -21510,6 +22542,12 @@
             "value" : "الأيام بعد الموعد النهائي قبل التنظيف التلقائي"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počet dní od lhůty do automatického čištění"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21633,6 +22671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يزيل هذا نهائيًا بيانات الطلبات والردود للإدخالات المغلقة، حتى الحديثة منها. يتم الاحتفاظ بالعمليات المعلّقة وبالردود التي لا تزال متاحة للتسليم."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tím se trvale odstraní data žádostí a odpovědí u uzavřených záznamů, i nedávných. Čekající operace a odpovědi, které ještě lze doručit, zůstanou."
           }
         },
         "de" : {
@@ -21760,6 +22804,12 @@
             "value" : "الاسم المحلي لا يتحقق من جهة الاتصال هذه."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místní název tento kontakt neověřuje."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21883,6 +22933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يمكن لإعادة التشغيل أو تغيير في الساعة إغلاق النافذة الزمنية مبكرًا. يجب إعادة فتح الخزنة لفحص الحالة الحالية."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart nebo změna hodin může časové okno uzavřít dříve. Otevřete trezor znovu a zkontrolujte aktuální stav."
           }
         },
         "de" : {

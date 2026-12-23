@@ -10,6 +10,12 @@
             "value" : "‏⁨%@⁩، غير مستخدم هنا، ⁨%@⁩"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Tady se nepoužívá, %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -133,6 +139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "‏⁨%@⁩، مستخدم هنا، ⁨%@⁩"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Tady se používá, %@"
           }
         },
         "de" : {
@@ -260,6 +272,12 @@
             "value" : "أحد الإثباتات غير صالح. رفض Pact العملية."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Důkaz není platný. Pact operaci zamítl."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حول Pact"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aplikaci Pact"
           }
         },
         "de" : {
@@ -510,6 +534,12 @@
             "value" : "إعادة ضم النصفين"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znovu spojit poloviny"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -633,6 +663,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مرشَّح"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandidát"
           }
         },
         "de" : {
@@ -760,6 +796,12 @@
             "value" : "ملفات التعريف التشفيرية"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptografické profily"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -883,6 +925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التوقيعات الرقمية"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitální podpisy"
           }
         },
         "de" : {
@@ -1010,6 +1058,12 @@
             "value" : "تشفير الكبسولات"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šifrování kapslí"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1133,6 +1187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "النصفان منفصلان"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poloviny rozdělené"
           }
         },
         "de" : {
@@ -1260,6 +1320,12 @@
             "value" : "النصفان متحاذيان"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poloviny spojené"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1383,6 +1449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مرشَّح منفَّذ"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Implementovaný kandidát"
           }
         },
         "de" : {
@@ -1510,6 +1582,12 @@
             "value" : "جارٍ التحميل"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítání"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1633,6 +1711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إبعاد النصفين"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oddělit poloviny"
           }
         },
         "de" : {
@@ -1760,6 +1844,12 @@
             "value" : "يبعد النصفين ثم يعيدهما."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oddělí poloviny a zase je vrátí."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1883,6 +1973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "غير مستخدم في هذا الإصدار"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V této verzi se nepoužívá"
           }
         },
         "de" : {
@@ -2010,6 +2106,12 @@
             "value" : "لا يمكن لـ Pact إظهار هذه البيانات"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemůže tato data zobrazit"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2133,6 +2235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذر على Pact تأكيد النتيجة. يجب فتح البيانات مرة أخرى للاطلاع على الحالة الحالية."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemohl potvrdit výsledek. Otevřete data znovu a zkontrolujte aktuální stav."
           }
         },
         "de" : {
@@ -2260,6 +2368,12 @@
             "value" : "تعذر على Pact قراءة بياناته أو كتابتها."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemohl načíst nebo zapsat svá data."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2383,6 +2497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حدث خطأ داخلي في Pact. ليس للعملية نتيجة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V aplikaci Pact došlo k vnitřní chybě. Operace nemá výsledek."
           }
         },
         "de" : {
@@ -2510,6 +2630,12 @@
             "value" : "‏Pact مقفل."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact je zamčený."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2633,6 +2759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يستخدم Pact هذا المرشَّح لتشفير بيانات الخزنة المحلية. صيغته قيد المراجعة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tohoto kandidáta používá k šifrování místních dat trezoru. Jeho formát se posuzuje."
           }
         },
         "de" : {
@@ -2760,6 +2892,12 @@
             "value" : "ملف التعريف"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2883,6 +3021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اختيار ملف تعريف"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte profil"
           }
         },
         "de" : {
@@ -3010,6 +3154,12 @@
             "value" : "يعرض ملف التعريف"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazí profil"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3133,6 +3283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ختم Pact المقسوم"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozdělená pečeť Pact"
           }
         },
         "de" : {
@@ -3260,6 +3416,12 @@
             "value" : "الحالة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stav"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3383,6 +3545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يمكن الضغط على الختم أو سحبه جانبيًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepněte na pečeť nebo ji přetáhněte do strany."
           }
         },
         "de" : {
@@ -3510,6 +3678,12 @@
             "value" : "يمكن الضغط لإعادة ضم النصفين."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepnutím poloviny zase spojíte."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3633,6 +3807,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يمكن الضغط لإبعاد النصفين."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepnutím poloviny oddělíte."
           }
         },
         "de" : {
@@ -3760,6 +3940,12 @@
             "value" : "التفاصيل التقنية"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technické podrobnosti"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3883,6 +4069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يوضح القطع والختم كيف يتلاءم نصفا الاتفاق. في Pact، تتم مقارنة الرموز بينك وبين جهة الاتصال."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Řez a pečeť ukazují, jak do sebe zapadají dvě poloviny dohody. V aplikaci Pact porovnáváte kódy se svým kontaktem."
           }
         },
         "de" : {
@@ -4010,6 +4202,12 @@
             "value" : "صيغة البيانات غير صحيحة. رفضها Pact."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data mají nesprávný formát. Pact je zamítl."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4133,6 +4331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "البيانات ليست حالية. رفض Pact العملية."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data nejsou aktuální. Pact operaci zamítl."
           }
         },
         "de" : {
@@ -4260,6 +4464,12 @@
             "value" : "أُلغيت العملية."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operace byla zrušena."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4383,6 +4593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "صيغ ملفات التعريف هذه قيد المراجعة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyto formáty profilů se posuzují."
           }
         },
         "de" : {
@@ -4510,6 +4726,12 @@
             "value" : "هذا الجهاز أو هذا الإصدار من Pact لا يملك الإمكانية اللازمة."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto zařízení nebo tato verze aplikace Pact nemá potřebnou funkci."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4633,6 +4855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ملف التعريف هذا قيد المراجعة. لا يستخدمه هذا الإصدار من Pact."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento profil se posuzuje. Tato verze aplikace Pact ho nepoužívá."
           }
         },
         "de" : {
@@ -4760,6 +4988,12 @@
             "value" : "هذا الإصدار من Pact لا يعرف ملف التعريف هذا."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tato verze aplikace Pact tento profil nezná."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4883,6 +5117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المحاولة مرة أخرى"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkusit znovu"
           }
         },
         "de" : {
@@ -5010,6 +5250,12 @@
             "value" : "ملف تعريف غير معروف"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neznámý profil"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5133,6 +5379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مستخدم في هذا الإصدار"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V této verzi se používá"
           }
         },
         "de" : {
@@ -5260,6 +5512,12 @@
             "value" : "تشفير الخزنة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šifrování trezoru"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5385,6 +5643,12 @@
             "value" : "إصدار نواة Rust"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verze jádra v Rustu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5508,6 +5772,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إصدار نواة Rust، ⁨%@⁩"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verze jádra v Rustu, %@"
           }
         },
         "de" : {

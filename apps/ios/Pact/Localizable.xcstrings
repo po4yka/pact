@@ -10,6 +10,12 @@
             "value" : "يجب مقارنة كل زوج. لا توجد أجهزة مرتبطة."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porovnejte každou dvojici. Žádná zařízení nejsou spárována."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -133,6 +139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تساعد العلامات على معرفة الموضع فقط."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Značky vám jen pomáhají sledovat, kde jste."
           }
         },
         "de" : {
@@ -260,6 +272,12 @@
             "value" : "فتح جهات الاتصال"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít kontakty"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فتح الطلبات"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít žádosti"
           }
         },
         "de" : {
@@ -510,6 +534,12 @@
             "value" : "المحاولة مرة أخرى"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkusit znovu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -633,6 +663,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا يدعم هذا الجهاز مسح الرموز."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto zařízení nepodporuje skenování kódů."
           }
         },
         "de" : {
@@ -760,6 +796,12 @@
             "value" : "ماسح الرموز غير متاح"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skener kódů není k dispozici"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -883,6 +925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب تعيين قفل للشاشة، ثم فتح العنصر المشارك مرة أخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavte zámek obrazovky a potom sdílenou položku otevřete znovu."
           }
         },
         "de" : {
@@ -1010,6 +1058,12 @@
             "value" : "تعذر على Pact فتح هذا العنصر. يجب إيقاف تسجيل الشاشة إذا كان قيد التشغيل، ثم فتح العنصر مرة أخرى."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemohl tuto položku otevřít. Pokud probíhá nahrávání obrazovky, ukončete ho a potom položku otevřete znovu."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1133,6 +1187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فتح مرة أخرى"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít znovu"
           }
         },
         "de" : {
@@ -1260,6 +1320,12 @@
             "value" : "إغلاق"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavřít"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1383,6 +1449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يسري هذا الإعداد حتى إعادة تشغيل Pact."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto nastavení platí do restartu aplikace Pact."
           }
         },
         "de" : {
@@ -1510,6 +1582,12 @@
             "value" : "الإعدادات"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavení"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1633,6 +1711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إنهاء التمرين"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukončit procvičování"
           }
         },
         "de" : {
@@ -1760,6 +1844,12 @@
             "value" : "مقارنة رموز نموذجية"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porovnat ukázkové kódy"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1883,6 +1973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "قراءة رد نموذجي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přečíst ukázkovou odpověď"
           }
         },
         "de" : {
@@ -2010,6 +2106,12 @@
             "value" : "الاستجابة اللمسية"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptická odezva"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2133,6 +2235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إعدادات النظام الخاصة بـ Pact"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systémová nastavení aplikace Pact"
           }
         },
         "de" : {
@@ -2260,6 +2368,12 @@
             "value" : "حول Pact"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aplikaci Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2383,6 +2497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الوضع التجريبي. يمكن فتح جهات الاتصال للإقران أو لاستئناف تبادل تجريبي."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkušební režim. Chcete-li se spárovat nebo pokračovat ve zkušební výměně, otevřete Kontakty."
           }
         },
         "de" : {
@@ -2510,6 +2630,12 @@
             "value" : "الوضع المحلي. يمكن تجربة رد نموذجي. ويمكن معاينة المسودات، لكن لا يمكن إرسالها."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místní režim. Vyzkoušejte ukázkovou odpověď. Koncepty si můžete prohlédnout, ale nelze je odeslat."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2633,6 +2759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotovo"
           }
         },
         "de" : {
@@ -2760,6 +2892,12 @@
             "value" : "تجهيز طلب"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připravit žádost"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2883,6 +3021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب فتح الطلبات في Pact لاختيار جهة اتصال."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chcete-li vybrat kontakt, otevřete Žádosti v aplikaci Pact."
           }
         },
         "de" : {
@@ -3010,6 +3154,12 @@
             "value" : "لا يمكن لرد متأخر تأكيد هذا الطلب. يمكن بدء فحص جديد عند الحاجة."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozdní odpověď nemůže tuto žádost potvrdit. V případě potřeby spusťte nové ověření."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3133,6 +3283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أحد التوقيعين لا يطابق المفتاح المتوقع."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpis neodpovídá očekávanému klíči."
           }
         },
         "de" : {
@@ -3260,6 +3416,12 @@
             "value" : "حول"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aplikaci"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3383,6 +3545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "كل الصفوف متطابقة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všechny řádky se shodují"
           }
         },
         "de" : {
@@ -3510,6 +3678,12 @@
             "value" : "كل الصفوف متطابقة. يتطلب الفحص الحقيقي أيضًا تأكدك من هوية من معك."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všechny řádky se shodují. Při skutečném ověření musíte také potvrdit, kdo je s vámi."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3633,6 +3807,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مراجعة الشرح"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projděte si vysvětlení"
           }
         },
         "de" : {
@@ -3760,6 +3940,12 @@
             "value" : "يجب فحص الحالة المحفوظة قبل المحاولة مرة أخرى. لا يثبت الانقطاع أن الإرسال فشل."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Než to zkusíte znovu, zkontrolujte uložený stav. Přerušení nedokazuje, že odeslání selhalo."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3883,6 +4069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب مقارنة كل زوج. تساعد العلامات على معرفة الموضع فقط."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porovnejte každou dvojici. Značky vám jen pomáhají sledovat, kde jste."
           }
         },
         "de" : {
@@ -4010,6 +4202,12 @@
             "value" : "مقارنة رمزين"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porovnat dva kódy"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4133,6 +4331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جهات الاتصال"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakty"
           }
         },
         "de" : {
@@ -4260,6 +4464,12 @@
             "value" : "صحيح"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Správně"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4383,6 +4593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الإجابة الصحيحة: ⁨%@⁩"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Správná odpověď: %@"
           }
         },
         "de" : {
@@ -4510,6 +4726,12 @@
             "value" : "انقضى الموعد النهائي"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lhůta uplynula"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4633,6 +4855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المثال %lld من %lld"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Příklad %1$lld z %2$lld"
           }
         },
         "de" : {
@@ -4760,6 +4988,12 @@
             "value" : "قفل الخزنة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamknout trezor"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4883,6 +5117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يقفل خزنة Pact."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamkne trezor aplikace Pact."
           }
         },
         "de" : {
@@ -5010,6 +5250,12 @@
             "value" : "رموز جديدة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nové kódy"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5133,6 +5379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المثال التالي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Další příklad"
           }
         },
         "de" : {
@@ -5260,6 +5512,12 @@
             "value" : "فتح Pact"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5383,6 +5641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يفتح Pact."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevře Pact."
           }
         },
         "de" : {
@@ -5510,6 +5774,12 @@
             "value" : "النتيجة غير معروفة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledek není znám"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5633,6 +5903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التمرين"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procvičování"
           }
         },
         "de" : {
@@ -5760,6 +6036,12 @@
             "value" : "للتمرين فقط. لا يرسل هذا التمرين أي طلبات."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jen procvičování. Toto cvičení žádné žádosti neposílá."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5883,6 +6165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "قراءة رد"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přečíst odpověď"
           }
         },
         "de" : {
@@ -6010,6 +6298,12 @@
             "value" : "تعذر التحقق من الرد"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpověď nelze ověřit"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6133,6 +6427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تمت الموافقة على الطلب"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádost schválena"
           }
         },
         "de" : {
@@ -6260,6 +6560,12 @@
             "value" : "تم رفض الطلب"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádost odmítnuta"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6383,6 +6689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الطلبات"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádosti"
           }
         },
         "de" : {
@@ -6510,6 +6822,12 @@
             "value" : "الصف %lld"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Řádek %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6633,6 +6951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "البدء من جديد"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Začít znovu"
           }
         },
         "de" : {
@@ -6760,6 +7084,12 @@
             "value" : "أُغلق التطبيق قبل أن يتمكن من التحقق من نتيجة إرسال رد."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikace se zavřela dřív, než mohla ověřit výsledek odeslání odpovědi."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6883,6 +7213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الرمزان مختلفان في الصف %lld. يجب إيقاف المقارنة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kódy se liší v řádku %lld. Ukončete porovnávání."
           }
         },
         "de" : {
@@ -7010,6 +7346,12 @@
             "value" : "انقضى الموعد النهائي قبل وصول الرد."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lhůta uplynula dřív, než odpověď dorazila."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7133,6 +7475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "وافق الجهاز على هذا الطلب. لا يثبت هذا أن دفعًا قد تم."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zařízení tuto žádost schválilo. Nedokazuje to, že proběhla platba."
           }
         },
         "de" : {
@@ -7260,6 +7608,12 @@
             "value" : "وقّع الجهاز رفضًا. التوقيعان كلاهما صالحان."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zařízení podepsalo odmítnutí. Oba podpisy jsou platné."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7383,6 +7737,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "وقّع الجهاز موافقة. اجتاز التوقيعان وفحص الموعد النهائي التحقق."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zařízení podepsalo schválení. Kontrola obou podpisů i lhůty proběhla úspěšně."
           }
         },
         "de" : {
@@ -7510,6 +7870,12 @@
             "value" : "يُظهر التوقيعان مفاتيح الجهاز التي وقّعت الرد. رفض الجهاز الطلب."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpisy ukazují, které klíče zařízení odpověď podepsaly. Zařízení žádost odmítlo."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7633,6 +7999,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الخزنة مقفلة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezor je zamčený."
           }
         },
         "de" : {
@@ -7760,6 +8132,12 @@
             "value" : "يجب فتح قفل بيانات Pact المحمية على هذا الجهاز."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odemkněte chráněná data aplikace Pact na tomto zařízení."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7883,6 +8261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الخزنة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezor"
           }
         },
         "de" : {
@@ -8010,6 +8394,12 @@
             "value" : "ماذا يمكن استنتاجه؟"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Co z toho lze vyvodit?"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8133,6 +8523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حضوريًا، يعرض كل هاتف عمودًا واحدًا. يجب مقارنة الصفوف التي تحمل الرقم نفسه، والتوقف إذا اختلف أي حرف."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Při osobním setkání ukazuje každý telefon jeden sloupec. Porovnejte řádky se stejným číslem. Pokud se liší byť jen jeden znak, přestaňte."
           }
         },
         "de" : {
@@ -8260,6 +8656,12 @@
             "value" : "لا يمكن الاعتماد على هذا الرد. يجب فحص المفاتيح معًا حضوريًا."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na tuto odpověď se nelze spolehnout. Zkontrolujte klíče společně při osobním setkání."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8383,6 +8785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إجابتك: ⁨%@⁩"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaše odpověď: %@"
           }
         },
         "de" : {
@@ -8510,6 +8918,12 @@
             "value" : "طلب جديد في Pact"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nová žádost v aplikaci Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8633,6 +9047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التشخيص"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostika"
           }
         },
         "de" : {
@@ -8760,6 +9180,12 @@
             "value" : "الصفوف المعلَّمة: %lld من %lld"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Označené řádky: %1$lld z %2$lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8883,6 +9309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الرمزان مختلفان"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kódy se liší"
           }
         },
         "de" : {
@@ -9010,6 +9442,12 @@
             "value" : "أي صف يختلف؟"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Který řádek se liší?"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9133,6 +9571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الأمثلة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Příklady"
           }
         },
         "de" : {
@@ -9260,6 +9704,12 @@
             "value" : "الرموز"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kódy"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9383,6 +9833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "رد نموذجي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukázková odpověď"
           }
         },
         "de" : {
@@ -9510,6 +9966,12 @@
             "value" : "للتمرين فقط. لا توجد أجهزة مرتبطة."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jen procvičování. Žádná zařízení nejsou spárována."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9633,6 +10095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "رموز نموذجية"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukázkové kódy"
           }
         },
         "de" : {

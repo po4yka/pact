@@ -20,6 +20,7 @@ android {
         localeFilters +=
             listOf(
                 "ar",
+                "cs",
                 "de",
                 "en",
                 "fr",

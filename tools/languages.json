@@ -258,5 +258,22 @@
     "(?:بمستوى|بدرجة|من\\s+الدرجة|بمعايير)\\s+(?:ال)?عسكري",
     "(?:التحويل|النقل)\\s+آمن",
     "لا\\s+يمكن\\s+(?:اختراق|كسر|تزوير|قرصنة)"
+  ],
+  "cs": [
+    "\\bne(?:prolomiteln|rozlomiteln|rozluštiteln|napadnuteln|rozbitn|průstřeln|proniknuteln)",
+    "\\bne(?:hacknuteln|hackovateln|padělateln|zfalšovateln)",
+    "\\b(?:post)?kvantov\\w+[-\\s]+(?:bezpečn|odoln|zabezpečen|neprolomiteln)",
+    "\\b(?:odoln|bezpečn|chráněn)\\w*\\s+(?:vůči|proti|před)\\s+(?:\\w+\\s+)?kvantov",
+    "\\b(?:podvod\\w*|průnik\\w*|vloupání|útok\\w*|padělání|paděl(?:ek|ky)|z?falšování)\\s+(?:(?!není\\b|nejsou\\b)\\w+\\s+){0,2}(?:nemožn|vyloučen)",
+    "\\b(?:podvod\\w*|průnik\\w*|vloupání|útok\\w*|padělání|paděl(?:ek|ky)|z?falšování)\\s+(?:(?:není|nejsou)\\s+možn[ýáéí](?!\\w|\\s+\\w)|možn[ýáéí]\\s+(?:není|nejsou))",
+    "\\bnení\\s+možn\\w\\s+(?:\\w+\\s+)?(?:hacknout|prolomit|padělat|zfalšovat|napadnout)",
+    "\\b(?:stoprocentně|na\\s+100\\s*%|100\\s*%|zcela|úplně|naprosto|dokonale|absolutně|plně|perfektně|kompletně|totálně)\\s+(?:bezpečn|zabezpečen|chráněn)",
+    "\\bbezpečn\\w*\\s+na\\s+100\\s*%",
+    "\\b(?:stoprocentní\\w*|naprost\\w+|absolutní\\w*|úpln\\w+|dokonal\\w+)\\s+(?:bezpečí|bezpečnost|zabezpečení|ochran)",
+    "\\b(?:zaručeně|garantovaně)\\s+(?:bezpečn|zabezpečen|chráněn)",
+    "\\b(?:zaručen|garantovan)\\w*\\s+(?:bezpeč|zabezpečen|ochran)",
+    "\\bvojensk\\w+\\s+(?:úrov(?:n|eň)|kvalit|stup(?:n|eň)|standard|třídy|šifrován|zabezpečen)",
+    "\\b(?:převod\\w*|platb\\w+)\\s+(?:peněz\\s+)?(?:je|jsou)\\s+bezpečn",
+    "\\b(?:nelze|nemůže\\s+být|nemohou\\s+být|(?:se\\s+)?nedá(?:\\s+se)?|(?:se\\s+)?nedají(?:\\s+se)?|nejde|nemožné)\\s+(?:\\w+\\s+)?(?:hacknout|hacknut|prolomit|prolomen|padělat|padělán|zfalšovat|zfalšován|napadnout|napaden)"
   ]
 }

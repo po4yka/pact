@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Autorizujte přístup k trezoru</string>
+    <string name="vault_prompt_subtitle">Pro tuto operaci s klíčem použijte biometrické údaje nebo zámek obrazovky.</string>
+    <string name="tab_vault">Trezor</string>
+    <string name="shortcut_open">Otevřít Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Zamknout trezor</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Zamknout trezor</string>
+    <string name="preview_payment">Zobrazit náhled žádosti o platbu</string>
+    <string name="contacts_prompt_title">Otevřít uložené kontakty</string>
+    <string name="tab_examples">Příklady</string>
+    <string name="tab_codes">Kódy</string>
+    <string name="tab_settings">Nastavení</string>
+    <string name="practice_contacts">Otevřít kontakty</string>
+    <string name="practice_requests">Otevřít žádosti</string>
+    <string name="settings_practice">Procvičování</string>
+    <string name="settings_help">Nápověda</string>
+    <string name="practice_finish">Ukončit procvičování</string>
+    <string name="practice_codes">Porovnat ukázkové kódy</string>
+    <string name="practice_replies">Přečíst ukázkovou odpověď</string>
+    <string name="system_settings">Systémová nastavení aplikace Pact</string>
+    <string name="about_pact">O aplikaci Pact</string>
+    <string name="mode_trial">Zkušební režim. Chcete-li se spárovat nebo pokračovat ve zkušební výměně, otevřete Kontakty.</string>
+    <string name="mode_local">Místní režim. Vyzkoušejte ukázkovou odpověď. Koncepty si můžete prohlédnout, ale nelze je odeslat.</string>
+    <string name="import_lock">Nastavte zámek obrazovky a potom sdílenou položku otevřete znovu.</string>
+    <string name="import_unavailable">Pact nemohl tuto položku otevřít. Pokud probíhá nahrávání obrazovky, ukončete ho a potom položku otevřete znovu.</string>
+    <string name="import_retry">Otevřít znovu</string>
+    <string name="import_close">Zavřít</string>
+</resources>
