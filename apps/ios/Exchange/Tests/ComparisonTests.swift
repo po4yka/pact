@@ -57,7 +57,7 @@ struct ComparisonTests {
         try second.handoff(packet: request)
         let review = try first.review(capsule: request)
         #expect(review.contains("Тестовая проверка контакта"))
-        #expect(review.contains("Платежи не разрешаются"))
+        #expect(review.contains("Этот тест не разрешает никаких платежей"))
     }
 
     private func admission(_ action: AdmissionAction, _ code: String? = nil) -> Step {
