@@ -32,7 +32,7 @@ struct Fingerprint: View {
                     } label: {
                         HStack(spacing: 10) {
                             Text(verbatim: String(index + 1)).font(.caption.bold())
-                            Text(verbatim: group).font(.body.monospaced())
+                            Text(verbatim: group.inValueOrder()).font(.body.monospaced())
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .foregroundStyle(active ? Color(uiColor: .systemBackground) : Color.primary)

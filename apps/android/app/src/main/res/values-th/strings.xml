@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">อนุญาตการเข้าถึงห้องนิรภัย</string>
+    <string name="vault_prompt_subtitle">ใช้ไบโอเมตริกหรือการล็อกหน้าจอของอุปกรณ์สำหรับการดำเนินการกับคีย์นี้</string>
+    <string name="tab_vault">ห้องนิรภัย</string>
+    <string name="shortcut_open">เปิด Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">ล็อกห้องนิรภัย</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">ล็อกห้องนิรภัย</string>
+    <string name="preview_payment">ดูตัวอย่างคำขอชำระเงิน</string>
+    <string name="contacts_prompt_title">เปิดผู้ติดต่อที่บันทึกไว้</string>
+    <string name="tab_examples">ตัวอย่าง</string>
+    <string name="tab_codes">รหัส</string>
+    <string name="tab_settings">การตั้งค่า</string>
+    <string name="practice_contacts">เปิดผู้ติดต่อ</string>
+    <string name="practice_requests">เปิดคำขอ</string>
+    <string name="settings_practice">ฝึกหัด</string>
+    <string name="settings_help">วิธีใช้</string>
+    <string name="practice_finish">จบการฝึกหัด</string>
+    <string name="practice_codes">เปรียบเทียบรหัสตัวอย่าง</string>
+    <string name="practice_replies">อ่านคำตอบตัวอย่าง</string>
+    <string name="system_settings">การตั้งค่าระบบสำหรับ Pact</string>
+    <string name="about_pact">เกี่ยวกับ Pact</string>
+    <string name="mode_trial">โหมดทดลอง เปิด “ผู้ติดต่อ” เพื่อจับคู่หรือดำเนินการแลกเปลี่ยนทดสอบต่อ</string>
+    <string name="mode_local">โหมดในเครื่อง ลองคำตอบตัวอย่างได้ คุณดูตัวอย่างฉบับร่างได้ แต่ส่งไม่ได้</string>
+    <string name="import_lock">ตั้งค่าการล็อกหน้าจอ แล้วเปิดรายการที่แชร์อีกครั้ง</string>
+    <string name="import_unavailable">Pact เปิดรายการนี้ไม่ได้ หยุดการบันทึกหน้าจอหากเปิดอยู่ แล้วเปิดรายการอีกครั้ง</string>
+    <string name="import_retry">เปิดอีกครั้ง</string>
+    <string name="import_close">ปิด</string>
+</resources>

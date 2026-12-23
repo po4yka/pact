@@ -3,6 +3,7 @@
 #if DEBUG
     public import Foundation
     import PactCoreFFI
+    import PactDesign
     import SwiftUI
 
     extension SavedInbox {

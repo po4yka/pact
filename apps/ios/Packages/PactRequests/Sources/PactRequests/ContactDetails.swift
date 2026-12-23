@@ -131,6 +131,9 @@
                     }
                 }
                 Button(requestsText("Block device"), role: .destructive, action: revoke)
+                if let device = snapshot.devices.first(where: { $0.id == contact.id }) {
+                    RemoveDevice(model: model, device: device)
+                }
                 let records = snapshot.history(for: contact)
                 if records.isEmpty { Text(requestsText("No requests.")) }
                 ForEach(records.indices, id: \.self) { index in
@@ -141,7 +144,12 @@
                         Text(record.status.text(for: record.intent))
                         Text(
                             record.created,
-                            format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                            format: Date.FormatStyle(
+                                date: .abbreviated,
+                                time: .shortened,
+                                locale: .current.latinDigits,
+                                calendar: Calendar(identifier: .gregorian)
+                            )
                         )
                         .font(.subheadline)
                     }

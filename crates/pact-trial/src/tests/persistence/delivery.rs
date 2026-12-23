@@ -30,9 +30,8 @@ fn a_request_and_a_reply_name_only_the_contact_that_sent_them() {
     let (request, reply) = exchange(&c, &a, &ac);
     assert_eq!(sender(&a, &request), Some(ac.clone()));
     assert_eq!(sender(&c, &reply), Some(ac));
-    // The packets of this phone and of another pair have no inbound route here.
-    assert_eq!(sender(&c, &request), None);
-    assert_eq!(sender(&b, &request), None);
+    assert_eq!(sender(&c, &request), None, "the packet of this phone");
+    assert_eq!(sender(&b, &request), None, "the packet of another pair");
 }
 
 #[test]

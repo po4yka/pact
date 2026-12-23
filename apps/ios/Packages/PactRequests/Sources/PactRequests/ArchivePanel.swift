@@ -157,7 +157,7 @@
             Section {
                 Text(requestsText("Phone that created this archive"))
                 Text(verbatim: plan.sourceName)
-                Text(verbatim: plan.sourceID).font(.caption.monospaced())
+                Text(verbatim: plan.sourceID.inValueOrder()).font(.caption.monospaced())
                 Text(
                     requestsText(
                         "Select the .pact revocation file you saved separately for the old phone. If you lost it, ask each contact to block that phone."
@@ -191,7 +191,7 @@
             records: ArchivedData
         ) -> some View {
             Text(requestsText("New device ID"))
-            Text(verbatim: plan.replacementID).font(.caption.monospaced())
+            Text(verbatim: plan.replacementID.inValueOrder()).font(.caption.monospaced())
             if plan.remainingIDs.isEmpty {
                 Text(
                     requestsText(
@@ -205,7 +205,7 @@
                         $0.fingerprint == id && !$0.revoked
                     }) {
                         Text(verbatim: contact.name)
-                        Text(verbatim: id).font(.caption.monospaced())
+                        Text(verbatim: id.inValueOrder()).font(.caption.monospaced())
                     }
                 }
                 Text(
@@ -239,7 +239,7 @@
                             "Write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive."
                         )
                     )
-                    Text(verbatim: ArchiveKeyEntry.grouped(key))
+                    Text(verbatim: ArchiveKeyEntry.grouped(key).inValueOrder())
                         .font(.body.monospaced())
                         .privacySensitive()
                         .fixedSize(horizontal: false, vertical: true)

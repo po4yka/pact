@@ -11,6 +11,7 @@ import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
+import dev.po4yka.pact.core.ffi.SavedDevice
 import java.time.Duration
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -58,7 +59,7 @@ class InboxModel(
     internal val sending = mutableSending.asStateFlow()
     private val contents = InboxContents(mutableState, mutableBook)
     private val flows = InboxFlows(session, scope)
-    private val directory =
+    internal val directory =
         InboxDirectory(persistent, contents, mutableState, mutableRoute, book, ::launchExclusive)
 
     internal val drafts =
@@ -154,9 +155,6 @@ class InboxModel(
     }
 
     internal val arrival = directory.arrival.asStateFlow()
-
-    internal fun openArrival(capsule: ByteArray, taken: () -> Unit = {}): Boolean =
-        directory.open(capsule, taken)
 
     internal fun closeArrival(shown: Arrival, check: Boolean) {
         if (!busy) directory.close(shown, check)?.let(::receivePacket)
@@ -454,6 +452,8 @@ class InboxModel(
         directory.resumeDirectory(selected)
 
     internal fun revoke(contact: SavedContact) = directory.revoke(contact)
+
+    internal fun remove(device: SavedDevice) = directory.remove(device)
 
     internal fun cancel() = directory.cancel()
 

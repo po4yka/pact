@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
+import PactDesign
 import SwiftUI
 
 /// The buttons of the decisions that the core permits, in the order of the
@@ -53,7 +54,7 @@ struct DecisionLabel: View {
         VStack(spacing: 2) {
             Text(title)
             if case .claimConfirmation(let claim) = terms {
-                Text(verbatim: claim.amount)
+                Text(verbatim: claim.amount.inValueOrder())
             }
         }
         .font(.title3.bold())

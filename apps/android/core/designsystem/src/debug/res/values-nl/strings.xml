@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">De sleutels zijn persoonlijk geverifieerd</string>
+    <string name="preview_fact_device">Het antwoord komt van het toegestane apparaat van Boris</string>
+    <string name="preview_fact_request">Het verzoek met deze betaalgegevens is bevestigd</string>
+    <string name="preview_fact_fresh">Het antwoord hoort bij je huidige verzoek</string>
+    <string name="preview_fact_check">Een nieuwe controle is nodig</string>
+    <string name="preview_fact_check_detail">Pact kon de actuele sleutelgegevens van dit contact niet ophalen.</string>
+
+    <string name="preview_section_terms">Voorwaarden</string>
+    <string name="preview_section_result">Resultaat</string>
+    <string name="preview_term_amount">Bedrag</string>
+    <string name="preview_term_payee">Begunstigde</string>
+    <string name="preview_term_account">Rekening</string>
+    <string name="preview_term_purpose">Omschrijving</string>
+    <string name="preview_term_answer_by">Antwoorden vóór</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Huur voor december, de woning op de tweede verdieping</string>
+    <string name="preview_value_answer_by">2 december 2026, 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Pixel van Boris</string>
+</resources>

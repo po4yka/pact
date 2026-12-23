@@ -2,6 +2,7 @@
 
 import Foundation
 import PactCoreFFI
+import PactDesign
 import SwiftUI
 
 struct VaultJournalView: View {
@@ -93,7 +94,12 @@ struct VaultJournalView: View {
             LabeledContent {
                 Text(
                     Date(timeIntervalSince1970: TimeInterval(record.deadline)),
-                    format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                    format: Date.FormatStyle(
+                        date: .abbreviated,
+                        time: .shortened,
+                        locale: .current.latinDigits,
+                        calendar: Calendar(identifier: .gregorian)
+                    )
                 )
             } label: {
                 Text(vaultText("Deadline"))
@@ -210,7 +216,7 @@ private struct JournalUsage: View {
         let format = IntegerFormatStyle<UInt32>.number.locale(locale)
         let maximum = limit.map { " / " + $0.formatted(format) } ?? ""
         return LabeledContent {
-            Text(verbatim: used.formatted(format) + maximum).monospacedDigit()
+            Text(verbatim: (used.formatted(format) + maximum).inValueOrder()).monospacedDigit()
         } label: {
             Text(label)
         }

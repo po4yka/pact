@@ -38,6 +38,8 @@ mod journal;
 mod persistent;
 mod recovery;
 pub use recovery::{TrialRecoveryKind, TrialRecoveryTask};
+mod removal;
+pub use removal::{TrialRemoval, TrialSavedDevice};
 mod remote;
 pub use remote::{TrialRemoteAction, TrialRemoteVerification, TrialRemoteView};
 mod revocation;

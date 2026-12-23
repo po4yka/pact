@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">ตรวจสอบคีย์ต่อหน้าแล้ว</string>
+    <string name="preview_fact_device">คำตอบมาจากอุปกรณ์ที่ได้รับอนุญาตของ Boris</string>
+    <string name="preview_fact_request">คำขอที่มีรายละเอียดการชำระเงินเหล่านี้ได้รับการยืนยันแล้ว</string>
+    <string name="preview_fact_fresh">คำตอบนี้ตอบคำขอปัจจุบันของคุณ</string>
+    <string name="preview_fact_check">ต้องตรวจสอบใหม่</string>
+    <string name="preview_fact_check_detail">Pact รับข้อมูลคีย์ปัจจุบันของผู้ติดต่อนี้ไม่ได้</string>
+
+    <string name="preview_section_terms">ข้อกำหนด</string>
+    <string name="preview_section_result">ผลลัพธ์</string>
+    <string name="preview_term_amount">จำนวนเงิน</string>
+    <string name="preview_term_payee">ผู้รับเงิน</string>
+    <string name="preview_term_account">บัญชี</string>
+    <string name="preview_term_purpose">วัตถุประสงค์</string>
+    <string name="preview_term_answer_by">ตอบภายใน</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">ค่าเช่าเดือนธันวาคม ห้องชุดชั้นสอง</string>
+    <string name="preview_value_answer_by">2 ธันวาคม 2026 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Pixel ของ Boris</string>
+</resources>

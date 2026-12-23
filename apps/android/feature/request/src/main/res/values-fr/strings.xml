@@ -187,7 +187,7 @@
     <string name="book_cancel_body">Cet appareil rejettera la réponse. L’autre appareil peut toujours voir la demande.</string>
     <string name="book_selected">Sélectionné</string>
     <string name="book_revoke">Bloquer cet appareil</string>
-    <string name="book_revoke_body">Bloquer %1$s (%2$s) et ses demandes en attente sur ce téléphone ? Les autres téléphones ne recevront pas cette modification.</string>
+    <string name="book_revoke_body">Bloquer %1$s (%2$s) et ses demandes en attente sur ce téléphone ? Pour réutiliser l’appareil, vous devez le supprimer des Appareils bloqués et refaire l’appairage. Les autres téléphones ne recevront pas cette modification. Vous ne pouvez pas supprimer un appareil qui fait partie d’un lien entre deux téléphones.</string>
     <string name="book_history">Historique des demandes</string>
     <string name="book_export">Préparer un code de révocation</string>
     <string name="book_export_body">Conservez le code signé hors de ce téléphone. En cas de perte du téléphone, donnez le code à vos contacts. Toute personne qui possède ce code peut révoquer cet appareil.</string>
@@ -203,6 +203,13 @@
     <string name="book_request_failed">Pact n’a pas pu créer la demande. Vérifiez l’appareil sélectionné et ses demandes en cours.</string>
     <string name="book_failed">Pact n’a pas pu confirmer la modification. Ouvrez les contacts enregistrés pour vérifier l’état actuel.</string>
     <string name="book_revoked">Pact a bloqué l’appareil sur ce téléphone.</string>
+    <string name="book_removed">Appareil supprimé de ce téléphone.</string>
+    <string name="blocked_title">Appareils bloqués</string>
+    <string name="blocked_remove">Supprimer de ce téléphone</string>
+    <string name="blocked_remove_body">Supprimer %1$s (%2$s) avec ses demandes, son historique et son nom local de ce téléphone ? Le contact ne reçoit aucun message. Pour réutiliser l’appareil, supprimez aussi ce téléphone sur l’autre appareil, puis refaites l’appairage. Si l’autre appareil ne peut pas supprimer ce téléphone, vous ne pourrez pas refaire l’appairage. Les données de l’Archive chiffrée sont conservées.</string>
+    <string name="blocked_linked">Pact conserve cet appareil, car un lien entre deux téléphones en a besoin.</string>
+    <string name="blocked_retired">Pact conserve cet appareil, car il a été bloqué dans une version antérieure de l’application.</string>
+    <string name="blocked_signed">Pact conserve cet appareil, car il a une révocation signée.</string>
     <string name="book_invalid">Pact n’a pas pu confirmer la révocation. Vérifiez le code et la liste de contacts.</string>
     <string name="book_cancelled">Demande annulée sur ce téléphone.</string>
     <string name="history_cleared">Pact a supprimé les entrées terminées.</string>
@@ -250,8 +257,8 @@
     <string name="consent_no_change">Vérifiez les deux identifiants avec le propriétaire de l’appareil. Le consentement n’ajoute ni ne révoque aucun appareil.</string>
     <string name="consent_choose">Choisir une autre action</string>
     <string name="consent_error">Vérifiez le nom et le lieu, et choisissez une date et une heure. Supprimez les espaces au début et à la fin.</string>
-    <string name="consent_collect_question">Acceptez-vous que l’on vienne chercher cet enfant au lieu et à l’heure indiqués ?</string>
-    <string name="consent_keys_question">Acceptez-vous de remettre les clés à cette personne au lieu et à l’heure indiqués ?</string>
+    <string name="consent_collect_question">Acceptez-vous que la personne qui fait la demande vienne chercher cet enfant au lieu et à l’heure indiqués ?</string>
+    <string name="consent_keys_question">Acceptez-vous que la personne qui fait la demande remette les clés à cette personne au lieu et à l’heure indiqués ?</string>
     <string name="consent_admit_question">Acceptez-vous d’ajouter cet appareil et ses clés ?</string>
     <string name="consent_revoke_question">Acceptez-vous de révoquer cet appareil et ses clés ?</string>
     <string name="consent_collect_approve">Approuver la prise en charge de l’enfant</string>
@@ -285,7 +292,7 @@
     <string name="send_recipient">Appareil destinataire</string>
     <string name="review_time_up">Le délai pour répondre est passé. Aucune décision n’a été prise.</string>
     <string name="book_verified_revocation">Révocation signée vérifiée</string>
-    <string name="book_revoke_effect">Bloquer cet appareil et ses demandes en attente sur ce téléphone ? Les autres téléphones ne recevront pas cette modification.</string>
+    <string name="book_revoke_effect">Bloquer cet appareil et ses demandes en attente sur ce téléphone ? Les autres téléphones ne recevront pas cette modification. Cette action est irréversible.</string>
     <string name="book_lock">Verrouiller les contacts</string>
     <string name="book_lock_title">Verrouiller les contacts et les demandes ?</string>
     <string name="book_choose">Sélectionner un appareil</string>

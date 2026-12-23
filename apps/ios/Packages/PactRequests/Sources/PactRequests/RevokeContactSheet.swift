@@ -20,7 +20,7 @@ struct RevokeContactSheet: View {
         ConfirmationSheet(
             title: requestsText("Block this device here?"),
             message: requestsText(
-                "This phone will reject requests and replies from the device below and close open requests with it. You cannot undo this. The contact and other phones do not get a message."
+                "This phone will reject requests and replies from the device below and close open requests with it. To use the device again, you must remove it from Blocked devices and pair again. The contact and other phones do not get a message. You cannot remove a device that is part of a link between two phones."
             ),
             detail: contact.name + "\n" + contact.fingerprint,
             action: requestsText("Block device"),

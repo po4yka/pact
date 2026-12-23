@@ -136,6 +136,12 @@ internal class TrialRequestSession(
 
     override suspend fun revoke(contact: SavedContact) = call { it.revoke(contact.id()) }
 
+    override suspend fun savedDevices(): ImmutableList<SavedDevice> = call { exchange ->
+        exchange.savedDevices().map { it.toModel() }.toImmutableList()
+    }
+
+    override suspend fun remove(device: SavedDevice) = call { it.removeDevice(device.id()) }
+
     override suspend fun cancelPending() = call { it.cancelPending() }
 
     override suspend fun history(): ImmutableList<RequestRecord> = call {

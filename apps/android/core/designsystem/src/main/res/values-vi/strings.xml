@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">vi</string>
+    <string name="trust_state_verified">Đã xác minh trực tiếp</string>
+    <string name="trust_state_unverified">Chưa xác minh</string>
+    <string name="trust_state_change_pending">Có đề xuất thay đổi</string>
+    <string name="trust_state_stale">Dữ liệu khóa có thể đã cũ</string>
+    <string name="trust_state_suspended">Tạm dừng trên thiết bị này</string>
+    <string name="trust_state_revoked">Đã thu hồi</string>
+    <string name="trust_state_recovery_pending">Khóa mới đang chờ xác minh</string>
+    <string name="scan_progress">Số phần mã đã đọc: %1$s trên %2$s</string>
+    <string name="scan_reading">Đang đọc mã</string>
+</resources>

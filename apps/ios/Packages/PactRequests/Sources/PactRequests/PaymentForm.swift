@@ -232,7 +232,7 @@ struct PaymentForm: View {
             if let contact {
                 Text(requestsText("Ask \(contact) whether they requested this transfer."))
                 if let saved = model?.selectedContact {
-                    Text(verbatim: saved.fingerprint).font(.caption.monospaced())
+                    Text(verbatim: saved.fingerprint.inValueOrder()).font(.caption.monospaced())
                 }
             } else {
                 Text(

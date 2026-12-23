@@ -5,6 +5,12 @@
       "comment" : "Trust state label: the contact proposed new keys or permissions.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير مقترح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29,6 +35,18 @@
             "value" : "Changement proposé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बदलाव प्रस्तावित"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan diusulkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47,6 +65,18 @@
             "value" : "변경 제안됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wijziging voorgesteld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proponowana zmiana"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,10 +89,28 @@
             "value" : "Предложено изменение"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "มีการเสนอเปลี่ยนแปลง"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Değişiklik önerildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запропоновано зміну"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có đề xuất thay đổi"
           }
         },
         "zh-Hans" : {
@@ -82,6 +130,12 @@
     "Code parts read: %lld of %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أجزاء الرمز المقروءة: %lld من %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -106,6 +160,18 @@
             "value" : "Parties du code lues : %lld sur %lld"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड के पढ़े गए हिस्से: %2$lld में से %1$lld"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagian kode terbaca: %lld dari %lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -124,6 +190,18 @@
             "value" : "읽은 코드 조각: %2$lld개 중 %1$lld개"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelezen codedelen: %lld van %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytane części kodu: %lld z %lld"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -136,10 +214,28 @@
             "value" : "Считано частей кода: %1$lld из %2$lld"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านส่วนของรหัสแล้ว: %lld จาก %lld"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Okunan kod parçaları: %1$lld/%2$lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зчитано частин коду: %lld з %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số phần mã đã đọc: %lld trên %lld"
           }
         },
         "zh-Hans" : {
@@ -160,6 +256,12 @@
       "comment" : "Trust state label: Pact cannot confirm that the key data is current.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قد تكون بيانات المفاتيح قديمة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -184,6 +286,18 @@
             "value" : "Données de clé peut-être périmées"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुंजी डेटा पुराना हो सकता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data kunci mungkin sudah usang"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -202,6 +316,18 @@
             "value" : "키 데이터가 오래됐을 수 있음"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutelgegevens mogelijk verouderd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane kluczy mogą być nieaktualne"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -214,10 +340,28 @@
             "value" : "Данные ключей могли устареть"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลคีย์อาจไม่เป็นปัจจุบัน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anahtar verisi güncel olmayabilir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані ключів можуть бути застарілими"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu khóa có thể đã cũ"
           }
         },
         "zh-Hans" : {
@@ -238,6 +382,12 @@
       "comment" : "Trust state label: the contact lost access and has new keys.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفاتيح جديدة بانتظار التحقق"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -262,6 +412,18 @@
             "value" : "Nouvelles clés en attente de vérification"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नई कुंजियों का सत्यापन बाकी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci baru menunggu verifikasi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -280,6 +442,18 @@
             "value" : "새 키 확인 대기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe sleutels wachten op verificatie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe klucze czekają na weryfikację"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -292,10 +466,28 @@
             "value" : "Новые ключи ждут проверки"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คีย์ใหม่รอการตรวจสอบ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeni anahtarlar doğrulama bekliyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нові ключі чекають на перевірку"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khóa mới đang chờ xác minh"
           }
         },
         "zh-Hans" : {
@@ -316,6 +508,12 @@
       "comment" : "Trust state label: the contact is not linked to a person yet.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم التحقق"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -340,6 +538,18 @@
             "value" : "Non vérifié"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सत्यापित नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum diverifikasi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -358,6 +568,18 @@
             "value" : "확인 안 됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet geverifieerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niezweryfikowany"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -370,10 +592,28 @@
             "value" : "Не проверено"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยังไม่ได้ตรวจสอบ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Doğrulanmadı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не перевірено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa xác minh"
           }
         },
         "zh-Hans" : {
@@ -393,6 +633,12 @@
     "Pact hides its content while the screen is recorded, mirrored, or shared." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يخفي Pact محتواه أثناء تسجيل الشاشة أو عكسها أو مشاركتها."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -417,6 +663,18 @@
             "value" : "Pact masque son contenu lorsque l’écran est enregistré, dupliqué ou partagé."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्क्रीन रिकॉर्ड, मिरर या शेयर होते समय Pact अपनी सामग्री छिपाता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyembunyikan isinya selama layar direkam, dicerminkan, atau dibagikan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -435,6 +693,18 @@
             "value" : "화면을 녹화, 미러링 또는 공유하는 동안 Pact는 내용을 숨겨요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verbergt de inhoud terwijl het scherm wordt opgenomen, gespiegeld of gedeeld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ukrywa swoją zawartość, gdy ekran jest nagrywany, klonowany lub udostępniany."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -447,10 +717,28 @@
             "value" : "Pact скрывает содержимое во время записи, дублирования или трансляции экрана."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ซ่อนเนื้อหาขณะที่มีการบันทึกหน้าจอ สะท้อนหน้าจอ หรือแชร์หน้าจอ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ekran kaydedilirken, yansıtılırken veya paylaşılırken Pact içeriğini gizler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact приховує свій вміст, коли триває запис, дублювання чи демонстрація екрана."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ẩn nội dung khi màn hình đang được quay, phản chiếu hoặc chia sẻ."
           }
         },
         "zh-Hans" : {
@@ -471,6 +759,12 @@
       "comment" : "Trust state label: the user or the local policy paused the contact.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موقوف مؤقتًا على هذا الجهاز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -495,6 +789,18 @@
             "value" : "Suspendu sur cet appareil"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस पर रोका गया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijeda di perangkat ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -513,6 +819,18 @@
             "value" : "이 기기에서 일시 중지됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gepauzeerd op dit apparaat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstrzymany na tym urządzeniu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -525,10 +843,28 @@
             "value" : "Приостановлено на этом устройстве"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หยุดชั่วคราวบนอุปกรณ์นี้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu cihazda duraklatıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Призупинено на цьому пристрої"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạm dừng trên thiết bị này"
           }
         },
         "zh-Hans" : {
@@ -548,6 +884,12 @@
     "Reading code" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ قراءة الرمز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -572,6 +914,18 @@
             "value" : "Lecture du code"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड पढ़ा जा रहा है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membaca kode"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -590,6 +944,18 @@
             "value" : "코드 읽는 중"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code wordt gelezen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytywanie kodu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -602,10 +968,28 @@
             "value" : "Считывание кода"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังอ่านรหัส"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kod okunuyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зчитування коду"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang đọc mã"
           }
         },
         "zh-Hans" : {
@@ -626,6 +1010,12 @@
       "comment" : "Trust state label: a valid revocation of the keys is known.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الثقة ملغاة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -650,6 +1040,18 @@
             "value" : "Révoqué"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भरोसा रद्द"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicabut"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -668,6 +1070,18 @@
             "value" : "철회됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingetrokken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaufanie cofnięte"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -680,10 +1094,28 @@
             "value" : "Доверие отозвано"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เพิกถอนแล้ว"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Güven geri alındı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкликано"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã thu hồi"
           }
         },
         "zh-Hans" : {
@@ -704,6 +1136,12 @@
       "comment" : "Trust state label: the pairing in person is complete.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التحقق حضوريًا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -728,6 +1166,18 @@
             "value" : "Vérifié en personne"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आमने-सामने सत्यापित"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diverifikasi tatap muka"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -746,6 +1196,18 @@
             "value" : "직접 만나 확인됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persoonlijk geverifieerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweryfikowany osobiście"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -758,10 +1220,28 @@
             "value" : "Сверено при личной встрече"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตรวจสอบต่อหน้าแล้ว"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yüz yüze doğrulandı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірено особисто"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã xác minh trực tiếp"
           }
         },
         "zh-Hans" : {

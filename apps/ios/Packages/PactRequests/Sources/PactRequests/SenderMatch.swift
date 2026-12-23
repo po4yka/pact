@@ -3,6 +3,7 @@
 #if DEBUG
     import Foundation
     import PactCoreFFI
+    import PactDesign
     import SwiftUI
 
     /// The contact whose route a received capsule names (ADR-051).
@@ -38,9 +39,15 @@
             return inbox?.selectedContact?.id == sender.id
         }
 
+        /// True when the user removed or revoked the contact while its capsule waited.
+        private var senderRemoved: Bool {
+            guard case .contact = senderMatch else { return false }
+            return snapshot != nil && sender == nil
+        }
+
         /// Why the user cannot check the waiting capsule.
         var senderNotice: LocalizedStringResource? {
-            if senderMatch == .unknown {
+            if senderMatch == .unknown || senderRemoved {
                 return requestsText(
                     "This message does not match a contact on this phone. It can be old, or it can be for another phone. Ask the sender for a new message from Pact."
                 )
@@ -149,7 +156,7 @@
             if let contact = directory.sender {
                 if let alias = contact.localAlias { Text(verbatim: alias).font(.headline) }
                 Text(verbatim: contact.name).font(.headline)
-                Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                Text(verbatim: contact.fingerprint.inValueOrder()).font(.caption.monospaced())
                 if directory.senderPaused {
                     notice
                 } else if let inbox, inbox.selectedContact?.id == contact.id {

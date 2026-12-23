@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">uk</string>
+    <string name="trust_state_verified">Перевірено особисто</string>
+    <string name="trust_state_unverified">Не перевірено</string>
+    <string name="trust_state_change_pending">Запропоновано зміну</string>
+    <string name="trust_state_stale">Дані ключів можуть бути застарілими</string>
+    <string name="trust_state_suspended">Призупинено на цьому пристрої</string>
+    <string name="trust_state_revoked">Відкликано</string>
+    <string name="trust_state_recovery_pending">Нові ключі чекають на перевірку</string>
+    <string name="scan_progress">Зчитано частин коду: %1$s з %2$s</string>
+    <string name="scan_reading">Зчитування коду</string>
+</resources>

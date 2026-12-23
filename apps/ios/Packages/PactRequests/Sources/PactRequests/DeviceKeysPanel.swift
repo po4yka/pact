@@ -2,6 +2,7 @@
 
 #if DEBUG
     import PactCoreFFI
+    import PactDesign
     import SwiftUI
 
     struct DeviceKeysPanel: View {
@@ -15,7 +16,7 @@
                 if let progress {
                     Section {
                         Text(
-                            requestsText("Device key version \(progress.generation.formatted())")
+                            requestsText("Device key version \(String(progress.generation))")
                         )
                         if progress.overlap {
                             Text(
@@ -74,7 +75,9 @@
                     } label: {
                         VStack(alignment: .leading) {
                             Text(verbatim: contact.name)
-                            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                            Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                                .caption.monospaced()
+                            )
                             if progress.pending.contains(contact.id) {
                                 Text(requestsText("Key exchange required")).font(.headline)
                             }

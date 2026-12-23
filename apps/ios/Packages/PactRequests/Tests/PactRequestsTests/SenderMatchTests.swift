@@ -68,6 +68,17 @@
             #expect(reviewed.isEmpty)
         }
 
+        @Test func aRemovedContactOfAWaitingCapsuleGivesTheReason() async {
+            let model = await opened(sender: 2)
+            #expect(model.receive(text: text))
+            await model.findSender()
+            session.state.withLock { $0.contacts.removeAll { $0.id == Data([2]) } }
+            await model.update(.remove(Data([2])))
+            #expect(model.sender == nil)
+            #expect(model.pending == nil || model.senderNotice != nil)
+            #expect(reviewed.isEmpty)
+        }
+
         @Test func aPasteForAnotherContactWaitsUntilTheUserSeesIt() async throws {
             let model = await opened(sender: 2, selected: 1)
             await model.paste(text, in: try #require(model.inbox))

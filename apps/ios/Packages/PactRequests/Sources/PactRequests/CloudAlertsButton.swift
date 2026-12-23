@@ -104,7 +104,7 @@
         private func identity(_ person: SavedContact) -> some View {
             VStack(alignment: .leading) {
                 Text(verbatim: person.name)
-                Text(verbatim: person.fingerprint).font(.caption.monospaced())
+                Text(verbatim: person.fingerprint.inValueOrder()).font(.caption.monospaced())
             }
             .fixedSize(horizontal: false, vertical: true)
             .privacySensitive()

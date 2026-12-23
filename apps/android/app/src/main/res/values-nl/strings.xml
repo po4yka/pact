@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Toegang tot de kluis autoriseren</string>
+    <string name="vault_prompt_subtitle">Gebruik voor deze sleutelbewerking je biometrie of de schermvergrendeling van het apparaat.</string>
+    <string name="tab_vault">Kluis</string>
+    <string name="shortcut_open">Pact openen</string>
+    <string name="shortcut_lock_short">Kluis vergrendelen</string>
+    <string name="shortcut_lock_long">De kluis vergrendelen</string>
+    <string name="preview_payment">Een voorbeeld van een betaalverzoek bekijken</string>
+    <string name="contacts_prompt_title">Opgeslagen contacten openen</string>
+    <string name="tab_examples">Voorbeelden</string>
+    <string name="tab_codes">Codes</string>
+    <string name="tab_settings">Instellingen</string>
+    <string name="practice_contacts">Contacten openen</string>
+    <string name="practice_requests">Verzoeken openen</string>
+    <string name="settings_practice">Oefenen</string>
+    <string name="settings_help">Hulp</string>
+    <string name="practice_finish">Oefenen beëindigen</string>
+    <string name="practice_codes">Voorbeeldcodes vergelijken</string>
+    <string name="practice_replies">Een voorbeeldantwoord lezen</string>
+    <string name="system_settings">Systeeminstellingen voor Pact</string>
+    <string name="about_pact">Over Pact</string>
+    <string name="mode_trial">Proefmodus. Open Contacten om te koppelen of een testuitwisseling te hervatten.</string>
+    <string name="mode_local">Lokale modus. Probeer een voorbeeldantwoord. Je kunt concepten bekijken, maar niet versturen.</string>
+    <string name="import_lock">Stel een schermvergrendeling in en open daarna het gedeelde item opnieuw.</string>
+    <string name="import_unavailable">Pact kon dit item niet openen. Stop de schermopname als die loopt en open het item daarna opnieuw.</string>
+    <string name="import_retry">Opnieuw openen</string>
+    <string name="import_close">Sluiten</string>
+</resources>

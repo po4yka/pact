@@ -979,6 +979,10 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_remote_stage(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_remove_device(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_saved_devices(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_apply_revocation(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_preview_revocation(
@@ -1190,6 +1194,10 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_remote_pair(`ptr`: Long,`action`: RustBuffer.ByValue,`input`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`witness`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_remote_stage(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_remove_device(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_saved_devices(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_apply_revocation(`ptr`: Long,`event`: RustBuffer.ByValue,`target`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
@@ -1596,13 +1604,19 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remote_stage() and 0xFFFF) != 29271) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remove_device() and 0xFFFF) != 2049) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_saved_devices() and 0xFFFF) != 63614) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() and 0xFFFF) != 37273) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_preview_revocation() and 0xFFFF) != 286) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_revoke() and 0xFFFF) != 58466) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_revoke() and 0xFFFF) != 15850) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_self_revocation() and 0xFFFF) != 28354) {
@@ -3009,6 +3023,25 @@ public interface TrialExchangeInterface {
     fun `remoteStage`(): kotlin.String
 
     /**
+     * Removes the device with its routes, requests, history and private label.
+     * A new pairing makes a new relationship, so no old packet can return.
+     *
+     * # Errors
+     *
+     * Rejects a signed revocation, a linked device, an unknown device and a failed commit.
+     */
+    fun `removeDevice`(`relationshipId`: kotlin.ByteArray)
+
+    /**
+     * Lists every saved device, including blocked and revoked devices.
+     *
+     * # Errors
+     *
+     * Fails on lock, stale storage or invalid records.
+     */
+    fun `savedDevices`(): List<TrialSavedDevice>
+
+    /**
      * Verifies the signed event again and revokes only the reviewed device.
      *
      * # Errors
@@ -3027,7 +3060,8 @@ public interface TrialExchangeInterface {
     fun `previewRevocation`(`event`: kotlin.ByteArray): TrialRevocationTarget
 
     /**
-     * Stops local trust in the selected device. It cannot be paired again with the same keys.
+     * Stops local trust in the selected device. A pairing with the same keys fails
+     * until the user removes the blocked record.
      *
      * # Errors
      *
@@ -4438,6 +4472,49 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
+     * Removes the device with its routes, requests, history and private label.
+     * A new pairing makes a new relationship, so no old packet can return.
+     *
+     * # Errors
+     *
+     * Rejects a signed revocation, a linked device, an unknown device and a failed commit.
+     */
+    @Throws(TrialException::class)override fun `removeDevice`(`relationshipId`: kotlin.ByteArray)
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_remove_device(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),_status)
+}
+    }
+
+
+
+
+    /**
+     * Lists every saved device, including blocked and revoked devices.
+     *
+     * # Errors
+     *
+     * Fails on lock, stale storage or invalid records.
+     */
+    @Throws(TrialException::class)override fun `savedDevices`(): List<TrialSavedDevice> {
+            return FfiConverterSequenceTypeTrialSavedDevice.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_saved_devices(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
      * Verifies the signed event again and revokes only the reviewed device.
      *
      * # Errors
@@ -4482,7 +4559,8 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
-     * Stops local trust in the selected device. It cannot be paired again with the same keys.
+     * Stops local trust in the selected device. A pairing with the same keys fails
+     * until the user removes the blocked record.
      *
      * # Errors
      *
@@ -7401,6 +7479,77 @@ public object FfiConverterTypeTrialRotation: FfiConverterRustBuffer<TrialRotatio
 
 
 /**
+ * A saved device, including a device that this phone blocked.
+ */
+data class TrialSavedDevice (
+    /**
+     * The local pairing.
+     */
+    val `relationshipId`: kotlin.ByteArray
+    ,
+    /**
+     * The name from the saved card.
+     */
+    val `deviceName`: kotlin.String
+    ,
+    /**
+     * The full fingerprint from the saved card.
+     */
+    val `deviceId`: kotlin.String
+    ,
+    /**
+     * True after a local block or a signed revocation.
+     */
+    val `blocked`: kotlin.Boolean
+    ,
+    /**
+     * Whether the user can remove this record.
+     */
+    val `removal`: TrialRemoval
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialSavedDevice: FfiConverterRustBuffer<TrialSavedDevice> {
+    override fun read(buf: ByteBuffer): TrialSavedDevice {
+        return TrialSavedDevice(
+            FfiConverterByteArray.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterTypeTrialRemoval.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialSavedDevice) = (
+            FfiConverterByteArray.allocationSize(value.`relationshipId`) +
+            FfiConverterString.allocationSize(value.`deviceName`) +
+            FfiConverterString.allocationSize(value.`deviceId`) +
+            FfiConverterBoolean.allocationSize(value.`blocked`) +
+            FfiConverterTypeTrialRemoval.allocationSize(value.`removal`)
+    )
+
+    override fun write(value: TrialSavedDevice, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`relationshipId`, buf)
+            FfiConverterString.write(value.`deviceName`, buf)
+            FfiConverterString.write(value.`deviceId`, buf)
+            FfiConverterBoolean.write(value.`blocked`, buf)
+            FfiConverterTypeTrialRemoval.write(value.`removal`, buf)
+    }
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The position of a
  * signature in the authorization prompts of an operation. With one prompt,
  * both signatures have the step 1 of 1.
@@ -8646,6 +8795,58 @@ public object FfiConverterTypeTrialRemoteAction: FfiConverterRustBuffer<TrialRem
     override fun allocationSize(value: TrialRemoteAction) = 4UL
 
     override fun write(value: TrialRemoteAction, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * Whether this phone can remove the record of a saved device.
+ */
+
+enum class TrialRemoval {
+
+    /**
+     * The user can remove the record after a confirmation.
+     */
+    ALLOWED,
+    /**
+     * The device signed its own revocation. The record keeps it out.
+     */
+    REVOKED,
+    /**
+     * A device link uses the record to check the trust history.
+     */
+    LINKED,
+    /**
+     * The block comes from a journal with earlier labels. The upgrade dropped
+     * the evidence, so the block can be a signed revocation.
+     */
+    RETIRED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRemoval: FfiConverterRustBuffer<TrialRemoval> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialRemoval.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialRemoval) = 4UL
+
+    override fun write(value: TrialRemoval, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
     }
 }
@@ -10106,6 +10307,34 @@ public object FfiConverterSequenceTypeTrialResultFact: FfiConverterRustBuffer<Li
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeTrialResultFact.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTrialSavedDevice: FfiConverterRustBuffer<List<TrialSavedDevice>> {
+    override fun read(buf: ByteBuffer): List<TrialSavedDevice> {
+        val len = buf.getInt()
+        return List<TrialSavedDevice>(len) {
+            FfiConverterTypeTrialSavedDevice.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialSavedDevice>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialSavedDevice.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialSavedDevice>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialSavedDevice.write(it, buf)
         }
     }
 }

@@ -278,6 +278,7 @@ private fun MessageText(message: InboxMessage, contactLabel: String, durable: Bo
             InboxMessage.PromptCancelled -> stringResource(R.string.failure_cancelled)
             InboxMessage.StorageFailed -> stringResource(R.string.book_failed)
             InboxMessage.Revoked -> stringResource(R.string.book_revoked)
+            InboxMessage.Removed -> stringResource(R.string.book_removed)
             InboxMessage.RevocationFailed -> stringResource(R.string.book_invalid)
             InboxMessage.Cancelled -> stringResource(R.string.book_cancelled)
             InboxMessage.HistoryCleared -> stringResource(R.string.history_cleared)

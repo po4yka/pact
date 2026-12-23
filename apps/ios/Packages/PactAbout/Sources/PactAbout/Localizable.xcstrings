@@ -4,6 +4,12 @@
     "%@, Not used here, %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏⁨%@⁩، غير مستخدم هنا، ⁨%@⁩"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28,6 +34,18 @@
             "value" : "%@, non utilisé ici, %@"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, यहाँ इस्तेमाल नहीं होता, %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Tidak dipakai di sini, %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46,6 +64,18 @@
             "value" : "%@, 여기서 사용 안 함, %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Hier niet gebruikt, %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Nieużywany tutaj, %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -58,10 +88,28 @@
             "value" : "%@, профиль не используется, %@"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, ไม่ได้ใช้ที่นี่, %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, Burada kullanılmıyor, %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, тут не використовується, %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Không dùng tại đây, %@"
           }
         },
         "zh-Hans" : {
@@ -81,6 +129,12 @@
     "%@, Used here, %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏⁨%@⁩، مستخدم هنا، ⁨%@⁩"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -105,6 +159,18 @@
             "value" : "%@, utilisé ici, %@"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, यहाँ इस्तेमाल होता है, %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Dipakai di sini, %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +189,18 @@
             "value" : "%@, 여기서 사용함, %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Hier gebruikt, %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Używany tutaj, %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,10 +213,28 @@
             "value" : "%@, профиль используется, %@"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, ใช้ที่นี่, %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, Burada kullanılıyor, %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, тут використовується, %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Được dùng tại đây, %@"
           }
         },
         "zh-Hans" : {
@@ -158,6 +254,12 @@
     "A proof is not valid. Pact rejected the operation." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحد الإثباتات غير صالح. رفض Pact العملية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -182,6 +284,18 @@
             "value" : "Une preuve n’est pas valide. Pact a rejeté l’opération."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक प्रमाण मान्य नहीं है। Pact ने कार्रवाई अस्वीकार की।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada bukti yang tidak valid. Pact menolak operasi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -200,6 +314,18 @@
             "value" : "유효하지 않은 증명이 있어요. Pact가 작업을 거부했어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een bewijs is niet geldig. Pact heeft de bewerking afgewezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dowód jest nieprawidłowy. Pact odrzucił operację."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -212,10 +338,28 @@
             "value" : "Доказательство недействительно. Pact отклонил операцию."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หลักฐานไม่ถูกต้อง Pact ปฏิเสธการดำเนินการ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir kanıt geçerli değil. Pact işlemi kabul etmedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доказ недійсний. Pact відхилив операцію."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một bằng chứng không hợp lệ. Pact đã từ chối thao tác."
           }
         },
         "zh-Hans" : {
@@ -235,6 +379,12 @@
     "About Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حول Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -259,6 +409,18 @@
             "value" : "À propos de Pact"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact के बारे में"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentang Pact"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -277,6 +439,18 @@
             "value" : "Pact 정보"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over Pact"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aplikacji Pact"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -289,10 +463,28 @@
             "value" : "О Pact"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เกี่ยวกับ Pact"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact hakkında"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про Pact"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới thiệu về Pact"
           }
         },
         "zh-Hans" : {
@@ -312,6 +504,12 @@
     "Bring the halves back" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة ضم النصفين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -336,6 +534,18 @@
             "value" : "Ramener les moitiés"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से वापस लाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satukan kedua belahan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -354,6 +564,18 @@
             "value" : "두 조각 다시 맞붙이기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De helften terugbrengen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Złącz połówki z powrotem"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -366,10 +588,28 @@
             "value" : "Вернуть половинки"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นำสองครึ่งกลับมา"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarıları geri birleştir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повернути половини"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đưa hai nửa trở lại"
           }
         },
         "zh-Hans" : {
@@ -389,6 +629,12 @@
     "Candidate" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرشَّح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -413,6 +659,18 @@
             "value" : "Candidat"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैंडिडेट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandidat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -431,6 +689,18 @@
             "value" : "후보"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandidaat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandydat"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -443,10 +713,28 @@
             "value" : "Кандидат"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวเลือกที่เสนอ (candidate)"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aday"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кандидат"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng viên"
           }
         },
         "zh-Hans" : {
@@ -466,6 +754,12 @@
     "Cryptographic profiles" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملفات التعريف التشفيرية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -490,6 +784,18 @@
             "value" : "Profils cryptographiques"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रिप्टोग्राफ़िक प्रोफ़ाइल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil kriptografi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -508,6 +814,18 @@
             "value" : "암호화 프로필"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cryptografische profielen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile kryptograficzne"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -520,10 +838,28 @@
             "value" : "Криптографические профили"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรไฟล์การเข้ารหัสลับ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kriptografik profiller"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Криптографічні профілі"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ mã hóa"
           }
         },
         "zh-Hans" : {
@@ -543,6 +879,12 @@
     "Digital signatures" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوقيعات الرقمية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -567,6 +909,18 @@
             "value" : "Signatures numériques"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिजिटल हस्ताक्षर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanda tangan digital"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -585,6 +939,18 @@
             "value" : "디지털 서명"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitale handtekeningen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpisy cyfrowe"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -597,10 +963,28 @@
             "value" : "Цифровые подписи"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลายเซ็นดิจิทัล"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dijital imzalar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цифрові підписи"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chữ ký số"
           }
         },
         "zh-Hans" : {
@@ -620,6 +1004,12 @@
     "Encryption of capsules" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشفير الكبسولات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -644,6 +1034,18 @@
             "value" : "Chiffrement des capsules"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैप्सूल का एन्क्रिप्शन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enkripsi kapsul"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -662,6 +1064,18 @@
             "value" : "캡슐 암호화"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versleuteling van capsules"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szyfrowanie kapsuł"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -674,10 +1088,28 @@
             "value" : "Шифрование капсул"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การเข้ารหัสแคปซูล"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kapsüllerin şifrelenmesi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шифрування капсул"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã hóa gói tin"
           }
         },
         "zh-Hans" : {
@@ -697,6 +1129,12 @@
     "Halves apart" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النصفان منفصلان"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -721,6 +1159,18 @@
             "value" : "Moitiés séparées"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से अलग हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belahan terpisah"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -739,6 +1189,18 @@
             "value" : "두 조각이 분리됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helften los"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połówki rozdzielone"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -751,10 +1213,28 @@
             "value" : "Половинки раздвинуты"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สองครึ่งแยกอยู่"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarılar ayrı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Половини роз’єднано"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai nửa đang tách"
           }
         },
         "zh-Hans" : {
@@ -774,6 +1254,12 @@
     "Halves aligned" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النصفان متحاذيان"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -798,6 +1284,18 @@
             "value" : "Moitiés alignées"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से मिले हुए हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belahan sejajar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -816,6 +1314,18 @@
             "value" : "두 조각이 맞춰짐"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helften uitgelijnd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połówki wyrównane"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -828,10 +1338,28 @@
             "value" : "Половинки совмещены"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สองครึ่งตรงแนว"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarılar hizalı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Половини суміщено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai nửa đã khớp"
           }
         },
         "zh-Hans" : {
@@ -851,6 +1379,12 @@
     "Implemented candidate" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرشَّح منفَّذ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -875,6 +1409,18 @@
             "value" : "Candidat mis en œuvre"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लागू किया गया कैंडिडेट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandidat yang diimplementasikan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -893,6 +1439,18 @@
             "value" : "구현된 후보"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geïmplementeerde kandidaat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaimplementowany kandydat"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -905,10 +1463,28 @@
             "value" : "Используемый кандидат"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวเลือกที่เสนอซึ่งนำมาใช้แล้ว (candidate)"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uygulanmış aday"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Реалізований кандидат"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng viên đã triển khai"
           }
         },
         "zh-Hans" : {
@@ -928,6 +1504,12 @@
     "Loading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التحميل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -952,6 +1534,18 @@
             "value" : "Chargement"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लोड हो रहा है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memuat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -970,6 +1564,18 @@
             "value" : "불러오는 중"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wczytywanie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -982,10 +1588,28 @@
             "value" : "Загрузка"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังโหลด"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yükleniyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантаження"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang tải"
           }
         },
         "zh-Hans" : {
@@ -1005,6 +1629,12 @@
     "Move the halves apart" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إبعاد النصفين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1029,6 +1659,18 @@
             "value" : "Écarter les moitiés"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से अलग करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pisahkan kedua belahan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1047,6 +1689,18 @@
             "value" : "두 조각 벌리기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De helften uit elkaar schuiven"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozsuń połówki"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1059,10 +1713,28 @@
             "value" : "Раздвинуть половинки"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แยกสองครึ่งออกจากกัน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarıları ayır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роз’єднати половини"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách hai nửa ra"
           }
         },
         "zh-Hans" : {
@@ -1082,6 +1754,12 @@
     "Moves the halves apart and back." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبعد النصفين ثم يعيدهما."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1106,6 +1784,18 @@
             "value" : "Écarte les moitiés puis les ramène."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्सों को अलग करके वापस लाता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memisahkan lalu menyatukan lagi kedua belahan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1124,6 +1814,18 @@
             "value" : "두 조각이 벌어졌다가 다시 돌아와요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schuift de helften uit elkaar en terug."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozsuwa połówki i zsuwa je z powrotem."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1136,10 +1838,28 @@
             "value" : "Раздвигает половинки и возвращает их на место."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แยกสองครึ่งออกแล้วนำกลับมา"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarıları ayırır ve geri birleştirir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роз’єднує половини та повертає назад."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách hai nửa ra rồi ghép lại."
           }
         },
         "zh-Hans" : {
@@ -1159,6 +1879,12 @@
     "Not used in this version" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير مستخدم في هذا الإصدار"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1183,6 +1909,18 @@
             "value" : "Non utilisé dans cette version"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस वर्ज़न में इस्तेमाल नहीं होता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak dipakai dalam versi ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1201,6 +1939,18 @@
             "value" : "이 버전에서 사용 안 함"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet gebruikt in deze versie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieużywany w tej wersji"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1213,10 +1963,28 @@
             "value" : "В этой версии не используется"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่ใช้ในเวอร์ชันนี้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu sürümde kullanılmıyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не використовується в цій версії"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không dùng trong phiên bản này"
           }
         },
         "zh-Hans" : {
@@ -1236,6 +2004,12 @@
     "Pact cannot show this data" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لـ Pact إظهار هذه البيانات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1260,6 +2034,18 @@
             "value" : "Pact ne peut pas afficher ces données"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact यह डेटा नहीं दिखा सकता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menampilkan data ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1278,6 +2064,18 @@
             "value" : "Pact가 이 데이터를 표시할 수 없음"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan deze gegevens niet tonen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie może pokazać tych danych"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1290,10 +2088,28 @@
             "value" : "Pact не может показать данные"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact แสดงข้อมูลนี้ไม่ได้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact bu veriyi gösteremiyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не може показати ці дані"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không hiển thị được dữ liệu này"
           }
         },
         "zh-Hans" : {
@@ -1313,6 +2129,12 @@
     "Pact could not confirm the result. Open the data again to see the current state." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر على Pact تأكيد النتيجة. يجب فتح البيانات مرة أخرى للاطلاع على الحالة الحالية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1337,6 +2159,18 @@
             "value" : "Pact n’a pas pu confirmer le résultat. Rouvrez les données pour voir l’état actuel."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact नतीजे की पुष्टि नहीं कर सका। मौजूदा स्थिति देखने के लिए डेटा फिर खोलें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat mengonfirmasi hasil. Buka lagi data untuk melihat status saat ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1355,6 +2189,18 @@
             "value" : "Pact가 결과를 확인할 수 없었어요. 데이터를 다시 열어 현재 상태를 확인하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kon het resultaat niet bevestigen. Open de gegevens opnieuw om de huidige status te zien."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie mógł potwierdzić wyniku. Otwórz dane ponownie, aby zobaczyć aktualny stan."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1367,10 +2213,28 @@
             "value" : "Pact не удалось подтвердить результат. Снова откройте данные и проверьте их состояние."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ยืนยันผลลัพธ์ไม่ได้ เปิดข้อมูลอีกครั้งเพื่อดูสถานะปัจจุบัน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact sonucu teyit edemedi. Güncel durumu görmek için veriyi yeniden açın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не вдалося підтвердити результат. Відкрийте дані ще раз, щоб побачити поточний стан."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không xác nhận được kết quả. Mở lại dữ liệu để xem trạng thái hiện tại."
           }
         },
         "zh-Hans" : {
@@ -1390,6 +2254,12 @@
     "Pact could not read or write its data." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر على Pact قراءة بياناته أو كتابتها."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1414,6 +2284,18 @@
             "value" : "Pact n’a pas pu lire ou écrire ses données."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact अपना डेटा पढ़ या लिख नहीं सका।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat membaca atau menulis datanya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1432,6 +2314,18 @@
             "value" : "Pact가 데이터를 읽거나 쓸 수 없었어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kon de gegevens niet lezen of schrijven."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie mógł odczytać ani zapisać swoich danych."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1444,10 +2338,28 @@
             "value" : "Pact не удалось прочитать или записать данные."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact อ่านหรือเขียนข้อมูลของตนไม่ได้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact verisini okuyamadı veya yazamadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не вдалося прочитати або записати свої дані."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không đọc hoặc ghi được dữ liệu của mình."
           }
         },
         "zh-Hans" : {
@@ -1467,6 +2379,12 @@
     "Pact had an internal error. The operation has no result." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث خطأ داخلي في Pact. ليس للعملية نتيجة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1491,6 +2409,18 @@
             "value" : "Pact a rencontré une erreur interne. L’opération n’a pas de résultat."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact में अंदरूनी गड़बड़ी हुई। कार्रवाई का कोई नतीजा नहीं है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terjadi kesalahan internal pada Pact. Operasi tidak memiliki hasil."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1509,6 +2439,18 @@
             "value" : "Pact에 내부 오류가 발생했어요. 작업 결과가 없어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bij Pact is een interne fout opgetreden. De bewerking heeft geen resultaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wystąpił błąd wewnętrzny Pact. Operacja nie ma wyniku."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1521,10 +2463,28 @@
             "value" : "Внутренняя ошибка Pact. Операция не дала результата."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact มีข้อผิดพลาดภายใน การดำเนินการไม่มีผลลัพธ์"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact’te bir iç hata oluştu. İşlemin bir sonucu yok."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У Pact сталася внутрішня помилка. Операція не має результату."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact gặp lỗi nội bộ. Thao tác không có kết quả."
           }
         },
         "zh-Hans" : {
@@ -1544,6 +2504,12 @@
     "Pact is locked." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact مقفل."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1568,6 +2534,18 @@
             "value" : "Pact est verrouillé."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact लॉक है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact terkunci."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1586,6 +2564,18 @@
             "value" : "Pact가 잠겨 있어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact is vergrendeld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact jest zablokowany."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1598,10 +2588,28 @@
             "value" : "Pact заблокирован."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ล็อกอยู่"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact kilitli."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact замкнено."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact đang khóa."
           }
         },
         "zh-Hans" : {
@@ -1621,6 +2629,12 @@
     "Pact uses this candidate to encrypt local vault data. Its format is under review." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Pact هذا المرشَّح لتشفير بيانات الخزنة المحلية. صيغته قيد المراجعة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1645,6 +2659,18 @@
             "value" : "Pact utilise ce candidat pour chiffrer les données locales du coffre. Son format est en cours d’examen."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact लोकल वॉल्ट डेटा को एन्क्रिप्ट करने के लिए इस कैंडिडेट का इस्तेमाल करता है। इसके फ़ॉर्मैट की समीक्षा चल रही है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memakai kandidat ini untuk mengenkripsi data brankas lokal. Formatnya sedang ditinjau."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1663,6 +2689,18 @@
             "value" : "Pact는 이 후보를 사용해 로컬 보관함 데이터를 암호화해요. 형식은 검토 중이에요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact gebruikt deze kandidaat om lokale kluisgegevens te versleutelen. De indeling wordt beoordeeld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact używa tego kandydata do szyfrowania lokalnych danych sejfu. Jego format jest w trakcie przeglądu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1675,10 +2713,28 @@
             "value" : "Pact шифрует данные хранилища на устройстве с помощью этого профиля-кандидата. Его формат проходит проверку."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ใช้ตัวเลือกที่เสนอนี้เพื่อเข้ารหัสข้อมูลห้องนิรภัยในเครื่อง รูปแบบของตัวเลือกนี้อยู่ระหว่างการตรวจทาน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact, yerel kasa verisini şifrelemek için bu adayı kullanır. Biçimi inceleniyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact використовує цю конструкцію-кандидата для шифрування локальних даних сховища. Її формат проходить перевірку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact dùng ứng viên này để mã hóa dữ liệu két trên thiết bị. Định dạng của nó đang được thẩm định."
           }
         },
         "zh-Hans" : {
@@ -1698,6 +2754,12 @@
     "Profile" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف التعريف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1722,6 +2784,18 @@
             "value" : "Profil"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1740,6 +2814,18 @@
             "value" : "프로필"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profiel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1752,10 +2838,28 @@
             "value" : "Профиль"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรไฟล์"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профіль"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ"
           }
         },
         "zh-Hans" : {
@@ -1775,6 +2879,12 @@
     "Select a profile" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار ملف تعريف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1799,6 +2909,18 @@
             "value" : "Sélectionnez un profil"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल चुनें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih profil"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1817,6 +2939,18 @@
             "value" : "프로필 선택"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies een profiel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz profil"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1829,10 +2963,28 @@
             "value" : "Выберите профиль"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เลือกโปรไฟล์"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir profil seçin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть профіль"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn một hồ sơ"
           }
         },
         "zh-Hans" : {
@@ -1852,6 +3004,12 @@
     "Shows the profile" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض ملف التعريف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1876,6 +3034,18 @@
             "value" : "Affiche le profil"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल दिखाता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menampilkan profil"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1894,6 +3064,18 @@
             "value" : "프로필을 표시해요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toont het profiel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuje profil"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1906,10 +3088,28 @@
             "value" : "Открывает профиль"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แสดงโปรไฟล์"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profili gösterir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показує профіль"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện hồ sơ"
           }
         },
         "zh-Hans" : {
@@ -1929,6 +3129,12 @@
     "Split Pact seal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ختم Pact المقسوم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1953,6 +3159,18 @@
             "value" : "Sceau Pact en deux moitiés"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दो हिस्सों वाली Pact सील"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segel Pact terbelah"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1971,6 +3189,18 @@
             "value" : "둘로 나뉜 Pact 인장"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespleten Pact-zegel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozdzielona pieczęć Pact"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1983,10 +3213,28 @@
             "value" : "Разделённая печать Pact"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตราประทับ Pact แบบแยกส่วน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "İkiye bölünmüş Pact mührü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розділена печатка Pact"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con dấu Pact tách đôi"
           }
         },
         "zh-Hans" : {
@@ -2006,6 +3254,12 @@
     "Status" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحالة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2030,6 +3284,18 @@
             "value" : "État"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्थिति"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2048,6 +3314,18 @@
             "value" : "상태"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2060,10 +3338,28 @@
             "value" : "Статус"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สถานะ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durum"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trạng thái"
           }
         },
         "zh-Hans" : {
@@ -2083,6 +3379,12 @@
     "Tap the seal or drag it sideways." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن الضغط على الختم أو سحبه جانبيًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2107,6 +3409,18 @@
             "value" : "Touchez le sceau ou faites-le glisser sur le côté."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सील पर टैप करें या उसे बगल की ओर खींचें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk segel atau seret ke samping."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2125,6 +3439,18 @@
             "value" : "인장을 탭하거나 옆으로 드래그하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op het zegel of sleep het opzij."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij pieczęci lub przeciągnij ją w bok."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2137,10 +3463,28 @@
             "value" : "Коснитесь печати или потяните её в сторону."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะตราประทับหรือลากไปด้านข้าง"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mühre dokunun veya mührü yana sürükleyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Торкніться печатки або перетягніть її вбік."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm vào con dấu hoặc kéo sang ngang."
           }
         },
         "zh-Hans" : {
@@ -2160,6 +3504,12 @@
     "Tap to bring the halves back." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن الضغط لإعادة ضم النصفين."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2184,6 +3534,18 @@
             "value" : "Touchez pour ramener les moitiés."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से वापस लाने के लिए टैप करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk untuk menyatukan kedua belahan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2202,6 +3564,18 @@
             "value" : "탭하면 두 조각이 다시 붙어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik om de helften terug te brengen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij, aby złączyć połówki."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2214,10 +3588,28 @@
             "value" : "Коснитесь печати, чтобы вернуть половинки."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะเพื่อนำสองครึ่งกลับมา"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarıları geri birleştirmek için dokunun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Торкніться, щоб повернути половини."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm để đưa hai nửa trở lại."
           }
         },
         "zh-Hans" : {
@@ -2237,6 +3629,12 @@
     "Tap to move the halves apart." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن الضغط لإبعاد النصفين."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2261,6 +3659,18 @@
             "value" : "Touchez pour écarter les moitiés."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से अलग करने के लिए टैप करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk untuk memisahkan kedua belahan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2279,6 +3689,18 @@
             "value" : "탭하면 두 조각이 분리돼요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik om de helften uit elkaar te schuiven."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij, aby rozsunąć połówki."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2291,10 +3713,28 @@
             "value" : "Коснитесь печати, чтобы раздвинуть половинки."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะเพื่อแยกสองครึ่งออกจากกัน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarıları ayırmak için dokunun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Торкніться, щоб роз’єднати половини."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm để tách hai nửa."
           }
         },
         "zh-Hans" : {
@@ -2314,6 +3754,12 @@
     "Technical details" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التفاصيل التقنية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2338,6 +3784,18 @@
             "value" : "Détails techniques"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तकनीकी विवरण"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detail teknis"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2356,6 +3814,18 @@
             "value" : "기술 세부 정보"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technische details"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szczegóły techniczne"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2368,10 +3838,28 @@
             "value" : "Технические сведения"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รายละเอียดทางเทคนิค"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teknik ayrıntılar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Технічні відомості"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chi tiết kỹ thuật"
           }
         },
         "zh-Hans" : {
@@ -2391,6 +3879,12 @@
     "The cut and the seal show how the two halves of an agreement fit together. In Pact, you and your contact compare codes." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوضح القطع والختم كيف يتلاءم نصفا الاتفاق. في Pact، تتم مقارنة الرموز بينك وبين جهة الاتصال."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2415,6 +3909,18 @@
             "value" : "La découpe et le sceau montrent comment les deux moitiés d’un accord s’assemblent. Dans Pact, vous et votre contact comparez des codes."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कट और सील दिखाते हैं कि किसी समझौते के दो हिस्से कैसे साथ जुड़ते हैं। Pact में कोड का मिलान आपको और आपके संपर्क को करना होता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potongan dan segel menunjukkan cara dua belahan sebuah perjanjian saling pas. Di Pact, Anda dan kontak Anda membandingkan kode."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2433,6 +3939,18 @@
             "value" : "자른 선과 인장은 약정서의 두 조각이 어떻게 맞물리는지 보여 줘요. Pact에서는 나와 연락처가 코드를 비교해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De snede en het zegel laten zien hoe de twee helften van een afspraak samenkomen. In Pact vergelijken jij en je contact codes."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cięcie i pieczęć pokazują, jak pasują do siebie dwie połowy umowy. W Pact Ty i Twój kontakt porównujecie kody."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2445,10 +3963,28 @@
             "value" : "По срезу и печати можно сверить две части договора. В Pact вы с контактом сверяете коды."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รอยตัดและตราประทับแสดงว่าสองครึ่งของข้อตกลงเข้ากันอย่างไร ใน Pact คุณกับผู้ติดต่อจะเปรียบเทียบรหัสกัน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kesik ve mühür, bir anlaşmanın iki yarısının nasıl birbirine oturduğunu gösterir. Pact’te siz ve eşleştiğiniz kişi kodları karşılaştırırsınız."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розріз і печатка показують, як дві половини угоди підходять одна до одної. У Pact ви з контактом порівнюєте коди."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đường cắt và con dấu cho thấy hai nửa của một thỏa thuận khớp với nhau ra sao. Trong Pact, bạn và liên hệ so sánh mã."
           }
         },
         "zh-Hans" : {
@@ -2468,6 +4004,12 @@
     "The data has an incorrect format. Pact rejected it." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صيغة البيانات غير صحيحة. رفضها Pact."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2492,6 +4034,18 @@
             "value" : "Le format des données est incorrect. Pact les a rejetées."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेटा का फ़ॉर्मैट गलत है। Pact ने उसे अस्वीकार किया।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format data salah. Pact menolaknya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2510,6 +4064,18 @@
             "value" : "데이터 형식이 올바르지 않아요. Pact가 데이터를 거부했어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De gegevens hebben een onjuiste indeling. Pact heeft ze afgewezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane mają nieprawidłowy format. Pact je odrzucił."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2522,10 +4088,28 @@
             "value" : "Неверный формат данных. Pact их отклонил."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลมีรูปแบบไม่ถูกต้อง Pact ปฏิเสธข้อมูลนี้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verinin biçimi hatalı. Pact veriyi kabul etmedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані мають неправильний формат. Pact їх відхилив."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu sai định dạng. Pact đã từ chối."
           }
         },
         "zh-Hans" : {
@@ -2545,6 +4129,12 @@
     "The data is not current. Pact rejected the operation." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات ليست حالية. رفض Pact العملية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2569,6 +4159,18 @@
             "value" : "Les données ne sont pas actuelles. Pact a rejeté l’opération."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेटा अप-टू-डेट नहीं है। Pact ने कार्रवाई अस्वीकार की।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data tidak terkini. Pact menolak operasi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2587,6 +4189,18 @@
             "value" : "최신 데이터가 아니에요. Pact가 작업을 거부했어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De gegevens zijn niet actueel. Pact heeft de bewerking afgewezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane nie są aktualne. Pact odrzucił operację."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2599,10 +4213,28 @@
             "value" : "Данные устарели. Pact отклонил операцию."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลไม่เป็นปัจจุบัน Pact ปฏิเสธการดำเนินการ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Veri güncel değil. Pact işlemi kabul etmedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані неактуальні. Pact відхилив операцію."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu không còn hiện hành. Pact đã từ chối thao tác."
           }
         },
         "zh-Hans" : {
@@ -2622,6 +4254,12 @@
     "The operation was canceled." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُلغيت العملية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2646,6 +4284,18 @@
             "value" : "L’opération a été annulée."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कार्रवाई रद्द की गई।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operasi dibatalkan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2664,6 +4314,18 @@
             "value" : "작업이 취소됐어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De bewerking is geannuleerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operację anulowano."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2676,10 +4338,28 @@
             "value" : "Операция отменена."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การดำเนินการถูกยกเลิก"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "İşlem iptal edildi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Операцію скасовано."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thao tác đã bị hủy."
           }
         },
         "zh-Hans" : {
@@ -2699,6 +4379,12 @@
     "These profile formats are under review." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صيغ ملفات التعريف هذه قيد المراجعة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2723,6 +4409,18 @@
             "value" : "Ces formats de profil sont en cours d’examen."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इन प्रोफ़ाइल फ़ॉर्मैट की समीक्षा चल रही है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format profil ini sedang ditinjau."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2741,6 +4439,18 @@
             "value" : "이 프로필 형식은 검토 중이에요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze profielindelingen worden beoordeeld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te formaty profili są w trakcie przeglądu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2753,10 +4463,28 @@
             "value" : "Форматы этих профилей проходят проверку."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รูปแบบของโปรไฟล์เหล่านี้อยู่ระหว่างการตรวจทาน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu profil biçimleri inceleniyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Формати цих профілів проходять перевірку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các định dạng hồ sơ này đang được thẩm định."
           }
         },
         "zh-Hans" : {
@@ -2776,6 +4504,12 @@
     "This device or this version of Pact does not have the necessary capability." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الجهاز أو هذا الإصدار من Pact لا يملك الإمكانية اللازمة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2800,6 +4534,18 @@
             "value" : "Cet appareil ou cette version de Pact ne dispose pas de la capacité nécessaire."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस या Pact के इस वर्ज़न में ज़रूरी क्षमता नहीं है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perangkat ini atau versi Pact ini tidak memiliki kemampuan yang diperlukan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2818,6 +4564,18 @@
             "value" : "이 기기 또는 이 버전의 Pact에는 필요한 기능이 없어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit apparaat of deze versie van Pact heeft de benodigde mogelijkheid niet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To urządzenie lub ta wersja Pact nie ma wymaganej funkcji."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2830,10 +4588,28 @@
             "value" : "Устройство или эта версия Pact не поддерживает нужную функцию."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อุปกรณ์นี้หรือ Pact เวอร์ชันนี้ไม่มีความสามารถที่จำเป็น"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu cihaz veya Pact’in bu sürümü gerekli özelliğe sahip değil."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей пристрій або ця версія Pact не має потрібної можливості."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết bị này hoặc phiên bản Pact này không có khả năng cần thiết."
           }
         },
         "zh-Hans" : {
@@ -2853,6 +4629,12 @@
     "This profile is under review. This version of Pact does not use it." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف التعريف هذا قيد المراجعة. لا يستخدمه هذا الإصدار من Pact."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2877,6 +4659,18 @@
             "value" : "Ce profil est en cours d’examen. Cette version de Pact ne l’utilise pas."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस प्रोफ़ाइल की समीक्षा चल रही है। Pact का यह वर्ज़न इसका इस्तेमाल नहीं करता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil ini sedang ditinjau. Versi Pact ini tidak memakainya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2895,6 +4689,18 @@
             "value" : "이 프로필은 검토 중이에요. 이 버전의 Pact는 사용하지 않아요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit profiel wordt beoordeeld. Deze versie van Pact gebruikt het niet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten profil jest w trakcie przeglądu. Ta wersja Pact go nie używa."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2907,10 +4713,28 @@
             "value" : "Профиль проходит проверку. Эта версия Pact его не использует."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรไฟล์นี้อยู่ระหว่างการตรวจทาน Pact เวอร์ชันนี้ไม่ได้ใช้โปรไฟล์นี้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu profil inceleniyor. Pact’in bu sürümü onu kullanmıyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей профіль проходить перевірку. Ця версія Pact його не використовує."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ này đang được thẩm định. Phiên bản Pact này không dùng nó."
           }
         },
         "zh-Hans" : {
@@ -2930,6 +4754,12 @@
     "This version of Pact does not know this profile." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الإصدار من Pact لا يعرف ملف التعريف هذا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2954,6 +4784,18 @@
             "value" : "Cette version de Pact ne connaît pas ce profil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact का यह वर्ज़न इस प्रोफ़ाइल को नहीं जानता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi Pact ini tidak mengenal profil ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2972,6 +4814,18 @@
             "value" : "이 버전의 Pact는 이 프로필을 알지 못해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze versie van Pact kent dit profiel niet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta wersja Pact nie zna tego profilu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2984,10 +4838,28 @@
             "value" : "Эта версия Pact не распознаёт профиль."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact เวอร์ชันนี้ไม่รู้จักโปรไฟล์นี้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact’in bu sürümü bu profili tanımıyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ця версія Pact не знає цього профілю."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản Pact này không biết hồ sơ này."
           }
         },
         "zh-Hans" : {
@@ -3007,6 +4879,12 @@
     "Try again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحاولة مرة أخرى"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3031,6 +4909,18 @@
             "value" : "Réessayer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर कोशिश करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba lagi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3049,6 +4939,18 @@
             "value" : "다시 시도"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw proberen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spróbuj ponownie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3061,10 +4963,28 @@
             "value" : "Повторить"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลองอีกครั้ง"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeniden dene"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спробувати ще раз"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử lại"
           }
         },
         "zh-Hans" : {
@@ -3084,6 +5004,12 @@
     "Unknown profile" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف تعريف غير معروف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3108,6 +5034,18 @@
             "value" : "Profil inconnu"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अज्ञात प्रोफ़ाइल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil tidak dikenal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3126,6 +5064,18 @@
             "value" : "알 수 없는 프로필"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onbekend profiel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieznany profil"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3138,10 +5088,28 @@
             "value" : "Неизвестный профиль"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรไฟล์ที่ไม่รู้จัก"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bilinmeyen profil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Невідомий профіль"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ không xác định"
           }
         },
         "zh-Hans" : {
@@ -3161,6 +5129,12 @@
     "Used in this version" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مستخدم في هذا الإصدار"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3185,6 +5159,18 @@
             "value" : "Utilisé dans cette version"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस वर्ज़न में इस्तेमाल होता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dipakai dalam versi ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3203,6 +5189,18 @@
             "value" : "이 버전에서 사용함"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikt in deze versie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Używany w tej wersji"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3215,10 +5213,28 @@
             "value" : "Используется в этой версии"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช้ในเวอร์ชันนี้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu sürümde kullanılıyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використовується в цій версії"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Được dùng trong phiên bản này"
           }
         },
         "zh-Hans" : {
@@ -3238,6 +5254,12 @@
     "Vault encryption" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشفير الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3262,6 +5284,18 @@
             "value" : "Chiffrement du coffre"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉल्ट एन्क्रिप्शन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enkripsi brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3280,6 +5314,18 @@
             "value" : "보관함 암호화"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versleuteling van de kluis"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szyfrowanie sejfu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3292,10 +5338,28 @@
             "value" : "Шифрование хранилища"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การเข้ารหัสห้องนิรภัย"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kasa şifrelemesi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шифрування сховища"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã hóa két"
           }
         },
         "zh-Hans" : {
@@ -3315,6 +5379,12 @@
     "Version of the Rust core" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدار نواة Rust"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3339,6 +5409,18 @@
             "value" : "Version du cœur Rust"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust कोर का वर्ज़न"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi inti Rust"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3357,6 +5439,18 @@
             "value" : "Rust 코어 버전"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versie van de Rust-kern"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja rdzenia Rust"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3369,10 +5463,28 @@
             "value" : "Версия ядра Rust"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เวอร์ชันของแกน Rust"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rust çekirdeğinin sürümü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версія ядра Rust"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản lõi Rust"
           }
         },
         "zh-Hans" : {
@@ -3392,6 +5504,12 @@
     "Version of the Rust core, %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدار نواة Rust، ⁨%@⁩"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3416,6 +5534,18 @@
             "value" : "Version du cœur Rust, %@"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust कोर का वर्ज़न, %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi inti Rust, %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3434,6 +5564,18 @@
             "value" : "Rust 코어 버전, %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versie van de Rust-kern, %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja rdzenia Rust, %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3446,10 +5588,28 @@
             "value" : "Версия ядра Rust, %@"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เวอร์ชันของแกน Rust, %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rust çekirdeğinin sürümü: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версія ядра Rust, %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản lõi Rust, %@"
           }
         },
         "zh-Hans" : {

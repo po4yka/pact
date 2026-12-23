@@ -244,6 +244,8 @@
             #expect(closed.contact == request.contact)
             let revoked = try await b.perform(.revoke(id))
             #expect(answer.checked(against: revoked.recoveryTasks).reply == nil)
+            #expect(revoked.contacts.isEmpty && revoked.devices.map(\.blocked) == [true])
+            #expect(try await b.perform(.remove(id)).devices.isEmpty)
         }
 
         @Test func pendingReviewAndResponseSurviveReopen() async throws {

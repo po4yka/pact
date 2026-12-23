@@ -15,6 +15,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
 
+/** Finds the contact of a capsule. Returns false when the model did not take the capsule. */
+internal fun InboxModel.openArrival(capsule: ByteArray, taken: () -> Unit = {}): Boolean =
+    directory.open(capsule, taken)
+
 /**
  * Shows the contact that a received capsule names before Pact opens it. The name comes from the
  * saved pairing. The text must not say that this contact sent the capsule: only the core can verify

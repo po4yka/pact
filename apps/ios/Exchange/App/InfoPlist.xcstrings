@@ -3,6 +3,12 @@
   "strings": {
     "CFBundleDisplayName": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -27,6 +33,18 @@
             "value": "Pact Test"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -45,6 +63,18 @@
             "value": "Pact Test"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -57,7 +87,25 @@
             "value": "Тест Pact"
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test"
@@ -79,6 +127,12 @@
     },
     "NSFaceIDUsageDescription": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Pact Test ‏Face ID أو رمز الدخول لتوقيع رسالة اختبار على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -103,6 +157,18 @@
             "value": "Pact Test utilise Face ID ou votre code pour signer un message de test sur cet appareil."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test इस डिवाइस पर टेस्ट संदेश पर हस्ताक्षर करने के लिए Face ID या आपके पासकोड का इस्तेमाल करता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test memakai Face ID atau kode sandi Anda untuk menandatangani pesan uji di perangkat ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -121,6 +187,18 @@
             "value": "Pact Test는 이 기기에서 테스트 메시지에 서명할 때 Face ID 또는 암호를 사용해요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test gebruikt Face ID of je toegangscode om een testbericht op dit apparaat te ondertekenen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test używa Face ID lub kodu urządzenia, aby podpisać testową wiadomość na tym urządzeniu."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -133,10 +211,28 @@
             "value": "Тест Pact использует Face ID или код-пароль для подписи тестового сообщения на этом устройстве."
           }
         },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test ใช้ Face ID หรือรหัสของคุณเพื่อลงนามข้อความทดสอบบนอุปกรณ์นี้"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test, bu cihazda bir test mesajını imzalamak için Face ID’nizi veya parolanızı kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test використовує Face ID або ваш код допуску, щоб підписати тестове повідомлення на цьому пристрої."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test dùng Face ID hoặc mật mã để ký một tin nhắn thử nghiệm trên thiết bị này."
           }
         },
         "zh-Hans": {

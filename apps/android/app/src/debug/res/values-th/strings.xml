@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">คำขอใหม่</string>
+    <string name="camera_unavailable">ขณะนี้ Pact อ่านรหัสด้วยกล้องไม่ได้ ปิดหน้าจอนี้แล้วลองอีกครั้ง หรือใช้ไฟล์หากหน้าจอนี้มีตัวเลือกนั้น</string>
+    <string name="welcome_practice_text">ในรุ่นทดสอบนี้ คุณตั้งค่าห้องนิรภัย จับคู่กับผู้ติดต่อ และส่งคำขอได้ แบบฝึกหัดใช้ข้อมูลตัวอย่าง แบบฝึกหัดจะไม่เชื่อมโยงโทรศัพท์และไม่ส่งคำขอ</string>
+</resources>

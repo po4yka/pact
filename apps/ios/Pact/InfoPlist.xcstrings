@@ -4,6 +4,12 @@
     "NSCameraUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمسح Pact رموز QR للإقران والنقل القريب والطلبات والردود ونسخ الطوارئ."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28,6 +34,18 @@
             "value" : "Pact scanne des codes QR pour l’appairage, les transferts à proximité, les demandes, les réponses et les copies d’urgence."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact पेयरिंग, आस-पास ट्रांसफ़र, अनुरोध, जवाब और इमरजेंसी कॉपी के लिए QR कोड स्कैन करता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memindai kode QR untuk pemasangan, transfer jarak dekat, permintaan, balasan, dan salinan darurat."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46,6 +64,18 @@
             "value" : "Pact는 페어링, 근거리 전송, 요청, 응답, 비상용 사본의 QR 코드를 스캔해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact scant QR-codes voor koppelen, overdracht in de buurt, verzoeken, antwoorden en noodkopieën."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skanuje kody QR na potrzeby parowania, przesyłania w pobliżu, próśb, odpowiedzi i kopii awaryjnych."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -58,10 +88,28 @@
             "value" : "Pact сканирует QR-коды для сопряжения, передачи данных рядом, запросов, ответов и аварийных копий."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact สแกนคิวอาร์โค้ดสำหรับการจับคู่ การถ่ายโอนระยะใกล้ คำขอ คำตอบ และสำเนาฉุกเฉิน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact eşleştirme, yakın mesafe aktarımı, istekler, yanıtlar ve acil durum kopyaları için QR kodlarını tarar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact сканує QR-коди для створення пари, передавання поблизу, запитів, відповідей та аварійних копій."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact quét mã QR để ghép đôi, truyền ở gần, nhận yêu cầu, phản hồi và bản sao khẩn cấp."
           }
         },
         "zh-Hans" : {
@@ -81,6 +129,12 @@
     "NSFaceIDUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Pact ‏Face ID أو رمز الدخول لفتح بياناته على هذا الجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -105,6 +159,18 @@
             "value" : "Pact utilise Face ID ou votre code pour ouvrir ses données sur cet appareil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact इस डिवाइस पर अपना डेटा खोलने के लिए Face ID या आपका पासकोड इस्तेमाल करता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memakai Face ID atau kode sandi Anda untuk membuka datanya di perangkat ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +189,18 @@
             "value" : "Pact는 이 기기에서 데이터를 열 때 Face ID 또는 암호를 사용해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact gebruikt Face ID of je toegangscode om zijn gegevens op dit apparaat te openen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact używa Face ID lub kodu urządzenia, aby otwierać swoje dane na tym urządzeniu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,10 +213,28 @@
             "value" : "Pact использует Face ID или код-пароль для доступа к данным на этом устройстве."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ใช้ Face ID หรือรหัสของคุณเพื่อเปิดข้อมูลของ Pact บนอุปกรณ์นี้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact bu cihazdaki verisini açmak için Face ID’yi veya parolanızı kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact використовує Face ID або ваш код допуску, щоб відкрити свої дані на цьому пристрої."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact dùng Face ID hoặc mật mã để mở dữ liệu của mình trên thiết bị này."
           }
         },
         "zh-Hans" : {
@@ -158,6 +254,12 @@
     "NSBluetoothAlwaysUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Pact ‏Bluetooth لنقل ملف بين هاتفين قريبين أثناء فتح التطبيقين."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -182,6 +284,18 @@
             "value" : "Pact utilise le Bluetooth pour transférer un fichier entre des téléphones proches pendant que les deux applications sont ouvertes."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact दोनों ऐप खुले रहने पर आस-पास के फ़ोन के बीच फ़ाइल ट्रांसफ़र करने के लिए Bluetooth इस्तेमाल करता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memakai Bluetooth untuk mentransfer file antara ponsel yang berdekatan selama kedua aplikasi terbuka."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -200,6 +314,18 @@
             "value" : "Pact는 두 앱이 모두 열려 있는 동안 Bluetooth로 가까운 휴대전화 간에 파일을 전송해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact gebruikt Bluetooth om een bestand over te zetten tussen telefoons in de buurt terwijl beide apps open zijn."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact używa Bluetooth do przesyłania pliku między pobliskimi telefonami, gdy obie aplikacje są otwarte."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -212,10 +338,28 @@
             "value" : "Pact использует Bluetooth для передачи файла между телефонами поблизости, пока оба приложения открыты."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ใช้บลูทูธเพื่อถ่ายโอนไฟล์ระหว่างโทรศัพท์ที่อยู่ใกล้กันขณะที่แอปทั้งสองเปิดอยู่"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact, iki uygulama da açıkken yakındaki telefonlar arasında dosya aktarmak için Bluetooth kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact використовує Bluetooth, щоб передати файл між телефонами поблизу, доки відкриті обидва застосунки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact dùng Bluetooth để truyền tệp giữa các điện thoại ở gần khi cả hai ứng dụng đang mở."
           }
         },
         "zh-Hans" : {

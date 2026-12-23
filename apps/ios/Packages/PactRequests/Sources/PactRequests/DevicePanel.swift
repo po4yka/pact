@@ -111,7 +111,9 @@
                     } label: {
                         VStack(alignment: .leading) {
                             Text(verbatim: contact.name)
-                            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                            Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                                .caption.monospaced()
+                            )
                         }
                     }
                     .accessibilityAddTraits(selected == contact ? .isSelected : [])
@@ -176,8 +178,8 @@
         private var forEachLink: some View {
             ForEach(links, id: \.participants) { link in
                 Section {
-                    Text(verbatim: link.primary).font(.callout.monospaced())
-                    Text(verbatim: link.secondary).font(.callout.monospaced())
+                    Text(verbatim: link.primary.inValueOrder()).font(.callout.monospaced())
+                    Text(verbatim: link.secondary.inValueOrder()).font(.callout.monospaced())
                     if !link.event.isEmpty {
                         delivery(TransferFile(link.event, type: .device), proof: false)
                     }

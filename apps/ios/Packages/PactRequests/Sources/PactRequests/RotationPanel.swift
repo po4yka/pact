@@ -21,13 +21,15 @@
             List {
                 if model.trust.paused(contact) {
                     Text(verbatim: contact.name)
-                    Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                    Text(verbatim: contact.fingerprint.inValueOrder()).font(.caption.monospaced())
                     ContactTrustLabel(contact: contact, trust: model.trust)
                 } else if let step {
                     Text(instructions(step))
                     Section {
                         Text(verbatim: contact.name)
-                        Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                        Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                            .caption.monospaced()
+                        )
                     }
                     if !step.packet.isEmpty {
                         delivery(step.packet)
