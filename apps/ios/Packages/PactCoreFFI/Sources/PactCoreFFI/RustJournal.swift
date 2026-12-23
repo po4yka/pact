@@ -4,49 +4,17 @@
     internal import Foundation
     internal import PactTrialBindings
 
-    final class JournalBridge: TrialStore {
-        private let journal: any TrialJournal
-
-        init(_ journal: any TrialJournal) {
-            self.journal = journal
-        }
-
-        func load() throws -> Data {
-            do { return try journal.load() } catch { throw TrialError.Unavailable }
-        }
-
-        func commit(expected: Data, next: Data) throws {
-            do {
-                try journal.commit(expected: expected, next: next)
-            } catch let failure as TrialFailure {
-                throw TrialError(failure)
-            } catch {
-                throw TrialError.OutcomeUnknown
-            }
-        }
-
-        func bootId() throws -> String { journal.bootID() }
-    }
-
-    final class ManagementBridge: TrialManagement {
-        private let signer: any TrialManagementSigner
-
-        init(_ signer: any TrialManagementSigner) {
-            self.signer = signer
-        }
-
-        func signManagementClassic(message: Data, step: TrialStep) throws -> Data {
-            do { return try signer.managementClassic(message, step: AuthorizationStep(step)) } catch
-            { throw TrialError(error) }
-        }
-
-        func signManagementQuantum(message: Data, step: TrialStep) throws -> Data {
-            do { return try signer.managementQuantum(message, step: AuthorizationStep(step)) } catch
-            { throw TrialError(error) }
-        }
-    }
-
     extension RustTrialEngine: SavedTrialEngine {
+        func reopened() async throws(TrialFailure) -> any SavedTrialEngine {
+            guard let management, let journal else { throw .unavailable }
+            exchange.lock()
+            return try await TrialEngines.persistent(
+                signer: management,
+                journal: journal,
+                authorizationPrompts: authorizationPrompts
+            )
+        }
+
         func requestDeferred(_ payment: PaymentDraft?) async throws(TrialFailure) -> Data {
             try await run { exchange in
                 if let payment {

@@ -382,7 +382,7 @@ extension DirectoryScreen {
                 Text(requestsText("This is not a Pact revocation code."))
             }
             Text(requestsText("Paste a signed revocation for a lost device."))
-            RevocationPaste(model: model, preview: $preview)
+            RevocationPaste(model: model) { preview = $0 }
         } header: {
             Text(requestsText("Lost device"))
                 .foregroundStyle(Color(uiColor: .label))
