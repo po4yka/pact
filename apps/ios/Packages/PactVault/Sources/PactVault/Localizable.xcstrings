@@ -112,6 +112,12 @@
             "value" : "Tutup"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukk"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -283,6 +289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tindakan dibatalkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handlingen ble avbrutt"
           }
         },
         "nl" : {
@@ -458,6 +470,12 @@
             "value" : "Anna dan Boris berjumpa untuk menggandingkan telefon mereka. Tepi perjanjian yang terbelah itu bercantum. Kedua-dua kod mesti sepadan pada kedua-dua telefon. Jika satu aksara berbeza, berhenti."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna og Boris møttes for å parkoble telefonene. Kantene i en delt avtale passer sammen. Begge kodene må være like på begge telefonene. Hvis ett tegn er forskjellig, stopp."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -629,6 +647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna menghantar permintaan yang disulitkan kepada telefon yang digandingkannya dengan Boris. Ia menyatakan penerima, jumlah dan tarikh akhir balasan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna sender en kryptert forespørsel til telefonen hun parkoblet med da hun møtte Boris. Den oppgir mottakeren, beløpet og svarfristen."
           }
         },
         "nl" : {
@@ -804,6 +828,12 @@
             "value" : "Pada semakan terakhir, Pact mengekalkan versi kunci penerima %@."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ved siste kontroll beholdt Pact versjon %@ av mottakernøkkelen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -975,6 +1005,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kembali"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbake"
           }
         },
         "nl" : {
@@ -1150,6 +1186,12 @@
             "value" : "Kedua-dua telefon menunjukkan kod contoh yang sama. 2, 4, 7."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begge telefonene viser den samme eksempelkoden. 2, 4, 7."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1321,6 +1363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bait disimpan untuk permintaan terbuka"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte reservert for åpne forespørsler"
           }
         },
         "nl" : {
@@ -1496,6 +1544,12 @@
             "value" : "Dibatalkan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avbrutt"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1667,6 +1721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pembersihan mengekalkan sejarah keputusan dan tidak membuka ruang untuk rekod baharu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppryddingen beholder historikken over avgjørelser og gir ikke plass til nye oppføringer."
           }
         },
         "nl" : {
@@ -1842,6 +1902,12 @@
             "value" : "Pertukaran dimatikan dalam versi keluaran. Profil protokol masih memerlukan kelulusan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utveksling er slått av i utgivelsesversjonen. Protokollprofilene må fortsatt godkjennes."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2013,6 +2079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bagaimanakah anda boleh menyemak permintaan wang? Contoh ini tidak memautkan telefon atau menghantar permintaan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvordan kan du kontrollere en forespørsel om penger? Dette eksemplet parkobler ingen telefoner og sender ingen forespørsler."
           }
         },
         "nl" : {
@@ -2188,6 +2260,12 @@
             "value" : "Dalam versi ujian ini, anda boleh menyediakan peti besi, bergandingan dengan kenalan dan menghantar permintaan. Latihan menggunakan data contoh. Latihan tidak pernah memautkan telefon atau menghantar permintaan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I denne testversjonen kan du opprette et hvelv, parkoble med en kontakt og sende forespørsler. Øvelsene bruker eksempeldata. De parkobler aldri telefoner og sender aldri forespørsler."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2359,6 +2437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versi kunci %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøkkelversjon %@"
           }
         },
         "nl" : {
@@ -2534,6 +2618,12 @@
             "value" : "Pact menyulitkan data yang disimpan dengan kunci baharu. Data anda kekal. Anda tidak boleh kembali ke kunci lama."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact krypterer de lagrede dataene med en ny nøkkel. Dataene blir værende. Du kan ikke gå tilbake til den forrige nøkkelen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2705,6 +2795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rekod"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppføringer"
           }
         },
         "nl" : {
@@ -2880,6 +2976,12 @@
             "value" : "Rekod disimpan untuk permintaan terbuka"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppføringer reservert for åpne forespørsler"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3051,6 +3153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gantikan kunci penyulitan?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytte krypteringsnøkkelen?"
           }
         },
         "nl" : {
@@ -3226,6 +3334,12 @@
             "value" : "Storan, bait"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagringsplass, byte"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3397,6 +3511,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jawapannya tidak."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svaret er nei."
           }
         },
         "nl" : {
@@ -3572,6 +3692,12 @@
             "value" : "Batal"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avbryt"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3743,6 +3869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perubahan belum disahkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endringen er ikke bekreftet"
           }
         },
         "nl" : {
@@ -3918,6 +4050,12 @@
             "value" : "Menukar kunci penyulitan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytter krypteringsnøkkel"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4089,6 +4227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menukar kunci penerima"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytter mottakernøkkel"
           }
         },
         "nl" : {
@@ -4264,6 +4408,12 @@
             "value" : "Semak sekali lagi"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller igjen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4435,6 +4585,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Periksa storan kunci penerima"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller lagringen av mottakernøkkelen"
           }
         },
         "nl" : {
@@ -4610,6 +4766,12 @@
             "value" : "Periksa perubahan terakhir"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller den siste endringen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4781,6 +4943,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Periksa terma dan tarikh akhir. Kelulusan hanya terpakai untuk permintaan itu. Ia tidak dapat menolak kemungkinan penipuan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller vilkårene og fristen. En godkjenning gjelder bare den forespørselen. Den kan ikke utelukke svindel."
           }
         },
         "nl" : {
@@ -4956,6 +5124,12 @@
             "value" : "Periksa kod laluan anda dalam Tetapan. Pact memerlukan kod laluan untuk melindungi peti besi pada peranti ini."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller koden i Innstillinger. Pact trenger en kode for å beskytte hvelvet på denne enheten."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5127,6 +5301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menyemak storan kunci penerima"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollerer lagringen av mottakernøkkelen"
           }
         },
         "nl" : {
@@ -5302,6 +5482,12 @@
             "value" : "Menyemak peti besi"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollerer hvelvet"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5473,6 +5659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bandingkan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammenlign."
           }
         },
         "nl" : {
@@ -5648,6 +5840,12 @@
             "value" : "Teruskan persediaan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsett oppsettet"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5819,6 +6017,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teruskan persediaan pada peranti ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsett oppsettet på denne enheten."
           }
         },
         "nl" : {
@@ -5994,6 +6198,12 @@
             "value" : "Meneruskan persediaan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsetter oppsettet"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6165,6 +6375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cipta peti besi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opprett hvelv"
           }
         },
         "nl" : {
@@ -6340,6 +6556,12 @@
             "value" : "Mencipta peti besi"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppretter hvelv"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6511,6 +6733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Putuskan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avgjør."
           }
         },
         "nl" : {
@@ -6686,6 +6914,12 @@
             "value" : "Pengesahan peranti tidak tersedia buat sementara waktu. Semak semula kemudian."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enhetsautentisering er midlertidig utilgjengelig. Kontroller igjen senere."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6857,6 +7091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sokongan peranti"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enhetsstøtte"
           }
         },
         "nl" : {
@@ -7032,6 +7272,12 @@
             "value" : "Kunci penyulitan telah ditukar."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krypteringsnøkkelen er byttet."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7203,6 +7449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terma tepat."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøyaktige vilkår."
           }
         },
         "nl" : {
@@ -7378,6 +7630,12 @@
             "value" : "Contoh · %lld daripada %lld"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempel · %lld av %lld"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7549,6 +7807,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suara yang dikenali."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kjent stemme."
           }
         },
         "nl" : {
@@ -7724,6 +7988,12 @@
             "value" : "Keluarga"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Familie"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7895,6 +8165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pergi ke peti besi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå til hvelvet"
           }
         },
         "nl" : {
@@ -8070,6 +8346,12 @@
             "value" : "Maklum balas haptik"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptisk tilbakemelding"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8241,6 +8523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cara Pact berfungsi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slik virker Pact"
           }
         },
         "nl" : {
@@ -8416,6 +8704,12 @@
             "value" : "Dalam Tetapan, buka Face ID & Passcode dan hidupkan kod laluan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne Innstillinger og slå på en kode under innstillingene for Face ID."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8587,6 +8881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dalam Tetapan, buka Touch ID & Passcode dan hidupkan kod laluan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne Innstillinger og slå på en kode under innstillingene for Touch ID."
           }
         },
         "nl" : {
@@ -8762,6 +9062,12 @@
             "value" : "Dalam Tetapan, hidupkan kod laluan peranti."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå på en enhetskode i Innstillinger."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8933,6 +9239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dalam versi ini, anda boleh menyediakan peti besi pada telefon anda. Latihan menggunakan data contoh. Latihan tidak pernah memautkan telefon atau menghantar permintaan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I denne versjonen kan du opprette et hvelv på telefonen. Øvelsene bruker eksempeldata. De parkobler aldri telefoner og sender aldri forespørsler."
           }
         },
         "nl" : {
@@ -9108,6 +9420,12 @@
             "value" : "Kunci untuk permintaan masuk"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøkkel for innkommende forespørsler"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9279,6 +9597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ia bermula"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det starter"
           }
         },
         "nl" : {
@@ -9454,6 +9778,12 @@
             "value" : "Kunci peti besi"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås hvelvet"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9625,6 +9955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mengunci peti besi akan membuang nama yang belum disimpan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du låser hvelvet, forkastes navnet som ikke er lagret."
           }
         },
         "nl" : {
@@ -9800,6 +10136,12 @@
             "value" : "Jumpa."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Møtes."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9971,6 +10313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peti besi saya"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitt hvelv"
           }
         },
         "nl" : {
@@ -10146,6 +10494,12 @@
             "value" : "Babak seterusnya"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neste scene"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10317,6 +10671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Satu permintaan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Én forespørsel."
           }
         },
         "nl" : {
@@ -10492,6 +10852,12 @@
             "value" : "Buka pada peranti ini"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne på denne enheten"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10660,6 +11026,12 @@
           }
         },
         "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -10838,6 +11210,12 @@
             "value" : "Pact tidak dapat mengakses peti besi. Buka kunci peranti anda dan semak sekali lagi."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact får ikke tilgang til hvelvet. Lås opp enheten og kontroller igjen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11009,6 +11387,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact tidak dapat membaca format ini. Periksa peti besi sekali lagi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke lese dette formatet. Kontroller hvelvet igjen."
           }
         },
         "nl" : {
@@ -11184,6 +11568,12 @@
             "value" : "Pact tidak dapat menentusahkan peti besi. Kekalkan data itu dan periksa peranti sekali lagi."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke verifisere hvelvet. Behold dataene og kontroller enheten på nytt."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11355,6 +11745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact menyemak sekali lagi apabila anda kembali."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kontrollerer igjen når du kommer tilbake."
           }
         },
         "nl" : {
@@ -11530,6 +11926,12 @@
             "value" : "Pact tidak dapat melengkapkan operasi. Cuba lagi."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke fullføre operasjonen. Prøv igjen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11701,6 +12103,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact menyimpan data anda yang disulitkan pada peranti ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact lagrer de krypterte dataene dine på denne enheten."
           }
         },
         "nl" : {
@@ -11876,6 +12284,12 @@
             "value" : "Jeda"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12047,6 +12461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peribadi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personlig"
           }
         },
         "nl" : {
@@ -12222,6 +12642,12 @@
             "value" : "Mainkan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spill av"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12393,6 +12819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keutamaan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Innstillinger"
           }
         },
         "nl" : {
@@ -12568,6 +13000,12 @@
             "value" : "Baca balasan contoh"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les et eksempelsvar"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12739,6 +13177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permintaan sebenar?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekte forespørsel?"
           }
         },
         "nl" : {
@@ -12914,6 +13358,12 @@
             "value" : "Kunci penerima telah ditukar."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mottakernøkkelen er byttet."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13085,6 +13535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gantikan kunci penyulitan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytt krypteringsnøkkel"
           }
         },
         "nl" : {
@@ -13260,6 +13716,12 @@
             "value" : "Gantikan kunci"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytt nøkkelen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13431,6 +13893,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gantikan kunci penerima"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytt mottakernøkkel"
           }
         },
         "nl" : {
@@ -13606,6 +14074,12 @@
             "value" : "Gantikan kunci penerima?"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytte mottakernøkkelen?"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13777,6 +14251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simpan nama"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagre navnet"
           }
         },
         "nl" : {
@@ -13952,6 +14432,12 @@
             "value" : "Nama yang disimpan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagret navn"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14123,6 +14609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menyimpan nama"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagrer navn"
           }
         },
         "nl" : {
@@ -14298,6 +14790,12 @@
             "value" : "Lihat contoh"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se et eksempel"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14469,6 +14967,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tetapkan kod laluan peranti"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angi en enhetskode"
           }
         },
         "nl" : {
@@ -14644,6 +15148,12 @@
             "value" : "Persediaan belum lengkap"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppsettet er ikke fullført"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14815,6 +15325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Log masuk dibatalkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Påloggingen ble avbrutt"
           }
         },
         "nl" : {
@@ -14990,6 +15506,12 @@
             "value" : "Balasan bertandatangan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signert svar."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15161,6 +15683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seseorang yang suaranya seperti Boris menelefon Anna dan memintanya memindahkan wang. Anna menamatkan panggilan. Bagaimanakah Anna boleh menyemak siapa yang membuat permintaan itu?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En som høres ut som Boris, ringer Anna og ber henne overføre penger. Hun legger på. Hvordan kan hun kontrollere hvem som ba om det?"
           }
         },
         "nl" : {
@@ -15336,6 +15864,12 @@
             "value" : "Data yang disimpan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagrede data"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15507,6 +16041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perubahan mungkin telah disimpan. Buka kunci peti besi untuk menyemaknya. Pact tidak akan mengulangi perubahan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endringen kan være lagret. Lås opp hvelvet for å kontrollere den. Pact gjentar ikke endringen."
           }
         },
         "nl" : {
@@ -15682,6 +16222,12 @@
             "value" : "Kunci penyulitan melindungi data pada peranti ini. Menukarnya mengekalkan data yang anda simpan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krypteringsnøkkelen beskytter data på denne enheten. Et bytte beholder de lagrede dataene."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15853,6 +16399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nombor itu bertambah apabila anda menukar kunci."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallet øker når du bytter nøkkelen."
           }
         },
         "nl" : {
@@ -16028,6 +16580,12 @@
             "value" : "Kunci lama hanya boleh menerima permintaan sehingga 24 jam. Mulaan semula, jam yang tidak pasti atau penggantian lain menamatkan tempoh ini serta-merta. Selepas itu, Pact tidak dapat membuka permintaan bagi kunci lama."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den forrige nøkkelen kan bare motta forespørsler i opptil 24 timer. Omstart, en usikker klokke eller et nytt bytte avslutter denne perioden umiddelbart. Deretter kan Pact ikke åpne forespørsler til den forrige nøkkelen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16199,6 +16757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kunci penerima membuka permintaan masuk. Kunci berasingan melindungi data yang disimpan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mottakernøkkelen åpner innkommende forespørsler. En egen nøkkel beskytter lagrede data."
           }
         },
         "nl" : {
@@ -16374,6 +16938,12 @@
             "value" : "Nama yang disimpan telah berubah. Pilih nama sekali lagi atau gunakan nama yang disimpan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det lagrede navnet er endret. Velg et navn på nytt eller bruk det lagrede navnet."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16545,6 +17115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Telefon yang digandingkan Anna dengan Boris menandatangani penolakan bagi permintaan ini. Anna tidak menghantar wang."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefonen som Anna parkoblet med da hun møtte Boris, signerte et avslag på denne forespørselen. Anna sender ingen penger."
           }
         },
         "nl" : {
@@ -16720,6 +17296,12 @@
             "value" : "Kunci penerima yang disimpan sepadan dengan peti besi ini."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den lagrede mottakernøkkelen samsvarer med dette hvelvet."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16891,6 +17473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peti besi telah berubah. Buka kuncinya semula."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvelvet er endret. Lås det opp på nytt."
           }
         },
         "nl" : {
@@ -17066,6 +17654,12 @@
             "value" : "Peti besi dikunci. Semak sekali lagi untuk membuka kuncinya."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvelvet er låst. Kontroller det igjen for å låse det opp."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17237,6 +17831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Semakan ini tidak menguji akses kepada peti besi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disse kontrollene tester ikke tilgangen til hvelvet."
           }
         },
         "nl" : {
@@ -17412,6 +18012,12 @@
             "value" : "Peranti ini tiada perkakasan terlindung untuk kunci. Peti besi menyimpan kuncinya dalam rantai kunci sistem."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne enheten har ingen beskyttet maskinvare for nøkler. Hvelvet oppbevarer nøklene i systemets nøkkelring."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17583,6 +18189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peranti ini mempunyai perkakasan terlindung untuk kunci. Kunci tandatangan memerlukan semakan berasingan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne enheten har beskyttet maskinvare for nøkler. Signeringsnøkler må kontrolleres separat."
           }
         },
         "nl" : {
@@ -17758,6 +18370,12 @@
             "value" : "Nama ini membantu anda mengenal pasti peti besi pada peranti ini."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dette navnet hjelper deg å kjenne igjen hvelvet på denne enheten."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17929,6 +18547,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tetapan ini terpakai sehingga anda memulakan semula Pact."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne innstillingen gjelder til du starter Pact på nytt."
           }
         },
         "nl" : {
@@ -18104,6 +18728,12 @@
             "value" : "Peti besi ini menggunakan format terdahulu. Naik tarafnya untuk menggunakan jurnal. Selepas naik taraf, versi Pact yang lebih lama tidak dapat membukanya. Anda tidak boleh membuat asal naik taraf ini."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dette hvelvet bruker et tidligere format. Oppgrader det for å bruke loggen. Etter oppgraderingen kan eldre versjoner av Pact ikke åpne det. Du kan ikke angre oppgraderingen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18275,6 +18905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peti besi ini menggunakan format semasa. Jurnal hanya menunjukkan rekod setempat. Pertukaran dimatikan dalam versi keluaran."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dette hvelvet bruker det gjeldende formatet. Loggen viser bare lokale oppføringer. Utveksling er slått av i utgivelsesversjonen."
           }
         },
         "nl" : {
@@ -18450,6 +19086,12 @@
             "value" : "Untuk melihat format peti besi, buka kunci peti besi dan buka Jurnal setempat. Menyediakan jurnal menaik taraf peti besi berformat terdahulu."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås opp hvelvet og åpne Lokal logg for å se formatet til hvelvet. Klargjøring av loggen oppgraderer et hvelv i et tidligere format."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18621,6 +19263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuba lagi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igjen"
           }
         },
         "nl" : {
@@ -18796,6 +19444,12 @@
             "value" : "Cuba"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18967,6 +19621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuba kod contoh"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv eksempelkoder"
           }
         },
         "nl" : {
@@ -19142,6 +19802,12 @@
             "value" : "Buka kunci peti besi"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås opp hvelvet"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19313,6 +19979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Membuka kunci peti besi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Låser opp hvelvet"
           }
         },
         "nl" : {
@@ -19488,6 +20160,12 @@
             "value" : "Perubahan belum disimpan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endring som ikke er lagret"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19659,6 +20337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gunakan pengesahan biometrik atau kod laluan peranti anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruk biometrisk autentisering eller enhetskoden."
           }
         },
         "nl" : {
@@ -19834,6 +20518,12 @@
             "value" : "Gunakan nama yang disimpan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruk lagret navn"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20005,6 +20695,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gunakan kod laluan peranti anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruk enhetskoden."
           }
         },
         "nl" : {
@@ -20180,6 +20876,12 @@
             "value" : "Peti besi"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvelv"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20351,6 +21053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peti besi disemak. Semak nilai semasa. Pact tidak mengulangi perubahan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvelvet er kontrollert. Gå gjennom de gjeldende verdiene. Pact gjentok ikke endringen."
           }
         },
         "nl" : {
@@ -20526,6 +21234,12 @@
             "value" : "Peti besi dikunci"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvelvet er låst"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20697,6 +21411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nama peti besi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navn på hvelvet"
           }
         },
         "nl" : {
@@ -20872,6 +21592,12 @@
             "value" : "Nama peti besi disimpan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navnet på hvelvet er lagret."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21043,6 +21769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peti besi tidak tersedia"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvelvet er ikke tilgjengelig"
           }
         },
         "nl" : {
@@ -21218,6 +21950,12 @@
             "value" : "Bagaimana jika balasan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hva om svaret"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21389,6 +22127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kerja"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeid"
           }
         },
         "nl" : {
@@ -21564,6 +22308,12 @@
             "value" : "Peti besi setempat anda"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditt lokale hvelv"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21735,6 +22485,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peti besi anda dikunci. Anda boleh cuba lagi apabila anda sedia."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvelvet ditt er låst. Du kan prøve igjen når du er klar."
           }
         },
         "nl" : {
@@ -21910,6 +22666,12 @@
             "value" : "secara bersemuka."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "med et møte."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22081,6 +22843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ialah ya?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "er ja?"
           }
         },
         "nl" : {
@@ -22256,6 +23024,12 @@
             "value" : "sendiri."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "selv."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22427,6 +23201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jurnal setempat"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokal logg"
           }
         },
         "nl" : {
@@ -22602,6 +23382,12 @@
             "value" : "Belum disediakan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke klargjort"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22773,6 +23559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sudah disediakan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klargjort"
           }
         },
         "nl" : {
@@ -22948,6 +23740,12 @@
             "value" : "Jurnal setempat telah disediakan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den lokale loggen er klargjort."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23119,6 +23917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tiada kenalan setempat."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen lokale kontakter."
           }
         },
         "nl" : {
@@ -23294,6 +24098,12 @@
             "value" : "Sediakan jurnal peribadi untuk sekatan kenalan dan sejarah permintaan pada peranti ini."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klargjør en privat logg for kontaktbegrensninger og forespørselshistorikk på denne enheten."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23465,6 +24275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menyediakan jurnal"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klargjør loggen"
           }
         },
         "nl" : {
@@ -23640,6 +24456,12 @@
             "value" : "Sediakan jurnal"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klargjør loggen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23811,6 +24633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naik taraf tidak mengimport data percubaan atau mendayakan pertukaran awam."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppgraderingen importerer ikke prøvedata og slår ikke på offentlig utveksling."
           }
         },
         "nl" : {
@@ -23986,6 +24814,12 @@
             "value" : "Naik taraf peti besi ini?"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppgradere dette hvelvet?"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24157,6 +24991,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naik taraf peti besi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppgrader hvelvet"
           }
         },
         "nl" : {
@@ -24332,6 +25172,12 @@
             "value" : "Versi Pact yang lebih lama tidak akan dapat membuka peti besi ini lagi."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eldre versjoner av Pact vil ikke lenger kunne åpne dette hvelvet."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24503,6 +25349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permintaan diterima"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mottatt forespørsel"
           }
         },
         "nl" : {
@@ -24678,6 +25530,12 @@
             "value" : "Permintaan dihantar"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendt forespørsel"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24849,6 +25707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tarikh akhir"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frist"
           }
         },
         "nl" : {
@@ -25024,6 +25888,12 @@
             "value" : "Aktif"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25195,6 +26065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digantung"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satt på pause"
           }
         },
         "nl" : {
@@ -25370,6 +26246,12 @@
             "value" : "Kepercayaan ditarik balik"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbakekalt"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25541,6 +26423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menunggu semakan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venter på gjennomgang"
           }
         },
         "nl" : {
@@ -25716,6 +26604,12 @@
             "value" : "Menunggu balasan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venter på svar"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25887,6 +26781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diluluskan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Godkjent"
           }
         },
         "nl" : {
@@ -26062,6 +26962,12 @@
             "value" : "Ditolak"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avslått"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26233,6 +27139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamat tempoh"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utløpt"
           }
         },
         "nl" : {
@@ -26408,6 +27320,12 @@
             "value" : "Tidak sah lagi akibat perubahan kepercayaan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ugyldiggjort av en tillitsendring"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26579,6 +27497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sejarah akses"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilgangshistorikk"
           }
         },
         "nl" : {
@@ -26754,6 +27678,12 @@
             "value" : "Semakan baharu diperlukan. Tiada jawapan disimpan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En ny gjennomgang er nødvendig. Ingen svar er lagret."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26925,6 +27855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tunggu jawapan. Jangan ulangi permintaan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent på svar. Ikke gjenta forespørselen."
           }
         },
         "nl" : {
@@ -27100,6 +28036,12 @@
             "value" : "Jawapan telah disimpan. Jangan tandatangani semula. Penghantaran tidak tersedia di sini."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et svar er lagret. Ikke signer på nytt. Levering er ikke tilgjengelig her."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27271,6 +28213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Periksa hasil yang disimpan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller det lagrede resultatet."
           }
         },
         "nl" : {
@@ -27446,6 +28394,12 @@
             "value" : "Kunci dan buka semula peti besi untuk memeriksa keadaan yang disimpan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås og åpne hvelvet på nytt for å kontrollere den lagrede tilstanden."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27617,6 +28571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selesaikan sekatan akses sebelum permintaan baharu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avklar tilgangsbegrensningen før en ny forespørsel."
           }
         },
         "nl" : {
@@ -27792,6 +28752,12 @@
             "value" : "Jurnal hampir penuh. Entri baharu mungkin tidak muat."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loggen er nesten full. Det er kanskje ikke plass til en ny oppføring."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27963,6 +28929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bait yang layak dibuang"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte som kan fjernes"
           }
         },
         "nl" : {
@@ -28138,6 +29110,12 @@
             "value" : "Kapasiti jurnal"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loggens kapasitet"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28309,6 +29287,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostik"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostikk"
           }
         },
         "nl" : {
@@ -28484,6 +29468,12 @@
             "value" : "Semakan peranti"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enhetskontroller"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28655,6 +29645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kongsi laporan binaan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Del byggrapporten"
           }
         },
         "nl" : {
@@ -28830,6 +29826,12 @@
             "value" : "Pact tidak dapat membaca versi teras."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke lese kjerneversjonen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29001,6 +30003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laporan binaan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byggrapport"
           }
         },
         "nl" : {
@@ -29176,6 +30184,12 @@
             "value" : "Hanya teks dalam bahagian ini dikongsi. Semakan peranti kekal pada telefon ini."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bare teksten i denne delen deles. Enhetskontrollene forblir på denne telefonen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29347,6 +30361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Padam data permintaan dan balasan?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slette data om forespørsler og svar?"
           }
         },
         "nl" : {
@@ -29522,6 +30542,12 @@
             "value" : "Padam data entri yang ditutup"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slett data i lukkede oppføringer"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29693,6 +30719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Data permintaan dan balasan telah dipadamkan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data om forespørsler og svar er slettet."
           }
         },
         "nl" : {
@@ -29868,6 +30900,12 @@
             "value" : "Hari selepas tarikh akhir sebelum pembersihan automatik"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dager etter fristen før automatisk opprydding"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30039,6 +31077,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ini memadamkan secara kekal data permintaan dan balasan bagi entri yang ditutup, termasuk yang terkini. Operasi belum selesai dan balasan yang masih tersedia untuk dihantar akan disimpan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dette fjerner data om forespørsler og svar i lukkede oppføringer permanent, også de nyeste. Ventende operasjoner og svar som fortsatt kan leveres, beholdes."
           }
         },
         "nl" : {
@@ -30214,6 +31258,12 @@
             "value" : "Nama setempat tidak menentusahkan kenalan ini."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et lokalt navn verifiserer ikke denne kontakten."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30385,6 +31435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mulaan semula atau perubahan jam boleh menutup tetingkap masa lebih awal. Buka semula peti besi untuk memeriksa keadaan semasa."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omstart eller en klokkeendring kan stenge tidsvinduet før tiden. Åpne hvelvet på nytt for å kontrollere gjeldende tilstand."
           }
         },
         "nl" : {

@@ -111,6 +111,12 @@
             "value": "Pact Test"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -281,6 +287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test menggunakan Face ID atau kod laluan anda untuk menandatangani mesej ujian pada peranti ini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test bruker Face ID eller koden din til å signere en testmelding på denne enheten."
           }
         },
         "nl": {

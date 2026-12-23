@@ -39,6 +39,7 @@ android {
                 "ka",
                 "ko",
                 "ms",
+                "nb",
                 "nl",
                 "pl",
                 "pt-rBR",

@@ -362,5 +362,16 @@
     "\\b(?:(?:ber|se)?(?:gred|taraf|tahap|kelas|standard|setaraf)|setanding|penyulitan)\\s+(?:(?:dengan\\s+)?(?:pihak\\s+)?)(?:tentera|ketenteraan)\\b",
     "\\b(?:pindahan|pemindahan)(?:\\s+wang)?(?:\\s+anda)?(?:\\s+(?:ini|itu|tersebut))?\\s+(?:(?:adalah|sudah|pasti|memang)\\s+)?selamat\\b",
     "\\b(?:(?:tidak|tak)\\s+(?:akan\\s+)?(?:boleh|dapat|mungkin)|mustahil(?:\\s+untuk)?)\\s+di(?:godam|hack|pecahkan|pecah\\s+masuk|tembusi|ceroboh(?:i)?|palsukan)"
+  ],
+  "nb": [
+    "\\buknekkelig",
+    "\\buhackbar",
+    "\\bkvante[-\\s]?(?:sikker|trygg|resistent|bestandig)",
+    "\\b(?:svindel|innbrudd|et\\s+innbrudd|angrep|et\\s+angrep|forfalskning)\\s+er\\s+(?:helt\\s+)?umulig",
+    "\\b(?:100\\s*%|helt|fullstendig|totalt|perfekt|absolutt)\\s+(?:sikker|trygg)",
+    "\\bgarantert\\s+(?:sikker|trygg)",
+    "\\bmilitær(?:\\s+|-)?(?:grad|kvalitet|standard|nivå)",
+    "\\boverføringen\\s+er\\s+(?:sikker|trygg)",
+    "\\bkan\\s+ikke\\s+(?:bli\\s+)?(?:hackes|hacket|knekkes|knekt|forfalskes|forfalsket|brytes|brutt)"
   ]
 }

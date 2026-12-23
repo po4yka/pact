@@ -111,6 +111,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -283,6 +289,12 @@
             "value": "%1$@. Berkas D2 %2$@"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. D2-pakke %2$@"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -447,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lingkaran bersama bermaksud Geganti mempunyai identiti ujian dan Pembaca dalam lingkaran yang sama."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En felles krets betyr at videresenderen har testidentiteten og leseren i samme krets."
           }
         },
         "nl": {
@@ -615,6 +633,12 @@
             "value": "Cadangan kunci yang ditentusahkan menyekat eksport seterusnya bagi balasan ini. Pact tidak dapat menarik balik salinan terdahulu."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et verifisert nøkkelforslag blokkerer videre eksport av dette svaret. Pact kan ikke hente tilbake tidligere kopier."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -779,6 +803,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cadangan kunci yang ditentusahkan menutup permintaan ini. Anda tidak boleh menandatangani jawapan selepas itu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et verifisert nøkkelforslag lukker denne forespørselen. Du kan ikke signere et svar etter det."
           }
         },
         "nl": {
@@ -947,6 +977,12 @@
             "value": "Terima D2 untuk semakan kenalan ujian"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gi D2 adgang til kontaktkontroller i testen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -1111,6 +1147,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terima peranti ini untuk semakan kenalan sahaja"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gi denne enheten adgang til bare kontaktkontroller"
           }
         },
         "nl": {
@@ -1279,6 +1321,12 @@
             "value": "Selepas menyambung semula, eksport paket yang disimpan. Salin out kepada in pihak lain yang dimaksudkan. Eksport setempat tidak memberikan resit."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter den lagrede pakken etter en gjenopptakelse. Kopier mappen «out» til mappen «in» hos den tiltenkte enheten. En lokal eksport gir ingen kvittering."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -1443,6 +1491,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keempat-empat kod dan tetapan sepadan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle fire koder og innstillinger er like"
           }
         },
         "nl": {
@@ -1611,6 +1665,12 @@
             "value": "Benarkan D1 berkongsi butiran kenalan saya dengan D2"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La D1 dele kontaktopplysningene mine med D2"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -1775,6 +1835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Benarkan perantara berkongsi kenalan ini dengan peranti yang diterima masuk"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La formidleren dele denne kontakten med enheten som har fått adgang"
           }
         },
         "nl": {
@@ -1943,6 +2009,12 @@
             "value": "Bukti paparan dipercayai Android telah ditentusahkan."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bevis fra Android for betrodd visning er verifisert."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -2107,6 +2179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Minta semakan kenalan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Be om en kontaktkontroll"
           }
         },
         "nl": {
@@ -2275,6 +2353,12 @@
             "value": "Kebenaran %lld daripada %lld · %@"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisering %lld av %lld · %@"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -2439,6 +2523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kebenaran dihentikan. Buka kunci peti besi untuk menyambung semula kemasukan yang disimpan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriseringen ble stoppet. Lås opp hvelvet for å gjenoppta en lagret adgang."
           }
         },
         "nl": {
@@ -2607,6 +2697,12 @@
             "value": "Masa kebenaran telah tamat. Periksa keadaan yang disimpan sebelum anda mencuba lagi."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidsgrensen for autoriseringen gikk ut. Kontroller den lagrede tilstanden før du prøver igjen."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -2771,6 +2867,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kebenaran dibatalkan. Ujian telah tamat."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriseringen ble avbrutt. Testen er avsluttet."
           }
         },
         "nl": {
@@ -2939,6 +3041,12 @@
             "value": "Benarkan operasi kunci ujian Pact."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser en nøkkeloperasjon for Pact-testen."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -3103,6 +3211,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Benarkan operasi peti besi Stage B."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser hvelvoperasjonen for trinn B."
           }
         },
         "nl": {
@@ -3271,6 +3385,12 @@
             "value": "Kedua-dua tandatangan sepadan dengan kunci daripada sesi ini."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begge signaturene samsvarte med nøklene fra denne økten."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -3435,6 +3555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Batal"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt"
           }
         },
         "nl": {
@@ -3603,6 +3729,12 @@
             "value": "Batalkan kemasukan pada peranti ini"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt adgangen på denne enheten"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -3767,6 +3899,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol mengesahkan semakan kenalan ujian. Kedua-dua tandatangan ditentusahkan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol bekreftet kontaktkontrollen i testen. Begge signaturene er verifisert."
           }
         },
         "nl": {
@@ -3935,6 +4073,12 @@
             "value": "Carol menolak semakan kenalan ujian. Kedua-dua tandatangan ditentusahkan."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol avslo kontaktkontrollen i testen. Begge signaturene er verifisert."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -4099,6 +4243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · Kenalan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Kontakt"
           }
         },
         "nl": {
@@ -4267,6 +4417,12 @@
             "value": "Semak cabaran dan tandatangani bukti"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroller utfordringen og signer beviset"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -4431,6 +4587,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Semak cadangan dan tandatangani cabaran"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroller forslaget og signer utfordringen"
           }
         },
         "nl": {
@@ -4599,6 +4761,12 @@
             "value": "Semak peranti dan skop. Kedua-dua undi diperlukan. Tamatkan ujian jika anda tidak bersetuju."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroller enheten og omfanget. Begge stemmene kreves. Avslutt testen hvis du er uenig."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -4763,6 +4931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periksa kod laluan peranti dan sokongan Secure Enclave untuk P-256 dan ML-DSA-87."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroller enhetskoden og støtten i Secure Enclave for P-256 og ML-DSA-87."
           }
         },
         "nl": {
@@ -4931,6 +5105,12 @@
             "value": "Periksa kod laluan peranti dan sokongan Secure Enclave untuk P-256 dan ML-DSA-87. Ujian telah tamat."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroller enhetskoden og støtten i Secure Enclave for P-256 og ML-DSA-87. Testen er avsluttet."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -5095,6 +5275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menyemak arahan dalam peti besi…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerer kommandoen i hvelvet …"
           }
         },
         "nl": {
@@ -5263,6 +5449,12 @@
             "value": "Menyemak eksport sebelum penyerahan setempat…"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerer eksporten før lokal overlevering …"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -5427,6 +5619,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bahagian kod dibaca: %lld daripada %lld"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodedeler lest: %lld av %lld"
           }
         },
         "nl": {
@@ -5595,6 +5793,12 @@
             "value": "Kod berbeza. Tamatkan ujian"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodene er forskjellige. Avslutt testen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -5759,6 +5963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pengumpul"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samler"
           }
         },
         "nl": {
@@ -5927,6 +6137,12 @@
             "value": "Lingkaran bersama di Geganti"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Felles krets hos videresenderen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -6091,6 +6307,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bandingkan setiap aksara pada kedua-dua skrin secara bersemuka. Batalkan kemasukan jika ada yang berbeza."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign hvert tegn på begge skjermene ved personlig møte. Avbryt adgangen hvis noe er forskjellig."
           }
         },
         "nl": {
@@ -6259,6 +6481,12 @@
             "value": "Bandingkan setiap aksara pada kedua-dua skrin secara bersemuka. Tamatkan ujian jika ada yang berbeza."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign hvert tegn på begge skjermene ved personlig møte. Avslutt testen hvis noe er forskjellig."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -6423,6 +6651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bandingkan cap jari pautan peribadi penuh"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign hele fingeravtrykket til den private tilknytningen"
           }
         },
         "nl": {
@@ -6591,6 +6825,12 @@
             "value": "Bandingkan cap jari kad awam penuh"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign hele fingeravtrykket til det offentlige kortet"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -6755,6 +6995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bandingkan dua kod secara bersemuka, mula-mula untuk tawaran dan kemudian untuk perkenalan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign to koder ved personlig møte, først for tilbudet og deretter for introduksjonen."
           }
         },
         "nl": {
@@ -6923,6 +7169,12 @@
             "value": "Perbandingan 1 daripada 2 · Data awam"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligning 1 av 2 · Offentlige data"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -7087,6 +7339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perbandingan 2 daripada 2 · Data yang disulitkan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligning 2 av 2 · Krypterte data"
           }
         },
         "nl": {
@@ -7255,6 +7513,12 @@
             "value": "Sahkan semakan kenalan ujian"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekreft kontaktkontrollen i testen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -7419,6 +7683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Peristiwa bercanggah. Operasi seterusnya disekat. Tamatkan ujian pada semua peranti."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motstridende hendelser. Videre operasjoner er blokkert. Avslutt testen på alle enheter."
           }
         },
         "nl": {
@@ -7587,6 +7857,12 @@
             "value": "Semakan kenalan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktkontroll"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -7751,6 +8027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kemas kini kunci kenalan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oppdatering av kontaktens nøkkel"
           }
         },
         "nl": {
@@ -7919,6 +8201,12 @@
             "value": "Teruskan ujian"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsett testen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -8083,6 +8371,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salin out kepada Pengumpul sebelum operasi seterusnya. Pact tidak dapat mengesahkan penghantaran atau menarik balik salinan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier mappen «out» til samleren før neste operasjon. Pact kan ikke bekrefte levering eller hente tilbake en kopi."
           }
         },
         "nl": {
@@ -8251,6 +8545,12 @@
             "value": "Salin out kepada Pengumpul. Tunggu peristiwa lengkap. Letakkannya dalam in peranti ini."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier mappen «out» til samleren. Vent på den fullstendige hendelsen. Legg den i mappen «in» på denne enheten."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -8415,6 +8715,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salin out kepada Pembaca sebelum operasi seterusnya. Pact tidak dapat mengesahkan penghantaran atau menarik balik salinan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier mappen «out» til leseren før neste operasjon. Pact kan ikke bekrefte levering eller hente tilbake en kopi."
           }
         },
         "nl": {
@@ -8583,6 +8889,12 @@
             "value": "Salin out kepada Geganti sebelum operasi seterusnya. Pact tidak dapat mengesahkan penghantaran atau menarik balik salinan."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier mappen «out» til videresenderen før neste operasjon. Pact kan ikke bekrefte levering eller hente tilbake en kopi."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -8747,6 +9059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salin out kepada Pengundi sebelum operasi seterusnya. Pact tidak dapat mengesahkan penghantaran atau menarik balik salinan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier mappen «out» til stemmegiveren før neste operasjon. Pact kan ikke bekrefte levering eller hente tilbake en kopi."
           }
         },
         "nl": {
@@ -8915,6 +9233,12 @@
             "value": "Salin out kepada in peranti yang satu lagi. Letakkan balasannya dalam in peranti ini."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier mappen «out» til mappen «in» på den andre enheten. Legg svaret fra den i mappen «in» på denne enheten."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -9079,6 +9403,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salin out kepada in peranti yang satu lagi. Peranti ini tidak dapat memastikan sama ada ia tiba."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier mappen «out» til mappen «in» på den andre enheten. Denne enheten kan ikke vite om den kom fram."
           }
         },
         "nl": {
@@ -9247,6 +9577,12 @@
             "value": "Salin cabaran daripada out kepada in mereka. Letakkan bukti mereka dalam in peranti ini."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier utfordringen fra mappen «out» til mappen «in» hos den andre. Legg beviset fra den andre i mappen «in» på denne enheten."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -9411,6 +9747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salin cadangan kunci daripada out kepada in mereka. Letakkan cabaran mereka dalam in peranti ini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier nøkkelforslaget fra mappen «out» til mappen «in» hos den andre. Legg utfordringen fra den andre i mappen «in» på denne enheten."
           }
         },
         "nl": {
@@ -9579,6 +9921,12 @@
             "value": "Salin bukti daripada out kepada in mereka. Minta mereka menentusahkannya. Pact tidak dapat mengesahkan penghantaran."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier beviset fra mappen «out» til mappen «in» hos den andre. Be om at det verifiseres. Pact kan ikke bekrefte levering."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -9743,6 +10091,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salin fail yang diperlukan ke peranti ini melalui USB, kemudian cuba lagi."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier den nødvendige filen til denne enheten via USB, og prøv igjen."
           }
         },
         "nl": {
@@ -9911,6 +10265,12 @@
             "value": "Salin kad anda daripada out kepada ketiga-tiga pihak lain. Letakkan fail satu pihak lain pada satu masa dalam in peranti ini."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier kortet ditt fra mappen «out» til alle de tre andre enhetene. Legg én fil om gangen fra en annen enhet i mappen «in» på denne enheten."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -10075,6 +10435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salin perkenalan anda daripada out kepada ketiga-tiga pihak lain. Letakkan fail satu pihak lain pada satu masa dalam in peranti ini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier introduksjonen din fra mappen «out» til alle de tre andre enhetene. Legg én fil om gangen fra en annen enhet i mappen «in» på denne enheten."
           }
         },
         "nl": {
@@ -10243,6 +10609,12 @@
             "value": "D1 menyediakan pautan berasingan dengan Carol dan D2. D2 boleh menggunakan pautan yang diterima untuk semakan kenalan ujian. Ia tidak mendapat kebenaran pengurusan."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 setter opp separate tilknytninger til Carol og D2. D2 kan bruke tilknytningen som har fått adgang til en kontaktkontroll i testen. D2 får ingen administrasjonstillatelse."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -10407,6 +10779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 akan memperkenalkan peranti anda dan kuncinya yang ditentusahkan kepada D2. D2 dan peranti ini kemudiannya mesti mengesahkan kunci masing-masing secara terus."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 introduserer enheten din og de verifiserte nøklene til den for D2. D2 og denne enheten må deretter bekrefte sine egne nøkler direkte."
           }
         },
         "nl": {
@@ -10575,6 +10953,12 @@
             "value": "D1 · Peranti sedia ada"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Eksisterende enhet"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -10739,6 +11123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 meminta anda mengesahkan penerimaan semakan kenalan ujian ini. Ini tidak memberikan kebenaran untuk sebarang bayaran."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 ber deg bekrefte at du har mottatt denne kontaktkontrollen i testen. Ingen betaling er godkjent."
           }
         },
         "nl": {
@@ -10907,6 +11297,12 @@
             "value": "D2 boleh bertukar semakan kenalan ujian dengan kenalan yang dipilih selepas pengesahan kunci terus. D2 tidak mendapat kuasa pengurusan."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 kan utveksle kontaktkontroller i testen med den valgte kontakten etter direkte nøkkelbekreftelse. D2 får ingen administrasjonsrett."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -11071,6 +11467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · Peranti baharu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Ny enhet"
           }
         },
         "nl": {
@@ -11239,6 +11641,12 @@
             "value": "Tarikh akhir %@"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frist %@"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -11403,6 +11811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tolak semakan kenalan ujian"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avslå kontaktkontrollen i testen"
           }
         },
         "nl": {
@@ -11571,6 +11985,12 @@
             "value": "Ujian pembangunan. Bandingkan peranti secara bersemuka. Ujian ini tidak dapat meluluskan bayaran."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utviklingstest. Sammenlign enhetene ved personlig møte. Denne testen kan ikke godkjenne en betaling."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -11735,6 +12155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Laluan terus disahkan untuk semakan kenalan ujian"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkte rute bekreftet for en kontaktkontroll i testen"
           }
         },
         "nl": {
@@ -11903,6 +12329,12 @@
             "value": "Buang kemasukan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forkast adgangen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -12067,6 +12499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buang kemasukan yang disimpan pada peranti ini?"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forkaste den lagrede adgangen på denne enheten?"
           }
         },
         "nl": {
@@ -12235,6 +12673,12 @@
             "value": "Peristiwa pendua. Dasar setempat tidak berubah sekali lagi."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplisert hendelse. Den lokale regelen ble ikke endret på nytt."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -12399,6 +12843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamatkan ujian"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avslutt testen"
           }
         },
         "nl": {
@@ -12567,6 +13017,12 @@
             "value": "Tamatkan ujian?"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avslutte testen?"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -12731,6 +13187,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tukar cabaran dan akuan X-Wing terus"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utveksle direkte X-Wing-utfordringer og kvitteringer"
           }
         },
         "nl": {
@@ -12899,6 +13361,12 @@
             "value": "Tukar fail melalui USB"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utveksle filer via USB"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -13063,6 +13531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tukar paket persediaan pautan peribadi"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utveksle private pakker for oppsett av tilknytningen"
           }
         },
         "nl": {
@@ -13231,6 +13705,12 @@
             "value": "Tukar kad awam dengan pihak lain yang ditunjukkan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utveksle offentlige kort med den angitte enheten"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -13395,6 +13875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tukar perkenalan melalui USB. Pada setiap peranti, salin out kepada in peranti yang satu lagi."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utveksle introduksjonen via USB. På hver enhet kopierer du mappen «out» til mappen «in» på den andre enheten."
           }
         },
         "nl": {
@@ -13563,6 +14049,12 @@
             "value": "Tukar tawaran gandingan melalui USB. Pada setiap peranti, salin out kepada in peranti yang satu lagi."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utveksle parkoblingstilbudet via USB. På hver enhet kopierer du mappen «out» til mappen «in» på den andre enheten."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -13727,6 +14219,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eksport untuk Geganti"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter til videresenderen"
           }
         },
         "nl": {
@@ -13895,6 +14393,12 @@
             "value": "Eksport untuk Pengundi"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter til stemmegiveren"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -14059,6 +14563,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eksport semula paket yang disimpan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter den lagrede pakken på nytt"
           }
         },
         "nl": {
@@ -14227,6 +14737,12 @@
             "value": "Eksport semula balasan yang disimpan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter lagret svar igjen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -14391,6 +14907,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eksport secara berasingan bagi setiap penerima. Eksport seterusnya menggantikan out."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter separat for hver mottaker. Neste eksport erstatter mappen «out»."
           }
         },
         "nl": {
@@ -14559,6 +15081,12 @@
             "value": "Dapatkan senarai Google dan periksa kunci Android"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hent Googles liste og kontroller Android-nøkkelen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -14723,6 +15251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Majukan kepada Pembaca"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresend til leseren"
           }
         },
         "nl": {
@@ -14891,6 +15425,12 @@
             "value": "Tindakan memajukan kepada Pembaca disekat. Ia memerlukan skop identiti dan lingkaran bersama di Geganti."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresending til leseren er blokkert. Det krever omfang for identiteten og en felles krets hos videresenderen."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -15055,6 +15595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kumpulan %lld daripada %lld, %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe %lld av %lld, %@"
           }
         },
         "nl": {
@@ -15223,6 +15769,12 @@
             "value": "Saya telah membandingkan kod kad penuh dengan pihak lain"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeg har sammenlignet hele kortkoden med den andre enheten"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -15387,6 +15939,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saya telah membandingkan kod persediaan penuh dengan pihak lain"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeg har sammenlignet hele oppsettkoden med den andre enheten"
           }
         },
         "nl": {
@@ -15555,6 +16113,12 @@
             "value": "Saya telah menyalin bukti"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeg har kopiert beviset"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -15719,6 +16283,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jika peristiwa yang dimajukan tiba, letakkannya dalam in peranti ini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvis en videresendt hendelse kommer, legg den i mappen «in» på denne enheten."
           }
         },
         "nl": {
@@ -15887,6 +16457,12 @@
             "value": "Jika penguji yang lain mendaftarkan kunci pengesahan Android, berikan penandatangan APK daripada hos dipercayai anda sendiri. Mendapatkan senarai penarikan balik berkongsi alamat rangkaian peranti ini dengan Google."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvis den andre testeren har registrert en bekreftelsesnøkkel for Android, oppgi APK-signereren fra din egen betrodde vert. Når tilbakekallingslisten hentes, deles nettverksadressen til denne enheten med Google."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -16051,6 +16627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Secara bersemuka, semak keempat-empat peranan, skop dan lingkaran. Bandingkan keseluruhan kod kad pada keempat-empat skrin. Tamatkan ujian jika ada yang berbeza."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Møtes personlig og kontroller alle de fire rollene, omfanget og kretsen. Sammenlign hele kortkoden på alle fire skjermene. Avslutt testen hvis noe er forskjellig."
           }
         },
         "nl": {
@@ -16219,6 +16801,12 @@
             "value": "Secara bersemuka, semak keempat-empat peranan, skop dan lingkaran. Bandingkan keseluruhan kod perkenalan pada keempat-empat skrin. Tamatkan ujian jika ada yang berbeza."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Møtes personlig og kontroller alle de fire rollene, omfanget og kretsen. Sammenlign hele introduksjonskoden på alle fire skjermene. Avslutt testen hvis noe er forskjellig."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -16383,6 +16971,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kekalkan kemasukan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behold adgangen"
           }
         },
         "nl": {
@@ -16551,6 +17145,12 @@
             "value": "Biarkan aplikasi ujian terbuka. Memulakan ujian akan menggantikan kunci dan laluan ujian yang lama. Proses menandatangani mungkin memerlukan dua kebenaran."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold testappene åpne. Når du starter, erstattes den forrige testnøkkelen og de forrige rutene. Signering kan kreve to autoriseringer."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -16715,6 +17315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kunci kemasukan pada peranti ini"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lås adgangen på denne enheten"
           }
         },
         "nl": {
@@ -16883,6 +17489,12 @@
             "value": "Tidak"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nei"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -17047,6 +17659,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tiada bukti paparan dipercayai."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen bevis for betrodd visning."
           }
         },
         "nl": {
@@ -17215,6 +17833,12 @@
             "value": "Satu peranti meminta semakan kenalan ujian. Peranti yang satu lagi membaca permintaan yang disulitkan."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én enhet ber om en kontaktkontroll i testen. Den andre leser den krypterte forespørselen."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -17379,6 +18003,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Satu perubahan dasar ujian. Pengumpul dan Pengundi tergolong dalam identiti ujian yang sama. Versi 2 mengalih keluar kebenaran kelulusan ujian daripada Pengundi untuk seluruh identiti."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én testendring av en regel. Samleren og stemmegiveren tilhører samme testidentitet. Versjon 2 fjerner tillatelsen til testgodkjenning fra stemmegiveren for hele identiteten."
           }
         },
         "nl": {
@@ -17547,6 +18177,12 @@
             "value": "Satu perubahan dasar ujian. Pengumpul dan Pengundi tergolong dalam identiti ujian yang sama. Versi 2 mengalih keluar kebenaran kelulusan ujian daripada Pengundi hanya untuk hubungan dengan Geganti."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én testendring av en regel. Samleren og stemmegiveren tilhører samme testidentitet. Versjon 2 fjerner tillatelsen til testgodkjenning fra stemmegiveren bare for forholdet til videresenderen."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -17713,6 +18349,12 @@
             "value": "Satu undi tidak dapat mengubah dasar."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én stemme kan ikke endre regelen."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -17874,6 +18516,12 @@
           }
         },
         "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "nb": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -18045,6 +18693,12 @@
             "value": "Pact Test"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -18209,6 +18863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact menyembunyikan kandungannya semasa skrin dirakam, dicerminkan atau dikongsi."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact skjuler innholdet mens skjermen tas opp, speiles eller deles."
           }
         },
         "nl": {
@@ -18377,6 +19037,12 @@
             "value": "Pact menolak pertukaran ini. Mulakan ujian baharu dengan semua peserta."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact avviste utvekslingen. Start en ny test med alle deltakerne."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -18541,6 +19207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact menolak operasi ini. Semak peranti, peranan dan fail input sebelum anda menyambung semula."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact avviste denne operasjonen. Kontroller enheten, rollen og inndatafilen før du gjenopptar."
           }
         },
         "nl": {
@@ -18709,6 +19381,12 @@
             "value": "Peranti yang digandingkan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkoblet enhet"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -18873,6 +19551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menyediakan paket yang disimpan…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbereder den lagrede pakken …"
           }
         },
         "nl": {
@@ -19041,6 +19725,12 @@
             "value": "Letakkan peristiwa lengkap Pengumpul dalam in peranti ini."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legg den fullstendige hendelsen fra samleren i mappen «in» på denne enheten."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -19205,6 +19895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Letakkan undi Pengundi yang disulitkan dalam in peranti ini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legg den krypterte stemmen fra stemmegiveren i mappen «in» på denne enheten."
           }
         },
         "nl": {
@@ -19373,6 +20069,12 @@
             "value": "Letakkan balasan yang dieksport sebelum kemas kini dalam in peranti ini. Tarikh akhir asal masih terpakai."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legg svaret som ble eksportert før oppdateringen, i mappen «in» på denne enheten. Den opprinnelige fristen gjelder fortsatt."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -19537,6 +20239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kuorum"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kvorum"
           }
         },
         "nl": {
@@ -19705,6 +20413,12 @@
             "value": "%lld daripada 3 fail pihak lain telah dibaca"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lest %lld av 3 filer fra andre enheter"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -19869,6 +20583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Baca kad seterusnya"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les neste kort"
           }
         },
         "nl": {
@@ -20037,6 +20757,12 @@
             "value": "Baca perkenalan seterusnya"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les neste introduksjon"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -20201,6 +20927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Baca persediaan pihak lain yang disulitkan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les det krypterte oppsettet fra den andre enheten"
           }
         },
         "nl": {
@@ -20369,6 +21101,12 @@
             "value": "Baca kad awam pihak lain"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les det offentlige kortet fra den andre enheten"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -20533,6 +21271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Baca perkenalan yang dialamatkan daripada perantara"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les den adresserte introduksjonen fra formidleren"
           }
         },
         "nl": {
@@ -20701,6 +21445,12 @@
             "value": "Baca balasan terus daripada kenalan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les det direkte svaret fra kontakten"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -20865,6 +21615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Baca persetujuan kenalan yang ditandatangani"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les det signerte samtykket fra kontakten"
           }
         },
         "nl": {
@@ -21033,6 +21789,12 @@
             "value": "Baca tawaran peranti baharu untuk kenalan ini"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les den nye enhetens tilbud for denne kontakten"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -21197,6 +21959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Baca kenalan yang dipilih daripada perantara"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les den valgte kontakten fra formidleren"
           }
         },
         "nl": {
@@ -21365,6 +22133,12 @@
             "value": "Baca balasan yang ditandatangani pada laluan baharu"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les det signerte svaret på den nye ruten"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -21529,6 +22303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Baca perkenalan mereka"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les introduksjonen fra den andre"
           }
         },
         "nl": {
@@ -21697,6 +22477,12 @@
             "value": "Baca tawaran mereka"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tilbudet fra den andre"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -21861,6 +22647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Baca permintaan mereka"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les forespørselen fra den andre"
           }
         },
         "nl": {
@@ -22029,6 +22821,12 @@
             "value": "Pembaca"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leser"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -22193,6 +22991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Membaca kod"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leser kode"
           }
         },
         "nl": {
@@ -22361,6 +23165,12 @@
             "value": "Terima bukti pemilikan daripada peranti baharu"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motta den nye enhetens bevis for besittelse av nøklene"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -22525,6 +23335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terima kemasukan peranti yang ditandatangani daripada perantara"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motta den signerte enhetsadgangen fra formidleren"
           }
         },
         "nl": {
@@ -22693,6 +23509,12 @@
             "value": "Penerima boleh menyimpan dan menunjukkan undi yang ditandatangani. Pact tidak dapat menarik balik salinan."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mottakere kan beholde og vise de signerte stemmene. Pact kan ikke hente tilbake en kopi."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -22857,6 +23679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keluarkan semula balasan yang disimpan untuk fail input ini"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utsted det lagrede svaret på nytt til denne inndatafilen"
           }
         },
         "nl": {
@@ -23025,6 +23853,12 @@
             "value": "Hubungan dengan Geganti"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forholdet til videresenderen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -23189,6 +24023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geganti"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresender"
           }
         },
         "nl": {
@@ -23357,6 +24197,12 @@
             "value": "Geganti mempunyai lingkaran bersama"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresenderen har en felles krets"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -23521,6 +24367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buka semula peti besi kemasukan untuk menyemak langkah yang disimpan sebelum pemindahan seterusnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne adgangshvelvet på nytt for å kontrollere det lagrede trinnet før en ny overføring."
           }
         },
         "nl": {
@@ -23689,6 +24541,12 @@
             "value": "Hantar semula semakan kenalan ujian yang disimpan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send den lagrede kontaktkontrollen i testen på nytt"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -23853,6 +24711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sambung semula daripada peti besi"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gjenoppta fra hvelvet"
           }
         },
         "nl": {
@@ -24021,6 +24885,12 @@
             "value": "Gantikan kunci dan tandatangani cadangan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bytt nøkkel og signer forslaget"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -24185,6 +25055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skop"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omfang"
           }
         },
         "nl": {
@@ -24353,6 +25229,12 @@
             "value": "Peranti kedua"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enhet nummer to"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -24517,6 +25399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hantar cabaran X-Wing terus"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send direkte X-Wing-utfordring"
           }
         },
         "nl": {
@@ -24685,6 +25573,12 @@
             "value": "Tunjukkan kod semasa"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis den gjeldende koden"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -24849,6 +25743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tandatangani penolakan untuk D2"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signer et avslag til D2"
           }
         },
         "nl": {
@@ -25017,6 +25917,12 @@
             "value": "Tandatangani semakan kenalan ujian untuk Carol"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signer en kontaktkontroll i testen til Carol"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -25181,6 +26087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tandatangani ujian Pact ini dengan ML-DSA-87."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signer denne Pact-testen med ML-DSA-87."
           }
         },
         "nl": {
@@ -25349,6 +26261,12 @@
             "value": "Tandatangani ujian Pact ini dengan P-256."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signer denne Pact-testen med P-256."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -25513,6 +26431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tandatangani ujian ini dengan kunci pengurusan ML-DSA-87."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signer denne testen med administrasjonsnøkkelen for ML-DSA-87."
           }
         },
         "nl": {
@@ -25681,6 +26605,12 @@
             "value": "Tandatangani ujian ini dengan kunci pengurusan P-256."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signer denne testen med administrasjonsnøkkelen for P-256."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -25845,6 +26775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pengesahan semakan kenalan ujian telah ditandatangani"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signerte en bekreftelse av kontaktkontrollen i testen"
           }
         },
         "nl": {
@@ -26013,6 +26949,12 @@
             "value": "Penolakan telah ditandatangani"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signerte et avslag"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -26177,6 +27119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mulakan kemasukan sebagai %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start adgangen som %@"
           }
         },
         "nl": {
@@ -26345,6 +27293,12 @@
             "value": "Mulakan gandingan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start parkobling"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -26509,6 +27463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mulakan ujian kuorum"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start kvorumtesten"
           }
         },
         "nl": {
@@ -26677,6 +27637,12 @@
             "value": "Ketik kumpulan untuk menyerlahkannya semasa anda membaca. Ini tidak mengesahkan padanan."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trykk på en gruppe for å markere den mens du leser. Dette bekrefter ikke at kodene er like."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -26841,6 +27807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ujian"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
           }
         },
         "nl": {
@@ -27009,6 +27981,12 @@
             "value": "Semakan kenalan ujian\nDaripada peranti yang digandingkan %@\nSahkan bahawa anda menerima permintaan ujian ini, atau tolak. Ini tidak memberikan kebenaran untuk sebarang bayaran."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktkontroll i testen\nFra den parkoblede enheten %@\nBekreft at du har mottatt denne testforespørselen, eller avslå. Ingen betaling er godkjent."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -27173,6 +28151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perubahan mungkin telah disimpan. Sesi ini tamat. Tamatkan ujian pada semua peranti dan bergandingan semula."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endringen kan være lagret. Økten er avsluttet. Avslutt testen på alle enheter og parkoble igjen."
           }
         },
         "nl": {
@@ -27341,6 +28325,12 @@
             "value": "Kod tidak tersedia. Tamatkan ujian ini."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koden er ikke tilgjengelig. Avslutt denne testen."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -27505,6 +28495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tarikh akhir telah berlalu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fristen har gått ut."
           }
         },
         "nl": {
@@ -27673,6 +28669,12 @@
             "value": "Kod penuh sepadan pada kedua-dua peranti"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hele koden er lik på begge enhetene"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -27837,6 +28839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Operasi gagal. Mulakan ujian baharu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operasjonen mislyktes. Start en ny test."
           }
         },
         "nl": {
@@ -28005,6 +29013,12 @@
             "value": "Peranti yang digandingkan mengesahkan semakan kenalan ujian"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den parkoblede enheten bekreftet kontaktkontrollen i testen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -28169,6 +29183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Peranti yang digandingkan menolak semakan kenalan ujian"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den parkoblede enheten avslo kontaktkontrollen i testen"
           }
         },
         "nl": {
@@ -28337,6 +29357,12 @@
             "value": "Orang yang meminta boleh menunjukkan kelulusan anda kepada orang lain"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den som spurte, kan vise godkjenningen din til andre"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -28501,6 +29527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Balasan tiba dalam masa lima minit."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svaret kom innen fem minutter."
           }
         },
         "nl": {
@@ -28927,6 +29959,24 @@
             }
           }
         },
+        "nb": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Forespørselen avsluttes om %lld minutt."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Forespørselen avsluttes om %lld minutter."
+                }
+              }
+            }
+          }
+        },
         "nl": {
           "variations": {
             "plural": {
@@ -29219,6 +30269,12 @@
             "value": "Permintaan tamat dalam 1 minit."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forespørselen avsluttes om 1 minutt."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -29383,6 +30439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Permintaan tamat dalam masa kurang daripada 1 minit."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forespørselen avsluttes om mindre enn 1 minutt."
           }
         },
         "nl": {
@@ -29551,6 +30613,12 @@
             "value": "Permintaan atau sesi tidak lagi semasa. Mulakan ujian lain."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forespørselen eller økten er ikke lenger gjeldende. Start en ny test."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -29715,6 +30783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ujian tidak dapat memperoleh data penarikan balik baharu daripada Google. Sesi telah tamat."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testen fikk ikke ferske tilbakekallingsdata fra Google. Økten er avsluttet."
           }
         },
         "nl": {
@@ -29883,6 +30957,12 @@
             "value": "Ujian tidak dapat membaca atau menulis fail yang dilindungi. Periksa fail dan mula semula."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testen kunne ikke lese eller skrive en beskyttet fil. Kontroller filene og start på nytt."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -30047,6 +31127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pertukaran yang belum selesai ditamatkan. Semua orang dalam ujian mesti bermula semula selepas itu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den uferdige utvekslingen avsluttes. Alle i testen må deretter starte på nytt."
           }
         },
         "nl": {
@@ -30215,6 +31301,12 @@
             "value": "Peranti ini"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne enheten"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -30379,6 +31471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ini menamatkan pemulihan setempat dan eksport berulang. Paket yang sudah disalin ke peranti lain kekal di sana."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette avslutter lokal gjenoppretting og gjentatt eksport. Pakker som allerede er kopiert til andre enheter, blir værende der."
           }
         },
         "nl": {
@@ -30547,6 +31645,12 @@
             "value": "Ini menggantikan out. Kunci X-Wing lama hanya boleh menerima sehingga 24 jam. Mulaan semula, jam yang tidak pasti atau penggantian lain menamatkan tempoh ini. Tarikh akhir permintaan kekal sama."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette erstatter mappen «out». Den forrige X-Wing-nøkkelen kan bare motta i opptil 24 timer. Omstart, en usikker klokke eller et nytt bytte avslutter denne perioden. Fristen for forespørselen er den samme."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -30711,6 +31815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Langkah ini tidak lagi tersedia. Sambung semula kemasukan yang belum selesai sebelum tarikh akhir asalnya, atau batalkannya sebelum bermula semula."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette trinnet er ikke lenger tilgjengelig. Gjenoppta en ventende adgang før den opprinnelige fristen, eller avbryt den før du starter på nytt."
           }
         },
         "nl": {
@@ -30879,6 +31989,12 @@
             "value": "Untuk meneruskan selepas aplikasi dimulakan semula, buka kunci peranti ini dalam tempoh lima minit asal, tanpa memulakan semula peranti."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lås opp denne enheten i samme oppstart innen de opprinnelige fem minuttene for å fortsette etter en omstart."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -31043,6 +32159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Untuk menguji balasan luar talian, simpan balasan mereka yang dieksport pada hos dipercayai sebelum anda menggantikan kunci."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre det eksporterte svaret fra den andre enheten på den betrodde verten før du bytter, for å teste et svar uten nett."
           }
         },
         "nl": {
@@ -31211,6 +32333,12 @@
             "value": "Pindahkan fail ujian melalui hos USB yang dipercayai. Hos boleh menyimpan salinan."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overfør testfiler via en betrodd USB-vert. Verten kan beholde kopier."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -31375,6 +32503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Percubaan selesai"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøven er fullført"
           }
         },
         "nl": {
@@ -31543,6 +32677,12 @@
             "value": "Kunci kenalan telah dikemas kini. Pact tidak dapat mengeksport semula balasan yang disimpan atau menarik balik salinan terdahulu."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktens nøkkel er oppdatert. Pact kan ikke eksportere det lagrede svaret på nytt eller hente tilbake en tidligere kopi."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -31707,6 +32847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kunci kenalan telah dikemas kini. Permintaan ini ditutup. Tamatkan ujian ini pada kedua-dua peranti dan bergandingan semula."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktens nøkkel er oppdatert. Denne forespørselen er lukket. Avslutt testen på begge enhetene og parkoble igjen."
           }
         },
         "nl": {
@@ -31875,6 +33021,12 @@
             "value": "Gunakan empat peranti. Berikan setiap satu peranan yang berbeza. Pilih skop dan lingkaran yang sama pada keempat-empatnya."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruk fire enheter. Gi hver en egen rolle. Velg samme omfang og krets på alle fire."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -32039,6 +33191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Semakan peti besi untuk keputusan ini: %lld. Pact menyemak arahan, menyediakan fail dan menyemak eksport. Anda juga membenarkan kedua-dua kunci tandatangan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvelvkontroller for denne avgjørelsen: %lld. Pact kontrollerer kommandoen, forbereder filen og kontrollerer eksporten. Du autoriserer også begge signeringsnøklene."
           }
         },
         "nl": {
@@ -32207,6 +33365,12 @@
             "value": "Kedua-dua undi telah ditentusahkan dan versi 2 digunakan di sini."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begge stemmene er verifisert, og versjon 2 er tatt i bruk her."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -32371,6 +33535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tentusahkan dan gunakan peristiwa"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiser og bruk hendelsen"
           }
         },
         "nl": {
@@ -32539,6 +33709,12 @@
             "value": "Tentusahkan salinan lain"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiser en kopi til"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -32703,6 +33879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tentusahkan paket masuk"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiser den innkommende pakken"
           }
         },
         "nl": {
@@ -32871,6 +34053,12 @@
             "value": "Tentusahkan bukti dan kemas kini kunci kenalan"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiser beviset og oppdater kontaktens nøkkel"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -33035,6 +34223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tentusahkan balasan mereka"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiser svaret fra den andre"
           }
         },
         "nl": {
@@ -33203,6 +34397,12 @@
             "value": "Tentusahkan undi dan gunakan peristiwa"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiser stemmen og bruk hendelsen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -33367,6 +34567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versi 1 kepada 2 bagi hubungan dengan Geganti sahaja. Alih keluar kebenaran kelulusan ujian daripada Pengundi (%@). Kedua-dua kebenaran pengurusan kekal. Pengumpul dan Pengundi kedua-duanya mesti menandatangani. Ini tidak memberikan kebenaran untuk sebarang bayaran."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versjon 1 til 2 bare for forholdet til videresenderen. Fjern tillatelsen til testgodkjenning fra stemmegiveren (%@). Begge administrasjonstillatelsene beholdes. Både samleren og stemmegiveren må signere. Ingen betaling er godkjent."
           }
         },
         "nl": {
@@ -33535,6 +34741,12 @@
             "value": "Versi 1 kepada 2 bagi identiti ujian. Alih keluar kebenaran kelulusan ujian daripada Pengundi (%@). Kedua-dua kebenaran pengurusan kekal. Pengumpul dan Pengundi kedua-duanya mesti menandatangani. Ini tidak memberikan kebenaran untuk sebarang bayaran."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versjon 1 til 2 for testidentiteten. Fjern tillatelsen til testgodkjenning fra stemmegiveren (%@). Begge administrasjonstillatelsene beholdes. Både samleren og stemmegiveren må signere. Ingen betaling er godkjent."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -33699,6 +34911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Undi untuk mengalih keluar kebenaran ujian"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stem for å fjerne testtillatelsen"
           }
         },
         "nl": {
@@ -33867,6 +35085,12 @@
             "value": "Pengundi"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stemmegiver"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -34031,6 +35255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menunggu fail"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på en fil"
           }
         },
         "nl": {
@@ -34199,6 +35429,12 @@
             "value": "Menunggu operasi"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på operasjonen"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -34363,6 +35599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apabila anda meluluskan, peranti ini menandatangani jawapan anda. Orang yang meminta menyimpan jawapan yang ditandatangani. Mereka boleh menunjukkannya kepada orang lain, dan orang itu boleh menyemak bahawa peranti ini yang menandatanganinya. Pact tidak dapat menarik balik jawapan yang ditandatangani. Pact tidak memutuskan sama ada jawapan yang ditandatangani mempunyai kesan undang-undang."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Når du godkjenner, signerer denne enheten svaret ditt. Den som spurte, beholder det signerte svaret. Vedkommende kan vise det til andre, og de kan kontrollere at denne enheten har signert det. Pact kan ikke trekke tilbake et signert svar. Pact avgjør ikke om et signert svar har juridisk virkning."
           }
         },
         "nl": {
@@ -34531,6 +35773,12 @@
             "value": "Seluruh identiti ujian"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hele testidentiteten"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -34695,6 +35943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ya"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja"
           }
         },
         "nl": {
@@ -34863,6 +36117,12 @@
             "value": "Anda telah menandatangani pengesahan untuk D2."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du signerte en bekreftelse til D2."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -35029,6 +36289,12 @@
             "value": "Anda telah menandatangani penolakan untuk D2."
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du signerte et avslag til D2."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -35193,6 +36459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "kenalan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kontakt"
           }
         },
         "nl": {

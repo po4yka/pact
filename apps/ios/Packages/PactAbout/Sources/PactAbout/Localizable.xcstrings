@@ -112,6 +112,12 @@
             "value" : "%@, Tidak digunakan di sini, %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, brukes ikke her, %@"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -283,6 +289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, Digunakan di sini, %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, brukes her, %@"
           }
         },
         "nl" : {
@@ -458,6 +470,12 @@
             "value" : "Satu bukti tidak sah. Pact menolak operasi itu."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et bevis er ikke gyldig. Pact avviste operasjonen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -629,6 +647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perihal Pact"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om Pact"
           }
         },
         "nl" : {
@@ -804,6 +828,12 @@
             "value" : "Satukan semula kedua-dua bahagian"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sett sammen halvdelene igjen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -975,6 +1005,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calon"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandidat"
           }
         },
         "nl" : {
@@ -1150,6 +1186,12 @@
             "value" : "Profil kriptografi"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptografiske profiler"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1321,6 +1363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tandatangan digital"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitale signaturer"
           }
         },
         "nl" : {
@@ -1496,6 +1544,12 @@
             "value" : "Penyulitan kapsul"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptering av kapsler"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1667,6 +1721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bahagian terpisah"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halvdelene er atskilt"
           }
         },
         "nl" : {
@@ -1842,6 +1902,12 @@
             "value" : "Bahagian sejajar"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halvdelene er satt sammen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2013,6 +2079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calon yang dilaksanakan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Implementert kandidat"
           }
         },
         "nl" : {
@@ -2188,6 +2260,12 @@
             "value" : "Memuatkan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2359,6 +2437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pisahkan kedua-dua bahagian"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skill halvdelene fra hverandre"
           }
         },
         "nl" : {
@@ -2534,6 +2618,12 @@
             "value" : "Memisahkan kedua-dua bahagian dan menyatukannya semula."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skiller halvdelene og setter dem sammen igjen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2705,6 +2795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tidak digunakan dalam versi ini"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brukes ikke i denne versjonen"
           }
         },
         "nl" : {
@@ -2880,6 +2976,12 @@
             "value" : "Pact tidak dapat menunjukkan data ini"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke vise disse dataene"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3051,6 +3153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact tidak dapat mengesahkan hasil. Buka data itu semula untuk melihat keadaan semasa."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke bekrefte resultatet. Åpne dataene igjen for å se gjeldende tilstand."
           }
         },
         "nl" : {
@@ -3226,6 +3334,12 @@
             "value" : "Pact tidak dapat membaca atau menulis datanya."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke lese eller skrive dataene sine."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3397,6 +3511,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact mengalami ralat dalaman. Operasi itu tiada hasil."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact hadde en intern feil. Operasjonen har ikke noe resultat."
           }
         },
         "nl" : {
@@ -3572,6 +3692,12 @@
             "value" : "Pact dikunci."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact er låst."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3745,6 +3871,12 @@
             "value" : "Pact menggunakan calon ini untuk menyulitkan data peti besi setempat. Formatnya sedang disemak."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bruker denne kandidaten til å kryptere lokale hvelvdata. Formatet er under vurdering."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3913,6 +4045,12 @@
           }
         },
         "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil"
@@ -4091,6 +4229,12 @@
             "value" : "Pilih profil"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg en profil"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4262,6 +4406,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menunjukkan profil"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viser profilen"
           }
         },
         "nl" : {
@@ -4437,6 +4587,12 @@
             "value" : "Cap Pact terbelah"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delt Pact-segl"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4605,6 +4761,12 @@
           }
         },
         "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Status"
@@ -4783,6 +4945,12 @@
             "value" : "Ketik cap atau seretnya ke sisi."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk på seglet eller dra det sidelengs."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4954,6 +5122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ketik untuk menyatukan semula kedua-dua bahagian."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk for å sette sammen halvdelene igjen."
           }
         },
         "nl" : {
@@ -5129,6 +5303,12 @@
             "value" : "Ketik untuk memisahkan kedua-dua bahagian."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk for å skille halvdelene."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5300,6 +5480,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Butiran teknikal"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekniske detaljer"
           }
         },
         "nl" : {
@@ -5475,6 +5661,12 @@
             "value" : "Potongan dan cap itu menunjukkan cara dua bahagian perjanjian bercantum. Dalam Pact, anda dan kenalan anda membandingkan kod."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snittet og seglet viser hvordan de to halvdelene av en avtale passer sammen. I Pact sammenligner du og kontakten din koder."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5646,6 +5838,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Format data tidak betul. Pact menolaknya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dataene har feil format. Pact avviste dem."
           }
         },
         "nl" : {
@@ -5821,6 +6019,12 @@
             "value" : "Data tidak terkini. Pact menolak operasi itu."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dataene er ikke oppdaterte. Pact avviste operasjonen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5992,6 +6196,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Operasi telah dibatalkan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operasjonen ble avbrutt."
           }
         },
         "nl" : {
@@ -6167,6 +6377,12 @@
             "value" : "Format profil ini sedang disemak."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disse profilformatene er under vurdering."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6338,6 +6554,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peranti ini atau versi Pact ini tidak mempunyai keupayaan yang diperlukan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne enheten eller denne versjonen av Pact har ikke den nødvendige funksjonen."
           }
         },
         "nl" : {
@@ -6513,6 +6735,12 @@
             "value" : "Profil ini sedang disemak. Versi Pact ini tidak menggunakannya."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne profilen er under vurdering. Denne versjonen av Pact bruker den ikke."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6684,6 +6912,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versi Pact ini tidak mengenali profil ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne versjonen av Pact kjenner ikke denne profilen."
           }
         },
         "nl" : {
@@ -6859,6 +7093,12 @@
             "value" : "Cuba lagi"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igjen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7030,6 +7270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil tidak diketahui"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukjent profil"
           }
         },
         "nl" : {
@@ -7205,6 +7451,12 @@
             "value" : "Digunakan dalam versi ini"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brukes i denne versjonen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7376,6 +7628,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Penyulitan peti besi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptering av hvelvet"
           }
         },
         "nl" : {
@@ -7551,6 +7809,12 @@
             "value" : "Versi teras Rust"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versjon av Rust-kjernen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7722,6 +7986,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versi teras Rust, %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versjon av Rust-kjernen, %@"
           }
         },
         "nl" : {

@@ -112,6 +112,12 @@
             "value" : "Pact mengimbas kod QR untuk gandingan, pemindahan berdekatan, permintaan, balasan dan salinan kecemasan."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skanner QR-koder for parkobling, overføringer i nærheten, forespørsler, svar og nødkopier."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -285,6 +291,12 @@
             "value" : "Pact menggunakan Face ID atau kod laluan anda untuk membuka datanya pada peranti ini."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bruker Face ID eller koden din til å åpne dataene sine på denne enheten."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -456,6 +468,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact menggunakan Bluetooth untuk memindahkan fail antara telefon berdekatan semasa kedua-dua aplikasi terbuka."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bruker Bluetooth til å overføre en fil mellom telefoner i nærheten mens begge appene er åpne."
           }
         },
         "nl" : {

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">nb</string>
+    <string name="trust_state_verified">Verifisert ved personlig møte</string>
+    <string name="trust_state_unverified">Ikke verifisert</string>
+    <string name="trust_state_change_pending">Endring foreslått</string>
+    <string name="trust_state_stale">Nøkkeldata kan være utdatert</string>
+    <string name="trust_state_suspended">Satt på pause på denne enheten</string>
+    <string name="trust_state_revoked">Tilbakekalt</string>
+    <string name="trust_state_recovery_pending">Nye nøkler venter på verifisering</string>
+    <string name="scan_progress">Kodedeler lest: %1$s av %2$s</string>
+    <string name="scan_reading">Leser kode</string>
+</resources>

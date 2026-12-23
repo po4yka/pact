@@ -113,6 +113,12 @@
             "value" : "Perubahan dicadangkan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endring foreslått"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -284,6 +290,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bahagian kod dibaca: %lld daripada %lld"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodedeler lest: %lld av %lld"
           }
         },
         "nl" : {
@@ -460,6 +472,12 @@
             "value" : "Data kunci mungkin sudah lapuk"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøkkeldata kan være utdatert"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -632,6 +650,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kunci baharu menunggu penentusahan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye nøkler venter på verifisering"
           }
         },
         "nl" : {
@@ -808,6 +832,12 @@
             "value" : "Belum ditentusahkan"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke verifisert"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -979,6 +1009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact menyembunyikan kandungannya semasa skrin dirakam, dicerminkan atau dikongsi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skjuler innholdet mens skjermen tas opp, speiles eller deles."
           }
         },
         "nl" : {
@@ -1155,6 +1191,12 @@
             "value" : "Dijeda pada peranti ini"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satt på pause på denne enheten"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1326,6 +1368,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Membaca kod"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leser kode"
           }
         },
         "nl" : {
@@ -1502,6 +1550,12 @@
             "value" : "Kepercayaan ditarik balik"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbakekalt"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1674,6 +1728,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ditentusahkan secara bersemuka"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifisert ved personlig møte"
           }
         },
         "nl" : {

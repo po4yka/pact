@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Øving</string>
+    <string name="request_lesson">Les et svar</string>
+    <string name="request_notice">Bare øving. Denne øvelsen sender ingen forespørsler.</string>
+    <string name="request_question">Hva kan du konkludere?</string>
+    <string name="contact_lesson">Sammenlign to koder</string>
+    <string name="contact_notice">Eksempelkoder. Ingen enheter er parkoblet.</string>
+    <string name="contact_instruction">Sammenlign hvert par. Markeringene hjelper deg bare med å holde oversikten.</string>
+    <string name="contact_same">Alle rader er like</string>
+    <string name="contact_explain">Ved personlig møte viser hver telefon én kolonne. Sammenlign rader med samme nummer. Stopp hvis et tegn er forskjellig.</string>
+    <string name="contact_equal">Alle rader er like. En ekte kontroll krever også at du bekrefter hvem som er der sammen med deg.</string>
+    <string name="contact_difference">Kodene er forskjellige i rad %1$s. Stopp sammenligningen.</string>
+    <string name="contact_row">Rad %1$s</string>
+    <string name="contact_retry">Nye koder</string>
+    <string name="lesson_correct">Riktig</string>
+    <string name="lesson_review">Kontroller forklaringen</string>
+    <string name="lesson_next">Neste eksempel</string>
+    <string name="lesson_reset">Start på nytt</string>
+    <string name="lesson_count">Eksempel %1$s av %2$s</string>
+    <string name="request_decline">Enheten signerte et avslag. Begge signaturene er gyldige.</string>
+    <string name="request_decline_why">Signaturene viser hvilke enhetsnøkler som signerte svaret. Enheten avslo forespørselen.</string>
+    <string name="request_expired">Fristen gikk ut før svaret kom.</string>
+    <string name="request_expired_why">Et for sent svar kan ikke bekrefte denne forespørselen. Start en ny kontroll ved behov.</string>
+    <string name="request_invalid">En signatur samsvarer ikke med den forventede nøkkelen.</string>
+    <string name="request_invalid_why">Du kan ikke stole på dette svaret. Kontroller nøklene sammen ved personlig møte.</string>
+    <string name="request_unknown">Appen ble lukket før den kunne verifisere om et svar ble sendt.</string>
+    <string name="request_unknown_why">Kontroller den lagrede tilstanden før du prøver igjen. Et avbrudd beviser ikke at sendingen mislyktes.</string>
+    <string name="request_approve">Enheten signerte en godkjenning. Begge signaturene er gyldige, og fristkontrollen er bestått.</string>
+    <string name="request_approve_why">Enheten godkjente denne forespørselen. Dette beviser ikke at en betaling har skjedd.</string>
+    <string name="approved">Forespørselen er godkjent</string>
+    <string name="declined">Forespørselen er avslått</string>
+    <string name="invalid">Svaret kunne ikke verifiseres</string>
+    <string name="expired">Fristen har gått ut</string>
+    <string name="unknown">Ukjent utfall</string>
+    <string name="requests_title">Eksempelsvar</string>
+    <string name="contacts_title">Eksempelkoder</string>
+    <string name="lesson_your_answer">Ditt svar: %1$s</string>
+    <string name="lesson_correct_answer">Riktig svar: %1$s</string>
+    <string name="contact_marked">Markerte rader: %1$s av %2$s</string>
+    <string name="contact_different">Kodene er forskjellige</string>
+    <string name="contact_which">Hvilken rad er forskjellig?</string>
+    <string name="contact_back">Tilbake til kodene</string>
+</resources>

@@ -112,6 +112,12 @@
             "value" : "Sediakan permintaan dalam ${applicationName}"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klargjør en forespørsel i ${applicationName}"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -283,6 +289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kunci ${applicationName}"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås ${applicationName}"
           }
         },
         "nl" : {
@@ -458,6 +470,12 @@
             "value" : "Kunci peti besi dalam ${applicationName}"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås hvelvet i ${applicationName}"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -629,6 +647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buka ${applicationName}"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne ${applicationName}"
           }
         },
         "nl" : {
