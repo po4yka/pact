@@ -70,7 +70,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Après une reprise, exportez le paquet enregistré. Copiez le dossier « out » dans le dossier « in » du pair prévu. Un export local ne donne aucun accusé de réception."
+            "value": "Après une reprise, exportez le paquet enregistré. Copiez le fichier « out » dans le fichier « in » du pair prévu. Un export local ne donne aucun accusé de réception."
           }
         },
         "ru": {
@@ -646,7 +646,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez le dossier « out » vers le Collecteur. Attendez l’événement complet. Placez-le dans le dossier « in » de cet appareil."
+            "value": "Copiez le fichier « out » vers le Collecteur. Attendez l’événement complet. Copiez-le dans le fichier « in » de cet appareil."
           }
         },
         "ru": {
@@ -662,7 +662,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez le dossier « out » dans le dossier « in » de l’autre appareil. Placez sa réponse dans le dossier « in » de cet appareil."
+            "value": "Copiez le fichier « out » dans le fichier « in » de l’autre appareil. Copiez sa réponse dans le fichier « in » de cet appareil."
           }
         },
         "ru": {
@@ -678,7 +678,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez le dossier « out » dans le dossier « in » de l’autre appareil. Cet appareil ne peut pas savoir si la copie est arrivée."
+            "value": "Copiez le fichier « out » dans le fichier « in » de l’autre appareil. Cet appareil ne peut pas savoir si la copie est arrivée."
           }
         },
         "ru": {
@@ -694,7 +694,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez le défi du dossier « out » vers le dossier « in » du pair. Placez sa preuve dans le dossier « in » de cet appareil."
+            "value": "Copiez le défi du fichier « out » vers le fichier « in » du pair. Copiez sa preuve dans le fichier « in » de cet appareil."
           }
         },
         "ru": {
@@ -710,7 +710,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez la proposition de clé du dossier « out » vers le dossier « in » du pair. Placez son défi dans le dossier « in » de cet appareil."
+            "value": "Copiez la proposition de clé du fichier « out » vers le fichier « in » du pair. Copiez son défi dans le fichier « in » de cet appareil."
           }
         },
         "ru": {
@@ -726,7 +726,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez la preuve du dossier « out » vers le dossier « in » du pair. Demandez au pair de la vérifier. Pact ne peut pas confirmer la remise."
+            "value": "Copiez la preuve du fichier « out » vers le fichier « in » du pair. Demandez au pair de la vérifier. Pact ne peut pas confirmer la remise."
           }
         },
         "ru": {
@@ -1046,7 +1046,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exportez séparément pour chaque destinataire. L’export suivant remplace le dossier « out »."
+            "value": "Exportez séparément pour chaque destinataire. L’export suivant remplace le fichier « out »."
           }
         },
         "ru": {
@@ -1174,7 +1174,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si un événement transféré arrive, placez-le dans le dossier « in » de cet appareil."
+            "value": "Si un événement transféré arrive, copiez-le dans le fichier « in » de cet appareil."
           }
         },
         "ru": {
@@ -1462,7 +1462,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placez l’événement complet du Collecteur dans le dossier « in » de cet appareil."
+            "value": "Copiez l’événement complet du Collecteur dans le fichier « in » de cet appareil."
           }
         },
         "ru": {
@@ -1478,7 +1478,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placez le vote chiffré du Votant dans le dossier « in » de cet appareil."
+            "value": "Copiez le vote chiffré du Votant dans le fichier « in » de cet appareil."
           }
         },
         "ru": {
@@ -1494,7 +1494,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placez la réponse exportée avant la mise à jour dans le dossier « in » de cet appareil. L’échéance initiale reste applicable."
+            "value": "Copiez la réponse exportée avant la mise à jour dans le fichier « in » de cet appareil. L’échéance initiale reste applicable."
           }
         },
         "ru": {
@@ -2418,7 +2418,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette action remplace le dossier « out ». L’ancienne clé X-Wing ne peut plus recevoir que pendant 24 heures au maximum. Un redémarrage, une horloge incertaine ou un autre renouvellement met fin à cette période. L’échéance de la demande reste la même."
+            "value": "Cette action remplace le fichier « out ». L’ancienne clé X-Wing ne peut plus recevoir que pendant 24 heures au maximum. Un redémarrage, une horloge incertaine ou un autre renouvellement met fin à cette période. L’échéance de la demande reste la même."
           }
         },
         "ru": {
@@ -2830,7 +2830,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Admettre cet appareil uniquement pour les vérifications de contact"
+            "value": "Admettez cet appareil uniquement pour les vérifications de contact"
           }
         },
         "ru": {
@@ -2846,7 +2846,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Autoriser l’intermédiaire à partager ce contact avec l’appareil admis"
+            "value": "Autorisez l’intermédiaire à partager ce contact avec l’appareil admis"
           }
         },
         "ru": {
@@ -2926,7 +2926,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez le dossier « out » vers le Collecteur avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
+            "value": "Copiez le fichier « out » vers le Collecteur avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
           }
         },
         "ru": {
@@ -2942,7 +2942,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez le dossier « out » vers le Lecteur avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
+            "value": "Copiez le fichier « out » vers le Lecteur avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
           }
         },
         "ru": {
@@ -2958,7 +2958,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez le dossier « out » vers le Relais avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
+            "value": "Copiez le fichier « out » vers le Relais avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
           }
         },
         "ru": {
@@ -2974,7 +2974,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez le dossier « out » vers le Votant avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
+            "value": "Copiez le fichier « out » vers le Votant avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
           }
         },
         "ru": {
@@ -2990,7 +2990,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez votre carte du dossier « out » vers les trois pairs. Placez le fichier d’un pair à la fois dans le dossier « in » de cet appareil."
+            "value": "Copiez votre carte du fichier « out » vers les trois pairs. Copiez le fichier d’un pair à la fois dans le fichier « in » de cet appareil."
           }
         },
         "ru": {
@@ -3006,7 +3006,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez votre mise en relation du dossier « out » vers les trois pairs. Placez le fichier d’un pair à la fois dans le dossier « in » de cet appareil."
+            "value": "Copiez votre mise en relation du fichier « out » vers les trois pairs. Copiez le fichier d’un pair à la fois dans le fichier « in » de cet appareil."
           }
         },
         "ru": {
@@ -3102,7 +3102,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échangez les mises en relation par USB. Sur chaque appareil, copiez le dossier « out » dans le dossier « in » de l’autre appareil."
+            "value": "Échangez les mises en relation par USB. Sur chaque appareil, copiez le fichier « out » dans le fichier « in » de l’autre appareil."
           }
         },
         "ru": {
@@ -3118,7 +3118,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échangez les offres d’appairage par USB. Sur chaque appareil, copiez le dossier « out » dans le dossier « in » de l’autre appareil."
+            "value": "Échangez les offres d’appairage par USB. Sur chaque appareil, copiez le fichier « out » dans le fichier « in » de l’autre appareil."
           }
         },
         "ru": {
@@ -3278,7 +3278,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lisez la réponse signée sur la nouvelle route"
+            "value": "Lisez la réponse signée reçue par la nouvelle route"
           }
         },
         "ru": {
@@ -3294,7 +3294,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recevez les preuves de possession du nouvel appareil"
+            "value": "Recevez du nouvel appareil ses preuves de possession des clés"
           }
         },
         "ru": {
