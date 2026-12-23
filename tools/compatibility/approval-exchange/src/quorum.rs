@@ -97,7 +97,7 @@ impl Trial {
         let scope = match self.roster.scope {
             QuorumScope::Identity => e
                 .language
-                .choose("the test identity", "всей тестовой учётной записи"),
+                .choose("the test identity", "всей тестовой идентичности"),
             QuorumScope::Relationship => e
                 .language
                 .choose("only the relationship with Relay", "связи с Посредником"),
@@ -108,7 +108,7 @@ impl Trial {
                 "Version 1 to 2 for {scope}. Remove test approval permission from Voter ({voter}). Both management permissions remain. Collector and Voter must both sign. No payment is authorized."
             ),
             crate::ExchangeLanguage::Russian => format!(
-                "Смена версии 1 на 2 для {scope}. Отозвать у Голосующего ({voter}) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Платежи не разрешаются."
+                "Смена версии 1 на 2 для {scope}. Отозвать у Голосующего ({voter}) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
             ),
         })
     }

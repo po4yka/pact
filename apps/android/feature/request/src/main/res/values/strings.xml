@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="review_title">Review request</string>
     <string name="review_close">Close the request</string>
-    <string name="review_question_contact_check">This device asks for a contact check. Do you want to answer?</string>
+    <string name="review_question_contact_check">The device above asks for a contact check. Do you want to answer?</string>
     <string name="review_question_claim">Did you ask for this payment?</string>
     <string name="review_terms_title">Terms</string>
     <string name="terms_amount">Amount</string>
@@ -86,15 +86,15 @@
     <string name="fact_fresh_failed">The response is not to your current request</string>
     <string name="fact_keys_current">The key data is current</string>
     <string name="fact_keys_failed">The key data is not current</string>
-    <string name="fact_display_failed">The display proof could not be verified</string>
-    <string name="fact_display">An additional display proof was verified</string>
+    <string name="fact_display_failed">The proof of what was shown could not be verified</string>
+    <string name="fact_display">Pact verified an additional proof of what the device showed</string>
     <string name="fact_not_checked">Pact did not check this</string>
     <string name="subject_contact_link">Link to the contact</string>
     <string name="subject_owner">Device of the response</string>
     <string name="subject_meaning">Decision</string>
     <string name="subject_fresh">Freshness</string>
     <string name="subject_keys">Key data</string>
-    <string name="subject_display">Display proof</string>
+    <string name="subject_display">Proof of what was shown</string>
 
     <string name="inbox_title">Requests</string>
     <string name="inbox_no_contact">Pair with a contact in person to send and receive requests.</string>
@@ -175,7 +175,7 @@
     <string name="book_title">Contacts</string>
     <string name="book_devices">Paired devices</string>
     <string name="book_continue">Selected device · %1$s</string>
-    <string name="book_locked">Contacts are locked. Confirm your identity to open them.</string>
+    <string name="book_locked">Contacts and requests are locked. Confirm your identity to open them.</string>
     <string name="book_select">Select a paired device to send and receive requests.</string>
     <string name="book_check_history">Unlock and check history</string>
     <string name="book_open">Open saved contacts</string>
@@ -342,4 +342,6 @@
     <string name="pairing_stop_confirm">Stop pairing</string>
     <string name="pairing_stop_keep">Continue pairing</string>
     <string name="result_declined_advice">Stop here. Do not pay or act on this request. Contact this person in a way that you already know.</string>
+    <string name="remote_other">Another private channel</string>
+    <string name="remote_telegram_name">Telegram · Secret Chat</string>
 </resources>

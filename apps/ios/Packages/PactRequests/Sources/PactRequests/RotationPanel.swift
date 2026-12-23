@@ -90,7 +90,7 @@
             if case .startRotation = action {
                 if let keys, keys.generation > 1 {
                     return requestsText(
-                        "Send this phone the current device key offer. Deliver the final proof to finish."
+                        "Send the selected phone the current device key offer. Deliver the final proof to finish."
                     )
                 }
                 return requestsText(

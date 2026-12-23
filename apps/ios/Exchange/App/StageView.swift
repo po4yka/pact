@@ -143,7 +143,11 @@ struct StageView: View {
                 button("Check proposal and sign challenge", .update(.challenge(.review)))
             }
         case .sent(let approved):
-            if approved { Text("Signed a test contact check") } else { Text("Signed a decline") }
+            if approved {
+                Text("Signed a confirmation of the test contact check")
+            } else {
+                Text("Signed a decline")
+            }
             Text("Copy out to the other device’s in. This device cannot tell if it arrived.")
             button("Export saved reply again", .resend(approved))
             Text(

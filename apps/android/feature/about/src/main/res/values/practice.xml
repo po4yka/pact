@@ -20,7 +20,7 @@
     <string name="lesson_reset">Start again</string>
     <string name="lesson_count">Example %1$s of %2$s</string>
     <string name="request_decline">The device signed a refusal. Both signatures are valid.</string>
-    <string name="request_decline_why">The signatures confirm who signed the reply. The decision was to decline.</string>
+    <string name="request_decline_why">The signatures show which device keys signed the reply. The device declined the request.</string>
     <string name="request_expired">The deadline passed before the reply arrived.</string>
     <string name="request_expired_why">A late reply cannot confirm this request. Start a new check if needed.</string>
     <string name="request_invalid">A signature does not match the expected key.</string>

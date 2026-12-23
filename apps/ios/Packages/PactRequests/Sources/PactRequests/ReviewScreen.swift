@@ -79,7 +79,7 @@ struct ReviewContent: View {
     private var question: LocalizedStringResource {
         switch review.terms {
         case .contactCheck:
-            requestsText("This device asks for a contact check. Do you want to answer?")
+            requestsText("The device above asks for a contact check. Do you want to answer?")
         case .claimConfirmation:
             requestsText("Did you ask for this payment?")
         #if DEBUG

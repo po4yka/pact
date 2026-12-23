@@ -39,6 +39,15 @@ internal val TrustPermission.label: Int
             TrustPermission.Revoked -> R.string.policy_revoked
         }
 
+/** The history line states what holds. [label] is a command on a button. */
+private val TrustPermission.state: Int
+    get() =
+        when (this) {
+            TrustPermission.Full -> R.string.policy_state_full
+            TrustPermission.Revoked -> R.string.policy_state_revoked
+            else -> label
+        }
+
 @Composable
 @ReadOnlyComposable
 private fun identity(link: TrustHistory): String =
@@ -68,7 +77,7 @@ private fun summary(event: TrustEvent) =
     stringResource(
         R.string.policy_event,
         event.version.toString(),
-        stringResource(event.permission.label),
+        stringResource(event.permission.state),
     )
 
 private class ProposedChange(val link: TrustHistory, val saved: TrustHistory, val packet: ByteArray)

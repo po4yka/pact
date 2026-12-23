@@ -131,9 +131,9 @@ class RemoteStepsTest {
                 }
             }
         }
-        val input = compose.onNodeWithText("Код собеседника")
+        val input = compose.onNodeWithText("Код от контакта")
         val submit = compose.onNodeWithText("Сверить код целиком")
-        val consent = compose.onNodeWithText("Я получил", substring = true)
+        val consent = compose.onNodeWithText("Этот код получен", substring = true)
         input.performTextReplacement(peer)
         submit.assertIsNotEnabled()
         consent.performScrollTo().performClick()
