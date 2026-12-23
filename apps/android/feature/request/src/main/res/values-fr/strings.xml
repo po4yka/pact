@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="review_title">Examiner la demande</string>
+    <string name="review_title" tools:ignore="DuplicateStrings">Examiner la demande</string>
     <string name="review_close">Fermer la demande</string>
     <string name="review_question_contact_check">L’appareil ci-dessus demande une vérification de contact. Voulez-vous répondre ?</string>
     <string name="review_question_claim">Avez-vous demandé ce paiement ?</string>
@@ -29,7 +29,7 @@
     <string name="prompts_two">Votre appareil vous demande de confirmer 2 fois.</string>
     <string name="decision_approve_contact_check">Répondre à la vérification de contact</string>
     <string name="decision_approve_claim">Confirmer que j’ai demandé %1$s</string>
-    <string name="decision_decline">Refuser la demande</string>
+    <string name="decision_decline" tools:ignore="DuplicateStrings">Refuser la demande</string>
 
     <string name="confirm_title">Confirmez votre approbation</string>
     <string name="confirm_contact_check">Vous allez répondre à la vérification de contact.</string>
@@ -37,7 +37,7 @@
     <string name="confirm_cancel">Annuler</string>
 
     <string name="prompt_approve">Approuver la demande</string>
-    <string name="prompt_decline">Refuser la demande</string>
+    <string name="prompt_decline" tools:ignore="DuplicateStrings">Refuser la demande</string>
     <string name="prompt_step">Étape %1$s sur %2$s</string>
     <string name="progress_waiting">En attente de l’autorisation de l’appareil</string>
 
@@ -66,7 +66,7 @@
     <string name="signed_approved">Vous avez approuvé cette demande</string>
     <string name="signed_declined">Vous avez refusé cette demande</string>
     <string name="signed_send">Réponse signée. Envoyez-la à l’auteur de la demande.</string>
-    <string name="signed_send_answer">Envoyer la réponse</string>
+    <string name="signed_send_answer" tools:ignore="DuplicateStrings">Envoyer la réponse</string>
     <string name="signed_done">OK</string>
     <string name="back_to_requests">Retour aux demandes</string>
 
@@ -108,9 +108,9 @@
     <string name="inbox_action_paste">Coller depuis un message</string>
     <string name="inbox_incoming">Vérification de contact reçue — expéditeur : %1$s</string>
     <string name="inbox_outgoing">Vérification de contact pour %1$s</string>
-    <string name="inbox_outgoing_waiting">En attente d’une réponse</string>
+    <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">En attente d’une réponse</string>
     <string name="inbox_answer">Votre réponse à %1$s</string>
-    <string name="inbox_review_request">Examiner la demande</string>
+    <string name="inbox_review_request" tools:ignore="DuplicateStrings">Examiner la demande</string>
     <string name="inbox_resend_request">Renvoyer la demande</string>
     <string name="inbox_resend_answer">Renvoyer la réponse</string>
     <string name="inbox_end_session">Terminer la session</string>
@@ -122,7 +122,7 @@
     <string name="inbox_request_failed">Pact n’a pas pu créer la demande. La session avec %1$s est terminée.</string>
 
     <string name="send_title_request">Envoyer la demande</string>
-    <string name="send_title_answer">Envoyer la réponse</string>
+    <string name="send_title_answer" tools:ignore="DuplicateStrings">Envoyer la réponse</string>
     <string name="send_short_line">L’autre application voit qui reçoit vos données Pact.</string>
     <string name="send_candidate_line">Format d’essai. Utilisez uniquement des données de test.</string>
     <string name="send_action">Partager le texte</string>
@@ -208,7 +208,7 @@
     <string name="history_status">%1$s · %2$s</string>
     <string name="history_payment">Question de paiement</string>
     <string name="history_check">Vérification de contact</string>
-    <string name="history_pending">En attente d’une réponse</string>
+    <string name="history_pending" tools:ignore="DuplicateStrings">En attente d’une réponse</string>
     <string name="history_reviewing">En attente de votre décision</string>
     <string name="history_approved">Confirmée</string>
     <string name="history_declined">Refusée</string>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Autoriser l’accès au coffre</string>
     <string name="vault_prompt_subtitle">Utilisez vos données biométriques ou le code de l’appareil pour cette opération sur les clés.</string>
     <string name="tab_vault">Coffre</string>
     <string name="shortcut_open">Ouvrir Pact</string>
-    <string name="shortcut_lock_short">Verrouiller le coffre</string>
-    <string name="shortcut_lock_long">Verrouiller le coffre</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Verrouiller le coffre</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Verrouiller le coffre</string>
     <string name="preview_payment">Aperçu d’une demande de paiement</string>
     <string name="contacts_prompt_title">Ouvrir les contacts enregistrés</string>
     <string name="tab_examples">Exemples</string>
