@@ -245,7 +245,7 @@
     <string name="consent_no_change">Сверьте оба идентификатора с владельцем устройства. Согласие не добавляет устройство и не отзывает доверие к нему.</string>
     <string name="consent_choose">Выбрать другое действие</string>
     <string name="consent_error">Проверьте имя и место и выберите дату и время. Удалите пробелы в начале и в конце.</string>
-    <string name="consent_collect_question">Вы разрешаете забрать ребёнка в указанном месте в указанное время?</string>
+    <string name="consent_collect_question">Вы разрешаете автору запроса забрать этого ребёнка в указанном месте в указанное время?</string>
     <string name="consent_keys_question">Вы разрешаете автору запроса передать ключи этому человеку в указанном месте в указанное время?</string>
     <string name="consent_admit_question">Вы согласны добавить это устройство и его ключи?</string>
     <string name="consent_revoke_question">Вы согласны отозвать доверие к этому устройству и его ключам?</string>

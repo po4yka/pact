@@ -237,8 +237,8 @@
     <string name="consent_no_change">Kiểm tra cả hai mã nhận dạng với chủ thiết bị. Sự đồng ý không thêm hay thu hồi thiết bị.</string>
     <string name="consent_choose">Chọn hành động khác</string>
     <string name="consent_error">Kiểm tra tên và địa điểm, rồi chọn ngày giờ. Bỏ dấu cách ở đầu và cuối.</string>
-    <string name="consent_collect_question">Bạn có đồng ý để trẻ này được đón tại địa điểm và thời gian đã nêu không?</string>
-    <string name="consent_keys_question">Bạn có đồng ý việc bên yêu cầu sẽ giao chìa khóa cho người này tại địa điểm và vào thời gian đã nêu không?</string>
+    <string name="consent_collect_question">Bạn có đồng ý với việc bên yêu cầu sẽ đón đứa trẻ này tại địa điểm và vào thời gian đã nêu không?</string>
+    <string name="consent_keys_question">Bạn có đồng ý với việc bên yêu cầu sẽ giao chìa khóa cho người này tại địa điểm và vào thời gian đã nêu không?</string>
     <string name="consent_admit_question">Bạn có đồng ý thêm thiết bị này và các khóa của nó không?</string>
     <string name="consent_revoke_question">Bạn có đồng ý thu hồi thiết bị này và các khóa của nó không?</string>
     <string name="consent_collect_approve">Chấp thuận việc đón</string>

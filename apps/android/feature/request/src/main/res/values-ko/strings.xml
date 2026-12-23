@@ -242,8 +242,8 @@
     <string name="consent_no_change">두 식별자를 기기 소유자와 함께 확인하세요. 동의해도 기기가 추가되거나 신뢰가 철회되지는 않아요.</string>
     <string name="consent_choose">다른 행동 선택</string>
     <string name="consent_error">이름과 장소를 확인하고 날짜와 시간을 선택하세요. 앞뒤 공백을 지우세요.</string>
-    <string name="consent_collect_question">지정한 장소와 시간에 이 아이를 데려가는 데 동의하나요?</string>
-    <string name="consent_keys_question">지정한 장소와 시간에 요청자가 이 사람에게 열쇠를 건네는 데 동의하나요?</string>
+    <string name="consent_collect_question">요청자가 지정된 시간에 지정된 장소에서 이 아이를 데려가는 데 동의하나요?</string>
+    <string name="consent_keys_question">요청자가 지정된 시간에 지정된 장소에서 이 사람에게 열쇠를 건네는 데 동의하나요?</string>
     <string name="consent_admit_question">이 기기와 해당 키를 추가하는 데 동의하나요?</string>
     <string name="consent_revoke_question">이 기기와 해당 키의 신뢰를 철회하는 데 동의하나요?</string>
     <string name="consent_collect_approve">데려가기 승인</string>

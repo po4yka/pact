@@ -243,8 +243,8 @@
     <string name="consent_no_change">İki tanımlayıcıyı da cihazın sahibiyle kontrol edin. Rıza, bir cihaz eklemez veya güvenini geri almaz.</string>
     <string name="consent_choose">Başka bir işlem seç</string>
     <string name="consent_error">Adı ve yeri kontrol edin, bir tarih ve saat seçin. Baştaki ve sondaki boşlukları silin.</string>
-    <string name="consent_collect_question">Bu çocuğun belirtilen yerde ve zamanda alınmasını kabul ediyor musunuz?</string>
-    <string name="consent_keys_question">İsteği gönderenin, belirtilen yerde ve zamanda anahtarları bu kişiye teslim etmesini kabul ediyor musunuz?</string>
+    <string name="consent_collect_question">İsteği gönderenin, belirtilen yer ve zamanda bu çocuğu almasını kabul ediyor musunuz?</string>
+    <string name="consent_keys_question">İsteği gönderenin, belirtilen yer ve zamanda anahtarları bu kişiye teslim etmesini kabul ediyor musunuz?</string>
     <string name="consent_admit_question">Bu cihazın ve anahtarlarının eklenmesini kabul ediyor musunuz?</string>
     <string name="consent_revoke_question">Bu cihazın ve anahtarlarının güveninin geri alınmasını kabul ediyor musunuz?</string>
     <string name="consent_collect_approve">Çocuğun alınmasını onayla</string>

@@ -245,7 +245,7 @@
     <string name="consent_no_change">Sprawdź oba identyfikatory z właścicielem urządzenia. Zgoda nie dodaje urządzenia ani nie cofa mu zaufania.</string>
     <string name="consent_choose">Wybierz inne działanie</string>
     <string name="consent_error">Sprawdź imię i miejsce oraz wybierz datę i godzinę. Usuń spacje na początku i na końcu.</string>
-    <string name="consent_collect_question">Czy zgadzasz się na odebranie tego dziecka w podanym miejscu i czasie?</string>
+    <string name="consent_collect_question">Czy zgadzasz się, aby osoba prosząca odebrała to dziecko w podanym miejscu i czasie?</string>
     <string name="consent_keys_question">Czy zgadzasz się, aby osoba prosząca przekazała klucze tej osobie w podanym miejscu i czasie?</string>
     <string name="consent_admit_question">Czy zgadzasz się na dodanie tego urządzenia i jego kluczy?</string>
     <string name="consent_revoke_question">Czy zgadzasz się na cofnięcie zaufania do tego urządzenia i jego kluczy?</string>

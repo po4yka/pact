@@ -244,8 +244,8 @@
     <string name="consent_no_change">Confira os dois identificadores com o proprietário do dispositivo. O consentimento não adiciona nem revoga um dispositivo.</string>
     <string name="consent_choose">Escolher outra ação</string>
     <string name="consent_error">Confira o nome e o local e escolha data e hora. Remova espaços no início e no fim.</string>
-    <string name="consent_collect_question">Você concorda que busquem esta criança no local e no horário indicados?</string>
-    <string name="consent_keys_question">Você concorda que quem solicita entregue as chaves a esta pessoa no local e no horário indicados?</string>
+    <string name="consent_collect_question">Você autoriza quem solicita a buscar esta criança no local e no horário indicados?</string>
+    <string name="consent_keys_question">Você autoriza quem solicita a entregar as chaves a esta pessoa no local e no horário indicados?</string>
     <string name="consent_admit_question">Você concorda em adicionar este dispositivo e as chaves dele?</string>
     <string name="consent_revoke_question">Você concorda em revogar este dispositivo e as chaves dele?</string>
     <string name="consent_collect_approve">Aprovar a busca</string>

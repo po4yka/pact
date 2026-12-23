@@ -235,7 +235,7 @@
     <string name="consent_no_change">与设备所有者核对两个标识。同意并不会添加或撤销设备。</string>
     <string name="consent_choose">选择另一项操作</string>
     <string name="consent_error">检查名称和地点，并选择日期和时间。删除首尾空格。</string>
-    <string name="consent_collect_question">你是否同意在指定的地点和时间接走这个孩子？</string>
+    <string name="consent_collect_question">你是否同意请求方在指定的地点和时间接走这个孩子？</string>
     <string name="consent_keys_question">你是否同意请求方在指定的地点和时间将钥匙交给此人？</string>
     <string name="consent_admit_question">你是否同意添加此设备及其密钥？</string>
     <string name="consent_revoke_question">你是否同意撤销此设备及其密钥？</string>
