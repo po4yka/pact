@@ -7,14 +7,27 @@
     import SwiftUI
 
     struct CameraSettings: View {
+        var body: some View {
+            Text(requestsText("Allow camera access in Settings to scan the code."))
+            SettingsButton()
+        }
+    }
+
+    struct SettingsButton: View {
         @Environment(\.openURL) private var open
 
         var body: some View {
-            Text(requestsText("Allow camera access in Settings to scan the code."))
             Button(requestsText("Open settings")) {
                 if let url = URL(string: UIApplication.openSettingsURLString) { open(url) }
             }
             .accessibilityIdentifier("qr.settings")
+        }
+    }
+
+    extension View {
+        /// The camera and the text around it must both fit in a landscape window.
+        func scannerHeight() -> some View {
+            containerRelativeFrame(.vertical) { height, _ in min(330, max(180, height * 0.7)) }
         }
     }
 
@@ -38,7 +51,11 @@
                                     "Keep the other camera on this code until the scan finishes."
                                 )
                             )
-                            if let frame { PairingQrImage(part: frame) } else { ProgressView() }
+                            if let frame {
+                                PairingQrImage(part: frame).changingCodeHint()
+                            } else {
+                                ProgressView()
+                            }
                         }
                     }.padding()
                 }
@@ -107,7 +124,9 @@
                                 onCameraDenied: { denied = $0 }
                             )
                         )
-                        .frame(height: denied ? 0 : 330)
+                        .scannerHeight()
+                        .frame(height: denied ? 0 : nil)
+                        .clipped()
                         if denied {
                             CameraSettings()
                         }

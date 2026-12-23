@@ -129,12 +129,14 @@
 
         var id: String { rawValue }
 
-        var label: Text {
+        var label: Text { Text(name) }
+
+        var name: LocalizedStringResource {
             switch self {
-            case .telegram: Text(requestsText("Telegram · Secret Chat"))
-            case .other: Text(requestsText("Another private channel"))
-            case .witness: Text(requestsText("Ask a mutual contact"))
-            default: Text(verbatim: rawValue)
+            case .telegram: requestsText("Telegram · Secret Chat")
+            case .other: requestsText("Another private channel")
+            case .witness: requestsText("Ask a mutual contact")
+            default: "\(rawValue)"
             }
         }
 

@@ -156,7 +156,7 @@
     <string name="trusted_display">Android trusted display proof verified.</string>
     <string name="no_proof">No trusted display proof.</string>
     <string name="authorization_progress">Authorization %1$s of %2$s</string>
-    <string name="authorization_cancelled">Authorization was cancelled. The test ended.</string>
+    <string name="authorization_cancelled">Authorization was canceled. The test ended.</string>
     <string name="authorization_timeout">Authorization timed out. Check the saved state before you try again.</string>
     <string name="admission_interrupted">Authorization stopped. Unlock the vault to resume a saved admission.</string>
     <string name="protected_display">Check the protected display</string>

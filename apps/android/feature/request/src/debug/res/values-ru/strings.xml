@@ -57,7 +57,7 @@
     <string name="circle_title">Круг доверия</string>
     <string name="circle_guide">Включайте в круг только тех, кто знаком друг с другом. Настройте один и тот же круг на каждом телефоне. Отсутствие отзыва не означает, что телефону по-прежнему можно доверять.</string>
     <string name="circle_empty">Сначала установите связь с контактами.</string>
-    <string name="circle_blocked">Заблокирован здесь. Подписанного отзыва нет.</string>
+    <string name="circle_blocked">Устройство заблокировано здесь. Подписанного отзыва нет.</string>
     <string name="circle_revoked">Есть подписанный отзыв</string>
     <string name="circle_add">Добавить в круг</string>
     <string name="circle_remove">Исключить из круга</string>
@@ -68,7 +68,7 @@
     <string name="circle_relay">Переслать подписанный отзыв</string>
     <string name="circle_ask">Запросить отзыв</string>
     <string name="circle_outgoing">Перед подписью сверьте оба отпечатка. Из зашифрованного файла получатель узнает, какой телефон вы выбрали.</string>
-    <string name="circle_recipient">Получатель обновления</string>
+    <string name="circle_recipient">Получатель</string>
     <string name="circle_sender">Отправитель</string>
     <string name="circle_subject">Телефон, о котором идёт речь</string>
     <string name="circle_open">Открыть сведения из .pactdevice</string>
@@ -100,7 +100,7 @@
     <string name="archive_unverified">%1$s · %2$s · Не проверено</string>
     <string name="archive_revoked">%1$s · %2$s · Ранее заблокировано</string>
     <string name="archive_failed">Не удалось обработать архив. Проверьте файл, размер, ключ и свободное место.</string>
-    <string name="notice_text">Новый запрос Pact</string>
+    <string name="notice_text">Новый запрос в Pact</string>
     <string name="notice_channel">Уведомления о запросах</string>
     <string name="notice_enable">Включить уведомления о запросах</string>
     <string name="notice_manage">Настроить уведомления о запросах</string>
@@ -140,7 +140,7 @@
     <string name="rotation_title">Сменить ключ получения</string>
     <string name="rotation_start">Создать предложение о смене ключа</string>
     <string name="rotation_open">Открыть файл смены ключа</string>
-    <string name="rotation_start_note">Подписать предложение ключа для этого контакта? При общей смене все контакты получают одно новое поколение. Для завершения отправьте доказательство. Перед повторной сменой проверьте доставку прежнего доказательства.</string>
+    <string name="rotation_start_note">Подписать предложение ключа для этого контакта? При общей смене все контакты получают одну новую версию ключа. Для завершения отправьте доказательство. Перед повторной сменой проверьте доставку прежнего доказательства.</string>
     <string name="rotation_open_note">Сначала сверьте отпечаток устройства. Принятие предложения отменит открытые запросы и остановит отправку сохранённых ответов. Может потребоваться подпись следующего шага.</string>
     <string name="rotation_idle">Создайте предложение или откройте предложение от контакта. Обменивайтесь файлами только с указанным устройством.</string>
     <string name="rotation_offer">Передайте предложение контакту. Затем откройте полученный от него проверочный файл. Если прошлое доказательство потеряно, снова откройте прежний проверочный файл и повторите отправку.</string>
@@ -256,7 +256,7 @@
     <string name="paper_confirm">Подписи проверены для устройства %1$s. Сверьте код с надёжной записью, которую вы хранили отдельно от распечатки. Для проверки нажмите «Отмена». Продолжайте для отправки подписанного отзыва контактам только при потере телефона.</string>
     <string name="policy_history">История доверия и права</string>
     <string name="policy_linked">Устройства связаны. У каждого телефона свои права.</string>
-    <string name="policy_checks">Только проверка связи</string>
+    <string name="policy_checks">Только проверки связи</string>
     <string name="policy_full">Все действия в пределах действующих связей</string>
     <string name="policy_revoked">Безвозвратно отозвать второе устройство</string>
     <string name="policy_devices">Основной телефон\n%1$s · %2$s\nВторой телефон\n%3$s · %4$s</string>
@@ -265,19 +265,19 @@
     <string name="policy_missing">Не хватает данных. Запросите версию %1$s. Запросы приостановлены до получения всех изменений.</string>
     <string name="policy_conflict">Конфликт версий. Остановитесь и проверьте оба устройства лично.</string>
     <string name="policy_rollback">Возможен откат. Остановитесь и сверьте историю с владельцем.</string>
-    <string name="policy_blocked">Связь заблокирована или отозвана</string>
+    <string name="policy_blocked">Привязка заблокирована или отозвана</string>
     <string name="policy_event">Версия %1$s · %2$s</string>
     <string name="policy_help">Для версии 2 выберите «Открыть подписанную привязку». Последующие изменения открывайте здесь. Запросите у владельца недостающие версии.</string>
     <string name="policy_import">Проверить изменение доверия</string>
     <string name="policy_this">Это второй телефон. Ограничения касаются всех его контактов.</string>
     <string name="policy_send">Сохранить или отправить эту версию</string>
     <string name="policy_share">Передавайте файл только тем, кто уже знает оба телефона. Получатели должны проверить каждый файл.</string>
-    <string name="policy_failed">Не удалось проверить изменение. Проверьте оба устройства, подписанную связь и выбранный файл.</string>
+    <string name="policy_failed">Не удалось проверить изменение. Проверьте оба устройства, подписанную привязку и выбранный файл.</string>
     <string name="policy_queued">При заполнении пропуска также могут вступить в силу сохранённые изменения:</string>
     <string name="policy_confirm">Сохранить подписанное изменение? Оно завершит затронутые запросы и может ограничить или навсегда заблокировать второй телефон.</string>
     <string name="policy_sign">Подписать изменение? Оно завершит затронутые запросы. Отправьте подписанный файл второму телефону и каждому контакту, который знает оба телефона.</string>
     <string name="policy_remove">Действие необратимо и завершит затронутые запросы. Убедитесь, что отзываете нужное устройство. Отправьте файл каждому контакту, который знает оба телефона.</string>
-    <string name="generation_status">Поколение ключа получения устройства: %1$s. Ожидают подтверждения: %2$s</string>
+    <string name="generation_status">Версия ключа получения устройства: %1$s. Ожидают подтверждения: %2$s</string>
     <string name="generation_overlap">Прежний ключ может принимать сообщения с действующим сроком до 24 часов. Перезагрузка или повторная смена ключа могут сократить этот срок.</string>
     <string name="generation_steps">Для каждого ожидающего контакта выберите устройство, отправьте предложение, откройте проверочный файл и верните доказательство. Сохраните доказательство до подтверждения получения.</string>
     <string name="generation_start">Сменить ключ для всех контактов</string>
@@ -295,11 +295,11 @@
     <string name="radio_mismatch">Код не соответствует передаче. Один телефон должен отправлять, другой — принимать. Используйте новый код Bluetooth.</string>
     <string name="device_manage">Устройства и восстановление</string>
     <string name="device_hide">Скрыть управление устройствами и восстановление</string>
-    <string name="policy_update">Применить подписанное изменение</string>
+    <string name="policy_update">Применить подписанное обновление</string>
     <string name="policy_limit">Разрешить только проверки связи</string>
     <string name="policy_permit">Разрешить действия по условиям пары</string>
     <string name="policy_revoke_phone">Отозвать телефон навсегда</string>
-    <string name="device_save_link">Сохранить подписанную связь</string>
+    <string name="device_save_link">Сохранить подписанную привязку</string>
     <string name="generation_confirm">Сменить ключ сейчас</string>
     <string name="remote_hide">Свернуть инструкцию</string>
     <string name="remote_collapsed">Свёрнуто</string>
@@ -322,4 +322,12 @@
     <string name="pending_trust">Запросы приостановлены. Проверьте историю доверия в разделе «Контакты».</string>
     <string name="pending_open">Открыть в запросах</string>
     <string name="remote_limit">До личной встречи доступна только проверка связи.</string>
+    <string name="confirm_create_proof">Создать доказательство</string>
+    <string name="confirm_share_revocation">Передать отзыв</string>
+    <string name="confirm_check_revocation">Проверить отзыв</string>
+    <string name="confirm_check_packet">Проверить пакет</string>
+    <string name="confirm_sign_link">Подписать привязку</string>
+    <string name="confirm_check_file">Проверить файл</string>
+    <string name="confirm_accept_file">Принять файл</string>
+    <string name="pact_working">Pact выполняет действие. Не закрывайте приложение.</string>
 </resources>

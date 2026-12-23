@@ -310,6 +310,7 @@ class VaultRecoveryTest {
             testScheduler.runCurrent()
             assertTrue(model.uiState.value.needsReconciliation)
             assertEquals(PactErrorCategory.CANCELLED, model.uiState.value.error)
+            assertEquals(VaultEntry.UNLOCK, model.uiState.value.entry)
 
             val next = RecordingVault()
             model.enterForeground { next }

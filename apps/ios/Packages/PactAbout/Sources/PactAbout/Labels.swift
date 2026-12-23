@@ -44,7 +44,7 @@ extension PactCoreError {
         case .unsupportedCapability:
             "This device or this version of Pact does not have the necessary capability."
         case .locked: "Pact is locked."
-        case .cancelled: "The operation was cancelled."
+        case .cancelled: "The operation was canceled."
         case .invalidEvidence: "A proof is not valid. Pact rejected the operation."
         case .staleState: "The data is not current. Pact rejected the operation."
         case .storageFailure: "Pact could not read or write its data."

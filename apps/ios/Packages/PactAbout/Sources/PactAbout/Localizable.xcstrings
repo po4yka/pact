@@ -579,13 +579,13 @@
         }
       }
     },
-    "The operation was cancelled." : {
+    "The operation was canceled." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The operation was cancelled."
+            "value" : "The operation was canceled."
           }
         },
         "ru" : {

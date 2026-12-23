@@ -164,7 +164,7 @@ fun PactNavDisplay(
         )
     VaultRequestEffect(vaultRequests) { openDestination(backStack, VaultKey, onLeaveVault) }
     VaultRequestEffect(transferRequests) { openDestination(backStack, RequestsKey, onLeaveVault) }
-    val current = backStack.last().destination
+    val current = if (SettingsKey in backStack) SettingsKey else backStack.last().destination
     PactDestinations(
         current,
         select,
@@ -221,6 +221,7 @@ fun PactNavDisplay(
                                 paneModifier = Modifier.backPreview(backProgress),
                                 onOpenProfile = select,
                                 onBack = backStack::closeProfile,
+                                onUp = backStack::popDestination,
                                 contacts = {
                                     contactsHost?.let { host -> { host { taskScreen = it } } }
                                 },

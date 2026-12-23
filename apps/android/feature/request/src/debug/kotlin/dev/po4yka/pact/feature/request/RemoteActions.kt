@@ -220,6 +220,7 @@ internal fun EndInvitation(stage: String, close: () -> Unit) {
     TransferButton(if (saved) R.string.remote_done else R.string.remote_cancel) { closing = true }
     if (closing)
         TransferConfirm(
+            if (saved) R.string.remote_done else R.string.remote_cancel,
             stringResource(if (saved) R.string.remote_finish_body else R.string.remote_cancel_body),
             {
                 closing = false

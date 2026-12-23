@@ -25,6 +25,7 @@ struct SendScreen: View {
     #endif
     @State private var explaining = false
     @State private var shareAfterExplanation = false
+    @State private var failed = false
 
     var body: some View {
         List {
@@ -83,6 +84,16 @@ struct SendScreen: View {
                 }
             }
         #endif
+        .alert(
+            Text(
+                requestsText(
+                    "Pact could not prepare the data to send. Go back to the request and try again."
+                )
+            ),
+            isPresented: $failed
+        ) {
+            Button(requestsText("Close"), role: .cancel) {}
+        }
         .navigationTitle(Text(title))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $explaining, onDismiss: shareAfterDismissal) {
@@ -148,7 +159,10 @@ struct SendScreen: View {
     private func share() {
         let selected = method
         Task {
-            guard let packet = await model.delivery(kind) else { return }
+            guard let packet = await model.delivery(kind) else {
+                failed = model.route == .send(kind)
+                return
+            }
             model.markCarrierExplained()
             #if DEBUG
                 if selected == .bluetooth {

@@ -128,8 +128,8 @@ public nonisolated struct QrMatrix: Sendable, Equatable {
 /// One QR part of the show step. The image is made away from the main
 /// thread, and the image of the previous part stays until the new one is
 /// ready. The code is dark on light also in the dark appearance, with
-/// whole pixels for each module and no interpolation. VoiceOver skips it:
-/// the text above the code says what to do with it.
+/// whole pixels for each module and no interpolation. VoiceOver finds the
+/// code, so that a person who cannot see the screen can point it.
 struct PairingQrImage: View {
     let part: String
 
@@ -158,7 +158,10 @@ struct PairingQrImage: View {
                     }
                 }
             }
-            .accessibilityHidden(true)
+            .accessibilityElement()
+            .accessibilityLabel(Text(requestsText("QR code for the other phone")))
+            .accessibilityAddTraits(.isImage)
+            .accessibilityIdentifier("pairing.qr")
             .task(id: part) {
                 guard let matrix = await QrMatrix.render(part), let made = matrix.image(),
                     !Task.isCancelled
@@ -197,5 +200,18 @@ struct PairingQrImage: View {
         guard pixels > 0, displayScale > 0 else { return 0 }
         let multiple = max(1, Int(available * displayScale) / pixels)
         return CGFloat(multiple * pixels) / displayScale
+    }
+}
+
+extension PairingQrImage {
+    /// The hint for a code that moves. A Bluetooth or alert code stays the same.
+    func changingCodeHint() -> some View {
+        accessibilityHint(
+            Text(
+                requestsText(
+                    "The code changes several times a second. Point the camera of the other phone at this screen."
+                )
+            )
+        )
     }
 }

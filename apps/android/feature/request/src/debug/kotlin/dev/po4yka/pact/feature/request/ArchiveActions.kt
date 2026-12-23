@@ -99,6 +99,7 @@ private fun ExportArchive(
     TransferButton(R.string.archive_export) { if (pending == null) confirm = true }
     if (confirm)
         TransferConfirm(
+            R.string.archive_export,
             stringResource(R.string.archive_warning),
             {
                 confirm = false
@@ -270,6 +271,7 @@ private fun HistoricalData(
     }
     if (clear)
         TransferConfirm(
+            R.string.archive_clear,
             stringResource(R.string.archive_confirm_clear),
             {
                 clear = false
@@ -308,7 +310,6 @@ private fun RecoveryDialog(
                         }
                     }
                 }
-                item { TransferButton(R.string.archive_clear, clear) }
                 items(records.contacts.size) { index ->
                     val device = records.contacts[index]
                     Text(
@@ -325,6 +326,7 @@ private fun RecoveryDialog(
                     item { HistoryEntry(record) }
                     record.terms?.let { terms(it) }
                 }
+                item { TransferButton(R.string.archive_clear, clear) }
             }
         },
         confirmButton = {

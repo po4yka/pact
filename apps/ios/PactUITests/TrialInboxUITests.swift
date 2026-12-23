@@ -219,12 +219,12 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     }
 
     /// The texts that the text-clipped check reports in Russian only, which the
-    /// screenshots show in full. The first two are in a section footer. The body
-    /// font is the largest font of these two, so the measurement is
+    /// screenshots show in full. The first three are in a section footer. The body
+    /// font is the largest font of these three, so the measurement is
     /// conservative. The note of the contact check is a list row in the footnote
     /// font, so its measurement uses that font and the padding of the row.
     static let measuredClippedTexts: Set<String> = [
-        "inbox.noContact", "send.format", contactCheckNote,
+        "inbox.noContact", "send.format", "send.deliveryNotice", contactCheckNote,
     ]
 
     static let contactCheckNote = "inbox.contactCheckNote"
@@ -486,7 +486,7 @@ extension TrialInboxUITests {
         XCTAssertEqual(
             notice,
             configuration.russian
-                ? "Сервис отправки знает получателя."
+                ? "Приложение видит, кому вы отправляете данные Pact."
                 : "The other app sees who receives your Pact data."
         )
     }

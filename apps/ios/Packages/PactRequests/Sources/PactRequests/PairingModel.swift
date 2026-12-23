@@ -71,6 +71,8 @@ public final class PairingModel {
     /// The name of this device while the user can change it: before the first offer.
     private(set) var deviceName: DeviceNameDraft?
 
+    /// True after the first call for an offer. Until then, a close loses nothing.
+    @ObservationIgnored private(set) var began = false
     @ObservationIgnored private var offeredName: String?
     @ObservationIgnored private let session: any PairingSession
     @ObservationIgnored private let exit: () -> Void
@@ -271,7 +273,7 @@ public final class PairingModel {
             return
         }
         release()
-        session.lock()
+        if began { session.lock() }
         exit()
     }
 
@@ -283,6 +285,7 @@ public final class PairingModel {
     }
 
     private func begin(_ exchange: Int) async {
+        began = true
         do throws(PairingFailure) {
             var bytes =
                 try await exchange == 1

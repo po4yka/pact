@@ -116,6 +116,7 @@ private fun IntroductionContent(
     TransferButton(R.string.intro_stop) { ending = true }
     if (ending)
         TransferConfirm(
+            R.string.intro_stop,
             stringResource(R.string.intro_discard),
             {
                 ending = false
@@ -175,6 +176,7 @@ private fun ReadIntroduction(
     var pending by remember(selected) { mutableStateOf<ReviewedIntroduction?>(null) }
     OpenDeviceDocument(
         R.string.intro_open,
+        R.string.confirm_check_file,
         stringResource(R.string.intro_check),
         operation,
         failure = R.string.intro_error,

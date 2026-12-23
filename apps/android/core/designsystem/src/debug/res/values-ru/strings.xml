@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
-    <string name="preview_fact_keys">Ключи проверены при встрече</string>
+    <string name="preview_fact_keys">Ключи сверены при личной встрече</string>
     <string name="preview_fact_device">Ответ получен с разрешённого устройства Бориса</string>
     <string name="preview_fact_request">Запрос с этими платёжными реквизитами подтверждён</string>
-    <string name="preview_fact_fresh">Ответ относится к текущему запросу</string>
-    <string name="preview_fact_check">Нужна повторная проверка</string>
-    <string name="preview_fact_check_detail">Pact не удалось получить актуальные данные ключей контакта.</string>
+    <string name="preview_fact_fresh">Ответ относится к вашему текущему запросу</string>
+    <string name="preview_fact_check">Нужна новая проверка</string>
+    <string name="preview_fact_check_detail">Pact не получил актуальные данные ключей этого контакта.</string>
 
     <string name="preview_section_terms">Условия</string>
     <string name="preview_section_result">Результат</string>

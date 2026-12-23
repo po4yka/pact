@@ -26,7 +26,7 @@ func sampleReview(
     trust: RequesterTrust = .verified,
     freshness: ApprovalFreshness = .interactive,
     reference: Date = snapshotNow,
-    expiresIn: TimeInterval = 14 * 60 + 30,
+    expiresIn: TimeInterval = 4 * 60 + 30,
     keyDataCurrent: Bool = true,
     decisions: [ApprovalDecision] = [.approve, .decline],
     prompts: Int = 1,

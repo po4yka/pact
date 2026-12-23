@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.DecisionFailure
+import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
@@ -10,7 +11,9 @@ import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
+import java.time.Duration
 import java.time.Instant
+import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -113,14 +116,17 @@ class InboxModel(
      * a contact, while a request of this device waits, or while a request of the peer is open: the
      * Rust core allows one operation, and it ends the session when a second one starts.
      */
-    fun sendContactCheck() = sendRequest { session.request() }
+    fun sendContactCheck() = sendRequest(Freshness.Interactive) { session.request() }
 
-    private fun sendRequest(sign: suspend () -> ByteArray) {
+    private fun sendRequest(freshness: Freshness, sign: suspend () -> ByteArray) {
         dismissMessage()
         if (!contents.canSend) return
         launchExclusive {
+            val start = Instant.now().truncatedTo(ChronoUnit.SECONDS)
+            val deadline = SentDeadline(freshness, start + freshness.lifetime)
+            contents.forgetDeadline()
             try {
-                contents.request(session, sign())
+                contents.request(session, sign(), deadline)
                 mutableRoute.value = RequestRoute.Send(SendKind.Request, book.value?.selected)
             } catch (error: RequestException) {
                 fail(error, InboxMessage.RequestFailed)
@@ -313,6 +319,7 @@ class InboxModel(
         flows.stopPairing()
         lockSession()
         contents.clear()
+        contents.forgetDeadlines()
         mutableRoute.value = RequestRoute.Inbox
         mutableState.update { it.copy(message = lost) }
     }
@@ -474,3 +481,10 @@ class InboxModel(
         }
     }
 }
+
+internal val Freshness.lifetime: Duration
+    get() =
+        when (this) {
+            Freshness.Interactive -> Duration.ofMinutes(5)
+            Freshness.Deferred -> Duration.ofHours(24)
+        }

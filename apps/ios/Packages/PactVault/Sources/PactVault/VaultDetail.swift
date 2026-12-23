@@ -12,6 +12,7 @@ struct VaultDetail: View {
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var confirmingRotation = false
+    @State private var confirmingData = false
     @State private var emphasized = true
 
     private var visible: Bool { phase == .active && model.screenVisible && model.status == status }
@@ -29,9 +30,9 @@ struct VaultDetail: View {
         .navigationBarTitleDisplayMode(.inline)
         .disabled(model.isBusy || !visible)
         .onChange(of: model.completed, initial: true) { emphasized = model.completed != nil }
-        .onChange(of: visible) { confirmingRotation = false }
-        .onChange(of: panel) { confirmingRotation = false }
-        .onChange(of: model.status) { confirmingRotation = false }
+        .onChange(of: visible) { endConfirmations() }
+        .onChange(of: panel) { endConfirmations() }
+        .onChange(of: model.status) { endConfirmations() }
     }
 
     @ViewBuilder private var nameControls: some View {
@@ -121,9 +122,23 @@ struct VaultDetail: View {
             ProgressView { Text(vaultText("Changing the encryption key")) }
         } else {
             Button {
-                perform(.rotateDataKey)
+                guard visible, !model.isBusy else { return }
+                confirmingData = true
             } label: {
                 Text(vaultText("Rotate encryption key"))
+            }
+            .alert(Text(vaultText("Rotate the encryption key?")), isPresented: $confirmingData) {
+                Button(role: .cancel) {
+                } label: {
+                    Text(vaultText("Cancel"))
+                }
+                Button(vaultText("Rotate key")) { perform(.rotateDataKey) }
+            } message: {
+                Text(
+                    vaultText(
+                        "Pact encrypts the saved data with a new key. Your data stays. You cannot return to the previous key."
+                    )
+                )
             }
         }
         completion(.rotateData)
@@ -132,7 +147,7 @@ struct VaultDetail: View {
     private func keySummary(_ generation: UInt64, explanation: LocalizedStringResource) -> some View
     {
         Section {
-            Text(vaultText("Key generation \(generation.formatted())"))
+            Text(vaultText("Key version \(generation.formatted())"))
                 .font(.headline)
                 .monospacedDigit()
                 .countTransition(generation, reduceMotion: reduceMotion)
@@ -141,7 +156,7 @@ struct VaultDetail: View {
         } footer: {
             Text(
                 vaultText(
-                    "The generation is the key version. The number increases when you change the key."
+                    "The number increases when you change the key."
                 )
             )
             .foregroundStyle(Color(uiColor: .label))
@@ -158,7 +173,7 @@ struct VaultDetail: View {
         if let previous = status.retiringGeneration {
             Text(
                 vaultText(
-                    "At the last check, Pact retained recipient key generation \(previous.formatted())."
+                    "At the last check, Pact retained recipient key version \(previous.formatted())."
                 )
             )
             .font(.callout)
@@ -183,6 +198,11 @@ struct VaultDetail: View {
             }
             completion(.rotateRecipient)
         }
+    }
+
+    private func endConfirmations() {
+        confirmingRotation = false
+        confirmingData = false
     }
 
     private var rotationButton: some View {

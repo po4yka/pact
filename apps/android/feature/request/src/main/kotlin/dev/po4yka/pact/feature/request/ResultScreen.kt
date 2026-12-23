@@ -67,7 +67,9 @@ fun ResultScreen(
 ) {
     val facts = result.facts.map { it.content() }.toImmutableList()
     val headline = result.headline?.let { facts.getOrNull(it) }
-    val decision = result.verifiedAnswer()?.content()
+    val answer = result.verifiedAnswer()
+    val decision = answer?.content()
+    val declined = result.decision == Decision.Decline
     ResultFeedback(result, facts, haptics)
     Scaffold(
         modifier = modifier,
@@ -101,6 +103,7 @@ fun ResultScreen(
                     )
                 }
             }
+            if (declined) item { Paragraph(stringResource(R.string.result_declined_advice)) }
             if (contact != null) answeredRequest(contact, kind, terms)
             item { SectionTitle(stringResource(R.string.result_facts_title)) }
             items(facts) { ResultFactItem(it) }

@@ -151,7 +151,9 @@ enum ResultPresentation {
             return requestsText("The device confirmed the payment request. This is not a payment.")
         #if DEBUG
             case (.approve, .actionApproval):
-                return requestsText("The device approved the proposed family action.")
+                return requestsText(
+                    "The device approved the proposed family action. This does not show that it took place."
+                )
             case (.approve, .deviceAdmission):
                 return requestsText("The device approved the proposal. Pact did not add a device.")
             case (.approve, .deviceRevocation):
@@ -268,7 +270,7 @@ public struct ResultScreen: View {
             if let remote {
                 Section {
                     Text(requestsText("Remote · Contact checks only"))
-                    Text(verbatim: remote)
+                    Text(remoteMethod(remote))
                 }
             }
             if let headline {
@@ -293,6 +295,14 @@ public struct ResultScreen: View {
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("result.decision")
+            }
+            if outcome.decision == .decline {
+                Text(
+                    requestsText(
+                        "Stop here. Do not pay or act on this request. Contact this person in a way that you already know."
+                    )
+                )
+                .accessibilityIdentifier("result.declinedAdvice")
             }
             requestSection
             if let terms { TermsSection(terms: terms) }

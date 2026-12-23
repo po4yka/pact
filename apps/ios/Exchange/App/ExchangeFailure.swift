@@ -61,7 +61,7 @@ extension Session {
                     "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87. The test ended."
             )
         case ExchangeError.Cancelled, is CancellationError:
-            String(localized: "Authorization was cancelled. The test ended.")
+            String(localized: "Authorization was canceled. The test ended.")
         case ExchangeError.Stale:
             String(localized: "The request or session is no longer current. Start another test.")
         case ExchangeError.Storage, is CocoaError:

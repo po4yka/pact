@@ -151,9 +151,11 @@ private fun ConfirmChange(
         )
     }
     if (!confirming) return
+    val label = if (prepare) R.string.journal_upgrade else R.string.journal_remove
     AlertDialog(
         onDismissRequest = { confirming = false },
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
+        title = { Text(stringResource(label)) },
         text = {
             val warning = if (prepare) R.string.journal_warning else R.string.journal_remove_warning
             Text(stringResource(warning), Modifier.verticalScroll(rememberScrollState()))
@@ -166,7 +168,6 @@ private fun ConfirmChange(
                     commit()
                 },
             ) {
-                val label = if (prepare) R.string.journal_upgrade else R.string.journal_remove
                 Text(stringResource(label))
             }
         },

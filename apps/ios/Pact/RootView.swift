@@ -70,12 +70,12 @@ struct RootView: View {
             }
             Tab(
                 trialEnabled ? "Requests" : "Examples",
-                systemImage: "tray",
+                systemImage: trialEnabled ? "tray" : "text.bubble",
                 value: RootTab.requests
             ) { requestsRoot }
             Tab(
                 trialEnabled ? "Contacts" : "Codes",
-                systemImage: "person.2",
+                systemImage: trialEnabled ? "person.2" : "number",
                 value: RootTab.contacts
             ) {
                 #if DEBUG
@@ -104,6 +104,7 @@ struct RootView: View {
             }
         }
         .environment(\.hapticFeedbackEnabled, vault.hapticsEnabled)
+        .environment(\.pairingAvailable, trialEnabled)
         #if DEBUG
             .environment(
                 \.archiveHaptics,

@@ -327,7 +327,7 @@ class WelcomeTest {
             compose.onNodeWithContentDescription("Следующая сцена").performScrollTo().performClick()
         }
         compose.onNodeWithText("Сравнить коды").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Разобрать ответ").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Разобрать пример ответа").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("К хранилищу").performScrollTo().assertIsDisplayed()
         compose.onRoot().assertAccessible()
     }

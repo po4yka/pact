@@ -25,7 +25,7 @@ struct RevocationConfirmation: ViewModifier {
                             "Pact verified the signature. This phone will block the device below and cancel open requests with it."
                         ),
                         detail: preview.name + "\n" + preview.fingerprint,
-                        action: requestsText("Revoke device"),
+                        action: requestsText("Block device"),
                         destructive: true,
                         identifier: "revocation.confirm"
                     ) {

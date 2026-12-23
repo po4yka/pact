@@ -15,6 +15,10 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -168,7 +172,9 @@ class RemoteStepsTest {
         compose.onNodeWithText("Отмена").performClick()
         assertEquals(0, closed)
         finish.performClick()
-        compose.onNodeWithText("Продолжить").performClick()
+        compose
+            .onNode(hasText("Закрыть обмен") and hasClickAction() and hasAnyAncestor(isDialog()))
+            .performClick()
         assertEquals(1, closed)
     }
 

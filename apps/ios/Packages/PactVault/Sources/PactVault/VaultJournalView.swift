@@ -15,7 +15,7 @@ struct VaultJournalView: View {
             Section {
                 Text(
                     vaultText(
-                        "This vault uses format 3. The journal shows only local records. Public exchange is off."
+                        "This vault uses the current format. The journal shows only local records. Exchange is off in the release version."
                     )
                 )
                 if contacts.isEmpty { Text(vaultText("No local contacts.")) }
@@ -40,7 +40,7 @@ struct VaultJournalView: View {
             )
             Text(
                 vaultText(
-                    "This vault uses format 2. After the upgrade to format 3, older versions of Pact cannot open it. You cannot undo the upgrade."
+                    "This vault uses an earlier format. Upgrade it to use the journal. After the upgrade, older versions of Pact cannot open it. You cannot undo the upgrade."
                 )
             )
             if model.operation == .prepareJournal {
@@ -93,7 +93,7 @@ struct VaultJournalView: View {
             LabeledContent {
                 Text(
                     Date(timeIntervalSince1970: TimeInterval(record.deadline)),
-                    format: .dateTime.day().month().year().hour().minute().second()
+                    format: Date.FormatStyle(date: .abbreviated, time: .shortened)
                 )
             } label: {
                 Text(vaultText("Deadline"))
@@ -131,7 +131,7 @@ extension VaultRecord.Phase {
         case .awaitingReply: vaultText("Awaiting reply")
         case .approved: vaultText("Approved")
         case .declined: vaultText("Declined")
-        case .cancelled: vaultText("Cancelled")
+        case .cancelled: vaultText("Canceled")
         case .expired: vaultText("Expired")
         case .invalidated: vaultText("Invalidated by a trust change")
         }
@@ -167,10 +167,10 @@ private struct JournalUsage: View {
                 Text(vaultText("The journal is almost full. A new entry may not fit."))
                     .font(.headline)
             }
-            count(vaultText("Events"), capacity.events, capacity.eventLimit)
-            count(vaultText("Bytes"), capacity.bytes, capacity.byteLimit)
-            count(vaultText("Reserved events"), capacity.reservedEvents)
-            count(vaultText("Reserved bytes"), capacity.reservedBytes)
+            count(vaultText("Records"), capacity.events, capacity.eventLimit)
+            count(vaultText("Storage, bytes"), capacity.bytes, capacity.byteLimit)
+            count(vaultText("Records kept for open requests"), capacity.reservedEvents)
+            count(vaultText("Bytes kept for open requests"), capacity.reservedBytes)
             count(vaultText("Days after deadline before automatic cleanup"), capacity.retentionDays)
             count(vaultText("Bytes eligible for removal"), capacity.removableBytes)
             if capacity.removableBytes > 0 {
@@ -180,7 +180,11 @@ private struct JournalUsage: View {
         } header: {
             Text(vaultText("Journal capacity"))
         } footer: {
-            Text(vaultText("Cleanup keeps the history of decisions and does not free event slots."))
+            Text(
+                vaultText(
+                    "Cleanup keeps the history of decisions and does not make room for new records."
+                )
+            )
         }
         .alert(Text(vaultText("Remove stored packets?")), isPresented: $cleaning) {
             Button(vaultText("Cancel"), role: .cancel) {}

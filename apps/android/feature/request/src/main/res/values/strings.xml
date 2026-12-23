@@ -18,13 +18,13 @@
     <string name="deadline_under_minute">The request ends in less than 1 minute</string>
     <string name="deadline_answer_by">Answer by %1$s</string>
     <string name="deadline_expired" tools:ignore="DuplicateStrings">The request expired</string>
-    <string name="freshness_interactive">Live request</string>
+    <string name="freshness_interactive">Live request, open for up to 5 minutes</string>
     <string name="freshness_deferred">Deferred request. Its freshness depends on the clock of this device.</string>
     <string name="key_data_not_current">Key data may be out of date</string>
     <string name="key_data_not_current_detail">Pact could not get the current key data of this contact.</string>
-    <string name="transfer_full_title">The person who asked can show your approval to others</string>
-    <string name="transfer_full_body">When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.</string>
-    <string name="transfer_short">The person who asked can show your signed approval to others.</string>
+    <string name="transfer_full_title">%1$s can show your approval to others</string>
+    <string name="transfer_full_body">When you approve, this device signs your answer. %1$s keeps the signed answer and can show it to other people. Those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.</string>
+    <string name="transfer_short">%1$s can show your signed approval to others.</string>
     <string name="prompts_two">Your device asks you to confirm 2 times.</string>
     <string name="decision_approve_contact_check">Answer the contact check</string>
     <string name="decision_approve_claim">Confirm that I asked for %1$s</string>
@@ -40,8 +40,8 @@
     <string name="prompt_step">Step %1$s of %2$s</string>
     <string name="progress_waiting">Waiting for device authorization</string>
 
-    <string name="failure_cancelled_title">Authorization cancelled</string>
-    <string name="failure_cancelled">The system prompt was cancelled. Try again when you are ready.</string>
+    <string name="failure_cancelled_title">Authorization canceled</string>
+    <string name="failure_cancelled">The system prompt was canceled. Try again when you are ready.</string>
     <string name="failure_failed_title">Authorization failed</string>
     <string name="failure_failed">The device could not confirm your identity. Try again.</string>
     <string name="failure_timeout_title">Authorization timed out</string>
@@ -184,7 +184,7 @@
     <string name="book_cancel">Cancel request</string>
     <string name="book_cancel_body">This device will reject the answer. The other device can still see the request.</string>
     <string name="book_selected">Selected</string>
-    <string name="book_revoke">Stop trusting this device</string>
+    <string name="book_revoke">Block this device</string>
     <string name="book_revoke_body">Block %1$s (%2$s) and its pending requests on this phone? Other phones will not receive this change.</string>
     <string name="book_history">Request history</string>
     <string name="book_export">Prepare a revocation code</string>
@@ -197,7 +197,7 @@
     <string name="book_failed">Pact could not confirm the change. Open saved contacts to check the current state.</string>
     <string name="book_revoked">Pact blocked the device on this phone.</string>
     <string name="book_invalid">Pact could not confirm the revocation. Check the code and the contact list.</string>
-    <string name="book_cancelled">Request cancelled on this phone.</string>
+    <string name="book_cancelled">Request canceled on this phone.</string>
     <string name="history_cleared">Pact deleted the completed entries.</string>
     <string name="history_empty">No history yet.</string>
     <string name="history_clear">Clear completed entries</string>
@@ -211,7 +211,7 @@
     <string name="history_reviewing">Awaiting your decision</string>
     <string name="history_approved">Confirmed</string>
     <string name="history_declined">Declined</string>
-    <string name="history_cancelled">Cancelled</string>
+    <string name="history_cancelled">Canceled</string>
     <string name="history_expired">Expired</string>
     <string name="history_revoked">Device revoked</string>
     <string name="history_peer_revoked">Request closed because the contact’s device was revoked</string>
@@ -269,7 +269,7 @@
     <string name="contact_person">Verified in person</string>
     <string name="contact_new">New contact</string>
     <string name="contact_introduced">Introduced by a linked phone</string>
-    <string name="contact_paused">Trust is suspended. In Contacts, open Manage devices and recovery → Trust history and permissions.</string>
+    <string name="contact_paused">Requests are paused. In Contacts, open Manage devices and recovery → Trust history and permissions.</string>
     <string name="contact_checks">Device policy allows contact checks only</string>
     <string name="send_handoff">Check the chat. Pact cannot verify delivery.</string>
     <string name="device_reported">Device name (self-reported)</string>
@@ -284,11 +284,11 @@
     <string name="book_choose">Select device</string>
     <string name="book_count">Request history (%1$s)</string>
     <string name="payment_hint_amount">For example, 1200.50. Do not group thousands.</string>
-    <string name="payment_hint_account">Up to 34 Latin letters and digits, without spaces.</string>
+    <string name="payment_hint_account">Up to 34 Latin letters and digits. You can include spaces.</string>
     <string name="payment_bad_amount">Check the amount and decimal places for this currency. Do not group thousands.</string>
     <string name="payment_bad_currency">Enter a supported currency code in uppercase Latin letters.</string>
     <string name="payment_bad_beneficiary">Enter a valid payee name. Check for hidden characters.</string>
-    <string name="payment_bad_account">Enter 1 to 34 Latin letters and digits without spaces.</string>
+    <string name="payment_bad_account">Enter 1 to 34 Latin letters and digits.</string>
     <string name="payment_bad_purpose">Enter the purpose. Check for hidden characters.</string>
     <string name="directory_ordinary">Standard requests</string>
     <string name="directory_checks">Contact checks only</string>
@@ -303,7 +303,7 @@
     <string name="alias_name">Private alias</string>
     <string name="alias_label">Private alias — %1$s</string>
     <string name="alias_hint">Only on this phone. Clear this field to remove the alias.</string>
-    <string name="alias_invalid">Use a shorter name without control characters. Maximum 64 UTF-8 bytes.</string>
+    <string name="alias_invalid">Use a shorter name, with single spaces and no hidden characters.</string>
     <string name="alias_clear">Remove alias</string>
     <string name="alias_save">Save alias</string>
     <string name="history_exact">Request to check</string>
@@ -337,4 +337,9 @@
     <string name="consent_next">Next</string>
     <string name="consent_set_time">Set time</string>
     <string name="consent_at_local">Date and time on this phone</string>
+    <string name="pairing_stop_title">Stop pairing?</string>
+    <string name="pairing_stop_text">You and your contact must then start again with a new code.</string>
+    <string name="pairing_stop_confirm">Stop pairing</string>
+    <string name="pairing_stop_keep">Continue pairing</string>
+    <string name="result_declined_advice">Stop here. Do not pay or act on this request. Contact this person in a way that you already know.</string>
 </resources>

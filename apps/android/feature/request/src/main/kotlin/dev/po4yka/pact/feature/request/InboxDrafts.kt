@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.Consent
+import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +15,7 @@ internal class InboxDrafts(
     private val route: MutableStateFlow<RequestRoute>,
     private val persistent: PersistentRequests?,
     private val canOpen: () -> Boolean,
-    private val sendRequest: (suspend () -> ByteArray) -> Unit,
+    private val sendRequest: (Freshness, suspend () -> ByteArray) -> Unit,
 ) {
     fun propose() {
         val current = book.value ?: return
@@ -35,7 +36,7 @@ internal class InboxDrafts(
                 book.value === displayed &&
                 displayed.selected != null
         )
-            sendRequest { checkNotNull(persistent).requestDeferred(null) }
+            sendRequest(Freshness.Deferred) { checkNotNull(persistent).requestDeferred(null) }
     }
 
     fun sendPayment(
@@ -44,7 +45,7 @@ internal class InboxDrafts(
         deferred: Boolean = false,
     ) {
         if (screen === route.value && screen.contact === book.value?.selected)
-            sendRequest {
+            sendRequest(if (deferred) Freshness.Deferred else Freshness.Interactive) {
                 val api = checkNotNull(persistent)
                 if (deferred) api.requestDeferred(draft) else api.requestPayment(draft)
             }
@@ -52,6 +53,6 @@ internal class InboxDrafts(
 
     fun sendConsent(screen: RequestRoute.Proposal, terms: Consent) {
         if (screen === route.value && screen.contact === book.value?.selected)
-            sendRequest { checkNotNull(persistent).requestConsent(terms) }
+            sendRequest(Freshness.Interactive) { checkNotNull(persistent).requestConsent(terms) }
     }
 }

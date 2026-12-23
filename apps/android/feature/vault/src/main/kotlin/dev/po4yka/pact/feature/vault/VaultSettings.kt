@@ -158,7 +158,17 @@ private fun DataSettings(details: VaultDetails, rotate: () -> Unit) {
             stringResource(R.string.vault_generation, details.status.keyGeneration.toString()),
             Modifier.sensitiveData(),
         )
-        TextButton(onClick = rotate, enabled = !details.busy) {
+        var confirming by remember(details.status, details.operation) { mutableStateOf(false) }
+        if (confirming) {
+            ConfirmDataKeyChange(
+                onConfirm = {
+                    confirming = false
+                    rotate()
+                },
+                onCancel = { confirming = false },
+            )
+        }
+        TextButton(onClick = { confirming = true }, enabled = !details.busy) {
             VaultActionLabel(
                 details.operation == VaultOperation.ROTATE_DATA,
                 R.string.vault_rotating_data,
