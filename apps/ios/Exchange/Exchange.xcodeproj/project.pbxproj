@@ -124,6 +124,7 @@
 			knownRegions = (
 				en,
 				ru,
+				"pt-BR",
 				Base,
 			);
 			mainGroup = A16C1A000000000000000070;

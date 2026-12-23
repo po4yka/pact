@@ -17,5 +17,18 @@
     "\\b(?:мошенничество|взлом|атака|подделка)\\s+невозмож",
     "\\b(?:полностью|абсолютно|совершенно|гарантированно|на\\s+100\\s*%)\\s+(?:безопасн|защищ[её]н|над[её]жн)",
     "\\bвоенного\\s+уровня\\b"
+  ],
+  "pt-BR": [
+    "(?<!n[ãa]o\\s[ée]\\s)\\b(?:inquebr[áa]|inviol[áa]|infalsific[áa]|inhacke[áa]|n[ãa]o\\s+hacke[áa])ve(?:l|is)\\b",
+    "\\bà\\s+prova\\s+de\\s+(?:hackers?|fraudes?|ataques?|invas(?:[ãa]o|[õo]es)|falsifica(?:[çc][ãa]o|[çc][õo]es)|viola(?:[çc][ãa]o|[çc][õo]es))\\b",
+    "(?<!n[ãa]o\\s[ée]\\s)\\bimposs[íi]ve(?:l|is)\\s+(?:de\\s+)?(?:ser(?:em)?\\s+(?:hackead|invadid|quebrad|falsificad|forjad|fraudad|burlad|violad|adulterad)[oa]s?|hackear|invadir|quebrar|falsificar|forjar|fraudar|burlar|violar|adulterar)\\b",
+    "\\bn[ãa]o\\s+(?:[ée]|ser[áa])\\s+poss[íi]vel\\s+(?:hackear|invadir|quebrar|falsificar|forjar|fraudar|burlar|violar|adulterar)\\b",
+    "\\b(?:(?:[àa]\\s+prova\\s+de|segur[oa]s?\\s+contra|resistentes?\\s+(?:[àa]s?|aos?))\\s+(?:(?:[ao]s?|de|ataques?|computador(?:es)?|computa[çc][ãa]o)\\s+){0,4}qu[âa]ntic[oa]s?|quanticamente\\s+segur[oa]s?)\\b",
+    "\\b(?:fraudes?|invas(?:[ãa]o|[õo]es)|ataques?|falsifica(?:[çc][ãa]o|[çc][õo]es))\\s+(?:[ée]|s[ãa]o|ser[áa]|ser[ãa]o)\\s+imposs[íi]ve(?:l|is)\\b(?!\\s+de\\b)",
+    "(?<!n[ãa]o\\s[ée]\\s)\\b(?:100\\s*%|(?:100|cem)\\s+por\\s+cento|completamente|totalmente|perfeitamente|absolutamente|inteiramente|plenamente)\\s+(?:segur|protegid)[oa]s?\\b",
+    "\\b(?:seguran[çc]a\\s+(?:[ée]\\s+)?garantida|garantidamente\\s+segur[oa]s?)\\b",
+    "\\b(?:n[íi]ve(?:l|is)|padr(?:[ãa]o|[õo]es)|graus?|classe|criptografia)\\s+milita(?:r|res)\\b",
+    "\\btransfer[êe]ncias?\\s+(?:[ée]|est[áa]|s[ãa]o|est[ãa]o)\\s+seguras?\\b",
+    "\\b(?:n[ãa]o|nunca|jamais)\\s+pode(?:m|r[áa]|r[ãa]o)?\\s+ser\\s+(?:hackead|invadid|quebrad|falsificad|forjad|fraudad|burlad|violad|adulterad)[oa]s?\\b"
   ]
 }

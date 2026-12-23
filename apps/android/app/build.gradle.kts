@@ -24,6 +24,7 @@ android {
             listOf(
                 "en",
                 "ru",
+                "pt-rBR",
             )
     }
 

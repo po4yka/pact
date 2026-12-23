@@ -21,6 +21,7 @@ android {
             listOf(
                 "en",
                 "ru",
+                "pt-rBR",
             )
     }
     packaging.jniLibs.excludes += "**/libpact_ffi.so"
