@@ -9,9 +9,9 @@
     /// a blocking authorization prompt never blocks the main thread.
     final class RustTrialEngine: TrialEngine {
         let management: (any TrialManagementSigner)?
-        private let exchange: TrialExchange
-        private let authorizationPrompts: Int
-        private let journal: (any TrialJournal)?
+        let exchange: TrialExchange
+        let authorizationPrompts: Int
+        let journal: (any TrialJournal)?
         private let queue = DispatchQueue(label: "dev.po4yka.pact.trial", qos: .userInitiated)
 
         init(signer: any TrialSigner, authorizationPrompts: Int, journal: (any TrialJournal)? = nil)
@@ -102,16 +102,6 @@
         func lock() {
             exchange.lock()
             journal?.close()
-        }
-
-        func reopened() async throws(TrialFailure) -> any SavedTrialEngine {
-            guard let management, let journal else { throw .unavailable }
-            exchange.lock()
-            return try await TrialEngines.persistent(
-                signer: management,
-                journal: journal,
-                authorizationPrompts: authorizationPrompts
-            )
         }
 
         func run<Value: Sendable>(
