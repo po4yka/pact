@@ -59,7 +59,7 @@ class NavigationRtlTest {
         checkRtl("expanded_rail", NavigationSuiteType.NavigationRail)
 
     @Test
-    @Config(qualifiers = "ar-ldrtl-w360dp-h800dp")
+    @Config(qualifiers = "ar-ldrtl-w360dp-h800dp-xxhdpi")
     fun theArabicLabelsNameTheTabs() {
         compose.setContent {
             PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} }
