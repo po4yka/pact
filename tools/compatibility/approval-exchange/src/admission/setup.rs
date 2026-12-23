@@ -54,7 +54,7 @@ impl State {
                     }
                 }
                 self.cards[i] = bytes.to_vec();
-                self.step = Step::First;
+                self.step = AdmissionStep::First;
             }
             Action::ConfirmPeer => {
                 let binding = self.make_binding()?;
@@ -66,7 +66,7 @@ impl State {
                 )?;
                 self.links[i].mine = binding;
                 self.output = pack(&[&enc, &ct])?.to_vec();
-                self.step = Step::Setup;
+                self.step = AdmissionStep::Setup;
             }
             Action::ReadSetup => {
                 let [enc, ct] = unpack(input, [1120, 256])?;
@@ -96,7 +96,7 @@ impl State {
                     }
                 }
                 self.links[i].theirs = binding;
-                self.step = Step::Second;
+                self.step = AdmissionStep::Second;
             }
             Action::ConfirmLink => {
                 let [g, _, _] = unpack(&self.links[i].theirs, [8, 32, 32])?;
@@ -110,15 +110,15 @@ impl State {
                     (Role::Broker, Role::Contact) => {
                         self.peer = Role::Device;
                         self.output = self.card_file()?;
-                        self.step = Step::Card;
+                        self.step = AdmissionStep::Card;
                     }
-                    (Role::Broker, Role::Device) => self.step = Step::Proof,
+                    (Role::Broker, Role::Device) => self.step = AdmissionStep::Proof,
                     (Role::Device, Role::Broker) => {
                         let proof = self.possession(e)?;
                         self.output = self.seal(Role::Broker, false, &proof)?;
-                        self.step = Step::Pins;
+                        self.step = AdmissionStep::Pins;
                     }
-                    (Role::Contact, Role::Broker) => self.step = Step::Notice,
+                    (Role::Contact, Role::Broker) => self.step = AdmissionStep::Notice,
                     _ => return Err(Rejected),
                 }
                 return Ok(pins);

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
+    <string name="text_locale">zh-Hans</string>
     <string name="trust_state_verified">已当面验证</string>
     <string name="trust_state_unverified">未验证</string>
     <string name="trust_state_change_pending">已提出更改</string>

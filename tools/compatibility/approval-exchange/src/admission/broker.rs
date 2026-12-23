@@ -30,30 +30,30 @@ impl State {
         packet: &[u8],
     ) -> Result<Vec<Pin>> {
         match (self.role, self.step, action) {
-            (Broker, Step::Proof, Action::Receive) => {
+            (Broker, AdmissionStep::Proof, Action::Receive) => {
                 let proof = self.open(e, Device, false, true, packet)?;
                 self.verify_possession(&proof, &self.route_head(Device)?)?;
                 self.proof = proof.to_vec();
-                self.step = Step::Admission;
+                self.step = AdmissionStep::Admission;
             }
-            (Broker, Step::Admission, Action::Admit) => {
+            (Broker, AdmissionStep::Admission, Action::Admit) => {
                 self.event = self.issue_event(e)?;
                 self.output = self.seal(Contact, false, &self.event)?;
-                self.step = Step::Permission;
+                self.step = AdmissionStep::Permission;
             }
-            (Contact, Step::Notice, Action::Receive) => {
+            (Contact, AdmissionStep::Notice, Action::Receive) => {
                 let notice = self.open(e, Broker, false, true, packet)?;
                 self.accept_event(&notice)?;
-                self.step = Step::AskConsent;
+                self.step = AdmissionStep::AskConsent;
             }
-            (Contact, Step::AskConsent, Action::Consent) => {
+            (Contact, AdmissionStep::AskConsent, Action::Consent) => {
                 let head = self.route_head(Broker)?;
                 let body = self.consent_body(&head)?;
                 self.consent = self.signed(e, Broker, 5, &head, &body)?.to_vec();
                 self.output = self.seal(Broker, false, &self.consent)?;
-                self.step = Step::Introduction;
+                self.step = AdmissionStep::Introduction;
             }
-            (Broker, Step::Permission, Action::Receive) => {
+            (Broker, AdmissionStep::Permission, Action::Receive) => {
                 let msg = self.open(e, Contact, false, true, packet)?;
                 let head = self.route_head(Contact)?;
                 if self.checked(Contact, Broker, 5, &head, &msg)?
@@ -71,9 +71,9 @@ impl State {
                 ])?;
                 let signed = self.signed(e, Device, 6, &self.route_head(Device)?, &data)?;
                 self.output = self.seal(Device, false, &signed)?;
-                self.step = Step::Submission;
+                self.step = AdmissionStep::Submission;
             }
-            (Device, Step::Pins, Action::Receive) => {
+            (Device, AdmissionStep::Pins, Action::Receive) => {
                 let msg = self.open(e, Broker, false, true, packet)?;
                 let (card, generation, head, notice, consent) = {
                     let data = self.checked(Broker, Device, 6, &self.route_head(Broker)?, &msg)?;
@@ -109,9 +109,9 @@ impl State {
                 self.offer = offer;
                 let submit = self.signed(e, Broker, 8, &self.route_head(Broker)?, &signed)?;
                 self.output = self.seal(Broker, false, &submit)?;
-                self.step = Step::Reply;
+                self.step = AdmissionStep::Reply;
             }
-            (Broker, Step::Submission, Action::Receive) => {
+            (Broker, AdmissionStep::Submission, Action::Receive) => {
                 let msg = self.open(e, Device, false, true, packet)?;
                 let offer = self.checked(Device, Broker, 8, &self.route_head(Device)?, &msg)?;
                 let ctx = digest(&self.consent_body(&self.route_head(Contact)?)?);
@@ -119,9 +119,9 @@ impl State {
                 self.verify_offer(&ctx, body)?;
                 let intro = self.signed(e, Contact, 9, &self.route_head(Contact)?, offer)?;
                 self.output = self.seal(Contact, false, &intro)?;
-                self.step = Step::Done;
+                self.step = AdmissionStep::Done;
             }
-            (Contact, Step::Introduction, Action::Receive) => {
+            (Contact, AdmissionStep::Introduction, Action::Receive) => {
                 let msg = self.open(e, Broker, false, true, packet)?;
                 let head = self.route_head(Broker)?;
                 let signed = self.checked(Broker, Contact, 9, &head, &msg)?;
@@ -143,9 +143,9 @@ impl State {
                 let signed = self.signed(e, Device, 10, &ctx, &self.reply)?;
                 self.output = self.seal(Device, true, &signed)?;
                 self.finish_reply()?;
-                self.step = Step::Direct;
+                self.step = AdmissionStep::Direct;
             }
-            (Device, Step::Reply, Action::Receive) => {
+            (Device, AdmissionStep::Reply, Action::Receive) => {
                 let msg = self.open(e, Contact, true, false, packet)?;
                 let ctx = self.route_head(Contact)?;
                 let body = self.checked(Contact, Device, 10, &ctx, &msg)?;
@@ -157,7 +157,7 @@ impl State {
                 self.links[Contact as usize].theirs = Zeroizing::new(theirs.to_vec());
                 self.reply = Zeroizing::new(body.to_vec());
                 self.finish_reply()?;
-                self.step = Step::Direct;
+                self.step = AdmissionStep::Direct;
             }
             _ => return Err(Stale),
         }
