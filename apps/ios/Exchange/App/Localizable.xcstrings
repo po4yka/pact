@@ -147,6 +147,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -331,6 +337,12 @@
             "value": "%1$@. Набор ключей D2 %2$@"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. D2-paket %2$@"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -507,6 +519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "У Посредника тестовая идентичность и Читатель входят в один круг."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En gemensam krets innebär att Förmedlaren har testidentiteten och Läsaren i samma krets."
           }
         },
         "th": {
@@ -687,6 +705,12 @@
             "value": "После проверки предложения новый ключ заблокирует выгрузку ответа. Pact не может отозвать прежние копии."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ett verifierat nyckelförslag blockerar fler exporter av svaret. Pact kan inte återkalla tidigare kopior."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -863,6 +887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "После проверки предложения ключа запрос закроется. Подписать ответ больше не получится."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ett verifierat nyckelförslag stänger förfrågan. Därefter kan du inte signera något svar."
           }
         },
         "th": {
@@ -1043,6 +1073,12 @@
             "value": "Разрешить D2 тестовые проверки контакта"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anslut D2 för kontaktkontroller i testet"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -1219,6 +1255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Разрешите устройству только проверки контакта"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anslut den här enheten endast för kontaktkontroller"
           }
         },
         "th": {
@@ -1399,6 +1441,12 @@
             "value": "После возобновления выгрузите сохранённый пакет. Скопируйте файл out в файл in получателя. Локальная выгрузка не подтверждает доставку."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportera det sparade paketet efter en återupptagning. Kopiera mappen out till mappen in hos den avsedda motparten. En lokal export ger inget kvitto."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -1575,6 +1623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Все четыре кода и настройки совпадают"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alla fyra koder och inställningar stämmer överens"
           }
         },
         "th": {
@@ -1755,6 +1809,12 @@
             "value": "Разрешить D1 передать мои контактные данные устройству D2"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillåt att D1 delar mina kontaktuppgifter med D2"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -1931,6 +1991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Разрешите посреднику передать этот контакт добавленному устройству"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillåt att mellanhanden delar den här kontakten med den anslutna enheten"
           }
         },
         "th": {
@@ -2111,6 +2177,12 @@
             "value": "Подтверждение с защищённого экрана Android проверено."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beviset från Androids betrodda visning verifierades."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -2287,6 +2359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запросить проверку контакта"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Be om en kontaktkontroll"
           }
         },
         "th": {
@@ -2467,6 +2545,12 @@
             "value": "Авторизация %lld из %lld · %@"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitetskontroll %lld av %lld · %@"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -2643,6 +2727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Авторизация прервана. Откройте хранилище, чтобы продолжить сохранённое добавление."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitetskontrollen stoppades. Lås upp valvet för att återuppta en sparad anslutning."
           }
         },
         "th": {
@@ -2823,6 +2913,12 @@
             "value": "Время авторизации истекло. Перед повторной попыткой проверьте сохранённое состояние."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitetskontrollen tog för lång tid. Kontrollera det sparade tillståndet innan du försöker igen."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -2999,6 +3095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Авторизация отменена. Тест завершён."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitetskontrollen avbröts. Testet avslutades."
           }
         },
         "th": {
@@ -3179,6 +3281,12 @@
             "value": "Разрешить операцию с тестовым ключом Pact."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillåt en nyckelåtgärd för Pacts test."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -3355,6 +3463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Разрешить операцию в хранилище этапа B."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillåt en åtgärd i Stage B-valvet."
           }
         },
         "th": {
@@ -3535,6 +3649,12 @@
             "value": "Обе подписи соответствуют ключам этого сеанса."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Båda signaturerna stämde med nycklarna från den här sessionen."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -3711,6 +3831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отмена"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt"
           }
         },
         "th": {
@@ -3891,6 +4017,12 @@
             "value": "Отменить добавление на этом устройстве"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt anslutningen på enheten"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -4067,6 +4199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кэрол подтвердила тестовую проверку контакта. Обе подписи проверены."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol bekräftade kontaktkontrollen i testet. Båda signaturerna verifierades."
           }
         },
         "th": {
@@ -4247,6 +4385,12 @@
             "value": "Кэрол отклонила тестовую проверку контакта. Обе подписи проверены."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol avböjde kontaktkontrollen i testet. Båda signaturerna verifierades."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -4423,6 +4567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кэрол · Контакт"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Kontakt"
           }
         },
         "th": {
@@ -4603,6 +4753,12 @@
             "value": "Проверить запрос и подписать доказательство"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollera utmaningen och signera beviset"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -4779,6 +4935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверить предложение и подписать запрос"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollera förslaget och signera en utmaning"
           }
         },
         "th": {
@@ -4959,6 +5121,12 @@
             "value": "Проверьте устройство и область. Нужны оба голоса. Если вы против, завершите тест."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollera enheten och omfånget. Båda rösterna behövs. Avsluta testet om du inte håller med."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -5135,6 +5303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверьте код-пароль устройства и поддержку P-256 и ML-DSA-87 в Secure Enclave."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollera enhetens lösenkod och Secure Enclaves stöd för P-256 och ML-DSA-87."
           }
         },
         "th": {
@@ -5315,6 +5489,12 @@
             "value": "Проверьте код-пароль устройства и поддержку P-256 и ML-DSA-87 в Secure Enclave. Тест завершён."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollera enhetens lösenkod och Secure Enclaves stöd för P-256 och ML-DSA-87. Testet avslutades."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -5491,6 +5671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверка команды в хранилище…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerar kommandot i valvet…"
           }
         },
         "th": {
@@ -5671,6 +5857,12 @@
             "value": "Проверка выгрузки перед локальной передачей…"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerar exporten före lokal överlämning…"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -5847,6 +6039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитано частей кода — %lld из %lld"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lästa koddelar: %lld av %lld"
           }
         },
         "th": {
@@ -6027,6 +6225,12 @@
             "value": "Коды различаются. Завершить тест"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koderna skiljer sig åt. Avsluta testet"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -6203,6 +6407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сборщик"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insamlare"
           }
         },
         "th": {
@@ -6383,6 +6593,12 @@
             "value": "У Посредника есть общий круг"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemensam krets hos Förmedlaren"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -6559,6 +6775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "При личной встрече сверьте каждый символ на обоих экранах. При любом отличии отмените добавление."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämför varje tecken på båda skärmarna på plats. Avbryt anslutningen om något skiljer sig."
           }
         },
         "th": {
@@ -6739,6 +6961,12 @@
             "value": "При личной встрече сверьте каждый символ на обоих экранах. При любом отличии завершите тест."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämför varje tecken på båda skärmarna på plats. Avsluta testet om något skiljer sig."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -6915,6 +7143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сверьте весь отпечаток частного канала"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämför hela fingeravtrycket för den privata länken"
           }
         },
         "th": {
@@ -7095,6 +7329,12 @@
             "value": "Сверьте весь отпечаток открытой карточки"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämför hela fingeravtrycket för det offentliga kortet"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -7271,6 +7511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сверьте два кода при личной встрече. Сначала предложение, затем знакомство."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämför två koder på plats, först för erbjudandet och sedan för presentationen."
           }
         },
         "th": {
@@ -7451,6 +7697,12 @@
             "value": "Сверка 1 из 2 · Открытые данные"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämförelse 1 av 2 · Offentliga data"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -7627,6 +7879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сверка 2 из 2 · Зашифрованные данные"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämförelse 2 av 2 · Krypterade data"
           }
         },
         "th": {
@@ -7807,6 +8065,12 @@
             "value": "Подтвердить тестовую проверку контакта"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekräfta kontaktkontrollen i testet"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -7983,6 +8247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Конфликт событий. Дальнейшие операции заблокированы. Завершите тест на всех устройствах."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motstridiga händelser. Fler åtgärder blockeras. Avsluta testet på alla enheter."
           }
         },
         "th": {
@@ -8163,6 +8433,12 @@
             "value": "Проверка контакта"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktkontroll"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -8339,6 +8615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обновление ключа контакта"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uppdatering av kontaktens nyckel"
           }
         },
         "th": {
@@ -8519,6 +8801,12 @@
             "value": "Продолжить тест"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsätt testet"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -8695,6 +8983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте файл out до следующей операции. Получатель — Сборщик. Pact не может подтвердить доставку или отозвать копию."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera mappen out till Insamlaren före nästa åtgärd. Pact kan inte bekräfta leverans eller återkalla en kopia."
           }
         },
         "th": {
@@ -8875,6 +9169,12 @@
             "value": "Скопируйте файл out Сборщику. Дождитесь полного события и поместите его в файл in этого устройства."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera mappen out till Insamlaren. Vänta på den fullständiga händelsen. Lägg den i mappen in på den här enheten."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -9051,6 +9351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте файл out до следующей операции. Получатель — Читатель. Pact не может подтвердить доставку или отозвать копию."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera mappen out till Läsaren före nästa åtgärd. Pact kan inte bekräfta leverans eller återkalla en kopia."
           }
         },
         "th": {
@@ -9231,6 +9537,12 @@
             "value": "Скопируйте файл out до следующей операции. Получатель — Посредник. Pact не может подтвердить доставку или отозвать копию."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera mappen out till Förmedlaren före nästa åtgärd. Pact kan inte bekräfta leverans eller återkalla en kopia."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -9407,6 +9719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте файл out до следующей операции. Получатель — Голосующий. Pact не может подтвердить доставку или отозвать копию."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera mappen out till Röstaren före nästa åtgärd. Pact kan inte bekräfta leverans eller återkalla en kopia."
           }
         },
         "th": {
@@ -9587,6 +9905,12 @@
             "value": "Скопируйте файл out в файл in другого устройства. Поместите ответ в файл in этого устройства."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera mappen out till mappen in på den andra enheten. Lägg dess svar i mappen in på den här enheten."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -9763,6 +10087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте файл out в файл in другого устройства. Это устройство не может подтвердить доставку."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera mappen out till mappen in på den andra enheten. Den här enheten kan inte se om det kom fram."
           }
         },
         "th": {
@@ -9943,6 +10273,12 @@
             "value": "Скопируйте запрос из файла out в файл in другого устройства. Поместите его доказательство в файл in этого устройства."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera utmaningen från mappen out till mappen in hos motparten. Lägg motpartens bevis i mappen in på den här enheten."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -10119,6 +10455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте предложение ключа из файла out в файл in другого устройства. Поместите его проверочный запрос в файл in этого устройства."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera nyckelförslaget från mappen out till mappen in hos motparten. Lägg motpartens utmaning i mappen in på den här enheten."
           }
         },
         "th": {
@@ -10299,6 +10641,12 @@
             "value": "Скопируйте доказательство из файла out в файл in другого устройства. Попросите участника проверить его. Pact не может подтвердить доставку."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera beviset från mappen out till mappen in hos motparten. Be motparten att verifiera det. Pact kan inte bekräfta leveransen."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -10475,6 +10823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте нужный файл на это устройство по USB и повторите попытку."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera den nödvändiga filen till den här enheten via USB och försök igen."
           }
         },
         "th": {
@@ -10655,6 +11009,12 @@
             "value": "Скопируйте свой файл карточки (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera ditt kort från mappen out till alla tre motparterna. Lägg en motparts fil i taget i mappen in på den här enheten."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -10831,6 +11191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте свой файл знакомства (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera din presentation från mappen out till alla tre motparterna. Lägg en motparts fil i taget i mappen in på den här enheten."
           }
         },
         "th": {
@@ -11011,6 +11377,12 @@
             "value": "D1 создаёт отдельные каналы с Кэрол и D2. D2 сможет использовать новый канал для тестовой проверки контакта. Прав управления у D2 не будет."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 upprättar separata länkar med Carol och D2. Efter anslutningen kan D2 använda länken för en kontaktkontroll i testet. D2 får ingen förvaltningsbehörighet."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -11187,6 +11559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 передаст данные вашего устройства и его проверенные ключи устройству D2. Затем D2 и это устройство должны подтвердить свои ключи напрямую."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 kommer att presentera din enhet och dess verifierade nycklar för D2. Därefter måste D2 och den här enheten bekräfta sina egna nycklar direkt."
           }
         },
         "th": {
@@ -11367,6 +11745,12 @@
             "value": "D1 · Уже имеющееся устройство"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Befintlig enhet"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -11543,6 +11927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 просит подтвердить получение тестового запроса проверки контакта. Этот тест не разрешает никаких платежей."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 ber dig bekräfta att du har fått kontaktkontrollen i testet. Inga betalningar godkänns."
           }
         },
         "th": {
@@ -11723,6 +12113,12 @@
             "value": "После прямого подтверждения ключей D2 сможет обмениваться тестовыми запросами с выбранным контактом. D2 не получит прав управления."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efter direkt nyckelbekräftelse kan D2 och den valda kontakten utbyta kontaktkontroller i testet. D2 får ingen förvaltningsbehörighet."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -11899,6 +12295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · Новое устройство"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Ny enhet"
           }
         },
         "th": {
@@ -12079,6 +12481,12 @@
             "value": "Срок действия до %@"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svar senast %@"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -12255,6 +12663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отклонить тестовую проверку контакта"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avböj kontaktkontrollen i testet"
           }
         },
         "th": {
@@ -12435,6 +12849,12 @@
             "value": "Тест для разработчиков. Сверьте устройства лично. В этом тесте нельзя подтвердить платёж."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utvecklingstest. Jämför enheterna på plats. Testet kan inte godkänna en betalning."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -12611,6 +13031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прямой маршрут подтверждён для тестовой проверки контакта"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkt rutt bekräftad för en kontaktkontroll i testet"
           }
         },
         "th": {
@@ -12791,6 +13217,12 @@
             "value": "Отменить добавление"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Släng anslutningen"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -12967,6 +13399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отменить сохранённое добавление на этом устройстве?"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slänga enhetens sparade anslutning?"
           }
         },
         "th": {
@@ -13147,6 +13585,12 @@
             "value": "Повтор события. Локальные правила не изменились повторно."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dubbletthändelse. Den lokala policyn ändrades inte igen."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -13323,6 +13767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Завершить тест"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avsluta testet"
           }
         },
         "th": {
@@ -13503,6 +13953,12 @@
             "value": "Завершить тест?"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avsluta testet?"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -13679,6 +14135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обменяйтесь прямыми запросами X-Wing и подтверждениями"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utbyt direkta X-Wing-utmaningar och kvittenser"
           }
         },
         "th": {
@@ -13859,6 +14321,12 @@
             "value": "Обменяйтесь файлами по USB"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utbyt filer via USB"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -14035,6 +14503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обменяйтесь пакетами настройки частного канала"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utbyt konfigurationspaket för privat länkning"
           }
         },
         "th": {
@@ -14215,6 +14689,12 @@
             "value": "Обменяйтесь открытыми карточками с указанным участником"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utbyt offentliga kort med den angivna motparten"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -14391,6 +14871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обменяйтесь файлами знакомства по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utbyt presentationen via USB. Kopiera mappen out till mappen in på den andra enheten på varje enhet."
           }
         },
         "th": {
@@ -14571,6 +15057,12 @@
             "value": "Обменяйтесь файлами предложения сопряжения по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utbyt parkopplingserbjudandet via USB. Kopiera mappen out till mappen in på den andra enheten på varje enhet."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -14747,6 +15239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выгрузить для Посредника"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportera till Förmedlaren"
           }
         },
         "th": {
@@ -14927,6 +15425,12 @@
             "value": "Выгрузить для Голосующего"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportera till Röstaren"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -15103,6 +15607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повторно выгрузить сохранённый пакет"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportera det sparade paketet igen"
           }
         },
         "th": {
@@ -15283,6 +15793,12 @@
             "value": "Повторно выгрузить сохранённый ответ"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportera sparat svar igen"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -15459,6 +15975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выгружайте файл отдельно для каждого получателя. Следующая выгрузка заменит файл out."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportera separat för varje mottagare. Nästa export ersätter mappen out."
           }
         },
         "th": {
@@ -15639,6 +16161,12 @@
             "value": "Получить список Google и проверить ключ Android"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hämta Googles lista och kontrollera Android-nyckeln"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -15815,6 +16343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Переслать Читателю"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidarebefordra till Läsaren"
           }
         },
         "th": {
@@ -15995,6 +16529,12 @@
             "value": "Пересылка Читателю заблокирована. Нужны область всей идентичности и общий круг у Посредника."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidarebefordran till Läsaren är blockerad. Den kräver omfånget för identiteten och en gemensam krets hos Förmedlaren."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -16171,6 +16711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Группа %lld из %lld, %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupp %lld av %lld, %@"
           }
         },
         "th": {
@@ -16351,6 +16897,12 @@
             "value": "Мы с участником сверили весь код карточки"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jag har jämfört hela kortkoden med min motpart"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -16527,6 +17079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Мы с участником сверили весь код настройки"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jag har jämfört hela konfigurationskoden med min motpart"
           }
         },
         "th": {
@@ -16707,6 +17265,12 @@
             "value": "Доказательство скопировано"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jag kopierade beviset"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -16883,6 +17447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Если придёт пересланное событие, поместите его в файл in этого устройства."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om en vidarebefordrad händelse kommer, lägg den i mappen in på den här enheten."
           }
         },
         "th": {
@@ -17063,6 +17633,12 @@
             "value": "Если другой участник зарегистрировал ключ подтверждения Android, укажите ключ подписи APK со своего доверенного компьютера. При загрузке списка отзыва Google получит сетевой адрес этого устройства."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om den andra testaren har registrerat en bekräftelsenyckel för Android, ange APK-signeraren från din egen betrodda värd. När återkallelselistan hämtas delas enhetens nätverksadress med Google."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -17239,6 +17815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код карточки на четырёх экранах. При любом отличии завершите тест."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollera alla fyra rollerna, omfånget och kretsen på plats. Jämför hela kortkoden på alla fyra skärmarna. Avsluta testet om något skiljer sig."
           }
         },
         "th": {
@@ -17419,6 +18001,12 @@
             "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код знакомства на четырёх экранах. При любом отличии завершите тест."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollera alla fyra rollerna, omfånget och kretsen på plats. Jämför hela presentationskoden på alla fyra skärmarna. Avsluta testet om något skiljer sig."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -17595,6 +18183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не отменять"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behåll anslutningen"
           }
         },
         "th": {
@@ -17775,6 +18369,12 @@
             "value": "Держите тестовые приложения открытыми. При запуске заменятся прежний тестовый ключ и маршруты. Для подписи могут потребоваться две авторизации."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Håll testapparna öppna. När du startar ersätts den tidigare testnyckeln och de tidigare rutterna. Signering kan kräva två identitetskontroller."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -17951,6 +18551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Заблокировать добавление на этом устройстве"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lås anslutningen på enheten"
           }
         },
         "th": {
@@ -18131,6 +18737,12 @@
             "value": "Нет"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nej"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -18307,6 +18919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подтверждения с защищённого экрана нет."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inget bevis från betrodd visning."
           }
         },
         "th": {
@@ -18487,6 +19105,12 @@
             "value": "Одно устройство запрашивает тестовую проверку контакта. Другое читает зашифрованный запрос."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En enhet ber om en kontaktkontroll i testet. Den andra läser den krypterade förfrågan."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -18663,6 +19287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Одно тестовое изменение правил. Сборщик и Голосующий принадлежат одной тестовой идентичности. В версии 2 Голосующий потеряет право тестового подтверждения для всей идентичности."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ändring av testpolicyn. Insamlaren och Röstaren hör till samma testidentitet. Version 2 tar bort Röstarens behörighet att godkänna tester för hela identiteten."
           }
         },
         "th": {
@@ -18843,6 +19473,12 @@
             "value": "Одно тестовое изменение правил. Сборщик и Голосующий принадлежат одной тестовой идентичности. В версии 2 Голосующий потеряет право тестового подтверждения только для связи с Посредником."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ändring av testpolicyn. Insamlaren och Röstaren hör till samma testidentitet. Version 2 tar bort Röstarens behörighet att godkänna tester, men bara i relationen med Förmedlaren."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -19021,6 +19657,12 @@
             "value": "Одного голоса недостаточно для изменения правил."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ensam röst kan inte ändra policyn."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -19194,6 +19836,12 @@
           }
         },
         "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "sv": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -19377,6 +20025,12 @@
             "value": "Тест Pact"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -19553,6 +20207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact скрывает содержимое во время записи, дублирования или трансляции экрана."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact döljer sitt innehåll medan skärmen spelas in, speglas eller delas."
           }
         },
         "th": {
@@ -19733,6 +20393,12 @@
             "value": "Pact отклонил обмен. Начните новый тест со всеми участниками."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact avvisade utbytet. Starta ett nytt test med alla deltagare."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -19909,6 +20575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact отклонил операцию. Перед возобновлением проверьте устройство, роль и входящий файл."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact avvisade åtgärden. Kontrollera enheten, rollen och indatafilen innan du återupptar."
           }
         },
         "th": {
@@ -20089,6 +20761,12 @@
             "value": "Сопряжённое устройство"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkopplad enhet"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -20265,6 +20943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подготовка сохранённого пакета…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förbereder det sparade paketet…"
           }
         },
         "th": {
@@ -20445,6 +21129,12 @@
             "value": "Поместите полное событие Сборщика в файл in этого устройства."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg Insamlarens fullständiga händelse i mappen in på den här enheten."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -20621,6 +21311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поместите зашифрованный голос Голосующего в файл in этого устройства."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg Röstarens krypterade röst i mappen in på den här enheten."
           }
         },
         "th": {
@@ -20801,6 +21497,12 @@
             "value": "Поместите ответ, выгруженный до обновления, в файл in этого устройства. Исходный срок действия не изменился."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg svaret som exporterades före uppdateringen i mappen in på den här enheten. Den ursprungliga svarstiden gäller fortfarande."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -20977,6 +21679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кворум"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kvorum"
           }
         },
         "th": {
@@ -21157,6 +21865,12 @@
             "value": "Прочитано файлов участников — %lld из 3"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lästa motpartsfiler: %lld av 3"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -21333,6 +22047,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитать следующий файл карточки"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs nästa kort"
           }
         },
         "th": {
@@ -21513,6 +22233,12 @@
             "value": "Прочитать следующий файл знакомства"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs nästa presentation"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -21689,6 +22415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитать зашифрованные данные настройки"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs motpartens krypterade konfiguration"
           }
         },
         "th": {
@@ -21869,6 +22601,12 @@
             "value": "Прочитать открытую карточку участника"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs motpartens offentliga kort"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -22045,6 +22783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитайте адресные данные знакомства от посредника"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs mellanhandens adresserade presentation"
           }
         },
         "th": {
@@ -22225,6 +22969,12 @@
             "value": "Прочитайте прямой ответ контакта"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs kontaktens direkta svar"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -22401,6 +23151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитайте подписанное согласие контакта"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs kontaktens signerade samtycke"
           }
         },
         "th": {
@@ -22581,6 +23337,12 @@
             "value": "Прочитайте предложение нового устройства для этого контакта"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs den nya enhetens erbjudande till den här kontakten"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -22757,6 +23519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитайте данные выбранного контакта от посредника"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs den valda kontakten från mellanhanden"
           }
         },
         "th": {
@@ -22937,6 +23705,12 @@
             "value": "Прочитайте подписанный ответ по новому маршруту"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs det signerade svaret på den nya rutten"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -23113,6 +23887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитать файл знакомства другого участника"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs motpartens presentation"
           }
         },
         "th": {
@@ -23293,6 +24073,12 @@
             "value": "Прочитать встречное предложение"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs motpartens erbjudande"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -23469,6 +24255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитать запрос"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs motpartens förfrågan"
           }
         },
         "th": {
@@ -23649,6 +24441,12 @@
             "value": "Читатель"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läsare"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -23825,6 +24623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Чтение кода"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läser koden"
           }
         },
         "th": {
@@ -24005,6 +24809,12 @@
             "value": "Получите доказательства владения ключами нового устройства"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta emot den nya enhetens bevis på innehav"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -24181,6 +24991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Получите от посредника подписанное разрешение для устройства"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta emot den signerade enhetsanslutningen från mellanhanden"
           }
         },
         "th": {
@@ -24361,6 +25177,12 @@
             "value": "Получатели смогут сохранить и показать подписанные голоса. Pact не сможет отозвать копию."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mottagarna kan spara och visa de signerade rösterna. Pact kan inte återkalla en kopia."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -24537,6 +25359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повторно выдать сохранённый ответ на этот входящий файл"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utfärda det sparade svaret på nytt för den här indatafilen"
           }
         },
         "th": {
@@ -24717,6 +25545,12 @@
             "value": "Связь с Посредником"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relationen med Förmedlaren"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -24893,6 +25727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Посредник"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förmedlare"
           }
         },
         "th": {
@@ -25073,6 +25913,12 @@
             "value": "У Посредника есть общий круг"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förmedlaren har en gemensam krets"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -25249,6 +26095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Откройте хранилище добавления и проверьте сохранённый шаг перед следующей передачей."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna anslutningsvalvet igen för att kontrollera det sparade steget före en ny överföring."
           }
         },
         "th": {
@@ -25429,6 +26281,12 @@
             "value": "Повторно отправить сохранённый тестовый запрос"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skicka den sparade kontaktkontrollen igen"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -25605,6 +26463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Продолжить из хранилища"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Återuppta från valvet"
           }
         },
         "th": {
@@ -25785,6 +26649,12 @@
             "value": "Сменить ключ и подписать предложение"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byt nyckel och signera förslaget"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -25961,6 +26831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Область"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omfång"
           }
         },
         "th": {
@@ -26141,6 +27017,12 @@
             "value": "Второе устройство"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enhet 2"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -26317,6 +27199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отправить прямой проверочный запрос X-Wing"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skicka direkt X-Wing-utmaning"
           }
         },
         "th": {
@@ -26497,6 +27385,12 @@
             "value": "Показать текущий код"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa den aktuella koden"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -26673,6 +27567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подписать отказ для D2"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signera ett avböjande till D2"
           }
         },
         "th": {
@@ -26853,6 +27753,12 @@
             "value": "Подписать тестовый запрос проверки контакта для Кэрол"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signera en kontaktkontroll i testet till Carol"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -27029,6 +27935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подписать этот тест Pact с помощью ML-DSA-87."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signera Pacts test med ML-DSA-87."
           }
         },
         "th": {
@@ -27209,6 +28121,12 @@
             "value": "Подписать этот тест Pact с помощью P-256."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signera Pacts test med P-256."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -27385,6 +28303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подписать этот тест ключом управления ML-DSA-87."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signera testet med förvaltningsnyckeln för ML-DSA-87."
           }
         },
         "th": {
@@ -27565,6 +28489,12 @@
             "value": "Подписать этот тест ключом управления P-256."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signera testet med förvaltningsnyckeln för P-256."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -27741,6 +28671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подтверждение тестовой проверки контакта подписано"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signerade en bekräftelse av kontaktkontrollen i testet"
           }
         },
         "th": {
@@ -27921,6 +28857,12 @@
             "value": "Отказ подписан"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signerade ett avböjande"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -28097,6 +29039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Начать добавление в роли «%@»"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starta anslutningen som %@"
           }
         },
         "th": {
@@ -28277,6 +29225,12 @@
             "value": "Начать сопряжение"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starta parkopplingen"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -28453,6 +29407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Начать тест кворума"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starta kvorumtestet"
           }
         },
         "th": {
@@ -28633,6 +29593,12 @@
             "value": "Коснитесь группы для подсветки при чтении. Это не подтверждает совпадение."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck på en grupp för att markera den medan du läser. Det bekräftar inte att koderna stämmer."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -28809,6 +29775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тест"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
           }
         },
         "th": {
@@ -28989,6 +29961,12 @@
             "value": "Тестовая проверка контакта\nОт сопряжённого устройства %@\nПодтвердите получение тестового запроса или отклоните его. Этот тест не разрешает никаких платежей."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktkontroll i testet\nFrån parkopplad enhet %@\nBekräfta att du har fått testförfrågan, eller avböj. Inga betalningar godkänns."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -29165,6 +30143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Изменение могло сохраниться. Сеанс завершён. Завершите тест на всех устройствах и повторите сопряжение."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändringen kan vara sparad. Sessionen avslutades. Avsluta testet på alla enheter och parkoppla igen."
           }
         },
         "th": {
@@ -29345,6 +30329,12 @@
             "value": "Код недоступен. Завершите тест."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koden är inte tillgänglig. Avsluta testet."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -29521,6 +30511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Срок действия истёк."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svarstiden har gått ut."
           }
         },
         "th": {
@@ -29701,6 +30697,12 @@
             "value": "Весь код совпадает на обоих устройствах"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hela koden stämmer överens på båda enheterna"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -29877,6 +30879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось выполнить операцию. Начните новый тест."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åtgärden misslyckades. Starta ett nytt test."
           }
         },
         "th": {
@@ -30057,6 +31065,12 @@
             "value": "Сопряжённое устройство подтвердило тестовую проверку контакта"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den parkopplade enheten bekräftade kontaktkontrollen i testet"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -30233,6 +31247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сопряжённое устройство отклонило тестовую проверку контакта"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den parkopplade enheten avböjde kontaktkontrollen i testet"
           }
         },
         "th": {
@@ -30413,6 +31433,12 @@
             "value": "Инициатор запроса сможет показать ваше подтверждение другим людям"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den som frågade kan visa ditt godkännande för andra"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -30589,6 +31615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ответ получен в течение пяти минут."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svaret kom inom fem minuter."
           }
         },
         "th": {
@@ -31135,6 +32167,24 @@
             }
           }
         },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Förfrågan upphör om %lld minut."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Förfrågan upphör om %lld minuter."
+                }
+              }
+            }
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -31361,6 +32411,12 @@
             "value": "До окончания срока действия запроса 1 минута."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förfrågan upphör om 1 minut."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -31537,6 +32593,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запрос истекает меньше чем через минуту."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förfrågan upphör om mindre än 1 minut."
           }
         },
         "th": {
@@ -31717,6 +32779,12 @@
             "value": "Запрос или сеанс уже неактуален. Начните новый тест."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förfrågan eller sessionen är inte längre aktuell. Starta ett till test."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -31893,6 +32961,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось получить от Google свежие данные об отозванных ключах. Сеанс завершён."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testet kunde inte hämta aktuella återkallelsedata från Google. Sessionen avslutades."
           }
         },
         "th": {
@@ -32073,6 +33147,12 @@
             "value": "Не удалось прочитать или записать защищённый файл. Проверьте файлы и начните заново."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testet kunde inte läsa eller skriva en skyddad fil. Kontrollera filerna och börja om."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -32249,6 +33329,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Незавершённый обмен прервётся. Всем участникам теста придётся начать заново."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det ofullbordade utbytet avslutas. Alla i testet måste då börja om."
           }
         },
         "th": {
@@ -32429,6 +33515,12 @@
             "value": "Это устройство"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den här enheten"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -32605,6 +33697,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Локальное восстановление и повторная выгрузка станут недоступны. Скопированные пакеты останутся на других устройствах."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detta avslutar lokal återställning och upprepade exporter. Paket som redan har kopierats till andra enheter finns kvar där."
           }
         },
         "th": {
@@ -32785,6 +33883,12 @@
             "value": "Файл out будет заменён. Прежний ключ X-Wing сможет только принимать данные не более 24 часов. Перезагрузка, ненадёжное время или новая смена ключа сократят этот срок. Срок действия запроса не изменится."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detta ersätter mappen out. Den tidigare X-Wing-nyckeln kan bara ta emot i upp till 24 timmar. En omstart, en osäker klocka eller ett nytt byte avslutar perioden. Förfrågans svarstid är densamma."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -32961,6 +34065,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Этот шаг недоступен. Продолжите добавление до исходного срока или отмените его перед повторным запуском."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steget är inte längre tillgängligt. Återuppta en väntande anslutning före den ursprungliga tidsgränsen, eller avbryt den innan du börjar om."
           }
         },
         "th": {
@@ -33141,6 +34251,12 @@
             "value": "Чтобы продолжить после перезапуска приложения, разблокируйте это устройство в течение исходных пяти минут. Не перезагружайте устройство."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "För att fortsätta efter att appen har startats om, lås upp enheten inom de ursprungliga fem minuterna. Enheten får inte ha startats om."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -33317,6 +34433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Для проверки отложенного ответа сохраните выгруженный ответ участника на доверенном компьютере перед сменой ключа."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "För att testa ett offlinesvar, spara motpartens exporterade svar på den betrodda värden innan du byter nyckel."
           }
         },
         "th": {
@@ -33497,6 +34619,12 @@
             "value": "Передавайте тестовые файлы через доверенный компьютер по USB. Компьютер может сохранять копии."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Överför testfiler via en betrodd USB-värd. Värden kan spara kopior."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -33673,6 +34801,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тест завершён"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testet är slutfört"
           }
         },
         "th": {
@@ -33853,6 +34987,12 @@
             "value": "Ключ контакта обновлён. Pact не может повторно выгрузить сохранённый ответ или отозвать прежнюю копию."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktens nyckel uppdaterades. Pact kan inte exportera det sparade svaret igen eller återkalla en tidigare kopia."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -34029,6 +35169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ключ контакта обновлён. Запрос закрыт. Завершите тест на обоих устройствах и повторите сопряжение."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktens nyckel uppdaterades. Förfrågan är stängd. Avsluta testet på båda enheterna och parkoppla igen."
           }
         },
         "th": {
@@ -34209,6 +35355,12 @@
             "value": "Используйте четыре устройства и назначьте каждому отдельную роль. На всех четырёх выберите одинаковую область и настройку круга."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Använd fyra enheter. Ge varje enhet en egen roll. Välj samma omfång och krets på alla fyra."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -34385,6 +35537,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверок хранилища для этого решения — %lld. Pact проверит команду, подготовит файл и проверит выгрузку. Оба ключа подписи требуют отдельной авторизации."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valvkontroller för det här beslutet: %lld. Pact kontrollerar kommandot, förbereder filen och kontrollerar exporten. Du bekräftar också din identitet för båda signeringsnycklarna."
           }
         },
         "th": {
@@ -34565,6 +35723,12 @@
             "value": "Оба голоса проверены. На этом устройстве применена версия 2."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Båda rösterna verifierades och version 2 tillämpades här."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -34741,6 +35905,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверить и применить событие"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiera och tillämpa händelsen"
           }
         },
         "th": {
@@ -34921,6 +36091,12 @@
             "value": "Проверить другую копию"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiera en till kopia"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -35097,6 +36273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверить входящий пакет"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiera det inkommande paketet"
           }
         },
         "th": {
@@ -35277,6 +36459,12 @@
             "value": "Проверить доказательство и обновить ключ контакта"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiera beviset och uppdatera kontaktens nyckel"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -35453,6 +36641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверить ответ"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiera motpartens svar"
           }
         },
         "th": {
@@ -35633,6 +36827,12 @@
             "value": "Проверить голос и применить событие"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifiera rösten och tillämpa händelsen"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -35809,6 +37009,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Смена версии 1 на 2 для связи с Посредником. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version 1 till 2 endast för relationen med Förmedlaren. Röstarens (%@) behörighet att godkänna tester tas bort. Båda förvaltningsbehörigheterna finns kvar. Insamlaren och Röstaren måste båda signera. Inga betalningar godkänns."
           }
         },
         "th": {
@@ -35989,6 +37195,12 @@
             "value": "Смена версии 1 на 2 для всей тестовой идентичности. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version 1 till 2 för testidentiteten. Röstarens (%@) behörighet att godkänna tester tas bort. Båda förvaltningsbehörigheterna finns kvar. Insamlaren och Röstaren måste båda signera. Inga betalningar godkänns."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -36165,6 +37377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проголосовать за отзыв тестового права"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rösta för att ta bort testbehörigheten"
           }
         },
         "th": {
@@ -36345,6 +37563,12 @@
             "value": "Голосующий"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Röstare"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -36521,6 +37745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ожидание файла"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Väntar på en fil"
           }
         },
         "th": {
@@ -36701,6 +37931,12 @@
             "value": "Ожидание завершения операции"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Väntar på åtgärden"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -36877,6 +38113,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Если вы согласитесь, устройство подпишет ответ. Инициатор сохранит его и сможет показать другим людям. Они смогут проверить, что это устройство подписало ответ. Отозвать подпись через Pact нельзя. Pact не определяет юридическую силу подписанного ответа."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "När du godkänner signerar den här enheten ditt svar. Den som frågade sparar det signerade svaret. Personen kan visa det för andra, och de kan kontrollera att den här enheten signerade det. Pact kan inte ta tillbaka ett signerat svar. Pact avgör inte om ett signerat svar har rättslig verkan."
           }
         },
         "th": {
@@ -37057,6 +38299,12 @@
             "value": "Вся тестовая идентичность"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hela testidentiteten"
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -37233,6 +38481,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Да"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja"
           }
         },
         "th": {
@@ -37413,6 +38667,12 @@
             "value": "Вы подписали подтверждение для D2."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du signerade en bekräftelse till D2."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -37591,6 +38851,12 @@
             "value": "Вы подписали отказ для D2."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du signerade ett avböjande till D2."
+          }
+        },
         "th": {
           "stringUnit": {
             "state": "translated",
@@ -37767,6 +39033,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "контакт"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kontakt"
           }
         },
         "th": {

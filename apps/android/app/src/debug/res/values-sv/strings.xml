@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Ny förfrågan</string>
+    <string name="camera_unavailable">Pact kan inte läsa koder med kameran just nu. Stäng den här skärmen och försök igen, eller använd en fil om skärmen erbjuder det.</string>
+    <string name="welcome_practice_text">I den här testversionen kan du skapa ett valv, parkoppla med en kontakt och skicka förfrågningar. Övningarna använder exempeldata. De parkopplar aldrig telefoner och skickar aldrig förfrågningar.</string>
+</resources>
