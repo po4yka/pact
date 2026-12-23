@@ -1597,7 +1597,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remote_stage() and 0xFFFF) != 29271) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remove_device() and 0xFFFF) != 2049) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remove_device() and 0xFFFF) != 2628) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_saved_devices() and 0xFFFF) != 63614) {
@@ -3008,7 +3008,7 @@ public interface TrialExchangeInterface {
      *
      * # Errors
      *
-     * Rejects a signed revocation, a linked device, an unknown device and a failed commit.
+     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit.
      */
     fun `removeDevice`(`relationshipId`: kotlin.ByteArray)
 
@@ -4431,7 +4431,7 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
      *
      * # Errors
      *
-     * Rejects a signed revocation, a linked device, an unknown device and a failed commit.
+     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit.
      */
     @Throws(TrialException::class)override fun `removeDevice`(`relationshipId`: kotlin.ByteArray)
         =
