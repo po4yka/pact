@@ -152,7 +152,7 @@ enum ReplyLesson: CaseIterable {
     var explanation: LocalizedStringKey {
         switch self {
         case .decline:
-            "The signatures confirm who signed the reply. The decision was to decline."
+            "The signatures show which device keys signed the reply. The device declined the request."
         case .expired:
             "A late reply cannot confirm this request. Start a new check if needed."
         case .invalid:

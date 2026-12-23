@@ -89,12 +89,16 @@ struct StageView: View {
         case .quorum(let trial, let step):
             QuorumView(model: model, trial: trial, step: step)
         case .offer:
-            transfer(String(localized: "pairing offer"))
+            transfer(
+                "Exchange the pairing offer by USB. On each device, copy out to the other device’s in."
+            )
             button("Read their offer", .compare)
         case .firstCode(let code):
             comparison(code, match: .introduce)
         case .introduction:
-            transfer(String(localized: "introduction"))
+            transfer(
+                "Exchange the introduction by USB. On each device, copy out to the other device’s in."
+            )
             button("Read their introduction", .inspect(android: false))
             Text(
                 "If the other tester registered an Android confirmation key, supply the APK signer from your own trusted host. Fetching the revocation list shares this device’s network address with Google."
@@ -143,7 +147,11 @@ struct StageView: View {
                 button("Check proposal and sign challenge", .update(.challenge(.review)))
             }
         case .sent(let approved):
-            if approved { Text("Signed a test contact check") } else { Text("Signed a decline") }
+            if approved {
+                Text("Signed a confirmation of the test contact check")
+            } else {
+                Text("Signed a decline")
+            }
             Text("Copy out to the other device’s in. This device cannot tell if it arrived.")
             button("Export saved reply again", .resend(approved))
             Text(
@@ -212,8 +220,8 @@ struct StageView: View {
         return Button(label) { model.run(action, generation: current) }
     }
 
-    private func transfer(_ packet: String) -> some View {
-        Text("Exchange the \(packet) by USB. On each device, copy out to the other device’s in.")
+    private func transfer(_ instruction: LocalizedStringKey) -> some View {
+        Text(instruction)
     }
 
     @ViewBuilder

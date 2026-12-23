@@ -9,7 +9,7 @@ use pact_types::{PolicyHash, RelationshipId, RoutingReference};
 use wire::{Pin, id, pack, unpack};
 use zeroize::Zeroize;
 
-impl Step {
+impl AdmissionStep {
     fn decided(decision: Decision) -> Self {
         match decision {
             Decision::Approve => Self::Done,
@@ -30,7 +30,7 @@ impl State {
         let head = id(&self.links[remote as usize].head)?;
         let transcript = self.transcript()?;
         match (self.step, action) {
-            (Step::Direct, Action::Challenge) => {
+            (AdmissionStep::Direct, Action::Challenge) => {
                 if !self.pending_packet.is_empty() && !self.proved {
                     self.output.clone_from(&self.pending_packet);
                     return Ok(Vec::new());
@@ -53,7 +53,7 @@ impl State {
                 self.output = self.seal(remote, true, &signed)?;
                 self.pending_packet.clone_from(&self.output);
             }
-            (Step::Direct, Action::Receive) => {
+            (AdmissionStep::Direct, Action::Receive) => {
                 let msg = self.open(e, remote, true, false, input)?;
                 let to = self.local()?;
                 if let Ok(body) = self.checked(remote, self.role, 11, &head, &msg) {
@@ -95,11 +95,11 @@ impl State {
                     self.pending_packet.clear();
                 }
                 if self.answered && self.proved {
-                    self.step = Step::Active;
+                    self.step = AdmissionStep::Active;
                     return self.pins(remote, true);
                 }
             }
-            (Step::Active, Action::Verify) if self.role == Role::Device => {
+            (AdmissionStep::Active, Action::Verify) if self.role == Role::Device => {
                 let pair = self.direct_pair()?;
                 let now = flight.now(self)?;
                 let request = pair.request(now)?;
@@ -110,9 +110,9 @@ impl State {
                 self.output = self.seal(remote, true, &content)?;
                 self.pending_packet.clone_from(&self.output);
                 self.request = content;
-                self.step = Step::Waiting;
+                self.step = AdmissionStep::Waiting;
             }
-            (Step::Active, Action::Receive) if self.role == Role::Contact => {
+            (AdmissionStep::Active, Action::Receive) if self.role == Role::Contact => {
                 let content = self.open(e, remote, true, true, input)?;
                 let now = flight.now(self)?;
                 let bound = self.direct_pair()?.bind(&content, false, now)?;
@@ -121,9 +121,11 @@ impl State {
                     now,
                 )?);
                 self.request = content.to_vec();
-                self.step = Step::Review;
+                self.step = AdmissionStep::Review;
             }
-            (Step::Review, Action::Verify | Action::Decline) if self.role == Role::Contact => {
+            (AdmissionStep::Review, Action::Verify | Action::Decline)
+                if self.role == Role::Contact =>
+            {
                 let decision = if action == Action::Decline {
                     Decision::Decline
                 } else {
@@ -144,12 +146,12 @@ impl State {
                     &capsule::parse(&content)?,
                 )?;
                 self.output = self.seal(remote, true, &content)?;
-                self.step = Step::decided(decision);
+                self.step = AdmissionStep::decided(decision);
             }
-            (Step::Waiting, Action::Resend) => {
+            (AdmissionStep::Waiting, Action::Resend) => {
                 self.output.clone_from(&self.pending_packet);
             }
-            (Step::Waiting, Action::Receive) => {
+            (AdmissionStep::Waiting, Action::Receive) => {
                 let content = self.open(e, remote, true, true, input)?;
                 let pair = self.direct_pair()?;
                 let now = flight.now(self)?;
@@ -163,7 +165,7 @@ impl State {
                     &capsule::parse(&content)?,
                 )?;
                 self.pending_packet.clear();
-                self.step = Step::decided(binding.decision);
+                self.step = AdmissionStep::decided(binding.decision);
             }
             _ => return Err(Stale),
         }

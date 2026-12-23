@@ -79,7 +79,7 @@ internal fun DeviceTrust(device: SavedContact) {
         if (status != null) Text(stringResource(status), Modifier.sensitiveData())
         device.remote?.let {
             Text(
-                stringResource(R.string.remote_status, remoteMethod(it)) +
+                stringResource(R.string.remote_status, remoteMethodLabel(it)) +
                     device.verifiedAt
                         ?.let { instant ->
                             "\n" + dateTimeFormat().format(Date.from(instant))

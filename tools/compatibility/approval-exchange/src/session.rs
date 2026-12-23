@@ -215,14 +215,7 @@ impl Session {
         bound.check_deadline(now(e, self.boot)?)?;
         self.state = State::Review(bound);
         let source = fingerprint(route.sender.device.as_bytes());
-        Ok(match e.language {
-            crate::ExchangeLanguage::English => format!(
-                "Test contact check\nFrom paired device {source}\nConfirm that you received this test request, or decline. No payment is authorized."
-            ),
-            crate::ExchangeLanguage::Russian => format!(
-                "Тестовая проверка контакта\nОт сопряжённого устройства {source}\nПодтвердите получение тестового запроса или отклоните его. Платежи не разрешаются."
-            ),
-        })
+        Ok(source)
     }
 
     pub fn reply(&mut self, e: &Exchange, approve: bool) -> Result<Vec<u8>> {

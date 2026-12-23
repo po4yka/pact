@@ -74,6 +74,12 @@ precedence = "override"
 SPDX-FileCopyrightText = "Google LLC"
 SPDX-License-Identifier = "Apache-2.0"
 
+[[annotations]]
+path = ["apps/android/**/res/values-*/strings.xml", "apps/android/**/res/values-*/practice.xml"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The Pact contributors"
+SPDX-License-Identifier = "MPL-2.0"
+
 # These documents quote the text "SPDX-License-Identifier: MPL-2.0" as an
 [[annotations]]
 path = ["AGENTS.md", "README.md", "docs/STATIC-ANALYSIS.md"]

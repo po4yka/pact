@@ -45,7 +45,7 @@ class RemoteGuidesTest {
         }
         val field = compose.onNode(hasSetTextAction())
         val check = compose.onNodeWithText("Сверить код целиком")
-        val consent = compose.onNodeWithText("Я получил", substring = true)
+        val consent = compose.onNodeWithText("Этот код получен", substring = true)
         field.performTextReplacement(peer)
         consent.performClick()
         check.assertIsEnabled()

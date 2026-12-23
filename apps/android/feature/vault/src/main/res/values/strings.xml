@@ -136,10 +136,10 @@
     <string name="journal_retention">Automatic cleanup — %1$s days after the deadline. Bytes available for cleanup — %2$s.</string>
     <string name="journal_near_limit">The journal is almost full. A new request may not fit.</string>
     <string name="journal_clean">Review cleanup</string>
-    <string name="journal_remove_warning">Permanently delete packet contents for all closed operations, including recent ones? Active deliveries remain available. Records and decisions remain. Cleanup does not make room for new records.</string>
+    <string name="journal_remove_warning">Permanently delete request and reply data for all closed operations, including recent ones? Replies still available for delivery are kept. Records and decisions remain. Cleanup does not make room for new records.</string>
     <string name="journal_cleaned">Cleanup complete. Check available capacity.</string>
-    <string name="journal_removed">Packet contents removed.</string>
-    <string name="journal_remove">Delete packet contents</string>
+    <string name="journal_removed">Request and reply data deleted.</string>
+    <string name="journal_remove">Delete data of closed entries</string>
     <string name="journal_cancel">Cancel</string>
     <string name="journal_empty">No contacts in the local journal.</string>
     <string name="journal_contact">%1$s. %2$s · %3$s</string>

@@ -159,7 +159,7 @@ private fun RemoteDetails(state: RemoteProgress) {
         if (expanded) Text(state.peer)
     }
     if (state.stage in listOf("saved", "receipt"))
-        Text(stringResource(R.string.remote_method) + " · " + remoteMethod(state.method))
+        Text(stringResource(R.string.remote_method) + " · " + remoteMethodLabel(state.method))
     if (state.expires.time > 0) {
         val label = if (state.stage == "saved") R.string.remote_until else R.string.remote_expires
         Text(stringResource(label) + " " + dateTimeFormat().format(state.expires))
@@ -183,7 +183,7 @@ private fun RemoteConfirmation(exchange: RemoteExchange, state: RemoteProgress) 
         }
         "confirm" -> {
             Text(state.peer)
-            Text(stringResource(R.string.remote_method) + " · " + remoteMethod(state.method))
+            Text(stringResource(R.string.remote_method) + " · " + remoteMethodLabel(state.method))
             Text(stringResource(R.string.remote_contact_check))
             RemotePrimary(R.string.remote_sign) { exchange.run(RemoteCommand.SIGN) }
         }

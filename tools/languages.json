@@ -1,0 +1,21 @@
+{
+  "en": [
+    "\\bunbreakable\\b",
+    "\\bunhackable\\b",
+    "\\bquantum[-\\s]+(?:proof|safe)\\b",
+    "\\b(?:fraud|a\\s+break-in|an\\s+attack|forgery)\\s+is\\s+impossible\\b",
+    "\\b(?:100\\s*%|completely|totally|perfectly|absolutely)\\s+(?:secure|safe)\\b",
+    "\\bguaranteed\\s+(?:secure|safe)\\b",
+    "\\bmilitary[-\\s]+grade\\b",
+    "\\bthe\\s+transfer\\s+is\\s+safe\\b",
+    "\\bcannot\\s+be\\s+(?:hacked|broken|forged)\\b"
+  ],
+  "ru": [
+    "\\bневзламываем",
+    "\\bневозможно\\s+(?:взломать|подделать)\\b",
+    "\\bквантово[-\\s]?(?:безопасн|устойчив|неуязвим)",
+    "\\b(?:мошенничество|взлом|атака|подделка)\\s+невозмож",
+    "\\b(?:полностью|абсолютно|совершенно|гарантированно|на\\s+100\\s*%)\\s+(?:безопасн|защищ[её]н|над[её]жн)",
+    "\\bвоенного\\s+уровня\\b"
+  ]
+}

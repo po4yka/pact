@@ -181,7 +181,7 @@ The primary phone must have paired with the contact in person. On the primary ph
 
 ### Share a revocation
 
-Open **Trust circle** in **Contacts**. Add only contacts who know one another. Both sides must include the other participant and the phone in question. Select **Exchange updates with this phone**, then choose the other member whose status you want to check. Ask for a revocation or forward a signed revocation that you have. Share the file only with the intended recipient. This reveals an association between phones.
+Open **Trust circle** in **Contacts**. Add only contacts who know one another. Both sides must include the other participant and the phone in question. Select **Exchange updates with the selected phone**, then choose the other member whose status you want to check. Ask for a revocation or forward a signed revocation that you have. Share the file only with the intended recipient. This reveals an association between phones.
 
 The recipient opens the update from the selected sender, checks the affected phone and decides whether to apply the revocation. A local block cannot serve as a signed revocation. A missing event gives no assurance that the phone is still trusted. Removing a member cannot recall files.
 

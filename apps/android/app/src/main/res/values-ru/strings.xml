@@ -2,13 +2,13 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <string name="app_name">Pact</string>
-    <string name="vault_prompt_title">Подтвердите доступ к хранилищу</string>
+    <string name="vault_prompt_title">Подтвердить доступ к хранилищу</string>
     <string name="vault_prompt_subtitle">Для операции с ключом используйте биометрию или код устройства.</string>
     <string name="tab_vault">Хранилище</string>
     <string name="shortcut_open">Открыть Pact</string>
     <string name="shortcut_lock_short">Заблокировать</string>
     <string name="shortcut_lock_long">Заблокировать хранилище</string>
-    <string name="preview_payment">Черновик запроса о переводе</string>
+    <string name="preview_payment">Посмотреть черновик запроса о переводе</string>
     <string name="contacts_prompt_title">Открыть сохранённые контакты</string>
     <string name="tab_examples">Примеры</string>
     <string name="tab_codes">Коды</string>
@@ -22,7 +22,7 @@
     <string name="practice_replies">Разобрать пример ответа</string>
     <string name="system_settings">Системные настройки Pact</string>
     <string name="about_pact">О Pact</string>
-    <string name="mode_trial">Пробный режим. Откройте «Контакты», чтобы связать телефоны или продолжить тестовый обмен.</string>
+    <string name="mode_trial">Пробный режим. Откройте «Контакты», чтобы выполнить сопряжение или продолжить тестовый обмен.</string>
     <string name="mode_local">Локальный режим. Разберите пример ответа. Черновики можно просматривать, обмен отключён.</string>
     <string name="import_lock">Настройте блокировку экрана и снова откройте полученный файл или текст.</string>
     <string name="import_unavailable">Не удалось открыть файл или текст. Остановите запись экрана, если она идёт, и повторите попытку.</string>

@@ -164,15 +164,16 @@ private fun WelcomeHeadline(type: WelcomeTypography, old: Boolean) {
     val meet = stringResource(R.string.welcome_meet)
     val compare = stringResource(R.string.welcome_compare)
     val decide = stringResource(R.string.welcome_decide)
+    val spaced = takesSpace(meet)
     Column(
         Modifier.clearAndSetSemantics {
             heading()
-            contentDescription = "$meet $compare $decide"
+            contentDescription = listOf(meet, compare, decide).joinToString(if (spaced) " " else "")
         },
     ) {
         FlowRow(
             Modifier.lineMotion(type, WelcomeLine.Lead, old),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (spaced) 8.dp else 0.dp),
         ) {
             Word(meet, type.emphasis)
             Word(compare, type.emphasis - 1)
@@ -267,3 +268,8 @@ private fun WelcomeScene(page: WelcomeStep, type: WelcomeTypography, old: Boolea
         )
     }
 }
+
+/**
+ * Chinese and Japanese end a word of the welcome line with a full-width stop, which takes no space.
+ */
+private fun takesSpace(word: String): Boolean = !word.endsWith("。")

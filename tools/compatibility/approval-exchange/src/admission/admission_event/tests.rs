@@ -17,6 +17,44 @@ fn setup(a: &Device, b: &Device, head: [u8; 64]) -> (State, State) {
 }
 
 #[test]
+fn a_view_names_the_peer_and_the_candidate_only_where_the_client_shows_them() {
+    use AdmissionStep::*;
+    let (mut broker, _) = setup(&device(1), &device(2), [71; 64]);
+    broker.peer = Role::Device;
+    for (steps, peer, candidate) in [
+        (vec![Card, First, Setup, Second], true, false),
+        (vec![AdmissionStep::Admission, AskConsent], false, true),
+        (
+            vec![
+                Proof,
+                Notice,
+                Permission,
+                Pins,
+                Submission,
+                Introduction,
+                Reply,
+                Direct,
+                Active,
+                Review,
+                Waiting,
+                Done,
+                Declined,
+            ],
+            false,
+            false,
+        ),
+    ] {
+        for step in steps {
+            broker.step = step;
+            let view = broker.view().unwrap();
+            assert!(view.step == step);
+            assert!(view.peer == peer.then_some(Role::Device));
+            assert_eq!(view.candidate.is_some(), candidate);
+        }
+    }
+}
+
+#[test]
 fn possession_requires_both_purposes_and_the_current_setup() {
     let d1 = device(1);
     let d2 = device(2);

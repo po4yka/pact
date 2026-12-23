@@ -82,7 +82,7 @@ nonisolated struct ExchangeTests {
         let request = try first.request()
         try first.handoff(packet: request)
         let review = try second.review(capsule: request)
-        #expect(review.contains("From paired device"))
+        #expect(review.filter { $0 != " " }.count == 64)
         let deadline = try first.deadlineSeconds()
         #expect(try second.deadlineSeconds() == deadline)
         let packet = try second.reply(approve: approve)
@@ -171,7 +171,7 @@ nonisolated struct ExchangeTests {
         try contact.acceptKey(packet: proof)
     }
 
-    func create(in folder: URL, name: String, language: ExchangeLanguage = .english) throws
+    func create(in folder: URL, name: String) throws
         -> Exchange
     {
         let directory = folder.appending(path: name)
@@ -179,8 +179,7 @@ nonisolated struct ExchangeTests {
         return try Exchange(
             native: TestSigner(),
             directory: directory.path,
-            vault: trialVault(directory).trialController,
-            language: language
+            vault: trialVault(directory).trialController
         )
     }
 }

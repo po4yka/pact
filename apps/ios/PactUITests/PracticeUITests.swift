@@ -315,7 +315,7 @@ extension PracticeUITests {
         let first = app.buttons["Строка 1"]
         XCTAssertTrue(first.wait(for: \.isHittable, toEqual: true, timeout: 5))
         XCTAssertTrue(app.frame.contains(first.frame))
-        XCTAssertTrue(app.staticTexts["Сверьте пары. Связь не создаётся."].exists)
+        XCTAssertTrue(app.staticTexts["Сверьте пары. Сопряжение не выполняется."].exists)
         capture(app, name: "codes-ax5")
     }
 

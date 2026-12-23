@@ -99,7 +99,7 @@
                         Text(requestsText("Blocked here. No signed revocation."))
                     }
                     if member.member && !member.blocked {
-                        Button(requestsText("Exchange updates with this phone")) {
+                        Button(requestsText("Exchange updates with the selected phone")) {
                             clear()
                             peer = member
                         }
@@ -138,7 +138,7 @@
         @ViewBuilder private func updates(_ contact: CircleMember) -> some View {
             Section {
                 identity(contact)
-                Button(requestsText("Open update from this phone")) { importing = true }
+                Button(requestsText("Open an update from the selected phone")) { importing = true }
                 if let report {
                     Text(
                         requestsText(
@@ -209,7 +209,7 @@
                         ),
                         detail: sender.label + "\n\n" + view.subject.label + "\n"
                             + view.issued.formatted(),
-                        label: requestsText("Verify and revoke"),
+                        label: requestsText("Verify and block"),
                         destructive: true
                     )
                 } else {

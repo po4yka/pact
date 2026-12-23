@@ -6,7 +6,7 @@
     <string name="request_notice">Это тренировка. Запросы не отправляются.</string>
     <string name="request_question">Какой вывод можно сделать?</string>
     <string name="contact_lesson">Сверьте два кода</string>
-    <string name="contact_notice">Учебные коды. Связь не создаётся.</string>
+    <string name="contact_notice">Учебные коды. Сопряжение не выполняется.</string>
     <string name="contact_instruction">Сверьте пары. Отметки лишь помогают не потерять строку.</string>
     <string name="contact_same">Все строки совпадают</string>
     <string name="contact_explain">При встрече на каждом телефоне свой столбец. Сверяйте строки с одинаковым номером. Если хоть один знак отличается, остановитесь.</string>
@@ -20,7 +20,7 @@
     <string name="lesson_reset">Пройти ещё раз</string>
     <string name="lesson_count">Пример %1$s из %2$s</string>
     <string name="request_decline">Устройство подписало отказ. Обе подписи верны.</string>
-    <string name="request_decline_why">Подписи подтверждают, кто подписал ответ. Устройство отклонило запрос.</string>
+    <string name="request_decline_why">Подписи показывают, ключами какого устройства подписан ответ. Устройство отклонило запрос.</string>
     <string name="request_expired">Ответ поступил после истечения срока.</string>
     <string name="request_expired_why">Поздний ответ не подтверждает запрос. При необходимости начните новую проверку.</string>
     <string name="request_invalid">Одна подпись не соответствует ожидаемому ключу.</string>
