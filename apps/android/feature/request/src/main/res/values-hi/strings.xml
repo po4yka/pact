@@ -178,7 +178,7 @@
     <string name="book_cancel_body">यह डिवाइस जवाब अस्वीकार कर देगा। दूसरा डिवाइस फिर भी अनुरोध देख सकता है।</string>
     <string name="book_selected">चुना हुआ</string>
     <string name="book_revoke">इस डिवाइस को ब्लॉक करें</string>
-    <string name="book_revoke_body">इस फ़ोन पर %1$s (%2$s) और उसके लंबित अनुरोध ब्लॉक करें? यह बदलाव दूसरे फ़ोन तक नहीं जाएगा।</string>
+    <string name="book_revoke_body">इस फ़ोन पर %1$s (%2$s) और उसके लंबित अनुरोध ब्लॉक करें? डिवाइस को फिर इस्तेमाल करने के लिए, उसे “ब्लॉक किए गए डिवाइस” से हटाना और फिर पेयर करना होगा। यह बदलाव दूसरे फ़ोन तक नहीं जाएगा। जो डिवाइस दो फ़ोन के बीच के लिंक का हिस्सा है, उसे हटाया नहीं जा सकता।</string>
     <string name="book_history">अनुरोध का इतिहास</string>
     <string name="book_export">रिवोकेशन कोड तैयार करें</string>
     <string name="book_export_body">साइन किया गया कोड इस फ़ोन से अलग कहीं सेव करें। फ़ोन खो जाए तो कोड अपने संपर्कों को दें। जिसके पास यह कोड हो, वह इस डिवाइस का भरोसा रद्द कर सकता है।</string>
@@ -189,6 +189,13 @@
     <string name="book_request_failed">Pact अनुरोध नहीं बना सका। चुना हुआ डिवाइस और उसके मौजूदा अनुरोध जाँचें।</string>
     <string name="book_failed">Pact बदलाव की पुष्टि नहीं कर सका। मौजूदा स्थिति जाँचने के लिए सेव किए गए संपर्क खोलें।</string>
     <string name="book_revoked">Pact ने इस फ़ोन पर डिवाइस को ब्लॉक किया।</string>
+    <string name="book_removed">Pact ने इस फ़ोन से डिवाइस हटा दिया।</string>
+    <string name="blocked_title">ब्लॉक किए गए डिवाइस</string>
+    <string name="blocked_remove">इस फ़ोन से हटाएँ</string>
+    <string name="blocked_remove_body">इस फ़ोन से %1$s (%2$s), उसके अनुरोध, इतिहास और स्थानीय नाम हटाएँ? संपर्क को कोई संदेश नहीं मिलता। डिवाइस को फिर इस्तेमाल करने के लिए, दूसरे डिवाइस से भी यह फ़ोन हटाएँ, फिर दोबारा पेयर करें। अगर दूसरा डिवाइस इस फ़ोन को नहीं हटा सकता, तो आप फिर पेयर नहीं कर सकते। “एन्क्रिप्टेड आर्काइव” के रिकॉर्ड बने रहते हैं।</string>
+    <string name="blocked_linked">Pact इस डिवाइस को रखता है क्योंकि दो फ़ोन के बीच के लिंक को इसकी ज़रूरत है।</string>
+    <string name="blocked_retired">Pact इस डिवाइस को रखता है क्योंकि इसे ऐप के पुराने वर्शन में ब्लॉक किया गया था।</string>
+    <string name="blocked_signed">Pact इस डिवाइस को रखता है क्योंकि इसका भरोसा हस्ताक्षर के साथ रद्द किया गया है।</string>
     <string name="book_invalid">Pact रिवोकेशन की पुष्टि नहीं कर सका। कोड और संपर्क सूची जाँचें।</string>
     <string name="book_cancelled">इस फ़ोन पर अनुरोध रद्द हुआ।</string>
     <string name="history_cleared">Pact ने पूरी हो चुकी प्रविष्टियाँ मिटा दीं।</string>
@@ -271,7 +278,7 @@
     <string name="send_recipient">प्राप्तकर्ता डिवाइस</string>
     <string name="review_time_up">जवाब देने का समय बीत गया। कोई फ़ैसला नहीं हुआ।</string>
     <string name="book_verified_revocation">साइन किया गया रिवोकेशन सत्यापित हुआ</string>
-    <string name="book_revoke_effect">इस फ़ोन पर यह डिवाइस और इसके लंबित अनुरोध ब्लॉक करें? यह बदलाव दूसरे फ़ोन तक नहीं जाएगा।</string>
+    <string name="book_revoke_effect">इस फ़ोन पर यह डिवाइस और इसके लंबित अनुरोध ब्लॉक करें? यह बदलाव दूसरे फ़ोन तक नहीं जाएगा। इसे पलटा नहीं जा सकता।</string>
     <string name="book_lock">संपर्क लॉक करें</string>
     <string name="book_lock_title">संपर्क और अनुरोध लॉक करें?</string>
     <string name="book_choose">डिवाइस चुनें</string>

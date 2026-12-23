@@ -186,7 +186,7 @@
     <string name="book_cancel_body">Questo dispositivo respingerà la risposta. L’altro dispositivo può ancora vedere la richiesta.</string>
     <string name="book_selected">Selezionato</string>
     <string name="book_revoke">Blocca questo dispositivo</string>
-    <string name="book_revoke_body">Vuoi bloccare %1$s (%2$s) e le sue richieste in sospeso su questo telefono? Gli altri telefoni non riceveranno questa modifica.</string>
+    <string name="book_revoke_body">Vuoi bloccare %1$s (%2$s) e le sue richieste in sospeso su questo telefono? Per usare di nuovo il dispositivo, devi rimuoverlo da Dispositivi bloccati e rifare l’abbinamento. Gli altri telefoni non riceveranno questa modifica. Non puoi rimuovere un dispositivo che fa parte di un collegamento tra due telefoni.</string>
     <string name="book_history">Cronologia delle richieste</string>
     <string name="book_export">Prepara un codice di revoca</string>
     <string name="book_export_body">Salva il codice firmato fuori da questo telefono. Se perdi il telefono, dai il codice ai tuoi contatti. Chiunque abbia questo codice può revocare questo dispositivo.</string>
@@ -197,6 +197,13 @@
     <string name="book_request_failed">Pact non è riuscito a creare la richiesta. Controlla il dispositivo selezionato e le sue richieste attuali.</string>
     <string name="book_failed">Pact non è riuscito a confermare la modifica. Apri i contatti salvati per controllare lo stato attuale.</string>
     <string name="book_revoked">Pact ha bloccato il dispositivo su questo telefono.</string>
+    <string name="book_removed">Pact ha rimosso il dispositivo da questo telefono.</string>
+    <string name="blocked_title">Dispositivi bloccati</string>
+    <string name="blocked_remove">Rimuovi da questo telefono</string>
+    <string name="blocked_remove_body">Vuoi rimuovere %1$s (%2$s) con le sue richieste, la cronologia e il nome locale da questo telefono? Il contatto non riceve alcun messaggio. Per usare di nuovo il dispositivo, rimuovi anche questo telefono sull’altro dispositivo, poi rifai l’abbinamento. Se l’altro dispositivo non può rimuovere questo telefono, non potrai rifare l’abbinamento. I dati in Archivio cifrato restano.</string>
+    <string name="blocked_linked">Pact conserva questo dispositivo perché serve a un collegamento tra due telefoni.</string>
+    <string name="blocked_retired">Pact conserva questo dispositivo perché è stato bloccato in una versione precedente dell’app.</string>
+    <string name="blocked_signed">Pact conserva questo dispositivo perché ha una revoca firmata.</string>
     <string name="book_invalid">Pact non è riuscito a confermare la revoca. Controlla il codice e l’elenco dei contatti.</string>
     <string name="book_cancelled">Richiesta annullata su questo telefono.</string>
     <string name="history_cleared">Pact ha eliminato le voci completate.</string>
@@ -279,7 +286,7 @@
     <string name="send_recipient">Dispositivo destinatario</string>
     <string name="review_time_up">Il tempo per rispondere è scaduto. Non è stata presa alcuna decisione.</string>
     <string name="book_verified_revocation">Revoca firmata verificata</string>
-    <string name="book_revoke_effect">Vuoi bloccare questo dispositivo e le sue richieste in sospeso su questo telefono? Gli altri telefoni non riceveranno questa modifica.</string>
+    <string name="book_revoke_effect">Vuoi bloccare questo dispositivo e le sue richieste in sospeso su questo telefono? Gli altri telefoni non riceveranno questa modifica. Non puoi annullare questa azione.</string>
     <string name="book_lock">Blocca contatti</string>
     <string name="book_lock_title">Bloccare contatti e richieste?</string>
     <string name="book_choose">Seleziona dispositivo</string>

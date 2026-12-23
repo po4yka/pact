@@ -141,6 +141,15 @@ impl Pairing {
         pairing.peer.ok_or(Rejected)
     }
 
+    /// Whether the saved relationship belongs to this local card.
+    pub(crate) fn binds(local: Card, pin: &Pin) -> bool {
+        let mut pairing = Self {
+            local: Some(local),
+            ..Self::default()
+        };
+        pairing.load_pin(pin).is_ok()
+    }
+
     pub(crate) fn introduced(&mut self, peer: &[u8], sent: &[u8], received: &[u8]) -> Result<()> {
         self.compare(peer)?;
         self.outgoing = Some(Enrollment::read(sent)?);

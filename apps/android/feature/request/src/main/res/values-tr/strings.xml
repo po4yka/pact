@@ -185,7 +185,7 @@
     <string name="book_cancel_body">Bu cihaz yanıtı kabul etmeyecek. Diğer cihaz isteği yine de görebilir.</string>
     <string name="book_selected">Seçildi</string>
     <string name="book_revoke">Bu cihazı engelle</string>
-    <string name="book_revoke_body">%1$s (%2$s) ve bekleyen istekleri bu telefonda engellensin mi? Diğer telefonlar bu değişikliği almaz.</string>
+    <string name="book_revoke_body">%1$s (%2$s) ve bekleyen istekleri bu telefonda engellensin mi? Cihazı yeniden kullanmak için onu Engellenen cihazlar bölümünden kaldırıp yeniden eşleşmeniz gerekir. Diğer telefonlar bu değişikliği almaz. İki telefon arasındaki bir bağlantının parçası olan cihazı kaldıramazsınız.</string>
     <string name="book_history">İstek geçmişi</string>
     <string name="book_export">Güven iptali kodu hazırla</string>
     <string name="book_export_body">İmzalı kodu bu telefondan uzakta saklayın. Telefonu kaybederseniz kodu kişilerinize verin. Bu koda sahip olan herkes bu cihazın güvenini geri alabilir.</string>
@@ -196,6 +196,13 @@
     <string name="book_request_failed">Pact isteği oluşturamadı. Seçilen cihazı ve şu anki isteklerini kontrol edin.</string>
     <string name="book_failed">Pact değişikliği teyit edemedi. Güncel durumu kontrol etmek için kayıtlı kişileri açın.</string>
     <string name="book_revoked">Pact cihazı bu telefonda engelledi.</string>
+    <string name="book_removed">Cihaz bu telefondan kaldırıldı.</string>
+    <string name="blocked_title">Engellenen cihazlar</string>
+    <string name="blocked_remove">Bu telefondan kaldır</string>
+    <string name="blocked_remove_body">%1$s (%2$s); istekleri, geçmişi ve yerel adıyla birlikte bu telefondan kaldırılsın mı? Kişiye mesaj gitmez. Cihazı yeniden kullanmak için bu telefonu diğer cihazdan da kaldırın, ardından yeniden eşleşin. Diğer cihaz bu telefonu kaldıramıyorsa yeniden eşleşemezsiniz. Şifreli arşiv bölümündeki kayıtlar kalır.</string>
+    <string name="blocked_linked">İki telefon arasındaki bir bağlantı için gerekli olduğundan Pact bu cihazı saklar.</string>
+    <string name="blocked_retired">Uygulamanın önceki bir sürümünde engellendiği için Pact bu cihazı saklar.</string>
+    <string name="blocked_signed">İmzalı bir güven iptali olduğu için Pact bu cihazı saklar.</string>
     <string name="book_invalid">Pact güven iptalini teyit edemedi. Kodu ve kişi listesini kontrol edin.</string>
     <string name="book_cancelled">İstek bu telefonda iptal edildi.</string>
     <string name="history_cleared">Pact tamamlanan kayıtları sildi.</string>
@@ -278,7 +285,7 @@
     <string name="send_recipient">Alıcı cihaz</string>
     <string name="review_time_up">Yanıt süresi doldu. Karar verilmedi.</string>
     <string name="book_verified_revocation">İmzalı güven iptali doğrulandı</string>
-    <string name="book_revoke_effect">Bu cihaz ve bekleyen istekleri bu telefonda engellensin mi? Diğer telefonlar bu değişikliği almaz.</string>
+    <string name="book_revoke_effect">Bu cihaz ve bekleyen istekleri bu telefonda engellensin mi? Diğer telefonlar bu değişikliği almaz. Bu işlem geri alınamaz.</string>
     <string name="book_lock">Kişileri kilitle</string>
     <string name="book_lock_title">Kişiler ve istekler kilitlensin mi?</string>
     <string name="book_choose">Cihaz seç</string>

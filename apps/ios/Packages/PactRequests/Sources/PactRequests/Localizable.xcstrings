@@ -8001,131 +8001,6 @@
         }
       }
     },
-    "This phone will reject requests and replies from the device below and close open requests with it. You cannot undo this. The contact and other phones do not get a message." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سيرفض هذا الهاتف الطلبات والردود من الجهاز أدناه ويغلق الطلبات المفتوحة معه. لا يمكنك التراجع عن هذا. لا تصل أي رسالة إلى جهة الاتصال ولا إلى الهواتف الأخرى."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieses Telefon weist dann Anfragen und Antworten vom folgenden Gerät zurück und schließt offene Anfragen mit diesem Gerät. Sie können das nicht rückgängig machen. Der Kontakt und andere Telefone erhalten keine Nachricht."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This phone will reject requests and replies from the device below and close open requests with it. You cannot undo this. The contact and other phones do not get a message."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este teléfono no aceptará solicitudes ni respuestas del dispositivo de abajo y cerrará las solicitudes abiertas con él. No se puede deshacer. El contacto y los otros teléfonos no reciben ningún mensaje."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce téléphone rejettera les demandes et les réponses de l’appareil ci-dessous et fermera les demandes ouvertes avec lui. Cette action est irréversible. Le contact et les autres téléphones ne reçoivent aucun message."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "यह फ़ोन नीचे वाले डिवाइस के अनुरोध और जवाब अस्वीकार करेगा और उसके साथ खुले अनुरोध बंद कर देगा। इसे पलटा नहीं जा सकता। संपर्क और दूसरे फ़ोन को कोई संदेश नहीं मिलता।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ponsel ini akan menolak permintaan dan balasan dari perangkat di bawah dan menutup permintaan terbuka dengannya. Anda tidak dapat mengurungkannya. Kontak dan ponsel lain tidak mendapat pesan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questo telefono respingerà le richieste e le risposte del dispositivo qui sotto e chiuderà le richieste aperte con esso. Non puoi annullare questa azione. Il contatto e gli altri telefoni non ricevono alcun messaggio."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この端末は、下の端末からのリクエストと回答を受け付けなくなり、その端末との未完了のリクエストを閉じます。この操作は元に戻せません。連絡先や他の端末にメッセージは届きません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 휴대전화는 아래 기기의 요청과 응답을 거부하고 해당 기기와의 열린 요청을 닫아요. 되돌릴 수 없어요. 연락처와 다른 휴대전화에는 메시지가 가지 않아요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deze telefoon weigert dan verzoeken en antwoorden van het apparaat hieronder en sluit openstaande verzoeken ermee. Je kunt dit niet ongedaan maken. Het contact en andere telefoons krijgen geen bericht."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ten telefon będzie odrzucać prośby i odpowiedzi od poniższego urządzenia i zamknie otwarte prośby z nim związane. Tego nie można cofnąć. Kontakt i inne telefony nie dostaną wiadomości."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este celular vai rejeitar solicitações e respostas do dispositivo abaixo e encerrar as solicitações abertas com ele. Não é possível desfazer. O contato e outros celulares não recebem nenhuma mensagem."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Этот телефон будет отклонять запросы и ответы указанного ниже устройства и закроет открытые запросы с ним. Отменить это нельзя. Контакт и другие телефоны не получат сообщения."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "โทรศัพท์เครื่องนี้จะปฏิเสธคำขอและคำตอบจากอุปกรณ์ด้านล่าง และปิดคำขอที่เปิดอยู่กับอุปกรณ์นั้น คุณเลิกทำไม่ได้ ผู้ติดต่อและโทรศัพท์เครื่องอื่นจะไม่ได้รับข้อความ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu telefon aşağıdaki cihazdan gelen istek ve yanıtları kabul etmeyecek ve onunla olan açık istekleri kapatacak. Bu işlem geri alınamaz. Kişiye ve diğer telefonlara mesaj gitmez."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цей телефон відхилятиме запити та відповіді від наведеного нижче пристрою й закриє відкриті запити з ним. Це неможливо скасувати. Контакт та інші телефони не отримають повідомлення."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Điện thoại này sẽ từ chối yêu cầu và phản hồi từ thiết bị dưới đây và đóng các yêu cầu đang mở với nó. Bạn không thể hoàn tác. Liên hệ đó và các điện thoại khác không nhận được thông báo."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此手机将不接受来自下面设备的请求和回复，并关闭与它的进行中请求。此操作不可逆。联系人和其他手机不会收到消息。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此手機將拒收下列裝置的請求和回覆，並關閉與它的未結束請求。此操作無法復原。聯絡人和其他手機不會收到訊息。"
-          }
-        }
-      }
-    },
     "Unlock contacts and requests" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -83761,6 +83636,1006 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在你確認復原金鑰前 Pact 已鎖定。如果你沒有保存金鑰，任何人都無法開啟已儲存的封存檔。請建立新的封存檔。"
+          }
+        }
+      }
+    },
+    "Blocked devices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأجهزة المحظورة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockierte Geräte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked devices"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos bloqueados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareils bloqués"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक किए गए डिवाइस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perangkat yang diblokir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivi bloccati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブロックした端末"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "차단한 기기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geblokkeerde apparaten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokowane urządzenia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos bloqueados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заблокированные устройства"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อุปกรณ์ที่บล็อก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engellenen cihazlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заблоковані пристрої"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết bị đã chặn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已屏蔽的设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已封鎖的裝置"
+          }
+        }
+      }
+    },
+    "Remove from this phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة من هذا الهاتف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von diesem Telefon entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from this phone"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar de este teléfono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer de ce téléphone"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ोन से हटाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus dari ponsel ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi da questo telefono"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末から削除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대전화에서 삭제"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijderen van deze telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń z tego telefonu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover deste celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить с этого телефона"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นำออกจากโทรศัพท์เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu telefondan kaldır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити з цього телефона"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa khỏi điện thoại này"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从此手机移除"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從此手機移除"
+          }
+        }
+      }
+    },
+    "Remove this device?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تتم إزالة هذا الجهاز؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät entfernen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this device?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quitar este dispositivo?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer cet appareil ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह डिवाइस हटाएँ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus perangkat ini?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovere questo dispositivo?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手の端末を削除しますか。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기를 삭제할까요?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit apparaat verwijderen?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usunąć to urządzenie?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover este dispositivo?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить это устройство?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นำอุปกรณ์นี้ออกหรือไม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihaz kaldırılsın mı?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити цей пристрій?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa thiết bị này?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要移除这台设备吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要移除此裝置嗎？"
+          }
+        }
+      }
+    },
+    "Pact deletes the device below with its requests, history and local name on this phone. The contact gets no message. To use the device again, remove this phone on the other device too, then pair again. If the other device cannot remove this phone, you cannot pair again. Records in Encrypted archive stay." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحذف Pact الجهاز أدناه مع طلباته وسجلّه واسمه المحلي من هذا الهاتف. لا تصل أي رسالة إلى جهة الاتصال. لاستخدام الجهاز مرة أخرى، يجب أيضًا إزالة هذا الهاتف من الجهاز الآخر، ثم الإقران مرة أخرى. إذا تعذّر على الجهاز الآخر إزالة هذا الهاتف، فلن يمكن الإقران مرة أخرى. تبقى السجلات في «الأرشيف المشفّر»."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact löscht das folgende Gerät mit seinen Anfragen, dem Verlauf und dem lokalen Namen auf diesem Telefon. Der Kontakt erhält keine Nachricht. Um das Gerät wieder zu verwenden, entfernen Sie dieses Telefon auch auf dem anderen Gerät und koppeln Sie dann neu. Wenn das andere Gerät dieses Telefon nicht entfernen kann, ist keine neue Kopplung möglich. Einträge in „Verschlüsseltes Archiv“ bleiben erhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact deletes the device below with its requests, history and local name on this phone. The contact gets no message. To use the device again, remove this phone on the other device too, then pair again. If the other device cannot remove this phone, you cannot pair again. Records in Encrypted archive stay."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact elimina de este teléfono el dispositivo de abajo con sus solicitudes, su historial y su nombre local. El contacto no recibe ningún mensaje. Para volver a usar el dispositivo, quita también este teléfono en el otro dispositivo y vuelve a emparejar. Si el otro dispositivo no puede quitar este teléfono, no podrás volver a emparejar. Los registros de Archivo cifrado se conservan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact supprime de ce téléphone l’appareil ci-dessous avec ses demandes, son historique et son nom local. Le contact ne reçoit aucun message. Pour réutiliser l’appareil, supprimez aussi ce téléphone sur l’autre appareil, puis refaites l’appairage. Si l’autre appareil ne peut pas supprimer ce téléphone, vous ne pourrez pas refaire l’appairage. Les données de l’Archive chiffrée sont conservées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact इस फ़ोन से नीचे वाला डिवाइस, उसके अनुरोध, इतिहास और स्थानीय नाम मिटा देगा। संपर्क को कोई संदेश नहीं मिलता। डिवाइस को फिर इस्तेमाल करने के लिए, दूसरे डिवाइस से भी यह फ़ोन हटाएँ, फिर दोबारा पेयर करें। अगर दूसरा डिवाइस इस फ़ोन को नहीं हटा सकता, तो आप फिर पेयर नहीं कर सकते। “एन्क्रिप्टेड आर्काइव” के रिकॉर्ड बने रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menghapus perangkat di bawah beserta permintaan, riwayat, dan nama lokalnya di ponsel ini. Kontak tidak mendapat pesan. Untuk memakai perangkat itu lagi, hapus juga ponsel ini di perangkat lain tersebut, lalu pasangkan lagi. Jika perangkat lain itu tidak dapat menghapus ponsel ini, Anda tidak dapat memasangkannya lagi. Catatan di Arsip terenkripsi tetap ada."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact elimina da questo telefono il dispositivo qui sotto con le sue richieste, la cronologia e il nome locale. Il contatto non riceve alcun messaggio. Per usare di nuovo il dispositivo, rimuovi anche questo telefono sull’altro dispositivo, poi rifai l’abbinamento. Se l’altro dispositivo non può rimuovere questo telefono, non potrai rifare l’abbinamento. I dati in Archivio cifrato restano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下の端末と、そのリクエスト、履歴、ローカル名をこの端末から削除します。連絡先にメッセージは届きません。相手の端末をもう一度使うには、相手の端末でもこの端末を削除してから、もう一度ペアリングしてください。相手の端末でこの端末を削除できない場合、もう一度ペアリングすることはできません。「暗号化アーカイブ」の記録は残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아래 기기와 그 요청, 기록, 로컬 이름을 이 휴대전화에서 삭제해요. 연락처에는 메시지가 가지 않아요. 기기를 다시 사용하려면 상대 기기에서도 이 휴대전화를 삭제한 다음 다시 페어링하세요. 상대 기기에서 이 휴대전화를 삭제할 수 없으면 다시 페어링할 수 없어요. 암호화한 아카이브의 기록은 남아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verwijdert het apparaat hieronder met de verzoeken, geschiedenis en lokale naam ervan van deze telefoon. Het contact krijgt geen bericht. Wil je het apparaat weer gebruiken, verwijder deze telefoon dan ook op het andere apparaat en koppel daarna opnieuw. Als het andere apparaat deze telefoon niet kan verwijderen, kun je niet opnieuw koppelen. Gegevens in Versleuteld archief blijven bestaan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact usunie z tego telefonu poniższe urządzenie wraz z jego prośbami, historią i nazwą lokalną. Kontakt nie dostanie wiadomości. Aby znów używać urządzenia, usuń ten telefon także na drugim urządzeniu, a potem sparujcie się ponownie. Jeśli drugie urządzenie nie może usunąć tego telefonu, ponowne sparowanie nie będzie możliwe. Wpisy w „Zaszyfrowanym archiwum” pozostaną."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact apaga deste celular o dispositivo abaixo com as solicitações, o histórico e o nome local dele. O contato não recebe nenhuma mensagem. Para usar o dispositivo de novo, remova também este celular no outro dispositivo e emparelhe de novo. Se o outro dispositivo não puder remover este celular, não será possível emparelhar de novo. Os registros em Backup criptografado permanecem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact удалит с этого телефона указанное ниже устройство, его запросы, историю и локальное имя. Контакт не получит сообщения. Чтобы снова использовать устройство, удалите этот телефон и на другом устройстве, затем выполните сопряжение заново. Если другое устройство не может удалить этот телефон, повторное сопряжение невозможно. Записи в разделе «Зашифрованный архив» останутся."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact จะลบอุปกรณ์ด้านล่างพร้อมคำขอ ประวัติ และชื่อในเครื่องของอุปกรณ์นั้นออกจากโทรศัพท์เครื่องนี้ ผู้ติดต่อจะไม่ได้รับข้อความ หากต้องการใช้อุปกรณ์นี้อีก ให้นำโทรศัพท์เครื่องนี้ออกจากอุปกรณ์อีกเครื่องด้วย แล้วจับคู่อีกครั้ง หากอุปกรณ์อีกเครื่องนำโทรศัพท์เครื่องนี้ออกไม่ได้ คุณจะจับคู่อีกครั้งไม่ได้ ข้อมูลใน “ไฟล์เก็บถาวรที่เข้ารหัส” จะยังอยู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact aşağıdaki cihazı istekleri, geçmişi ve yerel adıyla birlikte bu telefondan siler. Kişiye mesaj gitmez. Cihazı yeniden kullanmak için bu telefonu diğer cihazdan da kaldırın, ardından yeniden eşleşin. Diğer cihaz bu telefonu kaldıramıyorsa yeniden eşleşemezsiniz. Şifreli arşiv bölümündeki kayıtlar kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact видалить із цього телефона наведений нижче пристрій, його запити, історію та локальне ім’я. Контакт не отримає повідомлення. Щоб знову користуватися пристроєм, видаліть цей телефон і на іншому пристрої, а потім створіть пару ще раз. Якщо інший пристрій не може видалити цей телефон, створити пару ще раз неможливо. Записи в розділі «Зашифрований архів» залишаться."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact xóa thiết bị dưới đây cùng các yêu cầu, lịch sử và tên cục bộ của nó khỏi điện thoại này. Liên hệ đó không nhận được thông báo. Để dùng lại thiết bị, hãy xóa cả điện thoại này trên thiết bị kia, rồi ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Các bản ghi trong Bản lưu trữ mã hóa vẫn còn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 将从此手机删除下面的设备及其请求、历史记录和本地名称。联系人不会收到消息。如需再次使用该设备，请在对方设备上也移除此手机，然后重新配对。如果对方设备无法移除此手机，则无法重新配对。“加密归档”中的记录会保留。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 會從此手機刪除下列裝置及其請求、歷史紀錄和本機名稱。聯絡人不會收到訊息。如要再次使用該裝置，請在對方裝置上也移除此手機，然後重新配對。如果對方裝置無法移除此手機，則無法重新配對。「加密封存檔」中的紀錄會保留。"
+          }
+        }
+      }
+    },
+    "Pact keeps this device because a link between two phones needs it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتفظ Pact بهذا الجهاز لأن ارتباطًا بين هاتفين يحتاج إليه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact behält dieses Gerät, weil eine Verknüpfung zweier Telefone es benötigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact keeps this device because a link between two phones needs it."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserva este dispositivo porque un enlace entre dos teléfonos lo necesita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserve cet appareil, car un lien entre deux téléphones en a besoin."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact इस डिवाइस को रखता है क्योंकि दो फ़ोन के बीच के लिंक को इसकी ज़रूरत है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyimpan perangkat ini karena tautan antara dua ponsel membutuhkannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserva questo dispositivo perché serve a un collegamento tra due telefoni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2台の端末の連携に必要なため、Pactはこの端末の記録を保持します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 휴대전화의 연동에 필요해서 Pact가 이 기기를 보관해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bewaart dit apparaat omdat een koppeling tussen twee telefoons het nodig heeft."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact zachowuje to urządzenie, ponieważ wymaga go powiązanie dwóch telefonów."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact mantém este dispositivo porque um vínculo entre dois celulares precisa dele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact хранит это устройство, потому что оно нужно для связи двух телефонов."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact เก็บอุปกรณ์นี้ไว้เพราะการเชื่อมโยงระหว่างโทรศัพท์สองเครื่องต้องใช้อุปกรณ์นี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki telefon arasındaki bir bağlantı için gerekli olduğundan Pact bu cihazı saklar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact зберігає цей пристрій, бо він потрібен для зв’язку двох телефонів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact giữ thiết bị này vì một liên kết giữa hai điện thoại cần đến nó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 保留这台设备，因为两部手机之间的关联需要它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 保留此裝置，因為兩支手機之間的連結需要它。"
+          }
+        }
+      }
+    },
+    "Pact keeps this device because it was blocked in an earlier version of the app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتفظ Pact بهذا الجهاز لأنه حُظر في إصدار سابق من التطبيق."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact behält dieses Gerät, weil es in einer früheren Version der App blockiert wurde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact keeps this device because it was blocked in an earlier version of the app."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserva este dispositivo porque se bloqueó en una versión anterior de la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserve cet appareil, car il a été bloqué dans une version antérieure de l’application."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact इस डिवाइस को रखता है क्योंकि इसे ऐप के पुराने वर्शन में ब्लॉक किया गया था।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyimpan perangkat ini karena perangkat ini diblokir di versi aplikasi sebelumnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserva questo dispositivo perché è stato bloccato in una versione precedente dell’app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前のバージョンのアプリでブロックされたため、Pactはこの端末の記録を保持します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 버전의 앱에서 차단되어 Pact가 이 기기를 보관해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bewaart dit apparaat omdat het in een eerdere versie van de app is geblokkeerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact zachowuje to urządzenie, ponieważ zablokowano je we wcześniejszej wersji aplikacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact mantém este dispositivo porque ele foi bloqueado em uma versão anterior do app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact хранит это устройство, потому что оно заблокировано в более ранней версии приложения."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact เก็บอุปกรณ์นี้ไว้เพราะอุปกรณ์ถูกบล็อกในแอปเวอร์ชันก่อนหน้า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamanın önceki bir sürümünde engellendiği için Pact bu cihazı saklar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact зберігає цей пристрій, бо його заблоковано в попередній версії застосунку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact giữ thiết bị này vì nó đã bị chặn trong một phiên bản trước của ứng dụng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 保留这台设备，因为它是在旧版应用中被屏蔽的。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 保留此裝置，因為它是在舊版應用程式中被封鎖的。"
+          }
+        }
+      }
+    },
+    "Pact keeps this device because it has a signed revocation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتفظ Pact بهذا الجهاز لأن لديه إلغاء ثقة موقّعًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact behält dieses Gerät, weil es einen signierten Widerruf hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact keeps this device because it has a signed revocation."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserva este dispositivo porque tiene una revocación firmada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserve cet appareil, car il a une révocation signée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact इस डिवाइस को रखता है क्योंकि इसका भरोसा हस्ताक्षर के साथ रद्द किया गया है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyimpan perangkat ini karena ada pencabutan bertanda tangan untuknya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserva questo dispositivo perché ha una revoca firmata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名付きの取り消しがあるため、Pactはこの端末の記録を保持します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명된 철회가 있어서 Pact가 이 기기를 보관해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bewaart dit apparaat omdat er een ondertekende intrekking voor is."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact zachowuje to urządzenie, ponieważ istnieje dla niego podpisane cofnięcie zaufania."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact mantém este dispositivo porque ele tem uma revogação assinada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact хранит это устройство, потому что для него есть подписанный отзыв."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact เก็บอุปกรณ์นี้ไว้เพราะมีการเพิกถอนที่ลงนามแล้วสำหรับอุปกรณ์นี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmzalı bir güven iptali olduğu için Pact bu cihazı saklar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact зберігає цей пристрій, бо для нього є підписане відкликання."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact giữ thiết bị này vì có một lệnh thu hồi đã ký đối với nó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 保留这台设备，因为它有已签名的撤销。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 保留此裝置，因為它有已簽署的撤銷資料。"
+          }
+        }
+      }
+    },
+    "This phone will reject requests and replies from the device below and close open requests with it. To use the device again, you must remove it from Blocked devices and pair again. The contact and other phones do not get a message. You cannot remove a device that is part of a link between two phones." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيرفض هذا الهاتف الطلبات والردود من الجهاز أدناه ويغلق الطلبات المفتوحة معه. لاستخدام الجهاز مرة أخرى، يجب إزالته من «الأجهزة المحظورة» ثم الإقران مرة أخرى. لا تصل أي رسالة إلى جهة الاتصال ولا إلى الهواتف الأخرى. لا يمكن إزالة جهاز يشكّل جزءًا من ارتباط بين هاتفين."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Telefon weist dann Anfragen und Antworten vom folgenden Gerät zurück und schließt offene Anfragen mit diesem Gerät. Um das Gerät wieder zu verwenden, müssen Sie es aus „Blockierte Geräte“ entfernen und neu koppeln. Der Kontakt und andere Telefone erhalten keine Nachricht. Ein Gerät, das zu einer Verknüpfung zweier Telefone gehört, können Sie nicht entfernen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This phone will reject requests and replies from the device below and close open requests with it. To use the device again, you must remove it from Blocked devices and pair again. The contact and other phones do not get a message. You cannot remove a device that is part of a link between two phones."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este teléfono rechazará las solicitudes y respuestas del dispositivo de abajo y cerrará las solicitudes abiertas con él. Para volver a usar el dispositivo, debes quitarlo de Dispositivos bloqueados y volver a emparejar. El contacto y los demás teléfonos no reciben ningún mensaje. No puedes quitar un dispositivo que forma parte de un enlace entre dos teléfonos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce téléphone rejettera les demandes et les réponses de l’appareil ci-dessous et fermera les demandes ouvertes avec lui. Pour réutiliser l’appareil, vous devez le supprimer des Appareils bloqués et refaire l’appairage. Le contact et les autres téléphones ne reçoivent aucun message. Vous ne pouvez pas supprimer un appareil qui fait partie d’un lien entre deux téléphones."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह फ़ोन नीचे वाले डिवाइस के अनुरोध और जवाब अस्वीकार करेगा और उसके साथ खुले अनुरोध बंद कर देगा। डिवाइस को फिर इस्तेमाल करने के लिए, उसे “ब्लॉक किए गए डिवाइस” से हटाना और फिर पेयर करना होगा। संपर्क और दूसरे फ़ोन को कोई संदेश नहीं मिलता। जो डिवाइस दो फ़ोन के बीच के लिंक का हिस्सा है, उसे हटाया नहीं जा सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponsel ini akan menolak permintaan dan balasan dari perangkat di bawah dan menutup permintaan terbuka dengannya. Untuk memakai perangkat itu lagi, Anda harus menghapusnya dari Perangkat yang diblokir dan memasangkannya lagi. Kontak dan ponsel lain tidak mendapat pesan. Anda tidak dapat menghapus perangkat yang menjadi bagian dari tautan antara dua ponsel."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo telefono rifiuterà le richieste e le risposte del dispositivo qui sotto e chiuderà le richieste aperte. Per usare di nuovo il dispositivo, devi rimuoverlo da Dispositivi bloccati e rifare l’abbinamento. Il contatto e gli altri telefoni non ricevono alcun messaggio. Non puoi rimuovere un dispositivo che fa parte di un collegamento tra due telefoni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末は、下の端末からのリクエストと回答を受け付けなくなり、その端末との未完了のリクエストを閉じます。相手の端末をもう一度使うには、「ブロックした端末」から削除して、もう一度ペアリングする必要があります。連絡先や他の端末にメッセージは届きません。2台の端末の連携に含まれる端末は削除できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대전화는 아래 기기의 요청과 응답을 거부하고 해당 기기와의 열린 요청을 닫아요. 기기를 다시 사용하려면 차단한 기기에서 삭제하고 다시 페어링해야 해요. 연락처와 다른 휴대전화에는 메시지가 가지 않아요. 두 휴대전화의 연동에 포함된 기기는 삭제할 수 없어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze telefoon weigert dan verzoeken en antwoorden van het apparaat hieronder en sluit openstaande verzoeken ermee. Wil je het apparaat weer gebruiken, dan moet je het uit Geblokkeerde apparaten verwijderen en opnieuw koppelen. Het contact en andere telefoons krijgen geen bericht. Je kunt een apparaat dat deel uitmaakt van een koppeling tussen twee telefoons niet verwijderen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten telefon będzie odrzucać prośby i odpowiedzi od poniższego urządzenia i zamknie otwarte prośby z nim związane. Aby znów używać urządzenia, trzeba usunąć je z listy „Zablokowane urządzenia” i sparować się ponownie. Kontakt i inne telefony nie dostaną wiadomości. Nie można usunąć urządzenia, które jest częścią powiązania dwóch telefonów."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este celular vai rejeitar solicitações e respostas do dispositivo abaixo e encerrar as solicitações abertas com ele. Para usar o dispositivo de novo, você precisa removê-lo de Dispositivos bloqueados e emparelhar de novo. O contato e outros celulares não recebem nenhuma mensagem. Não é possível remover um dispositivo que faz parte de um vínculo entre dois celulares."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот телефон будет отклонять запросы и ответы от указанного ниже устройства и закроет открытые запросы с ним. Чтобы снова использовать устройство, нужно удалить его из раздела «Заблокированные устройства» и выполнить сопряжение заново. Контакт и другие телефоны не получат сообщения. Устройство, которое участвует в связи двух телефонов, удалить нельзя."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โทรศัพท์เครื่องนี้จะปฏิเสธคำขอและคำตอบจากอุปกรณ์ด้านล่าง และปิดคำขอที่เปิดอยู่กับอุปกรณ์นั้น หากต้องการใช้อุปกรณ์นี้อีก คุณต้องนำออกจาก “อุปกรณ์ที่บล็อก” แล้วจับคู่อีกครั้ง ผู้ติดต่อและโทรศัพท์เครื่องอื่นจะไม่ได้รับข้อความ คุณนำอุปกรณ์ที่เป็นส่วนหนึ่งของการเชื่อมโยงระหว่างโทรศัพท์สองเครื่องออกไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu telefon aşağıdaki cihazdan gelen istek ve yanıtları kabul etmeyecek ve onunla olan açık istekleri kapatacak. Cihazı yeniden kullanmak için onu Engellenen cihazlar bölümünden kaldırıp yeniden eşleşmeniz gerekir. Kişiye ve diğer telefonlara mesaj gitmez. İki telefon arasındaki bir bağlantının parçası olan cihazı kaldıramazsınız."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей телефон відхилятиме запити та відповіді від наведеного нижче пристрою й закриє відкриті запити з ним. Щоб знову користуватися пристроєм, потрібно видалити його з розділу «Заблоковані пристрої» і створити пару ще раз. Контакт та інші телефони не отримають повідомлення. Неможливо видалити пристрій, який є частиною зв’язку двох телефонів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điện thoại này sẽ từ chối yêu cầu và phản hồi từ thiết bị dưới đây và đóng các yêu cầu đang mở với nó. Để dùng lại thiết bị, bạn phải xóa nó khỏi Thiết bị đã chặn và ghép đôi lại. Liên hệ đó và các điện thoại khác không nhận được thông báo. Bạn không thể xóa một thiết bị thuộc liên kết giữa hai điện thoại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此手机将不接受来自下面设备的请求和回复，并关闭与它的进行中请求。如需再次使用该设备，你必须将其从“已屏蔽的设备”中移除，然后重新配对。联系人和其他手机不会收到消息。如果设备属于两部手机之间的关联，则无法移除。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此手機將拒收下列裝置的請求和回覆，並關閉與它的未結束請求。如要再次使用該裝置，你必須將其從「已封鎖的裝置」中移除，然後重新配對。聯絡人和其他手機不會收到訊息。如果裝置屬於兩支手機之間的連結，則無法移除。"
           }
         }
       }

@@ -186,7 +186,7 @@
     <string name="book_cancel_body">Este dispositivo no aceptará la respuesta. El otro dispositivo todavía puede ver la solicitud.</string>
     <string name="book_selected">Seleccionado</string>
     <string name="book_revoke">Bloquear este dispositivo</string>
-    <string name="book_revoke_body">¿Bloquear %1$s (%2$s) y sus solicitudes pendientes en este teléfono? Otros teléfonos no recibirán este cambio.</string>
+    <string name="book_revoke_body">¿Bloquear %1$s (%2$s) y sus solicitudes pendientes en este teléfono? Para volver a usar el dispositivo, debes quitarlo de Dispositivos bloqueados y volver a emparejar. Otros teléfonos no recibirán este cambio. No puedes quitar un dispositivo que forma parte de un enlace entre dos teléfonos.</string>
     <string name="book_history">Historial de solicitudes</string>
     <string name="book_export">Preparar un código de revocación</string>
     <string name="book_export_body">Guarda el código firmado fuera de este teléfono. Si pierdes el teléfono, entrega el código a tus contactos. Cualquier persona que tenga este código puede revocar este dispositivo.</string>
@@ -197,6 +197,13 @@
     <string name="book_request_failed">Pact no pudo crear la solicitud. Comprueba el dispositivo seleccionado y sus solicitudes actuales.</string>
     <string name="book_failed">Pact no pudo confirmar el cambio. Abre los contactos guardados para revisar el estado actual.</string>
     <string name="book_revoked">Pact bloqueó el dispositivo en este teléfono.</string>
+    <string name="book_removed">Pact quitó el dispositivo de este teléfono.</string>
+    <string name="blocked_title">Dispositivos bloqueados</string>
+    <string name="blocked_remove">Quitar de este teléfono</string>
+    <string name="blocked_remove_body">¿Quitar %1$s (%2$s) con sus solicitudes, su historial y su nombre local de este teléfono? El contacto no recibe ningún mensaje. Para volver a usar el dispositivo, quita también este teléfono en el otro dispositivo y vuelve a emparejar. Si el otro dispositivo no puede quitar este teléfono, no podrás volver a emparejar. Los registros de Archivo cifrado se conservan.</string>
+    <string name="blocked_linked">Pact conserva este dispositivo porque un enlace entre dos teléfonos lo necesita.</string>
+    <string name="blocked_retired">Pact conserva este dispositivo porque se bloqueó en una versión anterior de la app.</string>
+    <string name="blocked_signed">Pact conserva este dispositivo porque tiene una revocación firmada.</string>
     <string name="book_invalid">Pact no pudo confirmar la revocación. Comprueba el código y la lista de contactos.</string>
     <string name="book_cancelled">La solicitud se canceló en este teléfono.</string>
     <string name="history_cleared">Pact eliminó las entradas completadas.</string>
@@ -279,7 +286,7 @@
     <string name="send_recipient">Dispositivo destinatario</string>
     <string name="review_time_up">El tiempo para responder pasó. No se tomó ninguna decisión.</string>
     <string name="book_verified_revocation">Revocación firmada verificada</string>
-    <string name="book_revoke_effect">¿Bloquear este dispositivo y sus solicitudes pendientes en este teléfono? Otros teléfonos no recibirán este cambio.</string>
+    <string name="book_revoke_effect">¿Bloquear este dispositivo y sus solicitudes pendientes en este teléfono? Otros teléfonos no recibirán este cambio. No se puede deshacer.</string>
     <string name="book_lock">Bloquear el acceso a los contactos</string>
     <string name="book_lock_title">¿Bloquear el acceso a los contactos y las solicitudes?</string>
     <string name="book_choose">Seleccionar dispositivo</string>

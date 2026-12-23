@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.SavedContact
+import dev.po4yka.pact.core.ffi.SavedDevice
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -91,6 +92,13 @@ internal class InboxDirectory(
         it.revoke(contact)
         contents.reload(it)
         mutableState.update { state -> state.copy(message = InboxMessage.Revoked) }
+    }
+
+    fun remove(device: SavedDevice) = withBook {
+        it.remove(device)
+        contents.reload(it)
+        refreshHistory()
+        mutableState.update { state -> state.copy(message = InboxMessage.Removed) }
     }
 
     /**

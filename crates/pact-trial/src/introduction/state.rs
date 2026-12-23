@@ -191,6 +191,11 @@ impl Introductions {
             self.pending = None;
         }
     }
+    /// Drops the origin of a removed contact. Used nonces stay retired.
+    pub(crate) fn forget(&mut self, id: &Id) {
+        self.invalidate(id);
+        self.provenance.remove(id);
+    }
     pub(crate) fn is_empty(&self) -> bool {
         self.pending.is_none()
             && self.provenance.is_empty()

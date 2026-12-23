@@ -29,6 +29,30 @@ public class SavedContact(
     internal fun id(): ByteArray = relationship.copyOf()
 }
 
+/** Whether the user can remove the record of a device. Rust checks it again. */
+public enum class DeviceRemoval {
+    Allowed,
+    /** The device signed its own revocation. */
+    Revoked,
+    /** A link between two phones uses the record. */
+    Linked,
+    /** The block comes from an earlier version and can be a signed revocation. */
+    Retired,
+}
+
+/** The record of a device on this phone. A blocked device is not a contact. */
+public class SavedDevice(
+    id: ByteArray,
+    public val name: String,
+    public val deviceId: String,
+    public val blocked: Boolean,
+    public val removal: DeviceRemoval,
+) {
+    private val relationship = id.copyOf()
+
+    internal fun id(): ByteArray = relationship.copyOf()
+}
+
 /** The signed event and the exact saved device shown before confirmation. */
 public class RevocationPreview(event: ByteArray, private val contact: SavedContact) {
     private val signed = event.copyOf()
@@ -105,6 +129,12 @@ public interface SavedDevices {
     public suspend fun beginPairing()
 
     public suspend fun revoke(contact: SavedContact)
+
+    /** Every saved device, including blocked devices. */
+    public suspend fun savedDevices(): ImmutableList<SavedDevice>
+
+    /** Deletes the record with its requests and history. Only a new pairing can add it again. */
+    public suspend fun remove(device: SavedDevice)
 
     public suspend fun selfRevocation(): ByteArray
 

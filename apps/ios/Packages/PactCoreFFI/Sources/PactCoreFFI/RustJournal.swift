@@ -301,6 +301,7 @@
                     (selected, pausedRelationship) = try Self.select(id, exchange: exchange)
                 case .cancel: try exchange.cancelPending()
                 case .revoke(let id): try exchange.revoke(relationshipId: id)
+                case .remove(let id): try exchange.removeDevice(relationshipId: id)
                 case .clearHistory: try exchange.clearHistory()
                 case .createRevocation:
                     guard let signer else { throw TrialError.Unavailable }
@@ -323,6 +324,7 @@
                     pausedRelationship: pausedRelationship,
                     remoteStage: try exchange.remoteStage(),
                     recoveryTasks: tasks,
+                    devices: try exchange.savedDevices().map(SavedDevice.init),
                     revocation: event,
                     revocationPreview: preview
                 )
@@ -345,6 +347,25 @@
                 relationshipId: relationship,
                 deviceName: name,
                 deviceId: fingerprint
+            )
+        }
+    }
+
+    extension SavedDevice {
+        init(_ value: TrialSavedDevice) {
+            let removal: Removal =
+                switch value.removal {
+                case .allowed: .allowed
+                case .revoked: .revoked
+                case .linked: .linked
+                case .retired: .retired
+                }
+            self.init(
+                id: value.relationshipId,
+                name: value.deviceName,
+                fingerprint: value.deviceId,
+                blocked: value.blocked,
+                removal: removal
             )
         }
     }

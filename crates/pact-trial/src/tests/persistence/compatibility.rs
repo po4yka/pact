@@ -168,7 +168,7 @@ fn historical_journal_layouts_keep_history_and_replay_state_across_extensions() 
 }
 
 /// Puts back the version that the journal had with production labels.
-fn age(phone: &Phone) -> Vec<u8> {
+pub(super) fn age(phone: &Phone) -> Vec<u8> {
     let mut bytes = phone.store.load().unwrap();
     bytes[1] = bytes[1].checked_sub(8).unwrap();
     phone.store.bytes.lock().unwrap().clone_from(&bytes);

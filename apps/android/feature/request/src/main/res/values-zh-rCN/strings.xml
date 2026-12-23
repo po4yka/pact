@@ -177,7 +177,7 @@
     <string name="book_cancel_body">这台设备将不接受该答复。另一台设备仍能看到请求。</string>
     <string name="book_selected">已选择</string>
     <string name="book_revoke">屏蔽这台设备</string>
-    <string name="book_revoke_body">要在这部手机上屏蔽%1$s（%2$s）及其待处理请求吗？其他手机不会收到此更改。</string>
+    <string name="book_revoke_body">要在这部手机上屏蔽%1$s（%2$s）及其待处理请求吗？如需再次使用该设备，你必须将其从“已屏蔽的设备”中移除，然后重新配对。其他手机不会收到此更改。如果设备属于两部手机之间的关联，则无法移除。</string>
     <string name="book_history">请求历史记录</string>
     <string name="book_export">准备撤销代码</string>
     <string name="book_export_body">将已签名代码保存在这部手机之外。如果手机丢失，把代码交给联系人。任何持有此代码的人都可以撤销这台设备。</string>
@@ -188,6 +188,13 @@
     <string name="book_request_failed">Pact 无法创建请求。检查所选设备及其当前请求。</string>
     <string name="book_failed">Pact 无法确认该更改。打开已保存的联系人以检查当前状态。</string>
     <string name="book_revoked">Pact 已在这部手机上屏蔽该设备。</string>
+    <string name="book_removed">已从此手机移除设备。</string>
+    <string name="blocked_title">已屏蔽的设备</string>
+    <string name="blocked_remove">从此手机移除</string>
+    <string name="blocked_remove_body">要从此手机移除%1$s（%2$s）及其请求、历史记录和本地名称吗？联系人不会收到消息。如需再次使用该设备，请在对方设备上也移除此手机，然后重新配对。如果对方设备无法移除此手机，则无法重新配对。“加密归档”中的记录会保留。</string>
+    <string name="blocked_linked">Pact 保留这台设备，因为两部手机之间的关联需要它。</string>
+    <string name="blocked_retired">Pact 保留这台设备，因为它是在旧版应用中被屏蔽的。</string>
+    <string name="blocked_signed">Pact 保留这台设备，因为它有已签名的撤销。</string>
     <string name="book_invalid">Pact 无法确认撤销。检查代码和联系人列表。</string>
     <string name="book_cancelled">请求已在这部手机上取消。</string>
     <string name="history_cleared">Pact 已删除已完成的条目。</string>
@@ -270,7 +277,7 @@
     <string name="send_recipient">接收设备</string>
     <string name="review_time_up">答复时间已过。未做出任何决定。</string>
     <string name="book_verified_revocation">已签名的撤销已验证</string>
-    <string name="book_revoke_effect">要在这部手机上屏蔽此设备及其待处理请求吗？其他手机不会收到此更改。</string>
+    <string name="book_revoke_effect">要在这部手机上屏蔽此设备及其待处理请求吗？其他手机不会收到此更改。此操作不可逆。</string>
     <string name="book_lock">锁定联系人</string>
     <string name="book_lock_title">要锁定联系人和请求吗？</string>
     <string name="book_choose">选择设备</string>

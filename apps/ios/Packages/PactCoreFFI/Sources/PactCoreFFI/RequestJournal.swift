@@ -78,7 +78,7 @@ public struct RevocationPreview: Sendable, Equatable {
 
 /// Local journal operations that have no arbitrary signing API.
 public enum JournalAction: Sendable {
-    case list, pair, select(Data), cancel, revoke(Data), clearHistory
+    case list, pair, select(Data), cancel, revoke(Data), remove(Data), clearHistory
     case setAlias(Data, String?)
     case createRevocation, previewRevocation(Data), applyRevocation(RevocationPreview)
 }
@@ -100,6 +100,8 @@ public struct JournalSnapshot: Sendable {
         public var remoteStage: String = ""
         /// Only hints to open a fresh review, never permission to send.
         public let recoveryTasks: [RecoveryTask]
+        /// Every saved device, including blocked devices that are not contacts.
+        public var devices: [SavedDevice] = []
     #endif
     /// The signed event for the user to save separately.
     public let revocation: Data?
@@ -108,6 +110,25 @@ public struct JournalSnapshot: Sendable {
 }
 
 #if DEBUG
+    /// The record of a device on this phone. A blocked device has no permissions.
+    public struct SavedDevice: Sendable, Equatable, Identifiable {
+        /// The result of the check in the core.
+        public enum Removal: Sendable {
+            case allowed, revoked, linked, retired
+        }
+
+        /// The opaque relationship of the saved pairing.
+        public let id: Data
+        /// Name from the verified card.
+        public let name: String
+        /// Full device fingerprint from the same card.
+        public let fingerprint: String
+        /// The user blocked the device, or it has a signed revocation.
+        public let blocked: Bool
+        /// Whether the user can remove the record. The core checks it again.
+        public let removal: Removal
+    }
+
     /// An unfinished exchange that the core can resume while the journal is open.
     public struct RecoveryTask: Sendable, Equatable {
         /// The next step available for inspection.

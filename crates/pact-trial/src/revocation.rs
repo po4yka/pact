@@ -73,7 +73,8 @@ impl Journal {
 
 #[uniffi::export]
 impl TrialExchange {
-    /// Stops local trust in the selected device. It cannot be paired again with the same keys.
+    /// Stops local trust in the selected device. A pairing with the same keys fails
+    /// until the user removes the blocked record.
     ///
     /// # Errors
     ///

@@ -90,6 +90,7 @@ internal fun LazyListScope.savedActions(
     if (directory && book.devices.isEmpty())
         item { PhoneLossGuide(true, Modifier.padding(horizontal = 16.dp)) }
     savedDevices(model, book, if (directory) filter else null, actions.openRequests)
+    if (directory) blockedDevices(model, book)
     if (!directory) item { HistoryAction(model, state.historyCount) }
     item { JournalActions(model, book) }
 }

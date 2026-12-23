@@ -4,6 +4,8 @@ package dev.po4yka.pact.core.ffi
 
 import dev.po4yka.pact.core.ffi.generated.trial.TrialDeviceLink
 import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRemoval
+import dev.po4yka.pact.core.ffi.generated.trial.TrialSavedDevice
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
@@ -20,6 +22,20 @@ internal fun TrialExchange.savedContacts(): ImmutableList<SavedContact> {
         }
         .toImmutableList()
 }
+
+internal fun TrialSavedDevice.toModel(): SavedDevice =
+    SavedDevice(
+        relationshipId,
+        deviceName,
+        deviceId,
+        blocked,
+        when (removal) {
+            TrialRemoval.ALLOWED -> DeviceRemoval.Allowed
+            TrialRemoval.REVOKED -> DeviceRemoval.Revoked
+            TrialRemoval.LINKED -> DeviceRemoval.Linked
+            TrialRemoval.RETIRED -> DeviceRemoval.Retired
+        },
+    )
 
 internal fun TrialExchange.resumeContact(contact: SavedContact): ResumedContact? {
     val id = contact.id()

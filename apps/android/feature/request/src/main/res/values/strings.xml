@@ -185,7 +185,7 @@
     <string name="book_cancel_body">This device will reject the answer. The other device can still see the request.</string>
     <string name="book_selected">Selected</string>
     <string name="book_revoke">Block this device</string>
-    <string name="book_revoke_body">Block %1$s (%2$s) and its pending requests on this phone? Other phones will not receive this change.</string>
+    <string name="book_revoke_body">Block %1$s (%2$s) and its pending requests on this phone? To use the device again, you must remove it from Blocked devices and pair again. Other phones will not receive this change. You cannot remove a device that is part of a link between two phones.</string>
     <string name="book_history">Request history</string>
     <string name="book_export">Prepare a revocation code</string>
     <string name="book_export_body">Save the signed code away from this phone. If you lose the phone, give the code to your contacts. Anyone with this code can revoke this device.</string>
@@ -196,6 +196,13 @@
     <string name="book_request_failed">Pact could not create the request. Check the selected device and its current requests.</string>
     <string name="book_failed">Pact could not confirm the change. Open saved contacts to check the current state.</string>
     <string name="book_revoked">Pact blocked the device on this phone.</string>
+    <string name="book_removed">Pact removed the device from this phone.</string>
+    <string name="blocked_title">Blocked devices</string>
+    <string name="blocked_remove">Remove from this phone</string>
+    <string name="blocked_remove_body">Remove %1$s (%2$s) with its requests, history and local name from this phone? The contact gets no message. To use the device again, remove this phone on the other device too, then pair again. If the other device cannot remove this phone, you cannot pair again. Records in Encrypted archive stay.</string>
+    <string name="blocked_linked">Pact keeps this device because a link between two phones needs it.</string>
+    <string name="blocked_retired">Pact keeps this device because it was blocked in an earlier version of the app.</string>
+    <string name="blocked_signed">Pact keeps this device because it has a signed revocation.</string>
     <string name="book_invalid">Pact could not confirm the revocation. Check the code and the contact list.</string>
     <string name="book_cancelled">Request canceled on this phone.</string>
     <string name="history_cleared">Pact deleted the completed entries.</string>
@@ -278,7 +285,7 @@
     <string name="send_recipient">Recipient device</string>
     <string name="review_time_up">The time to answer has passed. No decision was made.</string>
     <string name="book_verified_revocation">Signed revocation verified</string>
-    <string name="book_revoke_effect">Block this device and its pending requests on this phone? Other phones will not receive this change.</string>
+    <string name="book_revoke_effect">Block this device and its pending requests on this phone? Other phones will not receive this change. You cannot undo this.</string>
     <string name="book_lock">Lock contacts</string>
     <string name="book_lock_title">Lock contacts and requests?</string>
     <string name="book_choose">Select device</string>
