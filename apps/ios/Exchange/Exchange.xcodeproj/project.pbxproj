@@ -125,6 +125,7 @@
 				en,
 				it,
 				ru,
+				"es-419",
 				"pt-BR",
 				Base,
 			);

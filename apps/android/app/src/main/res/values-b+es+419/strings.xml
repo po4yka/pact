@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Autorizar el acceso a la bóveda</string>
+    <string name="vault_prompt_subtitle">Usa tu biometría o la credencial del dispositivo para esta operación con claves.</string>
+    <string name="tab_vault">Bóveda</string>
+    <string name="shortcut_open">Abrir Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Bloquear la bóveda</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Bloquear la bóveda</string>
+    <string name="preview_payment">Ver la vista previa de una solicitud de pago</string>
+    <string name="contacts_prompt_title">Abrir contactos guardados</string>
+    <string name="tab_examples">Ejemplos</string>
+    <string name="tab_codes">Códigos</string>
+    <string name="tab_settings">Configuración</string>
+    <string name="practice_contacts">Abrir contactos</string>
+    <string name="practice_requests">Abrir las solicitudes</string>
+    <string name="settings_practice">Práctica</string>
+    <string name="settings_help">Ayuda</string>
+    <string name="practice_finish">Terminar la práctica</string>
+    <string name="practice_codes">Comparar códigos de ejemplo</string>
+    <string name="practice_replies">Leer una respuesta de ejemplo</string>
+    <string name="system_settings">Configuración del sistema para Pact</string>
+    <string name="about_pact">Acerca de Pact</string>
+    <string name="mode_trial">Modo de prueba. Abre Contactos para emparejar o reanudar un intercambio de prueba.</string>
+    <string name="mode_local">Modo local. Prueba una respuesta de ejemplo. Puedes ver borradores, pero no enviarlos.</string>
+    <string name="import_lock">Configura un bloqueo de pantalla y abre de nuevo el elemento compartido.</string>
+    <string name="import_unavailable">Pact no pudo abrir este elemento. Detén la grabación de pantalla si está activa y abre el elemento de nuevo.</string>
+    <string name="import_retry">Abrir de nuevo</string>
+    <string name="import_close">Cerrar</string>
+</resources>
