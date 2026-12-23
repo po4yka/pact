@@ -88,6 +88,12 @@
             "value" : "Сверьте пары. Сопряжение не выполняется."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jämför varje par. Inga enheter parkopplas."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -211,6 +217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отметки лишь помогают не потерять строку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markeringarna hjälper dig bara att hålla reda på var du är."
           }
         },
         "th" : {
@@ -338,6 +350,12 @@
             "value" : "Открыть контакты"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna kontakter"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -461,6 +479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открыть запросы"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna förfrågningar"
           }
         },
         "th" : {
@@ -588,6 +612,12 @@
             "value" : "Повторить"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Försök igen"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -711,6 +741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Это устройство не поддерживает сканирование кодов."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den här enheten kan inte skanna koder."
           }
         },
         "th" : {
@@ -838,6 +874,12 @@
             "value" : "Сканер кодов недоступен"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodskannern är inte tillgänglig"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -961,6 +1003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Настройте блокировку экрана и снова откройте полученный файл или текст."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ställ in ett skärmlås och öppna sedan det delade objektet igen."
           }
         },
         "th" : {
@@ -1088,6 +1136,12 @@
             "value" : "Не удалось открыть файл или текст. Остановите запись экрана, если она идёт, и повторите попытку."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunde inte öppna objektet. Stoppa skärminspelningen om den är igång och öppna sedan objektet igen."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1211,6 +1265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Откройте повторно"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna igen"
           }
         },
         "th" : {
@@ -1338,6 +1398,12 @@
             "value" : "Закрыть"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stäng"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1461,6 +1527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Эта настройка действует до перезапуска Pact."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inställningen gäller tills du startar om Pact."
           }
         },
         "th" : {
@@ -1588,6 +1660,12 @@
             "value" : "Настройки"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inställningar"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1711,6 +1789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Завершить тренировку"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avsluta övningen"
           }
         },
         "th" : {
@@ -1838,6 +1922,12 @@
             "value" : "Сравнить учебные коды"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jämför exempelkoder"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1961,6 +2051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разобрать пример ответа"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läs ett exempelsvar"
           }
         },
         "th" : {
@@ -2088,6 +2184,12 @@
             "value" : "Тактильные сигналы"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrationsåterkoppling"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2211,6 +2313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Системные настройки Pact"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systeminställningar för Pact"
           }
         },
         "th" : {
@@ -2338,6 +2446,12 @@
             "value" : "О Pact"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om Pact"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2461,6 +2575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пробный режим. Откройте «Контакты», чтобы выполнить сопряжение или продолжить тестовый обмен."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testläge. Öppna Kontakter för att parkoppla eller återuppta ett testutbyte."
           }
         },
         "th" : {
@@ -2588,6 +2708,12 @@
             "value" : "Локальный режим. Разберите пример ответа. Черновики можно просматривать, обмен отключён."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokalt läge. Prova ett exempelsvar. Du kan förhandsvisa utkast, men du kan inte skicka dem."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2711,6 +2837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Готово"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klar"
           }
         },
         "th" : {
@@ -2838,6 +2970,12 @@
             "value" : "Подготовить запрос"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förbered förfrågan"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2961,6 +3099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открывает запросы в Pact для выбора контакта."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna Förfrågningar i Pact för att välja en kontakt."
           }
         },
         "th" : {
@@ -3088,6 +3232,12 @@
             "value" : "Поздний ответ не подтверждает запрос. При необходимости начните новую проверку."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett sent svar kan inte bekräfta förfrågan. Starta en ny kontroll vid behov."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3211,6 +3361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Одна подпись не соответствует ожидаемому ключу."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En signatur stämmer inte med den förväntade nyckeln."
           }
         },
         "th" : {
@@ -3338,6 +3494,12 @@
             "value" : "О Pact"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3461,6 +3623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Все строки совпадают"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alla rader stämmer överens"
           }
         },
         "th" : {
@@ -3588,6 +3756,12 @@
             "value" : "Все строки совпадают. При настоящей сверке также убедитесь, что перед вами нужный человек."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alla rader stämmer överens. En riktig kontroll kräver också att du bekräftar vem som är med dig."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3711,6 +3885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Посмотрите пояснение"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läs förklaringen"
           }
         },
         "th" : {
@@ -3838,6 +4018,12 @@
             "value" : "Прежде чем повторять действие, проверьте сохранённое состояние. Прерывание не доказывает, что отправка не удалась."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollera det sparade tillståndet innan du försöker igen. Ett avbrott bevisar inte att sändningen misslyckades."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3961,6 +4147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сверьте пары. Отметки лишь помогают не потерять строку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jämför varje par. Markeringarna hjälper dig bara att hålla reda på var du är."
           }
         },
         "th" : {
@@ -4088,6 +4280,12 @@
             "value" : "Сверьте два кода"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jämför två koder"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4211,6 +4409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Контакты"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakter"
           }
         },
         "th" : {
@@ -4338,6 +4542,12 @@
             "value" : "Верно"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rätt"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4461,6 +4671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Правильный ответ: %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rätt svar: %@"
           }
         },
         "th" : {
@@ -4588,6 +4804,12 @@
             "value" : "Срок истёк"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svarstiden gick ut"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4711,6 +4933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пример %1$lld из %2$lld"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exempel %lld av %lld"
           }
         },
         "th" : {
@@ -4838,6 +5066,12 @@
             "value" : "Заблокировать хранилище"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås valvet"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4961,6 +5195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Блокирует хранилище Pact."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Låser Pacts valv."
           }
         },
         "th" : {
@@ -5088,6 +5328,12 @@
             "value" : "Новые коды"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nya koder"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5211,6 +5457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Следующий пример"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nästa exempel"
           }
         },
         "th" : {
@@ -5338,6 +5590,12 @@
             "value" : "Открыть Pact"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna Pact"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5461,6 +5719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открывает Pact."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppnar Pact."
           }
         },
         "th" : {
@@ -5588,6 +5852,12 @@
             "value" : "Результат неизвестен"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okänt utfall"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5711,6 +5981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тренировка"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Övning"
           }
         },
         "th" : {
@@ -5838,6 +6114,12 @@
             "value" : "Это тренировка. Запросы не отправляются."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endast övning. Övningen skickar inga förfrågningar."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5961,6 +6243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разберите ответ"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läs ett svar"
           }
         },
         "th" : {
@@ -6088,6 +6376,12 @@
             "value" : "Не удалось проверить ответ"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svaret kunde inte verifieras"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6211,6 +6505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Запрос подтверждён"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förfrågan godkänd"
           }
         },
         "th" : {
@@ -6338,6 +6638,12 @@
             "value" : "Запрос отклонён"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förfrågan avböjd"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6461,6 +6767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Запросы"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förfrågningar"
           }
         },
         "th" : {
@@ -6588,6 +6900,12 @@
             "value" : "Строка %1$lld"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %lld"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6711,6 +7029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пройти ещё раз"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Börja om"
           }
         },
         "th" : {
@@ -6838,6 +7162,12 @@
             "value" : "Приложение закрылось до проверки результата отправки ответа."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appen stängdes innan den kunde verifiera om svaret skickades."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6961,6 +7291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В строке %1$lld есть отличие. Остановите сверку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koderna skiljer sig åt på rad %lld. Avbryt jämförelsen."
           }
         },
         "th" : {
@@ -7088,6 +7424,12 @@
             "value" : "Ответ поступил после истечения срока."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svarstiden gick ut innan svaret kom."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7211,6 +7553,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Устройство подтвердило этот запрос. Это не доказывает, что платёж состоялся."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheten godkände förfrågan. Det bevisar inte att en betalning har skett."
           }
         },
         "th" : {
@@ -7338,6 +7686,12 @@
             "value" : "Устройство подписало отказ. Обе подписи верны."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheten signerade ett nej. Båda signaturerna är giltiga."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7461,6 +7815,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Устройство подписало согласие. Обе подписи верны, ответ пришёл вовремя."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheten signerade ett godkännande. Båda signaturerna är giltiga och svaret kom inom svarstiden."
           }
         },
         "th" : {
@@ -7588,6 +7948,12 @@
             "value" : "Подписи показывают, ключами какого устройства подписан ответ. Устройство отклонило запрос."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaturerna visar vilka enhetsnycklar som signerade svaret. Enheten avböjde förfrågan."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7711,6 +8077,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище заблокировано."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valvet är låst."
           }
         },
         "th" : {
@@ -7838,6 +8210,12 @@
             "value" : "Разблокируйте защищённые данные Pact на этом устройстве."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås upp skyddade Pact-data på den här enheten."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7961,6 +8339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valv"
           }
         },
         "th" : {
@@ -8088,6 +8472,12 @@
             "value" : "Какой вывод можно сделать?"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vilken slutsats kan du dra?"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8211,6 +8601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "При встрече на каждом телефоне свой столбец. Сверяйте строки с одинаковым номером. Если хоть один знак отличается, остановитесь."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När ni träffas visar varje telefon en kolumn. Jämför raderna med samma nummer. Avbryt om något tecken skiljer sig."
           }
         },
         "th" : {
@@ -8338,6 +8734,12 @@
             "value" : "На этот ответ нельзя полагаться. Сверьте ключи при личной встрече."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan inte lita på svaret. Kontrollera nycklarna tillsammans på plats."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8461,6 +8863,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ваш ответ: %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditt svar: %@"
           }
         },
         "th" : {
@@ -8588,6 +8996,12 @@
             "value" : "Новый запрос в Pact"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny Pact-förfrågan"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8711,6 +9125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Диагностика"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostik"
           }
         },
         "th" : {
@@ -8838,6 +9258,12 @@
             "value" : "Отмечено строк: %lld из %lld"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markerade rader: %lld av %lld"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8961,6 +9387,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коды различаются"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koderna är olika"
           }
         },
         "th" : {
@@ -9088,6 +9520,12 @@
             "value" : "В какой строке отличие?"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vilken rad skiljer sig?"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9211,6 +9649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Примеры"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exempel"
           }
         },
         "th" : {
@@ -9338,6 +9782,12 @@
             "value" : "Коды"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koder"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9461,6 +9911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пример ответа"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exempelsvar"
           }
         },
         "th" : {
@@ -9588,6 +10044,12 @@
             "value" : "Тренировка. Сопряжение не выполняется."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endast övning. Inga enheter parkopplas."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9711,6 +10173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Учебные коды"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exempelkoder"
           }
         },
         "th" : {

@@ -258,5 +258,16 @@
     "(?:بمستوى|بدرجة|من\\s+الدرجة|بمعايير)\\s+(?:ال)?عسكري",
     "(?:التحويل|النقل)\\s+آمن",
     "لا\\s+يمكن\\s+(?:اختراق|كسر|تزوير|قرصنة)"
+  ],
+  "sv": [
+    "\\bo(?:knäckbar|brytbar)",
+    "\\bohackbar",
+    "\\bkvant(?:dator)?[-\\s]?(?:säker|resistent|tålig)",
+    "\\b(?:bedrägeri|intrång|(?:en\\s+)?attack|förfalskning)(?:er|ar)?\\s+är\\s+omöjli(?:g|gt|ga)\\b",
+    "\\b(?:100\\s*%|helt|fullständigt|totalt|fullkomligt|absolut|perfekt)\\s+(?:säk(?:er|ert|ra)|trygg[ta]?)\\b",
+    "\\bgaranterat\\s+(?:säk(?:er|ert|ra)|trygg[ta]?)\\b",
+    "\\bmilitär(?:[-\\s]?(?:klass|nivå|grad|standard))",
+    "\\böverföringen\\s+är\\s+(?:säker|trygg)\\b",
+    "\\b(?:kan\\s+(?:inte|aldrig)|går\\s+(?:inte|aldrig)\\s+att)\\s+(?:hacka|knäcka|bryta|förfalska)s?\\b"
   ]
 }

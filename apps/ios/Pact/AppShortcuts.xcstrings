@@ -88,6 +88,12 @@
             "value" : "Подготовь запрос в ${applicationName}"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förbered en förfrågan i ${applicationName}"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -211,6 +217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Заблокируй ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås ${applicationName}"
           }
         },
         "th" : {
@@ -338,6 +350,12 @@
             "value" : "Заблокируй хранилище в ${applicationName}"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås valvet i ${applicationName}"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -461,6 +479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открой ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna ${applicationName}"
           }
         },
         "th" : {

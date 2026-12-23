@@ -89,6 +89,12 @@
             "value" : "Предложено изменение"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändring föreslagen"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -212,6 +218,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Считано частей кода: %1$lld из %2$lld"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lästa koddelar: %lld av %lld"
           }
         },
         "th" : {
@@ -340,6 +352,12 @@
             "value" : "Данные ключей могли устареть"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyckeldata kan vara inaktuella"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -464,6 +482,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новые ключи ждут проверки"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nya nycklar väntar på verifiering"
           }
         },
         "th" : {
@@ -592,6 +616,12 @@
             "value" : "Не проверено"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inte verifierad"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -715,6 +745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact скрывает содержимое во время записи, дублирования или трансляции экрана."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact döljer sitt innehåll medan skärmen spelas in, speglas eller delas."
           }
         },
         "th" : {
@@ -843,6 +879,12 @@
             "value" : "Приостановлено на этом устройстве"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausad på den här enheten"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -966,6 +1008,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Считывание кода"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läser koden"
           }
         },
         "th" : {
@@ -1094,6 +1142,12 @@
             "value" : "Доверие отозвано"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Återkallad"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1218,6 +1272,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сверено при личной встрече"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifierad vid personligt möte"
           }
         },
         "th" : {

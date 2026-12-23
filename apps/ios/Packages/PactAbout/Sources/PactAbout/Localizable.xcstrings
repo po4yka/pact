@@ -88,6 +88,12 @@
             "value" : "%@, профиль не используется, %@"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, används inte här, %@"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -211,6 +217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, профиль используется, %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, används här, %@"
           }
         },
         "th" : {
@@ -338,6 +350,12 @@
             "value" : "Доказательство недействительно. Pact отклонил операцию."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett bevis är ogiltigt. Pact avvisade åtgärden."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -461,6 +479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "О Pact"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om Pact"
           }
         },
         "th" : {
@@ -588,6 +612,12 @@
             "value" : "Вернуть половинки"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För tillbaka halvorna"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -711,6 +741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Кандидат"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandidat"
           }
         },
         "th" : {
@@ -838,6 +874,12 @@
             "value" : "Криптографические профили"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptografiska profiler"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -961,6 +1003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цифровые подписи"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitala signaturer"
           }
         },
         "th" : {
@@ -1088,6 +1136,12 @@
             "value" : "Шифрование капсул"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptering av kapslar"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1211,6 +1265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Половинки раздвинуты"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halvorna isär"
           }
         },
         "th" : {
@@ -1338,6 +1398,12 @@
             "value" : "Половинки совмещены"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halvorna ihopsatta"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1461,6 +1527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используемый кандидат"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Implementerad kandidat"
           }
         },
         "th" : {
@@ -1588,6 +1660,12 @@
             "value" : "Загрузка"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läser in"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1711,6 +1789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Раздвинуть половинки"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För isär halvorna"
           }
         },
         "th" : {
@@ -1838,6 +1922,12 @@
             "value" : "Раздвигает половинки и возвращает их на место."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För isär halvorna och för ihop dem igen."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1961,6 +2051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В этой версии не используется"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Används inte i den här versionen"
           }
         },
         "th" : {
@@ -2088,6 +2184,12 @@
             "value" : "Pact не может показать данные"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan inte visa de här uppgifterna"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2211,6 +2313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact не удалось подтвердить результат. Снова откройте данные и проверьте их состояние."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunde inte bekräfta resultatet. Öppna uppgifterna igen för att se det aktuella tillståndet."
           }
         },
         "th" : {
@@ -2338,6 +2446,12 @@
             "value" : "Pact не удалось прочитать или записать данные."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunde inte läsa eller skriva sina data."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2461,6 +2575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Внутренняя ошибка Pact. Операция не дала результата."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett internt fel uppstod i Pact. Åtgärden har inget resultat."
           }
         },
         "th" : {
@@ -2588,6 +2708,12 @@
             "value" : "Pact заблокирован."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact är låst."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2711,6 +2837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact шифрует данные хранилища на устройстве с помощью этого профиля-кандидата. Его формат проходит проверку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact använder kandidaten för att kryptera lokala valvdata. Formatet granskas."
           }
         },
         "th" : {
@@ -2838,6 +2970,12 @@
             "value" : "Профиль"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2961,6 +3099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выберите профиль"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj en profil"
           }
         },
         "th" : {
@@ -3088,6 +3232,12 @@
             "value" : "Открывает профиль"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visar profilen"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3211,6 +3361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разделённая печать Pact"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudelat Pact-sigill"
           }
         },
         "th" : {
@@ -3338,6 +3494,12 @@
             "value" : "Статус"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3461,6 +3623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коснитесь печати или потяните её в сторону."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på sigillet eller dra det i sidled."
           }
         },
         "th" : {
@@ -3588,6 +3756,12 @@
             "value" : "Коснитесь печати, чтобы вернуть половинки."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck för att föra tillbaka halvorna."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3711,6 +3885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коснитесь печати, чтобы раздвинуть половинки."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck för att föra isär halvorna."
           }
         },
         "th" : {
@@ -3838,6 +4018,12 @@
             "value" : "Технические сведения"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekniska uppgifter"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3961,6 +4147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "По срезу и печати можно сверить две части договора. В Pact вы с контактом сверяете коды."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snittet och sigillet visar hur de två halvorna av en överenskommelse passar ihop. I Pact jämför du och din kontakt koder."
           }
         },
         "th" : {
@@ -4088,6 +4280,12 @@
             "value" : "Неверный формат данных. Pact их отклонил."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppgifterna har fel format. Pact avvisade dem."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4211,6 +4409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Данные устарели. Pact отклонил операцию."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppgifterna är inte aktuella. Pact avvisade åtgärden."
           }
         },
         "th" : {
@@ -4338,6 +4542,12 @@
             "value" : "Операция отменена."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åtgärden avbröts."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4461,6 +4671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Форматы этих профилей проходят проверку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilformaten granskas."
           }
         },
         "th" : {
@@ -4588,6 +4804,12 @@
             "value" : "Устройство или эта версия Pact не поддерживает нужную функцию."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den här enheten eller versionen av Pact saknar den funktion som behövs."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4711,6 +4933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Профиль проходит проверку. Эта версия Pact его не использует."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilen granskas. Den här versionen av Pact använder den inte."
           }
         },
         "th" : {
@@ -4838,6 +5066,12 @@
             "value" : "Эта версия Pact не распознаёт профиль."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den här versionen av Pact känner inte till profilen."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4961,6 +5195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Повторить"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Försök igen"
           }
         },
         "th" : {
@@ -5088,6 +5328,12 @@
             "value" : "Неизвестный профиль"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okänd profil"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5211,6 +5457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используется в этой версии"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Används i den här versionen"
           }
         },
         "th" : {
@@ -5338,6 +5590,12 @@
             "value" : "Шифрование хранилища"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptering av valvet"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5463,6 +5721,12 @@
             "value" : "Версия ядра Rust"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version av Rust-kärnan"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5586,6 +5850,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версия ядра Rust, %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version av Rust-kärnan, %@"
           }
         },
         "th" : {

@@ -88,6 +88,12 @@
             "value" : "Pact сканирует QR-коды для сопряжения, передачи данных рядом, запросов, ответов и аварийных копий."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skannar QR-koder för parkoppling, överföringar i närheten, förfrågningar, svar och nödkopior."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -213,6 +219,12 @@
             "value" : "Pact использует Face ID или код-пароль для доступа к данным на этом устройстве."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact använder Face ID eller din lösenkod för att öppna sina data på den här enheten."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -336,6 +348,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact использует Bluetooth для передачи файла между телефонами поблизости, пока оба приложения открыты."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact använder Bluetooth för att överföra en fil mellan telefoner i närheten medan båda apparna är öppna."
           }
         },
         "th" : {
