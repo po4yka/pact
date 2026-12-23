@@ -1,6 +1,50 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "%@. D2 bundle %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. D2 bundle %2$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Paquete de claves de D2 %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Набор ключей D2 %2$@"
+          }
+        }
+      }
+    },
     "A common circle means Relay has the test identity and Reader in the same circle.": {
       "localizations": {
         "es-419": {
@@ -65,6 +109,22 @@
         }
       }
     },
+    "Admit this device for contact checks only": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admite este dispositivo solo para comprobaciones de contacto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите устройству только проверки контакта"
+          }
+        }
+      }
+    },
     "After a resume, export the saved packet. Copy out to the intended peer’s in. A local export gives no receipt.": {
       "localizations": {
         "es-419": {
@@ -109,6 +169,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Разрешить D1 передать мои контактные данные устройству D2"
+          }
+        }
+      }
+    },
+    "Allow the broker to share this contact with the admitted device": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que el intermediario comparta este contacto con el dispositivo admitido"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите посреднику передать этот контакт добавленному устройству"
           }
         }
       }
@@ -285,6 +361,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отменить добавление на этом устройстве"
+          }
+        }
+      }
+    },
+    "Carol confirmed the test contact check. Both signatures verified.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol confirmó la comprobación de contacto de prueba. Se verificaron ambas firmas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кэрол подтвердила тестовую проверку контакта. Обе подписи проверены."
+          }
+        }
+      }
+    },
+    "Carol declined the test contact check. Both signatures verified.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol rechazó la comprobación de contacto de prueba. Se verificaron ambas firmas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кэрол отклонила тестовую проверку контакта. Обе подписи проверены."
           }
         }
       }
@@ -513,6 +621,38 @@
         }
       }
     },
+    "Compare the full private link fingerprint": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compara la huella digital completa del vínculo privado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверьте весь отпечаток частного канала"
+          }
+        }
+      }
+    },
+    "Compare the full public card fingerprint": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compara la huella digital completa de la tarjeta pública"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверьте весь отпечаток открытой карточки"
+          }
+        }
+      }
+    },
     "Compare two codes in person, first for the offer and then for the introduction.": {
       "localizations": {
         "es-419": {
@@ -641,6 +781,22 @@
         }
       }
     },
+    "Copy out to Collector before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia out al Recolector antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Сборщик. Pact не может подтвердить доставку или отозвать копию."
+          }
+        }
+      }
+    },
     "Copy out to Collector. Wait for the complete event. Put it in this device’s in.": {
       "localizations": {
         "es-419": {
@@ -653,6 +809,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте файл out Сборщику. Дождитесь полного события и поместите его в файл in этого устройства."
+          }
+        }
+      }
+    },
+    "Copy out to Reader before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia out al Lector antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Читатель. Pact не может подтвердить доставку или отозвать копию."
+          }
+        }
+      }
+    },
+    "Copy out to Relay before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia out al Intermediario antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Посредник. Pact не может подтвердить доставку или отозвать копию."
+          }
+        }
+      }
+    },
+    "Copy out to Voter before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia out al Votante antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Голосующий. Pact не может подтвердить доставку или отозвать копию."
           }
         }
       }
@@ -753,6 +957,38 @@
         }
       }
     },
+    "Copy your card from out to all three peers. Put one peer’s file at a time in this device’s in.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia tu tarjeta de out a los otros tres participantes. Pon el archivo de un participante a la vez en el archivo in de este dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте свой файл карточки (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
+          }
+        }
+      }
+    },
+    "Copy your introduction from out to all three peers. Put one peer’s file at a time in this device’s in.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia tu presentación de out a los otros tres participantes. Pon el archivo de un participante a la vez en el archivo in de este dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте свой файл знакомства (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
+          }
+        }
+      }
+    },
     "D1 sets up separate links with Carol and D2. D2 can use the admitted link for a test contact check. It receives no management permission.": {
       "localizations": {
         "es-419": {
@@ -797,6 +1033,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 · Уже имеющееся устройство"
+          }
+        }
+      }
+    },
+    "D2 asks you to confirm receipt of this test contact check. No payment is authorized.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 te pide confirmar que recibiste esta comprobación de contacto de prueba. No se autoriza ningún pago."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 просит подтвердить получение тестового запроса проверки контакта. Этот тест не разрешает никаких платежей."
           }
         }
       }
@@ -881,6 +1133,22 @@
         }
       }
     },
+    "Direct route confirmed for a test contact check": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta directa confirmada para una comprobación de contacto de prueba"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямой маршрут подтверждён для тестовой проверки контакта"
+          }
+        }
+      }
+    },
     "Discard admission": {
       "localizations": {
         "es-419": {
@@ -961,6 +1229,22 @@
         }
       }
     },
+    "Exchange direct X-Wing challenges and acknowledgments": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambia desafíos X-Wing directos y acuses de recibo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь прямыми запросами X-Wing и подтверждениями"
+          }
+        }
+      }
+    },
     "Exchange files by USB": {
       "localizations": {
         "es-419": {
@@ -973,6 +1257,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обменяйтесь файлами по USB"
+          }
+        }
+      }
+    },
+    "Exchange private link setup packets": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambia paquetes de configuración del vínculo privado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь пакетами настройки частного канала"
+          }
+        }
+      }
+    },
+    "Exchange public cards with the indicated peer": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambia tarjetas públicas con el participante indicado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь открытыми карточками с указанным участником"
+          }
+        }
+      }
+    },
+    "Exchange the introduction by USB. On each device, copy out to the other device’s in.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambia la presentación por USB. En cada dispositivo, copia out al archivo in del otro dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь файлами знакомства по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
+          }
+        }
+      }
+    },
+    "Exchange the pairing offer by USB. On each device, copy out to the other device’s in.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambia la oferta de emparejamiento por USB. En cada dispositivo, copia out al archivo in del otro dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь файлами предложения сопряжения по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
           }
         }
       }
@@ -1197,6 +1545,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Если другой участник зарегистрировал ключ подтверждения Android, укажите ключ подписи APK со своего доверенного компьютера. При загрузке списка отзыва Google получит сетевой адрес этого устройства."
+          }
+        }
+      }
+    },
+    "In person, check all four roles, scope and circle. Compare the entire card code on all four screens. End the test if anything differs.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En persona, comprueben los cuatro roles, el alcance y el círculo. Comparen el código completo de la tarjeta en las cuatro pantallas. Termina la prueba si algo es distinto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код карточки на четырёх экранах. При любом отличии завершите тест."
+          }
+        }
+      }
+    },
+    "In person, check all four roles, scope and circle. Compare the entire introduction code on all four screens. End the test if anything differs.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En persona, comprueben los cuatro roles, el alcance y el círculo. Comparen el código completo de la presentación en las cuatro pantallas. Termina la prueba si algo es distinto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код знакомства на четырёх экранах. При любом отличии завершите тест."
           }
         }
       }
@@ -1537,6 +1917,38 @@
         }
       }
     },
+    "Read next card": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer la siguiente tarjeta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать следующий файл карточки"
+          }
+        }
+      }
+    },
+    "Read next introduction": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer la siguiente presentación"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать следующий файл знакомства"
+          }
+        }
+      }
+    },
     "Read peer’s encrypted setup": {
       "localizations": {
         "es-419": {
@@ -1565,6 +1977,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитать открытую карточку участника"
+          }
+        }
+      }
+    },
+    "Read the broker's addressed introduction": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee la presentación que el intermediario dirige a este dispositivo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте адресные данные знакомства от посредника"
+          }
+        }
+      }
+    },
+    "Read the contact's direct reply": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee la respuesta directa del contacto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте прямой ответ контакта"
+          }
+        }
+      }
+    },
+    "Read the contact's signed consent": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee el consentimiento firmado del contacto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте подписанное согласие контакта"
+          }
+        }
+      }
+    },
+    "Read the new device's offer for this contact": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee la oferta del dispositivo nuevo para este contacto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте предложение нового устройства для этого контакта"
+          }
+        }
+      }
+    },
+    "Read the selected contact from the broker": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee los datos del contacto seleccionado que envía el intermediario"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте данные выбранного контакта от посредника"
+          }
+        }
+      }
+    },
+    "Read the signed reply on the new route": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee la respuesta firmada en la ruta nueva"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте подписанный ответ по новому маршруту"
           }
         }
       }
@@ -1645,6 +2153,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Чтение кода"
+          }
+        }
+      }
+    },
+    "Receive the new device's proofs of possession": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recibe las pruebas de posesión de claves del dispositivo nuevo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получите доказательства владения ключами нового устройства"
+          }
+        }
+      }
+    },
+    "Receive the signed device admission from the broker": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recibe del intermediario la admisión firmada del dispositivo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получите от посредника подписанное разрешение для устройства"
           }
         }
       }
@@ -2061,6 +2601,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тест"
+          }
+        }
+      }
+    },
+    "Test contact check\nFrom paired device %@\nConfirm that you received this test request, or decline. No payment is authorized.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobación de contacto de prueba\nDel dispositivo emparejado %@\nConfirma que recibiste esta solicitud de prueba o recházala. No se autoriza ningún pago."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тестовая проверка контакта\nОт сопряжённого устройства %@\nПодтвердите получение тестового запроса или отклоните его. Этот тест не разрешает никаких платежей."
           }
         }
       }
@@ -2493,6 +3049,22 @@
         }
       }
     },
+    "Trial completed": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba completada"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тест завершён"
+          }
+        }
+      }
+    },
     "Updated the contact key. Pact cannot export the saved reply again or recall an earlier copy.": {
       "localizations": {
         "es-419": {
@@ -2669,6 +3241,38 @@
         }
       }
     },
+    "Version 1 to 2 for only the relationship with Relay. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la versión 1 a la 2 solo para la relación con el Intermediario. Quita al Votante (%@) el permiso de aprobación de prueba. Ambos permisos de administración se conservan. El Recolector y el Votante deben firmar. No se autoriza ningún pago."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смена версии 1 на 2 для связи с Посредником. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
+          }
+        }
+      }
+    },
+    "Version 1 to 2 for the test identity. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la versión 1 a la 2 para la identidad de prueba. Quita al Votante (%@) el permiso de aprobación de prueba. Ambos permisos de administración se conservan. El Recolector y el Votante deben firmar. No se autoriza ningún pago."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смена версии 1 на 2 для всей тестовой идентичности. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
+          }
+        }
+      }
+    },
     "Vote to remove test permission": {
       "localizations": {
         "es-419": {
@@ -2777,610 +3381,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Да"
-          }
-        }
-      }
-    },
-    "%@ (%@)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ (%2$@)"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ (%2$@)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ (%2$@)"
-          }
-        }
-      }
-    },
-    "%@. D2 bundle %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. D2 bundle %2$@"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. Paquete de claves de D2 %2$@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. Набор ключей D2 %2$@"
-          }
-        }
-      }
-    },
-    "Admit this device for contact checks only": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Admite este dispositivo solo para comprobaciones de contacto"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Разрешите устройству только проверки контакта"
-          }
-        }
-      }
-    },
-    "Allow the broker to share this contact with the admitted device": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permite que el intermediario comparta este contacto con el dispositivo admitido"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Разрешите посреднику передать этот контакт добавленному устройству"
-          }
-        }
-      }
-    },
-    "Carol confirmed the test contact check. Both signatures verified.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carol confirmó la comprobación de contacto de prueba. Se verificaron ambas firmas."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кэрол подтвердила тестовую проверку контакта. Обе подписи проверены."
-          }
-        }
-      }
-    },
-    "Carol declined the test contact check. Both signatures verified.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carol rechazó la comprobación de contacto de prueba. Se verificaron ambas firmas."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кэрол отклонила тестовую проверку контакта. Обе подписи проверены."
-          }
-        }
-      }
-    },
-    "Compare the full private link fingerprint": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compara la huella digital completa del vínculo privado"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сверьте весь отпечаток частного канала"
-          }
-        }
-      }
-    },
-    "Compare the full public card fingerprint": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compara la huella digital completa de la tarjeta pública"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сверьте весь отпечаток открытой карточки"
-          }
-        }
-      }
-    },
-    "Copy out to Collector before the next operation. Pact cannot confirm delivery or recall a copy.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia out al Recolector antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте файл out до следующей операции. Получатель — Сборщик. Pact не может подтвердить доставку или отозвать копию."
-          }
-        }
-      }
-    },
-    "Copy out to Reader before the next operation. Pact cannot confirm delivery or recall a copy.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia out al Lector antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте файл out до следующей операции. Получатель — Читатель. Pact не может подтвердить доставку или отозвать копию."
-          }
-        }
-      }
-    },
-    "Copy out to Relay before the next operation. Pact cannot confirm delivery or recall a copy.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia out al Intermediario antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте файл out до следующей операции. Получатель — Посредник. Pact не может подтвердить доставку или отозвать копию."
-          }
-        }
-      }
-    },
-    "Copy out to Voter before the next operation. Pact cannot confirm delivery or recall a copy.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia out al Votante antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте файл out до следующей операции. Получатель — Голосующий. Pact не может подтвердить доставку или отозвать копию."
-          }
-        }
-      }
-    },
-    "Copy your card from out to all three peers. Put one peer’s file at a time in this device’s in.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia tu tarjeta de out a los otros tres participantes. Pon el archivo de un participante a la vez en el archivo in de este dispositivo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте свой файл карточки (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
-          }
-        }
-      }
-    },
-    "Copy your introduction from out to all three peers. Put one peer’s file at a time in this device’s in.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia tu presentación de out a los otros tres participantes. Pon el archivo de un participante a la vez en el archivo in de este dispositivo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте свой файл знакомства (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
-          }
-        }
-      }
-    },
-    "D2 asks you to confirm receipt of this test contact check. No payment is authorized.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "D2 te pide confirmar que recibiste esta comprobación de contacto de prueba. No se autoriza ningún pago."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "D2 просит подтвердить получение тестового запроса проверки контакта. Этот тест не разрешает никаких платежей."
-          }
-        }
-      }
-    },
-    "Direct route confirmed for a test contact check": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ruta directa confirmada para una comprobación de contacto de prueba"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прямой маршрут подтверждён для тестовой проверки контакта"
-          }
-        }
-      }
-    },
-    "Exchange direct X-Wing challenges and acknowledgments": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intercambia desafíos X-Wing directos y acuses de recibo"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь прямыми запросами X-Wing и подтверждениями"
-          }
-        }
-      }
-    },
-    "Exchange private link setup packets": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intercambia paquetes de configuración del vínculo privado"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь пакетами настройки частного канала"
-          }
-        }
-      }
-    },
-    "Exchange public cards with the indicated peer": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intercambia tarjetas públicas con el participante indicado"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь открытыми карточками с указанным участником"
-          }
-        }
-      }
-    },
-    "Exchange the introduction by USB. On each device, copy out to the other device’s in.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intercambia la presentación por USB. En cada dispositivo, copia out al archivo in del otro dispositivo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь файлами знакомства по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
-          }
-        }
-      }
-    },
-    "Exchange the pairing offer by USB. On each device, copy out to the other device’s in.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intercambia la oferta de emparejamiento por USB. En cada dispositivo, copia out al archivo in del otro dispositivo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь файлами предложения сопряжения по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
-          }
-        }
-      }
-    },
-    "In person, check all four roles, scope and circle. Compare the entire card code on all four screens. End the test if anything differs.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En persona, comprueben los cuatro roles, el alcance y el círculo. Comparen el código completo de la tarjeta en las cuatro pantallas. Termina la prueba si algo es distinto."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код карточки на четырёх экранах. При любом отличии завершите тест."
-          }
-        }
-      }
-    },
-    "In person, check all four roles, scope and circle. Compare the entire introduction code on all four screens. End the test if anything differs.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En persona, comprueben los cuatro roles, el alcance y el círculo. Comparen el código completo de la presentación en las cuatro pantallas. Termina la prueba si algo es distinto."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код знакомства на четырёх экранах. При любом отличии завершите тест."
-          }
-        }
-      }
-    },
-    "Read next card": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leer la siguiente tarjeta"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитать следующий файл карточки"
-          }
-        }
-      }
-    },
-    "Read next introduction": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leer la siguiente presentación"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитать следующий файл знакомства"
-          }
-        }
-      }
-    },
-    "Read the broker's addressed introduction": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lee la presentación que el intermediario dirige a este dispositivo"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте адресные данные знакомства от посредника"
-          }
-        }
-      }
-    },
-    "Read the contact's direct reply": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lee la respuesta directa del contacto"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте прямой ответ контакта"
-          }
-        }
-      }
-    },
-    "Read the contact's signed consent": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lee el consentimiento firmado del contacto"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте подписанное согласие контакта"
-          }
-        }
-      }
-    },
-    "Read the new device's offer for this contact": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lee la oferta del dispositivo nuevo para este contacto"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте предложение нового устройства для этого контакта"
-          }
-        }
-      }
-    },
-    "Read the selected contact from the broker": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lee los datos del contacto seleccionado que envía el intermediario"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте данные выбранного контакта от посредника"
-          }
-        }
-      }
-    },
-    "Read the signed reply on the new route": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lee la respuesta firmada en la ruta nueva"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте подписанный ответ по новому маршруту"
-          }
-        }
-      }
-    },
-    "Receive the new device's proofs of possession": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recibe las pruebas de posesión de claves del dispositivo nuevo"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Получите доказательства владения ключами нового устройства"
-          }
-        }
-      }
-    },
-    "Receive the signed device admission from the broker": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recibe del intermediario la admisión firmada del dispositivo"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Получите от посредника подписанное разрешение для устройства"
-          }
-        }
-      }
-    },
-    "Test contact check\nFrom paired device %@\nConfirm that you received this test request, or decline. No payment is authorized.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprobación de contacto de prueba\nDel dispositivo emparejado %@\nConfirma que recibiste esta solicitud de prueba o recházala. No se autoriza ningún pago."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тестовая проверка контакта\nОт сопряжённого устройства %@\nПодтвердите получение тестового запроса или отклоните его. Этот тест не разрешает никаких платежей."
-          }
-        }
-      }
-    },
-    "Trial completed": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prueba completada"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тест завершён"
-          }
-        }
-      }
-    },
-    "Version 1 to 2 for only the relationship with Relay. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De la versión 1 a la 2 solo para la relación con el Intermediario. Quita al Votante (%@) el permiso de aprobación de prueba. Ambos permisos de administración se conservan. El Recolector y el Votante deben firmar. No se autoriza ningún pago."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Смена версии 1 на 2 для связи с Посредником. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
-          }
-        }
-      }
-    },
-    "Version 1 to 2 for the test identity. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
-      "localizations": {
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De la versión 1 a la 2 para la identidad de prueba. Quita al Votante (%@) el permiso de aprobación de prueba. Ambos permisos de administración se conservan. El Recolector y el Votante deben firmar. No se autoriza ningún pago."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Смена версии 1 на 2 для всей тестовой идентичности. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
           }
         }
       }
