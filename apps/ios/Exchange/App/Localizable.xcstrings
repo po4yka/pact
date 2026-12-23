@@ -3,6 +3,12 @@
   "strings": {
     "%@ (%@)": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -79,6 +85,12 @@
     },
     "%@. D2 bundle %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏⁨%1$@⁩. حزمة D2 رقم ⁨%2$@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -155,6 +167,12 @@
     },
     "A common circle means Relay has the test identity and Reader in the same circle.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعني الدائرة المشتركة أن هوية الاختبار والقارئ لدى الوسيط الناقل في الدائرة نفسها."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -225,6 +243,12 @@
     },
     "A verified key proposal blocks further exports of this reply. Pact cannot recall earlier copies.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمنع مقترح المفتاح الذي تم التحقق منه أي تصدير آخر لهذا الرد. لا يمكن لـ Pact استرجاع النسخ السابقة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -295,6 +319,12 @@
     },
     "A verified key proposal closes this request. You cannot sign an answer after that.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يؤدي مقترح المفتاح الذي تم التحقق منه إلى إغلاق هذا الطلب. لا يمكنك توقيع رد بعد ذلك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -365,6 +395,12 @@
     },
     "Admit D2 for test contact checks": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قبول D2 لفحوص تجريبية لجهة الاتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -435,6 +471,12 @@
     },
     "Admit this device for contact checks only": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قبول هذا الجهاز لفحوص جهة الاتصال فقط"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -505,6 +547,12 @@
     },
     "After a resume, export the saved packet. Copy out to the intended peer’s in. A local export gives no receipt.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد الاستئناف، يجب تصدير الحزمة المحفوظة. يُنسخ من out إلى المجلد in لدى الطرف النظير المقصود. لا يعطي التصدير المحلي أي إيصال."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -575,6 +623,12 @@
     },
     "All four codes and settings match": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرموز والإعدادات الأربعة متطابقة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -645,6 +699,12 @@
     },
     "Allow D1 to share my contact details with D2": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح لـ D1 بمشاركة بيانات الاتصال الخاصة بي مع D2"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -715,6 +775,12 @@
     },
     "Allow the broker to share this contact with the admitted device": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح للجهاز الوسيط بمشاركة جهة الاتصال هذه مع الجهاز المقبول"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -785,6 +851,12 @@
     },
     "Android trusted display proof verified.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم التحقق من إثبات العرض الموثوق في Android."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -855,6 +927,12 @@
     },
     "Ask for a contact check": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طلب فحص جهة الاتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -925,6 +1003,12 @@
     },
     "Authorization %lld of %lld · %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفويض %lld من %lld · ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -995,6 +1079,12 @@
     },
     "Authorization stopped. Unlock the vault to resume a saved admission.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقف التفويض. يجب فتح قفل الخزنة لاستئناف قبول محفوظ."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1065,6 +1155,12 @@
     },
     "Authorization timed out. Check the saved state before you try again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت مهلة التفويض. يجب فحص الحالة المحفوظة قبل المحاولة مرة أخرى."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1135,6 +1231,12 @@
     },
     "Authorization was canceled. The test ended.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُلغي التفويض. انتهى الاختبار."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1205,6 +1307,12 @@
     },
     "Authorize a Pact test key operation.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب تفويض عملية مفتاح تجريبية في Pact."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1275,6 +1383,12 @@
     },
     "Authorize the Stage B vault operation.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب تفويض عملية خزنة المرحلة B."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1345,6 +1459,12 @@
     },
     "Both signatures matched the keys from this session.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطابق التوقيعان مع المفاتيح من هذه الجلسة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1415,6 +1535,12 @@
     },
     "Cancel": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1485,6 +1611,12 @@
     },
     "Cancel admission on this device": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء القبول على هذا الجهاز"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1555,6 +1687,12 @@
     },
     "Carol confirmed the test contact check. Both signatures verified.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكدت Carol فحص جهة الاتصال التجريبي. تم التحقق من التوقيعين."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1625,6 +1763,12 @@
     },
     "Carol declined the test contact check. Both signatures verified.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفضت Carol فحص جهة الاتصال التجريبي. تم التحقق من التوقيعين."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1695,6 +1839,12 @@
     },
     "Carol · Contact": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Carol · جهة اتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1765,6 +1915,12 @@
     },
     "Check challenge and sign proof": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فحص التحدي وتوقيع الإثبات"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1835,6 +1991,12 @@
     },
     "Check proposal and sign challenge": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فحص المقترح وتوقيع التحدي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1905,6 +2067,12 @@
     },
     "Check the device and scope. Both votes are needed. End the test if you disagree.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب فحص الجهاز والنطاق. يلزم التصويتان كلاهما. يجب إنهاء الاختبار في حالة عدم الموافقة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1975,6 +2143,12 @@
     },
     "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب فحص رمز دخول الجهاز ودعم Secure Enclave لـ P-256 وML-DSA-87."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2045,6 +2219,12 @@
     },
     "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87. The test ended.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب فحص رمز دخول الجهاز ودعم Secure Enclave لـ P-256 وML-DSA-87. انتهى الاختبار."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2115,6 +2295,12 @@
     },
     "Checking the command in the vault…": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ فحص الأمر في الخزنة…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2185,6 +2371,12 @@
     },
     "Checking the export before local handoff…": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ فحص التصدير قبل التسليم المحلي…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2255,6 +2447,12 @@
     },
     "Code parts read: %lld of %lld": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أجزاء الرمز المقروءة: %lld من %lld"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2325,6 +2523,12 @@
     },
     "Codes differ. End test": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرموز مختلفة. إنهاء الاختبار"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2395,6 +2599,12 @@
     },
     "Collector": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجمِّع"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2465,6 +2675,12 @@
     },
     "Common circle at Relay": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دائرة مشتركة عند الوسيط الناقل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2535,6 +2751,12 @@
     },
     "Compare every character on both screens in person. Cancel the admission if anything differs.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب حضوريًا مقارنة كل حرف على الشاشتين. ويجب إلغاء القبول إذا اختلف أي شيء."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2605,6 +2827,12 @@
     },
     "Compare every character on both screens in person. End the test if anything differs.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب حضوريًا مقارنة كل حرف على الشاشتين. ويجب إنهاء الاختبار إذا اختلف أي شيء."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2675,6 +2903,12 @@
     },
     "Compare the full private link fingerprint": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقارنة البصمة الرقمية الكاملة للرابط الخاص"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2745,6 +2979,12 @@
     },
     "Compare the full public card fingerprint": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقارنة البصمة الرقمية الكاملة للبطاقة العامة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2815,6 +3055,12 @@
     },
     "Compare two codes in person, first for the offer and then for the introduction.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب مقارنة رمزين حضوريًا، أولًا للعرض ثم للتعريف."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2885,6 +3131,12 @@
     },
     "Comparison 1 of 2 · Public data": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المقارنة 1 من 2 · بيانات عامة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2955,6 +3207,12 @@
     },
     "Comparison 2 of 2 · Encrypted data": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المقارنة 2 من 2 · بيانات مشفّرة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3025,6 +3283,12 @@
     },
     "Confirm test contact check": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكيد فحص جهة الاتصال التجريبي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3095,6 +3359,12 @@
     },
     "Conflicting events. Further operations are blocked. End the test on all devices.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحداث متعارضة. تم حظر العمليات اللاحقة. يجب إنهاء الاختبار على جميع الأجهزة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3165,6 +3435,12 @@
     },
     "Contact check": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فحص جهة الاتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3235,6 +3511,12 @@
     },
     "Contact key update": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديث مفتاح جهة الاتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3305,6 +3587,12 @@
     },
     "Continue the test": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة الاختبار"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3375,6 +3663,12 @@
     },
     "Copy out to Collector before the next operation. Pact cannot confirm delivery or recall a copy.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب النسخ من out إلى المجمِّع قبل العملية التالية. لا يمكن لـ Pact تأكيد التسليم ولا استرجاع نسخة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3445,6 +3739,12 @@
     },
     "Copy out to Collector. Wait for the complete event. Put it in this device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب النسخ من out إلى المجمِّع، وانتظار الحدث الكامل، ووضعه في المجلد in على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3515,6 +3815,12 @@
     },
     "Copy out to Reader before the next operation. Pact cannot confirm delivery or recall a copy.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب النسخ من out إلى القارئ قبل العملية التالية. لا يمكن لـ Pact تأكيد التسليم ولا استرجاع نسخة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3585,6 +3891,12 @@
     },
     "Copy out to Relay before the next operation. Pact cannot confirm delivery or recall a copy.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب النسخ من out إلى الوسيط الناقل قبل العملية التالية. لا يمكن لـ Pact تأكيد التسليم ولا استرجاع نسخة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3655,6 +3967,12 @@
     },
     "Copy out to Voter before the next operation. Pact cannot confirm delivery or recall a copy.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب النسخ من out إلى المصوِّت قبل العملية التالية. لا يمكن لـ Pact تأكيد التسليم ولا استرجاع نسخة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3725,6 +4043,12 @@
     },
     "Copy out to the other device’s in. Put its reply in this device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب النسخ من out إلى المجلد in على الجهاز الآخر، ووضع رده في المجلد in على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3795,6 +4119,12 @@
     },
     "Copy out to the other device’s in. This device cannot tell if it arrived.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب النسخ من out إلى المجلد in على الجهاز الآخر. لا يمكن لهذا الجهاز معرفة ما إذا كان قد وصل."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3865,6 +4195,12 @@
     },
     "Copy the challenge from out to their in. Put their proof in this device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب نسخ التحدي من out إلى المجلد in لدى الطرف الآخر، ووضع إثباته في المجلد in على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3935,6 +4271,12 @@
     },
     "Copy the key proposal from out to their in. Put their challenge in this device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب نسخ مقترح المفتاح من out إلى المجلد in لدى الطرف الآخر، ووضع تحديه في المجلد in على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4005,6 +4347,12 @@
     },
     "Copy the proof from out to their in. Ask them to verify it. Pact cannot confirm delivery.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب نسخ الإثبات من out إلى المجلد in لدى الطرف الآخر، وأن تطلب منه التحقق منه. لا يمكن لـ Pact تأكيد التسليم."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4075,6 +4423,12 @@
     },
     "Copy the required file to this device by USB, then try again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب نسخ الملف المطلوب إلى هذا الجهاز عبر USB، ثم المحاولة مرة أخرى."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4145,6 +4499,12 @@
     },
     "Copy your card from out to all three peers. Put one peer’s file at a time in this device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب نسخ بطاقتك من out إلى الأطراف النظيرة الثلاثة. ويوضع ملف طرف نظير واحد في كل مرة في المجلد in على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4215,6 +4575,12 @@
     },
     "Copy your introduction from out to all three peers. Put one peer’s file at a time in this device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب نسخ تعريفك من out إلى الأطراف النظيرة الثلاثة. ويوضع ملف طرف نظير واحد في كل مرة في المجلد in على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4285,6 +4651,12 @@
     },
     "D1 sets up separate links with Carol and D2. D2 can use the admitted link for a test contact check. It receives no management permission.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُعدّ D1 روابط منفصلة مع Carol وD2. يمكن لـ D2 استخدام الرابط المقبول لفحص تجريبي لجهة الاتصال. لا يحصل على أي إذن إدارة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4355,6 +4727,12 @@
     },
     "D1 will introduce your device and its verified keys to D2. D2 and this device must then confirm their own keys directly.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيعرّف D1 جهازك ومفاتيحه التي تم التحقق منها إلى D2. بعد ذلك يجب على D2 وهذا الجهاز تأكيد مفتاحيهما مباشرة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4425,6 +4803,12 @@
     },
     "D1 · Existing device": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏D1 · الجهاز الحالي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4495,6 +4879,12 @@
     },
     "D2 asks you to confirm receipt of this test contact check. No payment is authorized.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يطلب D2 منك تأكيد استلام فحص جهة الاتصال التجريبي هذا. لا يتم تفويض أي دفع."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4565,6 +4955,12 @@
     },
     "D2 can exchange test contact checks with the selected contact after direct key confirmation. D2 receives no management authority.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن لـ D2 تبادل فحوص تجريبية لجهة الاتصال مع جهة الاتصال المحددة بعد التأكيد المباشر للمفتاح. لا يحصل D2 على أي صلاحية إدارة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4635,6 +5031,12 @@
     },
     "D2 · New device": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏D2 · الجهاز الجديد"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4705,6 +5107,12 @@
     },
     "Deadline %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموعد النهائي ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4775,6 +5183,12 @@
     },
     "Decline test contact check": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفض فحص جهة الاتصال التجريبي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4845,6 +5259,12 @@
     },
     "Development test. Compare devices in person. This test cannot approve a payment.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبار تطويري. يجب مقارنة الأجهزة حضوريًا. لا يمكن لهذا الاختبار الموافقة على دفع."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4915,6 +5335,12 @@
     },
     "Direct route confirmed for a test contact check": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تأكيد المسار المباشر لفحص تجريبي لجهة الاتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4985,6 +5411,12 @@
     },
     "Discard admission": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجاهل القبول"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5055,6 +5487,12 @@
     },
     "Discard this device’s saved admission?": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل يتم تجاهل القبول المحفوظ على هذا الجهاز؟"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5125,6 +5563,12 @@
     },
     "Duplicate event. The local policy did not change again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدث مكرر. لم تتغير السياسة المحلية مرة أخرى."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5195,6 +5639,12 @@
     },
     "End test": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء الاختبار"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5265,6 +5715,12 @@
     },
     "End the test?": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل يتم إنهاء الاختبار؟"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5335,6 +5791,12 @@
     },
     "Exchange direct X-Wing challenges and acknowledgments": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبادل تحديات X-Wing المباشرة وإشعارات الاستلام"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5405,6 +5867,12 @@
     },
     "Exchange files by USB": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبادل الملفات عبر USB"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5475,6 +5943,12 @@
     },
     "Exchange private link setup packets": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبادل حزم إعداد الرابط الخاص"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5545,6 +6019,12 @@
     },
     "Exchange public cards with the indicated peer": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبادل البطاقات العامة مع الطرف النظير المحدد"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5615,6 +6095,12 @@
     },
     "Exchange the introduction by USB. On each device, copy out to the other device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب تبادل التعريف عبر USB. على كل جهاز، يُنسخ من out إلى المجلد in على الجهاز الآخر."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5685,6 +6171,12 @@
     },
     "Exchange the pairing offer by USB. On each device, copy out to the other device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب تبادل عرض الإقران عبر USB. على كل جهاز، يُنسخ من out إلى المجلد in على الجهاز الآخر."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5755,6 +6247,12 @@
     },
     "Export for Relay": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التصدير للوسيط الناقل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5825,6 +6323,12 @@
     },
     "Export for Voter": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التصدير للمصوِّت"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5895,6 +6399,12 @@
     },
     "Export saved packet again": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير الحزمة المحفوظة مرة أخرى"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5965,6 +6475,12 @@
     },
     "Export saved reply again": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير الرد المحفوظ مرة أخرى"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6035,6 +6551,12 @@
     },
     "Export separately for each recipient. The next export replaces out.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب التصدير لكل مستلم على حدة. يستبدل التصدير التالي محتوى out."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6105,6 +6627,12 @@
     },
     "Fetch Google list and check Android key": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جلب قائمة Google وفحص مفتاح Android"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6175,6 +6703,12 @@
     },
     "Forward to Reader": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة التوجيه إلى القارئ"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6245,6 +6779,12 @@
     },
     "Forwarding to Reader is blocked. It requires identity scope and a common circle at Relay.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة التوجيه إلى القارئ محظورة. تتطلب نطاق الهوية ودائرة مشتركة عند الوسيط الناقل."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6315,6 +6855,12 @@
     },
     "Group %lld of %lld, %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعة %lld من %lld، ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6385,6 +6931,12 @@
     },
     "I compared the full card code with my peer": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قارنتُ رمز البطاقة كاملًا مع الطرف النظير"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6455,6 +7007,12 @@
     },
     "I compared the full setup code with my peer": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قارنتُ رمز الإعداد كاملًا مع الطرف النظير"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6525,6 +7083,12 @@
     },
     "I copied the proof": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسختُ الإثبات"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6595,6 +7159,12 @@
     },
     "If a forwarded event arrives, put it in this device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا وصل حدث معاد توجيهه، فيجب وضعه في المجلد in على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6665,6 +7235,12 @@
     },
     "If the other tester registered an Android confirmation key, supply the APK signer from your own trusted host. Fetching the revocation list shares this device’s network address with Google.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا سجّل المختبِر الآخر مفتاح تأكيد Android، فيجب تزويد موقّع APK من مضيفك الموثوق. يؤدي جلب قائمة الإلغاء إلى مشاركة عنوان شبكة هذا الجهاز مع Google."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6735,6 +7311,12 @@
     },
     "In person, check all four roles, scope and circle. Compare the entire card code on all four screens. End the test if anything differs.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب حضوريًا فحص الأدوار الأربعة والنطاق والدائرة، ومقارنة رمز البطاقة كاملًا على الشاشات الأربع. ويجب إنهاء الاختبار إذا اختلف أي شيء."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6805,6 +7387,12 @@
     },
     "In person, check all four roles, scope and circle. Compare the entire introduction code on all four screens. End the test if anything differs.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب حضوريًا فحص الأدوار الأربعة والنطاق والدائرة، ومقارنة رمز التعريف كاملًا على الشاشات الأربع. ويجب إنهاء الاختبار إذا اختلف أي شيء."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6875,6 +7463,12 @@
     },
     "Keep admission": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحتفاظ بالقبول"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6945,6 +7539,12 @@
     },
     "Keep the test apps open. Starting replaces the previous test key and routes. Signing can require two authorizations.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب إبقاء تطبيقات الاختبار مفتوحة. يؤدي البدء إلى استبدال مفتاح الاختبار السابق ومساراته. قد يتطلب التوقيع تفويضين."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7015,6 +7615,12 @@
     },
     "Lock admission on this device": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قفل القبول على هذا الجهاز"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7085,6 +7691,12 @@
     },
     "No": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7155,6 +7767,12 @@
     },
     "No trusted display proof.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد إثبات للعرض الموثوق."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7225,6 +7843,12 @@
     },
     "One device asks for a test contact check. The other reads the encrypted request.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يطلب أحد الجهازين فحصًا تجريبيًا لجهة الاتصال، ويقرأ الآخر الطلب المشفّر."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7295,6 +7919,12 @@
     },
     "One test policy change. Collector and Voter belong to the same test identity. Version 2 removes test approval permission from Voter for the whole identity.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير تجريبي واحد في السياسة. المجمِّع والمصوِّت ينتميان إلى هوية الاختبار نفسها. يزيل الإصدار 2 إذن الموافقة التجريبية من المصوِّت للهوية كاملة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7365,6 +7995,12 @@
     },
     "One test policy change. Collector and Voter belong to the same test identity. Version 2 removes test approval permission from Voter only for the relationship with Relay.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير تجريبي واحد في السياسة. المجمِّع والمصوِّت ينتميان إلى هوية الاختبار نفسها. يزيل الإصدار 2 إذن الموافقة التجريبية من المصوِّت للعلاقة مع الوسيط الناقل فقط."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7435,6 +8071,12 @@
     },
     "One vote cannot change the policy.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن لصوت واحد تغيير السياسة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7505,6 +8147,12 @@
     },
     "Pact": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7575,6 +8223,12 @@
     },
     "Pact Test": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7645,6 +8299,12 @@
     },
     "Pact hides its content while the screen is recorded, mirrored, or shared.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يخفي Pact محتواه أثناء تسجيل الشاشة أو عكسها أو مشاركتها."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7715,6 +8375,12 @@
     },
     "Pact rejected the exchange. Start a new test with all participants.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفض Pact التبادل. يجب بدء اختبار جديد مع جميع المشاركين."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7785,6 +8451,12 @@
     },
     "Pact rejected this operation. Check the device, role and input file before you resume.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفض Pact هذه العملية. يجب فحص الجهاز والدور وملف الإدخال قبل الاستئناف."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7855,6 +8527,12 @@
     },
     "Paired device": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجهاز المقترن"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7925,6 +8603,12 @@
     },
     "Preparing the saved packet…": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ تجهيز الحزمة المحفوظة…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7995,6 +8679,12 @@
     },
     "Put Collector’s complete event in this device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب وضع الحدث الكامل من المجمِّع في المجلد in على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8065,6 +8755,12 @@
     },
     "Put Voter’s encrypted vote in this device’s in.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب وضع الصوت المشفّر من المصوِّت في المجلد in على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8135,6 +8831,12 @@
     },
     "Put the reply exported before the update in this device’s in. The original deadline still applies.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب وضع الرد المصدّر قبل التحديث في المجلد in على هذا الجهاز. يظل الموعد النهائي الأصلي ساريًا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8205,6 +8907,12 @@
     },
     "Quorum": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النصاب"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8275,6 +8983,12 @@
     },
     "Read %lld of 3 peer files": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت قراءة %lld من 3 ملفات للأطراف النظيرة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8345,6 +9059,12 @@
     },
     "Read next card": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة البطاقة التالية"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8415,6 +9135,12 @@
     },
     "Read next introduction": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة التعريف التالي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8485,6 +9211,12 @@
     },
     "Read peer’s encrypted setup": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة الإعداد المشفّر من الطرف النظير"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8555,6 +9287,12 @@
     },
     "Read peer’s public card": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة البطاقة العامة للطرف النظير"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8625,6 +9363,12 @@
     },
     "Read the broker's addressed introduction": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة التعريف الموجّه من الجهاز الوسيط"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8695,6 +9439,12 @@
     },
     "Read the contact's direct reply": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة الرد المباشر من جهة الاتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8765,6 +9515,12 @@
     },
     "Read the contact's signed consent": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة الموافقة الموقّعة من جهة الاتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8835,6 +9591,12 @@
     },
     "Read the new device's offer for this contact": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة عرض الجهاز الجديد لجهة الاتصال هذه"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8905,6 +9667,12 @@
     },
     "Read the selected contact from the broker": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة جهة الاتصال المحددة من الجهاز الوسيط"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8975,6 +9743,12 @@
     },
     "Read the signed reply on the new route": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة الرد الموقّع على المسار الجديد"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9045,6 +9819,12 @@
     },
     "Read their introduction": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة تعريف الطرف الآخر"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9115,6 +9895,12 @@
     },
     "Read their offer": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة عرض الطرف الآخر"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9185,6 +9971,12 @@
     },
     "Read their request": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة طلب الطرف الآخر"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9255,6 +10047,12 @@
     },
     "Reader": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القارئ"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9325,6 +10123,12 @@
     },
     "Reading code": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ قراءة الرمز"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9395,6 +10199,12 @@
     },
     "Receive the new device's proofs of possession": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استلام إثباتات الحيازة من الجهاز الجديد"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9465,6 +10275,12 @@
     },
     "Receive the signed device admission from the broker": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استلام قبول الجهاز الموقّع من الجهاز الوسيط"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9535,6 +10351,12 @@
     },
     "Recipients can keep and show the signed votes. Pact cannot recall a copy.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن للمستلمين الاحتفاظ بالأصوات الموقّعة وعرضها. لا يمكن لـ Pact استرجاع نسخة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9605,6 +10427,12 @@
     },
     "Reissue the saved reply to this input file": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة إصدار الرد المحفوظ لملف الإدخال هذا"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9675,6 +10503,12 @@
     },
     "Relationship with Relay": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العلاقة مع الوسيط الناقل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9745,6 +10579,12 @@
     },
     "Relay": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوسيط الناقل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9815,6 +10655,12 @@
     },
     "Relay has a common circle": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لدى الوسيط الناقل دائرة مشتركة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9885,6 +10731,12 @@
     },
     "Reopen the admission vault to check the saved step before another transfer.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب إعادة فتح خزنة القبول لفحص الخطوة المحفوظة قبل نقل آخر."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9955,6 +10807,12 @@
     },
     "Resend the saved test contact check": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة إرسال فحص جهة الاتصال التجريبي المحفوظ"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10025,6 +10883,12 @@
     },
     "Resume from vault": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستئناف من الخزنة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10095,6 +10959,12 @@
     },
     "Rotate and sign proposal": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تدوير المقترح وتوقيعه"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10165,6 +11035,12 @@
     },
     "Scope": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النطاق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10235,6 +11111,12 @@
     },
     "Second device": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجهاز الثاني"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10305,6 +11187,12 @@
     },
     "Send direct X-Wing challenge": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال تحدي X-Wing المباشر"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10375,6 +11263,12 @@
     },
     "Show the current code": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار الرمز الحالي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10445,6 +11339,12 @@
     },
     "Sign a decline for D2": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقيع رفض لـ D2"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10515,6 +11415,12 @@
     },
     "Sign a test contact check for Carol": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقيع فحص تجريبي لجهة الاتصال لـ Carol"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10585,6 +11491,12 @@
     },
     "Sign this Pact test with ML-DSA-87.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب توقيع اختبار Pact هذا باستخدام ML-DSA-87."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10655,6 +11567,12 @@
     },
     "Sign this Pact test with P-256.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب توقيع اختبار Pact هذا باستخدام P-256."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10725,6 +11643,12 @@
     },
     "Sign this test with the ML-DSA-87 management key.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب توقيع هذا الاختبار بمفتاح الإدارة ML-DSA-87."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10795,6 +11719,12 @@
     },
     "Sign this test with the P-256 management key.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب توقيع هذا الاختبار بمفتاح الإدارة P-256."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10865,6 +11795,12 @@
     },
     "Signed a confirmation of the test contact check": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم توقيع تأكيد لفحص جهة الاتصال التجريبي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10935,6 +11871,12 @@
     },
     "Signed a decline": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم توقيع رفض"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11005,6 +11947,12 @@
     },
     "Start admission as %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء القبول بصفة ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11075,6 +12023,12 @@
     },
     "Start pairing": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء الإقران"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11145,6 +12099,12 @@
     },
     "Start quorum test": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء اختبار النصاب"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11215,6 +12175,12 @@
     },
     "Tap a group to highlight it while you read. This does not confirm a match.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن الضغط على مجموعة لتمييزها أثناء القراءة. لا يؤكد ذلك التطابق."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11285,6 +12251,12 @@
     },
     "Test": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبار"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11355,6 +12327,12 @@
     },
     "Test contact check\nFrom paired device %@\nConfirm that you received this test request, or decline. No payment is authorized.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فحص تجريبي لجهة الاتصال\nمن الجهاز المقترن ⁨%@⁩\nيجب تأكيد استلام طلب الاختبار هذا، أو رفضه. لا يتم تفويض أي دفع."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11425,6 +12403,12 @@
     },
     "The change may be saved. This session ended. End the test on all devices and pair again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ربما تم حفظ التغيير. انتهت هذه الجلسة. يجب إنهاء الاختبار على جميع الأجهزة والإقران مرة أخرى."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11495,6 +12479,12 @@
     },
     "The code is unavailable. End this test.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرمز غير متاح. يجب إنهاء هذا الاختبار."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11565,6 +12555,12 @@
     },
     "The deadline has passed.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقضى الموعد النهائي."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11635,6 +12631,12 @@
     },
     "The full code matches on both devices": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرمز الكامل متطابق على الجهازين"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11705,6 +12707,12 @@
     },
     "The operation failed. Start a new test.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فشلت العملية. يجب بدء اختبار جديد."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11775,6 +12783,12 @@
     },
     "The paired device confirmed the test contact check": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكد الجهاز المقترن فحص جهة الاتصال التجريبي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11845,6 +12859,12 @@
     },
     "The paired device declined the test contact check": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفض الجهاز المقترن فحص جهة الاتصال التجريبي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11915,6 +12935,12 @@
     },
     "The person who asked can show your approval to others": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن لصاحب الطلب عرض موافقتك على آخرين"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11985,6 +13011,12 @@
     },
     "The reply arrived within five minutes.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصل الرد خلال خمس دقائق."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12055,6 +13087,48 @@
     },
     "The request ends in %lld minutes.": {
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ينتهي الطلب خلال %lld دقائق."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ينتهي الطلب خلال %lld دقيقة."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ينتهي الطلب خلال دقيقة واحدة."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ينتهي الطلب خلال %lld دقيقة."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ينتهي الطلب خلال دقيقتين (%lld)."
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ينتهي الطلب خلال أقل من %lld دقيقة."
+                }
+              }
+            }
+          }
+        },
         "de": {
           "variations": {
             "plural": {
@@ -12287,6 +13361,12 @@
     },
     "The request ends in 1 minute.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينتهي الطلب خلال دقيقة واحدة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12357,6 +13437,12 @@
     },
     "The request ends in less than 1 minute.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينتهي الطلب خلال أقل من دقيقة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12427,6 +13513,12 @@
     },
     "The request or session is no longer current. Start another test.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يعد الطلب أو الجلسة حاليًا. يجب بدء اختبار آخر."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12497,6 +13589,12 @@
     },
     "The test could not get fresh revocation data from Google. The session ended.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر على الاختبار الحصول على بيانات إلغاء حديثة من Google. انتهت الجلسة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12567,6 +13665,12 @@
     },
     "The test could not read or write a protected file. Check the files and start again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر على الاختبار قراءة ملف محمي أو الكتابة فيه. يجب فحص الملفات والبدء من جديد."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12637,6 +13741,12 @@
     },
     "The unfinished exchange ends. Everyone in the test must then start again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينتهي التبادل غير المكتمل. يجب على جميع المشاركين في الاختبار البدء من جديد بعد ذلك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12707,6 +13817,12 @@
     },
     "This device": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الجهاز"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12777,6 +13893,12 @@
     },
     "This ends local recovery and repeat exports. Packets already copied to other devices remain there.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينهي هذا الاستعادة المحلية وإعادة التصدير. تبقى الحزم التي نُسخت إلى أجهزة أخرى هناك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12847,6 +13969,12 @@
     },
     "This replaces out. The previous X-Wing key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستبدل هذا محتوى out. لا يمكن لمفتاح X-Wing السابق سوى الاستلام لمدة تصل إلى 24 ساعة. تنهي إعادة التشغيل أو عدم دقة الساعة أو تدوير آخر هذه المدة. يبقى الموعد النهائي للطلب كما هو."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12917,6 +14045,12 @@
     },
     "This step is no longer available. Resume a pending admission before its original deadline, or cancel it before starting again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه الخطوة لم تعد متاحة. يجب استئناف القبول المعلّق قبل موعده النهائي الأصلي، أو إلغاؤه قبل البدء من جديد."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12987,6 +14121,12 @@
     },
     "To continue after a restart, unlock this device on the same boot within the original five minutes.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للمتابعة بعد إعادة التشغيل، يجب فتح قفل هذا الجهاز دون إعادة تشغيل أخرى خلال الدقائق الخمس الأصلية."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13057,6 +14197,12 @@
     },
     "To test an offline reply, save their exported reply on the trusted host before you rotate.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لاختبار رد دون اتصال، يجب حفظ الرد الذي صدّره الطرف الآخر على المضيف الموثوق قبل التدوير."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13127,6 +14273,12 @@
     },
     "Transfer test files through a trusted USB host. The host can keep copies.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب نقل ملفات الاختبار عبر مضيف USB موثوق. يمكن للمضيف الاحتفاظ بنسخ."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13197,6 +14349,12 @@
     },
     "Trial completed": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتملت التجربة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13267,6 +14425,12 @@
     },
     "Updated the contact key. Pact cannot export the saved reply again or recall an earlier copy.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تحديث مفتاح جهة الاتصال. لا يمكن لـ Pact تصدير الرد المحفوظ مرة أخرى ولا استرجاع نسخة سابقة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13337,6 +14501,12 @@
     },
     "Updated the contact key. This request is closed. End this test on both devices and pair again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تحديث مفتاح جهة الاتصال. أُغلق هذا الطلب. يجب إنهاء هذا الاختبار على الجهازين والإقران مرة أخرى."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13407,6 +14577,12 @@
     },
     "Use four devices. Give each a different role. Choose the same scope and circle on all four.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب استخدام أربعة أجهزة، ولكل منها دور مختلف. ويُختار النطاق والدائرة نفسهما على الأربعة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13477,6 +14653,12 @@
     },
     "Vault checks for this decision: %lld. Pact checks the command, prepares the file and checks the export. You also authorize both signing keys.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمليات التحقق في الخزنة لهذا القرار: %lld. يفحص Pact الأمر، ويجهّز الملف، ويفحص التصدير. كما يجب تفويض مفتاحَي التوقيع كليهما."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13547,6 +14729,12 @@
     },
     "Verified both votes and applied version 2 here.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم التحقق من الصوتين وتطبيق الإصدار 2 هنا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13617,6 +14805,12 @@
     },
     "Verify and apply event": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحقق من الحدث وتطبيقه"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13687,6 +14881,12 @@
     },
     "Verify another copy": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحقق من نسخة أخرى"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13757,6 +14957,12 @@
     },
     "Verify incoming packet": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحقق من الحزمة الواردة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13827,6 +15033,12 @@
     },
     "Verify proof and update contact key": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحقق من الإثبات وتحديث مفتاح جهة الاتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13897,6 +15109,12 @@
     },
     "Verify their reply": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحقق من رد الطرف الآخر"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13967,6 +15185,12 @@
     },
     "Verify vote and apply event": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحقق من الصوت وتطبيق الحدث"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14037,6 +15261,12 @@
     },
     "Version 1 to 2 for only the relationship with Relay. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الإصدار 1 إلى 2 للعلاقة مع الوسيط الناقل فقط. إزالة إذن الموافقة التجريبية من المصوِّت (⁨%@⁩). يبقى إذنا الإدارة كلاهما. يجب أن يوقّع المجمِّع والمصوِّت كلاهما. لا يتم تفويض أي دفع."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14107,6 +15337,12 @@
     },
     "Version 1 to 2 for the test identity. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الإصدار 1 إلى 2 لهوية الاختبار. إزالة إذن الموافقة التجريبية من المصوِّت (⁨%@⁩). يبقى إذنا الإدارة كلاهما. يجب أن يوقّع المجمِّع والمصوِّت كلاهما. لا يتم تفويض أي دفع."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14177,6 +15413,12 @@
     },
     "Vote to remove test permission": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التصويت على إزالة إذن الاختبار"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14247,6 +15489,12 @@
     },
     "Voter": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المصوِّت"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14317,6 +15565,12 @@
     },
     "Waiting for a file": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في انتظار ملف"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14387,6 +15641,12 @@
     },
     "Waiting for the operation": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في انتظار العملية"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14457,6 +15717,12 @@
     },
     "When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند الموافقة، يوقّع هذا الجهاز ردك. ويحتفظ صاحب الطلب بالرد الموقّع. ويمكنه عرضه على أشخاص آخرين، ويمكن لهؤلاء التحقق من أن هذا الجهاز وقّعه. لا يمكن لـ Pact استرجاع رد موقّع. ولا يقرر Pact ما إذا كان للرد الموقّع أثر قانوني."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14527,6 +15793,12 @@
     },
     "Whole test identity": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هوية الاختبار كاملة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14597,6 +15869,12 @@
     },
     "Yes": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نعم"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14667,6 +15945,12 @@
     },
     "You signed a confirmation for D2.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقّعت تأكيدًا لـ D2."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14737,6 +16021,12 @@
     },
     "You signed a decline for D2.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقّعت رفضًا لـ D2."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14807,6 +16097,12 @@
     },
     "contact": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جهة اتصال"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">حول Pact</string>
+    <string name="about_core_version_label">إصدار نواة Rust</string>
+    <string name="about_profiles_title">ملفات التعريف التشفيرية</string>
+    <string name="about_profiles_note">صيغ ملفات التعريف هذه قيد المراجعة.</string>
+    <string name="about_loading">جارٍ التحميل</string>
+    <string name="about_retry">المحاولة مرة أخرى</string>
+    <string name="about_technical">التفاصيل التقنية</string>
+    <string name="profile_used">مستخدم في هذا الإصدار</string>
+    <string name="profile_unused">غير مستخدم في هذا الإصدار</string>
+    <string name="profile_select">اختيار ملف تعريف</string>
+    <string name="profile_back">العودة إلى ملفات التعريف</string>
+    <string name="profile_title">ملف التعريف</string>
+    <string name="profile_status_label">الحالة</string>
+    <string name="profile_unknown">هذا الإصدار من Pact لا يعرف ملف التعريف هذا.</string>
+    <string name="profile_purpose_signature">التوقيعات الرقمية</string>
+    <string name="profile_purpose_capsule_encryption">تشفير الكبسولات</string>
+    <string name="profile_purpose_local_storage_encryption">تشفير الخزنة</string>
+    <string name="profile_status_implemented_candidate">مرشَّح منفَّذ</string>
+    <string name="profile_status_implemented_candidate_description">يستخدم Pact هذا المرشَّح لتشفير بيانات الخزنة المحلية. صيغته قيد المراجعة.</string>
+    <string name="profile_status_candidate">مرشَّح</string>
+    <string name="profile_status_candidate_description">ملف التعريف هذا قيد المراجعة. لا يستخدمه هذا الإصدار من Pact.</string>
+    <string name="error_unsupported_capability">هذا الجهاز أو هذا الإصدار من Pact لا يملك الإمكانية اللازمة.</string>
+    <string name="error_locked">\u200FPact مقفل.</string>
+    <string name="error_cancelled">أُلغيت العملية.</string>
+    <string name="error_invalid_evidence">أحد الإثباتات غير صالح. رفض Pact العملية.</string>
+    <string name="error_stale_state">البيانات ليست حالية. رفض Pact العملية.</string>
+    <string name="error_storage_failure">تعذر على Pact قراءة بياناته أو كتابتها.</string>
+    <string name="error_malformed_input">صيغة البيانات غير صحيحة. رفضها Pact.</string>
+    <string name="error_internal_failure">حدث خطأ داخلي في Pact. ليس للعملية نتيجة.</string>
+    <string name="error_outcome_unknown">تعذر على Pact تأكيد النتيجة. يجب فتح البيانات مرة أخرى للاطلاع على الحالة الحالية.</string>
+    <string name="about_token_label">ختم Pact المقسوم</string>
+    <string name="about_token_open">فصل النصفين</string>
+    <string name="about_token_close">ضم النصفين</string>
+    <string name="about_token_apart">منفصلان</string>
+    <string name="about_token_aligned">متحاذيان</string>
+    <string name="about_token_story">يوضح القطع والختم كيف يتلاءم نصفا الاتفاق. في Pact، تقارن الرموز مع جهة الاتصال.</string>
+    <string name="about_token_hint">يمكن الضغط على الختم أو سحبه جانبيًا.</string>
+    <string name="about_token_tap">يمكن الضغط على الختم لفصل النصفين أو محاذاتهما.</string>
+    <string name="diagnostics">التشخيص</string>
+    <string name="diagnostics_policy">التبادل متوقف في نسخة الإصدار. لا تزال ملفات تعريف البروتوكول بحاجة إلى اعتماد.</string>
+    <string name="diagnostics_format">يجب فتح قفل الخزنة وفتح السجل المحلي للاطلاع على الصيغة الحالية. ويجب ترقية الخزنة ذات الصيغة الأقدم لاستخدام السجل.</string>
+    <string name="diagnostics_report">تقرير الإصدار</string>
+    <string name="diagnostics_privacy">تتم مشاركة هذا التقرير فقط. تبقى فحوص الجهاز على هذا الهاتف.</string>
+    <string name="diagnostics_share">مشاركة تقرير الإصدار</string>
+    <string name="diagnostics_close">إغلاق</string>
+    <string name="diagnostics_unavailable">تعذر على Pact قراءة إصدار النواة.</string>
+    <string name="diagnostics_share_failed">تعذر على Pact فتح قائمة المشاركة.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">تفويض الوصول إلى الخزنة</string>
+    <string name="vault_prompt_subtitle">يجب استخدام المقاييس الحيوية أو بيانات اعتماد الجهاز لعملية المفتاح هذه.</string>
+    <string name="tab_vault">الخزنة</string>
+    <string name="shortcut_open">فتح Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">قفل الخزنة</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">قفل الخزنة</string>
+    <string name="preview_payment">معاينة طلب دفع</string>
+    <string name="contacts_prompt_title">فتح جهات الاتصال المحفوظة</string>
+    <string name="tab_examples">الأمثلة</string>
+    <string name="tab_codes">الرموز</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="practice_contacts">فتح جهات الاتصال</string>
+    <string name="practice_requests">فتح الطلبات</string>
+    <string name="settings_practice">التمرين</string>
+    <string name="settings_help">المساعدة</string>
+    <string name="practice_finish">إنهاء التمرين</string>
+    <string name="practice_codes">مقارنة رموز نموذجية</string>
+    <string name="practice_replies">قراءة رد نموذجي</string>
+    <string name="system_settings">إعدادات النظام الخاصة بـ Pact</string>
+    <string name="about_pact">حول Pact</string>
+    <string name="mode_trial">الوضع التجريبي. يمكن فتح جهات الاتصال للإقران أو لاستئناف تبادل تجريبي.</string>
+    <string name="mode_local">الوضع المحلي. يمكن تجربة رد نموذجي. ويمكن معاينة المسودات، لكن لا يمكن إرسالها.</string>
+    <string name="import_lock">يجب تعيين قفل للشاشة، ثم فتح العنصر المشارك مرة أخرى.</string>
+    <string name="import_unavailable">تعذر على Pact فتح هذا العنصر. يجب إيقاف تسجيل الشاشة إذا كان قيد التشغيل، ثم فتح العنصر مرة أخرى.</string>
+    <string name="import_retry">فتح مرة أخرى</string>
+    <string name="import_close">إغلاق</string>
+</resources>

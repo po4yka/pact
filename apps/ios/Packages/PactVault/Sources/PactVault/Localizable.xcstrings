@@ -4,6 +4,12 @@
     "Close" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -81,6 +87,12 @@
     "Action canceled" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُلغي الإجراء"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -158,6 +170,12 @@
     "Anna and Boris met to link their phones. The edges of a split agreement fit together. Both codes must match on both phones. If one character differs, stop." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التقت Anna وBoris لإقران هاتفيهما. تتلاءم حافتا الاتفاق المقسوم. يجب أن يتطابق الرمزان على الهاتفين. إذا اختلف حرف واحد، فيجب التوقف."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -235,6 +253,12 @@
     "Anna sends an encrypted request to the phone she linked with Boris. It names the recipient, the amount and the deadline for a reply." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترسل Anna طلبًا مشفّرًا إلى الهاتف الذي أقرنته مع Boris. يحدد المستلم والمبلغ والموعد النهائي للرد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -312,6 +336,12 @@
     "At the last check, Pact retained recipient key version %@." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في آخر فحص، احتفظ Pact بإصدار مفتاح الاستلام ⁨%@⁩."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -389,6 +419,12 @@
     "Back" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رجوع"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -466,6 +502,12 @@
     "Both phones show the same sample code. 2, 4, 7." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض الهاتفان الرمز النموذجي نفسه. 2، 4، 7."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -543,6 +585,12 @@
     "Bytes kept for open requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البايتات المحتفظ بها للطلبات المفتوحة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -620,6 +668,12 @@
     "Canceled" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملغى"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -697,6 +751,12 @@
     "Cleanup keeps the history of decisions and does not make room for new records." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتفظ التنظيف بسجل القرارات ولا يوفر مساحة لسجلات جديدة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -774,6 +834,12 @@
     "Exchange is off in the release version. The protocol profiles still need approval." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التبادل متوقف في نسخة الإصدار. لا تزال ملفات تعريف البروتوكول بحاجة إلى اعتماد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -851,6 +917,12 @@
     "How can you check a request for money? This example does not link phones or send requests." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كيف يمكنك التحقق من طلب المال؟ لا يربط هذا المثال أي هواتف ولا يرسل أي طلبات."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -928,6 +1000,12 @@
     "In this test version, you can set up a vault, pair with a contact and send requests. The exercises use sample data. They never link phones or send requests." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في هذه النسخة التجريبية، يمكن إعداد خزنة، والإقران بجهة اتصال، وإرسال الطلبات. تستخدم التمارين بيانات نموذجية. ولا تقرن أي هواتف ولا ترسل أي طلبات."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1005,6 +1083,12 @@
     "Key version %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدار المفتاح ⁨%@⁩"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1082,6 +1166,12 @@
     "Pact encrypts the saved data with a new key. Your data stays. You cannot return to the previous key." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يشفّر Pact البيانات المحفوظة بمفتاح جديد. تبقى بياناتك. لا يمكنك العودة إلى المفتاح السابق."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1159,6 +1249,12 @@
     "Records" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السجلات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1236,6 +1332,12 @@
     "Records kept for open requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السجلات المحتفظ بها للطلبات المفتوحة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1313,6 +1415,12 @@
     "Rotate the encryption key?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل يتم تدوير مفتاح التشفير؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1390,6 +1498,12 @@
     "Storage, bytes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التخزين، بالبايت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1467,6 +1581,12 @@
     "The answer is no." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرد هو لا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1544,6 +1664,12 @@
     "Cancel" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1621,6 +1747,12 @@
     "Change not confirmed" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم تأكيد التغيير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1698,6 +1830,12 @@
     "Changing the encryption key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تغيير مفتاح التشفير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1775,6 +1913,12 @@
     "Changing the recipient key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تغيير مفتاح الاستلام"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1852,6 +1996,12 @@
     "Check again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفحص مرة أخرى"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1929,6 +2079,12 @@
     "Check recipient key storage" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فحص تخزين مفتاح الاستلام"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2006,6 +2162,12 @@
     "Check the last change" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فحص التغيير الأخير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2083,6 +2245,12 @@
     "Check the terms and the deadline. Approval applies only to that request. It cannot rule out fraud." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب فحص الشروط والموعد النهائي. تسري الموافقة على ذلك الطلب فقط. ولا يمكنها استبعاد الاحتيال."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2160,6 +2328,12 @@
     "Check your passcode in Settings. Pact needs a passcode to protect the vault on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب فحص رمز الدخول في الإعدادات. يحتاج Pact إلى رمز دخول لحماية الخزنة على هذا الجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2237,6 +2411,12 @@
     "Checking recipient key storage" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ فحص تخزين مفتاح الاستلام"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2314,6 +2494,12 @@
     "Checking vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ فحص الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2391,6 +2577,12 @@
     "Compare." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقارنة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2468,6 +2660,12 @@
     "Continue setup" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متابعة الإعداد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2545,6 +2743,12 @@
     "Continue setup on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متابعة الإعداد على هذا الجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2622,6 +2826,12 @@
     "Continuing setup" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ متابعة الإعداد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2699,6 +2909,12 @@
     "Create vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنشاء خزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2776,6 +2992,12 @@
     "Creating vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ إنشاء الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2853,6 +3075,12 @@
     "Decide." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قرار."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2930,6 +3158,12 @@
     "Device authentication is temporarily unavailable. Check again later." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مصادقة الجهاز غير متاحة مؤقتًا. يجب الفحص مرة أخرى لاحقًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3007,6 +3241,12 @@
     "Device support" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دعم الجهاز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3084,6 +3324,12 @@
     "Encryption key changed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تغيير مفتاح التشفير."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3161,6 +3407,12 @@
     "Exact terms." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شروط دقيقة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3238,6 +3490,12 @@
     "Example · %lld of %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المثال · %lld من %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3315,6 +3573,12 @@
     "Familiar voice." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صوت مألوف."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3392,6 +3656,12 @@
     "Family" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العائلة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3469,6 +3739,12 @@
     "Go to vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانتقال إلى الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3546,6 +3822,12 @@
     "Haptic feedback" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستجابة اللمسية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3623,6 +3905,12 @@
     "How Pact works" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كيف يعمل Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3700,6 +3988,12 @@
     "In Settings, open Face ID & Passcode and turn on a passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في الإعدادات، يجب فتح Face ID & Passcode وتفعيل رمز دخول."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3777,6 +4071,12 @@
     "In Settings, open Touch ID & Passcode and turn on a passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في الإعدادات، يجب فتح Touch ID & Passcode وتفعيل رمز دخول."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3854,6 +4154,12 @@
     "In Settings, turn on a device passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في الإعدادات، يجب تفعيل رمز دخول للجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3931,6 +4237,12 @@
     "In this version, you can set up a vault on your phone. The exercises use sample data. They never link phones or send requests." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في هذا الإصدار، يمكنك إعداد خزنة على هاتفك. تستخدم التمارين بيانات نموذجية. ولا تربط أي هواتف ولا ترسل أي طلبات."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4008,6 +4320,12 @@
     "Key for incoming requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفتاح الطلبات الواردة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4085,6 +4403,12 @@
     "It starts" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبدأ العملية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4162,6 +4486,12 @@
     "Lock vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قفل الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4239,6 +4569,12 @@
     "Locking the vault discards the unsaved name." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يؤدي قفل الخزنة إلى تجاهل الاسم غير المحفوظ."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4316,6 +4652,12 @@
     "Meet." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لقاء."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4393,6 +4735,12 @@
     "My vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خزنتي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4470,6 +4818,12 @@
     "Next scene" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المشهد التالي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4547,6 +4901,12 @@
     "One request." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طلب واحد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4624,6 +4984,12 @@
     "Open on this device" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح على هذا الجهاز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4701,6 +5067,12 @@
     "Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4778,6 +5150,12 @@
     "Pact cannot access the vault. Unlock your device and check again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لـ Pact الوصول إلى الخزنة. يجب فتح قفل جهازك والفحص مرة أخرى."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4855,6 +5233,12 @@
     "Pact cannot read this format. Check the vault again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لـ Pact قراءة هذه الصيغة. يجب فحص الخزنة مرة أخرى."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4932,6 +5316,12 @@
     "Pact cannot verify the vault. Keep the data and check the device again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لـ Pact التحقق من الخزنة. يجب الاحتفاظ بالبيانات وفحص الجهاز مرة أخرى."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5009,6 +5399,12 @@
     "Pact checks again when you return." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعيد Pact الفحص عند عودتك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5086,6 +5482,12 @@
     "Pact could not complete the operation. Try again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر على Pact إكمال العملية. يجب المحاولة مرة أخرى."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5163,6 +5565,12 @@
     "Pact stores your encrypted data on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يخزّن Pact بياناتك المشفّرة على هذا الجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5240,6 +5648,12 @@
     "Pause" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف مؤقت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5317,6 +5731,12 @@
     "Personal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شخصية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5394,6 +5814,12 @@
     "Play" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5471,6 +5897,12 @@
     "Preferences" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التفضيلات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5548,6 +5980,12 @@
     "Read a sample reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قراءة رد نموذجي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5625,6 +6063,12 @@
     "Real request?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طلب حقيقي؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5702,6 +6146,12 @@
     "Recipient key changed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تغيير مفتاح الاستلام."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5779,6 +6229,12 @@
     "Rotate encryption key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تدوير مفتاح التشفير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5856,6 +6312,12 @@
     "Rotate key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تدوير المفتاح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5933,6 +6395,12 @@
     "Rotate recipient key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تدوير مفتاح الاستلام"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6010,6 +6478,12 @@
     "Rotate the recipient key?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل يتم تدوير مفتاح الاستلام؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6087,6 +6561,12 @@
     "Save name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ الاسم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6164,6 +6644,12 @@
     "Saved name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم المحفوظ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6241,6 +6727,12 @@
     "Saving name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ حفظ الاسم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6318,6 +6810,12 @@
     "See an example" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاهدة مثال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6395,6 +6893,12 @@
     "Set a device passcode" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعيين رمز دخول للجهاز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6472,6 +6976,12 @@
     "Setup is incomplete" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإعداد غير مكتمل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6549,6 +7059,12 @@
     "Sign-in canceled" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُلغي تسجيل الدخول"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6626,6 +7142,12 @@
     "Signed reply." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رد موقّع."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6703,6 +7225,12 @@
     "Someone who sounds like Boris calls Anna and asks her to transfer money. She hangs up. How can she check who made the request?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتصل بـ Anna شخص يشبه صوته صوت Boris ويطلب منها تحويل المال. تنهي المكالمة. كيف يمكنها التحقق ممن أرسل الطلب؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6780,6 +7308,12 @@
     "Stored data" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات المخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6857,6 +7391,12 @@
     "The change may be saved. Unlock the vault to check it. Pact will not repeat the change." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ربما تم حفظ التغيير. يجب فتح قفل الخزنة لفحصه. لن يكرر Pact التغيير."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6934,6 +7474,12 @@
     "The encryption key protects data on this device. Changing it keeps your saved data." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحمي مفتاح التشفير البيانات على هذا الجهاز. يحتفظ تغييره ببياناتك المحفوظة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7011,6 +7557,12 @@
     "The number increases when you change the key." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يزداد الرقم عند تغيير المفتاح."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7088,6 +7640,12 @@
     "The previous key can only receive requests for up to 24 hours. A restart, an uncertain clock or another rotation ends this period immediately. After that, Pact cannot open requests for the previous key." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن للمفتاح السابق سوى استلام الطلبات لمدة تصل إلى 24 ساعة. تنهي إعادة التشغيل أو عدم دقة الساعة أو تدوير آخر هذه المدة فورًا. بعد ذلك لا يمكن لـ Pact فتح الطلبات المخصصة للمفتاح السابق."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7165,6 +7723,12 @@
     "The recipient key opens incoming requests. A separate key protects stored data." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح مفتاح الاستلام الطلبات الواردة. ويحمي مفتاح منفصل البيانات المخزنة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7242,6 +7806,12 @@
     "The saved name changed. Select a name again or use the saved name." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغير الاسم المحفوظ. يجب اختيار اسم مرة أخرى أو استخدام الاسم المحفوظ."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7319,6 +7889,12 @@
     "The phone Anna linked to Boris signed a refusal for this request. Anna sends no money." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقّع الهاتف الذي أقرنته Anna مع Boris رفضًا لهذا الطلب. لا ترسل Anna أي مال."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7396,6 +7972,12 @@
     "The stored recipient key matches this vault." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفتاح الاستلام المخزّن يطابق هذه الخزنة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7473,6 +8055,12 @@
     "The vault changed. Unlock it again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيرت الخزنة. يجب فتح قفلها مرة أخرى."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7550,6 +8138,12 @@
     "The vault is locked. Check it again to unlock it." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخزنة مقفلة. يجب فحصها مرة أخرى لفتح قفلها."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7627,6 +8221,12 @@
     "These checks do not test access to the vault." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تختبر هذه الفحوص الوصول إلى الخزنة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7704,6 +8304,12 @@
     "This device has no protected hardware for keys. The vault keeps its keys in the system keychain." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد في هذا الجهاز عتاد محمي للمفاتيح. تحتفظ الخزنة بمفاتيحها في سلسلة مفاتيح النظام."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7781,6 +8387,12 @@
     "This device has protected hardware for keys. Signing keys need a separate check." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في هذا الجهاز عتاد محمي للمفاتيح. تحتاج مفاتيح التوقيع إلى فحص منفصل."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7858,6 +8470,12 @@
     "This name helps you identify the vault on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يساعدك هذا الاسم على تمييز الخزنة على هذا الجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7935,6 +8553,12 @@
     "This setting applies until you restart Pact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يسري هذا الإعداد حتى تعيد تشغيل Pact."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8012,6 +8636,12 @@
     "This vault uses an earlier format. Upgrade it to use the journal. After the upgrade, older versions of Pact cannot open it. You cannot undo the upgrade." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تستخدم هذه الخزنة صيغة أقدم. يجب ترقيتها لاستخدام السجل. بعد الترقية، لن تتمكن الإصدارات الأقدم من Pact من فتحها. لا يمكنك التراجع عن الترقية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8089,6 +8719,12 @@
     "This vault uses the current format. The journal shows only local records. Exchange is off in the release version." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تستخدم هذه الخزنة الصيغة الحالية. يعرض السجل القيود المحلية فقط. التبادل متوقف في نسخة الإصدار."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8166,6 +8802,12 @@
     "To see the vault format, unlock the vault and open Local journal. Preparing the journal upgrades a vault in an earlier format." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للاطلاع على صيغة الخزنة، يجب فتح قفل الخزنة وفتح السجل المحلي. يؤدي تجهيز السجل إلى ترقية خزنة ذات صيغة أقدم."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8243,6 +8885,12 @@
     "Try again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحاولة مرة أخرى"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8320,6 +8968,12 @@
     "Try it" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التجربة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8397,6 +9051,12 @@
     "Try sample codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجربة رموز نموذجية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8474,6 +9134,12 @@
     "Unlock vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح قفل الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8551,6 +9217,12 @@
     "Unlocking vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ فتح قفل الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8628,6 +9300,12 @@
     "Unsaved change" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير غير محفوظ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8705,6 +9383,12 @@
     "Use biometric authentication or your device passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب استخدام المصادقة بالمقاييس الحيوية أو رمز دخول جهازك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8782,6 +9466,12 @@
     "Use saved name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام الاسم المحفوظ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8859,6 +9549,12 @@
     "Use your device passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب استخدام رمز دخول جهازك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8936,6 +9632,12 @@
     "Vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9013,6 +9715,12 @@
     "Vault checked. Review the current values. Pact did not repeat the change." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم فحص الخزنة. يجب مراجعة القيم الحالية. لم يكرر Pact التغيير."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9090,6 +9798,12 @@
     "Vault locked" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخزنة مقفلة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9167,6 +9881,12 @@
     "Vault name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسم الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9244,6 +9964,12 @@
     "Vault name saved." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم حفظ اسم الخزنة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9321,6 +10047,12 @@
     "Vault unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخزنة غير متاحة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9398,6 +10130,12 @@
     "What if the reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وماذا لو كان الرد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9475,6 +10213,12 @@
     "Work" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العمل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9552,6 +10296,12 @@
     "Your local vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خزنتك المحلية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9629,6 +10379,12 @@
     "Your vault is locked. You can try again when you are ready." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خزنتك مقفلة. يمكنك المحاولة مرة أخرى عند الاستعداد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9706,6 +10462,12 @@
     "in person." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حضوريًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9783,6 +10545,12 @@
     "is yes?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9860,6 +10628,12 @@
     "yourself." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بنفسك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9937,6 +10711,12 @@
     "Local journal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السجل المحلي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10014,6 +10794,12 @@
     "Not prepared" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير مجهّز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10091,6 +10877,12 @@
     "Prepared" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجهّز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10168,6 +10960,12 @@
     "Local journal prepared." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تجهيز السجل المحلي."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10245,6 +11043,12 @@
     "No local contacts." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد جهات اتصال محلية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10322,6 +11126,12 @@
     "Prepare a private journal for contact restrictions and request history on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجهيز سجل خاص لقيود جهات الاتصال وسجل الطلبات على هذا الجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10399,6 +11209,12 @@
     "Preparing journal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تجهيز السجل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10476,6 +11292,12 @@
     "Prepare journal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجهيز السجل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10553,6 +11375,12 @@
     "The upgrade does not import trial data or enable public exchange." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تستورد الترقية بيانات تجريبية ولا تفعّل التبادل العام."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10630,6 +11458,12 @@
     "Upgrade this vault?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تتم ترقية هذه الخزنة؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10707,6 +11541,12 @@
     "Upgrade vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترقية الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10784,6 +11624,12 @@
     "Older versions of Pact will no longer open this vault." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لن تتمكن الإصدارات الأقدم من Pact من فتح هذه الخزنة بعد الآن."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10861,6 +11707,12 @@
     "Received request" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طلب مستلم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10938,6 +11790,12 @@
     "Sent request" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طلب مرسل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11015,6 +11873,12 @@
     "Deadline" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموعد النهائي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11092,6 +11956,12 @@
     "Active" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نشط"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11169,6 +12039,12 @@
     "Suspended" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موقوف مؤقتًا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11246,6 +12122,12 @@
     "Revoked" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الثقة ملغاة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11323,6 +12205,12 @@
     "Awaiting review" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في انتظار المراجعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11400,6 +12288,12 @@
     "Awaiting reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في انتظار الرد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11477,6 +12371,12 @@
     "Approved" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت الموافقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11554,6 +12454,12 @@
     "Declined" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرفوض"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11631,6 +12537,12 @@
     "Expired" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منتهي الصلاحية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11708,6 +12620,12 @@
     "Invalidated by a trust change" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُبطل بسبب تغيير في الثقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11785,6 +12703,12 @@
     "Access history" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجل الوصول"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11862,6 +12786,12 @@
     "A new review is required. No answer has been saved." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلزم مراجعة جديدة. لم يتم حفظ أي رد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11939,6 +12869,12 @@
     "Wait for an answer. Do not repeat the request." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب انتظار رد، وعدم تكرار الطلب."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12016,6 +12952,12 @@
     "An answer was saved. Do not sign again. Delivery is unavailable here." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم حفظ رد. لا يجوز التوقيع مرة أخرى. التسليم غير متاح هنا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12093,6 +13035,12 @@
     "Check the saved result." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب فحص النتيجة المحفوظة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12170,6 +13118,12 @@
     "Lock and reopen the vault to check the saved state." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب قفل الخزنة وإعادة فتحها لفحص الحالة المحفوظة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12247,6 +13201,12 @@
     "Resolve the access restriction before a new request." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب رفع قيد الوصول قبل طلب جديد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12324,6 +13284,12 @@
     "The journal is almost full. A new entry may not fit." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السجل ممتلئ تقريبًا. قد لا يتسع لإدخال جديد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12401,6 +13367,12 @@
     "Bytes eligible for removal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البايتات القابلة للإزالة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12478,6 +13450,12 @@
     "Journal capacity" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سعة السجل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12555,6 +13533,12 @@
     "Diagnostics" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التشخيص"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12632,6 +13616,12 @@
     "Device checks" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فحوص الجهاز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12709,6 +13699,12 @@
     "Share build report" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة تقرير الإصدار"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12786,6 +13782,12 @@
     "Pact could not read the core version." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر على Pact قراءة إصدار النواة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12863,6 +13865,12 @@
     "Build report" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقرير الإصدار"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12940,6 +13948,12 @@
     "Only the text in this section is shared. Device checks stay on this phone." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتم مشاركة النص في هذا القسم فقط. تبقى فحوص الجهاز على هذا الهاتف."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13017,6 +14031,12 @@
     "Delete request and reply data?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل يتم حذف بيانات الطلبات والردود؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13094,6 +14114,12 @@
     "Delete data of closed entries" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف بيانات الإدخالات المغلقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13171,6 +14197,12 @@
     "Request and reply data deleted." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم حذف بيانات الطلبات والردود."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13248,6 +14280,12 @@
     "Days after deadline before automatic cleanup" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأيام بعد الموعد النهائي قبل التنظيف التلقائي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13325,6 +14363,12 @@
     "This permanently removes request and reply data for closed entries, even recent ones. Pending operations and replies still available for delivery are kept." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يزيل هذا نهائيًا بيانات الطلبات والردود للإدخالات المغلقة، حتى الحديثة منها. يتم الاحتفاظ بالعمليات المعلّقة وبالردود التي لا تزال متاحة للتسليم."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13402,6 +14446,12 @@
     "A local name does not verify this contact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم المحلي لا يتحقق من جهة الاتصال هذه."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13479,6 +14529,12 @@
     "A restart or a clock change can close the time window early. Reopen the vault to check the current state." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لإعادة التشغيل أو تغيير في الساعة إغلاق النافذة الزمنية مبكرًا. يجب إعادة فتح الخزنة لفحص الحالة الحالية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

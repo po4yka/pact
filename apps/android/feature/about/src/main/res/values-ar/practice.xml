@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">التمرين</string>
+    <string name="request_lesson">قراءة رد</string>
+    <string name="request_notice">للتمرين فقط. لا يرسل هذا التمرين أي طلبات.</string>
+    <string name="request_question">ماذا يمكن استنتاجه؟</string>
+    <string name="contact_lesson">مقارنة رمزين</string>
+    <string name="contact_notice">رموز نموذجية. لا توجد أجهزة مرتبطة.</string>
+    <string name="contact_instruction">يجب مقارنة كل زوج. تساعد العلامات على معرفة الموضع فقط.</string>
+    <string name="contact_same">كل الصفوف متطابقة</string>
+    <string name="contact_explain">حضوريًا، يعرض كل هاتف عمودًا واحدًا. يجب مقارنة الصفوف التي تحمل الرقم نفسه، والتوقف إذا اختلف أي حرف.</string>
+    <string name="contact_equal">كل الصفوف متطابقة. يتطلب الفحص الحقيقي أيضًا أن تتأكد من هوية من معك.</string>
+    <string name="contact_difference">الرمزان مختلفان في الصف \u2068%1$s\u2069. يجب إيقاف المقارنة.</string>
+    <string name="contact_row">الصف \u2068%1$s\u2069</string>
+    <string name="contact_retry">رموز جديدة</string>
+    <string name="lesson_correct">صحيح</string>
+    <string name="lesson_review">مراجعة الشرح</string>
+    <string name="lesson_next">المثال التالي</string>
+    <string name="lesson_reset">البدء من جديد</string>
+    <string name="lesson_count">المثال \u2068%1$s\u2069 من \u2068%2$s\u2069</string>
+    <string name="request_decline">وقّع الجهاز رفضًا. التوقيعان كلاهما صالحان.</string>
+    <string name="request_decline_why">تُظهر التوقيعات مفاتيح الأجهزة التي وقّعت الرد. رفض الجهاز الطلب.</string>
+    <string name="request_expired">انقضى الموعد النهائي قبل وصول الرد.</string>
+    <string name="request_expired_why">لا يمكن لرد متأخر تأكيد هذا الطلب. يمكن بدء فحص جديد عند الحاجة.</string>
+    <string name="request_invalid">أحد التوقيعين لا يطابق المفتاح المتوقع.</string>
+    <string name="request_invalid_why">لا يمكن الاعتماد على هذا الرد. يجب فحص المفاتيح معًا حضوريًا.</string>
+    <string name="request_unknown">أُغلق التطبيق قبل أن يتمكن من التحقق من نتيجة إرسال رد.</string>
+    <string name="request_unknown_why">يجب فحص الحالة المحفوظة قبل المحاولة مرة أخرى. لا يثبت الانقطاع أن الإرسال فشل.</string>
+    <string name="request_approve">وقّع الجهاز موافقة. اجتاز التوقيعان وفحص الموعد النهائي التحقق.</string>
+    <string name="request_approve_why">وافق الجهاز على هذا الطلب. لا يثبت هذا أن دفعًا قد تم.</string>
+    <string name="approved">تمت الموافقة على الطلب</string>
+    <string name="declined">تم رفض الطلب</string>
+    <string name="invalid">تعذر التحقق من الرد</string>
+    <string name="expired">انقضى الموعد النهائي</string>
+    <string name="unknown">النتيجة غير معروفة</string>
+    <string name="requests_title">رد نموذجي</string>
+    <string name="contacts_title">رموز نموذجية</string>
+    <string name="lesson_your_answer">إجابتك: \u2068%1$s\u2069</string>
+    <string name="lesson_correct_answer">الإجابة الصحيحة: \u2068%1$s\u2069</string>
+    <string name="contact_marked">الصفوف المعلَّمة: \u2068%1$s\u2069 من \u2068%2$s\u2069</string>
+    <string name="contact_different">الرمزان مختلفان</string>
+    <string name="contact_which">أي صف يختلف؟</string>
+    <string name="contact_back">العودة إلى الرمزين</string>
+</resources>

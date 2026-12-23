@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">جرى التحقق من المفاتيح حضوريًا</string>
+    <string name="preview_fact_device">الرد من جهاز Boris المسموح به</string>
+    <string name="preview_fact_request">تم تأكيد الطلب ببيانات الدفع هذه</string>
+    <string name="preview_fact_fresh">الرد خاص بطلبك الحالي</string>
+    <string name="preview_fact_check">يلزم إجراء فحص جديد</string>
+    <string name="preview_fact_check_detail">تعذر على Pact الحصول على بيانات المفاتيح الحالية لجهة الاتصال هذه.</string>
+    <string name="preview_section_terms">الشروط</string>
+    <string name="preview_section_result">النتيجة</string>
+    <string name="preview_term_amount">المبلغ</string>
+    <string name="preview_term_payee">المستفيد</string>
+    <string name="preview_term_account">الحساب</string>
+    <string name="preview_term_purpose">الغرض</string>
+    <string name="preview_term_answer_by">الرد قبل</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">إيجار ديسمبر، الشقة في الطابق الثاني</string>
+    <string name="preview_value_answer_by">2 ديسمبر 2026، 14:05</string>
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">هاتف Pixel الخاص بـ Boris</string>
+</resources>
