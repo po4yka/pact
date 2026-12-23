@@ -44,10 +44,11 @@
                 case .paused: restricted
                 }
             guard matches, !query.isEmpty else { return matches }
-            let normalized = query.filter { !$0.isWhitespace }.lowercased()
+            let normalized = query.filter { !$0.isWhitespace }.uppercased()
             if normalized.isEmpty { return true }
             return [contact.name, contact.localAlias ?? "", contact.fingerprint].contains {
-                $0.filter { !$0.isWhitespace }.lowercased().contains(normalized)
+                $0.filter { !$0.isWhitespace }.uppercased()
+                    .range(of: normalized, options: .diacriticInsensitive) != nil
             }
         }
     }

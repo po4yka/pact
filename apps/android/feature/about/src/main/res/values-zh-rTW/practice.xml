@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">練習</string>
+    <string name="request_lesson">閱讀回覆</string>
+    <string name="request_notice">僅供練習。此練習不會傳送任何請求。</string>
+    <string name="request_question">你能得出什麼結論？</string>
+    <string name="contact_lesson">比對兩組代碼</string>
+    <string name="contact_notice">範例代碼。沒有連結任何裝置。</string>
+    <string name="contact_instruction">比對每一組。標記只用來幫你記住位置。</string>
+    <string name="contact_same">所有列都相符</string>
+    <string name="contact_explain">當面操作時，每支手機顯示一欄。比對編號相同的列。只要有任何字元不同就停止。</string>
+    <string name="contact_equal">所有列都相符。實際查核時，你還必須確認身邊的人是誰。</string>
+    <string name="contact_difference">第 %1$s 列的代碼不同。停止比對。</string>
+    <string name="contact_row">第 %1$s 列</string>
+    <string name="contact_retry">新代碼</string>
+    <string name="lesson_correct">正確</string>
+    <string name="lesson_review">查看說明</string>
+    <string name="lesson_next">下一個範例</string>
+    <string name="lesson_reset">重新開始</string>
+    <string name="lesson_count">範例 %1$s/%2$s</string>
+    <string name="request_decline">裝置簽署了拒絕。兩組簽章皆有效。</string>
+    <string name="request_decline_why">簽章可顯示是哪些裝置金鑰簽署了回覆。該裝置拒絕了請求。</string>
+    <string name="request_expired">回覆送達前期限已過。</string>
+    <string name="request_expired_why">逾期的回覆無法確認此請求。如有需要，請開始新的查核。</string>
+    <string name="request_invalid">有一個簽章與預期的金鑰不符。</string>
+    <string name="request_invalid_why">你不能依賴此回覆。請一起當面檢查金鑰。</string>
+    <string name="request_unknown">App 在能夠驗證回覆傳送結果之前就關閉了。</string>
+    <string name="request_unknown_why">再試一次之前，請先檢查已儲存的狀態。中斷並不代表傳送失敗。</string>
+    <string name="request_approve">裝置簽署了核准。兩組簽章和期限檢查皆通過。</string>
+    <string name="request_approve_why">該裝置核准了此請求。這不代表已經付款。</string>
+    <string name="approved">請求已核准</string>
+    <string name="declined">請求已拒絕</string>
+    <string name="invalid">無法驗證回覆</string>
+    <string name="expired">期限已過</string>
+    <string name="unknown">結果不明</string>
+    <string name="requests_title">範例回覆</string>
+    <string name="contacts_title">範例代碼</string>
+    <string name="lesson_your_answer">你的回答：%1$s</string>
+    <string name="lesson_correct_answer">正確答案：%1$s</string>
+    <string name="contact_marked">已標記列數：%1$s/%2$s</string>
+    <string name="contact_different">代碼不同</string>
+    <string name="contact_which">哪一列不同？</string>
+    <string name="contact_back">返回代碼</string>
+</resources>

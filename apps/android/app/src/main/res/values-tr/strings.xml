@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Kasa erişimine izin verin</string>
+    <string name="vault_prompt_subtitle">Bu anahtar işlemi için biyometrik bilginizi veya cihaz kimlik doğrulamanızı kullanın.</string>
+    <string name="tab_vault">Kasa</string>
+    <string name="shortcut_open">Pact’i aç</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Kasayı kilitle</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Kasayı kilitle</string>
+    <string name="preview_payment">Ödeme isteğini önizle</string>
+    <string name="contacts_prompt_title">Kayıtlı kişileri aç</string>
+    <string name="tab_examples">Örnekler</string>
+    <string name="tab_codes">Kodlar</string>
+    <string name="tab_settings">Ayarlar</string>
+    <string name="practice_contacts">Kişileri aç</string>
+    <string name="practice_requests">İstekleri aç</string>
+    <string name="settings_practice">Alıştırma</string>
+    <string name="settings_help">Yardım</string>
+    <string name="practice_finish">Alıştırmayı bitir</string>
+    <string name="practice_codes">Örnek kodları karşılaştır</string>
+    <string name="practice_replies">Örnek bir yanıt oku</string>
+    <string name="system_settings">Pact için sistem ayarları</string>
+    <string name="about_pact">Pact hakkında</string>
+    <string name="mode_trial">Deneme modu. Eşleşmek veya bir test veri alışverişini sürdürmek için Kişiler’i açın.</string>
+    <string name="mode_local">Yerel mod. Örnek bir yanıtı deneyin. Taslakları önizleyebilirsiniz ancak gönderemezsiniz.</string>
+    <string name="import_lock">Ekran kilidi ayarlayın, ardından paylaşılan öğeyi yeniden açın.</string>
+    <string name="import_unavailable">Pact bu öğeyi açamadı. Ekran kaydı açıksa durdurun, ardından öğeyi yeniden açın.</string>
+    <string name="import_retry">Yeniden aç</string>
+    <string name="import_close">Kapat</string>
+</resources>

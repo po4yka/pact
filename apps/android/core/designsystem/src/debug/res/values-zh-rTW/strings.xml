@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">金鑰已當面驗證</string>
+    <string name="preview_fact_device">回覆來自 Boris 的獲准裝置</string>
+    <string name="preview_fact_request">含有這些付款資料的請求已確認</string>
+    <string name="preview_fact_fresh">此回覆是針對你目前的請求</string>
+    <string name="preview_fact_check">需要重新查核</string>
+    <string name="preview_fact_check_detail">Pact 無法取得此聯絡人的最新金鑰資料。</string>
+
+    <string name="preview_section_terms">條件</string>
+    <string name="preview_section_result">結果</string>
+    <string name="preview_term_amount">金額</string>
+    <string name="preview_term_payee">收款人</string>
+    <string name="preview_term_account">帳戶</string>
+    <string name="preview_term_purpose">用途</string>
+    <string name="preview_term_answer_by">回覆期限</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">十二月房租，二樓公寓</string>
+    <string name="preview_value_answer_by">2026年12月2日 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Boris 的 Pixel</string>
+</resources>

@@ -3,6 +3,12 @@
   "strings": {
     "CFBundleDisplayName": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -15,10 +21,34 @@
             "value": "Pact Test"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Test Pact"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
           }
         },
         "ru": {
@@ -26,11 +56,35 @@
             "state": "translated",
             "value": "Тест Pact"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
         }
       }
     },
     "NSFaceIDUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test verwendet Face ID oder Ihren Code, um auf diesem Gerät eine Testnachricht zu signieren."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -43,16 +97,58 @@
             "value": "Pact Test usa Face ID o tu código para firmar un mensaje de prueba en este dispositivo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test utilise Face ID ou votre code pour signer un message de test sur cet appareil."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Test Pact usa Face ID o il codice per firmare un messaggio di test su questo dispositivo."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Testは、この端末でテストメッセージに署名するために、Face IDまたはパスコードを使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test는 이 기기에서 테스트 메시지에 서명할 때 Face ID 또는 암호를 사용해요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pact Test usa o Face ID ou o seu código para assinar uma mensagem de teste neste dispositivo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Тест Pact использует Face ID или код-пароль для подписи тестового сообщения на этом устройстве."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test, bu cihazda bir test mesajını imzalamak için Face ID’nizi veya parolanızı kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test 使用面容 ID 或你的密码在这台设备上对测试消息签名。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test 使用 Face ID 或你的密碼在此裝置上簽署測試訊息。"
           }
         }
       }

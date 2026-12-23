@@ -22,9 +22,17 @@ android {
         generateLocaleConfig = true
         localeFilters +=
             listOf(
+                "de",
                 "en",
+                "fr",
                 "it",
+                "ja",
+                "ko",
+                "pt-rBR",
                 "ru",
+                "tr",
+                "zh-rCN",
+                "zh-rTW",
                 "b+es+419",
             )
     }

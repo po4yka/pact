@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Autorizar o acesso ao cofre</string>
+    <string name="vault_prompt_subtitle">Use sua biometria ou a credencial do dispositivo para esta operação de chave.</string>
+    <string name="tab_vault">Cofre</string>
+    <string name="shortcut_open">Abrir o Pact</string>
+    <string name="shortcut_lock_short">Trancar cofre</string>
+    <string name="shortcut_lock_long">Trancar o cofre</string>
+    <string name="preview_payment">Pré-visualizar um pedido de pagamento</string>
+    <string name="contacts_prompt_title">Abrir contatos salvos</string>
+    <string name="tab_examples">Exemplos</string>
+    <string name="tab_codes">Códigos</string>
+    <string name="tab_settings">Configurações</string>
+    <string name="practice_contacts">Abrir contatos</string>
+    <string name="practice_requests">Solicitações abertas</string>
+    <string name="settings_practice">Prática</string>
+    <string name="settings_help">Ajuda</string>
+    <string name="practice_finish">Concluir prática</string>
+    <string name="practice_codes">Comparar códigos de exemplo</string>
+    <string name="practice_replies">Ler uma resposta de exemplo</string>
+    <string name="system_settings">Configurações do sistema para o Pact</string>
+    <string name="about_pact">Sobre o Pact</string>
+    <string name="mode_trial">Modo de teste. Abra Contatos para emparelhar ou retomar uma troca de teste.</string>
+    <string name="mode_local">Modo local. Teste uma resposta de exemplo. Você pode pré-visualizar rascunhos, mas não pode enviá-los.</string>
+    <string name="import_lock">Defina um bloqueio de tela e abra de novo o item compartilhado.</string>
+    <string name="import_unavailable">O Pact não conseguiu abrir este item. Interrompa a gravação de tela, se estiver ativa, e abra o item de novo.</string>
+    <string name="import_retry">Abrir de novo</string>
+    <string name="import_close">Fechar</string>
+</resources>

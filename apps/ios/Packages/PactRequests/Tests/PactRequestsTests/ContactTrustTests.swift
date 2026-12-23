@@ -8,6 +8,20 @@
     @testable import PactRequests
 
     struct ContactTrustTests {
+        @Test func searchMatchesTurkishDottedAndDotlessI() {
+            let contact = SavedContact(id: Data([1]), name: "İpek Işık", fingerprint: "AB")
+            for query in ["ipek", "İPEK", "ışık", "IŞIK", "isik"] {
+                #expect(
+                    DirectoryFilter.all.includes(
+                        contact,
+                        trust: .empty,
+                        paused: false,
+                        query: query
+                    )
+                )
+            }
+        }
+
         @Test func searchUsesNamesAndFullFingerprintsButDoesNotBypassAccess() {
             let id = Data([1])
             let contact = SavedContact(

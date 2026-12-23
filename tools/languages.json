@@ -46,5 +46,101 @@
     "\\bimposible\\s+(?:de\\s+)?(?:hackear|romper|falsificar)\\b",
     "\\bno\\s+se\\s+pueden?\\s+(?:hackear|romper|falsificar)\\b",
     "\\bno\\s+pueden?\\s+(?:ser\\s+(?:hackead|rot|falsificad)[oa]s?|(?:hackear|romper|falsificar)se)\\b"
+  ],
+  "de": [
+    "\\bunknackbar",
+    "\\bunhackbar",
+    "\\bunbrechbar",
+    "\\b(?:fälschungs|hacker)sicher",
+    "\\bquanten[-\\s]?(?:sicher|fest|resistent)",
+    "\\b(?:betrug|ein\\s+einbruch|ein\\s+angriff|(?:eine\\s+)?fälschung)\\s+(?:ist\\s+(?:unmöglich|ausgeschlossen)|(?:unmöglich|ausgeschlossen)\\s+ist)\\b",
+    "(?<!\\bsie )(?<!\\bsich )(?<!\\bsie nicht )(?<!\\bsich nicht )\\b(?:100\\s*(?:%|prozent)(?:ig)?|100-prozentig|vollkommen|völlig|total|perfekt|komplett|absolut|vollständig|hundertprozentig)\\s+(?:sicher(?:e[mnrs]?)?|geschützt(?:e[mnrs]?)?)(?!\\w)",
+    "\\bgarantiert\\s+(?:sicher|geschützt)(?:e[mnrs]?)?(?!\\w)",
+    "\\bmilitär(?:ische[mnrs]?\\s+|[-\\s]?)(?:niveau|grad|standard|stärke|qualität|klasse)",
+    "\\b\\w*(?:überweisung|übertragung|transfer)\\s+ist\\s+sicher(?!\\w)",
+    "\\b(?:kann|können)\\s+(?:nicht|nie(?:mals)?)\\s+(?:gehackt|geknackt|gebrochen|gefälscht)\\s+werden\\b",
+    "\\b(?:nicht|nie(?:mals)?)\\s+(?:gehackt|geknackt|gebrochen|gefälscht)\\s+werden\\s+(?:kann|können)\\b"
+  ],
+  "fr": [
+    "\\b(?:inviolables?|incassables?|inpiratables?|impiratables?|infalsifiables?)\\b",
+    "\\bquantique[-\\s]+(?:sûr|sécurisé)",
+    "\\b(?:à\\s+l['’]épreuve|résistante?s?|immunisée?s?)\\s+(?:du|des|au|aux|de\\s+l['’]|d['’]|à\\s+l['’]|contre\\s+(?:le|les|l['’]))\\s*(?:\\w+\\s+){0,3}quantiques?\\b",
+    "\\b(?:fraudes?|piratages?|intrusions?|effractions?|attaques?|falsifications?|contrefaçons?)\\s+(?:(?:est|sont)\\s+)?impossibles?\\b",
+    "(?<!\\bpas\\s)\\b(?:100\\s*%|complètement|totalement|parfaitement|absolument|entièrement)\\s+(?:sûre?s?|sécurisée?s?|protégée?s?|sans\\s+(?:risque|danger))(?!\\w)",
+    "\\b(?:sécurité|sûreté)\\s+(?:garantie|absolue|totale|parfaite)\\b",
+    "\\bgarantie?s?\\s+(?:sûre?s?|sécurisée?s?|sans\\s+(?:risque|danger))\\b",
+    "\\b(?:qualité|niveau|grade)\\s+militaire\\b",
+    "\\ble\\s+(?:virement|transfert)\\s+est\\s+(?:sûr|sécurisé|sans\\s+(?:risque|danger))\\b",
+    "\\bne\\s+(?:peut|peuvent|pourra|pourront)\\s+(?:(?:pas|jamais|plus)\\s+)?être\\s+(?:(?:piraté|cassé|brisé|falsifié)e?s?|contrefaite?s?)\\b",
+    "(?<!\\bpas\\s)\\b(?:sûre?s?|sécurisée?s?|protégée?s?)\\s+à\\s+100\\s*%",
+    "\\bimpossibles?\\s+(?:à|de)\\s+(?:pirater|casser|falsifier|contrefaire)\\b"
+  ],
+  "ja": [
+    "解読(?:は|も|することは)?(?:不可能|不能|できません|できない|されません|されない|されることはありません)|(?:決して|絶対に)破られ|破られ(?:ません|ない|ることはありません)|破ることは(?:不可能|できません)",
+    "ハッキング(?:は|も|することは)?(?:不可能|不能|できません|できない|されません|されない|されることはありません)",
+    "(?:耐量子(?!計算機)(?!暗号)|量子(?:コンピューター?)?(?:でも|にも|に対して)?(?:安全|解読(?:は)?(?:不可能|不能|できません|できない|されません)))",
+    "(?:詐欺|不正|侵入|攻撃|偽造|なりすまし)(?:は|が|も)?(?:不可能|不能|できません|できない|ありえません|あり得ません|起き(?:ません|ない)|起こり(?:え|得)(?:ません|ない))",
+    "(?:(?:100\\s*[%％]|完全|完璧|絶対)(?:に|な|で)?|絶対的に)(?:安全|セキュア)(?!とは(?:限|言え|いえ)|では(?:ありません|ない))",
+    "安全(?:性)?(?:は|が|を)?保証(?!(?:され|でき|し)(?:ません|ない)|するものではありません)|安全であることを保証(?!(?:でき|し)(?:ません|ない)|するものではありません)|保証された安全",
+    "(?:軍事|軍用|軍隊)(?:レベル|グレード|級|並み)",
+    "(?:送金|振込|振込み|振り込み)(?:は|も|しても)安全(?!とは(?:限|言え|いえ)|では(?:ありません|ない))",
+    "(?:突破|偽造|改ざん)(?:は|も|することは)?(?:不可能|不能|できません|できない|されません|されない|されることはありません)"
+  ],
+  "ko": [
+    "(?:뚫을|뚫릴|깰|깨질|깨뜨릴|깨트릴|부술)\\s*수(?:가|는|도|조차)?\\s*없|뚫리지\\s*않(?!았|도록|게|으려|는지)|(?:암호화?|보안|보호)(?:가|는|이|은)?\\s*(?:절대\\s*)?(?:깨|부서)지지\\s*않(?!았|도록|게|으려|는지)|(?:깨|부서)지지\\s*않는\\s*(?:암호|보안|보호)",
+    "해킹(?:이|은|을|도)?\\s*(?:절대\\s*)?(?:(?:할|될|당할)\\s*수(?:가|는|도|조차)?\\s*없|불가(?!피)|(?:되|당하)지\\s*않(?!았|도록|게|으려|는지)|하지\\s*못(?!했|하게|하도록))",
+    "(?:양자|퀀텀)\\s*(?:(?:컴퓨터|컴퓨팅|공격|시대)[^.\\n<]{0,12}?)?(?:에도|에|로부터)?\\s*(?:안전(?!\\s*번호|하지)|면역|세이프|프루프)",
+    "(?:사기|침입|공격|위조|해킹)(?:는|은|가|이)?\\s*(?:절대\\s*)?(?:불가(?!피)|(?:일어날|발생할|있을|통할|성공할)\\s*(?:수|일)(?:이|가|는|은|도)?\\s*없)|(?:사기(?:를)?\\s*당할|침입할|공격할)\\s*(?:수|일)(?:이|가|는|은|도)?\\s*없",
+    "(?:100\\s*(?:%|퍼센트|프로)|완전히?|완벽(?:히|하게)|절대(?:로|적으로)?|전적으로|무조건)\\s*안전(?!\\s*(?:번호|코드)|하지)|(?:완벽|완전|철통|절대적인?)(?:한|\\s*같은)?\\s*(?:보안|안전)(?!\\s*(?:번호|코드|키|칩|설정|업데이트)|하지)",
+    "(?:안전|보안)(?:성|함)?(?:이|을|은|도|하다고)?\\s*(?:보장|보증)(?!서|\\s*(?:하지|되지|받지|(?:할|될)\\s*수|못|안\\s))|(?:보장|보증)(?:된|되는|하는)\\s*(?:안전|보안)",
+    "(?:군사용?|군용|군대|국방|밀리터리)\\s*(?:등급|수준|급|그레이드)",
+    "(?:송금|이체)(?:은|는|이|가)?\\s*안전(?:해(?!\\s*보|야|지)|합|함|하(?:니|며|고|므로|다(?!고|는|면)))|안전한\\s*(?:송금|이체)(?:이에요|예요|입니다)|(?:송금|이체)해도\\s*안전(?!하지|한지)",
+    "(?:위조|변조)(?:를)?\\s*(?:할|될)\\s*수(?:가|는|도|조차)?\\s*없|(?:위조|변조)(?:가|는)?\\s*(?:절대\\s*)?불가(?!피)|(?:위조|변조)되지\\s*않(?!았|도록|게|으려|으면|는지|는\\s*한)|(?:누구도|아무도|절대|결코)[^.\\n<]{0,16}?해독(?:할|될)\\s*수(?:가|는|도|조차)?\\s*없|해독(?:이|은)?\\s*불가(?:능)?한\\s*암호"
+  ],
+  "pt-BR": [
+    "(?<!n[ãa]o\\s[ée]\\s)\\b(?:inquebr[áa]|inviol[áa]|infalsific[áa]|inhacke[áa]|n[ãa]o\\s+hacke[áa])ve(?:l|is)\\b",
+    "\\bà\\s+prova\\s+de\\s+(?:hackers?|fraudes?|ataques?|invas(?:[ãa]o|[õo]es)|falsifica(?:[çc][ãa]o|[çc][õo]es)|viola(?:[çc][ãa]o|[çc][õo]es))\\b",
+    "(?<!n[ãa]o\\s[ée]\\s)\\bimposs[íi]ve(?:l|is)\\s+(?:de\\s+)?(?:ser(?:em)?\\s+(?:hackead|invadid|quebrad|falsificad|forjad|fraudad|burlad|violad|adulterad)[oa]s?|hackear|invadir|quebrar|falsificar|forjar|fraudar|burlar|violar|adulterar)\\b",
+    "\\bn[ãa]o\\s+(?:[ée]|ser[áa])\\s+poss[íi]vel\\s+(?:hackear|invadir|quebrar|falsificar|forjar|fraudar|burlar|violar|adulterar)\\b",
+    "\\b(?:(?:[àa]\\s+prova\\s+de|segur[oa]s?\\s+contra|resistentes?\\s+(?:[àa]s?|aos?))\\s+(?:(?:[ao]s?|de|ataques?|computador(?:es)?|computa[çc][ãa]o)\\s+){0,4}qu[âa]ntic[oa]s?|quanticamente\\s+segur[oa]s?)\\b",
+    "\\b(?:fraudes?|invas(?:[ãa]o|[õo]es)|ataques?|falsifica(?:[çc][ãa]o|[çc][õo]es))\\s+(?:[ée]|s[ãa]o|ser[áa]|ser[ãa]o)\\s+imposs[íi]ve(?:l|is)\\b(?!\\s+de\\b)",
+    "(?<!n[ãa]o\\s[ée]\\s)\\b(?:100\\s*%|(?:100|cem)\\s+por\\s+cento|completamente|totalmente|perfeitamente|absolutamente|inteiramente|plenamente)\\s+(?:segur|protegid)[oa]s?\\b",
+    "\\b(?:seguran[çc]a\\s+(?:[ée]\\s+)?garantida|garantidamente\\s+segur[oa]s?)\\b",
+    "\\b(?:n[íi]ve(?:l|is)|padr(?:[ãa]o|[õo]es)|graus?|classe|criptografia)\\s+milita(?:r|res)\\b",
+    "\\btransfer[êe]ncias?\\s+(?:[ée]|est[áa]|s[ãa]o|est[ãa]o)\\s+seguras?\\b",
+    "\\b(?:n[ãa]o|nunca|jamais)\\s+pode(?:m|r[áa]|r[ãa]o)?\\s+ser\\s+(?:hackead|invadid|quebrad|falsificad|forjad|fraudad|burlad|violad|adulterad)[oa]s?\\b"
+  ],
+  "tr": [
+    "\\bkırıl(?:a?maz|ama(?:yan|yacak))",
+    "\\bhack(?:[’']?len(?:e?mez|eme(?:yen|yecek))|\\s+edilem(?:ez|eyen))",
+    "\\b(?:kır(?:mak|ılması)|hackle(?:mek|nmesi)|taklit\\s+e(?:tmek|dilmesi)|sahtesini\\s+(?:yapmak|üretmek))\\s+(?:imk[aâ]nsız(?!\\s+değil)|olanaksız(?!\\s+değil)|mümkün\\s+değil)",
+    "\\bkuantum(?:a|\\s+bilgisayarlar(?:ın)?a)?(?:\\s+karşı)?[-\\s]*(?:güvenli(?![kğ])|geçirmez|dayanıklı)",
+    "\\b(?:dolandırıcılık|saldırı|sahtecilik|sahtek[aâ]rlık|izinsiz\\s+giriş)(?:\\s+yapmak)?\\s+(?:imk[aâ]nsız(?!\\s+değil)|olanaksız(?!\\s+değil)|mümkün\\s+değil)",
+    "(?:%\\s*100|\\b100\\s*%|\\byüzde\\s+yüz|\\b(?:tamamen|tümüyle|bütünüyle|kesinlikle|tam|kusursuz|mükemmel|mutlak(?:\\s+olarak)?))\\s+güven(?:li(?![kğ])|de(?!n|ki))(?!\\s+değil)",
+    "\\bgaranti(?:li)?\\s+(?:olarak\\s+)?güven(?:li(?![kğ])|de(?!n|ki))(?!\\s+değil)",
+    "\\bgüvenli(?:k|ğ\\w*)\\s+garanti(?:li(?!\\s+değil)|dir|\\s+altında(?!\\s+değil)|\\s+ed(?:er|iyor|il(?:ir|miş|di)))",
+    "\\basker[iî]\\s+(?:düzey|seviye|sınıf|standart|kalite)",
+    "\\b(?:transfer|aktarım)(?:l[ae]r)?(?:[iı]n[iı]z|[iı])?(?:\\s+işlemi)?\\s+güven(?:(?:li|de)dir\\b|(?:li|de)(?=\\s*(?:[.!,;:<\\\"”]|$)))",
+    "\\b(?:sahtesi\\s+(?:yapılamaz|üretilemez|oluşturulamaz)|taklit\\s+edilem(?:ez|eyen))"
+  ],
+  "zh-Hans": [
+    "(?:(?:无法|不能|不可能|不可)(?:被)?|不会被)(?:破解|攻破)|牢不可破|坚不可摧",
+    "(?:(?:无法|不能|不可能|不可)(?:被)?|不会被)(?:入侵|黑入)",
+    "抗量子(?:攻击)?(?:无忧|安全)|防量子|(?<!后)量子(?:攻击)?安全|(?:无惧|不惧|不怕)量子",
+    "(?:欺诈|诈骗|入侵|攻击|伪造)(?:签名|回复|请求)?(?:是|也|根本|绝对|绝|完全)*(?:不可能|无法发生|不会发生)|不可能(?:发生|存在|出现|有)?(?:欺诈|诈骗|入侵|攻击|伪造)|(?<!无法)(?<!不能)杜绝(?:一切|任何|所有)?(?:欺诈|诈骗|伪造)",
+    "(?:100\\s*[%％]|百分之?百|完全|绝对|彻底)\\s*(?:的)?安全|(?<!并非)(?<!不是)万无一失",
+    "(?<!不)(?<!不能)(?<!无法)保证(?:你的|资金|转账|付款)*安全(?!码|隔区|芯片|设置|更新)|安全(?:有|得到)保证",
+    "军(?:用|工|规|事|方)级|军级加密",
+    "(?:转账|付款|汇款|交易|传输)(?:是安全的|是?(?:很|非常|十分)安全)",
+    "(?:(?:无法|不能|不可能|不可)(?:被)?|不会被)(?:伪造|黑掉|黑进)|(?:无法|不能|不可能|不会)被黑"
+  ],
+  "zh-Hant": [
+    "牢不可破|堅不可摧|無懈可擊|萬無一失|固若金湯",
+    "(?:無法|無從|不可能|不會|不可|不能)(?:被|遭到?)?(?:破解|駭|入侵|攻破)",
+    "(?<!後)量子安全(?!性)|防量子|不怕量子",
+    "(?:詐騙|詐欺|入侵|攻擊|偽造)(?:是|絕對|絕)*不(?:可能(?!完全|排除|避免)|會發生)|(?:不可能|不會)(?:發生|有|出現|被|遭到?)(?:詐騙|詐欺|偽造)|不可能(?:詐騙|詐欺|偽造)|(?:無法|不可|不能)被?偽造",
+    "(?:100\\s*[%％]|百分之?百|完全|絕對|徹底|(?<!無法)(?<!不能)(?<!為了)(?<!不)保證)\\s*(?:是|的)?安全",
+    "軍[用規事方](?:等?級|加密)",
+    "(?:轉帳|匯款)(?:是|很|非常|十分)?安全(?!提示|須知|碼|性|設定)|可以?(?:安全|安心|放心)地?(?:轉帳|匯款)"
   ]
 }

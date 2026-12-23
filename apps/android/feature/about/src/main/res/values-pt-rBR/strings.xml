@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Sobre o Pact</string>
+    <string name="about_core_version_label">Versão do núcleo em Rust</string>
+    <string name="about_profiles_title">Perfis criptográficos</string>
+    <string name="about_profiles_note">Estes formatos de perfil estão em revisão.</string>
+    <string name="about_loading">Carregando</string>
+    <string name="about_retry">Tentar de novo</string>
+
+    <string name="about_technical">Detalhes técnicos</string>
+    <string name="profile_used">Usado nesta versão</string>
+    <string name="profile_unused">Não usado nesta versão</string>
+    <string name="profile_select">Selecione um perfil</string>
+    <string name="profile_back">Voltar aos perfis</string>
+    <string name="profile_title">Perfil</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">Esta versão do Pact não conhece este perfil.</string>
+
+    <string name="profile_purpose_signature">Assinaturas digitais</string>
+    <string name="profile_purpose_capsule_encryption">Criptografia de cápsulas</string>
+    <string name="profile_purpose_local_storage_encryption">Criptografia do cofre</string>
+
+    <string name="profile_status_implemented_candidate">Candidato implementado</string>
+    <string name="profile_status_implemented_candidate_description">O Pact usa este candidato para criptografar os dados do cofre local. O formato dele está em revisão.</string>
+    <string name="profile_status_candidate">Candidato</string>
+    <string name="profile_status_candidate_description">Este perfil está em revisão. Esta versão do Pact não o usa.</string>
+
+    <string name="error_unsupported_capability">Este dispositivo ou esta versão do Pact não tem a capacidade necessária.</string>
+    <string name="error_locked">O Pact está trancado.</string>
+    <string name="error_cancelled">A operação foi cancelada.</string>
+    <string name="error_invalid_evidence">Um comprovante não é válido. O Pact rejeitou a operação.</string>
+    <string name="error_stale_state">Os dados não são atuais. O Pact rejeitou a operação.</string>
+    <string name="error_storage_failure">O Pact não conseguiu ler ou gravar os próprios dados.</string>
+    <string name="error_malformed_input">Os dados têm um formato incorreto. O Pact os rejeitou.</string>
+    <string name="error_internal_failure">O Pact teve um erro interno. A operação não tem resultado.</string>
+    <string name="error_outcome_unknown">O Pact não conseguiu confirmar o resultado. Abra os dados de novo para ver o estado atual.</string>
+    <string name="about_token_label">Selo do Pact dividido</string>
+    <string name="about_token_open">Separar as metades</string>
+    <string name="about_token_close">Juntar as metades</string>
+    <string name="about_token_apart">Separadas</string>
+    <string name="about_token_aligned">Alinhadas</string>
+    <string name="about_token_story">O corte e o selo mostram como as duas metades de um acordo se encaixam. No Pact, você e seu contato comparam códigos.</string>
+    <string name="about_token_hint">Toque no selo ou arraste-o para o lado.</string>
+    <string name="about_token_tap">Toque no selo para separar ou alinhar as metades.</string>
+    <string name="diagnostics">Diagnóstico</string>
+    <string name="diagnostics_policy">A troca está desativada na versão de lançamento. Os perfis de protocolo ainda precisam de aprovação.</string>
+    <string name="diagnostics_format">Destranque o cofre e abra o Diário local para ver o formato atual. Atualize um cofre em formato anterior para usar o diário.</string>
+    <string name="diagnostics_report">Relatório da compilação</string>
+    <string name="diagnostics_privacy">Somente este relatório é compartilhado. As conferências do dispositivo ficam neste celular.</string>
+    <string name="diagnostics_share">Compartilhar relatório da compilação</string>
+    <string name="diagnostics_close">Fechar</string>
+    <string name="diagnostics_unavailable">O Pact não conseguiu ler a versão do núcleo.</string>
+    <string name="diagnostics_share_failed">O Pact não conseguiu abrir o menu de compartilhamento.</string>
+</resources>

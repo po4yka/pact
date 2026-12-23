@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Alıştırma</string>
+    <string name="request_lesson">Bir yanıt oku</string>
+    <string name="request_notice">Yalnızca alıştırma. Bu alıştırma istek göndermez.</string>
+    <string name="request_question">Nasıl bir sonuç çıkarabilirsiniz?</string>
+    <string name="contact_lesson">İki kodu karşılaştır</string>
+    <string name="contact_notice">Örnek kodlar. Hiçbir cihaz bağlanmadı.</string>
+    <string name="contact_instruction">Her çifti karşılaştırın. İşaretler yalnızca kaldığınız yeri bulmanıza yardım eder.</string>
+    <string name="contact_same">Tüm satırlar aynı</string>
+    <string name="contact_explain">Yüz yüzeyken her telefon bir sütun gösterir. Aynı numaralı satırları karşılaştırın. Herhangi bir karakter farklıysa durun.</string>
+    <string name="contact_equal">Tüm satırlar aynı. Gerçek bir kontrolde yanınızdaki kişinin kim olduğunu da teyit etmeniz gerekir.</string>
+    <string name="contact_difference">Kodlar %1$s. satırda farklı. Karşılaştırmayı durdurun.</string>
+    <string name="contact_row">Satır %1$s</string>
+    <string name="contact_retry">Yeni kodlar</string>
+    <string name="lesson_correct">Doğru</string>
+    <string name="lesson_review">Açıklamayı inceleyin</string>
+    <string name="lesson_next">Sonraki örnek</string>
+    <string name="lesson_reset">Baştan başla</string>
+    <string name="lesson_count">Örnek %1$s/%2$s</string>
+    <string name="request_decline">Cihaz bir ret imzaladı. İki imza da geçerli.</string>
+    <string name="request_decline_why">İmzalar, yanıtı hangi cihaz anahtarlarının imzaladığını gösterir. Cihaz isteği reddetti.</string>
+    <string name="request_expired">Yanıt gelmeden süre doldu.</string>
+    <string name="request_expired_why">Geç gelen bir yanıt bu isteği teyit edemez. Gerekirse yeni bir kontrol başlatın.</string>
+    <string name="request_invalid">Bir imza beklenen anahtarla eşleşmiyor.</string>
+    <string name="request_invalid_why">Bu yanıta güvenemezsiniz. Anahtarları yüz yüze birlikte kontrol edin.</string>
+    <string name="request_unknown">Uygulama, yanıt gönderiminin sonucunu doğrulayamadan kapandı.</string>
+    <string name="request_unknown_why">Yeniden denemeden önce kayıtlı durumu kontrol edin. Bir kesinti, gönderimin başarısız olduğunu kanıtlamaz.</string>
+    <string name="request_approve">Cihaz bir onay imzaladı. İki imza da geçerli. Yanıt süre dolmadan geldi.</string>
+    <string name="request_approve_why">Cihaz bu isteği onayladı. Bu, bir ödeme yapıldığını kanıtlamaz.</string>
+    <string name="approved">İstek onaylandı</string>
+    <string name="declined">İstek reddedildi</string>
+    <string name="invalid">Yanıt doğrulanamadı</string>
+    <string name="expired">Süre doldu</string>
+    <string name="unknown">Sonuç bilinmiyor</string>
+    <string name="requests_title">Örnek yanıt</string>
+    <string name="contacts_title">Örnek kodlar</string>
+    <string name="lesson_your_answer">Yanıtınız: %1$s</string>
+    <string name="lesson_correct_answer">Doğru yanıt: %1$s</string>
+    <string name="contact_marked">İşaretlenen satırlar: %1$s/%2$s</string>
+    <string name="contact_different">Kodlar farklı</string>
+    <string name="contact_which">Hangi satır farklı?</string>
+    <string name="contact_back">Kodlara dön</string>
+</resources>

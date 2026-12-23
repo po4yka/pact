@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">新增請求</string>
+    <string name="camera_unavailable">Pact 目前無法用相機讀取代碼。請關閉此畫面再試一次；若此畫面提供檔案方式，也可以改用檔案。</string>
+    <string name="welcome_practice_text">在此測試版本中，你可以建立保險庫、與聯絡人配對並傳送請求。練習使用範例資料，絕不會連結手機或傳送請求。</string>
+</resources>

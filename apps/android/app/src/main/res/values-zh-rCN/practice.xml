@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="tab_requests">请求</string>
+    <string name="tab_contacts">联系人</string>
+</resources>
