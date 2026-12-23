@@ -163,9 +163,8 @@ class InboxModel(
     internal fun receivePacket(capsule: ByteArray?) {
         if (persistent != null && book.value == null) return
         dismissMessage()
-        if (capsule == null)
-            return mutableState.update { it.copy(message = InboxMessage.NothingUsable) }
-        if (persistent != null && !state.value.hasContact) return
+        if (capsule == null) mutableState.update { it.copy(message = InboxMessage.NothingUsable) }
+        if (capsule == null || (persistent != null && !state.value.hasContact)) return
         launchExclusive {
             if (persistent != null && directory.redirect(persistent, capsule))
                 return@launchExclusive
