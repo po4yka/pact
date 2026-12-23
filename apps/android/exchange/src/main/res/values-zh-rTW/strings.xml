@@ -145,8 +145,8 @@
     <string name="waiting_for_file">正在等待檔案</string>
     <string name="show_current_code">顯示目前的代碼</string>
     <string name="code_unavailable">代碼無法使用。請結束此測試。</string>
-    <string name="first_code">比對 1/2 · 公開資料</string>
-    <string name="second_code">比對 2/2 · 加密資料</string>
+    <string name="first_code">第 1 組比對（共 2 組） · 公開資料</string>
+    <string name="second_code">第 2 組比對（共 2 組） · 加密資料</string>
     <string name="contact_approved">配對的裝置確認了測試聯絡人查核</string>
     <string name="contact_declined">配對的裝置拒絕了測試聯絡人查核</string>
     <string name="paired_device">配對的裝置\n%1$s</string>
