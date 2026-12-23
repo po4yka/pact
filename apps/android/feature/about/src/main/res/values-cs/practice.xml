@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Procvičování</string>
+    <string name="request_lesson">Přečíst odpověď</string>
+    <string name="request_notice">Jen procvičování. Toto cvičení žádné žádosti neposílá.</string>
+    <string name="request_question">Co z toho lze vyvodit?</string>
+    <string name="contact_lesson">Porovnat dva kódy</string>
+    <string name="contact_notice">Ukázkové kódy. Žádná zařízení nejsou spárována.</string>
+    <string name="contact_instruction">Porovnejte každou dvojici. Značky vám jen pomáhají sledovat, kde jste.</string>
+    <string name="contact_same">Všechny řádky se shodují</string>
+    <string name="contact_explain">Při osobním setkání ukazuje každý telefon jeden sloupec. Porovnejte řádky se stejným číslem. Pokud se liší byť jen jeden znak, přestaňte.</string>
+    <string name="contact_equal">Všechny řádky se shodují. Při skutečném ověření musíte také potvrdit, kdo je s vámi.</string>
+    <string name="contact_difference">Kódy se liší v řádku %1$s. Ukončete porovnávání.</string>
+    <string name="contact_row">Řádek %1$s</string>
+    <string name="contact_retry">Nové kódy</string>
+    <string name="lesson_correct">Správně</string>
+    <string name="lesson_review">Projděte si vysvětlení</string>
+    <string name="lesson_next">Další příklad</string>
+    <string name="lesson_reset">Začít znovu</string>
+    <string name="lesson_count">Příklad %1$s z %2$s</string>
+    <string name="request_decline">Zařízení podepsalo odmítnutí. Oba podpisy jsou platné.</string>
+    <string name="request_decline_why">Podpisy ukazují, které klíče zařízení odpověď podepsaly. Zařízení žádost odmítlo.</string>
+    <string name="request_expired">Lhůta uplynula dřív, než odpověď dorazila.</string>
+    <string name="request_expired_why">Pozdní odpověď nemůže tuto žádost potvrdit. V případě potřeby spusťte nové ověření.</string>
+    <string name="request_invalid">Podpis neodpovídá očekávanému klíči.</string>
+    <string name="request_invalid_why">Na tuto odpověď se nelze spolehnout. Zkontrolujte klíče společně při osobním setkání.</string>
+    <string name="request_unknown">Aplikace se zavřela dřív, než mohla ověřit výsledek odeslání odpovědi.</string>
+    <string name="request_unknown_why">Než to zkusíte znovu, zkontrolujte uložený stav. Přerušení nedokazuje, že odeslání selhalo.</string>
+    <string name="request_approve">Zařízení podepsalo schválení. Kontrola obou podpisů i lhůty proběhla úspěšně.</string>
+    <string name="request_approve_why">Zařízení tuto žádost schválilo. Nedokazuje to, že proběhla platba.</string>
+    <string name="approved">Žádost schválena</string>
+    <string name="declined">Žádost odmítnuta</string>
+    <string name="invalid">Odpověď nelze ověřit</string>
+    <string name="expired">Lhůta uplynula</string>
+    <string name="unknown">Výsledek není znám</string>
+    <string name="requests_title">Ukázková odpověď</string>
+    <string name="contacts_title">Ukázkové kódy</string>
+    <string name="lesson_your_answer">Vaše odpověď: %1$s</string>
+    <string name="lesson_correct_answer">Správná odpověď: %1$s</string>
+    <string name="contact_marked">Označené řádky: %1$s z %2$s</string>
+    <string name="contact_different">Kódy se liší</string>
+    <string name="contact_which">Který řádek se liší?</string>
+    <string name="contact_back">Zpět ke kódům</string>
+</resources>

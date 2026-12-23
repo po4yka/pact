@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Nová žádost</string>
+    <string name="camera_unavailable">Pact teď nemůže číst kódy fotoaparátem. Zavřete tuto obrazovku a zkuste to znovu, nebo použijte soubor, pokud to obrazovka nabízí.</string>
+    <string name="welcome_practice_text">V této zkušební verzi můžete nastavit trezor, spárovat se s kontaktem a posílat žádosti. Cvičení používají ukázková data. Telefony nikdy nepárují ani neposílají žádosti.</string>
+</resources>

@@ -11,6 +11,12 @@
             "value" : "تغيير مقترح"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navržena změna"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -134,6 +140,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أجزاء الرمز المقروءة: %lld من %lld"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načtené části kódu: %1$lld z %2$lld"
           }
         },
         "de" : {
@@ -262,6 +274,12 @@
             "value" : "قد تكون بيانات المفاتيح قديمة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Údaje o klíčích mohou být zastaralé"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -386,6 +404,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مفاتيح جديدة بانتظار التحقق"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nové klíče čekají na ověření"
           }
         },
         "de" : {
@@ -514,6 +538,12 @@
             "value" : "لم يتم التحقق"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neověřeno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -637,6 +667,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يخفي Pact محتواه أثناء تسجيل الشاشة أو عكسها أو مشاركتها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Během nahrávání, zrcadlení nebo sdílení obrazovky Pact svůj obsah skrývá."
           }
         },
         "de" : {
@@ -765,6 +801,12 @@
             "value" : "موقوف مؤقتًا على هذا الجهاز"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na tomto zařízení pozastaveno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -888,6 +930,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ قراءة الرمز"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čtení kódu"
           }
         },
         "de" : {
@@ -1016,6 +1064,12 @@
             "value" : "الثقة ملغاة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odvoláno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1140,6 +1194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم التحقق حضوريًا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřeno osobně"
           }
         },
         "de" : {

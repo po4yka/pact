@@ -10,6 +10,12 @@
             "value" : "يمسح Pact رموز QR للإقران والنقل القريب والطلبات والردود ونسخ الطوارئ."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skenuje QR kódy pro párování, přenos na blízko, žádosti, odpovědi a nouzové kopie."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,6 +141,12 @@
             "value" : "يستخدم Pact ‏Face ID أو رمز الدخول لفتح بياناته على هذا الجهاز."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact používá Face ID nebo váš kód k otevření svých dat na tomto zařízení."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -258,6 +270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يستخدم Pact ‏Bluetooth لنقل ملف بين هاتفين قريبين أثناء فتح التطبيقين."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact používá Bluetooth k přenosu souboru mezi telefony, které jsou blízko sebe a mají obě aplikace otevřené."
           }
         },
         "de" : {

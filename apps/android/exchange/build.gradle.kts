@@ -32,6 +32,7 @@ android {
                 "pl",
                 "pt-rBR",
                 "ru",
+                "cs",
                 "th",
                 "tr",
                 "uk",

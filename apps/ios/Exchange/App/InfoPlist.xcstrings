@@ -9,6 +9,12 @@
             "value": "Pact Test"
           }
         },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -131,6 +137,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يستخدم Pact Test ‏Face ID أو رمز الدخول لتوقيع رسالة اختبار على هذا الجهاز."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test používá Face ID nebo váš kód k podepsání zkušební zprávy na tomto zařízení."
           }
         },
         "de": {
