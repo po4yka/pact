@@ -191,7 +191,7 @@ impl Pending {
         verify_pair(
             &ctx.peer,
             proof,
-            &self.statement(head, !self.initiator, "Pact/RemoteConfirm/1")?,
+            &self.statement(head, !self.initiator, "Pact/Trial/RemoteConfirm/1")?,
         )?;
         if !self.finished {
             ctx.pair.pair()?;
@@ -227,7 +227,7 @@ impl Pending {
             {
                 return Err(Rejected);
             }
-            let msg = self.statement(&head, self.initiator, "Pact/RemoteConfirm/1")?;
+            let msg = self.statement(&head, self.initiator, "Pact/Trial/RemoteConfirm/1")?;
             let mut auth = Authorization::new(ctx.exchange, cmd.signer, &ctx.j.original)?;
             let proof = sign_pair(&mut auth, &ctx.local, &msg)?;
             self.receipt = self.packet(RECEIPT, &proof, ctx.time)?;

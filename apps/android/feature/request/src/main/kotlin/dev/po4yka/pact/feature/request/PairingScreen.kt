@@ -282,7 +282,7 @@ private fun ConfirmDialog(deviceName: String, actions: PairingActions) {
         text = {
             Text(
                 stringResource(R.string.pairing_confirm_text, isolated(deviceName)),
-                Modifier.sensitiveData(),
+                Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
             )
         },
         confirmButton = {

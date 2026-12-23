@@ -199,12 +199,13 @@ private fun DetailPane(
     detail: @Composable (VaultSection) -> Unit,
 ) {
     val title = stringResource(section.title)
+    val lazy = section == VaultSection.JOURNAL
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 560.dp)
                 .fillMaxWidth()
                 .semantics { paneTitle = title }
-                .verticalScroll(rememberScrollState())
+                .then(if (lazy) Modifier else Modifier.verticalScroll(rememberScrollState()))
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -227,7 +228,10 @@ private fun DetailPane(
                 )
             }
             Surface(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
+                modifier =
+                    Modifier.then(if (lazy) Modifier.weight(1f, fill = false) else Modifier)
+                        .fillMaxWidth()
+                        .padding(bottom = 24.dp),
                 shape = MaterialTheme.shapes.extraLarge,
                 color = MaterialTheme.colorScheme.surfaceContainer,
             ) {

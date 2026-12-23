@@ -10,7 +10,7 @@ The application and the candidate exchange use `pact-trust`. After a restart, an
 
 ## Self-revocation
 
-The first offer fixes one local device card. The card remains available for self-revocation after the last contact is revoked. A device can issue a self-revocation for that card. The candidate event hash is the SHA-512 digest of the deterministic CBOR array `["Pact/TrustEvent/1", [1, device_bundle_hash]]`. The type 4 signed object uses management keys, the initial head `[1, device_bundle_hash]`, two zero references for identity scope, and payload `[1, event_hash]`. The card determines the complete object. A receiver rebuilds it from a local pin and verifies both signatures. No field from an event can select a new key. The user keeps a copy outside the device. An offline peer must receive the event before it can act on it.
+The first offer fixes one local device card. The card remains available for self-revocation after the last contact is revoked. A device can issue a self-revocation for that card. The candidate event hash is the SHA-512 digest of the deterministic CBOR array `["Pact/Trial/TrustEvent/1", [1, device_bundle_hash]]`. The type 4 signed object uses management keys, the initial head `[1, device_bundle_hash]`, two zero references for identity scope, and payload `[1, event_hash]`. The card determines the complete object. A receiver rebuilds it from a local pin and verifies both signatures. No field from an event can select a new key. The user keeps a copy outside the device. An offline peer must receive the event before it can act on it.
 
 ## Release boundary
 

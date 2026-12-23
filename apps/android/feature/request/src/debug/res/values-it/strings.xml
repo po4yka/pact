@@ -44,7 +44,7 @@
     <string name="replace_title">Sostituisci un telefono perso</string>
     <string name="replace_source">Telefono che ha creato questo archivio</string>
     <string name="replace_new">Nuovo ID dispositivo</string>
-    <string name="replace_old">Questo archivio non ha una scheda dispositivo. Chiedi a ogni contatto di bloccare il tuo vecchio telefono e rifai l’abbinamento di persona.</string>
+    <string name="replace_old">Rifai l’abbinamento di persona con ogni contatto. Se questi record provengono da un telefono che hai perso, chiedi anche a ogni contatto di bloccare quel telefono.</string>
     <string name="replace_guide">Se hai stampato una copia di emergenza, scansiona tutte le pagine in Contatti e confronta l’ID dispositivo. Altrimenti controlla il file di revoca .pact separato. Se mancano entrambi, chiedi a ogni contatto di bloccare il telefono perso.</string>
     <string name="replace_pick">Controlla il vecchio file di revoca</string>
     <string name="replace_mismatch">Pact non è riuscito a verificare questo file per il telefono che ha creato l’archivio.</string>
@@ -89,6 +89,7 @@
     <string name="archive_digits">%1$s di 64 caratteri. Usa 0–9 e a–f. Puoi includere spazi.</string>
     <string name="archive_records">Dati recuperati</string>
     <string name="archive_history">Questi record storici non possono verificare un dispositivo né autorizzare una richiesta. Rifai l’abbinamento di persona.</string>
+    <string name="archive_updated">Se un aggiornamento ha rimosso i tuoi contatti, apri “Gestisci dispositivi e recupero”, poi “Dati recuperati”, per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato.</string>
     <string name="archive_empty">Nessun dato recuperato su questo telefono.</string>
     <string name="archive_clear">Elimina dati recuperati</string>
     <string name="archive_confirm_clear">Vuoi eliminare da questo telefono tutti i contatti, le impostazioni e la cronologia recuperati? Gli abbinamenti attuali e gli archivi esterni restano intatti.</string>

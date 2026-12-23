@@ -15,6 +15,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -88,7 +89,7 @@ internal fun TrustActions(
     close: () -> Unit,
     output: (DeviceDocument) -> Unit,
 ) {
-    var history by remember { mutableStateOf<ImmutableList<TrustHistory>?>(null) }
+    var history by retain { mutableStateOf<ImmutableList<TrustHistory>?>(null) }
     var preview by remember { mutableStateOf<ProposedChange?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

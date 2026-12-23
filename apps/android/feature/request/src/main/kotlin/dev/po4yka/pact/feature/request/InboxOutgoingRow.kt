@@ -8,6 +8,10 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.retain.retain
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.sensitiveData
@@ -53,8 +57,17 @@ internal fun OutgoingRow(
     }
 }
 
-/** The message is the first item. An action at the end of a long list must not hide its result. */
+/**
+ * The message is the first item. An action at the end of a long list must not hide its result, also
+ * when it gives the same message again. A return to the list does not scroll to an old message.
+ */
 @Composable
-internal fun ShowMessage(message: Any?, list: LazyListState) {
-    LaunchedEffect(message) { if (message != null) list.animateScrollToItem(0) }
+internal fun ShowMessage(state: InboxState, list: LazyListState) {
+    val current = state.message?.let { it to state.action }
+    var shown by retain { mutableStateOf<Pair<InboxMessage, Int>?>(null) }
+    LaunchedEffect(current) {
+        val isNew = current != null && current != shown
+        shown = current
+        if (isNew) list.animateScrollToItem(0)
+    }
 }

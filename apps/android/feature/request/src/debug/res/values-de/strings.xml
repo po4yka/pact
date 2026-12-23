@@ -44,7 +44,7 @@
     <string name="replace_title">Verlorenes Telefon ersetzen</string>
     <string name="replace_source">Telefon, das dieses Archiv erstellt hat</string>
     <string name="replace_new">Neue Geräte-ID</string>
-    <string name="replace_old">Dieses Archiv enthält keine Gerätekarte. Bitten Sie jeden Kontakt, Ihr altes Telefon zu blockieren und sich persönlich neu zu koppeln.</string>
+    <string name="replace_old">Koppeln Sie sich bei einem persönlichen Treffen mit jedem Kontakt neu. Stammen diese Einträge von einem verlorenen Telefon, bitten Sie außerdem jeden Kontakt, dieses Telefon zu blockieren.</string>
     <string name="replace_guide">Wenn Sie eine Notfallkopie ausgedruckt haben, scannen Sie alle Seiten unter Kontakte und vergleichen Sie die Geräte-ID. Andernfalls prüfen Sie die separate .pact-Widerrufsdatei. Fehlt beides, bitten Sie jeden Kontakt, das verlorene Telefon zu blockieren.</string>
     <string name="replace_pick">Alte Widerrufsdatei prüfen</string>
     <string name="replace_mismatch">Pact konnte diese Datei nicht für das Telefon verifizieren, das das Archiv erstellt hat.</string>
@@ -89,6 +89,7 @@
     <string name="archive_digits">%1$s von 64 Zeichen. Verwenden Sie 0–9 und a–f. Leerzeichen sind erlaubt.</string>
     <string name="archive_records">Wiederhergestellte Daten</string>
     <string name="archive_history">Diese historischen Einträge können kein Gerät verifizieren und keine Anfrage autorisieren. Koppeln Sie erneut persönlich.</string>
+    <string name="archive_updated">Falls ein Update Ihre Kontakte entfernt hat, öffnen Sie „Geräte und Wiederherstellung verwalten“ und dann „Wiederhergestellte Daten“, um die Namen und alten Entscheidungen zu sehen. Koppeln Sie sich mit jedem Kontakt, den Sie nicht blockiert haben, neu.</string>
     <string name="archive_empty">Keine wiederhergestellten Daten auf diesem Telefon.</string>
     <string name="archive_clear">Wiederhergestellte Daten löschen</string>
     <string name="archive_confirm_clear">Alle wiederhergestellten Kontakte, Einstellungen und den Verlauf von diesem Telefon löschen? Aktuelle Kopplungen und externe Archive bleiben erhalten.</string>

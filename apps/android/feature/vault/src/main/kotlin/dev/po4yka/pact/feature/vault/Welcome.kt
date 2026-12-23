@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -162,8 +163,10 @@ internal fun WelcomeOrVault(
 ) {
     val lesson = guide.current.collectAsStateWithLifecycle().value
     val page = lesson?.visibleIn(state)
-    val pending = state.entry == null && state.error == null && lesson?.step == WelcomeStep.Meet
+    val resolved = state.entry != null || state.error != null
+    val pending = !resolved && !guide.checked && lesson?.step == WelcomeStep.Meet
     val fullScreen = (pending || page != null) && state.status == null && !state.busy
+    SideEffect { if (resolved && !fullScreen) guide.checked = true }
     DisposableEffect(fullScreen) {
         actions.visible(fullScreen)
         onDispose { actions.visible(false) }
@@ -231,7 +234,6 @@ internal fun Welcome(
             manual,
             playback,
         )
-    val type by remember(frame) { derivedStateOf { WelcomeTypography(frame.value) } }
     WelcomeColumn(
         page,
         modifier
@@ -244,10 +246,10 @@ internal fun Welcome(
                 else Modifier.pointerInput(Unit) { detectTapGestures { go(WelcomeStep.Ready) } },
             ),
     ) {
-        WelcomeControls(page, frame.value, press, replay) { go(it) }
+        WelcomeControls(page, { frame.value }, press, replay) { go(it) }
         Spacer(Modifier.weight(1f).heightIn(min = 28.dp))
         WelcomeDrawing(page, if (manual) null else press) { frame.value }
-        WelcomeText(type)
+        MovingText { frame.value }
         WelcomeIntroduction(page, mode)
         Spacer(Modifier.weight(1f).heightIn(min = 32.dp))
         Box(
@@ -256,11 +258,18 @@ internal fun Welcome(
         ) {
             WelcomeFooter(
                 WelcomeNavigation(page, manual, !leaving, playback, press),
-                frame.value,
+                { frame.value },
                 ::go,
             )
         }
     }
+}
+
+/** The text layout follows the frame, so only this function composes for each frame. */
+@Composable
+private fun MovingText(frame: () -> WelcomeFrame) {
+    val type by remember(frame) { derivedStateOf { WelcomeTypography(frame()) } }
+    WelcomeText(type)
 }
 
 @Composable

@@ -15,12 +15,13 @@ import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.retain.RetainedEffect
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -52,7 +53,7 @@ internal fun ArchiveActions(
     applyHaptics: (Boolean) -> Unit,
 ) {
     val archive = model.persistent as? ArchiveOperations ?: return
-    val operation = remember { DirectoryOperation(model, book) }
+    val operation = retain { DirectoryOperation(model, book) }
     Column {
         if (book.hasIdentity) {
             ExportArchive(model, archive, operation, haptics)
@@ -74,12 +75,12 @@ private fun ExportArchive(
     val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
     var confirm by remember { mutableStateOf(false) }
-    var pending by remember { mutableStateOf<PortableArchive?>(null) }
+    var pending by retain { mutableStateOf<PortableArchive?>(null) }
     fun discard() {
         pending?.close()
         pending = null
     }
-    DisposableEffect(operation) { onDispose { discard() } }
+    RetainedEffect(operation) { onRetire { discard() } }
     val save =
         savePicker(Document.Archive, ::discard) { uri ->
             val result = pending
@@ -244,7 +245,7 @@ private fun HistoricalData(
     applyHaptics: (Boolean) -> Unit,
     pair: () -> Unit,
 ) {
-    var data by remember { mutableStateOf<RecoveryGuide?>(null) }
+    var data by retain { mutableStateOf<RecoveryGuide?>(null) }
     var clear by remember { mutableStateOf(false) }
     TransferButton(R.string.archive_records) {
         operation.run(R.string.archive_failed) {
