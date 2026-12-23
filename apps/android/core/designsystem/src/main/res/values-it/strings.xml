@@ -10,4 +10,5 @@
     <string name="trust_state_recovery_pending">Nuove chiavi in attesa di verifica</string>
     <string name="scan_progress">Parti del codice lette: %1$s di %2$s</string>
     <string name="scan_reading">Lettura del codice</string>
+    <string name="text_locale">it</string>
 </resources>
