@@ -178,7 +178,7 @@ impl Session {
         let start = self.pairing.registered_time(e, self.boot)?;
         let request = self.pairing.ready()?.request(start)?;
         let mut deadline = pact_protocol::binding::Deadline::start(&request.request, start)?;
-        let msg = request.to_be_signed()?;
+        let msg = request.trial_to_be_signed()?;
         let sig = sign(e, &msg, false, || {
             Ok(deadline.check(self.pairing.registered_time(e, self.boot)?)?)
         })?;

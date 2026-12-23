@@ -4583,31 +4583,60 @@
         }
       }
     },
-    "This archive has no device card. Ask each contact to block your old phone and pair again in person." : {
+    "Pair again in person with each contact. If these records come from a phone that you lost, also ask each contact to block that phone." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This archive has no device card. Ask each contact to block your old phone and pair again in person."
+            "value" : "Pair again in person with each contact. If these records come from a phone that you lost, also ask each contact to block that phone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questo archivio non ha una scheda dispositivo. Chiedi a ogni contatto di bloccare il tuo vecchio telefono e rifai l’abbinamento di persona."
+            "value" : "Rifai l’abbinamento di persona con ogni contatto. Se questi record provengono da un telefono che hai perso, chiedi anche a ogni contatto di bloccare quel telefono."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В этом архиве нет карточки устройства. Попросите каждого контакта заблокировать старый телефон и выполните сопряжение заново при личной встрече."
+            "value" : "Снова выполните сопряжение с каждым контактом при личной встрече. Если эти записи с потерянного телефона, также попросите каждого контакта заблокировать тот телефон."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此封存檔沒有裝置名片。請每位聯絡人封鎖你的舊手機，並當面重新配對。"
+            "value" : "請與每位聯絡人當面重新配對。如果這些紀錄來自你遺失的手機，也請每位聯絡人封鎖那支手機。"
+          }
+        }
+      }
+    },
+    "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se un aggiornamento ha rimosso i tuoi contatti, apri “Archivio cifrato” per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если после обновления контакты исчезли, откройте раздел «Зашифрованный архив»: там сохранились их имена и прежние решения. Снова выполните сопряжение с каждым контактом, которого вы не блокировали."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果某次更新移除了你的聯絡人，請開啟「加密封存檔」查看他們的名稱和先前的決定。請與每位未被你封鎖的聯絡人重新配對。"
           }
         }
       }

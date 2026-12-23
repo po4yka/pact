@@ -139,7 +139,7 @@ impl Card {
     pub fn bundle(&self, public: Option<&[u8]>) -> Result<(KeyBundleHash, KeyBundleHash)> {
         let mut w = Writer::default();
         w.array(2)?;
-        w.text("Pact/DeviceKeyBundle/1")?;
+        w.text("Pact/Trial/DeviceKeyBundle/1")?;
         w.array(2)?;
         w.bytes(&self.hash)?;
         match public {
@@ -163,7 +163,7 @@ impl Card {
             member: MemberReference::from_bytes(self.nonce),
             bundle,
             signer_hash,
-            signer: PinnedSigningBundle::new(
+            signer: PinnedSigningBundle::trial(
                 self.device,
                 signer_hash,
                 KeyPurpose::ApprovalSigning,
@@ -243,7 +243,7 @@ impl Enrollment {
 fn signing_hash(keys: &PublicKeys, bundle: KeyBundleHash, usage: u64) -> Result<KeyBundleHash> {
     let mut w = Writer::default();
     w.array(4)?;
-    w.text("Pact/SigningBundle/1")?;
+    w.text("Pact/Trial/SigningBundle/1")?;
     w.bytes(bundle.as_bytes())?;
     w.uint(usage)?;
     w.array(5)?;

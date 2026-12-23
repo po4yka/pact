@@ -72,7 +72,7 @@ impl Session {
             freshness,
         )?;
         let mut deadline = Deadline::start(&request.request, start)?;
-        let message = request.to_be_signed()?;
+        let message = request.trial_to_be_signed()?;
         let total = e.prompts.get();
         let classic = e.callback(|n| n.sign_classic(message.clone(), step(1, total)))?;
         e.check_snapshot(&self.journal.original)?;

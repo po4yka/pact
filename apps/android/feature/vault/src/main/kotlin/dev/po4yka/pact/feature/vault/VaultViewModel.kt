@@ -2,6 +2,9 @@
 
 package dev.po4yka.pact.feature.vault
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -68,6 +71,9 @@ internal data class VaultUiState(
 internal class WelcomeGuide {
     private val lesson = MutableStateFlow<WelcomeLesson?>(WelcomeLesson(WelcomeStep.Meet))
     internal val current = lesson.asStateFlow()
+
+    /** True after a check opened the vault screen. A later check then keeps that screen. */
+    internal var checked by mutableStateOf(false)
 
     internal fun openHelp() {
         lesson.value = WelcomeLesson(WelcomeStep.Ready, fromHelp = true)

@@ -37,6 +37,18 @@ import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.collections.immutable.ImmutableList
 
+/**
+ * A rotation can put this row off the screen while a system picker is open. The tools keep their
+ * state until the directory locks or the user leaves the screen.
+ */
+@Composable
+private fun DirectoryTools(actions: SavedActions, book: ContactBook) {
+    val tools = actions.tools ?: return
+    actions.kept?.LocalRetainedValuesStoreProvider("tools") {
+        tools.receive(book, actions.directory)
+    }
+}
+
 internal fun LazyListScope.savedActions(
     model: InboxModel,
     book: ContactBook?,
@@ -59,7 +71,7 @@ internal fun LazyListScope.savedActions(
         }
         return
     }
-    if (!directory && tools != null) item { tools.receive(book, false) }
+    if (!directory && tools != null) item { DirectoryTools(actions, book) }
     if (directory) item { HistoryAction(model, state.historyCount) }
     if (state.hasContact && !directory) {
         item { key(book) { SelectedContactActions(model, book, state) } }
@@ -74,7 +86,7 @@ internal fun LazyListScope.savedActions(
             }
         }
     }
-    if (directory && tools != null) item { tools.receive(book, true) }
+    if (directory && tools != null) item { DirectoryTools(actions, book) }
     if (directory && book.devices.isEmpty())
         item { PhoneLossGuide(true, Modifier.padding(horizontal = 16.dp)) }
     savedDevices(model, book, if (directory) filter else null, actions.openRequests)

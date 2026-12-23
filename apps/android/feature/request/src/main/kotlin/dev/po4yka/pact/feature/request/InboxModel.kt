@@ -52,6 +52,10 @@ class InboxModel(
     internal val book = mutableBook.asStateFlow()
     private var task: Job? = null
     private var busy = false
+    private val mutableSending = MutableStateFlow(false)
+
+    /** True while a new request waits for its system prompts and its journal write. */
+    internal val sending = mutableSending.asStateFlow()
     private val contents = InboxContents(mutableState, mutableBook)
     private val flows = InboxFlows(session, scope)
     private val directory =
@@ -125,12 +129,15 @@ class InboxModel(
             val start = Instant.now().truncatedTo(ChronoUnit.SECONDS)
             val deadline = SentDeadline(freshness, start + freshness.lifetime)
             contents.forgetDeadline()
+            mutableSending.value = true
             try {
                 contents.request(session, sign(), deadline)
                 mutableRoute.value = RequestRoute.Send(SendKind.Request, book.value?.selected)
             } catch (error: RequestException) {
                 fail(error, InboxMessage.RequestFailed)
                 return@launchExclusive
+            } finally {
+                if (currentCoroutineContext().isActive) mutableSending.value = false
             }
             directory.refreshHistory()
         }
@@ -283,12 +290,12 @@ class InboxModel(
 
     /** Removes the message of the inbox. */
     fun dismissMessage() {
-        mutableState.update { it.copy(message = null) }
+        mutableState.update { it.copy(message = null, action = it.action + 1) }
     }
 
     /**
      * Ends the current screen with the back gesture or the close action. The review of a decision
-     * that runs system prompts does not end.
+     * that runs system prompts does not end, and a draft that the user signs does not end.
      */
     fun back() {
         when (val current = mutableRoute.value) {
@@ -296,7 +303,7 @@ class InboxModel(
             is RequestRoute.Review -> closeReview(current.flow.state.value)
             is RequestRoute.Pairing -> current.model.back()
             is RequestRoute.Proposal,
-            is RequestRoute.Payment,
+            is RequestRoute.Payment -> if (!sending.value) mutableRoute.value = RequestRoute.Inbox
             is RequestRoute.History,
             is RequestRoute.Export,
             is RequestRoute.Result,
@@ -312,6 +319,7 @@ class InboxModel(
         task?.cancel()
         task = null
         busy = false
+        mutableSending.value = false
         recoveryKey.value = null
         deviceName.reset()
         mutableBook.value = null
@@ -352,11 +360,19 @@ class InboxModel(
     private suspend fun fail(error: RequestException, message: InboxMessage) {
         if (error.failure == RequestFailure.OutcomeUnknown) throw error
         if (persistent != null && book.value == null) return
+        val cancelled = error.failure == RequestFailure.Cancelled
+        val screen = route.value
         flows.stopReview()
-        mutableRoute.value = RequestRoute.Inbox
-        if (persistent == null) sync() else contents.reload(persistent, book.value?.selected)
-        val notice =
-            if (error.failure == RequestFailure.Cancelled) InboxMessage.PromptCancelled else message
+        if (cancelled && persistent != null && screen.isDraft) {
+            contents.reload(persistent, book.value?.selected)
+            currentCoroutineContext().ensureActive()
+            if (contents.canSend && drafts.reopen(screen)) return
+            mutableRoute.value = RequestRoute.Inbox
+        } else {
+            mutableRoute.value = RequestRoute.Inbox
+            if (persistent == null) sync() else contents.reload(persistent, book.value?.selected)
+        }
+        val notice = if (cancelled) InboxMessage.PromptCancelled else message
         mutableState.update { it.copy(message = notice) }
     }
 
@@ -481,6 +497,9 @@ class InboxModel(
         }
     }
 }
+
+internal val RequestRoute.isDraft: Boolean
+    get() = this is RequestRoute.Proposal || this is RequestRoute.Payment
 
 internal val Freshness.lifetime: Duration
     get() =

@@ -44,7 +44,8 @@ internal fun LazyListScope.replacementSteps(
 ) {
     val plan = guide.plan
     item {
-        Text(stringResource(R.string.replace_title), style = MaterialTheme.typography.titleMedium)
+        val title = if (plan == null) R.string.replace_remaining else R.string.replace_title
+        Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
     }
     if (plan == null) {
         item { Text(stringResource(R.string.replace_old)) }

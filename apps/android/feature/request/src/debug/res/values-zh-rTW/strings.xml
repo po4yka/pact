@@ -44,7 +44,7 @@
     <string name="replace_title">更換遺失的手機</string>
     <string name="replace_source">建立此封存檔的手機</string>
     <string name="replace_new">新裝置 ID</string>
-    <string name="replace_old">此封存檔沒有裝置名片。請每位聯絡人封鎖你的舊手機，並當面重新配對。</string>
+    <string name="replace_old">請與每位聯絡人當面重新配對。如果這些紀錄來自你遺失的手機，也請每位聯絡人封鎖那支手機。</string>
     <string name="replace_guide">如果你列印過緊急副本，請在「聯絡人」中掃描所有頁面並比對裝置 ID。否則請檢查另外儲存的 .pact 撤銷檔案。如果兩者都沒有，請每位聯絡人封鎖遺失的手機。</string>
     <string name="replace_pick">檢查舊的撤銷檔案</string>
     <string name="replace_mismatch">Pact 無法針對建立此封存檔的手機驗證此檔案。</string>
@@ -90,6 +90,7 @@
     <string name="archive_records">已復原的資料</string>
     <string name="archive_history">這些歷史紀錄無法驗證裝置或授權請求。請當面重新配對。</string>
     <string name="archive_empty">此手機上沒有復原的資料。</string>
+    <string name="archive_updated">如果某次更新移除了你的聯絡人，請開啟「管理裝置和復原」，再開啟「已復原的資料」，查看他們的名稱和先前的決定。請與每位未被你封鎖的聯絡人重新配對。</string>
     <string name="archive_clear">刪除已復原的資料</string>
     <string name="archive_confirm_clear">要從此手機刪除所有復原的聯絡人、設定和紀錄嗎？目前的配對和外部封存檔不受影響。</string>
     <string name="archive_cleared">已刪除復原的資料。</string>
