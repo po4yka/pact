@@ -125,6 +125,7 @@
     <string name="send_short_line">De andere app ziet wie je Pact-gegevens ontvangt.</string>
     <string name="send_candidate_line">Proefindeling. Gebruik alleen testgegevens.</string>
     <string name="send_action">Tekst delen</string>
+    <string name="send_message_note">Dit is een Pact-bericht. Kopieer de hele tekst en plak die in de Pact-app om het bericht te openen.</string>
     <string name="send_explain_title">Voordat je verstuurt</string>
     <string name="send_explain_text">De app waarmee je verstuurt, kan zien dat je Pact-gegevens stuurt, en aan wie. De app kan het bericht niet lezen. Het bedrijf achter de app kan deze informatie bewaren en aan anderen geven.</string>
     <string name="send_explain_continue">Doorgaan</string>
@@ -185,7 +186,7 @@
     <string name="book_cancel_body">Dit apparaat wijst het antwoord dan af. Het andere apparaat kan het verzoek nog zien.</string>
     <string name="book_selected">Geselecteerd</string>
     <string name="book_revoke">Dit apparaat blokkeren</string>
-    <string name="book_revoke_body">%1$s (%2$s) en de openstaande verzoeken ervan op deze telefoon blokkeren? Andere telefoons ontvangen deze wijziging niet.</string>
+    <string name="book_revoke_body">%1$s (%2$s) en de openstaande verzoeken ervan op deze telefoon blokkeren? Wil je het apparaat weer gebruiken, dan moet je het uit Geblokkeerde apparaten verwijderen en opnieuw koppelen. Andere telefoons ontvangen deze wijziging niet. Je kunt een apparaat dat deel uitmaakt van een koppeling tussen twee telefoons niet verwijderen.</string>
     <string name="book_history">Verzoekgeschiedenis</string>
     <string name="book_export">Een intrekkingscode voorbereiden</string>
     <string name="book_export_body">Bewaar de ondertekende code buiten deze telefoon. Verlies je de telefoon, geef de code dan aan je contacten. Iedereen met deze code kan dit apparaat intrekken.</string>
@@ -193,9 +194,21 @@
     <string name="book_import_body">De code van het klembord lezen en de handtekeningen controleren? Je kunt het apparaat bekijken voordat je het blokkeert.</string>
     <string name="book_save">Code delen om te bewaren</string>
     <string name="book_paste_rejected">Pact kon dit bericht niet openen. Controleer het geselecteerde apparaat en het bericht.</string>
+    <string name="arrival_title">Dit bericht controleren?</string>
+    <string name="arrival_body">Dit bericht noemt je koppeling met dit contact. Pact heeft de afzender nog niet geverifieerd. Met deze controle wordt geen antwoord ondertekend.</string>
+    <string name="arrival_check">Bericht controleren</string>
+    <string name="arrival_unknown_title">Geen contact gevonden</string>
+    <string name="arrival_unknown">Dit bericht hoort bij geen enkel contact op deze telefoon. Misschien is het oud of bedoeld voor een andere telefoon. Vraag de afzender om een nieuw bericht uit Pact.</string>
     <string name="book_request_failed">Pact kon het verzoek niet maken. Controleer het geselecteerde apparaat en de huidige verzoeken ervan.</string>
     <string name="book_failed">Pact kon de wijziging niet bevestigen. Open opgeslagen contacten om de huidige status te controleren.</string>
     <string name="book_revoked">Pact heeft het apparaat op deze telefoon geblokkeerd.</string>
+    <string name="book_removed">Pact heeft het apparaat van deze telefoon verwijderd.</string>
+    <string name="blocked_title">Geblokkeerde apparaten</string>
+    <string name="blocked_remove">Verwijderen van deze telefoon</string>
+    <string name="blocked_remove_body">%1$s (%2$s) met de verzoeken, geschiedenis en lokale naam ervan van deze telefoon verwijderen? Het contact krijgt geen bericht. Wil je het apparaat weer gebruiken, verwijder deze telefoon dan ook op het andere apparaat en koppel daarna opnieuw. Als het andere apparaat deze telefoon niet kan verwijderen, kun je niet opnieuw koppelen. Gegevens in Versleuteld archief blijven bestaan.</string>
+    <string name="blocked_linked">Pact bewaart dit apparaat omdat een koppeling tussen twee telefoons het nodig heeft.</string>
+    <string name="blocked_retired">Pact bewaart dit apparaat omdat het in een eerdere versie van de app is geblokkeerd.</string>
+    <string name="blocked_signed">Pact bewaart dit apparaat omdat er een ondertekende intrekking voor is.</string>
     <string name="book_invalid">Pact kon de intrekking niet bevestigen. Controleer de code en de contactenlijst.</string>
     <string name="book_cancelled">Verzoek op deze telefoon geannuleerd.</string>
     <string name="history_cleared">Pact heeft de afgeronde vermeldingen gewist.</string>
@@ -278,7 +291,7 @@
     <string name="send_recipient">Ontvangend apparaat</string>
     <string name="review_time_up">De antwoordtijd is voorbij. Er is geen beslissing genomen.</string>
     <string name="book_verified_revocation">Ondertekende intrekking geverifieerd</string>
-    <string name="book_revoke_effect">Dit apparaat en de openstaande verzoeken ervan op deze telefoon blokkeren? Andere telefoons ontvangen deze wijziging niet.</string>
+    <string name="book_revoke_effect">Dit apparaat en de openstaande verzoeken ervan op deze telefoon blokkeren? Andere telefoons ontvangen deze wijziging niet. Je kunt dit niet ongedaan maken.</string>
     <string name="book_lock">Contacten vergrendelen</string>
     <string name="book_lock_title">Contacten en verzoeken vergrendelen?</string>
     <string name="book_choose">Apparaat selecteren</string>

@@ -20,6 +20,12 @@ object CapsuleText {
         PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(capsule)
 
     /**
+     * The message for another app: [note] tells the reader what to do, and the capsule [text] is
+     * the last paragraph. The note must not give the kind, the terms or the deadline (ADR-051).
+     */
+    fun message(note: String, text: String): String = "$note\n\n$text"
+
+    /**
      * The text of [clip] as a [String], or null when [clip] is null or longer than [MAX_LENGTH].
      * The function checks the length before it copies the text, so a large clip never becomes a
      * string.
@@ -27,15 +33,21 @@ object CapsuleText {
     fun bounded(clip: CharSequence?): String? = clip?.takeIf { it.length <= MAX_LENGTH }?.toString()
 
     /**
-     * The bytes of the capsule in [text], or null when [text] is not the text of a capsule. The
-     * function checks the length of the whole text first, with its white space, then removes the
-     * white space at both ends and decodes the rest. It accepts no other text.
+     * The bytes of the capsule in [text], or null when [text] does not have exactly one capsule.
+     * The function checks the length of the whole text first. White space separates the capsule
+     * from the note that [message] adds and from the text that a messenger adds.
      */
     fun decode(text: String): ByteArray? {
         if (text.length > MAX_LENGTH) return null
-        val body = text.trim().takeIf { it.startsWith(PREFIX) }?.removePrefix(PREFIX)
+        val body = candidates(text).singleOrNull()?.removePrefix(PREFIX)
         return body?.takeIf { it.isNotEmpty() }?.let(::decodeBody)
     }
+
+    /** The words of [text] that look like a capsule. They can be damaged. */
+    internal fun candidates(text: String): List<String> =
+        text.split(SPACE).filter { it.startsWith(PREFIX) }
+
+    private val SPACE = Regex("[\\s\\p{Z}]+")
 
     private fun decodeBody(body: String): ByteArray? =
         try {

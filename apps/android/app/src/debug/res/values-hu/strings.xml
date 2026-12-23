@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Új kérés</string>
+    <string name="camera_unavailable">A Pact most nem tud kódot olvasni a kamerával. Zárja be ezt a képernyőt, és próbálja újra, vagy használjon fájlt, ha ez a képernyő felajánlja.</string>
+    <string name="welcome_practice_text">Ebben a tesztverzióban beállíthat egy széfet, párosíthat egy névjeggyel, és küldhet kéréseket. A gyakorlatok mintaadatokat használnak. Soha nem kapcsolnak össze telefonokat, és nem küldenek kéréseket.</string>
+</resources>

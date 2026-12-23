@@ -117,6 +117,7 @@
     <string name="send_short_line">Ứng dụng kia thấy được ai nhận dữ liệu Pact của bạn.</string>
     <string name="send_candidate_line">Định dạng dùng thử. Chỉ dùng dữ liệu thử nghiệm.</string>
     <string name="send_action">Chia sẻ văn bản</string>
+    <string name="send_message_note">Đây là tin nhắn Pact. Để mở, hãy sao chép toàn bộ văn bản và dán vào ứng dụng Pact.</string>
     <string name="send_explain_title">Trước khi bạn gửi</string>
     <string name="send_explain_text">Ứng dụng bạn dùng để gửi thấy được rằng bạn gửi dữ liệu Pact và gửi cho ai. Ứng dụng đó không đọc được nội dung. Công ty vận hành ứng dụng có thể giữ thông tin này và đưa cho bên khác.</string>
     <string name="send_explain_continue">Tiếp tục</string>
@@ -177,7 +178,7 @@
     <string name="book_cancel_body">Thiết bị này sẽ từ chối câu trả lời. Thiết bị kia vẫn thấy yêu cầu.</string>
     <string name="book_selected">Đã chọn</string>
     <string name="book_revoke">Chặn thiết bị này</string>
-    <string name="book_revoke_body">Chặn %1$s (%2$s) và các yêu cầu đang chờ của thiết bị này trên điện thoại này? Điện thoại khác sẽ không nhận thay đổi này.</string>
+    <string name="book_revoke_body">Chặn %1$s (%2$s) và các yêu cầu đang chờ của thiết bị này trên điện thoại này? Để dùng lại thiết bị, bạn phải xóa nó khỏi Thiết bị đã chặn và ghép đôi lại. Điện thoại khác sẽ không nhận thay đổi này. Bạn không thể xóa một thiết bị thuộc liên kết giữa hai điện thoại.</string>
     <string name="book_history">Lịch sử yêu cầu</string>
     <string name="book_export">Chuẩn bị mã thu hồi</string>
     <string name="book_export_body">Lưu mã đã ký ở nơi ngoài điện thoại này. Nếu mất điện thoại, hãy đưa mã cho các liên hệ. Bất kỳ ai có mã này đều thu hồi được thiết bị này.</string>
@@ -185,9 +186,21 @@
     <string name="book_import_body">Đọc mã từ bảng nhớ tạm và kiểm tra chữ ký? Bạn có thể xem lại thiết bị trước khi chặn.</string>
     <string name="book_save">Chia sẻ mã để cất giữ</string>
     <string name="book_paste_rejected">Pact không mở được tin nhắn này. Kiểm tra thiết bị đã chọn và tin nhắn.</string>
+    <string name="arrival_title">Kiểm tra tin nhắn này?</string>
+    <string name="arrival_body">Tin nhắn này nêu lần ghép đôi của bạn với liên hệ này. Pact chưa xác minh người gửi. Thao tác kiểm tra này không ký câu trả lời.</string>
+    <string name="arrival_check">Kiểm tra tin nhắn</string>
+    <string name="arrival_unknown_title">Không có liên hệ phù hợp</string>
+    <string name="arrival_unknown">Tin nhắn này không khớp với liên hệ nào trên điện thoại này. Tin nhắn có thể đã cũ hoặc dành cho điện thoại khác. Hãy đề nghị người gửi gửi tin nhắn mới từ Pact.</string>
     <string name="book_request_failed">Pact không tạo được yêu cầu. Kiểm tra thiết bị đã chọn và các yêu cầu hiện tại của nó.</string>
     <string name="book_failed">Pact không xác nhận được thay đổi. Mở liên hệ đã lưu để kiểm tra trạng thái hiện tại.</string>
     <string name="book_revoked">Pact đã chặn thiết bị trên điện thoại này.</string>
+    <string name="book_removed">Pact đã xóa thiết bị khỏi điện thoại này.</string>
+    <string name="blocked_title">Thiết bị đã chặn</string>
+    <string name="blocked_remove">Xóa khỏi điện thoại này</string>
+    <string name="blocked_remove_body">Xóa %1$s (%2$s) cùng các yêu cầu, lịch sử và tên cục bộ của thiết bị này khỏi điện thoại này? Liên hệ đó không nhận được thông báo. Để dùng lại thiết bị, hãy xóa cả điện thoại này trên thiết bị kia, rồi ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Các bản ghi trong Bản lưu trữ mã hóa vẫn còn.</string>
+    <string name="blocked_linked">Pact giữ thiết bị này vì một liên kết giữa hai điện thoại cần đến nó.</string>
+    <string name="blocked_retired">Pact giữ thiết bị này vì nó đã bị chặn trong một phiên bản trước của ứng dụng.</string>
+    <string name="blocked_signed">Pact giữ thiết bị này vì có một lệnh thu hồi đã ký đối với nó.</string>
     <string name="book_invalid">Pact không xác nhận được việc thu hồi. Kiểm tra mã và danh sách liên hệ.</string>
     <string name="book_cancelled">Đã hủy yêu cầu trên điện thoại này.</string>
     <string name="history_cleared">Pact đã xóa các mục đã hoàn tất.</string>
@@ -272,7 +285,7 @@
     <string name="send_recipient">Thiết bị nhận</string>
     <string name="review_time_up">Đã hết thời gian trả lời. Không có quyết định nào được đưa ra.</string>
     <string name="book_verified_revocation">Đã xác minh bản thu hồi có chữ ký</string>
-    <string name="book_revoke_effect">Chặn thiết bị này và các yêu cầu đang chờ của nó trên điện thoại này? Điện thoại khác sẽ không nhận thay đổi này.</string>
+    <string name="book_revoke_effect">Chặn thiết bị này và các yêu cầu đang chờ của nó trên điện thoại này? Điện thoại khác sẽ không nhận thay đổi này. Bạn không thể hoàn tác.</string>
     <string name="book_lock">Khóa liên hệ</string>
     <string name="book_lock_title">Khóa liên hệ và yêu cầu?</string>
     <string name="book_choose">Chọn thiết bị</string>

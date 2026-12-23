@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">sv</string>
+    <string name="trust_state_verified">Verifierad vid personligt möte</string>
+    <string name="trust_state_unverified">Inte verifierad</string>
+    <string name="trust_state_change_pending">Ändring föreslagen</string>
+    <string name="trust_state_stale">Nyckeldata kan vara inaktuella</string>
+    <string name="trust_state_suspended">Pausad på den här enheten</string>
+    <string name="trust_state_revoked">Återkallad</string>
+    <string name="trust_state_recovery_pending">Nya nycklar väntar på verifiering</string>
+    <string name="scan_progress">Lästa koddelar: %1$s av %2$s</string>
+    <string name="scan_reading">Läser koden</string>
+</resources>

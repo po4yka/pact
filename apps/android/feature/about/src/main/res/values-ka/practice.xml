@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">სავარჯიშო</string>
+    <string name="request_lesson">პასუხის წაკითხვა</string>
+    <string name="request_notice">მხოლოდ სავარჯიშო. ეს სავარჯიშო მოთხოვნებს არ აგზავნის.</string>
+    <string name="request_question">რა დასკვნის გაკეთება შეგიძლიათ?</string>
+    <string name="contact_lesson">ორი კოდის შედარება</string>
+    <string name="contact_notice">ნიმუშის კოდები. მოწყობილობები არ არის დაკავშირებული.</string>
+    <string name="contact_instruction">შეადარეთ თითოეული წყვილი. ნიშნები მხოლოდ ადგილის დამახსოვრებაში გეხმარებათ.</string>
+    <string name="contact_same">ყველა რიგი ემთხვევა</string>
+    <string name="contact_explain">პირისპირ შეხვედრისას თითო ტელეფონი თითო სვეტს აჩვენებს. შეადარეთ ერთნაირი ნომრის მქონე რიგები. თუ ერთი სიმბოლოც განსხვავდება, შეჩერდით.</string>
+    <string name="contact_equal">ყველა რიგი ემთხვევა. ნამდვილი შემოწმებისას ასევე უნდა დაადასტუროთ, ვინ არის თქვენ გვერდით.</string>
+    <string name="contact_difference">კოდები %1$s რიგში განსხვავდება. შეწყვიტეთ შედარება.</string>
+    <string name="contact_row">რიგი %1$s</string>
+    <string name="contact_retry">ახალი კოდები</string>
+    <string name="lesson_correct">სწორია</string>
+    <string name="lesson_review">გადაამოწმეთ ახსნა</string>
+    <string name="lesson_next">შემდეგი მაგალითი</string>
+    <string name="lesson_reset">თავიდან დაწყება</string>
+    <string name="lesson_count">მაგალითი %1$s / %2$s</string>
+    <string name="request_decline">მოწყობილობამ უარს მოაწერა ხელი. ორივე ხელმოწერა ნამდვილია.</string>
+    <string name="request_decline_why">ხელმოწერები აჩვენებს, რომელი მოწყობილობის გასაღებებმა მოაწერა პასუხს ხელი. მოწყობილობამ მოთხოვნა უარყო.</string>
+    <string name="request_expired">პასუხი ვადის გასვლის შემდეგ მოვიდა.</string>
+    <string name="request_expired_why">დაგვიანებული პასუხი ამ მოთხოვნას ვერ დაადასტურებს. საჭიროების შემთხვევაში დაიწყეთ ახალი შემოწმება.</string>
+    <string name="request_invalid">ხელმოწერა მოსალოდნელ გასაღებს არ ემთხვევა.</string>
+    <string name="request_invalid_why">ამ პასუხს ვერ დაეყრდნობით. შეამოწმეთ გასაღებები ერთად, პირისპირ.</string>
+    <string name="request_unknown">აპი დაიხურა, სანამ პასუხის გაგზავნის შედეგს შეამოწმებდა.</string>
+    <string name="request_unknown_why">ხელახლა ცდამდე შეამოწმეთ შენახული მდგომარეობა. შეწყვეტა არ ამტკიცებს, რომ გაგზავნა ვერ მოხერხდა.</string>
+    <string name="request_approve">მოწყობილობამ დამტკიცებას მოაწერა ხელი. ორივე ხელმოწერამ და ვადის შემოწმებამ წარმატებით ჩაიარა.</string>
+    <string name="request_approve_why">მოწყობილობამ ეს მოთხოვნა დაამტკიცა. ეს არ ამტკიცებს, რომ გადახდა შესრულდა.</string>
+    <string name="approved">მოთხოვნა დამტკიცებულია</string>
+    <string name="declined">მოთხოვნა უარყოფილია</string>
+    <string name="invalid">პასუხი ვერ შემოწმდა</string>
+    <string name="expired">ვადა გავიდა</string>
+    <string name="unknown">შედეგი უცნობია</string>
+    <string name="requests_title">ნიმუშის პასუხი</string>
+    <string name="contacts_title">ნიმუშის კოდები</string>
+    <string name="lesson_your_answer">თქვენი პასუხი: %1$s</string>
+    <string name="lesson_correct_answer">სწორი პასუხი: %1$s</string>
+    <string name="contact_marked">მონიშნული რიგები: %1$s / %2$s</string>
+    <string name="contact_different">კოდები განსხვავდება</string>
+    <string name="contact_which">რომელი რიგი განსხვავდება?</string>
+    <string name="contact_back">კოდებზე დაბრუნება</string>
+</resources>

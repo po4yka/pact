@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">בקשה חדשה</string>
+    <string name="camera_unavailable">\u200FPact לא יכול לקרוא כעת קודים באמצעות המצלמה. יש לסגור את המסך הזה ולנסות שוב, או להשתמש בקובץ אם המסך מאפשר זאת.</string>
+    <string name="welcome_practice_text">בגרסת הניסיון הזו אפשר להגדיר כספת, לבצע צימוד עם איש קשר ולשלוח בקשות. התרגילים משתמשים בנתוני דוגמה. הם לא מקשרים טלפונים ולא שולחים בקשות.</string>
+</resources>

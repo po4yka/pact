@@ -227,6 +227,17 @@
 				uk,
 				vi,
 				ar,
+				cs,
+				da,
+				el,
+				fi,
+				he,
+				hu,
+				ka,
+				ms,
+				nb,
+				ro,
+				sv,
 				Base,
 			);
 			mainGroup = A1C0DE000000000000000070;

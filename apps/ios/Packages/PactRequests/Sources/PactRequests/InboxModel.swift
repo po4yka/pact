@@ -43,6 +43,8 @@ public final class InboxModel {
     @ObservationIgnored private let carrier: CarrierExplanation
     @ObservationIgnored private let pairingSession: (any PairingSession)?
     #if DEBUG
+        /// True while a form of the user is open. A received file must not close it.
+        @ObservationIgnored var drafting = false
         @ObservationIgnored var onSessionLost: (() -> Void)?
         @ObservationIgnored var onDecisionSaved: (() -> Void)?
         @ObservationIgnored var onNewRequest: (() -> Void)?

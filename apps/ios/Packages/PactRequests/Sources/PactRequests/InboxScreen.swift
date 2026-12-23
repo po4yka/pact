@@ -71,7 +71,11 @@ struct InboxScreen: View {
                 if textSize.isAccessibilitySize { pairingHint }
             }
         }
-        .safeAreaInset(edge: .bottom) { endSessionButton }
+        .safeAreaInset(edge: .bottom) {
+            if onEndSession != nil, model.hasSessionState {
+                EndSessionButton { confirmingEnd = true }
+            }
+        }
         .toolbar {
             if let directory { LockJournal(model: directory) }
         }
@@ -145,6 +149,7 @@ struct InboxScreen: View {
                     .privacyCover()
                 }
             }
+            .onChange(of: payment != nil || proposal != nil) { _, open in model.drafting = open }
             .sheet(item: $proposal) { editor in
                 if let directory, directory.inbox === model {
                     ActionForm(editor: editor, model: model, directory: directory) {
@@ -165,29 +170,6 @@ struct InboxScreen: View {
             ) {
                 onEndSession?()
             }
-        }
-    }
-
-    @ViewBuilder private var endSessionButton: some View {
-        if onEndSession != nil, model.hasSessionState {
-            Button {
-                confirmingEnd = true
-            } label: {
-                Text(requestsText("End session"))
-                    .font(.body)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(Color(uiColor: .label))
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .padding(.vertical, 2)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("inbox.endSession")
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 20)
-            .background(Color(uiColor: .systemGroupedBackground))
         }
     }
 
@@ -408,8 +390,12 @@ extension InboxScreen {
                 #endif
             }
             PasteButton(payloadType: String.self) { strings in
-                let text = strings.first
-                Task { @MainActor in await model.paste(text) }
+                Task { @MainActor [text = strings.first] in
+                    #if DEBUG
+                        if let directory { return await directory.paste(text, in: model) }
+                    #endif
+                    await model.paste(text)
+                }
             }
             .frame(maxWidth: .infinity)
             .listRowBackground(Color.clear)

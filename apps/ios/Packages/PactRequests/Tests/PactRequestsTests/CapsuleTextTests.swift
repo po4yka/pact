@@ -21,13 +21,27 @@ import Testing
         #expect(CapsuleText.decode(" \n pact1:AQID \t\n") == Data([1, 2, 3]))
     }
 
-    @Test(arguments: ["AQID", "see pact1:AQID", "PACT1:AQID", "pact:AQID"])
+    @Test(arguments: ["AQID", "see:pact1:AQID", "PACT1:AQID", "pact:AQID"])
     func textWithoutThePrefixIsRejected(text: String) {
         #expect(CapsuleText.decode(text) == nil)
     }
 
-    @Test(arguments: ["pact1:", "pact1:AQ ID", "pact1:AQ+D", "pact1:AQ/D", "pact1:A", "pact1:*@#"])
+    @Test(arguments: ["pact1:", "pact1: AQID", "pact1:AQ+D", "pact1:AQ/D", "pact1:A", "pact1:*@#"])
     func emptyAndBrokenPayloadsAreRejected(text: String) {
+        #expect(CapsuleText.decode(text) == nil)
+    }
+
+    @Test func theNoteOfAMessageDoesNotChangeTheCapsule() {
+        let bytes = Data([1, 2, 3])
+        let text = CapsuleText.message(note: "Pact message. Copy it all.", bytes)
+        #expect(text.hasSuffix("\n\npact1:AQID"))
+        #expect(CapsuleText.decode(text) == bytes)
+        #expect(CapsuleText.decode(text + "\r\n\r\nSent from my phone") == bytes)
+        #expect(CapsuleText.decode("see\u{A0}pact1:AQID\u{2003}now") == bytes)
+    }
+
+    @Test(arguments: ["pact1:AQID pact1:AQID", "pact1:AQID\npact1:"])
+    func aMessageWithTwoCapsulesIsAmbiguous(text: String) {
         #expect(CapsuleText.decode(text) == nil)
     }
 

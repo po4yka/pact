@@ -127,6 +127,7 @@
     <string name="send_short_line">Ta druga aplikacja widzi, kto otrzymuje Twoje dane Pact.</string>
     <string name="send_candidate_line">Format próbny. Używaj tylko danych testowych.</string>
     <string name="send_action">Udostępnij tekst</string>
+    <string name="send_message_note">To jest wiadomość Pact. Aby ją otworzyć, skopiuj cały tekst i wklej go w aplikacji Pact.</string>
     <string name="send_explain_title">Zanim wyślesz</string>
     <string name="send_explain_text">Aplikacja, której użyjesz do wysłania, widzi, że wysyłasz dane Pact i do kogo. Nie może odczytać wiadomości. Firma prowadząca aplikację może przechowywać te informacje i przekazywać je innym.</string>
     <string name="send_explain_continue">Kontynuuj</string>
@@ -187,7 +188,7 @@
     <string name="book_cancel_body">To urządzenie odrzuci odpowiedź. Drugie urządzenie nadal może widzieć prośbę.</string>
     <string name="book_selected">Wybrano</string>
     <string name="book_revoke">Zablokuj to urządzenie</string>
-    <string name="book_revoke_body">Zablokować urządzenie %1$s (%2$s) i jego oczekujące prośby na tym telefonie? Inne telefony nie otrzymają tej zmiany.</string>
+    <string name="book_revoke_body">Zablokować urządzenie %1$s (%2$s) i jego oczekujące prośby na tym telefonie? Aby znów używać urządzenia, trzeba usunąć je z listy „Zablokowane urządzenia” i sparować się ponownie. Inne telefony nie otrzymają tej zmiany. Nie można usunąć urządzenia, które jest częścią powiązania dwóch telefonów.</string>
     <string name="book_history">Historia próśb</string>
     <string name="book_export">Przygotuj kod cofnięcia zaufania</string>
     <string name="book_export_body">Zapisz podpisany kod poza tym telefonem. W razie utraty telefonu przekaż kod swoim kontaktom. Każdy, kto ma ten kod, może cofnąć zaufanie do tego urządzenia.</string>
@@ -195,9 +196,21 @@
     <string name="book_import_body">Odczytać kod ze schowka i sprawdzić jego podpisy? Przed zablokowaniem można przejrzeć urządzenie.</string>
     <string name="book_save">Udostępnij kod do przechowania</string>
     <string name="book_paste_rejected">Pact nie mógł otworzyć tej wiadomości. Sprawdź wybrane urządzenie i wiadomość.</string>
+    <string name="arrival_title">Sprawdzić tę wiadomość?</string>
+    <string name="arrival_body">Ta wiadomość wskazuje parowanie z tym kontaktem. Pact jeszcze nie zweryfikował nadawcy. To sprawdzenie nie podpisuje odpowiedzi.</string>
+    <string name="arrival_check">Sprawdź wiadomość</string>
+    <string name="arrival_unknown_title">Brak pasującego kontaktu</string>
+    <string name="arrival_unknown">Ta wiadomość nie pasuje do żadnego kontaktu na tym telefonie. Może być stara lub przeznaczona dla innego telefonu. Poproś nadawcę o nową wiadomość z Pact.</string>
     <string name="book_request_failed">Pact nie mógł utworzyć prośby. Sprawdź wybrane urządzenie i jego bieżące prośby.</string>
     <string name="book_failed">Pact nie mógł potwierdzić zmiany. Otwórz zapisane kontakty, aby sprawdzić obecny stan.</string>
     <string name="book_revoked">Pact zablokował urządzenie na tym telefonie.</string>
+    <string name="book_removed">Pact usunął urządzenie z tego telefonu.</string>
+    <string name="blocked_title">Zablokowane urządzenia</string>
+    <string name="blocked_remove">Usuń z tego telefonu</string>
+    <string name="blocked_remove_body">Usunąć z tego telefonu urządzenie %1$s (%2$s) wraz z jego prośbami, historią i nazwą lokalną? Kontakt nie dostanie wiadomości. Aby znów używać urządzenia, usuń ten telefon także na drugim urządzeniu, a potem sparujcie się ponownie. Jeśli drugie urządzenie nie może usunąć tego telefonu, ponowne sparowanie nie będzie możliwe. Wpisy w „Zaszyfrowanym archiwum” pozostaną.</string>
+    <string name="blocked_linked">Pact zachowuje to urządzenie, ponieważ wymaga go powiązanie dwóch telefonów.</string>
+    <string name="blocked_retired">Pact zachowuje to urządzenie, ponieważ zablokowano je we wcześniejszej wersji aplikacji.</string>
+    <string name="blocked_signed">Pact zachowuje to urządzenie, ponieważ istnieje dla niego podpisane cofnięcie zaufania.</string>
     <string name="book_invalid">Pact nie mógł potwierdzić cofnięcia zaufania. Sprawdź kod i listę kontaktów.</string>
     <string name="book_cancelled">Prośba anulowana na tym telefonie.</string>
     <string name="history_cleared">Pact usunął zakończone wpisy.</string>
@@ -280,7 +293,7 @@
     <string name="send_recipient">Urządzenie odbiorcy</string>
     <string name="review_time_up">Czas na odpowiedź minął. Nie podjęto decyzji.</string>
     <string name="book_verified_revocation">Zweryfikowano podpisane cofnięcie zaufania</string>
-    <string name="book_revoke_effect">Zablokować to urządzenie i jego oczekujące prośby na tym telefonie? Inne telefony nie otrzymają tej zmiany.</string>
+    <string name="book_revoke_effect">Zablokować to urządzenie i jego oczekujące prośby na tym telefonie? Inne telefony nie otrzymają tej zmiany. Tego nie można cofnąć.</string>
     <string name="book_lock">Zablokuj dostęp do kontaktów</string>
     <string name="book_lock_title">Zablokować dostęp do kontaktów i próśb?</string>
     <string name="book_choose">Wybierz urządzenie</string>

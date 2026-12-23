@@ -124,6 +124,7 @@
     <string name="send_short_line">Aplikasi lain dapat melihat siapa yang menerima data Pact Anda.</string>
     <string name="send_candidate_line">Format uji coba. Gunakan hanya data uji.</string>
     <string name="send_action">Bagikan teks</string>
+    <string name="send_message_note">Ini adalah pesan Pact. Untuk membukanya, salin seluruh teks dan tempelkan di aplikasi Pact.</string>
     <string name="send_explain_title">Sebelum Anda mengirim</string>
     <string name="send_explain_text">Aplikasi yang Anda pakai untuk mengirim dapat melihat bahwa Anda mengirim data Pact, dan kepada siapa. Aplikasi itu tidak dapat membaca pesannya. Perusahaan yang menjalankan aplikasi itu dapat menyimpan informasi ini dan memberikannya kepada pihak lain.</string>
     <string name="send_explain_continue">Lanjutkan</string>
@@ -184,7 +185,7 @@
     <string name="book_cancel_body">Perangkat ini akan menolak jawaban. Perangkat lain tetap dapat melihat permintaan.</string>
     <string name="book_selected">Dipilih</string>
     <string name="book_revoke">Blokir perangkat ini</string>
-    <string name="book_revoke_body">Blokir %1$s (%2$s) beserta permintaan tertundanya di ponsel ini? Ponsel lain tidak akan menerima perubahan ini.</string>
+    <string name="book_revoke_body">Blokir %1$s (%2$s) beserta permintaan tertundanya di ponsel ini? Untuk memakai perangkat itu lagi, Anda harus menghapusnya dari Perangkat yang diblokir dan memasangkannya lagi. Ponsel lain tidak akan menerima perubahan ini. Anda tidak dapat menghapus perangkat yang menjadi bagian dari tautan antara dua ponsel.</string>
     <string name="book_history">Riwayat permintaan</string>
     <string name="book_export">Siapkan kode pencabutan</string>
     <string name="book_export_body">Simpan kode bertanda tangan jauh dari ponsel ini. Jika ponsel hilang, berikan kode kepada kontak Anda. Siapa pun yang memiliki kode ini dapat mencabut perangkat ini.</string>
@@ -192,9 +193,21 @@
     <string name="book_import_body">Baca kode dari papan klip dan periksa tanda tangannya? Anda dapat meninjau perangkat sebelum memblokirnya.</string>
     <string name="book_save">Bagikan kode untuk disimpan</string>
     <string name="book_paste_rejected">Pact tidak dapat membuka pesan ini. Periksa perangkat yang dipilih dan pesannya.</string>
+    <string name="arrival_title">Periksa pesan ini?</string>
+    <string name="arrival_body">Pesan ini menyebut pemasangan Anda dengan kontak ini. Pact belum memverifikasi pengirimnya. Pemeriksaan ini tidak menandatangani jawaban.</string>
+    <string name="arrival_check">Periksa pesan</string>
+    <string name="arrival_unknown_title">Tidak ada kontak yang cocok</string>
+    <string name="arrival_unknown">Pesan ini tidak cocok dengan kontak mana pun di ponsel ini. Pesan ini mungkin sudah lama atau ditujukan untuk ponsel lain. Minta pengirim mengirim pesan baru dari Pact.</string>
     <string name="book_request_failed">Pact tidak dapat membuat permintaan. Periksa perangkat yang dipilih dan permintaannya saat ini.</string>
     <string name="book_failed">Pact tidak dapat mengonfirmasi perubahan. Buka kontak tersimpan untuk memeriksa status saat ini.</string>
     <string name="book_revoked">Pact memblokir perangkat di ponsel ini.</string>
+    <string name="book_removed">Pact menghapus perangkat dari ponsel ini.</string>
+    <string name="blocked_title">Perangkat yang diblokir</string>
+    <string name="blocked_remove">Hapus dari ponsel ini</string>
+    <string name="blocked_remove_body">Hapus %1$s (%2$s) beserta permintaan, riwayat, dan nama lokalnya dari ponsel ini? Kontak tidak mendapat pesan. Untuk memakai perangkat itu lagi, hapus juga ponsel ini di perangkat lain tersebut, lalu pasangkan lagi. Jika perangkat lain itu tidak dapat menghapus ponsel ini, Anda tidak dapat memasangkannya lagi. Catatan di Arsip terenkripsi tetap ada.</string>
+    <string name="blocked_linked">Pact menyimpan perangkat ini karena tautan antara dua ponsel membutuhkannya.</string>
+    <string name="blocked_retired">Pact menyimpan perangkat ini karena perangkat ini diblokir di versi aplikasi sebelumnya.</string>
+    <string name="blocked_signed">Pact menyimpan perangkat ini karena ada pencabutan bertanda tangan untuknya.</string>
     <string name="book_invalid">Pact tidak dapat mengonfirmasi pencabutan. Periksa kode dan daftar kontak.</string>
     <string name="book_cancelled">Permintaan dibatalkan di ponsel ini.</string>
     <string name="history_cleared">Pact menghapus entri yang sudah selesai.</string>
@@ -277,7 +290,7 @@
     <string name="send_recipient">Perangkat penerima</string>
     <string name="review_time_up">Waktu untuk menjawab sudah lewat. Tidak ada keputusan yang dibuat.</string>
     <string name="book_verified_revocation">Pencabutan bertanda tangan terverifikasi</string>
-    <string name="book_revoke_effect">Blokir perangkat ini beserta permintaan tertundanya di ponsel ini? Ponsel lain tidak akan menerima perubahan ini.</string>
+    <string name="book_revoke_effect">Blokir perangkat ini beserta permintaan tertundanya di ponsel ini? Ponsel lain tidak akan menerima perubahan ini. Anda tidak dapat mengurungkannya.</string>
     <string name="book_lock">Kunci kontak</string>
     <string name="book_lock_title">Kunci kontak dan permintaan?</string>
     <string name="book_choose">Pilih perangkat</string>

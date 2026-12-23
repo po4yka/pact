@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">hu</string>
+    <string name="trust_state_verified">Személyesen ellenőrizve</string>
+    <string name="trust_state_unverified">Nem ellenőrzött</string>
+    <string name="trust_state_change_pending">Módosítási javaslat</string>
+    <string name="trust_state_stale">A kulcsadatok elavultak lehetnek</string>
+    <string name="trust_state_suspended">Ezen az eszközön szüneteltetve</string>
+    <string name="trust_state_revoked">Visszavonva</string>
+    <string name="trust_state_recovery_pending">Az új kulcsok ellenőrzésre várnak</string>
+    <string name="scan_progress">Beolvasott kódrészek: %1$s/%2$s</string>
+    <string name="scan_reading">Kód beolvasása</string>
+</resources>

@@ -270,6 +270,7 @@ private fun MessageText(message: InboxMessage, contactLabel: String, durable: Bo
         when (message) {
             InboxMessage.NotSendable -> stringResource(R.string.book_not_sendable)
             InboxMessage.RotationPending -> stringResource(R.string.book_rotation_pending)
+            InboxMessage.ContactPaused -> stringResource(R.string.contact_paused)
             InboxMessage.PairingInterrupted -> stringResource(R.string.pairing_interrupted)
             InboxMessage.RecoveryKeyLost -> stringResource(R.string.book_key_lost)
             InboxMessage.Restored -> stringResource(R.string.archive_restored)
@@ -277,6 +278,7 @@ private fun MessageText(message: InboxMessage, contactLabel: String, durable: Bo
             InboxMessage.PromptCancelled -> stringResource(R.string.failure_cancelled)
             InboxMessage.StorageFailed -> stringResource(R.string.book_failed)
             InboxMessage.Revoked -> stringResource(R.string.book_revoked)
+            InboxMessage.Removed -> stringResource(R.string.book_removed)
             InboxMessage.RevocationFailed -> stringResource(R.string.book_invalid)
             InboxMessage.Cancelled -> stringResource(R.string.book_cancelled)
             InboxMessage.HistoryCleared -> stringResource(R.string.history_cleared)

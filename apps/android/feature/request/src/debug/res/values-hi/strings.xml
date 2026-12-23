@@ -5,10 +5,8 @@
     <string name="transfer_open">.pact फ़ाइल खोलें</string>
     <string name="transfer_share">.pact फ़ाइल शेयर करें</string>
     <string name="transfer_save">.pact फ़ाइल सेव करें</string>
-    <string name="transfer_waiting">किसी दूसरे ऐप ने Pact को डेटा भेजा है। उसे खोलने से पहले अनुरोध या जवाब के लिए संपर्क चुनें।</string>
+    <string name="transfer_waiting">किसी दूसरे ऐप ने Pact को डेटा भेजा है। डेटा खोलने पर Pact संपर्क ढूँढता है।</string>
     <string name="transfer_shared">शेयर किया गया डेटा खोलें</string>
-    <string name="transfer_check">इस डेटा को चुने हुए डिवाइस %1$s के आधार पर जाँचें? इससे किसी जवाब पर हस्ताक्षर नहीं होता।</string>
-    <string name="transfer_select">पहले संपर्क चुनें, फिर फ़ाइल दोबारा खोलें।</string>
     <string name="transfer_error">यह डेटा ट्रांसफ़र या सत्यापित नहीं हो सका। फ़ाइल जाँचें और फिर कोशिश करें।</string>
     <string name="transfer_saved">फ़ाइल सेव हो गई।</string>
     <string name="transfer_block">साइन किया गया रिवोकेशन जाँचें और उससे मेल खाता सेव किया गया डिवाइस दिखाएँ?</string>
@@ -323,7 +321,6 @@
     <string name="confirm_create_proof">प्रमाण बनाएँ</string>
     <string name="confirm_share_revocation">रिवोकेशन शेयर करें</string>
     <string name="confirm_check_revocation">रिवोकेशन जाँचें</string>
-    <string name="confirm_check_packet">डेटा जाँचें</string>
     <string name="confirm_sign_link">लिंक पर हस्ताक्षर करें</string>
     <string name="confirm_check_file">फ़ाइल जाँचें</string>
     <string name="confirm_accept_file">फ़ाइल स्वीकार करें</string>

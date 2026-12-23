@@ -67,6 +67,14 @@ If Pact locks after a screenshot, a screen recording or five minutes in the back
 
 Check the pairing method in the contact list. Compare the original name and fingerprint before you select a device. Select **Open requests** on the correct phone to open its inbox. Open the details to set a private alias if two names look similar. Use a short name with single spaces. The alias stays in the local trial journal. It does not change the signed name, permissions or fingerprint. Clear the alias to remove it. When you block the device, Pact also removes the alias.
 
+### Remove or unblock a device
+
+A blocked device leaves the contact list and moves to **Blocked devices** in **Contacts**. There is no direct unblock action. If you blocked a device by mistake, select **Remove from this phone** there. Do the same with your phone on the other device. Then [pair again in person](#pair-two-phones-in-person).
+
+To delete a contact that you did not block, open its details and select **Remove from this phone**. Removal deletes the device with its requests, history and alias on this phone. It ends open requests. The other person gets no message. **Encrypted archive** and exported files can still contain the old records. Each phone keeps up to 64 devices, and blocked devices count until you remove them.
+
+Pact does not remove a device with a signed revocation, because the record keeps that device out. It also keeps a device that is part of a [link between two phones](#link-your-phones), and a device that you blocked before an update replaced your contacts. The other phone follows the same rules. If it cannot remove your phone, you cannot pair again.
+
 Check the list of saved operations after a restart. Open an item to review the request, check an available reply or continue a device procedure. A saved reply does not prove delivery. Use **Send request again** or **Send reply again** only if the other person needs the original packet and Pact still permits the transfer. Pact offers the saved packet for transfer. The original deadline still applies. If the old route can only receive a reply, wait for that reply. Cancelling on your phone does not cancel a review on another phone.
 
 If the result of a decision is unknown, do not sign again. For saved requests, select **Back to requests**, then **Unlock and check history**. Pact shows the matching entry when it can identify one incoming request. If it cannot, it shows a warning and the available history. Check the device, request and time. If you cannot find the result, do not assume that Pact saved or sent the answer.
@@ -75,7 +83,7 @@ If the result of a decision is unknown, do not sign again. For saved requests, s
 
 1. Open **Requests**, unlock the saved contacts and select the other phone. Each contact can have one open request. Select the contact again after a lock to resume.
 2. Select **Send a contact check**. It asks the other phone to confirm that it is still the phone that you paired with. It does not identify the person who holds the phone. Check the recipient, complete the system prompts and send the message. Signing and delivery are separate steps.
-3. On the other phone, open **Requests** and select the sender. [Import the message](#transfer-a-request-or-reply). Open the incoming request. Check the sender, how you met, the deadline and all terms. Decline an unexpected request.
+3. On the other phone, open **Requests** and [import the message](#transfer-a-request-or-reply). Open the incoming request. Check the sender, how you met, the deadline and all terms. Decline an unexpected request.
 4. If you approve, check the terms again and confirm. For a payment question, scroll through all the terms. Check the payee and account even when the amount looks correct. If you decline, the phone goes directly to authorization. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
 5. On the first phone, the open request shows the time that is left. After the deadline, you cannot send the request again. Open the same contact and import the reply. Read **Result**. Check the device, decision, freshness and key data. A signed refusal is a decision. An invalid or expired reply gives no approval. If the details differ or a warning remains, stop and call the person on a known number.
 
@@ -94,9 +102,11 @@ Family and device proposals always have a five-minute window. A future date in a
 ### Transfer a request or reply
 
 - **QR.** Show the QR codes on the send screen. On the other phone, select the sender in **Requests**. Scan the request or, if you have a pending request, scan the reply. Keep the screens in view until all parts arrive. If you start a different message, close the scanner first. You must still review a request and sign your decision.
-- **Text.** Check the device name and fingerprint. Select **Send as text** on iPhone or **Share text** on Android and choose a messenger. This step does not confirm delivery. On the receiving phone, copy the whole message. In Pact, use the paste button on iPhone or **Paste from a message** on Android.
-- **File.** Share or save a `.pact` file. Select the paired device to verify a request or reply. A file of the same type can contain a public signed revocation. If Pact asks to apply a revocation when you expect a request, discard the file. After you confirm a revocation, Pact looks for a matching device card in the saved contacts. The signed event determines which device to block, regardless of the current selection.
+- **Text.** Check the device name and fingerprint. Select **Send as text** on iPhone or **Share text** on Android and choose a messenger. This step does not confirm delivery. The message starts with a short note that tells the reader how to open it. On the receiving phone, copy the whole message. In Pact, open **Requests**, unlock the saved contacts and use the paste button on iPhone or **Paste from a message** on Android. On Android, you can also share the message to Pact and select **Open shared data**.
+- **File.** Share or save a `.pact` file. Open it in Pact on the receiving phone. A file of the same type can contain a public signed revocation. If Pact asks to apply a revocation when you expect a request, discard the file. After you confirm a revocation, Pact looks for a matching device card in the saved contacts. The signed event determines which device to block, regardless of the current selection.
 - **Bluetooth.** Select send on one phone and receive on the other. Show the Bluetooth code on Android and scan it on iPhone. With two phones on the same platform, either phone can show it. Keep the code private and both apps open. If the transfer stops, start again with a new code.
+
+Pact finds the saved contact for a pasted message or an opened file and shows the name and the fingerprint. This step does not verify the sender. Check the contact, then select **Verify file with this device** on iPhone or **Check message** on Android. If you paste a message while its contact is open, Pact checks the message at once. If no contact matches, ask the sender for a new message.
 
 A messenger can see who exchanged a message and when. Keep signed answers private. A recipient can share them with others. Cancelling a request stops acceptance on your phone. It cannot recall a copy you sent. If you close a request that you received without an answer, the other person gets no reply. You cannot open that request again. History keeps a record.
 

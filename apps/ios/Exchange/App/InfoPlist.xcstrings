@@ -9,7 +9,25 @@
             "value": "Pact Test"
           }
         },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "el": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test"
@@ -27,13 +45,31 @@
             "value": "Pact Test"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "hu": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test"
@@ -57,7 +93,25 @@
             "value": "Pact Test"
           }
         },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
+        "nb": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test"
@@ -81,10 +135,22 @@
             "value": "Pact Test"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Тест Pact"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
           }
         },
         "th": {
@@ -133,10 +199,28 @@
             "value": "يستخدم Pact Test ‏Face ID أو رمز الدخول لتوقيع رسالة اختبار على هذا الجهاز."
           }
         },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test používá Face ID nebo váš kód k podepsání zkušební zprávy na tomto zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test bruger Face ID eller din adgangskode til at signere en testbesked på denne enhed."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test verwendet Face ID oder Ihren Code, um auf diesem Gerät eine Testnachricht zu signieren."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Pact Test χρησιμοποιεί το Face ID ή τον κωδικό πρόσβασής σας για να υπογράψει ένα δοκιμαστικό μήνυμα σε αυτή τη συσκευή."
           }
         },
         "en": {
@@ -151,16 +235,34 @@
             "value": "Pact Test usa Face ID o tu código para firmar un mensaje de prueba en este dispositivo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test käyttää Face ID:tä tai pääsykoodiasi testiviestin allekirjoittamiseen tällä laitteella."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test utilise Face ID ou votre code pour signer un message de test sur cet appareil."
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Pact Test משתמש ב-Face ID או בקוד הגישה כדי לחתום על הודעת בדיקה במכשיר הזה."
+          }
+        },
         "hi": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test इस डिवाइस पर टेस्ट संदेश पर हस्ताक्षर करने के लिए Face ID या आपके पासकोड का इस्तेमाल करता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Pact Test Face ID-t vagy az Ön jelkódját használja egy tesztüzenet aláírásához ezen az eszközön."
           }
         },
         "id": {
@@ -181,10 +283,28 @@
             "value": "Pact Testは、この端末でテストメッセージに署名するために、Face IDまたはパスコードを使います。"
           }
         },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test იყენებს Face ID-ს ან თქვენს კოდს ამ მოწყობილობაზე სატესტო შეტყობინების ხელმოსაწერად."
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test는 이 기기에서 테스트 메시지에 서명할 때 Face ID 또는 암호를 사용해요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test menggunakan Face ID atau kod laluan anda untuk menandatangani mesej ujian pada peranti ini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test bruker Face ID eller koden din til å signere en testmelding på denne enheten."
           }
         },
         "nl": {
@@ -205,10 +325,22 @@
             "value": "O Pact Test usa o Face ID ou o seu código para assinar uma mensagem de teste neste dispositivo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test folosește Face ID sau codul tău de acces pentru a semna un mesaj de test pe acest dispozitiv."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Тест Pact использует Face ID или код-пароль для подписи тестового сообщения на этом устройстве."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test använder Face ID eller din lösenkod för att signera ett testmeddelande på den här enheten."
           }
         },
         "th": {

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Autorizează accesul la seif</string>
+    <string name="vault_prompt_subtitle">Folosește datele biometrice sau datele de autentificare ale dispozitivului pentru această operațiune cu cheia.</string>
+    <string name="tab_vault">Seif</string>
+    <string name="shortcut_open">Deschide Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Încuie seiful</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Încuie seiful</string>
+    <string name="preview_payment">Previzualizează o cerere de plată</string>
+    <string name="contacts_prompt_title">Deschide contactele salvate</string>
+    <string name="tab_examples">Exemple</string>
+    <string name="tab_codes">Coduri</string>
+    <string name="tab_settings">Setări</string>
+    <string name="practice_contacts">Deschide contactele</string>
+    <string name="practice_requests">Deschide cererile</string>
+    <string name="settings_practice">Exersare</string>
+    <string name="settings_help">Ajutor</string>
+    <string name="practice_finish">Încheie exersarea</string>
+    <string name="practice_codes">Compară coduri de exemplu</string>
+    <string name="practice_replies">Citește un răspuns de exemplu</string>
+    <string name="system_settings">Setările de sistem pentru Pact</string>
+    <string name="about_pact">Despre Pact</string>
+    <string name="mode_trial">Mod de probă. Deschide Contacte pentru a face o asociere sau pentru a relua un schimb de test.</string>
+    <string name="mode_local">Mod local. Încearcă un răspuns de exemplu. Poți previzualiza ciorne, dar nu le poți trimite.</string>
+    <string name="import_lock">Setează o blocare a ecranului, apoi deschide din nou elementul partajat.</string>
+    <string name="import_unavailable">Pact nu a putut deschide acest element. Oprește înregistrarea ecranului, dacă este activă, apoi deschide din nou elementul.</string>
+    <string name="import_retry">Deschide din nou</string>
+    <string name="import_close">Închide</string>
+</resources>

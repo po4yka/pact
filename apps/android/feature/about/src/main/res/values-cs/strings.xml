@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">O aplikaci Pact</string>
+    <string name="about_core_version_label">Verze jádra v Rustu</string>
+    <string name="about_profiles_title">Kryptografické profily</string>
+    <string name="about_profiles_note">Tyto formáty profilů se posuzují.</string>
+    <string name="about_loading">Načítání</string>
+    <string name="about_retry">Zkusit znovu</string>
+
+    <string name="about_technical">Technické podrobnosti</string>
+    <string name="profile_used">V této verzi se používá</string>
+    <string name="profile_unused">V této verzi se nepoužívá</string>
+    <string name="profile_select">Vyberte profil</string>
+    <string name="profile_back">Zpět na profily</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Stav</string>
+    <string name="profile_unknown">Tato verze aplikace Pact tento profil nezná.</string>
+
+    <string name="profile_purpose_signature">Digitální podpisy</string>
+    <string name="profile_purpose_capsule_encryption">Šifrování kapslí</string>
+    <string name="profile_purpose_local_storage_encryption">Šifrování trezoru</string>
+
+    <string name="profile_status_implemented_candidate">Implementovaný kandidát</string>
+    <string name="profile_status_implemented_candidate_description">Pact tohoto kandidáta používá k šifrování místních dat trezoru. Jeho formát se posuzuje.</string>
+    <string name="profile_status_candidate">Kandidát</string>
+    <string name="profile_status_candidate_description">Tento profil se posuzuje. Tato verze aplikace Pact ho nepoužívá.</string>
+
+    <string name="error_unsupported_capability">Toto zařízení nebo tato verze aplikace Pact nemá potřebnou funkci.</string>
+    <string name="error_locked">Pact je zamčený.</string>
+    <string name="error_cancelled">Operace byla zrušena.</string>
+    <string name="error_invalid_evidence">Důkaz není platný. Pact operaci zamítl.</string>
+    <string name="error_stale_state">Data nejsou aktuální. Pact operaci zamítl.</string>
+    <string name="error_storage_failure">Pact nemohl načíst nebo zapsat svá data.</string>
+    <string name="error_malformed_input">Data mají nesprávný formát. Pact je zamítl.</string>
+    <string name="error_internal_failure">V aplikaci Pact došlo k vnitřní chybě. Operace nemá výsledek.</string>
+    <string name="error_outcome_unknown">Pact nemohl potvrdit výsledek. Otevřete data znovu a zkontrolujte aktuální stav.</string>
+    <string name="about_token_label">Rozdělená pečeť Pact</string>
+    <string name="about_token_open">Oddělit poloviny</string>
+    <string name="about_token_close">Spojit poloviny</string>
+    <string name="about_token_apart">Rozdělené</string>
+    <string name="about_token_aligned">Spojené</string>
+    <string name="about_token_story">Řez a pečeť ukazují, jak do sebe zapadají dvě poloviny dohody. V aplikaci Pact porovnáváte kódy se svým kontaktem.</string>
+    <string name="about_token_hint">Klepněte na pečeť nebo ji přetáhněte do strany.</string>
+    <string name="about_token_tap">Klepnutím na pečeť poloviny oddělíte nebo spojíte.</string>
+    <string name="diagnostics">Diagnostika</string>
+    <string name="diagnostics_policy">Ve vydané verzi je výměna vypnutá. Profily protokolu teprve čekají na schválení.</string>
+    <string name="diagnostics_format">Aktuální formát zobrazíte tak, že odemknete trezor a otevřete Místní deník. Chcete-li deník používat, převeďte trezor se starším formátem na novější.</string>
+    <string name="diagnostics_report">Zpráva o sestavení</string>
+    <string name="diagnostics_privacy">Sdílí se jen tato zpráva. Kontroly zařízení zůstávají v tomto telefonu.</string>
+    <string name="diagnostics_share">Sdílet zprávu o sestavení</string>
+    <string name="diagnostics_close">Zavřít</string>
+    <string name="diagnostics_unavailable">Pact nemohl zjistit verzi jádra.</string>
+    <string name="diagnostics_share_failed">Pact nemohl otevřít nabídku sdílení.</string>
+</resources>

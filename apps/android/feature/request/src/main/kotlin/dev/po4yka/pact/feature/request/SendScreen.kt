@@ -34,6 +34,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.ffi.SavedContact
 
+/** Shares the capsule [text] after a short note that tells the reader how to open it. */
+internal fun shareCapsule(context: Context, text: String) {
+    shareText(context, CapsuleText.message(context.getString(R.string.send_message_note), text))
+}
+
 /** Opens the system share sheet with [text] as plain text. Pact does not record the chosen app. */
 fun shareText(context: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)

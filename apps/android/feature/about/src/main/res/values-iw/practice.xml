@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">תרגול</string>
+    <string name="request_lesson">קריאת תשובה</string>
+    <string name="request_notice">תרגול בלבד. התרגיל הזה לא שולח בקשות.</string>
+    <string name="request_question">מה אפשר להסיק?</string>
+    <string name="contact_lesson">השוואת שני קודים</string>
+    <string name="contact_notice">קודים לדוגמה. לא מקושרים מכשירים.</string>
+    <string name="contact_instruction">יש להשוות כל זוג. הסימונים רק עוזרים לשמור על המקום.</string>
+    <string name="contact_same">כל השורות תואמות</string>
+    <string name="contact_explain">בבדיקה פנים אל פנים, כל טלפון מציג טור אחד. יש להשוות שורות עם אותו מספר. אם תו כלשהו שונה, יש לעצור.</string>
+    <string name="contact_equal">כל השורות תואמות. בבדיקה אמיתית צריך גם לוודא מי נמצא איתך.</string>
+    <string name="contact_difference">הקודים שונים בשורה \u2068%1$s\u2069. יש לעצור את ההשוואה.</string>
+    <string name="contact_row">שורה \u2068%1$s\u2069</string>
+    <string name="contact_retry">קודים חדשים</string>
+    <string name="lesson_correct">נכון</string>
+    <string name="lesson_review">כדאי לבדוק את ההסבר</string>
+    <string name="lesson_next">הדוגמה הבאה</string>
+    <string name="lesson_reset">התחלה מחדש</string>
+    <string name="lesson_count">דוגמה \u2068%1$s\u2069 מתוך \u2068%2$s\u2069</string>
+    <string name="request_decline">המכשיר חתם על סירוב. שתי החתימות תקינות.</string>
+    <string name="request_decline_why">החתימות מראות אילו מפתחות מכשיר חתמו על התשובה. המכשיר דחה את הבקשה.</string>
+    <string name="request_expired">המועד האחרון עבר לפני שהתשובה הגיעה.</string>
+    <string name="request_expired_why">תשובה מאוחרת לא יכולה לאשר את הבקשה הזו. אם צריך, יש להתחיל בדיקה חדשה.</string>
+    <string name="request_invalid">חתימה אינה תואמת למפתח הצפוי.</string>
+    <string name="request_invalid_why">אי אפשר להסתמך על התשובה הזו. יש לבדוק את המפתחות יחד, פנים אל פנים.</string>
+    <string name="request_unknown">היישום נסגר לפני שהצליח לאמת את תוצאת שליחת התשובה.</string>
+    <string name="request_unknown_why">יש לבדוק את המצב השמור לפני שמנסים שוב. הפרעה אינה מוכיחה שהשליחה נכשלה.</string>
+    <string name="request_approve">המכשיר חתם על אישור. שתי החתימות ובדיקת המועד האחרון עברו.</string>
+    <string name="request_approve_why">המכשיר אישר את הבקשה הזו. זה לא מוכיח שבוצע תשלום.</string>
+    <string name="approved">הבקשה אושרה</string>
+    <string name="declined">הבקשה נדחתה</string>
+    <string name="invalid">לא ניתן היה לאמת את התשובה</string>
+    <string name="expired">המועד האחרון עבר</string>
+    <string name="unknown">התוצאה לא ידועה</string>
+    <string name="requests_title">תשובה לדוגמה</string>
+    <string name="contacts_title">קודים לדוגמה</string>
+    <string name="lesson_your_answer">התשובה שלך: \u2068%1$s\u2069</string>
+    <string name="lesson_correct_answer">התשובה הנכונה: \u2068%1$s\u2069</string>
+    <string name="contact_marked">שורות מסומנות: \u2068%1$s\u2069 מתוך \u2068%2$s\u2069</string>
+    <string name="contact_different">הקודים שונים</string>
+    <string name="contact_which">איזו שורה שונה?</string>
+    <string name="contact_back">חזרה לקודים</string>
+</resources>

@@ -129,6 +129,8 @@ internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: Saved
                     ) {
                         model.withSelection(book) { model.revoke(contact) }
                     }
+                val saved = book.saved.firstOrNull { it.deviceId == contact.deviceId }
+                if (!editor.saving && saved != null) RemoveDevice(model, book, saved)
             }
         },
         confirmButton = {

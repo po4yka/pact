@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Autoriser tilgang til hvelvet</string>
+    <string name="vault_prompt_subtitle">Bruk biometri eller skjermlåsen på enheten til denne nøkkeloperasjonen.</string>
+    <string name="tab_vault">Hvelv</string>
+    <string name="shortcut_open">Åpne Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lås hvelvet</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Lås hvelvet</string>
+    <string name="preview_payment">Forhåndsvis en betalingsforespørsel</string>
+    <string name="contacts_prompt_title">Åpne lagrede kontakter</string>
+    <string name="tab_examples">Eksempler</string>
+    <string name="tab_codes">Koder</string>
+    <string name="tab_settings">Innstillinger</string>
+    <string name="practice_contacts">Åpne kontakter</string>
+    <string name="practice_requests">Åpne forespørsler</string>
+    <string name="settings_practice">Øving</string>
+    <string name="settings_help">Hjelp</string>
+    <string name="practice_finish">Avslutt øvingen</string>
+    <string name="practice_codes">Sammenlign eksempelkoder</string>
+    <string name="practice_replies">Les et eksempelsvar</string>
+    <string name="system_settings">Systeminnstillinger for Pact</string>
+    <string name="about_pact">Om Pact</string>
+    <string name="mode_trial">Prøvemodus. Åpne Kontakter for å parkoble eller gjenoppta en testutveksling.</string>
+    <string name="mode_local">Lokal modus. Prøv et eksempelsvar. Du kan forhåndsvise utkast, men du kan ikke sende dem.</string>
+    <string name="import_lock">Angi en skjermlås, og åpne deretter det delte elementet igjen.</string>
+    <string name="import_unavailable">Pact kunne ikke åpne dette elementet. Stopp skjermopptaket hvis det er aktivt, og åpne elementet igjen.</string>
+    <string name="import_retry">Åpne igjen</string>
+    <string name="import_close">Lukk</string>
+</resources>

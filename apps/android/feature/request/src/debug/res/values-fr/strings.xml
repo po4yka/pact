@@ -6,10 +6,8 @@
     <string name="transfer_open">Ouvrir un fichier .pact</string>
     <string name="transfer_share">Partager un fichier .pact</string>
     <string name="transfer_save">Enregistrer un fichier .pact</string>
-    <string name="transfer_waiting">Une autre application a envoyé des données à Pact. Sélectionnez le contact d’une demande ou d’une réponse avant de les ouvrir.</string>
+    <string name="transfer_waiting">Une autre application a envoyé des données à Pact. Pact cherche le contact quand vous ouvrez les données.</string>
     <string name="transfer_shared">Ouvrir les données partagées</string>
-    <string name="transfer_check">Vérifier ces données avec l’appareil sélectionné (%1$s) ? Cette action ne signe aucune réponse.</string>
-    <string name="transfer_select">Sélectionnez d’abord le contact, puis rouvrez le fichier.</string>
     <string name="transfer_error">Impossible de transférer ou de vérifier ces données. Vérifiez le fichier et réessayez.</string>
     <string name="transfer_saved">Fichier enregistré.</string>
     <string name="transfer_block">Vérifier la révocation signée et afficher l’appareil enregistré correspondant ?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Créer la preuve</string>
     <string name="confirm_share_revocation">Partager la révocation</string>
     <string name="confirm_check_revocation">Vérifier la révocation</string>
-    <string name="confirm_check_packet">Vérifier les données</string>
     <string name="confirm_sign_link">Signer la liaison</string>
     <string name="confirm_check_file">Vérifier le fichier</string>
     <string name="confirm_accept_file">Accepter le fichier</string>

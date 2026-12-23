@@ -5,10 +5,8 @@
     <string name="transfer_open">打开 .pact 文件</string>
     <string name="transfer_share">分享 .pact 文件</string>
     <string name="transfer_save">保存 .pact 文件</string>
-    <string name="transfer_waiting">另一款应用向 Pact 发送了数据。打开之前，请先选择请求或回复所属的联系人。</string>
+    <string name="transfer_waiting">另一款应用向 Pact 发送了数据。当你打开数据时，Pact 会查找联系人。</string>
     <string name="transfer_shared">打开分享的数据</string>
-    <string name="transfer_check">要对照所选设备 %1$s 检查此数据吗？这不会对答复签名。</string>
-    <string name="transfer_select">请先选择联系人，然后再次打开文件。</string>
     <string name="transfer_error">无法传输或验证此数据。检查文件后重试。</string>
     <string name="transfer_saved">文件已保存。</string>
     <string name="transfer_block">要检查已签名的撤销并显示匹配的已保存设备吗？</string>
@@ -322,7 +320,6 @@
     <string name="confirm_create_proof">创建证明</string>
     <string name="confirm_share_revocation">分享撤销</string>
     <string name="confirm_check_revocation">检查撤销</string>
-    <string name="confirm_check_packet">检查数据</string>
     <string name="confirm_sign_link">签署关联</string>
     <string name="confirm_check_file">检查文件</string>
     <string name="confirm_accept_file">接受文件</string>

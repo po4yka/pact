@@ -6,10 +6,8 @@
     <string name="transfer_open">Buka file .pact</string>
     <string name="transfer_share">Bagikan file .pact</string>
     <string name="transfer_save">Simpan file .pact</string>
-    <string name="transfer_waiting">Aplikasi lain mengirim data ke Pact. Pilih kontak untuk permintaan atau balasan sebelum membukanya.</string>
+    <string name="transfer_waiting">Aplikasi lain mengirim data ke Pact. Pact mencari kontaknya saat Anda membuka data itu.</string>
     <string name="transfer_shared">Buka data yang dibagikan</string>
-    <string name="transfer_check">Periksa data ini terhadap perangkat yang dipilih %1$s? Ini tidak menandatangani jawaban.</string>
-    <string name="transfer_select">Pilih kontaknya dulu, lalu buka lagi filenya.</string>
     <string name="transfer_error">Tidak dapat mentransfer atau memverifikasi data ini. Periksa file lalu coba lagi.</string>
     <string name="transfer_saved">File tersimpan.</string>
     <string name="transfer_block">Periksa pencabutan bertanda tangan dan tampilkan perangkat tersimpan yang cocok?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Buat bukti</string>
     <string name="confirm_share_revocation">Bagikan pencabutan</string>
     <string name="confirm_check_revocation">Periksa pencabutan</string>
-    <string name="confirm_check_packet">Periksa data</string>
     <string name="confirm_sign_link">Tandatangani tautan</string>
     <string name="confirm_check_file">Periksa file</string>
     <string name="confirm_accept_file">Terima file</string>

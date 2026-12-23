@@ -6,10 +6,8 @@
     <string name="transfer_open">.pact-Datei öffnen</string>
     <string name="transfer_share">.pact-Datei teilen</string>
     <string name="transfer_save">.pact-Datei speichern</string>
-    <string name="transfer_waiting">Eine andere App hat Daten an Pact gesendet. Wählen Sie vor dem Öffnen den Kontakt für eine Anfrage oder Antwort aus.</string>
+    <string name="transfer_waiting">Eine andere App hat Daten an Pact gesendet. Pact sucht den Kontakt, wenn Sie die Daten öffnen.</string>
     <string name="transfer_shared">Geteilte Daten öffnen</string>
-    <string name="transfer_check">Diese Daten anhand des ausgewählten Geräts %1$s prüfen? Dadurch wird keine Antwort signiert.</string>
-    <string name="transfer_select">Wählen Sie zuerst den Kontakt aus und öffnen Sie dann die Datei erneut.</string>
     <string name="transfer_error">Diese Daten konnten nicht übertragen oder verifiziert werden. Prüfen Sie die Datei und versuchen Sie es erneut.</string>
     <string name="transfer_saved">Datei gespeichert.</string>
     <string name="transfer_block">Signierten Widerruf prüfen und das passende gespeicherte Gerät anzeigen?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Nachweis erstellen</string>
     <string name="confirm_share_revocation">Widerruf teilen</string>
     <string name="confirm_check_revocation">Widerruf prüfen</string>
-    <string name="confirm_check_packet">Daten prüfen</string>
     <string name="confirm_sign_link">Verknüpfung signieren</string>
     <string name="confirm_check_file">Datei prüfen</string>
     <string name="confirm_accept_file">Datei annehmen</string>

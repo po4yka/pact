@@ -120,6 +120,8 @@ internal class TrialRequestSession(
         it.resumeContact(contact)
     }
 
+    override suspend fun sender(capsule: ByteArray): SavedContact? = call { it.sender(capsule) }
+
     override suspend fun recoveryTasks(
         contacts: ImmutableList<SavedContact>,
     ): ImmutableList<RecoveryTask> = call { exchange ->
@@ -133,6 +135,12 @@ internal class TrialRequestSession(
     override suspend fun beginPairing() = call { it.beginPairing() }
 
     override suspend fun revoke(contact: SavedContact) = call { it.revoke(contact.id()) }
+
+    override suspend fun savedDevices(): ImmutableList<SavedDevice> = call { exchange ->
+        exchange.savedDevices().map { it.toModel() }.toImmutableList()
+    }
+
+    override suspend fun remove(device: SavedDevice) = call { it.removeDevice(device.id()) }
 
     override suspend fun cancelPending() = call { it.cancelPending() }
 

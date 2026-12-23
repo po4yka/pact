@@ -146,6 +146,26 @@ impl State {
         self.retired.as_ref().is_some_and(|old| old.permits(now))
     }
 
+    /// The current local route, or the previous one while it can still receive a reply.
+    pub(crate) fn receives(
+        &self,
+        original: &Enrollment,
+        reference: RoutingReference,
+        now: Reading,
+    ) -> bool {
+        let names = |key: Option<&Key>| {
+            let (request, response) = key.map_or((original.route, original.response), |key| {
+                (key.request, key.response)
+            });
+            reference == request || reference == response
+        };
+        names(self.local.as_ref())
+            || self
+                .retired
+                .as_ref()
+                .is_some_and(|old| old.permits(now) && names(old.key.as_ref()))
+    }
+
     pub(crate) fn retired_operation(&self, content: &[u8]) -> bool {
         self.retired
             .as_ref()

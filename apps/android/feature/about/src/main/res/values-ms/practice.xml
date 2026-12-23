@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Latihan</string>
+    <string name="request_lesson">Baca balasan</string>
+    <string name="request_notice">Latihan sahaja. Latihan ini tidak menghantar permintaan.</string>
+    <string name="request_question">Apakah kesimpulan anda?</string>
+    <string name="contact_lesson">Bandingkan dua kod</string>
+    <string name="contact_notice">Kod contoh. Tiada peranti dipautkan.</string>
+    <string name="contact_instruction">Bandingkan setiap pasangan. Tanda hanya membantu anda mengingati tempat anda.</string>
+    <string name="contact_same">Semua baris sepadan</string>
+    <string name="contact_explain">Secara bersemuka, setiap telefon menunjukkan satu lajur. Bandingkan baris dengan nombor yang sama. Berhenti jika ada aksara yang berbeza.</string>
+    <string name="contact_equal">Semua baris sepadan. Semakan sebenar juga memerlukan anda mengesahkan orang yang bersama anda.</string>
+    <string name="contact_difference">Kod berbeza pada baris %1$s. Hentikan perbandingan.</string>
+    <string name="contact_row">Baris %1$s</string>
+    <string name="contact_retry">Kod baharu</string>
+    <string name="lesson_correct">Betul</string>
+    <string name="lesson_review">Semak penjelasan</string>
+    <string name="lesson_next">Contoh seterusnya</string>
+    <string name="lesson_reset">Mula semula</string>
+    <string name="lesson_count">Contoh %1$s daripada %2$s</string>
+    <string name="request_decline">Peranti menandatangani penolakan. Kedua-dua tandatangan sah.</string>
+    <string name="request_decline_why">Tandatangan menunjukkan kunci peranti yang menandatangani balasan. Peranti menolak permintaan itu.</string>
+    <string name="request_expired">Tarikh akhir berlalu sebelum balasan tiba.</string>
+    <string name="request_expired_why">Balasan lewat tidak dapat mengesahkan permintaan ini. Mulakan semakan baharu jika perlu.</string>
+    <string name="request_invalid">Satu tandatangan tidak sepadan dengan kunci yang dijangka.</string>
+    <string name="request_invalid_why">Anda tidak boleh bergantung pada balasan ini. Semak kunci bersama-sama secara bersemuka.</string>
+    <string name="request_unknown">Aplikasi ditutup sebelum ia dapat menentusahkan hasil penghantaran balasan.</string>
+    <string name="request_unknown_why">Periksa keadaan yang disimpan sebelum anda mencuba lagi. Gangguan tidak membuktikan bahawa penghantaran gagal.</string>
+    <string name="request_approve">Peranti menandatangani kelulusan. Kedua-dua tandatangan dan semakan tarikh akhir lulus.</string>
+    <string name="request_approve_why">Peranti meluluskan permintaan ini. Ini tidak membuktikan bahawa bayaran telah dibuat.</string>
+    <string name="approved">Permintaan diluluskan</string>
+    <string name="declined">Permintaan ditolak</string>
+    <string name="invalid">Balasan tidak dapat ditentusahkan</string>
+    <string name="expired">Tarikh akhir berlalu</string>
+    <string name="unknown">Hasil tidak diketahui</string>
+    <string name="requests_title">Balasan contoh</string>
+    <string name="contacts_title">Kod contoh</string>
+    <string name="lesson_your_answer">Jawapan anda: %1$s</string>
+    <string name="lesson_correct_answer">Jawapan betul: %1$s</string>
+    <string name="contact_marked">Baris ditanda: %1$s daripada %2$s</string>
+    <string name="contact_different">Kod berbeza</string>
+    <string name="contact_which">Baris mana yang berbeza?</string>
+    <string name="contact_back">Kembali ke kod</string>
+</resources>

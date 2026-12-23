@@ -122,6 +122,7 @@
     <string name="send_short_line">يرى التطبيق الآخر من يستلم بيانات Pact الخاصة بك.</string>
     <string name="send_candidate_line">صيغة تجريبية. يجب استخدام بيانات اختبار فقط.</string>
     <string name="send_action">مشاركة النص</string>
+    <string name="send_message_note">هذه رسالة Pact. لفتحها، يجب نسخ النص كاملًا ولصقه في تطبيق Pact.</string>
     <string name="send_explain_title">قبل الإرسال</string>
     <string name="send_explain_text">يمكن للتطبيق المستخدم في الإرسال أن يرى إرسالك بيانات Pact، ومن يستلمها. لا يمكنه قراءة الرسالة. يمكن للشركة المشغّلة للتطبيق الاحتفاظ بهذه المعلومات وتقديمها لآخرين.</string>
     <string name="send_explain_continue">متابعة</string>
@@ -182,7 +183,7 @@
     <string name="book_cancel_body">سيرفض هذا الجهاز الرد. لا يزال بإمكان الجهاز الآخر رؤية الطلب.</string>
     <string name="book_selected">محدد</string>
     <string name="book_revoke">حظر هذا الجهاز</string>
-    <string name="book_revoke_body">هل يتم حظر الجهاز \u2068%1$s\u2069 (\u2068%2$s\u2069) وطلباته المعلّقة على هذا الهاتف؟ لن تتلقى الهواتف الأخرى هذا التغيير.</string>
+    <string name="book_revoke_body">هل يتم حظر الجهاز \u2068%1$s\u2069 (\u2068%2$s\u2069) وطلباته المعلّقة على هذا الهاتف؟ لاستخدام الجهاز مرة أخرى، يجب إزالته من «الأجهزة المحظورة» ثم الإقران مرة أخرى. لن تتلقى الهواتف الأخرى هذا التغيير. لا يمكن إزالة جهاز يشكّل جزءًا من ارتباط بين هاتفين.</string>
     <string name="book_history">سجل الطلبات</string>
     <string name="book_export">تجهيز رمز إلغاء الثقة</string>
     <string name="book_export_body">يجب حفظ الرمز الموقّع بعيدًا عن هذا الهاتف. إذا فقدت الهاتف، يمكنك إعطاء الرمز لجهات اتصالك. يمكن لأي شخص لديه هذا الرمز إلغاء الثقة بهذا الجهاز.</string>
@@ -190,9 +191,21 @@
     <string name="book_import_body">هل تتم قراءة الرمز من الحافظة وفحص توقيعاته؟ يمكنك مراجعة الجهاز قبل حظره.</string>
     <string name="book_save">مشاركة الرمز للاحتفاظ به</string>
     <string name="book_paste_rejected">تعذر على Pact فتح هذه الرسالة. يجب فحص الجهاز المحدد والرسالة.</string>
+    <string name="arrival_title">هل يتم فحص هذه الرسالة؟</string>
+    <string name="arrival_body">تشير هذه الرسالة إلى إقرانك بجهة الاتصال هذه. لم يتحقق Pact من المرسِل بعد. لا يؤدي هذا الفحص إلى توقيع رد.</string>
+    <string name="arrival_check">فحص الرسالة</string>
+    <string name="arrival_unknown_title">لا توجد جهة اتصال مطابقة</string>
+    <string name="arrival_unknown">لا تطابق هذه الرسالة أي جهة اتصال على هذا الهاتف. قد تكون قديمة أو مخصصة لهاتف آخر. يجب طلب رسالة Pact جديدة من المرسِل.</string>
     <string name="book_request_failed">تعذر على Pact إنشاء الطلب. يجب فحص الجهاز المحدد وطلباته الحالية.</string>
     <string name="book_failed">تعذر على Pact تأكيد التغيير. يجب فتح جهات الاتصال المحفوظة لفحص الحالة الحالية.</string>
     <string name="book_revoked">حظر Pact الجهاز على هذا الهاتف.</string>
+    <string name="book_removed">أزال Pact الجهاز من هذا الهاتف.</string>
+    <string name="blocked_title">الأجهزة المحظورة</string>
+    <string name="blocked_remove">إزالة من هذا الهاتف</string>
+    <string name="blocked_remove_body">هل تتم إزالة الجهاز \u2068%1$s\u2069 (\u2068%2$s\u2069) مع طلباته وسجلّه واسمه المحلي من هذا الهاتف؟ لا تصل أي رسالة إلى جهة الاتصال. لاستخدام الجهاز مرة أخرى، يجب أيضًا إزالة هذا الهاتف من الجهاز الآخر، ثم الإقران مرة أخرى. إذا تعذّر على الجهاز الآخر إزالة هذا الهاتف، فلن يمكن الإقران مرة أخرى. تبقى السجلات في «الأرشيف المشفّر».</string>
+    <string name="blocked_linked">يحتفظ Pact بهذا الجهاز لأن ارتباطًا بين هاتفين يحتاج إليه.</string>
+    <string name="blocked_retired">يحتفظ Pact بهذا الجهاز لأنه حُظر في إصدار سابق من التطبيق.</string>
+    <string name="blocked_signed">يحتفظ Pact بهذا الجهاز لأن لديه إلغاء ثقة موقّعًا.</string>
     <string name="book_invalid">تعذر على Pact تأكيد إلغاء الثقة. يجب فحص الرمز وقائمة جهات الاتصال.</string>
     <string name="book_cancelled">تم إلغاء الطلب على هذا الهاتف.</string>
     <string name="history_cleared">حذف Pact الإدخالات المكتملة.</string>
@@ -275,7 +288,7 @@
     <string name="send_recipient">الجهاز المستلم</string>
     <string name="review_time_up">انقضى وقت الرد. لم يتم اتخاذ أي قرار.</string>
     <string name="book_verified_revocation">تم التحقق من إلغاء الثقة الموقّع</string>
-    <string name="book_revoke_effect">هل يتم حظر هذا الجهاز وطلباته المعلّقة على هذا الهاتف؟ لن تتلقى الهواتف الأخرى هذا التغيير.</string>
+    <string name="book_revoke_effect">هل يتم حظر هذا الجهاز وطلباته المعلّقة على هذا الهاتف؟ لن تتلقى الهواتف الأخرى هذا التغيير. لا يمكنك التراجع عن هذا.</string>
     <string name="book_lock">قفل جهات الاتصال</string>
     <string name="book_lock_title">هل يتم قفل جهات الاتصال والطلبات؟</string>
     <string name="book_choose">اختيار جهاز</string>

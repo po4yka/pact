@@ -6,10 +6,8 @@
     <string name="transfer_open">Een .pact-bestand openen</string>
     <string name="transfer_share">Een .pact-bestand delen</string>
     <string name="transfer_save">Een .pact-bestand opslaan</string>
-    <string name="transfer_waiting">Een andere app heeft gegevens naar Pact gestuurd. Selecteer het contact voor een verzoek of antwoord voordat je ze opent.</string>
+    <string name="transfer_waiting">Een andere app heeft gegevens naar Pact gestuurd. Pact zoekt het contact op wanneer je de gegevens opent.</string>
     <string name="transfer_shared">Gedeelde gegevens openen</string>
-    <string name="transfer_check">Controleren of deze gegevens bij het geselecteerde apparaat %1$s horen? Hiermee wordt geen antwoord ondertekend.</string>
-    <string name="transfer_select">Selecteer eerst het contact en open het bestand daarna opnieuw.</string>
     <string name="transfer_error">Deze gegevens konden niet worden overgezet of geverifieerd. Controleer het bestand en probeer het opnieuw.</string>
     <string name="transfer_saved">Bestand opgeslagen.</string>
     <string name="transfer_block">De ondertekende intrekking controleren en het bijbehorende opgeslagen apparaat tonen?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Bewijs maken</string>
     <string name="confirm_share_revocation">Intrekking delen</string>
     <string name="confirm_check_revocation">Intrekking controleren</string>
-    <string name="confirm_check_packet">Gegevens controleren</string>
     <string name="confirm_sign_link">Link ondertekenen</string>
     <string name="confirm_check_file">Bestand controleren</string>
     <string name="confirm_accept_file">Bestand accepteren</string>

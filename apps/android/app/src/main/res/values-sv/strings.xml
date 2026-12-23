@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Tillåt åtkomst till valvet</string>
+    <string name="vault_prompt_subtitle">Använd din biometri eller enhetens skärmlås för den här nyckelåtgärden.</string>
+    <string name="tab_vault">Valv</string>
+    <string name="shortcut_open">Öppna Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lås valvet</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Lås valvet</string>
+    <string name="preview_payment">Förhandsvisa en betalningsförfrågan</string>
+    <string name="contacts_prompt_title">Öppna sparade kontakter</string>
+    <string name="tab_examples">Exempel</string>
+    <string name="tab_codes">Koder</string>
+    <string name="tab_settings">Inställningar</string>
+    <string name="practice_contacts">Öppna kontakter</string>
+    <string name="practice_requests">Öppna förfrågningar</string>
+    <string name="settings_practice">Övning</string>
+    <string name="settings_help">Hjälp</string>
+    <string name="practice_finish">Avsluta övningen</string>
+    <string name="practice_codes">Jämför exempelkoder</string>
+    <string name="practice_replies">Läs ett exempelsvar</string>
+    <string name="system_settings">Systeminställningar för Pact</string>
+    <string name="about_pact">Om Pact</string>
+    <string name="mode_trial">Testläge. Öppna Kontakter för att parkoppla eller återuppta ett testutbyte.</string>
+    <string name="mode_local">Lokalt läge. Prova ett exempelsvar. Du kan förhandsvisa utkast, men du kan inte skicka dem.</string>
+    <string name="import_lock">Ställ in ett skärmlås och öppna sedan det delade objektet igen.</string>
+    <string name="import_unavailable">Pact kunde inte öppna objektet. Stoppa skärminspelningen om den är igång och öppna sedan objektet igen.</string>
+    <string name="import_retry">Öppna igen</string>
+    <string name="import_close">Stäng</string>
+</resources>

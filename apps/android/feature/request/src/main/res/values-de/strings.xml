@@ -125,6 +125,7 @@
     <string name="send_short_line">Die andere App sieht, wer Ihre Pact-Daten erhält.</string>
     <string name="send_candidate_line">Testformat. Verwenden Sie nur Testdaten.</string>
     <string name="send_action">Text teilen</string>
+    <string name="send_message_note">Dies ist eine Pact-Nachricht. Kopieren Sie zum Öffnen den ganzen Text und fügen Sie ihn in der Pact-App ein.</string>
     <string name="send_explain_title">Vor dem Senden</string>
     <string name="send_explain_text">Die App, mit der Sie senden, kann sehen, dass Sie Pact-Daten senden und an wen. Die Nachricht kann sie nicht lesen. Das Unternehmen, das die App betreibt, kann diese Informationen speichern und an andere weitergeben.</string>
     <string name="send_explain_continue" tools:ignore="DuplicateStrings">Weiter</string>
@@ -185,7 +186,7 @@
     <string name="book_cancel_body">Dieses Gerät weist die Antwort dann zurück. Das andere Gerät kann die Anfrage weiterhin sehen.</string>
     <string name="book_selected">Ausgewählt</string>
     <string name="book_revoke">Dieses Gerät blockieren</string>
-    <string name="book_revoke_body">%1$s (%2$s) und die offenen Anfragen dieses Geräts auf diesem Telefon blockieren? Andere Telefone erhalten diese Änderung nicht.</string>
+    <string name="book_revoke_body">%1$s (%2$s) und die offenen Anfragen dieses Geräts auf diesem Telefon blockieren? Um das Gerät wieder zu verwenden, müssen Sie es aus „Blockierte Geräte“ entfernen und neu koppeln. Andere Telefone erhalten diese Änderung nicht. Ein Gerät, das zu einer Verknüpfung zweier Telefone gehört, können Sie nicht entfernen.</string>
     <string name="book_history">Anfrageverlauf</string>
     <string name="book_export">Widerrufscode vorbereiten</string>
     <string name="book_export_body">Speichern Sie den signierten Code getrennt von diesem Telefon. Verlieren Sie das Telefon, geben Sie den Code an Ihre Kontakte. Wer diesen Code hat, kann dieses Gerät widerrufen.</string>
@@ -193,9 +194,21 @@
     <string name="book_import_body">Den Code aus der Zwischenablage lesen und seine Signaturen prüfen? Vor dem Blockieren können Sie das Gerät ansehen.</string>
     <string name="book_save">Code zum Aufbewahren teilen</string>
     <string name="book_paste_rejected">Pact konnte diese Nachricht nicht öffnen. Prüfen Sie das ausgewählte Gerät und die Nachricht.</string>
+    <string name="arrival_title">Diese Nachricht prüfen?</string>
+    <string name="arrival_body">Diese Nachricht nennt Ihre Kopplung mit diesem Kontakt. Pact hat den Absender noch nicht geprüft. Diese Prüfung signiert keine Antwort.</string>
+    <string name="arrival_check">Nachricht prüfen</string>
+    <string name="arrival_unknown_title">Kein passender Kontakt</string>
+    <string name="arrival_unknown">Diese Nachricht passt zu keinem Kontakt auf diesem Telefon. Sie ist möglicherweise alt oder für ein anderes Telefon bestimmt. Bitten Sie den Absender um eine neue Nachricht aus Pact.</string>
     <string name="book_request_failed">Pact konnte die Anfrage nicht erstellen. Prüfen Sie das ausgewählte Gerät und dessen offene Anfragen.</string>
     <string name="book_failed">Pact konnte die Änderung nicht bestätigen. Öffnen Sie die gespeicherten Kontakte, um den aktuellen Stand zu prüfen.</string>
     <string name="book_revoked">Pact hat das Gerät auf diesem Telefon blockiert.</string>
+    <string name="book_removed">Gerät von diesem Telefon entfernt.</string>
+    <string name="blocked_title">Blockierte Geräte</string>
+    <string name="blocked_remove">Von diesem Telefon entfernen</string>
+    <string name="blocked_remove_body">%1$s (%2$s) mit Anfragen, Verlauf und lokalem Namen von diesem Telefon entfernen? Der Kontakt erhält keine Nachricht. Um das Gerät wieder zu verwenden, entfernen Sie dieses Telefon auch auf dem anderen Gerät und koppeln Sie dann neu. Wenn das andere Gerät dieses Telefon nicht entfernen kann, ist keine neue Kopplung möglich. Einträge in „Verschlüsseltes Archiv“ bleiben erhalten.</string>
+    <string name="blocked_linked">Pact behält dieses Gerät, weil eine Verknüpfung zweier Telefone es benötigt.</string>
+    <string name="blocked_retired">Pact behält dieses Gerät, weil es in einer früheren Version der App blockiert wurde.</string>
+    <string name="blocked_signed">Pact behält dieses Gerät, weil es einen signierten Widerruf hat.</string>
     <string name="book_invalid">Pact konnte den Widerruf nicht bestätigen. Prüfen Sie den Code und die Kontaktliste.</string>
     <string name="book_cancelled">Anfrage auf diesem Telefon abgebrochen.</string>
     <string name="history_cleared">Pact hat die abgeschlossenen Einträge gelöscht.</string>
@@ -278,7 +291,7 @@
     <string name="send_recipient">Empfangendes Gerät</string>
     <string name="review_time_up">Die Antwortzeit ist abgelaufen. Es wurde keine Entscheidung getroffen.</string>
     <string name="book_verified_revocation">Signierter Widerruf verifiziert</string>
-    <string name="book_revoke_effect">Dieses Gerät und seine offenen Anfragen auf diesem Telefon blockieren? Andere Telefone erhalten diese Änderung nicht.</string>
+    <string name="book_revoke_effect">Dieses Gerät und seine offenen Anfragen auf diesem Telefon blockieren? Andere Telefone erhalten diese Änderung nicht. Sie können das nicht rückgängig machen.</string>
     <string name="book_lock">Kontakte sperren</string>
     <string name="book_lock_title">Kontakte und Anfragen sperren?</string>
     <string name="book_choose">Gerät wählen</string>

@@ -697,7 +697,7 @@ One capsule has three representations. Each one decodes to the same capsule byte
 
 - a `.pact` file;
 - an image with one or more QR codes, which Pact reads from the camera or from the photo library;
-- text in an armored encoding, which the user can paste into a message.
+- text in an armored encoding, which the user can paste into a message. In the trial, a short note before the text tells the reader how to open it ([ADR-051](adr/0051-delivery-hints.md)).
 
 A capsule is larger than the capacity of one QR code, so the image representation uses several codes. The largest QR symbol (version 40, error correction level L) holds 2,953 bytes. A capsule of 7,000 bytes needs three such symbols, and more symbols at smaller versions. The image representation uses Multipart UR with fountain-coded frames, also as an animated QR code. The text representation uses base64url with a short header. [QR code capacity][s-qr-capacity], [Multipart UR][s-multipart-ur]. The image and the text exist for carriers that filter or damage file attachments. They do not hide the format: a carrier that looks for Pact data can recognize it.
 
@@ -2082,6 +2082,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-047, trust](adr/0047-trust-and-offline-recovery.md) | Trust changes and offline recovery | Trial trust events, device rotation, emergency copy and direct QR. |
 | [ADR-048](adr/0048-release-journal.md) | Local release journal | Explicit upgrade, recovery and projection of committed states. |
 | [ADR-049](adr/0049-protocol-freeze.md) | Decisions for the protocol freeze | Accepted. The 14 decisions, the open conditions and the steps of the freeze. |
+| [ADR-050](adr/0050-remove-saved-devices.md) | Remove a saved device | Accepted for the trial. The user can delete a contact or a local block. Only a new pairing adds the device again. |
 
 ## 21. Glossary
 

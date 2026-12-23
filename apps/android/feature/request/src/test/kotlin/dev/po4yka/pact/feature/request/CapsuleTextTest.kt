@@ -31,13 +31,27 @@ class CapsuleTextTest {
         assertNull(CapsuleText.decode("hello"))
         assertNull(CapsuleText.decode("pact2:AQID"))
         assertNull(CapsuleText.decode(CapsuleText.encode(bytes).removePrefix("pact1:")))
-        assertNull(CapsuleText.decode("see pact1:AQID"))
+        assertNull(CapsuleText.decode("see:pact1:AQID"))
+    }
+
+    @Test
+    fun theNoteOfAMessageDoesNotChangeTheCapsule() {
+        val text = CapsuleText.message("Pact message. Copy it all.", CapsuleText.encode(bytes))
+        assertArrayEquals(bytes, CapsuleText.decode(text))
+        assertArrayEquals(bytes, CapsuleText.decode("$text\n\nSent from my phone"))
+        assertArrayEquals(byteArrayOf(1, 2, 3), CapsuleText.decode("see\u00A0pact1:AQID\u2003now"))
+    }
+
+    @Test
+    fun aMessageWithTwoCapsulesIsAmbiguous() {
+        assertNull(CapsuleText.decode("pact1:AQID pact1:AQID"))
+        assertNull(CapsuleText.decode("pact1:AQID\npact1:"))
     }
 
     @Test
     fun emptyAndBrokenPayloadsAreRejected() {
         assertNull(CapsuleText.decode("pact1:"))
-        assertNull(CapsuleText.decode("pact1:AQ ID"))
+        assertNull(CapsuleText.decode("pact1: AQID"))
         assertNull(CapsuleText.decode("pact1:AQ+/"))
     }
 

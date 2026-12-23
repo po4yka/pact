@@ -29,7 +29,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The navigation suite in a right-to-left locale without texts (Hebrew) for each width class of
+ * The navigation suite in a right-to-left locale without texts (Urdu) for each width class of
  * docs/DESIGN.md §9.1, so the labels are the English texts. One test covers the Arabic texts.
  */
 @RunWith(AndroidJUnit4::class)
@@ -44,17 +44,17 @@ class NavigationRtlTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    @Config(qualifiers = "iw-ldrtl-w360dp-h800dp")
+    @Config(qualifiers = "ur-ldrtl-w360dp-h800dp")
     fun compactWidthShowsTheBarFromRightToLeft() =
         checkRtl("bar", NavigationSuiteType.NavigationBar)
 
     @Test
-    @Config(qualifiers = "iw-ldrtl-w673dp-h841dp")
+    @Config(qualifiers = "ur-ldrtl-w673dp-h841dp")
     fun mediumWidthShowsTheRailAtTheRightEdge() =
         checkRtl("medium_rail", NavigationSuiteType.NavigationRail)
 
     @Test
-    @Config(qualifiers = "iw-ldrtl-w1280dp-h800dp-xhdpi")
+    @Config(qualifiers = "ur-ldrtl-w1280dp-h800dp-xhdpi")
     fun expandedWidthShowsTheRailAtTheRightEdge() =
         checkRtl("expanded_rail", NavigationSuiteType.NavigationRail)
 

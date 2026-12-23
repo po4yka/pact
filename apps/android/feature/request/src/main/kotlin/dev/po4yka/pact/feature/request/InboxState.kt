@@ -35,12 +35,16 @@ enum class InboxMessage {
     StorageFailed,
     PromptCancelled,
     Revoked,
+    Removed,
     RevocationFailed,
     Cancelled,
     HistoryCleared,
     Restored,
     NotSendable,
     RotationPending,
+
+    /** A received capsule names a contact whose requests the trust policy pauses. */
+    ContactPaused,
     PairingInterrupted,
     RecoveryKeyLost,
 }

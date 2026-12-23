@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Om Pact</string>
+    <string name="about_core_version_label">Version av Rust-kärnan</string>
+    <string name="about_profiles_title">Kryptografiska profiler</string>
+    <string name="about_profiles_note">Profilformaten granskas.</string>
+    <string name="about_loading">Läser in</string>
+    <string name="about_retry">Försök igen</string>
+
+    <string name="about_technical">Tekniska uppgifter</string>
+    <string name="profile_used">Används i den här versionen</string>
+    <string name="profile_unused">Används inte i den här versionen</string>
+    <string name="profile_select">Välj en profil</string>
+    <string name="profile_back">Tillbaka till profilerna</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">Den här versionen av Pact känner inte till profilen.</string>
+
+    <string name="profile_purpose_signature">Digitala signaturer</string>
+    <string name="profile_purpose_capsule_encryption">Kryptering av kapslar</string>
+    <string name="profile_purpose_local_storage_encryption">Kryptering av valvet</string>
+
+    <string name="profile_status_implemented_candidate">Implementerad kandidat</string>
+    <string name="profile_status_implemented_candidate_description">Pact använder kandidaten för att kryptera lokala valvdata. Formatet granskas.</string>
+    <string name="profile_status_candidate">Kandidat</string>
+    <string name="profile_status_candidate_description">Profilen granskas. Den här versionen av Pact använder den inte.</string>
+
+    <string name="error_unsupported_capability">Den här enheten eller versionen av Pact saknar den funktion som behövs.</string>
+    <string name="error_locked">Pact är låst.</string>
+    <string name="error_cancelled">Åtgärden avbröts.</string>
+    <string name="error_invalid_evidence">Ett bevis är ogiltigt. Pact avvisade åtgärden.</string>
+    <string name="error_stale_state">Uppgifterna är inte aktuella. Pact avvisade åtgärden.</string>
+    <string name="error_storage_failure">Pact kunde inte läsa eller skriva sina data.</string>
+    <string name="error_malformed_input">Uppgifterna har fel format. Pact avvisade dem.</string>
+    <string name="error_internal_failure">Ett internt fel uppstod i Pact. Åtgärden har inget resultat.</string>
+    <string name="error_outcome_unknown">Pact kunde inte bekräfta resultatet. Öppna uppgifterna igen för att se det aktuella tillståndet.</string>
+    <string name="about_token_label">Tudelat Pact-sigill</string>
+    <string name="about_token_open">Dela isär halvorna</string>
+    <string name="about_token_close">För ihop halvorna</string>
+    <string name="about_token_apart">Isär</string>
+    <string name="about_token_aligned">Ihopsatta</string>
+    <string name="about_token_story">Snittet och sigillet visar hur de två halvorna av en överenskommelse passar ihop. I Pact jämför du och din kontakt koder.</string>
+    <string name="about_token_hint">Tryck på sigillet eller dra det i sidled.</string>
+    <string name="about_token_tap">Tryck på sigillet för att dela isär eller sätta ihop halvorna.</string>
+    <string name="diagnostics">Diagnostik</string>
+    <string name="diagnostics_policy">Utbyte är avstängt i releaseversionen. Protokollprofilerna måste fortfarande godkännas.</string>
+    <string name="diagnostics_format">Lås upp valvet och öppna Lokal journal för att se det aktuella formatet. Uppgradera ett valv med äldre format för att använda journalen.</string>
+    <string name="diagnostics_report">Versionsrapport</string>
+    <string name="diagnostics_privacy">Bara den här rapporten delas. Enhetskontrollerna stannar på den här telefonen.</string>
+    <string name="diagnostics_share">Dela versionsrapporten</string>
+    <string name="diagnostics_close">Stäng</string>
+    <string name="diagnostics_unavailable">Pact kunde inte läsa kärnans version.</string>
+    <string name="diagnostics_share_failed">Pact kunde inte öppna delningsmenyn.</string>
+</resources>

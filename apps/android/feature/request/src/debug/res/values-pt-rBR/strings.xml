@@ -6,10 +6,8 @@
     <string name="transfer_open">Abrir um arquivo .pact</string>
     <string name="transfer_share">Compartilhar um arquivo .pact</string>
     <string name="transfer_save">Salvar um arquivo .pact</string>
-    <string name="transfer_waiting">Outro app enviou dados ao Pact. Selecione o contato de uma solicitação ou resposta antes de abri-los.</string>
+    <string name="transfer_waiting">Outro app enviou dados ao Pact. O Pact procura o contato quando você abre os dados.</string>
     <string name="transfer_shared">Abrir dados compartilhados</string>
-    <string name="transfer_check">Conferir estes dados em relação ao dispositivo selecionado %1$s? Isso não assina uma resposta.</string>
-    <string name="transfer_select">Selecione primeiro o contato e abra o arquivo de novo.</string>
     <string name="transfer_error">Não foi possível transferir ou verificar estes dados. Confira o arquivo e tente de novo.</string>
     <string name="transfer_saved">Arquivo salvo.</string>
     <string name="transfer_block">Conferir a revogação assinada e mostrar o dispositivo salvo correspondente?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Criar comprovante</string>
     <string name="confirm_share_revocation">Compartilhar revogação</string>
     <string name="confirm_check_revocation">Conferir revogação</string>
-    <string name="confirm_check_packet">Conferir dados</string>
     <string name="confirm_sign_link">Assinar vínculo</string>
     <string name="confirm_check_file">Conferir arquivo</string>
     <string name="confirm_accept_file">Aceitar arquivo</string>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Exersare</string>
+    <string name="request_lesson">Citește un răspuns</string>
+    <string name="request_notice">Doar exersare. Acest exercițiu nu trimite cereri.</string>
+    <string name="request_question">Ce poți concluziona?</string>
+    <string name="contact_lesson">Compară două coduri</string>
+    <string name="contact_notice">Coduri de exemplu. Niciun dispozitiv nu este asociat.</string>
+    <string name="contact_instruction">Compară fiecare pereche. Marcajele te ajută doar să nu pierzi locul.</string>
+    <string name="contact_same">Toate rândurile se potrivesc</string>
+    <string name="contact_explain">În persoană, fiecare telefon arată o coloană. Comparați rândurile cu același număr. Opriți-vă dacă vreun caracter diferă.</string>
+    <string name="contact_equal">Toate rândurile se potrivesc. O verificare reală cere și să confirmi cine este lângă tine.</string>
+    <string name="contact_difference">Codurile diferă în rândul %1$s. Opriți comparația.</string>
+    <string name="contact_row">Rândul %1$s</string>
+    <string name="contact_retry">Coduri noi</string>
+    <string name="lesson_correct">Corect</string>
+    <string name="lesson_review">Verifică explicația</string>
+    <string name="lesson_next">Exemplul următor</string>
+    <string name="lesson_reset">Ia-o de la început</string>
+    <string name="lesson_count">Exemplul %1$s din %2$s</string>
+    <string name="request_decline">Dispozitivul a semnat un refuz. Ambele semnături sunt valide.</string>
+    <string name="request_decline_why">Semnăturile arată ce chei de dispozitiv au semnat răspunsul. Dispozitivul a refuzat cererea.</string>
+    <string name="request_expired">Termenul a trecut înainte de sosirea răspunsului.</string>
+    <string name="request_expired_why">Un răspuns întârziat nu poate confirma această cerere. Începe o verificare nouă, dacă este nevoie.</string>
+    <string name="request_invalid">O semnătură nu corespunde cheii așteptate.</string>
+    <string name="request_invalid_why">Nu te poți baza pe acest răspuns. Verificați cheile împreună, în persoană.</string>
+    <string name="request_unknown">Aplicația s-a închis înainte să poată verifica rezultatul trimiterii unui răspuns.</string>
+    <string name="request_unknown_why">Verifică starea salvată înainte de a încerca din nou. O întrerupere nu dovedește că trimiterea a eșuat.</string>
+    <string name="request_approve">Dispozitivul a semnat o aprobare. Ambele semnături sunt valide, iar răspunsul a sosit înainte de termen.</string>
+    <string name="request_approve_why">Dispozitivul a aprobat această cerere. Acest lucru nu dovedește că a avut loc o plată.</string>
+    <string name="approved">Cerere aprobată</string>
+    <string name="declined">Cerere refuzată</string>
+    <string name="invalid">Răspunsul nu a putut fi verificat</string>
+    <string name="expired">Termen depășit</string>
+    <string name="unknown">Rezultat necunoscut</string>
+    <string name="requests_title">Răspuns de exemplu</string>
+    <string name="contacts_title">Coduri de exemplu</string>
+    <string name="lesson_your_answer">Răspunsul tău: %1$s</string>
+    <string name="lesson_correct_answer">Răspunsul corect: %1$s</string>
+    <string name="contact_marked">Rânduri marcate: %1$s din %2$s</string>
+    <string name="contact_different">Codurile sunt diferite</string>
+    <string name="contact_which">Care rând diferă?</string>
+    <string name="contact_back">Înapoi la coduri</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Cerere nouă</string>
+    <string name="camera_unavailable">Pact nu poate citi coduri cu camera acum. Închide acest ecran și încearcă din nou sau folosește un fișier, dacă acest ecran permite.</string>
+    <string name="welcome_practice_text">În această versiune de test poți configura un seif, poți face asocierea cu un contact și poți trimite cereri. Exercițiile folosesc date de exemplu. Ele nu asociază niciodată telefoane și nu trimit cereri.</string>
+</resources>

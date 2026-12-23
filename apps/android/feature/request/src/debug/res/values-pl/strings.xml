@@ -6,10 +6,8 @@
     <string name="transfer_open">Otwórz plik .pact</string>
     <string name="transfer_share">Udostępnij plik .pact</string>
     <string name="transfer_save">Zapisz plik .pact</string>
-    <string name="transfer_waiting">Inna aplikacja wysłała dane do Pact. Przed ich otwarciem wybierz kontakt dla prośby lub odpowiedzi.</string>
+    <string name="transfer_waiting">Inna aplikacja wysłała dane do Pact. Pact wyszuka kontakt, gdy otworzysz te dane.</string>
     <string name="transfer_shared">Otwórz udostępnione dane</string>
-    <string name="transfer_check">Sprawdzić te dane względem wybranego urządzenia %1$s? To nie podpisuje odpowiedzi.</string>
-    <string name="transfer_select">Najpierw wybierz kontakt, a potem otwórz plik ponownie.</string>
     <string name="transfer_error">Nie udało się przenieść ani zweryfikować tych danych. Sprawdź plik i spróbuj ponownie.</string>
     <string name="transfer_saved">Plik zapisany.</string>
     <string name="transfer_block">Sprawdzić podpisane cofnięcie zaufania i pokazać pasujące zapisane urządzenie?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Utwórz dowód</string>
     <string name="confirm_share_revocation">Udostępnij cofnięcie zaufania</string>
     <string name="confirm_check_revocation">Sprawdź cofnięcie zaufania</string>
-    <string name="confirm_check_packet">Sprawdź dane</string>
     <string name="confirm_sign_link">Podpisz powiązanie</string>
     <string name="confirm_check_file">Sprawdź plik</string>
     <string name="confirm_accept_file">Przyjmij plik</string>

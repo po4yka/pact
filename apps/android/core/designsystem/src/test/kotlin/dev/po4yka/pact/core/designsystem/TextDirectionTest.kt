@@ -32,7 +32,7 @@ class TextDirectionTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    @Config(qualifiers = "iw-rIL-ldrtl-w390dp-h700dp")
+    @Config(qualifiers = "ur-rPK-ldrtl-w390dp-h700dp")
     fun aRightToLeftLayoutKeepsTheOrderOfCriticalValues() {
         val id = "01234567 89abcdef 01234567 89abcdef"
         compose.setContent {
@@ -83,8 +83,13 @@ class TextDirectionTest {
     }
 
     @Test
-    @Config(qualifiers = "iw-rIL")
+    @Config(qualifiers = "ur-rPK")
     fun aLanguageWithoutTextsUsesTheEnglishLocale() = assertTextLocale("en")
+
+    /** Android names Hebrew with the old code `iw`, the texts with `he`. */
+    @Test
+    @Config(qualifiers = "iw-rIL")
+    fun hebrewUsesItsLocale() = assertTextLocale(Locale.forLanguageTag("he").language)
 
     @Test
     @Config(qualifiers = "ar-rEG")

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Om Pact</string>
+    <string name="about_core_version_label">Rust-kernens version</string>
+    <string name="about_profiles_title">Kryptografiske profiler</string>
+    <string name="about_profiles_note">Disse profilformater er under gennemgang.</string>
+    <string name="about_loading">Indlæser</string>
+    <string name="about_retry">Prøv igen</string>
+
+    <string name="about_technical">Tekniske detaljer</string>
+    <string name="profile_used">Bruges i denne version</string>
+    <string name="profile_unused">Bruges ikke i denne version</string>
+    <string name="profile_select">Vælg en profil</string>
+    <string name="profile_back">Tilbage til profilerne</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">Denne version af Pact kender ikke denne profil.</string>
+
+    <string name="profile_purpose_signature">Digitale signaturer</string>
+    <string name="profile_purpose_capsule_encryption">Kryptering af kapsler</string>
+    <string name="profile_purpose_local_storage_encryption">Kryptering af boksen</string>
+
+    <string name="profile_status_implemented_candidate">Implementeret kandidat</string>
+    <string name="profile_status_implemented_candidate_description">Pact bruger denne kandidat til at kryptere lokale boksdata. Formatet er under gennemgang.</string>
+    <string name="profile_status_candidate">Kandidat</string>
+    <string name="profile_status_candidate_description">Denne profil er under gennemgang. Denne version af Pact bruger den ikke.</string>
+
+    <string name="error_unsupported_capability">Denne enhed eller denne version af Pact har ikke den nødvendige funktion.</string>
+    <string name="error_locked">Pact er låst.</string>
+    <string name="error_cancelled">Handlingen blev annulleret.</string>
+    <string name="error_invalid_evidence">Et bevis er ikke gyldigt. Pact afviste handlingen.</string>
+    <string name="error_stale_state">Dataene er ikke aktuelle. Pact afviste handlingen.</string>
+    <string name="error_storage_failure">Pact kunne ikke læse eller skrive sine data.</string>
+    <string name="error_malformed_input">Dataene har et forkert format. Pact afviste dem.</string>
+    <string name="error_internal_failure">Der opstod en intern fejl i Pact. Handlingen har intet resultat.</string>
+    <string name="error_outcome_unknown">Pact kunne ikke bekræfte resultatet. Åbn dataene igen for at se den aktuelle tilstand.</string>
+    <string name="about_token_label">Delt Pact-segl</string>
+    <string name="about_token_open">Adskil halvdelene</string>
+    <string name="about_token_close">Saml halvdelene</string>
+    <string name="about_token_apart">Adskilt</string>
+    <string name="about_token_aligned">Samlet</string>
+    <string name="about_token_story">Snittet og seglet viser, hvordan de to halvdele af en aftale passer sammen. I Pact sammenligner du og din kontakt koder.</string>
+    <string name="about_token_hint">Tryk på seglet, eller træk det til siden.</string>
+    <string name="about_token_tap">Tryk på seglet for at adskille eller samle halvdelene.</string>
+    <string name="diagnostics">Diagnostik</string>
+    <string name="diagnostics_policy">Udveksling er slået fra i udgivelsesversionen. Protokolprofilerne mangler stadig godkendelse.</string>
+    <string name="diagnostics_format">Lås boksen op, og åbn Lokal journal for at se det aktuelle format. Opgradér en boks med et tidligere format for at bruge journalen.</string>
+    <string name="diagnostics_report">Buildrapport</string>
+    <string name="diagnostics_privacy">Kun denne rapport deles. Enhedstjekkene bliver på denne telefon.</string>
+    <string name="diagnostics_share">Del buildrapporten</string>
+    <string name="diagnostics_close">Luk</string>
+    <string name="diagnostics_unavailable">Pact kunne ikke læse kernens version.</string>
+    <string name="diagnostics_share_failed">Pact kunne ikke åbne delingsmenuen.</string>
+</resources>
