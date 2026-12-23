@@ -8,12 +8,12 @@
     <string name="transfer_save">Save a .pact file</string>
     <string name="transfer_waiting">Another app sent data to Pact. Select the contact for a request or reply before opening it.</string>
     <string name="transfer_shared">Open shared data</string>
-    <string name="transfer_check">Check this packet against the selected device %1$s? This does not sign an answer.</string>
+    <string name="transfer_check">Check this data against the selected device %1$s? This does not sign an answer.</string>
     <string name="transfer_select">Select the contact first, then open the file again.</string>
     <string name="transfer_error">Could not transfer or verify this data. Check the file and try again.</string>
     <string name="transfer_saved">File saved.</string>
     <string name="transfer_block">Check the signed revocation and show the matching saved device?</string>
-    <string name="radio_denied">Allow nearby devices to use Bluetooth.</string>
+    <string name="radio_denied">To use Bluetooth, allow the Nearby devices permission.</string>
     <string name="radio_failed">Bluetooth transfer stopped. Keep both apps open, check Bluetooth and permissions, and start again.</string>
     <string name="radio_sent">Transfer ended. This does not confirm a decision.</string>
     <string name="radio_receive">Receive via Bluetooth · Show code</string>
@@ -26,12 +26,11 @@
     <string name="radio_wait">Keep both apps open.</string>
     <string name="device_links">Link my devices</string>
     <string name="device_steps">Pair both phones in person and compare both codes. On the new phone, send a proof. On the primary phone, sign the link and return it to the new phone.</string>
-    <string name="device_link">Primary %1$s · %2$s
-Second %3$s · %4$s</string>
+    <string name="device_link">Primary phone: %1$s · %2$s\nSecond phone: %3$s · %4$s</string>
     <string name="device_resend">Send signed link again</string>
     <string name="device_select">Select your other phone in Contacts first.</string>
     <string name="device_proof">New phone · Create proof</string>
-    <string name="device_proof_confirm">Prove control of both pairs of keys to %1$s? This primary phone will be able to restrict or revoke this phone after linking. Continue only if you own both phones. Expect two prompts for each pair.</string>
+    <string name="device_proof_confirm">Prove control of both pairs of keys to %1$s? After linking, that primary phone will be able to restrict or revoke the phone you are holding. Continue only if you own both phones. Expect two prompts for each pair.</string>
     <string name="device_proof_ready">Send this proof to your primary phone. The file identifies both devices.</string>
     <string name="device_admit">Primary phone · Open proof</string>
     <string name="device_admit_confirm">Sign a link to %1$s? Link only your own phone. You can then restrict or revoke it. Each contact must still pair separately.</string>
@@ -50,7 +49,7 @@ Second %3$s · %4$s</string>
     <string name="replace_pick">Check the old revocation file</string>
     <string name="replace_mismatch">Pact could not verify this file for the phone that created the archive.</string>
     <string name="replace_share">Share the verified file</string>
-    <string name="replace_warning">The file matches the old phone. Send it only to those contacts. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block.</string>
+    <string name="replace_warning">The file matches the old phone. Send it only to the contacts of that phone. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block.</string>
     <string name="replace_remaining">Contacts to pair again</string>
     <string name="replace_compare">Meet each contact in person. Show your new device ID and compare both codes on both phones. The archive cannot verify a new pairing.</string>
     <string name="replace_done">No more contacts from this archive need pairing. This does not confirm a block of the old phone.</string>
@@ -62,8 +61,8 @@ Second %3$s · %4$s</string>
     <string name="circle_add">Add to circle</string>
     <string name="circle_remove">Remove from circle</string>
     <string name="circle_consent">Does this person know everyone in the circle? Members can exchange requests and signed revocations about other members. Check the fingerprint before adding this phone.</string>
-    <string name="circle_leave">Remove this phone from the circle here? This stops updates about it on this phone. Other phones keep their own circles.</string>
-    <string name="circle_exchange">Exchange updates with this phone</string>
+    <string name="circle_leave">Remove the phone below from your circle? Your phone stops exchanging updates about it. Other phones keep their own circles.</string>
+    <string name="circle_exchange">Exchange updates with the selected phone</string>
     <string name="circle_choose">To send an update, choose a second member. Add one first if no phones are listed.</string>
     <string name="circle_relay">Forward signed revocation</string>
     <string name="circle_ask">Ask for a revocation</string>
@@ -72,12 +71,12 @@ Second %3$s · %4$s</string>
     <string name="circle_sender">Sender</string>
     <string name="circle_subject">Phone in the update</string>
     <string name="circle_open">Open a .pactdevice update</string>
-    <string name="circle_inspect">Check a file from this phone? This step does not change trust.\n%1$s</string>
+    <string name="circle_inspect">Check a file from the selected phone? This step does not change trust.\n%1$s</string>
     <string name="circle_ready">Send this .pactdevice file only to the selected recipient. Saving or sharing it does not confirm delivery.</string>
     <string name="circle_time">Time reported by the sender: %1$s. The file may be old.</string>
     <string name="circle_inquiry">The sender asks for a signed revocation. This request proves nothing about the current status of the phone. To reply, close this view and forward the signed revocation for that phone if you have it.</string>
     <string name="circle_warning">The sender forwarded a revocation signed by the phone below. Applying it blocks that phone and locks Pact on this device.</string>
-    <string name="circle_apply">Verify and revoke</string>
+    <string name="circle_apply">Verify and block</string>
     <string name="circle_failed">Could not verify the update. Check the file, selected phone and circle on both devices.</string>
 
     <string name="archive_export">Export encrypted archive</string>
@@ -191,9 +190,7 @@ Second %3$s · %4$s</string>
     <string name="remote_plan">Choose two different channels or ask a mutual contact. Pact cannot verify the chat or delivery.</string>
     <string name="remote_files">Private chat for files</string>
     <string name="remote_checks">Previously verified chat for codes</string>
-    <string name="remote_other">Another private channel</string>
     <string name="remote_apple">I have a separate Apple device</string>
-    <string name="remote_telegram_name">Telegram · Secret Chat</string>
     <string name="remote_next">Use these channels</string>
     <string name="remote_change">Change channels or method</string>
     <string name="remote_signal_file">Signal · Open the private chat. Tap + and attach the saved Pact file.</string>
@@ -253,12 +250,14 @@ Second %3$s · %4$s</string>
     <string name="paper_help">To check a printed copy or report a lost phone, scan all its codes. You choose whether to share the revocation.</string>
     <string name="paper_scan">Scan emergency copy</string>
     <string name="paper_invalid">Could not verify the emergency copy. Use all pages of one printout.</string>
-    <string name="paper_confirm">Signatures verified for %1$s. Compare this ID with a trusted record kept separately from the printout. For a test, cancel here. Continue to share its signed revocation with contacts only after loss.</string>
+    <string name="paper_confirm">Signatures verified for %1$s. Compare this ID with a trusted record kept separately from the printout. If this is only a test, tap “Cancel”. Tap “Share revocation” only if the phone is lost.</string>
     <string name="policy_history">Trust history and permissions</string>
     <string name="policy_linked">Linked devices. Each phone keeps its own permissions.</string>
     <string name="policy_checks">Contact checks only</string>
     <string name="policy_full">Allow all actions permitted by existing pairings</string>
     <string name="policy_revoked">Revoke the second phone permanently</string>
+    <string name="policy_state_full">All actions permitted by existing pairings</string>
+    <string name="policy_state_revoked">Second phone revoked permanently</string>
     <string name="policy_devices">Primary phone\n%1$s · %2$s\nSecond phone\n%3$s · %4$s</string>
     <string name="policy_current">Latest local version: %1$s. Other phones may have newer changes.</string>
     <string name="policy_older">Already received. This version is older than the current policy.</string>
@@ -267,7 +266,7 @@ Second %3$s · %4$s</string>
     <string name="policy_rollback">Possible rollback. Stop and verify the history with the owner.</string>
     <string name="policy_blocked">Link blocked or revoked</string>
     <string name="policy_event">Version %1$s · %2$s</string>
-    <string name="policy_help">First use Open a signed link for version 2. Import later changes here. Ask the owner for any missing versions.</string>
+    <string name="policy_help">For version 2, first use “Open a signed link”. Import later changes here. Ask the owner for any missing versions.</string>
     <string name="policy_import">Check a trust update</string>
     <string name="policy_this">This is the second phone. Restrictions apply to all its contacts.</string>
     <string name="policy_send">Save or share this version</string>
@@ -297,7 +296,7 @@ Second %3$s · %4$s</string>
     <string name="device_hide">Hide device and recovery tools</string>
     <string name="policy_update">Apply signed update</string>
     <string name="policy_limit">Allow contact checks only</string>
-    <string name="policy_permit">Allow paired actions</string>
+    <string name="policy_permit">Allow all paired actions</string>
     <string name="policy_revoke_phone">Revoke phone permanently</string>
     <string name="device_save_link">Save signed link</string>
     <string name="generation_confirm">Replace key now</string>
@@ -325,7 +324,7 @@ Second %3$s · %4$s</string>
     <string name="confirm_create_proof">Create proof</string>
     <string name="confirm_share_revocation">Share revocation</string>
     <string name="confirm_check_revocation">Check revocation</string>
-    <string name="confirm_check_packet">Check packet</string>
+    <string name="confirm_check_packet">Check data</string>
     <string name="confirm_sign_link">Sign link</string>
     <string name="confirm_check_file">Check file</string>
     <string name="confirm_accept_file">Accept file</string>

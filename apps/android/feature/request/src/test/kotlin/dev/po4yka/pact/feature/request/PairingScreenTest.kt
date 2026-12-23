@@ -263,7 +263,7 @@ class PairingScreenTest {
     fun theRussianCodeInTheDarkTheme() {
         show(PairingStep.Show(1, scanned = false), dark = true)
         compose.onNodeWithText("Покажите этот код").assertIsDisplayed()
-        compose.onNodeWithText("Сканировать другой код").assertIsDisplayed()
+        compose.onNodeWithText("Сканировать код другого телефона").assertIsDisplayed()
         shot("pairing_show_ru_dark")
     }
 
@@ -281,7 +281,7 @@ class PairingScreenTest {
     @Config(qualifiers = RU)
     fun theRussianStoppedScreenInTheDarkTheme() {
         show(PairingStep.Stopped(StopReason.Mismatch), dark = true)
-        compose.onNodeWithText("Создание пары остановлено").assertIsDisplayed()
+        compose.onNodeWithText("Сопряжение остановлено").assertIsDisplayed()
         compose.onNodeWithText("Начать заново").assertIsDisplayed()
         shot("pairing_stopped_ru_dark")
     }

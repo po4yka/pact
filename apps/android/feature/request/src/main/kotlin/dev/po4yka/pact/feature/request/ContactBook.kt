@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.ffi.SavedContact
 import java.util.Base64
@@ -27,6 +29,15 @@ internal fun remoteMethod(method: String): String {
     val name = method.substringBeforeLast(" · ", "")
     return isolated(name) + method.substring(name.length)
 }
+
+/** [remoteMethod], with the channel names that the app translates. */
+@Composable
+internal fun remoteMethodLabel(method: String): String =
+    when (method) {
+        "Other" -> stringResource(R.string.remote_other)
+        "Telegram" -> stringResource(R.string.remote_telegram_name)
+        else -> remoteMethod(method)
+    }
 
 internal object RevocationText {
     private const val PREFIX = "pact-revoke1:"

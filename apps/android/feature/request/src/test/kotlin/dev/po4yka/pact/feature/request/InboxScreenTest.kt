@@ -89,9 +89,9 @@ class InboxScreenTest {
     @Test
     @Config(qualifiers = RU)
     fun theRussianInboxWithoutAContact() {
-        show(InboxState(), "Устройство из пары", dark = true)
+        show(InboxState(), "Сопряжённое устройство", dark = true)
         compose.onNodeWithText("Запросы").assertIsDisplayed()
-        compose.onNodeWithText("Создайте пару", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Выполните сопряжение", substring = true).assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/inbox_no_contact_ru_dark.png")
     }
@@ -110,7 +110,7 @@ class InboxScreenTest {
     @Test
     @Config(qualifiers = RU)
     fun theRussianEmptyInbox() {
-        show(CONTACT, "Устройство из пары")
+        show(CONTACT, "Сопряжённое устройство")
         compose.onNodeWithText("Запросов нет.").assertIsDisplayed()
         compose.onNodeWithText("Отправить проверку связи").assertIsDisplayed()
         compose.onNodeWithText("Вставить из сообщения").assertIsDisplayed()
@@ -171,10 +171,10 @@ class InboxScreenTest {
     @Test
     @Config(qualifiers = RU)
     fun theRussianRowsInTheDarkTheme() {
-        show(FULL, "Устройство из пары", dark = true)
-        compose.onNodeWithText("Проверка связи от: Устройство из пары").assertIsDisplayed()
+        show(FULL, "Сопряжённое устройство", dark = true)
+        compose.onNodeWithText("Проверка связи от: Сопряжённое устройство").assertIsDisplayed()
         compose.onNodeWithText("Ожидание ответа").assertIsDisplayed()
-        compose.onNodeWithText("Ваш ответ для: Устройство из пары").assertIsDisplayed()
+        compose.onNodeWithText("Ваш ответ для: Сопряжённое устройство").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/inbox_rows_ru_dark.png")
     }
@@ -199,10 +199,10 @@ class InboxScreenTest {
     @Test
     @Config(qualifiers = RU)
     fun theRussianRejectedMessageNamesTheContact() {
-        show(CONTACT.copy(message = InboxMessage.CouldNotOpen), "Устройство из пары")
+        show(CONTACT.copy(message = InboxMessage.CouldNotOpen), "Сопряжённое устройство")
         compose
             .onNodeWithText(
-                "Pact не удалось открыть это сообщение. Сеанс с контактом Устройство из пары завершён.",
+                "Pact не удалось открыть это сообщение. Сеанс с контактом «Сопряжённое устройство» завершён.",
             )
             .assertIsDisplayed()
         compose.onRoot().assertAccessible()
@@ -257,14 +257,14 @@ class InboxScreenTest {
         val actions = InboxActions({}, {}, {}, {}, {}, {})
         compose.setContent {
             Themed(dark = true) {
-                InboxScreen(CONTACT, "Устройство из пары", actions)
+                InboxScreen(CONTACT, "Сопряжённое устройство", actions)
                 EndSessionDialog(confirm = {}, cancel = {})
             }
         }
         compose.onNodeWithText("Завершить сеанс?").assertIsDisplayed()
         compose
             .onNodeWithText(
-                "Pact забудет устройство из пары и открытые запросы. Чтобы продолжить, снова создайте пару.",
+                "Pact забудет сопряжённое устройство и открытые запросы. Чтобы продолжить, выполните сопряжение снова.",
             )
             .assertIsDisplayed()
         compose.onNodeWithText("Отмена").assertIsDisplayed()

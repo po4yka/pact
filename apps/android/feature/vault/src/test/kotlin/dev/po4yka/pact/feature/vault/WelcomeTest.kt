@@ -311,7 +311,7 @@ class WelcomeTest {
                 .onNodeWithContentDescription("Следующая сцена")
                 .performSemanticsAction(SemanticsActions.OnClick)
         }
-        compose.onNodeWithText("Сравнить коды").performClick()
+        compose.onNodeWithText("Сравнить учебные коды").performClick()
         compose.runOnIdle { assertEquals(WelcomePractice.Codes, exercise) }
     }
 
@@ -326,7 +326,7 @@ class WelcomeTest {
         repeat(WelcomeStep.sceneCount) {
             compose.onNodeWithContentDescription("Следующая сцена").performScrollTo().performClick()
         }
-        compose.onNodeWithText("Сравнить коды").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Сравнить учебные коды").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Разобрать пример ответа").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("К хранилищу").performScrollTo().assertIsDisplayed()
         compose.onRoot().assertAccessible()

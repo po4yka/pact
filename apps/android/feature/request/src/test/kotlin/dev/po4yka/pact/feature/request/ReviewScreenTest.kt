@@ -76,7 +76,7 @@ class ReviewScreenTest {
         compose.onNodeWithText("Anna").assertIsDisplayed()
         compose.onNodeWithText("Verified in person").assertIsDisplayed()
         compose
-            .onNodeWithText("This device asks for a contact check. Do you want to answer?")
+            .onNodeWithText("The device above asks for a contact check. Do you want to answer?")
             .assertIsDisplayed()
         compose.onNodeWithText("The request ends in 4 minutes").assertIsDisplayed()
         compose.onNodeWithText("Live request, open for up to 5 minutes").assertIsDisplayed()
@@ -101,7 +101,7 @@ class ReviewScreenTest {
             DecisionState.Reviewing,
         )
         compose
-            .onNodeWithText("This device asks for a contact check. Do you want to answer?")
+            .onNodeWithText("The device above asks for a contact check. Do you want to answer?")
             .assertIsDisplayed()
         compose.onNodeWithText(id).assertIsDisplayed()
         compose
@@ -173,10 +173,10 @@ class ReviewScreenTest {
     @Config(qualifiers = "ru-rRU-w390dp-h1800dp-xxhdpi")
     fun theRussianClaimUsesTheSameCriticalValues() {
         show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Reviewing)
-        compose.onNodeWithText("Вы просили об этом платеже?").assertIsDisplayed()
-        compose.onNodeWithText("До конца запроса: 4 мин.").assertIsDisplayed()
+        compose.onNodeWithText("Вы просили об этом переводе?").assertIsDisplayed()
+        compose.onNodeWithText("Запрос истекает через 4 мин.").assertIsDisplayed()
         compose
-            .onNodeWithText("Подтвердить мой запрос на 25\u202F000.00\u00A0GEL")
+            .onNodeWithText("Подтвердить свою просьбу о переводе 25\u202F000.00\u00A0GEL")
             .performScrollTo()
             .assertIsDisplayed()
         compose.onRoot().assertAccessible()
@@ -501,7 +501,9 @@ class ConfirmationDialogTest {
         val dialog = hasAnyAncestor(isDialog())
         compose.onNode(hasText("Boris Ivanov") and dialog).assertIsDisplayed()
         val approve =
-            compose.onNode(hasText("Подтверждаю просьбу на 25\u202F000.00\u00A0GEL") and dialog)
+            compose.onNode(
+                hasText("Подтверждаю свою просьбу о переводе 25\u202F000.00\u00A0GEL") and dialog,
+            )
         approve.assertIsDisplayed().assertIsEnabled()
         compose.onNode(isDialog()).assertAccessible()
         captureScreenRoboImage("$SHOTS/confirmation_ru_large_$width.png")

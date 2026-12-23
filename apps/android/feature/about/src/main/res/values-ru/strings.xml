@@ -21,8 +21,8 @@
     <string name="profile_purpose_capsule_encryption">Шифрование капсул</string>
     <string name="profile_purpose_local_storage_encryption">Шифрование хранилища</string>
 
-    <string name="profile_status_implemented_candidate">Кандидат в использовании</string>
-    <string name="profile_status_implemented_candidate_description">Pact шифрует данные хранилища на устройстве с помощью этого профиля. Его формат проходит проверку.</string>
+    <string name="profile_status_implemented_candidate">Используемый кандидат</string>
+    <string name="profile_status_implemented_candidate_description">Pact шифрует данные хранилища на устройстве с помощью этого профиля-кандидата. Его формат проходит проверку.</string>
     <string name="profile_status_candidate">Кандидат</string>
     <string name="profile_status_candidate_description">Профиль проходит проверку. Эта версия Pact его не использует.</string>
 
@@ -33,19 +33,19 @@
     <string name="error_stale_state">Данные устарели. Pact отклонил операцию.</string>
     <string name="error_storage_failure">Pact не удалось прочитать или записать данные.</string>
     <string name="error_malformed_input">Неверный формат данных. Pact их отклонил.</string>
-    <string name="error_internal_failure">Внутренняя ошибка Pact. У операции нет результата.</string>
+    <string name="error_internal_failure">Внутренняя ошибка Pact. Операция не дала результата.</string>
     <string name="error_outcome_unknown">Pact не удалось подтвердить результат. Снова откройте данные и проверьте их состояние.</string>
     <string name="about_token_label">Разделённая печать Pact</string>
     <string name="about_token_open">Раздвинуть половинки</string>
     <string name="about_token_close">Сдвинуть половинки</string>
     <string name="about_token_apart">Половинки раздвинуты</string>
     <string name="about_token_aligned">Половинки совмещены</string>
-    <string name="about_token_story">По срезу и печати можно сверить две части договора. В Pact вы с собеседником сверяете коды.</string>
+    <string name="about_token_story">По срезу и печати можно сверить две части договора. В Pact вы с контактом сверяете коды.</string>
     <string name="about_token_hint">Коснитесь печати или потяните её в сторону.</string>
     <string name="about_token_tap">Коснитесь печати, чтобы раздвинуть или совместить половинки.</string>
     <string name="diagnostics">Диагностика</string>
     <string name="diagnostics_policy">Обмен в релизной версии отключён. Профили протокола ещё не утверждены.</string>
-    <string name="diagnostics_format">Чтобы узнать текущий формат, разблокируйте хранилище и откройте «Локальный журнал». Хранилище в прежнем формате обновите, чтобы вести журнал.</string>
+    <string name="diagnostics_format">Чтобы узнать текущий формат, разблокируйте хранилище и откройте «Локальный журнал». Чтобы вести журнал, обновите хранилище прежнего формата.</string>
     <string name="diagnostics_report">Отчёт о сборке</string>
     <string name="diagnostics_privacy">Отправляется только этот отчёт. Результаты проверки устройства останутся на телефоне.</string>
     <string name="diagnostics_share">Поделиться отчётом о сборке</string>
