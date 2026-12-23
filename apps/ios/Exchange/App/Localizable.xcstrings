@@ -15,6 +15,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -143,6 +149,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@. Balíček D2 %2$@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. D2-pakke %2$@"
           }
         },
         "de": {
@@ -275,6 +287,12 @@
             "value": "Společný okruh znamená, že Přeposílač řadí zkušební identitu a roli Čtenář do stejného okruhu."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fælles kreds betyder, at Videresender har testidentiteten og Læser i samme kreds."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -397,6 +415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ověřený návrh klíče zablokuje další exporty této odpovědi. Pact nemůže vzít dřívější kopie zpět."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et verificeret nøgleforslag blokerer for yderligere eksport af dette svar. Pact kan ikke kalde tidligere kopier tilbage."
           }
         },
         "de": {
@@ -523,6 +547,12 @@
             "value": "Ověřený návrh klíče tuto žádost uzavře. Potom už nepůjde podepsat odpověď."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et verificeret nøgleforslag lukker denne anmodning. Du kan ikke signere et svar derefter."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -645,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Přijmout D2 pro zkušební ověření kontaktu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optag D2 til test-kontakttjek"
           }
         },
         "de": {
@@ -771,6 +807,12 @@
             "value": "Přijměte toto zařízení jen pro ověřování kontaktu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optag denne enhed, men kun til kontakttjek"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -893,6 +935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Po obnovení exportujte uložený paket. Zkopírujte soubor out do souboru in zamýšleného protějšku. Místní export nepotvrzuje doručení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efter en genoptagelse skal du eksportere den gemte pakke. Kopiér out til in på den enhed, der skal modtage den. En lokal eksport giver ingen kvittering."
           }
         },
         "de": {
@@ -1019,6 +1067,12 @@
             "value": "Všechny čtyři kódy a nastavení se shodují"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle fire koder og indstillinger er ens"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1141,6 +1195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Povolit, aby D1 sdílelo mé kontaktní údaje s D2"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillad, at D1 deler mine kontaktoplysninger med D2"
           }
         },
         "de": {
@@ -1267,6 +1327,12 @@
             "value": "Dovolte zprostředkovateli sdílet tento kontakt s přijatým zařízením"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillad, at formidleren deler denne kontakt med den optagne enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1389,6 +1455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Důkaz důvěryhodného zobrazení Androidu je ověřen."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beviset fra Androids betroede visning er verificeret."
           }
         },
         "de": {
@@ -1515,6 +1587,12 @@
             "value": "Požádat o ověření kontaktu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bed om et kontakttjek"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1637,6 +1715,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autorizace %lld z %lld · %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisation %lld af %lld · %@"
           }
         },
         "de": {
@@ -1763,6 +1847,12 @@
             "value": "Autorizace se zastavila. Odemkněte trezor a obnovte uložené přijetí."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisationen stoppede. Lås boksen op for at genoptage en gemt optagelse."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1885,6 +1975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vypršel čas na autorizaci. Než to zkusíte znovu, zkontrolujte uložený stav."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiden til autorisation udløb. Tjek den gemte tilstand, før du prøver igen."
           }
         },
         "de": {
@@ -2011,6 +2107,12 @@
             "value": "Autorizace byla zrušena. Test skončil."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisationen blev annulleret. Testen er afsluttet."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2133,6 +2235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autorizujte operaci se zkušebním klíčem aplikace Pact."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisér en handling med en Pact-testnøgle."
           }
         },
         "de": {
@@ -2259,6 +2367,12 @@
             "value": "Autorizujte operaci s trezorem fáze B."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisér handlingen i boksen til trin B."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2381,6 +2495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oba podpisy odpovídají klíčům z této relace."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begge signaturer passede til nøglerne fra denne session."
           }
         },
         "de": {
@@ -2507,6 +2627,12 @@
             "value": "Zrušit"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annullér"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2629,6 +2755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zrušit přijetí na tomto zařízení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annullér enhedsoptagelsen på denne enhed"
           }
         },
         "de": {
@@ -2755,6 +2887,12 @@
             "value": "Carol potvrdila zkušební ověření kontaktu. Oba podpisy jsou ověřeny."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol bekræftede test-kontakttjekket. Begge signaturer er verificeret."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2877,6 +3015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol odmítla zkušební ověření kontaktu. Oba podpisy jsou ověřeny."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol afviste test-kontakttjekket. Begge signaturer er verificeret."
           }
         },
         "de": {
@@ -3003,6 +3147,12 @@
             "value": "Carol · kontakt"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Kontakt"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3125,6 +3275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zkontrolovat výzvu a podepsat důkaz"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek udfordringen, og signér beviset"
           }
         },
         "de": {
@@ -3251,6 +3407,12 @@
             "value": "Zkontrolovat návrh a podepsat výzvu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek forslaget, og signér udfordringen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3373,6 +3535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zkontrolujte zařízení a rozsah. Potřebné jsou oba hlasy. Pokud nesouhlasíte, ukončete test."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek enheden og omfanget. Begge stemmer er nødvendige. Afslut testen, hvis du er uenig."
           }
         },
         "de": {
@@ -3499,6 +3667,12 @@
             "value": "Zkontrolujte kód zařízení a podporu P-256 a ML-DSA-87 v Secure Enclave."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek enhedens adgangskode og Secure Enclaves understøttelse af P-256 og ML-DSA-87."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3621,6 +3795,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zkontrolujte kód zařízení a podporu P-256 a ML-DSA-87 v Secure Enclave. Test skončil."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek enhedens adgangskode og Secure Enclaves understøttelse af P-256 og ML-DSA-87. Testen er afsluttet."
           }
         },
         "de": {
@@ -3747,6 +3927,12 @@
             "value": "Kontrola příkazu v trezoru…"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjekker kommandoen i boksen…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3869,6 +4055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kontrola exportu před místním předáním…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjekker eksporten før lokal overdragelse…"
           }
         },
         "de": {
@@ -3995,6 +4187,12 @@
             "value": "Načtené části kódu: %1$lld z %2$lld"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læste kodedele: %lld af %lld"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4117,6 +4315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kódy se liší. Ukončit test"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koderne er forskellige. Afslut testen"
           }
         },
         "de": {
@@ -4243,6 +4447,12 @@
             "value": "Sběrač"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsamler"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4365,6 +4575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Společný okruh u role Přeposílač"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fælles kreds hos Videresender"
           }
         },
         "de": {
@@ -4491,6 +4707,12 @@
             "value": "Porovnejte osobně každý znak na obou obrazovkách. Pokud se cokoli liší, zrušte přijetí."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign alle tegn på begge skærme personligt. Annullér optagelsen, hvis noget er forskelligt."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4613,6 +4835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Porovnejte osobně každý znak na obou obrazovkách. Pokud se cokoli liší, ukončete test."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign alle tegn på begge skærme personligt. Afslut testen, hvis noget er forskelligt."
           }
         },
         "de": {
@@ -4739,6 +4967,12 @@
             "value": "Porovnejte celý otisk soukromého propojení"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign hele fingeraftrykket for den private forbindelse"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4861,6 +5095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Porovnejte celý otisk veřejné karty"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign hele fingeraftrykket for det offentlige kort"
           }
         },
         "de": {
@@ -4987,6 +5227,12 @@
             "value": "Porovnejte osobně dva kódy, nejdřív pro nabídku a potom pro představení."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign to koder personligt, først for tilbuddet og derefter for introduktionen."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5109,6 +5355,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Porovnání 1 ze 2 · veřejná data"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligning 1 af 2 · Offentlige data"
           }
         },
         "de": {
@@ -5235,6 +5487,12 @@
             "value": "Porovnání 2 ze 2 · šifrovaná data"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligning 2 af 2 · Krypterede data"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5357,6 +5615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Potvrdit zkušební ověření kontaktu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekræft test-kontakttjek"
           }
         },
         "de": {
@@ -5483,6 +5747,12 @@
             "value": "Události si odporují. Další operace jsou zablokovány. Ukončete test na všech zařízeních."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hændelserne er i konflikt. Flere handlinger er blokeret. Afslut testen på alle enheder."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5605,6 +5875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ověření kontaktu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakttjek"
           }
         },
         "de": {
@@ -5731,6 +6007,12 @@
             "value": "Zobrazit aktualizaci klíče kontaktu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdatering af kontaktnøgle"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5853,6 +6135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pokračovat v testu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsæt testen"
           }
         },
         "de": {
@@ -5979,6 +6267,12 @@
             "value": "Před další operací zkopírujte soubor out na zařízení s rolí Sběrač. Pact nemůže potvrdit doručení ani vzít kopii zpět."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Indsamler før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6101,6 +6395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zkopírujte soubor out na zařízení s rolí Sběrač. Počkejte na úplnou událost. Vložte ji do souboru in tohoto zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Indsamler. Vent på den fuldstændige hændelse. Læg den i denne enheds in."
           }
         },
         "de": {
@@ -6227,6 +6527,12 @@
             "value": "Před další operací zkopírujte soubor out na zařízení s rolí Čtenář. Pact nemůže potvrdit doručení ani vzít kopii zpět."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Læser før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6349,6 +6655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Před další operací zkopírujte soubor out na zařízení s rolí Přeposílač. Pact nemůže potvrdit doručení ani vzít kopii zpět."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Videresender før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage."
           }
         },
         "de": {
@@ -6475,6 +6787,12 @@
             "value": "Před další operací zkopírujte soubor out na zařízení s rolí Hlasující. Pact nemůže potvrdit doručení ani vzít kopii zpět."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Stemmegiver før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6597,6 +6915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zkopírujte soubor out do souboru in druhého zařízení. Jeho odpověď vložte do souboru in tohoto zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til den anden enheds in. Læg svaret derfra i denne enheds in."
           }
         },
         "de": {
@@ -6723,6 +7047,12 @@
             "value": "Zkopírujte soubor out do souboru in druhého zařízení. Toto zařízení nemůže zjistit, zda dorazil."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til den anden enheds in. Denne enhed kan ikke se, om det kom frem."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6845,6 +7175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zkopírujte výzvu ze souboru out do souboru in druhé strany. Její důkaz vložte do souboru in tohoto zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér udfordringen fra out til den anden parts in. Læg den anden parts bevis i denne enheds in."
           }
         },
         "de": {
@@ -6971,6 +7307,12 @@
             "value": "Zkopírujte návrh klíče ze souboru out do souboru in druhé strany. Její výzvu vložte do souboru in tohoto zařízení."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér nøgleforslaget fra out til den anden parts in. Læg den anden parts udfordring i denne enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7093,6 +7435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zkopírujte důkaz ze souboru out do souboru in druhé strany. Požádejte o jeho ověření. Pact nemůže potvrdit doručení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér beviset fra out til den anden parts in. Bed den anden part verificere det. Pact kan ikke bekræfte levering."
           }
         },
         "de": {
@@ -7219,6 +7567,12 @@
             "value": "Zkopírujte potřebný soubor do tohoto zařízení přes USB a zkuste to znovu."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér den nødvendige fil til denne enhed via USB, og prøv igen."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7341,6 +7695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zkopírujte svou kartu ze souboru out všem třem protějškům. Do souboru in tohoto zařízení vkládejte vždy jen soubor jednoho protějšku."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér dit kort fra out til alle de tre andre enheder. Læg én fil ad gangen fra de andre i denne enheds in."
           }
         },
         "de": {
@@ -7467,6 +7827,12 @@
             "value": "Zkopírujte své představení ze souboru out všem třem protějškům. Do souboru in tohoto zařízení vkládejte vždy jen soubor jednoho protějšku."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér din introduktion fra out til alle de tre andre enheder. Læg én fil ad gangen fra de andre i denne enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7589,6 +7955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 nastaví samostatná propojení s Carol a D2. D2 může přijaté propojení použít pro zkušební ověření kontaktu. Nezíská žádné oprávnění ke správě."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 opretter separate forbindelser med Carol og D2. Efter optagelsen kan D2 bruge forbindelsen til et test-kontakttjek. D2 får ingen administrationstilladelse."
           }
         },
         "de": {
@@ -7715,6 +8087,12 @@
             "value": "D1 představí vaše zařízení a jeho ověřené klíče zařízení D2. D2 a toto zařízení pak musí potvrdit vlastní klíče napřímo."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 introducerer din enhed og dens verificerede nøgler for D2. D2 og denne enhed skal derefter selv bekræfte deres egne nøgler direkte."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7837,6 +8215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 · stávající zařízení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Eksisterende enhed"
           }
         },
         "de": {
@@ -7963,6 +8347,12 @@
             "value": "D2 vás žádá o potvrzení přijetí tohoto zkušebního ověření kontaktu. Žádná platba se neschvaluje."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 beder dig bekræfte, at du har modtaget dette test-kontakttjek. Der autoriseres ingen betaling."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8085,6 +8475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 si po přímém potvrzení klíčů může s vybraným kontaktem vyměňovat zkušební ověření kontaktu. D2 nezíská žádné pravomoci ke správě."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 kan udveksle test-kontakttjek med den valgte kontakt efter direkte nøglebekræftelse. D2 får ingen administrationsbeføjelser."
           }
         },
         "de": {
@@ -8211,6 +8607,12 @@
             "value": "D2 · nové zařízení"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Ny enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8333,6 +8735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lhůta %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frist %@"
           }
         },
         "de": {
@@ -8459,6 +8867,12 @@
             "value": "Odmítnout zkušební ověření kontaktu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afvis test-kontakttjek"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8581,6 +8995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vývojový test. Porovnejte zařízení osobně. Tento test nemůže schválit platbu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udviklingstest. Sammenlign enhederne personligt. Denne test kan ikke godkende en betaling."
           }
         },
         "de": {
@@ -8707,6 +9127,12 @@
             "value": "Přímá trasa je potvrzena pro zkušební ověření kontaktu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den direkte rute er bekræftet til et test-kontakttjek"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8829,6 +9255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zahodit přijetí"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kassér enhedsoptagelsen"
           }
         },
         "de": {
@@ -8955,6 +9387,12 @@
             "value": "Zahodit uložené přijetí na tomto zařízení?"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vil du kassere den gemte enhedsoptagelse på denne enhed?"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9077,6 +9515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duplicitní událost. Místní politika se podruhé nezměnila."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hændelsen er en dublet. Den lokale politik blev ikke ændret igen."
           }
         },
         "de": {
@@ -9203,6 +9647,12 @@
             "value": "Ukončit test"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afslut testen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9325,6 +9775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ukončit test?"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vil du afslutte testen?"
           }
         },
         "de": {
@@ -9451,6 +9907,12 @@
             "value": "Vyměňte si přímé výzvy a potvrzení X-Wing"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl direkte X-Wing-udfordringer og kvitteringer"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9573,6 +10035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vyměnit soubory přes USB"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl filer via USB"
           }
         },
         "de": {
@@ -9699,6 +10167,12 @@
             "value": "Vyměňte si soukromé pakety pro nastavení propojení"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl opsætningspakker til den private forbindelse"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9821,6 +10295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vyměňte si veřejné karty s uvedenou stranou"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl offentlige kort med den angivne part"
           }
         },
         "de": {
@@ -9947,6 +10427,12 @@
             "value": "Vyměňte si představení přes USB. Na každém zařízení zkopírujte soubor out do souboru in druhého zařízení."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl introduktionen via USB. Kopiér på hver enhed out til den anden enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10069,6 +10555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vyměňte si nabídku párování přes USB. Na každém zařízení zkopírujte soubor out do souboru in druhého zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl parringstilbuddet via USB. Kopiér på hver enhed out til den anden enheds in."
           }
         },
         "de": {
@@ -10195,6 +10687,12 @@
             "value": "Exportovat pro roli Přeposílač"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér til Videresender"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10317,6 +10815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportovat pro roli Hlasující"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér til Stemmegiver"
           }
         },
         "de": {
@@ -10443,6 +10947,12 @@
             "value": "Znovu exportovat uložený paket"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér den gemte pakke igen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10565,6 +11075,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Znovu exportovat uloženou odpověď"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér det gemte svar igen"
           }
         },
         "de": {
@@ -10691,6 +11207,12 @@
             "value": "Pro každého příjemce exportujte zvlášť. Další export nahradí soubor out."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér særskilt til hver modtager. Den næste eksport erstatter out."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10813,6 +11335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stáhnout seznam od Googlu a zkontrolovat klíč z Androidu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hent Googles liste, og tjek Android-nøglen"
           }
         },
         "de": {
@@ -10939,6 +11467,12 @@
             "value": "Přeposlat roli Čtenář"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresend til Læser"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11061,6 +11595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Přeposlání roli Čtenář je zablokované. Vyžaduje rozsah identity a společný okruh u role Přeposílač."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresendelse til Læser er blokeret. Den kræver identitetsomfang og en fælles kreds hos Videresender."
           }
         },
         "de": {
@@ -11187,6 +11727,12 @@
             "value": "Skupina %1$lld z %2$lld, %3$@"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe %lld af %lld, %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11309,6 +11855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Potvrzuji porovnání celého kódu karty s protějškem"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeg har sammenlignet hele kortkoden med den anden part"
           }
         },
         "de": {
@@ -11435,6 +11987,12 @@
             "value": "Potvrzuji porovnání celého kódu nastavení s protějškem"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeg har sammenlignet hele opsætningskoden med den anden part"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11557,6 +12115,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Důkaz je zkopírovaný"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeg har kopieret beviset"
           }
         },
         "de": {
@@ -11683,6 +12247,12 @@
             "value": "Pokud dorazí přeposlaná událost, vložte ji do souboru in tohoto zařízení."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommer der en videresendt hændelse, så læg den i denne enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11805,6 +12375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pokud druhý tester zaregistroval potvrzovací klíč Androidu, zadejte podpisový certifikát APK ze svého vlastního důvěryhodného hostitele. Stažením seznamu odvolání se Googlu sdělí síťová adresa tohoto zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har den anden tester registreret en Android-bekræftelsesnøgle, så angiv APK’ens signeringscertifikat fra din egen betroede vært. Når tilbagekaldelseslisten hentes, får Google denne enheds netværksadresse."
           }
         },
         "de": {
@@ -11931,6 +12507,12 @@
             "value": "Osobně zkontrolujte všechny čtyři role, rozsah a okruh. Porovnejte celý kód karty na všech čtyřech obrazovkách. Pokud se cokoli liší, ukončete test."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek alle fire roller, omfang og kreds personligt. Sammenlign hele kortkoden på alle fire skærme. Afslut testen, hvis noget er forskelligt."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12053,6 +12635,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Osobně zkontrolujte všechny čtyři role, rozsah a okruh. Porovnejte celý kód představení na všech čtyřech obrazovkách. Pokud se cokoli liší, ukončete test."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek alle fire roller, omfang og kreds personligt. Sammenlign hele introduktionskoden på alle fire skærme. Afslut testen, hvis noget er forskelligt."
           }
         },
         "de": {
@@ -12179,6 +12767,12 @@
             "value": "Ponechat přijetí"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behold enhedsoptagelsen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12301,6 +12895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nechte zkušební aplikace otevřené. Spuštěním se nahradí předchozí zkušební klíč a trasy. Podepisování může vyžadovat dvě autorizace."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold testapps åbne. Når du starter, erstattes den tidligere testnøgle og de tidligere ruter. Signering kan kræve to autorisationer."
           }
         },
         "de": {
@@ -12427,6 +13027,12 @@
             "value": "Zamknout přijetí na tomto zařízení"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lås enhedsoptagelsen på denne enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12549,6 +13155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nej"
           }
         },
         "de": {
@@ -12675,6 +13287,12 @@
             "value": "Žádný důkaz důvěryhodného zobrazení."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet bevis fra en betroet visning."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12797,6 +13415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jedno zařízení žádá o zkušební ověření kontaktu. Druhé čte šifrovanou žádost."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den ene enhed beder om et test-kontakttjek. Den anden læser den krypterede anmodning."
           }
         },
         "de": {
@@ -12923,6 +13547,12 @@
             "value": "Jedna zkušební změna politiky. Sběrač a Hlasující patří ke stejné zkušební identitě. Verze 2 odebírá roli Hlasující oprávnění ke zkušebnímu schvalování pro celou identitu."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én testændring af politikken. Indsamler og Stemmegiver hører til den samme testidentitet. Version 2 fjerner tilladelsen til testgodkendelse fra Stemmegiver for hele identiteten."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13045,6 +13675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jedna zkušební změna politiky. Sběrač a Hlasující patří ke stejné zkušební identitě. Verze 2 odebírá roli Hlasující oprávnění ke zkušebnímu schvalování jen pro vztah s rolí Přeposílač."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én testændring af politikken. Indsamler og Stemmegiver hører til den samme testidentitet. Version 2 fjerner tilladelsen til testgodkendelse fra Stemmegiver, kun for relationen til Videresender."
           }
         },
         "de": {
@@ -13171,6 +13807,12 @@
             "value": "Jeden hlas nemůže politiku změnit."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én stemme kan ikke ændre politikken."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13290,6 +13932,12 @@
           }
         },
         "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "da": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -13419,6 +14067,12 @@
             "value": "Pact Test"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13541,6 +14195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Během nahrávání, zrcadlení nebo sdílení obrazovky Pact svůj obsah skrývá."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact skjuler sit indhold, mens skærmen optages, spejles eller deles."
           }
         },
         "de": {
@@ -13667,6 +14327,12 @@
             "value": "Pact výměnu zamítl. Spusťte nový test se všemi účastníky."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact afviste udvekslingen. Start en ny test med alle deltagere."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13789,6 +14455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact tuto operaci zamítl. Než budete pokračovat, zkontrolujte zařízení, roli a vstupní soubor."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact afviste denne handling. Tjek enheden, rollen og inputfilen, før du genoptager."
           }
         },
         "de": {
@@ -13915,6 +14587,12 @@
             "value": "Spárované zařízení"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parret enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14037,6 +14715,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Příprava uloženého paketu…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbereder den gemte pakke…"
           }
         },
         "de": {
@@ -14163,6 +14847,12 @@
             "value": "Vložte úplnou událost od role Sběrač do souboru in tohoto zařízení."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læg den fuldstændige hændelse fra Indsamler i denne enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14285,6 +14975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vložte šifrovaný hlas role Hlasující do souboru in tohoto zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læg den krypterede stemme fra Stemmegiver i denne enheds in."
           }
         },
         "de": {
@@ -14411,6 +15107,12 @@
             "value": "Vložte odpověď exportovanou před aktualizací do souboru in tohoto zařízení. Původní lhůta stále platí."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læg det svar, der blev eksporteret før opdateringen, i denne enheds in. Den oprindelige frist gælder stadig."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14533,6 +15235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kvórum"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quorum"
           }
         },
         "de": {
@@ -14659,6 +15367,12 @@
             "value": "Načtené soubory protějšků: %lld ze 3"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld af 3 filer fra de andre er læst"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14781,6 +15495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Načíst další kartu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs næste kort"
           }
         },
         "de": {
@@ -14907,6 +15627,12 @@
             "value": "Načíst další představení"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs næste introduktion"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -15029,6 +15755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Načíst šifrované nastavení protějšku"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den anden parts krypterede opsætning"
           }
         },
         "de": {
@@ -15155,6 +15887,12 @@
             "value": "Načíst veřejnou kartu protějšku"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den anden parts offentlige kort"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -15277,6 +16015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Načtěte adresované představení od zprostředkovatele"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs formidlerens adresserede introduktion"
           }
         },
         "de": {
@@ -15403,6 +16147,12 @@
             "value": "Načtěte přímou odpověď kontaktu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs kontaktens direkte svar"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -15525,6 +16275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Načtěte podepsaný souhlas kontaktu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs kontaktens signerede samtykke"
           }
         },
         "de": {
@@ -15651,6 +16407,12 @@
             "value": "Načtěte nabídku nového zařízení pro tento kontakt"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den nye enheds tilbud til denne kontakt"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -15773,6 +16535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Načtěte vybraný kontakt od zprostředkovatele"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den valgte kontakt fra formidleren"
           }
         },
         "de": {
@@ -15899,6 +16667,12 @@
             "value": "Načtěte podepsanou odpověď na nové trase"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs det signerede svar på den nye rute"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -16021,6 +16795,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Načíst představení druhé strany"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den andens introduktion"
           }
         },
         "de": {
@@ -16147,6 +16927,12 @@
             "value": "Načíst nabídku druhé strany"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den andens tilbud"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -16269,6 +17055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Načíst žádost druhé strany"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den andens anmodning"
           }
         },
         "de": {
@@ -16395,6 +17187,12 @@
             "value": "Čtenář"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læser"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -16517,6 +17315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Čtení kódu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læser koden"
           }
         },
         "de": {
@@ -16643,6 +17447,12 @@
             "value": "Přijměte od nového zařízení důkazy o držení klíčů"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modtag den nye enheds beviser for nøglebesiddelse"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -16765,6 +17575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Převezměte od zprostředkovatele podepsané přijetí zařízení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modtag den signerede optagelse af enheden fra formidleren"
           }
         },
         "de": {
@@ -16891,6 +17707,12 @@
             "value": "Příjemci si mohou podepsané hlasy ponechat a ukazovat. Pact nemůže vzít kopii zpět."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modtagerne kan gemme og vise de signerede stemmer. Pact kan ikke kalde en kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -17013,6 +17835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Znovu vydat uloženou odpověď na tento vstupní soubor"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udsted det gemte svar igen til denne inputfil"
           }
         },
         "de": {
@@ -17139,6 +17967,12 @@
             "value": "Vztah s rolí Přeposílač"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relationen til Videresender"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -17261,6 +18095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Přeposílač"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresender"
           }
         },
         "de": {
@@ -17387,6 +18227,12 @@
             "value": "Přeposílač má společný okruh"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresender har en fælles kreds"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -17509,6 +18355,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Před dalším přenosem znovu otevřete trezor přijetí a zkontrolujte uložený krok."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn boksen med optagelsen igen for at tjekke det gemte trin før endnu en overførsel."
           }
         },
         "de": {
@@ -17635,6 +18487,12 @@
             "value": "Znovu poslat uložené zkušební ověření kontaktu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send det gemte test-kontakttjek igen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -17757,6 +18615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pokračovat z trezoru"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genoptag fra boksen"
           }
         },
         "de": {
@@ -17883,6 +18747,12 @@
             "value": "Vyměnit klíč a podepsat návrh"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udskift nøglen, og signér forslaget"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -18005,6 +18875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rozsah"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omfang"
           }
         },
         "de": {
@@ -18131,6 +19007,12 @@
             "value": "Druhé zařízení"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anden enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -18253,6 +19135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Poslat přímou výzvu X-Wing"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send direkte X-Wing-udfordring"
           }
         },
         "de": {
@@ -18379,6 +19267,12 @@
             "value": "Zobrazit aktuální kód"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis den aktuelle kode"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -18501,6 +19395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Podepsat odmítnutí pro D2"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér en afvisning til D2"
           }
         },
         "de": {
@@ -18627,6 +19527,12 @@
             "value": "Podepsat zkušební ověření kontaktu pro Carol"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér et test-kontakttjek til Carol"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -18749,6 +19655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Podepište tento test aplikace Pact pomocí ML-DSA-87."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér denne Pact-test med ML-DSA-87."
           }
         },
         "de": {
@@ -18875,6 +19787,12 @@
             "value": "Podepište tento test aplikace Pact pomocí P-256."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér denne Pact-test med P-256."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -18997,6 +19915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Podepište tento test správcovským klíčem ML-DSA-87."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér denne test med ML-DSA-87-administrationsnøglen."
           }
         },
         "de": {
@@ -19123,6 +20047,12 @@
             "value": "Podepište tento test správcovským klíčem P-256."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér denne test med P-256-administrationsnøglen."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -19245,6 +20175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Potvrzení zkušebního ověření kontaktu je podepsáno"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har signeret en bekræftelse af test-kontakttjekket"
           }
         },
         "de": {
@@ -19371,6 +20307,12 @@
             "value": "Odmítnutí je podepsáno"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har signeret en afvisning"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -19493,6 +20435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zahájit přijetí jako %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start enhedsoptagelsen som %@"
           }
         },
         "de": {
@@ -19619,6 +20567,12 @@
             "value": "Zahájit párování"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start parring"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -19741,6 +20695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spustit test kvóra"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start quorumtest"
           }
         },
         "de": {
@@ -19867,6 +20827,12 @@
             "value": "Klepnutím na skupinu ji při čtení zvýrazníte. Shodu to nepotvrzuje."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryk på en gruppe for at fremhæve den, mens du læser. Det bekræfter ikke, at de er ens."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -19986,6 +20952,12 @@
           }
         },
         "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
+          }
+        },
+        "da": {
           "stringUnit": {
             "state": "translated",
             "value": "Test"
@@ -20115,6 +21087,12 @@
             "value": "Zkušební ověření kontaktu\nOd spárovaného zařízení %@\nPotvrďte přijetí této zkušební žádosti, nebo ji odmítněte. Žádná platba se neschvaluje."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test-kontakttjek\nFra parret enhed %@\nBekræft, at du har modtaget denne testanmodning, eller afvis. Der autoriseres ingen betaling."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -20237,6 +21215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Změna se možná uložila. Tato relace skončila. Ukončete test na všech zařízeních a spárujte se znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændringen kan være gemt. Sessionen er afsluttet. Afslut testen på alle enheder, og par igen."
           }
         },
         "de": {
@@ -20363,6 +21347,12 @@
             "value": "Kód není k dispozici. Ukončete tento test."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koden er ikke tilgængelig. Afslut denne test."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -20485,6 +21475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lhůta uplynula."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fristen er udløbet."
           }
         },
         "de": {
@@ -20611,6 +21607,12 @@
             "value": "Celý kód se na obou zařízeních shoduje"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hele koden er ens på begge enheder"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -20733,6 +21735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Operace selhala. Spusťte nový test."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handlingen mislykkedes. Start en ny test."
           }
         },
         "de": {
@@ -20859,6 +21867,12 @@
             "value": "Spárované zařízení potvrdilo zkušební ověření kontaktu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den parrede enhed bekræftede test-kontakttjekket"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -20981,6 +21995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spárované zařízení odmítlo zkušební ověření kontaktu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den parrede enhed afviste test-kontakttjekket"
           }
         },
         "de": {
@@ -21107,6 +22127,12 @@
             "value": "Žádající strana může vaše schválení ukázat dalším lidem"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den, der spurgte, kan vise din godkendelse til andre"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -21229,6 +22255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odpověď dorazila do pěti minut."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svaret kom inden for fem minutter."
           }
         },
         "de": {
@@ -21410,6 +22442,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Žádost skončí za %lld minut."
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Anmodningen udløber om %lld minut."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Anmodningen udløber om %lld minutter."
                 }
               }
             }
@@ -21779,6 +22829,12 @@
             "value": "Žádost skončí za 1 minutu."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmodningen udløber om 1 minut."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -21901,6 +22957,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Žádost skončí za méně než 1 minutu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmodningen udløber om mindre end 1 minut."
           }
         },
         "de": {
@@ -22027,6 +23089,12 @@
             "value": "Žádost nebo relace už není aktuální. Spusťte další test."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmodningen eller sessionen er ikke længere aktuel. Start en ny test."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -22149,6 +23217,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test nemohl od Googlu získat čerstvá data o odvolání. Relace skončila."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testen kunne ikke hente friske tilbagekaldelsesdata fra Google. Sessionen er afsluttet."
           }
         },
         "de": {
@@ -22275,6 +23349,12 @@
             "value": "Test nemohl číst nebo zapsat chráněný soubor. Zkontrolujte soubory a začněte znovu."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testen kunne ikke læse eller skrive en beskyttet fil. Tjek filerne, og start igen."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -22397,6 +23477,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nedokončená výměna skončí. Všichni účastníci testu pak musí začít znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den igangværende udveksling stopper. Alle i testen skal derefter starte igen."
           }
         },
         "de": {
@@ -22523,6 +23609,12 @@
             "value": "Toto zařízení"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -22645,6 +23737,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tím skončí místní obnovení a opakované exporty. Pakety už zkopírované na jiná zařízení tam zůstanou."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det afslutter lokal gendannelse og gentagen eksport. Pakker, der allerede er kopieret til andre enheder, bliver der."
           }
         },
         "de": {
@@ -22771,6 +23869,12 @@
             "value": "Tím se nahradí soubor out. Předchozí klíč X-Wing může už jen přijímat, nejdéle 24 hodin. Restart, nejistý čas nebo další výměna klíče toto období ukončí. Lhůta žádosti se nemění."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette erstatter out. Den tidligere X-Wing-nøgle kan kun modtage i op til 24 timer. En genstart, et usikkert ur eller en ny udskiftning afslutter perioden. Anmodningens frist er uændret."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -22893,6 +23997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tento krok už není k dispozici. Čekající přijetí obnovte před uplynutím původní lhůty, nebo ho před novým zahájením zrušte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette trin er ikke længere tilgængeligt. Genoptag en ventende optagelse før dens oprindelige frist, eller annullér den, før du starter igen."
           }
         },
         "de": {
@@ -23019,6 +24129,12 @@
             "value": "Chcete-li pokračovat po restartu aplikace, odemkněte toto zařízení do původních pěti minut a bez restartu zařízení."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vil du fortsætte, efter at appen er genstartet, så lås denne enhed op inden for de oprindelige fem minutter og uden at genstarte enheden."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -23141,6 +24257,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chcete-li otestovat odpověď offline, uložte před výměnou klíče odpověď exportovanou druhou stranou na důvěryhodného hostitele."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vil du teste et offlinesvar, så gem den anden parts eksporterede svar på den betroede vært, før du udskifter."
           }
         },
         "de": {
@@ -23267,6 +24389,12 @@
             "value": "Zkušební soubory přenášejte přes důvěryhodného hostitele USB. Hostitel si může ponechat kopie."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overfør testfiler via en betroet USB-vært. Værten kan beholde kopier."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -23389,6 +24517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zkouška je dokončena"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøven er gennemført"
           }
         },
         "de": {
@@ -23515,6 +24649,12 @@
             "value": "Klíč kontaktu je aktualizován. Pact nemůže uloženou odpověď znovu exportovat ani vzít dřívější kopii zpět."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktnøglen er opdateret. Pact kan ikke eksportere det gemte svar igen eller kalde en tidligere kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -23637,6 +24777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klíč kontaktu je aktualizován. Tato žádost je uzavřena. Ukončete tento test na obou zařízeních a spárujte se znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktnøglen er opdateret. Denne anmodning er lukket. Afslut testen på begge enheder, og par igen."
           }
         },
         "de": {
@@ -23763,6 +24909,12 @@
             "value": "Použijte čtyři zařízení. Každému dejte jinou roli. Na všech čtyřech zvolte stejný rozsah a okruh."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug fire enheder. Giv hver sin rolle. Vælg det samme omfang og den samme kreds på alle fire."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -23885,6 +25037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kontroly trezoru pro toto rozhodnutí: %lld. Pact zkontroluje příkaz, připraví soubor a zkontroluje export. Autorizujete také oba podpisové klíče."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bokstjek til denne beslutning: %lld. Pact tjekker kommandoen, forbereder filen og tjekker eksporten. Du autoriserer også begge signeringsnøgler."
           }
         },
         "de": {
@@ -24011,6 +25169,12 @@
             "value": "Oba hlasy jsou ověřené a verze 2 je zde použita."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begge stemmer er verificeret, og version 2 er anvendt her."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -24133,6 +25297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ověřit a použít událost"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér og anvend hændelsen"
           }
         },
         "de": {
@@ -24259,6 +25429,12 @@
             "value": "Ověřit další kopii"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér endnu en kopi"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -24381,6 +25557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ověřit příchozí paket"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér den indkommende pakke"
           }
         },
         "de": {
@@ -24507,6 +25689,12 @@
             "value": "Ověřit důkaz a aktualizovat klíč kontaktu"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér beviset, og opdatér kontaktnøglen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -24629,6 +25817,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ověřit odpověď druhé strany"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér den andens svar"
           }
         },
         "de": {
@@ -24755,6 +25949,12 @@
             "value": "Ověřit hlas a použít událost"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér stemmen, og anvend hændelsen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -24877,6 +26077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Z verze 1 na verzi 2 jen pro vztah s rolí Přeposílač. Zařízení Hlasující (%@) se odebere oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version 1 til 2 kun for relationen til Videresender. Fjern tilladelsen til testgodkendelse fra Stemmegiver (%@). Begge administrationstilladelser bevares. Indsamler og Stemmegiver skal begge signere. Der autoriseres ingen betaling."
           }
         },
         "de": {
@@ -25003,6 +26209,12 @@
             "value": "Z verze 1 na verzi 2 pro zkušební identitu. Zařízení Hlasující (%@) se odebere oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version 1 til 2 for testidentiteten. Fjern tilladelsen til testgodkendelse fra Stemmegiver (%@). Begge administrationstilladelser bevares. Indsamler og Stemmegiver skal begge signere. Der autoriseres ingen betaling."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -25125,6 +26337,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hlasovat pro odebrání zkušebního oprávnění"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stem for at fjerne testtilladelsen"
           }
         },
         "de": {
@@ -25251,6 +26469,12 @@
             "value": "Hlasující"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stemmegiver"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -25373,6 +26597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Čeká se na soubor"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på en fil"
           }
         },
         "de": {
@@ -25499,6 +26729,12 @@
             "value": "Čeká se na operaci"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på handlingen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -25621,6 +26857,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Při schválení toto zařízení podepíše vaši odpověď. Žádající strana si podepsanou odpověď ponechá. Může ji ukázat dalším lidem a ti si mohou ověřit, že ji podepsalo toto zařízení. Pact nemůže vzít podepsanou odpověď zpět. Pact nerozhoduje o tom, zda má podepsaná odpověď právní účinek."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Når du godkender, signerer denne enhed dit svar. Den, der spurgte, gemmer det signerede svar. Personen kan vise det til andre, og de kan tjekke, at denne enhed har signeret det. Pact kan ikke trække et signeret svar tilbage. Pact afgør ikke, om et signeret svar har retsvirkning."
           }
         },
         "de": {
@@ -25747,6 +26989,12 @@
             "value": "Celá zkušební identita"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hele testidentiteten"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -25869,6 +27117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ano"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja"
           }
         },
         "de": {
@@ -25995,6 +27249,12 @@
             "value": "Potvrzení pro D2 je podepsáno."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har signeret en bekræftelse til D2."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -26119,6 +27379,12 @@
             "value": "Odmítnutí pro D2 je podepsáno."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har signeret en afvisning til D2."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -26238,6 +27504,12 @@
           }
         },
         "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kontakt"
+          }
+        },
+        "da": {
           "stringUnit": {
             "state": "translated",
             "value": "kontakt"

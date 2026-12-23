@@ -16,6 +16,12 @@
             "value" : "%@, Tady se nepoužívá, %@"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, bruges ikke her, %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -145,6 +151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, Tady se používá, %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, bruges her, %@"
           }
         },
         "de" : {
@@ -278,6 +290,12 @@
             "value" : "Důkaz není platný. Pact operaci zamítl."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et bevis er ikke gyldigt. Pact afviste handlingen."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -407,6 +425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O aplikaci Pact"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om Pact"
           }
         },
         "de" : {
@@ -540,6 +564,12 @@
             "value" : "Znovu spojit poloviny"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saml halvdelene igen"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -669,6 +699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kandidát"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandidat"
           }
         },
         "de" : {
@@ -802,6 +838,12 @@
             "value" : "Kryptografické profily"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptografiske profiler"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -931,6 +973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digitální podpisy"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitale signaturer"
           }
         },
         "de" : {
@@ -1064,6 +1112,12 @@
             "value" : "Šifrování kapslí"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptering af kapsler"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1193,6 +1247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poloviny rozdělené"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halvdelene er adskilt"
           }
         },
         "de" : {
@@ -1326,6 +1386,12 @@
             "value" : "Poloviny spojené"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halvdelene er samlet"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1455,6 +1521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Implementovaný kandidát"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Implementeret kandidat"
           }
         },
         "de" : {
@@ -1588,6 +1660,12 @@
             "value" : "Načítání"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indlæser"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1717,6 +1795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oddělit poloviny"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flyt halvdelene fra hinanden"
           }
         },
         "de" : {
@@ -1850,6 +1934,12 @@
             "value" : "Oddělí poloviny a zase je vrátí."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytter halvdelene fra hinanden og tilbage."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1979,6 +2069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V této verzi se nepoužívá"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruges ikke i denne version"
           }
         },
         "de" : {
@@ -2112,6 +2208,12 @@
             "value" : "Pact nemůže tato data zobrazit"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke vise disse data"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2241,6 +2343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact nemohl potvrdit výsledek. Otevřete data znovu a zkontrolujte aktuální stav."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke bekræfte resultatet. Åbn dataene igen for at se den aktuelle tilstand."
           }
         },
         "de" : {
@@ -2374,6 +2482,12 @@
             "value" : "Pact nemohl načíst nebo zapsat svá data."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke læse eller skrive sine data."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2503,6 +2617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V aplikaci Pact došlo k vnitřní chybě. Operace nemá výsledek."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der opstod en intern fejl i Pact. Handlingen har intet resultat."
           }
         },
         "de" : {
@@ -2636,6 +2756,12 @@
             "value" : "Pact je zamčený."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact er låst."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2767,6 +2893,12 @@
             "value" : "Pact tohoto kandidáta používá k šifrování místních dat trezoru. Jeho formát se posuzuje."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bruger denne kandidat til at kryptere lokale boksdata. Formatet er under gennemgang."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2893,6 +3025,12 @@
           }
         },
         "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
+        "da" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil"
@@ -3029,6 +3167,12 @@
             "value" : "Vyberte profil"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg en profil"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3158,6 +3302,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zobrazí profil"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viser profilen"
           }
         },
         "de" : {
@@ -3291,6 +3441,12 @@
             "value" : "Rozdělená pečeť Pact"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delt Pact-segl"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3420,6 +3576,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stav"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
           }
         },
         "de" : {
@@ -3553,6 +3715,12 @@
             "value" : "Klepněte na pečeť nebo ji přetáhněte do strany."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk på seglet, eller træk det til siden."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3682,6 +3850,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klepnutím poloviny zase spojíte."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk for at samle halvdelene igen."
           }
         },
         "de" : {
@@ -3815,6 +3989,12 @@
             "value" : "Klepnutím poloviny oddělíte."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk for at flytte halvdelene fra hinanden."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3944,6 +4124,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Technické podrobnosti"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekniske detaljer"
           }
         },
         "de" : {
@@ -4077,6 +4263,12 @@
             "value" : "Řez a pečeť ukazují, jak do sebe zapadají dvě poloviny dohody. V aplikaci Pact porovnáváte kódy se svým kontaktem."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snittet og seglet viser, hvordan de to halvdele af en aftale passer sammen. I Pact sammenligner du og din kontakt koder."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4206,6 +4398,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Data mají nesprávný formát. Pact je zamítl."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dataene har et forkert format. Pact afviste dem."
           }
         },
         "de" : {
@@ -4339,6 +4537,12 @@
             "value" : "Data nejsou aktuální. Pact operaci zamítl."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dataene er ikke aktuelle. Pact afviste handlingen."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4468,6 +4672,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Operace byla zrušena."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handlingen blev annulleret."
           }
         },
         "de" : {
@@ -4601,6 +4811,12 @@
             "value" : "Tyto formáty profilů se posuzují."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disse profilformater er under gennemgang."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4730,6 +4946,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toto zařízení nebo tato verze aplikace Pact nemá potřebnou funkci."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne enhed eller denne version af Pact har ikke den nødvendige funktion."
           }
         },
         "de" : {
@@ -4863,6 +5085,12 @@
             "value" : "Tento profil se posuzuje. Tato verze aplikace Pact ho nepoužívá."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne profil er under gennemgang. Denne version af Pact bruger den ikke."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4992,6 +5220,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tato verze aplikace Pact tento profil nezná."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne version af Pact kender ikke denne profil."
           }
         },
         "de" : {
@@ -5125,6 +5359,12 @@
             "value" : "Zkusit znovu"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igen"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5254,6 +5494,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neznámý profil"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukendt profil"
           }
         },
         "de" : {
@@ -5387,6 +5633,12 @@
             "value" : "V této verzi se používá"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruges i denne version"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5516,6 +5768,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Šifrování trezoru"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptering af boksen"
           }
         },
         "de" : {
@@ -5649,6 +5907,12 @@
             "value" : "Verze jádra v Rustu"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust-kernens version"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5778,6 +6042,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verze jádra v Rustu, %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust-kernens version, %@"
           }
         },
         "de" : {

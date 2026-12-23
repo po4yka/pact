@@ -15,6 +15,12 @@
             "value": "Pact Test"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -143,6 +149,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test používá Face ID nebo váš kód k podepsání zkušební zprávy na tomto zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test bruger Face ID eller din adgangskode til at signere en testbesked på denne enhed."
           }
         },
         "de": {

@@ -16,6 +16,12 @@
             "value" : "Pact skenuje QR kódy pro párování, přenos na blízko, žádosti, odpovědi a nouzové kopie."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact scanner QR-koder til parring, overførsler i nærheden, anmodninger, svar og nødkopier."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -147,6 +153,12 @@
             "value" : "Pact používá Face ID nebo váš kód k otevření svých dat na tomto zařízení."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bruger Face ID eller din adgangskode til at åbne sine data på denne enhed."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -276,6 +288,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact používá Bluetooth k přenosu souboru mezi telefony, které jsou blízko sebe a mají obě aplikace otevřené."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bruger Bluetooth til at overføre en fil mellem telefoner i nærheden, mens begge apps er åbne."
           }
         },
         "de" : {

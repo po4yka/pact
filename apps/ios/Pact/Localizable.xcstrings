@@ -16,6 +16,12 @@
             "value" : "Porovnejte každou dvojici. Žádná zařízení nejsou spárována."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammenlign hvert par. Ingen enheder er parret."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -145,6 +151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Značky vám jen pomáhají sledovat, kde jste."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markeringerne hjælper kun med at holde styr på, hvor du er."
           }
         },
         "de" : {
@@ -278,6 +290,12 @@
             "value" : "Otevřít kontakty"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn kontakter"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -407,6 +425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otevřít žádosti"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn anmodninger"
           }
         },
         "de" : {
@@ -540,6 +564,12 @@
             "value" : "Zkusit znovu"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igen"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -669,6 +699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toto zařízení nepodporuje skenování kódů."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne enhed understøtter ikke scanning af koder."
           }
         },
         "de" : {
@@ -802,6 +838,12 @@
             "value" : "Skener kódů není k dispozici"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodescanneren er ikke tilgængelig"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -931,6 +973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nastavte zámek obrazovky a potom sdílenou položku otevřete znovu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indstil en skærmlås, og åbn derefter det delte emne igen."
           }
         },
         "de" : {
@@ -1064,6 +1112,12 @@
             "value" : "Pact nemohl tuto položku otevřít. Pokud probíhá nahrávání obrazovky, ukončete ho a potom položku otevřete znovu."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke åbne dette emne. Stop en eventuel skærmoptagelse, og åbn emnet igen."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1193,6 +1247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otevřít znovu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn igen"
           }
         },
         "de" : {
@@ -1326,6 +1386,12 @@
             "value" : "Zavřít"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luk"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1455,6 +1521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toto nastavení platí do restartu aplikace Pact."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne indstilling gælder, indtil du genstarter Pact."
           }
         },
         "de" : {
@@ -1588,6 +1660,12 @@
             "value" : "Nastavení"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indstillinger"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1717,6 +1795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukončit procvičování"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afslut øvelsen"
           }
         },
         "de" : {
@@ -1850,6 +1934,12 @@
             "value" : "Porovnat ukázkové kódy"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammenlign eksempelkoder"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1979,6 +2069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Přečíst ukázkovou odpověď"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læs et eksempelsvar"
           }
         },
         "de" : {
@@ -2112,6 +2208,12 @@
             "value" : "Haptická odezva"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptisk feedback"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2241,6 +2343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Systémová nastavení aplikace Pact"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemindstillinger for Pact"
           }
         },
         "de" : {
@@ -2374,6 +2482,12 @@
             "value" : "O aplikaci Pact"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2503,6 +2617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zkušební režim. Chcete-li se spárovat nebo pokračovat ve zkušební výměně, otevřete Kontakty."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøvetilstand. Åbn Kontakter for at parre eller genoptage en testudveksling."
           }
         },
         "de" : {
@@ -2636,6 +2756,12 @@
             "value" : "Místní režim. Vyzkoušejte ukázkovou odpověď. Koncepty si můžete prohlédnout, ale nelze je odeslat."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokal tilstand. Prøv et eksempelsvar. Du kan se udkast, men du kan ikke sende dem."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2765,6 +2891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hotovo"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Færdig"
           }
         },
         "de" : {
@@ -2898,6 +3030,12 @@
             "value" : "Připravit žádost"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forbered anmodning"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3027,6 +3165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chcete-li vybrat kontakt, otevřete Žádosti v aplikaci Pact."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn Anmodninger i Pact for at vælge en kontakt."
           }
         },
         "de" : {
@@ -3160,6 +3304,12 @@
             "value" : "Pozdní odpověď nemůže tuto žádost potvrdit. V případě potřeby spusťte nové ověření."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et forsinket svar kan ikke bekræfte denne anmodning. Start et nyt tjek, hvis det er nødvendigt."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3289,6 +3439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Podpis neodpovídá očekávanému klíči."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En signatur passer ikke til den forventede nøgle."
           }
         },
         "de" : {
@@ -3422,6 +3578,12 @@
             "value" : "O aplikaci"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3551,6 +3713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Všechny řádky se shodují"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle rækker er ens"
           }
         },
         "de" : {
@@ -3684,6 +3852,12 @@
             "value" : "Všechny řádky se shodují. Při skutečném ověření musíte také potvrdit, kdo je s vámi."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle rækker er ens. Ved et rigtigt tjek skal du også bekræfte, hvem der er hos dig."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3813,6 +3987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projděte si vysvětlení"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tjek forklaringen"
           }
         },
         "de" : {
@@ -3946,6 +4126,12 @@
             "value" : "Než to zkusíte znovu, zkontrolujte uložený stav. Přerušení nedokazuje, že odeslání selhalo."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tjek den gemte tilstand, før du prøver igen. En afbrydelse beviser ikke, at afsendelsen mislykkedes."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4075,6 +4261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Porovnejte každou dvojici. Značky vám jen pomáhají sledovat, kde jste."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammenlign hvert par. Markeringerne hjælper kun med at holde styr på, hvor du er."
           }
         },
         "de" : {
@@ -4208,6 +4400,12 @@
             "value" : "Porovnat dva kódy"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammenlign to koder"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4337,6 +4535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kontakty"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakter"
           }
         },
         "de" : {
@@ -4470,6 +4674,12 @@
             "value" : "Správně"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rigtigt"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4599,6 +4809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Správná odpověď: %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rigtigt svar: %@"
           }
         },
         "de" : {
@@ -4732,6 +4948,12 @@
             "value" : "Lhůta uplynula"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fristen er udløbet"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4861,6 +5083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Příklad %1$lld z %2$lld"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempel %lld af %lld"
           }
         },
         "de" : {
@@ -4994,6 +5222,12 @@
             "value" : "Zamknout trezor"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås boksen"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5123,6 +5357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zamkne trezor aplikace Pact."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Låser Pacts boks."
           }
         },
         "de" : {
@@ -5256,6 +5496,12 @@
             "value" : "Nové kódy"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye koder"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5385,6 +5631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Další příklad"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Næste eksempel"
           }
         },
         "de" : {
@@ -5518,6 +5770,12 @@
             "value" : "Otevřít Pact"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5647,6 +5905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otevře Pact."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbner Pact."
           }
         },
         "de" : {
@@ -5780,6 +6044,12 @@
             "value" : "Výsledek není znám"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udfaldet er ukendt"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5909,6 +6179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Procvičování"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Øvelse"
           }
         },
         "de" : {
@@ -6042,6 +6318,12 @@
             "value" : "Jen procvičování. Toto cvičení žádné žádosti neposílá."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun øvelse. Denne øvelse sender ingen anmodninger."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6171,6 +6453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Přečíst odpověď"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læs et svar"
           }
         },
         "de" : {
@@ -6304,6 +6592,12 @@
             "value" : "Odpověď nelze ověřit"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svaret kunne ikke verificeres"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6433,6 +6727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Žádost schválena"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmodningen er godkendt"
           }
         },
         "de" : {
@@ -6566,6 +6866,12 @@
             "value" : "Žádost odmítnuta"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmodningen er afvist"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6695,6 +7001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Žádosti"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmodninger"
           }
         },
         "de" : {
@@ -6828,6 +7140,12 @@
             "value" : "Řádek %lld"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Række %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6957,6 +7275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Začít znovu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start forfra"
           }
         },
         "de" : {
@@ -7090,6 +7414,12 @@
             "value" : "Aplikace se zavřela dřív, než mohla ověřit výsledek odeslání odpovědi."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appen lukkede, før den kunne verificere resultatet af at sende et svar."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7219,6 +7549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kódy se liší v řádku %lld. Ukončete porovnávání."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koderne er forskellige i række %lld. Stop sammenligningen."
           }
         },
         "de" : {
@@ -7352,6 +7688,12 @@
             "value" : "Lhůta uplynula dřív, než odpověď dorazila."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fristen udløb, før svaret kom."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7481,6 +7823,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zařízení tuto žádost schválilo. Nedokazuje to, že proběhla platba."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheden godkendte denne anmodning. Det beviser ikke, at der er sket en betaling."
           }
         },
         "de" : {
@@ -7614,6 +7962,12 @@
             "value" : "Zařízení podepsalo odmítnutí. Oba podpisy jsou platné."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheden har signeret en afvisning. Begge signaturer er gyldige."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7743,6 +8097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zařízení podepsalo schválení. Kontrola obou podpisů i lhůty proběhla úspěšně."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheden har signeret en godkendelse. Begge signaturer og fristen er kontrolleret og i orden."
           }
         },
         "de" : {
@@ -7876,6 +8236,12 @@
             "value" : "Podpisy ukazují, které klíče zařízení odpověď podepsaly. Zařízení žádost odmítlo."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaturerne viser, hvilke enhedsnøgler der har signeret svaret. Enheden afviste anmodningen."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8005,6 +8371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trezor je zamčený."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boksen er låst."
           }
         },
         "de" : {
@@ -8138,6 +8510,12 @@
             "value" : "Odemkněte chráněná data aplikace Pact na tomto zařízení."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås op for beskyttede Pact-data på denne enhed."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8267,6 +8645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trezor"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boks"
           }
         },
         "de" : {
@@ -8400,6 +8784,12 @@
             "value" : "Co z toho lze vyvodit?"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvad kan du konkludere?"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8529,6 +8919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Při osobním setkání ukazuje každý telefon jeden sloupec. Porovnejte řádky se stejným číslem. Pokud se liší byť jen jeden znak, přestaňte."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når I mødes, viser hver telefon én kolonne. Sammenlign rækker med samme nummer. Stop, hvis et eneste tegn er forskelligt."
           }
         },
         "de" : {
@@ -8662,6 +9058,12 @@
             "value" : "Na tuto odpověď se nelze spolehnout. Zkontrolujte klíče společně při osobním setkání."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan ikke stole på dette svar. Tjek nøglerne sammen personligt."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8791,6 +9193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vaše odpověď: %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit svar: %@"
           }
         },
         "de" : {
@@ -8924,6 +9332,12 @@
             "value" : "Nová žádost v aplikaci Pact"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny anmodning i Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9053,6 +9467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostika"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostik"
           }
         },
         "de" : {
@@ -9186,6 +9606,12 @@
             "value" : "Označené řádky: %1$lld z %2$lld"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markerede rækker: %lld af %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9315,6 +9741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kódy se liší"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koderne er forskellige"
           }
         },
         "de" : {
@@ -9448,6 +9880,12 @@
             "value" : "Který řádek se liší?"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvilken række afviger?"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9577,6 +10015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Příklady"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempler"
           }
         },
         "de" : {
@@ -9710,6 +10154,12 @@
             "value" : "Kódy"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koder"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9839,6 +10289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukázková odpověď"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempelsvar"
           }
         },
         "de" : {
@@ -9972,6 +10428,12 @@
             "value" : "Jen procvičování. Žádná zařízení nejsou spárována."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun øvelse. Ingen enheder er parret."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10101,6 +10563,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukázkové kódy"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempelkoder"
           }
         },
         "de" : {

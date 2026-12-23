@@ -17,6 +17,12 @@
             "value" : "Navržena změna"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ændring foreslået"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -146,6 +152,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Načtené části kódu: %1$lld z %2$lld"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læste kodedele: %lld af %lld"
           }
         },
         "de" : {
@@ -280,6 +292,12 @@
             "value" : "Údaje o klíčích mohou být zastaralé"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøgledata kan være forældede"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -410,6 +428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nové klíče čekají na ověření"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye nøgler afventer verificering"
           }
         },
         "de" : {
@@ -544,6 +568,12 @@
             "value" : "Neověřeno"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke verificeret"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -673,6 +703,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Během nahrávání, zrcadlení nebo sdílení obrazovky Pact svůj obsah skrývá."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skjuler sit indhold, mens skærmen optages, spejles eller deles."
           }
         },
         "de" : {
@@ -807,6 +843,12 @@
             "value" : "Na tomto zařízení pozastaveno"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sat på pause på denne enhed"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -936,6 +978,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Čtení kódu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læser koden"
           }
         },
         "de" : {
@@ -1070,6 +1118,12 @@
             "value" : "Odvoláno"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbagekaldt"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1200,6 +1254,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ověřeno osobně"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificeret personligt"
           }
         },
         "de" : {
