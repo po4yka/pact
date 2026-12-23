@@ -1,0 +1,85 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# 49. Decisions for the protocol freeze
+
+- Status: Accepted. On 22 December 2026 the project owner accepted the recommendation in each of the 14 rows below, and then the recommendation for each of the four [additional decisions](#additional-decisions) that the review found necessary. The protocol is not frozen, and this record changes no profile state.
+- Date: 2026-12-22
+
+## Context
+
+[Stage A](../ARCHITECTURE.md#181-stage-a-freeze-the-protocol) has six results. This table shows what exists.
+
+| Result | State | What is missing |
+| --- | --- | --- |
+| Message schemas with a field registry | Candidates for the [request](../../protocol/schemas/approval-request.md), [response](../../protocol/schemas/approval-response.md), [signed object](../../protocol/schemas/signed-object.md), [key bundle](../../protocol/schemas/key-bundle.md), [pairing](../../protocol/schemas/pairing.md), [admission](../../protocol/schemas/admission.md), [trust](../../protocol/schemas/trust.md) and [capsule](../CAPSULE-FORMAT.md) | An implementation in the release crates |
+| `ToBeSigned`, bundle hashes and key confirmation | Specified in those registries, with exact bytes | The Tamarin model of pairing, admission and key confirmation |
+| Frozen versions of the profiles | [Candidate definitions](../../protocol/profiles/README.md) | The device spike |
+| Positive and negative vectors | [Four files](../../protocol/vectors/README.md) with bytes that Go builds and Rust reproduces or decodes. Only Rust has a request decoder, so only Rust checks the rejected requests | The cases that need phones or an implementation of the new registries |
+| Model of trust and transitions | Rules in [ARCHITECTURE.md §11](../ARCHITECTURE.md#11-devices-revocation-and-recovery) and one encoding | An implementation in the release crates |
+| Threat analysis | [Analysis of the candidate](../../protocol/threat-model/README.md) | The results of the Tamarin model and of the phones |
+
+## Problems that the freeze must not keep
+
+The comparison of the specification with the code found these conflicts.
+
+1. Three different contents use the label `Pact/TrustEvent/1`, and two different layouts use `Pact/TrustState/1`. The trial and the specification also put different content under `Pact/DeviceKeyBundle/1` ([details](../../protocol/schemas/trust.md#difference-from-the-current-code)).
+2. The trial makes `Pact-Sign-1` signatures under the production label `Pact/SignedObject/1`. Stage B does the same, and there the approval value 1 has a narrower meaning. The threat model names a mix of the test domain and the production domain as an attack ([§17.2](../ARCHITECTURE.md#172-protocol-attacks)).
+3. The [remote pairing](0046-remote-contacts.md) of the trial signs a separate statement with the approval keys and the management keys. The trial introduction, the trust circle and the witness of an invitation also use the management keys outside the signed object. A new label does not remove these uses. [CRYPTOGRAPHY.md §7.1](../CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object) permits these keys to sign only `ToBeSigned`.
+4. The trial pairing has no proof of possession of the signing keys and no signed key confirmation. Its second code depends on decrypted values, but only the comparison by the users checks it. The specification requires both.
+5. The pairing structure of the specification did not contain the member reference that each request addresses.
+6. No document defined the content of `request_policy_hash` or `permitted_responder_set_hash`.
+7. The owner had evaluated only `ml-dsa` 0.1.2, but the workspace uses 0.1.3 since 16 December 2026. Decision 4 approves 0.1.3.
+
+The decisions and the new registries give an answer to each problem. For problem 6, [additional decision 1](#additional-decisions) limits the responder set to one device. The application code did not change yet.
+
+## Decisions
+
+The owner accepted the recommendation of each row on 22 December 2026. The last column keeps the cost and the alternative that was not selected.
+
+| # | Question | Recommendation | Reason | Cost or alternative |
+| ---: | --- | --- | --- | --- |
+| 1 | How do trial and production signatures stay apart? | Move the trial to `Pact/Trial/…` labels before the freeze. A production installation always makes new keys | A frozen label then has exactly one content. A trial signature cannot verify in production | Existing trial contacts must pair again, and existing paper copies stop working. The alternative is version 2 of each production label |
+| 2 | Which ML-DSA context? | The empty context | The code already uses it. CryptoKit and RustCrypto accept a context, but no Android document that we found states that Keystore accepts one. `Pact/SignedObject/1` already separates the domains | This replaces the conditional rule of [CRYPTOGRAPHY.md §3.4](../CRYPTOGRAPHY.md#34-ml-dsa-role-and-use). If you prefer the context `Pact-Sign-1`, a phone must first show that Keystore signs with it |
+| 3 | Which capsule backend? | RustCrypto `hpke` 0.15.3 | It is the pin of the trial and Stage B, and it adds no new crate family. The draft-05 key derivation agrees with Go and with CryptoKit | It had no independent audit. The evaluation of [§14.1](../CRYPTOGRAPHY.md#141-selection-criteria) on phones stays a condition |
+| 4 | Is `ml-dsa` 0.1.3 approved? | Yes | The Wycheproof vectors pass with 0.1.3, its signatures agree byte for byte with Go, and `cargo deny` reports no advisory on 22 December 2026 | It had no independent audit. The alternative is to return to 0.1.2 |
+| 5 | Which pairing? | The [registry](../../protocol/schemas/pairing.md): two QR commitments, two confirmations with a secret challenge, and separate possession proofs | It is the design of §6. It proves each key, and the users do not compare two 64-byte codes | Up to six prompts for each person. A variant puts the received challenge into the possession message and removes the acknowledgment: four prompts. Use the variant only if the model proves the same properties |
+| 6 | Which trust encoding? | The two-element event of the capsule format, one state layout, and a separate label `Pact/SelfRevocation/1` for the body `[device_bundle_hash]` | Stage B and the device link already use the event form. A separate label makes a self-revocation impossible to confuse with an event that names a state | The trial device changes and the self-revocation in `crates/pact-trust` change with decision 1 |
+| 7 | Which bundle fields? | Remove `key_usage_constraints`. Keep the other fields | No value was ever defined, and `purpose` already limits each key | A later constraint needs bundle format version 2 |
+| 8 | Which messages does version 1 freeze? | Types 1, 2, 4, 12, 13 and 14. Reserve 3 and 5 to 11: a decoder rejects them | These types cover pairing, approval and revocation. The others exist only with Stage B or trial content | Version 1 then has no receive key change and no introduction by a linked device: a user makes a new device identity and pairs again with each contact. The alternative is to specify type 3 before the freeze |
+| 9 | How does a contact get missing trust events? | By manual transfer in version 1. Accept the reaction table of [§11.4](../ARCHITECTURE.md#114-limit-of-offline-revocation) | A request message needs its own schema and tells a contact which events are missing | The user must send the event files |
+| 10 | Which wire codec? | The current `pact-codec` with the second encoding check | It implements the subset, it has fuzz targets, and it agrees with the Go encoder on each vector | [§19](../ARCHITECTURE.md#19-decisions-to-finalize-before-production) calls for an own strict codec. Write one only if a reviewer asks for it |
+| 11 | Which text rule for names? | Sign and show the exact bytes. Do not apply a Unicode normalization form | The decoder already rejects control, invisible and unassigned characters. A normalization form needs a new crate | Two names that look the same can have different bytes. The fingerprint, and not the name, identifies the device |
+| 12 | Which capsule forms? | `.pact`, `pact1:` with base64url, and Multipart UR, as in [ADR-038](0038-candidate-decisions-and-trial-path.md#candidate-decisions). At most 64 KiB in each form | All forms decode to the same bytes, and the trial uses them | A capsule with large evidence does not fit. Version 1 has no such capsule |
+| 13 | How many devices must endorse a trust change? | Exactly one device with management permission in version 1 | The first state has one device, and version 1 has no event that changes the policy | One stolen management device can admit or revoke devices alone. The alternative is an event for a policy change, with its rules for a decrease of the threshold, before the freeze |
+| 14 | What does `permitted_responder_set_hash` contain? | A labelled hash of the [ordered set of bundle hashes](../../protocol/schemas/trust.md#responder-set) | The name and the length say a hash of a set. The form also permits two devices | The request binding must change. The alternative is to name the field `responder_bundle_hash` and to permit one device for each request |
+
+The storage schema, the record of the first approval and the background exception of the trial session are not part of the wire protocol. They stay with [P5.3](../ROADMAP.md#p5--proposed-release-work) and do not block the freeze.
+
+## Additional decisions
+
+The review of the accepted decisions found four more questions. The owner accepted the recommendation of each row on 22 December 2026. The last column keeps the cost and the alternative that was not selected.
+
+| # | Question | Recommendation | Reason | Cost or alternative |
+| ---: | --- | --- | --- | --- |
+| 1 | How many devices can answer one request in version 1? | Exactly one. The set has one entry: the bundle hash of the device that gets the capsule. An added device gets its own `relationship_id` | The request has only the hash of the set, so a responder cannot compute a set of two devices without the view of the requester. A message also has only one `relationship_id`, and pairing refuses a second use of it | This narrows decision 14, which permitted two devices. The user selects one phone of the contact for each request. The alternative needs a rule that gives both sides the same list, and one relationship for all devices of a person |
+| 2 | Does a person keep the `member` value after the loss of the last device? | No. The new identity makes a new value. At each pairing, the application asks if this person replaces an existing contact. A person who still has a device keeps the value | The value is lost with the last device | If the user does not select the replacement, the lost phone stays trusted next to the new contact. If the user selects the wrong contact, the new person takes that place. The alternative is to keep the value in the archive |
+| 3 | Does version 1 need trust events with relationship scope? | No. Reserve scope 1, and a decoder rejects it. Permit a new pairing of the same verified device that changes only the relationship and its policy | No registry defines the first state of a relationship, its device list or the step that agrees on it | A change of the permitted intent types needs a new meeting. Without the new pairing rule, it needs new device identities of both people. The alternative is to define the relationship state before the freeze |
+| 4 | Can a person have a second device in version 1? | Yes. Define the evidence of a device admission before the freeze | The accepted trust events exist for more than one device | More work before the freeze, and one stolen management device can admit another (decision 13). The alternative is to reserve event type 2. Then each person has one device, and the event types 1 and 3 have almost no use |
+
+## Work that a decision does not replace
+
+| Condition | Who | Dependency |
+| --- | --- | --- |
+| Run [B1 to B4](../DEVICE-TEST-PLAN.md#stage-b) on an iPhone and an Android phone. Also do B5, which has no test application step yet: the context behavior of Keystore, the boot identifier, and two signatures of one message | Owner, with both phones. Engineering adds the step for B5 first | B5 needs the new test step. §18 requires the spike before the freeze |
+| Tamarin model of the [pairing registry](../../protocol/schemas/pairing.md) and the [admission registry](../../protocol/schemas/admission.md): agreement on the transcript, secrecy of the challenge, possession of each key, no reflection and no unknown key share | Engineering | The installed prover |
+| Implement the new registries in the release crates, with decoders and negative vectors | Engineering | The label change of decision 1 comes first |
+| Select a reviewer for the [analysis of the frozen profile](../ARCHITECTURE.md#177-external-review) | Owner | None. The review itself starts after the freeze |
+
+## How to freeze
+
+1. Done on 22 December 2026: the owner answered the 14 decisions and the four additional decisions, and this file and [§19](../ARCHITECTURE.md#19-decisions-to-finalize-before-production) record the answers.
+2. Complete the conditions above. Change the registries when a phone or the model gives a different result.
+3. In one change, remove the word "candidate" from the registries and the profiles, and record the SHA-256 hash of each vector file here. Then the owner tags that commit.
+4. Send the tagged commit to the reviewer. The [profile registry](../../crates/pact-types/src/profile.rs) stays closed until the [release conditions](../RELEASE-READINESS.md) are met.
+
+After step 3, a change of a frozen byte is a new profile ([invariant 4](../INVARIANTS.md#invariants)).

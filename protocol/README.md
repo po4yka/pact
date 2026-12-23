@@ -2,14 +2,14 @@
 
 # Protocol
 
-The protocol is a candidate. [Stage A](../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol) remains open. Use test data only. See the [implementation status](../docs/IMPLEMENTATION-STATUS.md) for the differences between the main applications and the separate Stage B tests.
+The protocol is a candidate. [Stage A](../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol) remains open. [ADR-049](../docs/adr/0049-protocol-freeze.md) records the accepted decisions, the open conditions and the steps. Use test data only. See the [implementation status](../docs/IMPLEMENTATION-STATUS.md) for the differences between the main applications and the separate Stage B tests.
 
 | Directory | Current contents and scope |
 | --- | --- |
-| [Schemas](schemas/README.md) | Candidate field registries for approval requests, approval responses and signed objects |
-| [Profiles](profiles/README.md) | Profile names and the link to the candidate capsule format. No frozen definitions |
-| [Vectors](vectors/README.md) | Scope of the planned common test suite. Current tests keep their examples outside this directory |
-| [Threat model](threat-model/README.md) | Link to the product threat model. The analysis of the frozen protocol is pending |
+| [Schemas](schemas/README.md) | Candidate field registries for approvals, signed objects, key bundles, pairing, device admission and trust |
+| [Profiles](profiles/README.md) | Candidate definitions of `Pact-Sign-1` and `Pact-Seal-2`. None is frozen |
+| [Vectors](vectors/README.md) | Candidate bytes that Go and Rust produce or check independently, and the missing cases |
+| [Threat model](threat-model/README.md) | Threats, mechanisms, evidence and gaps of the candidate |
 
 The [Rust registry](../crates/pact-types/src/profile.rs) lists all three profiles. The [release policy](../docs/adr/0040-release-payment-preview.md) blocks production exchange even when the core implements a profile for local use.
 

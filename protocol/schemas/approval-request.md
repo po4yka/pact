@@ -25,7 +25,7 @@ This schema is the payload of the signed request. It is the plaintext after caps
 | 4 | `initiator_device_id` | 32 bytes | `DeviceId` |
 | 5 | `initiator_device_epoch` | unsigned integer | `DeviceEpoch` |
 | 6 | `intended_responder` | 32 bytes | `MemberReference` of the addressee |
-| 7 | `permitted_responder_set_hash` | 64 bytes | SHA-512 hash |
+| 7 | `permitted_responder_set_hash` | 64 bytes | SHA-512 hash. The [content](trust.md#responder-set) is the hash of the responder set |
 | 8 | `relationship_id` | 32 bytes | `RelationshipId` |
 | 9 | `intent_type` | unsigned integer | A value of the intent type table |
 | 10 | `intent_schema_version` | unsigned integer | Exactly 1 |

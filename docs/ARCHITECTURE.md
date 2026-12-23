@@ -364,7 +364,7 @@ This lets Pact revoke one phone and tell the mother's approval from the brother'
 
 ### 5.4. Public key bundle
 
-A device publishes its public keys as an immutable **key bundle**. The bundle contains two composite signing bundles (device management and approval), one encryption key, an optional trusted confirmation key, key usage constraints, the supported protocol profiles, and the authorization policy version. The structure and the hash definitions are in [CRYPTOGRAPHY.md §6](CRYPTOGRAPHY.md#6-key-bundle).
+A device publishes its public keys as an immutable **key bundle**. The bundle contains two composite signing bundles (device management and approval), one encryption key, an optional trusted confirmation key, the supported protocol profiles, and the authorization policy version. The structure and the hash definitions are in [CRYPTOGRAPHY.md §6](CRYPTOGRAPHY.md#6-key-bundle).
 
 Rules that the trust model depends on:
 
@@ -405,7 +405,7 @@ The QR code with the commitment does not need to be secret. Its value is the ver
 
 ### 6.2. Transcript binding
 
-Proposed data of the pairing confirmation:
+The [pairing registry](../protocol/schemas/pairing.md) has the exact form, which also contains the member references and the device names. Data of the pairing confirmation:
 
 ```text
 PairingConfirmation {
@@ -910,7 +910,7 @@ Secret fields SHOULD NOT go into file names, SQL parameters of diagnostic loggin
 
 The new device creates its own keys. The old device does not copy its hardware private keys to it.
 
-Proposed process:
+The [admission registry](../protocol/schemas/admission.md) has the exact messages. Process:
 
 1. The new device generates a bundle and gives the proof of possession for each key purpose ([CRYPTOGRAPHY.md §4.5](CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose)).
 2. The user verifies the link between the old device and the new device.
@@ -918,7 +918,7 @@ Proposed process:
 4. The event gets a new trust state version and the hash of the previous state.
 5. Contacts verify the event against the policy that they already accepted.
 6. Each contact enforces the restrictions and any separate confirmation required by the relationship policy. Admission alone creates no route to the new device.
-7. For a selected contact, an authorized existing device sends an addressed [RouteIntroduction](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) on its confirmed route. The new device and the contact use their own provisional routes for direct key confirmation (§6.2). Each stores the result before it enables ordinary traffic.
+7. In version 1, the new device and each contact pair in person with the action "[Add a device](../protocol/schemas/pairing.md#offer)". Not in version 1 ([decision 8](adr/0049-protocol-freeze.md#decisions)): for a selected contact, an authorized existing device sends an addressed [RouteIntroduction](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) on its confirmed route. The new device and the contact use their own provisional routes for direct key confirmation (§6.2). Each stores the result before it enables ordinary traffic.
 
 The main trial supports a [signed device link](adr/0041-verified-device-links.md) and a [separate introduction with consent](adr/0045-device-continuity.md#introduce-one-linked-phone). The [primary can issue restrictions or a revocation](adr/0047-trust-and-offline-recovery.md) for a linked phone. A signed device proposal only records consent. It cannot change the trusted set.
 
@@ -971,7 +971,7 @@ The [Stage B quorum trial](../tools/compatibility/approval-exchange/QUORUM.md) i
 
 **Candidate for Stage A.** These rules apply to the signature and capsule profiles of a relationship. Rust permits an operation only when both the local application policy and the committed relationship policy permit each profile for its purpose. Installing support for a successor does not give it authority over an existing contact.
 
-**Planned change.** While the current management signatures are still trusted, the devices use the governing event in §11.2. The endorsements required by the preceding policy MUST bind the relationship, preceding state hash, next version, old and new profiles by purpose, and the affected bundle hashes. Each device verifies the required proofs of possession for replacement keys under [§6.2](#62-transcript-binding). After it verifies the proposal, each device can issue its own confirmation without waiting for the peer's confirmation. It stores its confirmation before release. It commits the successor only after it verifies the peer's confirmation of the same change. Proofs under a proposed profile are valid only for this transition until commit. They cannot authorize an intent.
+**Planned change.** Not in version 1, which has no event for a relationship ([additional decision 3](adr/0049-protocol-freeze.md#additional-decisions)). While the current management signatures are still trusted, the devices use the governing event in §11.2. The endorsements required by the preceding policy MUST bind the relationship, preceding state hash, next version, old and new profiles by purpose, and the affected bundle hashes. Each device verifies the required proofs of possession for replacement keys under [§6.2](#62-transcript-binding). After it verifies the proposal, each device can issue its own confirmation without waiting for the peer's confirmation. It stores its confirmation before release. It commits the successor only after it verifies the peer's confirmation of the same change. Proofs under a proposed profile are valid only for this transition until commit. They cannot authorize an intent.
 
 A lost confirmation leaves the device that lacks it waiting. An exact duplicate resumes the same transition. After restart, a device can resend its stored confirmation under the agreed successor profiles for this transition while local policy still permits them. Ordinary operations use only the locally committed profiles while local policy still permits them. Once the change commits, an unfinished request bound to a retired profile cannot complete. A user who still wants the action starts a new request with a fresh challenge and a new review. A peer that supports only the retired profile must update before the affected operation can continue.
 
@@ -1009,24 +1009,24 @@ No server distributes revocations. These mechanisms move a revocation to the con
 
 - **One event for all contacts.** A device revocation is an identity-scope trust event. Its endorsements are not addressed to one contact, so the same signed event is valid for each contact ([CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)). The user sends it through each carrier that works, inside a capsule or as an open signed object ([§8.3](#83-capsule-representations)).
 - **Forwarding by contacts.** Before forwarding an accepted identity-scope event, the sending device MUST use its local trust state to check that the affected identity, the forwarder and the selected contact share a circle. If membership is unknown or the check fails, the device MUST refuse the transfer. It forwards the exact signed envelope bytes. It can seal those bytes in a new capsule for the selected device. This outbound privacy rule limits disclosure of the relationship. On receipt, the verifier checks the signed scope, preceding state and original endorsements. The carrier and the incoming route give no evidence of the forwarder’s identity or circle membership. The forwarder contributes no approval.
-- **Local exchange.** Devices of contacts that are near each other exchange the trust events that one of them does not have ([§8.4](#84-local-channel)). This exchange has the role limits of the Bluetooth LE link: between iOS and Android, it needs the two applications in the foreground.
+- **Local exchange.** Not in version 1, where the user transfers the files ([decision 9](adr/0049-protocol-freeze.md#decisions)). Devices of contacts that are near each other exchange the trust events that one of them does not have ([§8.4](#84-local-channel)). This exchange has the role limits of the Bluetooth LE link: between iOS and Android, it needs the two applications in the foreground.
 - **Trust head.** Each signed message carries the trust head of its sender: the version and the hash of the sender's trust state in the identity scope ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)).
 
 The trust head works through honest devices. After a revocation, each message from a different device of the same person shows the contact that a newer state exists. A revoked or stolen device continues to send its old head. Thus the head alone does not reveal the revocation of the device that sends it.
 
 The [trust circle](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can forward a signed self-revocation. The [linked device history](adr/0047-trust-and-offline-recovery.md) adds signed restrictions and revocation. The two linked phones use the updated head after a change. A third party needs the signed files from the owner. The trial has no recipient check for forwarding a linked device policy. It withholds the original bytes from the history of third parties. The trial does not automatically synchronize missing events.
 
-Candidate reaction of the recipient:
+Reaction of the recipient ([decision 9](adr/0049-protocol-freeze.md#decisions)):
 
 | Head in the message | Reaction |
 | --- | --- |
 | The version and the hash that the recipient knows | No change |
-| A newer version | The relationship changes to `Stale`. The recipient asks for the missing events. A policy that needs a fresh trust state refuses until the events arrive |
+| A newer version | The relationship changes to `Stale`. The user asks the contact for the missing events, and the contact sends the event files. A policy that needs a fresh trust state refuses until the events arrive |
 | An older version | The recipient evaluates the message against the newer state that it knows. If that state revokes the sending device, the message is rejected |
 | The same version with a different hash | A conflict, as in [§11.2](#112-governing-events). Sensitive actions are suspended |
 | Older than a head that the same device sent earlier | A possible rollback of that device. The relationship changes to `Stale`, and the user sees the reason |
 
-A device that can still sign can claim a newer version and put its contacts into `Stale`. Only a device of that person can do this, and `Stale` stops only the policies that need a fresh trust state. The message that asks for missing events is a message type of its own; its schema stays open ([§19](#19-decisions-to-finalize-before-production)).
+A device that can still sign can claim a newer version and put its contacts into `Stale`. Only a device of that person can do this, and `Stale` stops only the policies that need a fresh trust state. Version 1 has no message that asks for missing events: a contact transfers them manually.
 
 For critical operations, the policy can require a recent state check or a second approver. In that case, a missing network means "confirmation that the state is current is missing", not "the signature is incorrect".
 
@@ -1133,6 +1133,7 @@ Rules:
 - A contact accepts it only if the trust policy that was accepted in advance lists this path.
 - A party that gets the event can revoke the device without the consent of the owner. This is a denial of service, not an impersonation.
 - A new bundle needs a new self-revocation event.
+- Acceptance sets a permanent local mark on the bundle. It does not change the version or the hash of the trust state ([trust registry](../protocol/schemas/trust.md#self-revocation)).
 
 An ordinary trust event names the hash of the previous state ([§11.2](#112-governing-events)), and an event that is signed in advance cannot know a later state. An OpenPGP key revocation signature is calculated on the key that it revokes, not on a chain state. The self-revocation event follows this model: it covers only `device_bundle_hash` and stays valid for each later trust state. A holder of the event can revoke the device, but cannot impersonate its owner. [RFC 9580][s-rfc9580]. The field layout, the paper representation, and the storage of the event are fixed before the protocol freeze ([§19](#19-decisions-to-finalize-before-production)).
 
@@ -1986,19 +1987,21 @@ The quorum of family actions, guardian recovery, sessions with FS/PCS, remote SA
 
 ## 19. Decisions to finalize before production
 
+[ADR-049](adr/0049-protocol-freeze.md#decisions) records the 14 decisions and the four [additional decisions](adr/0049-protocol-freeze.md#additional-decisions) for the protocol freeze that the owner accepted on 22 December 2026.
+
 The initial decisions date from 1 December 2026. Later decisions and trial implementations have separate references. Each row lists the work that stays open for production.
 
 | Question | Decision | What stays open |
 | --- | --- | --- |
 | Stage order | A non-production Stage B spike on two devices runs first and settles the decisions that need real APIs; then Stage A freezes the protocol; the spike exchanges no production approvals ([§18](#18-implementation-sequence)) | The results of the spike |
 | HPKE/X-Wing wire profile | `draft-ietf-hpke-pq` revision 05 governs `DeriveKeyPair` and the test vectors of KEM `0x647a` ([CRYPTOGRAPHY.md §3.1](CRYPTOGRAPHY.md#31-status-and-versioning)) | Identifiers and encodings in the frozen profile; an interop test against CryptoKit, which cites X-Wing revision 06, is a release condition |
-| Portable backend | A comparison spike of RustCrypto, libcrux, and aws-lc-rs against the criteria of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria), on the iOS and Android targets with the official vectors, comes first; no library enters release code before it ([CRYPTOGRAPHY.md §14.2](CRYPTOGRAPHY.md#142-candidates)) | For Pact-Vault-1 the owner selected the RustCrypto pins in [CRYPTOGRAPHY §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies). On 4 December 2026, after [the signature spike](research/2026-12-04-signature-backend-spike.md), the owner selected RustCrypto `ml-dsa` and `p256` for the verification of `Pact-Sign-1` ([CRYPTOGRAPHY §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies)). Selection for capsules remains open. Candidate, owner review pending: RustCrypto `hpke` 0.15.3 for the capsules ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md)). |
+| Portable backend | A comparison spike of RustCrypto, libcrux, and aws-lc-rs against the criteria of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria), on the iOS and Android targets with the official vectors, comes first; no library enters release code before it ([CRYPTOGRAPHY.md §14.2](CRYPTOGRAPHY.md#142-candidates)) | For Pact-Vault-1 the owner selected the RustCrypto pins in [CRYPTOGRAPHY §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies). On 4 December 2026, after [the signature spike](research/2026-12-04-signature-backend-spike.md), the owner selected RustCrypto `ml-dsa` and `p256` for the verification of `Pact-Sign-1` ([CRYPTOGRAPHY §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies)). For capsules, the owner selected RustCrypto `hpke` 0.15.3 on 22 December 2026 ([decision 3](adr/0049-protocol-freeze.md#decisions)). Its evaluation on phones stays a condition. |
 | Hardware X-Wing | The X-Wing decryption key is a portable software key; Keychain or Keystore protects its seed at rest; the key is in process memory during use; the UI does not claim a hardware key ([CRYPTOGRAPHY.md §4.3](CRYPTOGRAPHY.md#43-hardware-and-software-parts)) | The lifecycle of the seed and of the key in memory |
-| Pure ML-DSA | The fixed non-empty context `Pact-Sign-1` if CryptoKit, Android Keystore, and the Rust backend all accept a context; otherwise the empty context ([CRYPTOGRAPHY.md §3.4](CRYPTOGRAPHY.md#34-ml-dsa-role-and-use)) | The device spike decides the context; the message bytes and the behavior of each API need vectors |
+| Pure ML-DSA | The empty context ([decision 2](adr/0049-protocol-freeze.md#decisions), [CRYPTOGRAPHY.md §3.4](CRYPTOGRAPHY.md#34-ml-dsa-role-and-use)) | The message bytes and the behavior of each API need vectors |
 | Hybrid signature | ECDSA P-256 **and** ML-DSA-87 (AND composition, hardware P-256); the weak non-separability statement stays ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)) | External analysis of the composition and key binding before release; the hedged signing variant of each provider |
 | Management keys | User presence for each use, the same as the approval keys: biometrics or the device passcode; a biometric change does not destroy the keys ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The exact rules for each management action |
 | Two auth-per-use operations | Two system prompts in a row are accepted when the platform needs them; each key keeps its per-use ACL ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The device spike measures the number of prompts and the UX; [DESIGN.md §5.2.3](DESIGN.md#523-system-authorization-prompts) states the text and the failure rules |
-| Pairing | The pairing transcript and the key confirmation are modeled in Tamarin before the protocol freeze ([§6.2](#62-transcript-binding)) | The full transcript, the proof of possession for each key purpose, the key-confirmation design, and the model. Candidate, owner review pending: the Stage B transcript with two full comparisons ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md)). |
+| Pairing | The pairing transcript and the key confirmation are modeled in Tamarin before the protocol freeze ([§6.2](#62-transcript-binding)) | The model and a release implementation. The owner accepted the [pairing registry](../protocol/schemas/pairing.md) ([decision 5](adr/0049-protocol-freeze.md#decisions)). The model can still change it. |
 | State format | SQLite (`rusqlite` with bundled SQLite) with XChaCha20-Poly1305 records, the manifest, and WAL with full synchronous writes; the vault DEK opens only with user presence at each open ([§10.2](#102-vault-design)) | The owner selected `rusqlite` 0.44.0 and [local schema 2](VAULT-AND-ARCHIVE.md#local-schema-version-2). Future migrations and independent rollback evidence need review. Candidate, owner review pending: the contact and operation records of a local schema 3 ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md)). |
 | Freshness | Interactive profile: 5 minutes on a monotonic clock, closed after a reboot ([§9.3](#93-time-and-freshness)) | The boot identifier on each platform needs a device test |
 | Recovery | In the first version: a new identity, a restore of the archive, and a new pairing in person; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) | Guardian recovery, with permissions, conflicts, and quorum, gets its own specification later |
@@ -2008,15 +2011,15 @@ The initial decisions date from 1 December 2026. Later decisions and trial imple
 | History | Full terms for 90 days, then a minimal journal (type, parties, time, decision); the user can delete the history before the 90 days end; the UI explains that signed approvals are transferable ([§16.4](#164-history-and-transferability-of-proofs)) | None for the text: [DESIGN.md §5.2.1](DESIGN.md#521-transferability-explanation) states it, decided on the delegation of the owner on 3 December 2026 |
 | Updates | A vulnerable profile is withdrawn only by an app update; an updated device rejects each object in the withdrawn profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | Peer notification without an application version in the trust head; the transition encoding and the recovery of lost confirmations in [§11.2.1](#1121-profile-changes); the checks in [§17.5.1](#1751-rust-acceptance-criteria-for-profile-changes) |
 | Local channel | Bluetooth LE GATT with a large MTU; a QR code starts the session with the two applications in the foreground; the iOS device is the central ([§8.4](#84-local-channel)) | The GATT layout, the MTU values, the background behavior, and the session binding need device tests |
-| Capsule representations | Multipart UR with fountain-coded frames for QR images and animated QR codes; base64url with a short header for text ([§8.3](#83-capsule-representations)) | The header format, the limits, and the registration of the file type and the URL scheme. Candidate, owner review pending: the file, text, and QR forms of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md). |
+| Capsule representations | Multipart UR with fountain-coded frames for QR images and animated QR codes; base64url with a short header for text ([§8.3](#83-capsule-representations)) | A release implementation, and the registration of the file type and the URL scheme. The owner accepted the file, text, and QR forms of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) with a limit of 64 KiB ([decision 12](adr/0049-protocol-freeze.md#decisions)). |
 | Deferred freshness | At most 24 hours on the wall clock, with the delay shown; only `contact_check` and `claim_confirmation` permit it ([§9.3](#93-time-and-freshness)) | Verify the [trial clock checks](adr/0045-device-continuity.md#deferred-checks-and-claims) on each platform across suspension and reboot. |
-| Trust head | The forwarding device checks common-circle membership locally and forwards the exact signed envelope ([§11.4](#114-limit-of-offline-revocation)) | The final field format (candidate: [signed object](../protocol/schemas/signed-object.md)), the reaction rules, the message that asks for missing events, and the signed form of an event that is not addressed to one contact. Candidate, owner review pending: the field format of the signed object, version 1 for a trial contact ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md)). |
-| Self-revocation | The OpenPGP key revocation model: the event covers only `device_bundle_hash`, stays valid for later states, and is printed as several QR codes; a holder can revoke, not impersonate ([§11.9](#119-self-revocation-for-a-user-with-one-device)) | Review the [candidate event](adr/0039-persistent-requests.md#self-revocation), its storage and the paper layout. |
+| Trust head | The forwarding device checks common-circle membership locally and forwards the exact signed envelope ([§11.4](#114-limit-of-offline-revocation)) | A release implementation of the [signed object](../protocol/schemas/signed-object.md) for each type. The owner accepted the [trust registry](../protocol/schemas/trust.md), the reaction rules and the manual transfer of missing events ([decisions 6 and 9](adr/0049-protocol-freeze.md#decisions)). |
+| Self-revocation | The OpenPGP key revocation model: the event covers only `device_bundle_hash`, stays valid for later states, and is printed as several QR codes; a holder can revoke, not impersonate ([§11.9](#119-self-revocation-for-a-user-with-one-device)) | Implement the event of the [trust registry](../protocol/schemas/trust.md#self-revocation), and define its storage and the paper layout. The [trial event](adr/0039-persistent-requests.md#self-revocation) has the older form. |
 | Duress signal | Not in the first version ([§2.2](#22-functions-that-need-a-separate-specification)) | A research section and a threat analysis for version 2 |
 | App Attest | Optional evidence: an attested key when the network is available, attached to the bundle and verified locally by the contact; enrollment makes proof mandatory for the responder in that session ([§13.7](#137-app-attest)) | The validation rules in the Rust core; device tests |
 | Distribution | The first version uses the App Store and Google Play; an APK outside Google Play comes later under developer verification ([§16.8](#168-distribution-of-the-application)) | The plan for a removal from a store; the answers to the export questions of App Store Connect, including whether the X-Wing KEM counts as a standard algorithm, and the annual U.S. self-classification report ([§16.8](#168-distribution-of-the-application)) |
 | Voice code mode | Not in the first version; a feature for version 2 ([CRYPTOGRAPHY.md §13](CRYPTOGRAPHY.md#13-research-voice-code-mode)) | Its separate specification and analysis |
-| CBOR codec | The local vault codec in `pact-codec` uses minicbor 2.3.1 with explicit canonical checks. The protocol wire codec uses its own strict encoder and decoder ([CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization)) | The implementation, its fuzz targets, and its property tests |
+| CBOR codec | The local vault codec in `pact-codec` uses minicbor 2.3.1 with explicit canonical checks. The wire messages use the same codec with a second encoding check ([decision 10](adr/0049-protocol-freeze.md#decisions)) ([CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization)) | Decoders and fuzz targets for the new registries |
 | External review | The cryptographic analysis of the frozen profile after Stage A; the implementation audit before Stage D ([§17.7](#177-external-review)) | The selection of the reviewers |
 | Zeroization | The `zeroize` crate, exactly version 1.9.2; the core has its own secret buffer type `SecretBytes` ([§15.7](#157-memory)) | The clearing of the session secrets at the vault lock ([§10.3](#103-vault-lock)) |
 | Panic hook | In release builds, one fixed line with the panic location, with no message and no backtrace; debug builds keep the default hook ([§15.6](#156-errors-and-panic-boundaries)) | The [FFI boundary](../crates/pact-ffi/src/boundary.rs) installs the hook. Check the log of each release build. |
@@ -2078,6 +2081,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-047, Android](adr/0047-android-qr-decoders.md) | Android QR decoders | Camera frames, decoder selection and network controls in the debug app. |
 | [ADR-047, trust](adr/0047-trust-and-offline-recovery.md) | Trust changes and offline recovery | Trial trust events, device rotation, emergency copy and direct QR. |
 | [ADR-048](adr/0048-release-journal.md) | Local release journal | Explicit upgrade, recovery and projection of committed states. |
+| [ADR-049](adr/0049-protocol-freeze.md) | Decisions for the protocol freeze | Accepted. The 14 decisions, the open conditions and the steps of the freeze. |
 
 ## 21. Glossary
 
