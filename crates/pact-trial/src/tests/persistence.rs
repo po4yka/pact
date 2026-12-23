@@ -12,6 +12,7 @@ mod notifications;
 mod recovery;
 mod relay;
 mod remote;
+mod removal;
 mod rotation;
 mod tasks;
 mod transfer;

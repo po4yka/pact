@@ -15,6 +15,7 @@ import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResumedContact
 import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
+import dev.po4yka.pact.core.ffi.SavedDevice
 import kotlinx.collections.immutable.mutate
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
@@ -419,6 +420,7 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
     val second = SavedContact(byteArrayOf(2), "Phone", "B")
     private var active: SavedContact? = null
     private var devices = persistentListOf(first, second)
+    var saved = persistentListOf<SavedDevice>()
     private var pending = true
     private var reviewing = true
 
@@ -464,6 +466,12 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
     override suspend fun revoke(contact: SavedContact) {
         devices = persistentListOf(*devices.filterNot { it == contact }.toTypedArray())
         active = null
+    }
+
+    override suspend fun savedDevices() = saved
+
+    override suspend fun remove(device: SavedDevice) {
+        saved = persistentListOf(*saved.filterNot { it === device }.toTypedArray())
     }
 
     override suspend fun cancelPending() {

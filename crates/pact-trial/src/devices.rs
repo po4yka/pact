@@ -45,7 +45,7 @@ pub(crate) struct Link {
 }
 
 impl Link {
-    fn has(&self, id: DeviceId) -> bool {
+    pub(crate) fn has(&self, id: DeviceId) -> bool {
         self.primary == id || self.secondary == id
     }
 

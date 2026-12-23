@@ -1326,6 +1326,25 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func remoteStage() throws  -> String
 
     /**
+     * Removes the device with its routes, requests, history and private label.
+     * A new pairing makes a new relationship, so no old packet can return.
+     *
+     * # Errors
+     *
+     * Rejects a signed revocation, a linked device, an unknown device and a failed commit.
+     */
+    func removeDevice(relationshipId: Data) throws
+
+    /**
+     * Lists every saved device, including blocked and revoked devices.
+     *
+     * # Errors
+     *
+     * Fails on lock, stale storage or invalid records.
+     */
+    func savedDevices() throws  -> [TrialSavedDevice]
+
+    /**
      * Verifies the signed event again and revokes only the reviewed device.
      *
      * # Errors
@@ -1344,7 +1363,8 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func previewRevocation(event: Data) throws  -> TrialRevocationTarget
 
     /**
-     * Stops local trust in the selected device. It cannot be paired again with the same keys.
+     * Stops local trust in the selected device. A pairing with the same keys fails
+     * until the user removes the blocked record.
      *
      * # Errors
      *
@@ -2432,6 +2452,39 @@ open func remoteStage()throws  -> String  {
 }
 
     /**
+     * Removes the device with its routes, requests, history and private label.
+     * A new pairing makes a new relationship, so no old packet can return.
+     *
+     * # Errors
+     *
+     * Rejects a signed revocation, a linked device, an unknown device and a failed commit.
+     */
+open func removeDevice(relationshipId: Data)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_remove_device(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),uniffiCallStatus
+    )
+}
+}
+
+    /**
+     * Lists every saved device, including blocked and revoked devices.
+     *
+     * # Errors
+     *
+     * Fails on lock, stale storage or invalid records.
+     */
+open func savedDevices()throws  -> [TrialSavedDevice]  {
+    return try  FfiConverterSequenceTypeTrialSavedDevice.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_saved_devices(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
      * Verifies the signed event again and revokes only the reviewed device.
      *
      * # Errors
@@ -2466,7 +2519,8 @@ open func previewRevocation(event: Data)throws  -> TrialRevocationTarget  {
 }
 
     /**
-     * Stops local trust in the selected device. It cannot be paired again with the same keys.
+     * Stops local trust in the selected device. A pairing with the same keys fails
+     * until the user removes the blocked record.
      *
      * # Errors
      *
@@ -5779,6 +5833,105 @@ public func FfiConverterTypeTrialRotation_lift(_ buf: RustBuffer) throws -> Tria
 
 
 /**
+ * A saved device, including a device that this phone blocked.
+ */
+public struct TrialSavedDevice: Equatable, Hashable {
+    /**
+     * The local pairing.
+     */
+    public let relationshipId: Data
+    /**
+     * The name from the saved card.
+     */
+    public let deviceName: String
+    /**
+     * The full fingerprint from the saved card.
+     */
+    public let deviceId: String
+    /**
+     * True after a local block or a signed revocation.
+     */
+    public let blocked: Bool
+    /**
+     * Whether the user can remove this record.
+     */
+    public let removal: TrialRemoval
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The local pairing.
+         */relationshipId: Data,
+        /**
+         * The name from the saved card.
+         */deviceName: String,
+        /**
+         * The full fingerprint from the saved card.
+         */deviceId: String,
+        /**
+         * True after a local block or a signed revocation.
+         */blocked: Bool,
+        /**
+         * Whether the user can remove this record.
+         */removal: TrialRemoval) {
+        self.relationshipId = relationshipId
+        self.deviceName = deviceName
+        self.deviceId = deviceId
+        self.blocked = blocked
+        self.removal = removal
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialSavedDevice: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialSavedDevice: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialSavedDevice {
+        return
+            try TrialSavedDevice(
+                relationshipId: FfiConverterData.read(from: &buf),
+                deviceName: FfiConverterString.read(from: &buf),
+                deviceId: FfiConverterString.read(from: &buf),
+                blocked: FfiConverterBool.read(from: &buf),
+                removal: FfiConverterTypeTrialRemoval.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialSavedDevice, into buf: inout [UInt8]) {
+        FfiConverterData.write(value.relationshipId, into: &buf)
+        FfiConverterString.write(value.deviceName, into: &buf)
+        FfiConverterString.write(value.deviceId, into: &buf)
+        FfiConverterBool.write(value.blocked, into: &buf)
+        FfiConverterTypeTrialRemoval.write(value.removal, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialSavedDevice_lift(_ buf: RustBuffer) throws -> TrialSavedDevice {
+    return try FfiConverterTypeTrialSavedDevice.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialSavedDevice_lower(_ value: TrialSavedDevice) -> RustBuffer {
+    return FfiConverterTypeTrialSavedDevice.lower(value)
+}
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The position of a
  * signature in the authorization prompts of an operation. With one prompt,
  * both signatures have the step 1 of 1.
@@ -7580,6 +7733,102 @@ public func FfiConverterTypeTrialRemoteAction_lift(_ buf: RustBuffer) throws -> 
 
 
 /**
+ * Whether this phone can remove the record of a saved device.
+ */
+
+public enum TrialRemoval: Equatable, Hashable {
+
+    /**
+     * The user can remove the record after a confirmation.
+     */
+    case allowed
+    /**
+     * The device signed its own revocation. The record keeps it out.
+     */
+    case revoked
+    /**
+     * A device link uses the record to check the trust history.
+     */
+    case linked
+    /**
+     * The block comes from a journal with earlier labels. The upgrade dropped
+     * the evidence, so the block can be a signed revocation.
+     */
+    case retired
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRemoval: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRemoval: FfiConverterRustBuffer {
+    typealias SwiftType = TrialRemoval
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRemoval {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .allowed
+
+        case 2: return .revoked
+
+        case 3: return .linked
+
+        case 4: return .retired
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialRemoval, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .allowed:
+            writeInt(&buf, Int32(1))
+
+
+        case .revoked:
+            writeInt(&buf, Int32(2))
+
+
+        case .linked:
+            writeInt(&buf, Int32(3))
+
+
+        case .retired:
+            writeInt(&buf, Int32(4))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRemoval_lift(_ buf: RustBuffer) throws -> TrialRemoval {
+    return try FfiConverterTypeTrialRemoval.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRemoval_lower(_ value: TrialRemoval) -> RustBuffer {
+    return FfiConverterTypeTrialRemoval.lower(value)
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The terms of the
  * intent as verified by the core.
  */
@@ -9336,6 +9585,31 @@ fileprivate struct FfiConverterSequenceTypeTrialResultFact: FfiConverterRustBuff
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeTrialSavedDevice: FfiConverterRustBuffer {
+    typealias SwiftType = [TrialSavedDevice]
+
+    public static func write(_ value: [TrialSavedDevice], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTrialSavedDevice.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TrialSavedDevice] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TrialSavedDevice]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTrialSavedDevice.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeTrialTrustEvent: FfiConverterRustBuffer {
     typealias SwiftType = [TrialTrustEvent]
 
@@ -9814,13 +10088,19 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_remote_stage() != 29271) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_trial_checksum_method_trialexchange_remove_device() != 2049) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_saved_devices() != 63614) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() != 37273) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_preview_revocation() != 286) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_revoke() != 58466) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_revoke() != 15850) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_self_revocation() != 28354) {

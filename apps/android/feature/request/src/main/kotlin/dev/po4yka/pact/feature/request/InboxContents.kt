@@ -188,6 +188,7 @@ internal class InboxContents(
                 hasIdentity,
                 engine.remoteStage(),
                 NewContact.of(devices, known) ?: kept?.takeIf { it.isIn(devices) },
+                engine.savedDevices(),
             )
         if (active != null) resume(active)
         else if (selected != null)

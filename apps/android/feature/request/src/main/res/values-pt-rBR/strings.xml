@@ -186,7 +186,7 @@
     <string name="book_cancel_body">Este dispositivo vai rejeitar a resposta. O outro dispositivo ainda pode ver a solicitação.</string>
     <string name="book_selected">Selecionado</string>
     <string name="book_revoke">Bloquear este dispositivo</string>
-    <string name="book_revoke_body">Bloquear %1$s (%2$s) e as solicitações pendentes desse dispositivo neste celular? Outros celulares não vão receber essa alteração.</string>
+    <string name="book_revoke_body">Bloquear %1$s (%2$s) e as solicitações pendentes desse dispositivo neste celular? Para usar o dispositivo de novo, você precisa removê-lo de Dispositivos bloqueados e emparelhar de novo. Outros celulares não vão receber essa alteração. Não é possível remover um dispositivo que faz parte de um vínculo entre dois celulares.</string>
     <string name="book_history">Histórico de solicitações</string>
     <string name="book_export">Preparar um código de revogação</string>
     <string name="book_export_body">Salve o código assinado fora deste celular. Se você perder o celular, entregue o código aos seus contatos. Qualquer pessoa com este código pode revogar este dispositivo.</string>
@@ -197,6 +197,13 @@
     <string name="book_request_failed">O Pact não conseguiu criar a solicitação. Confira o dispositivo selecionado e as solicitações atuais dele.</string>
     <string name="book_failed">O Pact não conseguiu confirmar a alteração. Abra os contatos salvos para conferir o estado atual.</string>
     <string name="book_revoked">O Pact bloqueou o dispositivo neste celular.</string>
+    <string name="book_removed">Dispositivo removido deste celular.</string>
+    <string name="blocked_title">Dispositivos bloqueados</string>
+    <string name="blocked_remove">Remover deste celular</string>
+    <string name="blocked_remove_body">Remover %1$s (%2$s) com as solicitações, o histórico e o nome local deste celular? O contato não recebe nenhuma mensagem. Para usar o dispositivo de novo, remova também este celular no outro dispositivo e emparelhe de novo. Se o outro dispositivo não puder remover este celular, não será possível emparelhar de novo. Os registros em Backup criptografado permanecem.</string>
+    <string name="blocked_linked">O Pact mantém este dispositivo porque um vínculo entre dois celulares precisa dele.</string>
+    <string name="blocked_retired">O Pact mantém este dispositivo porque ele foi bloqueado em uma versão anterior do app.</string>
+    <string name="blocked_signed">O Pact mantém este dispositivo porque ele tem uma revogação assinada.</string>
     <string name="book_invalid">O Pact não conseguiu confirmar a revogação. Confira o código e a lista de contatos.</string>
     <string name="book_cancelled">Solicitação cancelada neste celular.</string>
     <string name="history_cleared">O Pact apagou as entradas concluídas.</string>
@@ -279,7 +286,7 @@
     <string name="send_recipient">Dispositivo destinatário</string>
     <string name="review_time_up">O prazo para responder passou. Nenhuma decisão foi tomada.</string>
     <string name="book_verified_revocation">Revogação assinada verificada</string>
-    <string name="book_revoke_effect">Bloquear neste celular este dispositivo e as solicitações pendentes dele? Outros celulares não vão receber essa alteração.</string>
+    <string name="book_revoke_effect">Bloquear neste celular este dispositivo e as solicitações pendentes dele? Outros celulares não vão receber essa alteração. Não é possível desfazer.</string>
     <string name="book_lock">Trancar contatos</string>
     <string name="book_lock_title">Trancar contatos e solicitações?</string>
     <string name="book_choose">Selecionar dispositivo</string>

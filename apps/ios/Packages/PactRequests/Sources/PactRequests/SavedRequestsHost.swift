@@ -262,6 +262,7 @@ private struct DirectoryScreen: View {
             FilteredContacts(model: model, snapshot: snapshot, search: $search) { contact in
                 contactSection(contact, in: snapshot)
             }
+            BlockedDevices(model: model, snapshot: snapshot)
         }
 
         @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {

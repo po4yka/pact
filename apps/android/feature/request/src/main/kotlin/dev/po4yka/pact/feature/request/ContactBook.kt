@@ -7,8 +7,10 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.ffi.SavedContact
+import dev.po4yka.pact.core.ffi.SavedDevice
 import java.util.Base64
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /** The contact directory and the signed records for this foreground session. */
 internal class ContactBook(
@@ -17,6 +19,7 @@ internal class ContactBook(
     val hasIdentity: Boolean,
     val remoteStage: String = "",
     val added: NewContact? = null,
+    val saved: ImmutableList<SavedDevice> = persistentListOf(),
 )
 
 internal val SavedContact.label: String

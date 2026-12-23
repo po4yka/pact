@@ -67,6 +67,14 @@ If Pact locks after a screenshot, a screen recording or five minutes in the back
 
 Check the pairing method in the contact list. Compare the original name and fingerprint before you select a device. Select **Open requests** on the correct phone to open its inbox. Open the details to set a private alias if two names look similar. Use a short name with single spaces. The alias stays in the local trial journal. It does not change the signed name, permissions or fingerprint. Clear the alias to remove it. When you block the device, Pact also removes the alias.
 
+### Remove or unblock a device
+
+A blocked device leaves the contact list and moves to **Blocked devices** in **Contacts**. There is no direct unblock action. If you blocked a device by mistake, select **Remove from this phone** there. Do the same with your phone on the other device. Then [pair again in person](#pair-two-phones-in-person).
+
+To delete a contact that you did not block, open its details and select **Remove from this phone**. Removal deletes the device with its requests, history and alias on this phone. It ends open requests. The other person gets no message. **Encrypted archive** and exported files can still contain the old records. Each phone keeps up to 64 devices, and blocked devices count until you remove them.
+
+Pact does not remove a device with a signed revocation, because the record keeps that device out. It also keeps a device that is part of a [link between two phones](#link-your-phones), and a device that you blocked before an update replaced your contacts. The other phone follows the same rules. If it cannot remove your phone, you cannot pair again.
+
 Check the list of saved operations after a restart. Open an item to review the request, check an available reply or continue a device procedure. A saved reply does not prove delivery. Use **Send request again** or **Send reply again** only if the other person needs the original packet and Pact still permits the transfer. Pact offers the saved packet for transfer. The original deadline still applies. If the old route can only receive a reply, wait for that reply. Cancelling on your phone does not cancel a review on another phone.
 
 If the result of a decision is unknown, do not sign again. For saved requests, select **Back to requests**, then **Unlock and check history**. Pact shows the matching entry when it can identify one incoming request. If it cannot, it shows a warning and the available history. Check the device, request and time. If you cannot find the result, do not assume that Pact saved or sent the answer.
