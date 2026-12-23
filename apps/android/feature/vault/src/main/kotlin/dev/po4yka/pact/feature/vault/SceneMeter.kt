@@ -36,6 +36,7 @@ import kotlinx.coroutines.delay
 private const val SCENE_DURATION_MS = 8_000L
 private const val TICK_MS = 50L
 private const val SCENE_TICKS = SCENE_DURATION_MS / TICK_MS
+private const val MIN_FILL = 0.06f
 
 /** The fill measures eight seconds of reading time. Pausing retains the current fraction. */
 @Composable
@@ -65,7 +66,7 @@ internal fun SceneMeter(
             MeterPart(ink, manual, Modifier.weight(1f)) {
                 when {
                     item < index -> 1f
-                    item == index -> (playback.ticks / SCENE_TICKS.toFloat()).coerceAtLeast(0.06f)
+                    item == index -> (playback.ticks / SCENE_TICKS.toFloat()).coerceAtLeast(MIN_FILL)
                     else -> 0f
                 }
             }

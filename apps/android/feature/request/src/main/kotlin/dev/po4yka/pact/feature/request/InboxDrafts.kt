@@ -35,8 +35,8 @@ internal class InboxDrafts(
      * contact objects, so the draft needs a new route.
      */
     fun reopen(screen: RequestRoute): Boolean {
-        val current = book.value ?: return false
-        val selected = current.selected ?: return false
+        val current = book.value
+        val selected = current?.selected ?: return false
         val next =
             when (screen) {
                 is RequestRoute.Proposal ->
