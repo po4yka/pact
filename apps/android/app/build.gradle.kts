@@ -22,6 +22,7 @@ android {
         generateLocaleConfig = true
         localeFilters +=
             listOf(
+                "de",
                 "en",
                 "it",
                 "ru",

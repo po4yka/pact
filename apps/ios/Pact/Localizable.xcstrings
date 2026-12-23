@@ -4,6 +4,12 @@
     "Compare each pair. No devices are linked." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergleichen Sie jedes Paar. Es werden keine Geräte gekoppelt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33,6 +39,12 @@
     "Marks help you keep your place only." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markierungen helfen Ihnen nur, die Stelle zu behalten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62,6 +74,12 @@
     "Open contacts" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakte öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -91,6 +109,12 @@
     "Open requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfragen öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -120,6 +144,12 @@
     "Try again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -149,6 +179,12 @@
     "This device does not support scanning codes." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät unterstützt das Scannen von Codes nicht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -178,6 +214,12 @@
     "Code scanner unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code-Scanner nicht verfügbar"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -207,6 +249,12 @@
     "Set a screen lock, then open the shared item again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richten Sie eine Displaysperre ein und öffnen Sie dann das geteilte Element erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -236,6 +284,12 @@
     "Pact could not open this item. Stop screen recording if active, then open the item again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact konnte dieses Element nicht öffnen. Beenden Sie eine laufende Bildschirmaufnahme und öffnen Sie das Element dann erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -265,6 +319,12 @@
     "Open again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -294,6 +354,12 @@
     "Close" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -323,6 +389,12 @@
     "This setting applies until you restart Pact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Einstellung gilt, bis Sie Pact neu starten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -352,6 +424,12 @@
     "Settings" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -381,6 +459,12 @@
     "Finish practice" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übung beenden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -410,6 +494,12 @@
     "Compare sample codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielcodes vergleichen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -439,6 +529,12 @@
     "Read a sample reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielantwort lesen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -468,6 +564,12 @@
     "Haptic feedback" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptisches Feedback"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -497,6 +599,12 @@
     "System settings for Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen für Pact"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -526,6 +634,12 @@
     "About Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über Pact"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -555,6 +669,12 @@
     "Trial mode. Open Contacts to pair or resume a test exchange." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testmodus. Öffnen Sie Kontakte, um zu koppeln oder einen Testaustausch fortzusetzen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -584,6 +704,12 @@
     "Local mode. Try a sample reply. You can preview drafts, but you cannot send them." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokaler Modus. Probieren Sie eine Beispielantwort aus. Sie können Entwürfe ansehen, aber nicht senden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -613,6 +739,12 @@
     "Done" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -642,6 +774,12 @@
     "Prepare request" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfrage vorbereiten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -671,6 +809,12 @@
     "Open Requests in Pact to choose a contact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnen Sie Anfragen in Pact, um einen Kontakt auszuwählen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -700,6 +844,12 @@
     "A late reply cannot confirm this request. Start a new check if needed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine verspätete Antwort kann diese Anfrage nicht bestätigen. Starten Sie bei Bedarf eine neue Prüfung."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -729,6 +879,12 @@
     "A signature does not match the expected key." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Signatur passt nicht zum erwarteten Schlüssel."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -758,6 +914,12 @@
     "About" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -787,6 +949,12 @@
     "All rows match" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Zeilen stimmen überein"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -816,6 +984,12 @@
     "All rows match. A real check also requires you to confirm who is with you." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Zeilen stimmen überein. Bei einer echten Prüfung müssen Sie außerdem bestätigen, wer bei Ihnen ist."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -845,6 +1019,12 @@
     "Check the explanation" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehen Sie sich die Erklärung an"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -874,6 +1054,12 @@
     "Check the saved state before you try again. An interruption does not prove that sending failed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfen Sie den gespeicherten Stand, bevor Sie es erneut versuchen. Eine Unterbrechung beweist nicht, dass das Senden fehlgeschlagen ist."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -903,6 +1089,12 @@
     "Compare each pair. Marks help you keep your place only." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergleichen Sie jedes Paar. Markierungen helfen nur, die Stelle zu behalten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -932,6 +1124,12 @@
     "Compare two codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei Codes vergleichen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -961,6 +1159,12 @@
     "Contacts" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakte"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -990,6 +1194,12 @@
     "Correct" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1019,6 +1229,12 @@
     "Correct answer: %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtige Antwort: %@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1048,6 +1264,12 @@
     "Deadline passed" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frist abgelaufen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1077,6 +1299,12 @@
     "Example %lld of %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispiel %lld von %lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1106,6 +1334,12 @@
     "Lock vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor sperren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1135,6 +1369,12 @@
     "Locks the vault of Pact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sperrt den Tresor von Pact."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1164,6 +1404,12 @@
     "New codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Codes"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1193,6 +1439,12 @@
     "Next example" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächstes Beispiel"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1222,6 +1474,12 @@
     "Open Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1251,6 +1509,12 @@
     "Opens Pact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet Pact."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1280,6 +1544,12 @@
     "Outcome unknown" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnis unbekannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1309,6 +1579,12 @@
     "Practice" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1338,6 +1614,12 @@
     "Practice only. This exercise sends no requests." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur zur Übung. Diese Übung sendet keine Anfragen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1367,6 +1649,12 @@
     "Read a reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort lesen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1396,6 +1684,12 @@
     "Reply could not be verified" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort nicht verifizierbar"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1425,6 +1719,12 @@
     "Request approved" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfrage genehmigt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1454,6 +1754,12 @@
     "Request declined" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfrage abgelehnt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1483,6 +1789,12 @@
     "Requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfragen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1512,6 +1824,12 @@
     "Row %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1541,6 +1859,12 @@
     "Start again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von vorn beginnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1570,6 +1894,12 @@
     "The app closed before it could verify the result of sending a reply." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App wurde geschlossen, bevor sie das Ergebnis des Antwortversands verifizieren konnte."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1599,6 +1929,12 @@
     "The codes differ in row %lld. Stop the comparison." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Codes unterscheiden sich in Zeile %lld. Brechen Sie den Vergleich ab."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1628,6 +1964,12 @@
     "The deadline passed before the reply arrived." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Frist lief ab, bevor die Antwort eintraf."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1657,6 +1999,12 @@
     "The device approved this request. This does not prove that a payment took place." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gerät hat diese Anfrage genehmigt. Das beweist nicht, dass eine Zahlung stattgefunden hat."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1686,6 +2034,12 @@
     "The device signed a refusal. Both signatures are valid." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gerät hat eine Ablehnung signiert. Beide Signaturen sind gültig."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1715,6 +2069,12 @@
     "The device signed an approval. Both signatures and the deadline check passed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gerät hat eine Genehmigung signiert. Beide Signaturen und die Fristprüfung waren erfolgreich."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1744,6 +2104,12 @@
     "The signatures show which device keys signed the reply. The device declined the request." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Signaturen zeigen, welche Geräteschlüssel die Antwort signiert haben. Das Gerät hat die Anfrage abgelehnt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1773,6 +2139,12 @@
     "The vault is locked." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tresor ist gesperrt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1802,6 +2174,12 @@
     "Unlock protected Pact data on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschützte Pact-Daten auf diesem Gerät entsperren."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1831,6 +2209,12 @@
     "Vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1860,6 +2244,12 @@
     "What can you conclude?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was können Sie daraus schließen?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1889,6 +2279,12 @@
     "In person, each phone shows one column. Compare rows with the same number. Stop if any character differs." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim persönlichen Treffen zeigt jedes Telefon eine Spalte. Vergleichen Sie Zeilen mit derselben Nummer. Brechen Sie ab, wenn auch nur ein Zeichen abweicht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1918,6 +2314,12 @@
     "You cannot rely on this reply. Check the keys together in person." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diese Antwort können Sie sich nicht verlassen. Prüfen Sie die Schlüssel gemeinsam bei einem persönlichen Treffen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1947,6 +2349,12 @@
     "Your answer: %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Antwort: %@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1976,6 +2384,12 @@
     "PactNewRequest" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Pact-Anfrage"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2005,6 +2419,12 @@
     "Diagnostics" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnose"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2034,6 +2454,12 @@
     "Rows marked: %lld of %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markierte Zeilen: %lld von %lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2063,6 +2489,12 @@
     "The codes are different" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Codes sind unterschiedlich"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2092,6 +2524,12 @@
     "Which row differs?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welche Zeile weicht ab?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2121,6 +2559,12 @@
     "Examples" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispiele"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2150,6 +2594,12 @@
     "Codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codes"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2179,6 +2629,12 @@
     "Sample reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielantwort"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2208,6 +2664,12 @@
     "Practice only. No devices are linked." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur zur Übung. Es werden keine Geräte gekoppelt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2237,6 +2699,12 @@
     "Sample codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielcodes"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",

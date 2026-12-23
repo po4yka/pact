@@ -4,6 +4,12 @@
     "Close" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33,6 +39,12 @@
     "Action canceled" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktion abgebrochen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62,6 +74,12 @@
     "Anna and Boris met to link their phones. The edges of a split agreement fit together. Both codes must match on both phones. If one character differs, stop." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna und Boris haben sich getroffen, um ihre Telefone zu koppeln. Die Kanten einer geteilten Vereinbarung passen zusammen. Beide Codes müssen auf beiden Telefonen übereinstimmen. Weicht auch nur ein Zeichen ab, brechen Sie ab."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -91,6 +109,12 @@
     "Anna sends an encrypted request to the phone she linked with Boris. It names the recipient, the amount and the deadline for a reply." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna sendet eine verschlüsselte Anfrage an das Telefon, das sie mit Boris gekoppelt hat. Darin steht, an wen die Zahlung geht, wie hoch der Betrag ist und bis wann eine Antwort möglich ist."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -120,6 +144,12 @@
     "At the last check, Pact retained recipient key version %@." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei der letzten Prüfung hatte Pact die Empfangsschlüssel-Version %@ noch behalten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -149,6 +179,12 @@
     "Back" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -178,6 +214,12 @@
     "Both phones show the same sample code. 2, 4, 7." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beide Telefone zeigen denselben Beispielcode. 2, 4, 7."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -207,6 +249,12 @@
     "Bytes kept for open requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reservierte Bytes für offene Anfragen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -236,6 +284,12 @@
     "Canceled" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebrochen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -265,6 +319,12 @@
     "Cleanup keeps the history of decisions and does not make room for new records." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bereinigung behält den Verlauf der Entscheidungen und schafft keinen Platz für neue Einträge."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -294,6 +354,12 @@
     "Exchange is off in the release version. The protocol profiles still need approval." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Austausch ist in der Release-Version deaktiviert. Die Protokollprofile müssen noch freigegeben werden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -323,6 +389,12 @@
     "How can you check a request for money? This example does not link phones or send requests." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lässt sich eine Geldbitte prüfen? Dieses Beispiel koppelt keine Telefone und sendet keine Anfragen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -352,6 +424,12 @@
     "In this test version, you can set up a vault, pair with a contact and send requests. The exercises use sample data. They never link phones or send requests." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In dieser Testversion können Sie einen Tresor einrichten, sich mit einem Kontakt koppeln und Anfragen senden. Die Übungen verwenden Beispieldaten. Dabei werden nie Telefone gekoppelt und nie Anfragen gesendet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -381,6 +459,12 @@
     "Key version %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüsselversion %@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -410,6 +494,12 @@
     "Pact encrypts the saved data with a new key. Your data stays. You cannot return to the previous key." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verschlüsselt die gespeicherten Daten mit einem neuen Schlüssel. Ihre Daten bleiben erhalten. Sie können nicht zum vorherigen Schlüssel zurückkehren."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -439,6 +529,12 @@
     "Records" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einträge"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -468,6 +564,12 @@
     "Records kept for open requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reservierte Einträge für offene Anfragen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -497,6 +599,12 @@
     "Rotate the encryption key?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselungsschlüssel erneuern?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -526,6 +634,12 @@
     "Storage, bytes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicher, Bytes"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -555,6 +669,12 @@
     "The answer is no." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Antwort ist Nein."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -584,6 +704,12 @@
     "Cancel" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -613,6 +739,12 @@
     "Change not confirmed" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderung nicht bestätigt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -642,6 +774,12 @@
     "Changing the encryption key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselungsschlüssel wird gewechselt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -671,6 +809,12 @@
     "Changing the recipient key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfangsschlüssel wird gewechselt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -700,6 +844,12 @@
     "Check again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut prüfen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -729,6 +879,12 @@
     "Check recipient key storage" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicherung des Empfangsschlüssels prüfen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -758,6 +914,12 @@
     "Check the last change" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Änderung prüfen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -787,6 +949,12 @@
     "Check the terms and the deadline. Approval applies only to that request. It cannot rule out fraud." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfen Sie die Bedingungen und die Frist. Eine Genehmigung gilt nur für diese Anfrage. Sie kann Betrug nicht ausschließen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -816,6 +984,12 @@
     "Check your passcode in Settings. Pact needs a passcode to protect the vault on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfen Sie Ihren Code in den Einstellungen. Pact braucht einen Code, um den Tresor auf diesem Gerät zu schützen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -845,6 +1019,12 @@
     "Checking recipient key storage" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicherung des Empfangsschlüssels wird geprüft"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -874,6 +1054,12 @@
     "Checking vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor wird geprüft"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -903,6 +1089,12 @@
     "Compare." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergleichen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -932,6 +1124,12 @@
     "Continue setup" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtung fortsetzen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -961,6 +1159,12 @@
     "Continue setup on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setzen Sie die Einrichtung auf diesem Gerät fort."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -990,6 +1194,12 @@
     "Continuing setup" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtung wird fortgesetzt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1019,6 +1229,12 @@
     "Create vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor erstellen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1048,6 +1264,12 @@
     "Creating vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor wird erstellt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1077,6 +1299,12 @@
     "Decide." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entscheiden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1106,6 +1334,12 @@
     "Device authentication is temporarily unavailable. Check again later." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Geräteauthentifizierung ist vorübergehend nicht verfügbar. Prüfen Sie später erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1135,6 +1369,12 @@
     "Device support" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräteunterstützung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1164,6 +1404,12 @@
     "Encryption key changed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselungsschlüssel gewechselt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1193,6 +1439,12 @@
     "Exact terms." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genaue Bedingungen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1222,6 +1474,12 @@
     "Example · %lld of %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispiel · %lld von %lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1251,6 +1509,12 @@
     "Familiar voice." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertraute Stimme."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1280,6 +1544,12 @@
     "Family" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Familie"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1309,6 +1579,12 @@
     "Go to vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Tresor"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1338,6 +1614,12 @@
     "Haptic feedback" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptisches Feedback"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1367,6 +1649,12 @@
     "How Pact works" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So funktioniert Pact"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1396,6 +1684,12 @@
     "In Settings, open Face ID & Passcode and turn on a passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnen Sie in den Einstellungen „Face ID & Code“ und aktivieren Sie einen Code."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1425,6 +1719,12 @@
     "In Settings, open Touch ID & Passcode and turn on a passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnen Sie in den Einstellungen „Touch ID & Code“ und aktivieren Sie einen Code."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1454,6 +1754,12 @@
     "In Settings, turn on a device passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivieren Sie in den Einstellungen einen Gerätecode."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1483,6 +1789,12 @@
     "In this version, you can set up a vault on your phone. The exercises use sample data. They never link phones or send requests." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In dieser Version können Sie auf Ihrem Telefon einen Tresor einrichten. Die Übungen verwenden Beispieldaten. Dabei werden nie Telefone gekoppelt und nie Anfragen gesendet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1512,6 +1824,12 @@
     "Key for incoming requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel für eingehende Anfragen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1541,6 +1859,12 @@
     "It starts" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es beginnt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1570,6 +1894,12 @@
     "Lock vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor sperren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1599,6 +1929,12 @@
     "Locking the vault discards the unsaved name." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Sperren des Tresors wird der nicht gespeicherte Name verworfen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1628,6 +1964,12 @@
     "Meet." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treffen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1657,6 +1999,12 @@
     "My vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Tresor"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1686,6 +2034,12 @@
     "Next scene" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Szene"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1715,6 +2069,12 @@
     "One request." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Anfrage."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1744,6 +2104,12 @@
     "Open on this device" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Gerät öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1773,6 +2139,12 @@
     "Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1802,6 +2174,12 @@
     "Pact cannot access the vault. Unlock your device and check again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kann nicht auf den Tresor zugreifen. Entsperren Sie Ihr Gerät und prüfen Sie erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1831,6 +2209,12 @@
     "Pact cannot read this format. Check the vault again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kann dieses Format nicht lesen. Prüfen Sie den Tresor erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1860,6 +2244,12 @@
     "Pact cannot verify the vault. Keep the data and check the device again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kann den Tresor nicht verifizieren. Behalten Sie die Daten und prüfen Sie das Gerät erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1889,6 +2279,12 @@
     "Pact checks again when you return." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact prüft erneut, wenn Sie zurückkehren."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1918,6 +2314,12 @@
     "Pact could not complete the operation. Try again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact konnte den Vorgang nicht abschließen. Versuchen Sie es erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1947,6 +2349,12 @@
     "Pact stores your encrypted data on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact speichert Ihre verschlüsselten Daten auf diesem Gerät."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1976,6 +2384,12 @@
     "Pause" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2005,6 +2419,12 @@
     "Personal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persönlich"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2034,6 +2454,12 @@
     "Play" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abspielen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2063,6 +2489,12 @@
     "Preferences" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2092,6 +2524,12 @@
     "Read a sample reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielantwort lesen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2121,6 +2559,12 @@
     "Real request?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Echte Bitte?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2150,6 +2594,12 @@
     "Recipient key changed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfangsschlüssel gewechselt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2179,6 +2629,12 @@
     "Rotate encryption key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselungsschlüssel erneuern"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2208,6 +2664,12 @@
     "Rotate key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel erneuern"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2237,6 +2699,12 @@
     "Rotate recipient key" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfangsschlüssel erneuern"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2266,6 +2734,12 @@
     "Rotate the recipient key?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfangsschlüssel erneuern?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2295,6 +2769,12 @@
     "Save name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name speichern"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2324,6 +2804,12 @@
     "Saved name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherter Name"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2353,6 +2839,12 @@
     "Saving name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name wird gespeichert"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2382,6 +2874,12 @@
     "See an example" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispiel ansehen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2411,6 +2909,12 @@
     "Set a device passcode" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerätecode einrichten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2440,6 +2944,12 @@
     "Setup is incomplete" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtung unvollständig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2469,6 +2979,12 @@
     "Sign-in canceled" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldung abgebrochen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2498,6 +3014,12 @@
     "Signed reply." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signierte Antwort."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2527,6 +3049,12 @@
     "Someone who sounds like Boris calls Anna and asks her to transfer money. She hangs up. How can she check who made the request?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jemand, dessen Stimme wie die von Boris klingt, ruft Anna an und bittet sie, Geld zu überweisen. Sie legt auf. Wie kann sie prüfen, wer angefragt hat?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2556,6 +3084,12 @@
     "Stored data" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherte Daten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2585,6 +3119,12 @@
     "The change may be saved. Unlock the vault to check it. Pact will not repeat the change." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Änderung ist möglicherweise gespeichert. Entsperren Sie den Tresor, um sie zu prüfen. Pact wiederholt die Änderung nicht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2614,6 +3154,12 @@
     "The encryption key protects data on this device. Changing it keeps your saved data." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Verschlüsselungsschlüssel schützt die Daten auf diesem Gerät. Beim Wechsel bleiben Ihre gespeicherten Daten erhalten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2643,6 +3189,12 @@
     "The number increases when you change the key." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Nummer erhöht sich, wenn Sie den Schlüssel wechseln."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2672,6 +3224,12 @@
     "The previous key can only receive requests for up to 24 hours. A restart, an uncertain clock or another rotation ends this period immediately. After that, Pact cannot open requests for the previous key." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der vorherige Schlüssel kann nur noch bis zu 24 Stunden Anfragen empfangen. Ein Neustart, eine unsichere Uhrzeit oder eine weitere Erneuerung beendet diesen Zeitraum sofort. Danach kann Pact keine Anfragen für den vorherigen Schlüssel öffnen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2701,6 +3259,12 @@
     "The recipient key opens incoming requests. A separate key protects stored data." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Empfangsschlüssel öffnet eingehende Anfragen. Ein separater Schlüssel schützt gespeicherte Daten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2730,6 +3294,12 @@
     "The saved name changed. Select a name again or use the saved name." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der gespeicherte Name wurde geändert. Wählen Sie erneut einen Namen oder verwenden Sie den gespeicherten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2759,6 +3329,12 @@
     "The phone Anna linked to Boris signed a refusal for this request. Anna sends no money." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Telefon, das Anna mit Boris gekoppelt hat, hat eine Ablehnung für diese Anfrage signiert. Anna sendet kein Geld."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2788,6 +3364,12 @@
     "The stored recipient key matches this vault." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der gespeicherte Empfangsschlüssel passt zu diesem Tresor."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2817,6 +3399,12 @@
     "The vault changed. Unlock it again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tresor wurde geändert. Entsperren Sie ihn erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2846,6 +3434,12 @@
     "The vault is locked. Check it again to unlock it." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tresor ist gesperrt. Prüfen Sie ihn erneut, um ihn zu entsperren."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2875,6 +3469,12 @@
     "These checks do not test access to the vault." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Prüfungen testen nicht den Zugriff auf den Tresor."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2904,6 +3504,12 @@
     "This device has no protected hardware for keys. The vault keeps its keys in the system keychain." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät hat keine geschützte Hardware für Schlüssel. Der Tresor bewahrt seine Schlüssel im System-Schlüsselbund auf."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2933,6 +3539,12 @@
     "This device has protected hardware for keys. Signing keys need a separate check." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät hat geschützte Hardware für Schlüssel. Signaturschlüssel müssen separat geprüft werden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2962,6 +3574,12 @@
     "This name helps you identify the vault on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Name hilft Ihnen, den Tresor auf diesem Gerät zu erkennen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2991,6 +3609,12 @@
     "This setting applies until you restart Pact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Einstellung gilt, bis Sie Pact neu starten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3020,6 +3644,12 @@
     "This vault uses an earlier format. Upgrade it to use the journal. After the upgrade, older versions of Pact cannot open it. You cannot undo the upgrade." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Tresor verwendet ein früheres Format. Aktualisieren Sie ihn, um das Journal zu nutzen. Danach können ältere Versionen von Pact ihn nicht öffnen. Sie können die Aktualisierung nicht rückgängig machen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3049,6 +3679,12 @@
     "This vault uses the current format. The journal shows only local records. Exchange is off in the release version." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Tresor verwendet das aktuelle Format. Das Journal zeigt nur lokale Einträge. Der Austausch ist in der Release-Version deaktiviert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3078,6 +3714,12 @@
     "To see the vault format, unlock the vault and open Local journal. Preparing the journal upgrades a vault in an earlier format." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um das Tresorformat zu sehen, entsperren Sie den Tresor und öffnen Sie „Lokales Journal“. Beim Vorbereiten des Journals wird ein Tresor mit früherem Format aktualisiert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3107,6 +3749,12 @@
     "Try again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3136,6 +3784,12 @@
     "Try it" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probieren Sie es"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3165,6 +3819,12 @@
     "Try sample codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielcodes ausprobieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3194,6 +3854,12 @@
     "Unlock vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor entsperren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3223,6 +3889,12 @@
     "Unlocking vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor wird entsperrt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3252,6 +3924,12 @@
     "Unsaved change" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gespeicherte Änderung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3281,6 +3959,12 @@
     "Use biometric authentication or your device passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwenden Sie die biometrische Authentifizierung oder Ihren Gerätecode."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3310,6 +3994,12 @@
     "Use saved name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherten Namen verwenden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3339,6 +4029,12 @@
     "Use your device passcode." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwenden Sie Ihren Gerätecode."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3368,6 +4064,12 @@
     "Vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3397,6 +4099,12 @@
     "Vault checked. Review the current values. Pact did not repeat the change." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor geprüft. Prüfen Sie die aktuellen Werte. Pact hat die Änderung nicht wiederholt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3426,6 +4134,12 @@
     "Vault locked" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor gesperrt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3455,6 +4169,12 @@
     "Vault name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresorname"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3484,6 +4204,12 @@
     "Vault name saved." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresorname gespeichert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3513,6 +4239,12 @@
     "Vault unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor nicht verfügbar"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3542,6 +4274,12 @@
     "What if the reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Und wenn die Antwort"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3571,6 +4309,12 @@
     "Work" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeit"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3600,6 +4344,12 @@
     "Your local vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihr lokaler Tresor"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3629,6 +4379,12 @@
     "Your vault is locked. You can try again when you are ready." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihr Tresor ist gesperrt. Sie können es erneut versuchen, wenn Sie bereit sind."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3658,6 +4414,12 @@
     "in person." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "persönlich."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3687,6 +4449,12 @@
     "is yes?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja lautet?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3716,6 +4484,12 @@
     "yourself." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "selbst aus."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3745,6 +4519,12 @@
     "Local journal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokales Journal"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3774,6 +4554,12 @@
     "Not prepared" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht vorbereitet"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3803,6 +4589,12 @@
     "Prepared" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorbereitet"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3832,6 +4624,12 @@
     "Local journal prepared." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokales Journal vorbereitet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3861,6 +4659,12 @@
     "No local contacts." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine lokalen Kontakte."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3890,6 +4694,12 @@
     "Prepare a private journal for contact restrictions and request history on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereiten Sie ein privates Journal für Kontaktbeschränkungen und Anfrageverlauf auf diesem Gerät vor."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3919,6 +4729,12 @@
     "Preparing journal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal wird vorbereitet"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3948,6 +4764,12 @@
     "Prepare journal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal vorbereiten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3977,6 +4799,12 @@
     "The upgrade does not import trial data or enable public exchange." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Aktualisierung importiert keine Testdaten und aktiviert keinen öffentlichen Austausch."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4006,6 +4834,12 @@
     "Upgrade this vault?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Tresor aktualisieren?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4035,6 +4869,12 @@
     "Upgrade vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tresor aktualisieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4064,6 +4904,12 @@
     "Older versions of Pact will no longer open this vault." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ältere Versionen von Pact können diesen Tresor dann nicht mehr öffnen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4093,6 +4939,12 @@
     "Received request" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfangene Anfrage"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4122,6 +4974,12 @@
     "Sent request" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesendete Anfrage"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4151,6 +5009,12 @@
     "Deadline" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frist"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4180,6 +5044,12 @@
     "Active" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4209,6 +5079,12 @@
     "Suspended" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgesetzt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4238,6 +5114,12 @@
     "Revoked" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widerrufen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4267,6 +5149,12 @@
     "Awaiting review" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfung ausstehend"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4296,6 +5184,12 @@
     "Awaiting reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort ausstehend"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4325,6 +5219,12 @@
     "Approved" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genehmigt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4354,6 +5254,12 @@
     "Declined" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgelehnt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4383,6 +5289,12 @@
     "Expired" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgelaufen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4412,6 +5324,12 @@
     "Invalidated by a trust change" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durch eine Vertrauensänderung ungültig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4441,6 +5359,12 @@
     "Access history" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriffsverlauf"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4470,6 +5394,12 @@
     "A new review is required. No answer has been saved." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine neue Prüfung ist erforderlich. Es wurde keine Antwort gespeichert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4499,6 +5429,12 @@
     "Wait for an answer. Do not repeat the request." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten Sie auf eine Antwort. Wiederholen Sie die Anfrage nicht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4528,6 +5464,12 @@
     "An answer was saved. Do not sign again. Delivery is unavailable here." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Antwort wurde gespeichert. Signieren Sie nicht erneut. Eine Zustellung ist hier nicht verfügbar."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4557,6 +5499,12 @@
     "Check the saved result." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfen Sie das gespeicherte Ergebnis."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4586,6 +5534,12 @@
     "Lock and reopen the vault to check the saved state." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sperren Sie den Tresor und öffnen Sie ihn erneut, um den gespeicherten Stand zu prüfen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4615,6 +5569,12 @@
     "Resolve the access restriction before a new request." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heben Sie die Zugriffsbeschränkung vor einer neuen Anfrage auf."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4644,6 +5604,12 @@
     "The journal is almost full. A new entry may not fit." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Journal ist fast voll. Ein neuer Eintrag passt eventuell nicht mehr hinein."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4673,6 +5639,12 @@
     "Bytes eligible for removal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernbare Bytes"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4702,6 +5674,12 @@
     "Journal capacity" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal-Kapazität"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4731,6 +5709,12 @@
     "Diagnostics" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnose"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4760,6 +5744,12 @@
     "Device checks" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräteprüfungen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4789,6 +5779,12 @@
     "Share build report" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build-Bericht teilen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4818,6 +5814,12 @@
     "Pact could not read the core version." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact konnte die Version des Kerns nicht lesen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4847,6 +5849,12 @@
     "Build report" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build-Bericht"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4876,6 +5884,12 @@
     "Only the text in this section is shared. Device checks stay on this phone." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur der Text in diesem Abschnitt wird geteilt. Geräteprüfungen bleiben auf diesem Telefon."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4905,6 +5919,12 @@
     "Delete request and reply data?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfrage- und Antwortdaten löschen?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4934,6 +5954,12 @@
     "Delete data of closed entries" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten geschlossener Einträge löschen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4963,6 +5989,12 @@
     "Request and reply data deleted." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfrage- und Antwortdaten gelöscht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4992,6 +6024,12 @@
     "Days after deadline before automatic cleanup" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tage nach der Frist bis zur automatischen Bereinigung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5021,6 +6059,12 @@
     "This permanently removes request and reply data for closed entries, even recent ones. Pending operations and replies still available for delivery are kept." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit werden Anfrage- und Antwortdaten geschlossener Einträge, auch neuerer, dauerhaft entfernt. Offene Vorgänge und noch zustellbare Antworten bleiben erhalten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5050,6 +6094,12 @@
     "A local name does not verify this contact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein lokaler Name verifiziert diesen Kontakt nicht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5079,6 +6129,12 @@
     "A restart or a clock change can close the time window early. Reopen the vault to check the current state." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Neustart oder eine Uhränderung kann das Zeitfenster früher schließen. Öffnen Sie den Tresor erneut, um den aktuellen Stand zu prüfen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",

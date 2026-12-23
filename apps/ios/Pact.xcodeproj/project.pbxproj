@@ -211,6 +211,7 @@
 				it,
 				ru,
 				"es-419",
+				de,
 				Base,
 			);
 			mainGroup = A1C0DE000000000000000070;

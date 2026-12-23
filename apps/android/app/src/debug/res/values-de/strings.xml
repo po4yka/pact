@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Neue Anfrage</string>
+    <string name="camera_unavailable">Pact kann derzeit keine Codes mit der Kamera lesen. Schließen Sie diese Ansicht und versuchen Sie es erneut, oder verwenden Sie eine Datei, falls diese Ansicht das anbietet.</string>
+    <string name="welcome_practice_text">In dieser Testversion können Sie einen Tresor einrichten, sich mit einem Kontakt koppeln und Anfragen senden. Die Übungen verwenden Beispieldaten. Dabei werden nie Telefone gekoppelt und nie Anfragen gesendet.</string>
+</resources>

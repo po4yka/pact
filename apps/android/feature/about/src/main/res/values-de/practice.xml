@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Übung</string>
+    <string name="request_lesson">Antwort lesen</string>
+    <string name="request_notice">Nur zur Übung. Diese Übung sendet keine Anfragen.</string>
+    <string name="request_question">Was können Sie daraus schließen?</string>
+    <string name="contact_lesson">Zwei Codes vergleichen</string>
+    <string name="contact_notice">Beispielcodes. Es werden keine Geräte gekoppelt.</string>
+    <string name="contact_instruction">Vergleichen Sie jedes Paar. Markierungen helfen nur, die Stelle zu behalten.</string>
+    <string name="contact_same">Alle Zeilen stimmen überein</string>
+    <string name="contact_explain">Beim persönlichen Treffen zeigt jedes Telefon eine Spalte. Vergleichen Sie Zeilen mit derselben Nummer. Brechen Sie ab, wenn auch nur ein Zeichen abweicht.</string>
+    <string name="contact_equal">Alle Zeilen stimmen überein. Bei einer echten Prüfung müssen Sie außerdem bestätigen, wer bei Ihnen ist.</string>
+    <string name="contact_difference">Die Codes unterscheiden sich in Zeile %1$s. Brechen Sie den Vergleich ab.</string>
+    <string name="contact_row">Zeile %1$s</string>
+    <string name="contact_retry">Neue Codes</string>
+    <string name="lesson_correct">Richtig</string>
+    <string name="lesson_review">Sehen Sie sich die Erklärung an</string>
+    <string name="lesson_next">Nächstes Beispiel</string>
+    <string name="lesson_reset">Von vorn beginnen</string>
+    <string name="lesson_count">Beispiel %1$s von %2$s</string>
+    <string name="request_decline">Das Gerät hat eine Ablehnung signiert. Beide Signaturen sind gültig.</string>
+    <string name="request_decline_why">Die Signaturen zeigen, welche Geräteschlüssel die Antwort signiert haben. Das Gerät hat die Anfrage abgelehnt.</string>
+    <string name="request_expired">Die Frist lief ab, bevor die Antwort eintraf.</string>
+    <string name="request_expired_why">Eine verspätete Antwort kann diese Anfrage nicht bestätigen. Starten Sie bei Bedarf eine neue Prüfung.</string>
+    <string name="request_invalid">Eine Signatur passt nicht zum erwarteten Schlüssel.</string>
+    <string name="request_invalid_why">Auf diese Antwort können Sie sich nicht verlassen. Prüfen Sie die Schlüssel gemeinsam bei einem persönlichen Treffen.</string>
+    <string name="request_unknown">Die App wurde geschlossen, bevor sie das Ergebnis des Antwortversands verifizieren konnte.</string>
+    <string name="request_unknown_why">Prüfen Sie den gespeicherten Stand, bevor Sie es erneut versuchen. Eine Unterbrechung beweist nicht, dass das Senden fehlgeschlagen ist.</string>
+    <string name="request_approve">Das Gerät hat eine Genehmigung signiert. Beide Signaturen und die Fristprüfung waren erfolgreich.</string>
+    <string name="request_approve_why">Das Gerät hat diese Anfrage genehmigt. Das beweist nicht, dass eine Zahlung stattgefunden hat.</string>
+    <string name="approved">Anfrage genehmigt</string>
+    <string name="declined">Anfrage abgelehnt</string>
+    <string name="invalid">Antwort nicht verifizierbar</string>
+    <string name="expired">Frist abgelaufen</string>
+    <string name="unknown">Ergebnis unbekannt</string>
+    <string name="requests_title">Beispielantwort</string>
+    <string name="contacts_title">Beispielcodes</string>
+    <string name="lesson_your_answer">Ihre Antwort: %1$s</string>
+    <string name="lesson_correct_answer">Richtige Antwort: %1$s</string>
+    <string name="contact_marked">Markierte Zeilen: %1$s von %2$s</string>
+    <string name="contact_different">Die Codes sind unterschiedlich</string>
+    <string name="contact_which">Welche Zeile weicht ab?</string>
+    <string name="contact_back">Zurück zu den Codes</string>
+</resources>
