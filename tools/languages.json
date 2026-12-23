@@ -1,0 +1,33 @@
+{
+  "en": [
+    "\\bunbreakable\\b",
+    "\\bunhackable\\b",
+    "\\bquantum[-\\s]+(?:proof|safe)\\b",
+    "\\b(?:fraud|a\\s+break-in|an\\s+attack|forgery)\\s+is\\s+impossible\\b",
+    "\\b(?:100\\s*%|completely|totally|perfectly|absolutely)\\s+(?:secure|safe)\\b",
+    "\\bguaranteed\\s+(?:secure|safe)\\b",
+    "\\bmilitary[-\\s]+grade\\b",
+    "\\bthe\\s+transfer\\s+is\\s+safe\\b",
+    "\\bcannot\\s+be\\s+(?:hacked|broken|forged)\\b"
+  ],
+  "ru": [
+    "\\bневзламываем",
+    "\\bневозможно\\s+(?:взломать|подделать)\\b",
+    "\\bквантово[-\\s]?(?:безопасн|устойчив|неуязвим)",
+    "\\b(?:мошенничество|взлом|атака|подделка)\\s+невозмож",
+    "\\b(?:полностью|абсолютно|совершенно|гарантированно|на\\s+100\\s*%)\\s+(?:безопасн|защищ[её]н|над[её]жн)",
+    "\\bвоенного\\s+уровня\\b"
+  ],
+  "fr": [
+    "\\b(?:inviolables?|incassables?|inpiratables?|impiratables?)\\b",
+    "\\bquantique[-\\s]+(?:sûr|sécurisé)",
+    "\\b(?:à\\s+l['’]épreuve|résistante?s?|immunisée?s?)\\s+(?:du|des|au|aux|à\\s+l['’]|contre\\s+(?:le|les|l['’]))\\s*(?:\\w+\\s+)?quantiques?\\b",
+    "\\b(?:fraude|effraction|attaque|falsification)\\s+(?:est\\s+)?impossible\\b",
+    "\\b(?:100\\s*%|complètement|totalement|parfaitement|absolument|entièrement)\\s+(?:sûre?s?|sécurisée?s?|protégée?s?)(?!\\w)",
+    "\\b(?:sécurité|sûreté)\\s+(?:garantie|absolue|totale|parfaite)\\b",
+    "\\bgaranti[e]?\\s+(?:sûre?|sécurisée?|sans\\s+risque)\\b",
+    "\\b(?:qualité|niveau|grade)\\s+militaire\\b",
+    "\\b(?:le\\s+virement|le\\s+transfert)\\s+est\\s+(?:sûr|sans\\s+risque|sans\\s+danger)\\b",
+    "\\bne\\s+(?:peut|pourra)\\s+(?:pas\\s+|jamais\\s+)?être\\s+(?:piratée?|cassée?|falsifiée?|contrefaite?)\\b"
+  ]
+}
