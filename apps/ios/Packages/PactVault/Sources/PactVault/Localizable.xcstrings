@@ -16,6 +16,12 @@
             "value" : "Schließen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κλείσιμο"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -139,6 +145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktion abgebrochen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η ενέργεια ακυρώθηκε"
           }
         },
         "en" : {
@@ -266,6 +278,12 @@
             "value" : "Anna und Boris haben sich getroffen, um ihre Telefone zu koppeln. Die Kanten einer geteilten Vereinbarung passen zusammen. Beide Codes müssen auf beiden Telefonen übereinstimmen. Weicht auch nur ein Zeichen ab, brechen Sie ab."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η Anna και ο Boris συναντήθηκαν για να κάνουν σύζευξη των τηλεφώνων τους. Οι άκρες μιας διαιρεμένης συμφωνίας ταιριάζουν. Και οι δύο κωδικοί πρέπει να ταιριάζουν στα δύο τηλέφωνα. Αν διαφέρει έστω και ένας χαρακτήρας, σταματήστε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -389,6 +407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna sendet eine verschlüsselte Anfrage an das Telefon, das sie mit Boris gekoppelt hat. Darin steht, an wen die Zahlung geht, wie hoch der Betrag ist und bis wann eine Antwort möglich ist."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η Anna στέλνει κρυπτογραφημένο αίτημα στο τηλέφωνο του Boris με το οποίο έκανε σύζευξη. Το αίτημα ορίζει τον παραλήπτη, το ποσό και την προθεσμία απάντησης."
           }
         },
         "en" : {
@@ -516,6 +540,12 @@
             "value" : "Bei der letzten Prüfung hatte Pact die Empfangsschlüssel-Version %@ noch behalten."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στον τελευταίο έλεγχο, το Pact διατηρούσε την έκδοση κλειδιού παραλήπτη %@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -639,6 +669,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zurück"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πίσω"
           }
         },
         "en" : {
@@ -766,6 +802,12 @@
             "value" : "Beide Telefone zeigen denselben Beispielcode. 2, 4, 7."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Και τα δύο τηλέφωνα δείχνουν το ίδιο δείγμα κωδικού. 2, 4, 7."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -889,6 +931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reservierte Bytes für offene Anfragen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte δεσμευμένα για ανοιχτά αιτήματα"
           }
         },
         "en" : {
@@ -1016,6 +1064,12 @@
             "value" : "Abgebrochen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ακυρώθηκε"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1139,6 +1193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Bereinigung behält den Verlauf der Entscheidungen und schafft keinen Platz für neue Einträge."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η εκκαθάριση διατηρεί το ιστορικό των αποφάσεων και δεν δημιουργεί χώρο για νέες εγγραφές."
           }
         },
         "en" : {
@@ -1266,6 +1326,12 @@
             "value" : "Der Austausch ist in der Release-Version deaktiviert. Die Protokollprofile müssen noch freigegeben werden."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η ανταλλαγή είναι απενεργοποιημένη στην έκδοση κυκλοφορίας. Τα προφίλ πρωτοκόλλου χρειάζονται ακόμη έγκριση."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1389,6 +1455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wie lässt sich eine Geldbitte prüfen? Dieses Beispiel koppelt keine Telefone und sendet keine Anfragen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πώς μπορείτε να ελέγξετε ένα αίτημα για χρήματα; Αυτό το παράδειγμα δεν συνδέει τηλέφωνα ούτε στέλνει αιτήματα."
           }
         },
         "en" : {
@@ -1516,6 +1588,12 @@
             "value" : "In dieser Testversion können Sie einen Tresor einrichten, sich mit einem Kontakt koppeln und Anfragen senden. Die Übungen verwenden Beispieldaten. Dabei werden nie Telefone gekoppelt und nie Anfragen gesendet."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σε αυτή τη δοκιμαστική έκδοση μπορείτε να ρυθμίσετε μια θυρίδα, να κάνετε σύζευξη με μια επαφή και να στείλετε αιτήματα. Οι ασκήσεις χρησιμοποιούν δείγματα δεδομένων. Δεν συνδέουν ποτέ τηλέφωνα ούτε στέλνουν αιτήματα."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1639,6 +1717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schlüsselversion %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έκδοση κλειδιού %@"
           }
         },
         "en" : {
@@ -1766,6 +1850,12 @@
             "value" : "Pact verschlüsselt die gespeicherten Daten mit einem neuen Schlüssel. Ihre Daten bleiben erhalten. Sie können nicht zum vorherigen Schlüssel zurückkehren."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact κρυπτογραφεί τα αποθηκευμένα δεδομένα με νέο κλειδί. Τα δεδομένα σας διατηρούνται. Δεν μπορείτε να επιστρέψετε στο προηγούμενο κλειδί."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1889,6 +1979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einträge"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εγγραφές"
           }
         },
         "en" : {
@@ -2016,6 +2112,12 @@
             "value" : "Reservierte Einträge für offene Anfragen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εγγραφές δεσμευμένες για ανοιχτά αιτήματα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2139,6 +2241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verschlüsselungsschlüssel erneuern?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να αλλάξει το κλειδί κρυπτογράφησης;"
           }
         },
         "en" : {
@@ -2266,6 +2374,12 @@
             "value" : "Speicher, Bytes"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χώρος, byte"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2389,6 +2503,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Antwort ist Nein."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η απάντηση είναι όχι."
           }
         },
         "en" : {
@@ -2516,6 +2636,12 @@
             "value" : "Abbrechen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ακύρωση"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2639,6 +2765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Änderung nicht bestätigt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η αλλαγή δεν επιβεβαιώθηκε"
           }
         },
         "en" : {
@@ -2766,6 +2898,12 @@
             "value" : "Verschlüsselungsschlüssel wird gewechselt"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αλλαγή του κλειδιού κρυπτογράφησης"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2889,6 +3027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Empfangsschlüssel wird gewechselt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αλλαγή του κλειδιού παραλήπτη"
           }
         },
         "en" : {
@@ -3016,6 +3160,12 @@
             "value" : "Erneut prüfen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Νέος έλεγχος"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3139,6 +3289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Speicherung des Empfangsschlüssels prüfen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έλεγχος αποθήκευσης κλειδιού παραλήπτη"
           }
         },
         "en" : {
@@ -3266,6 +3422,12 @@
             "value" : "Letzte Änderung prüfen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έλεγχος της τελευταίας αλλαγής"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3389,6 +3551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prüfen Sie die Bedingungen und die Frist. Eine Genehmigung gilt nur für diese Anfrage. Sie kann Betrug nicht ausschließen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ελέγξτε τους όρους και την προθεσμία. Η έγκριση ισχύει μόνο για εκείνο το αίτημα. Δεν μπορεί να αποκλείσει απάτη."
           }
         },
         "en" : {
@@ -3516,6 +3684,12 @@
             "value" : "Prüfen Sie Ihren Code in den Einstellungen. Pact braucht einen Code, um den Tresor auf diesem Gerät zu schützen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ελέγξτε τον κωδικό πρόσβασής σας στις Ρυθμίσεις. Το Pact χρειάζεται κωδικό πρόσβασης για να προστατεύει τη θυρίδα σε αυτή τη συσκευή."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3639,6 +3813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Speicherung des Empfangsschlüssels wird geprüft"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έλεγχος αποθήκευσης κλειδιού παραλήπτη"
           }
         },
         "en" : {
@@ -3766,6 +3946,12 @@
             "value" : "Tresor wird geprüft"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έλεγχος θυρίδας"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3889,6 +4075,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vergleichen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σύγκριση."
           }
         },
         "en" : {
@@ -4016,6 +4208,12 @@
             "value" : "Einrichtung fortsetzen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συνέχιση ρύθμισης"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4139,6 +4337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Setzen Sie die Einrichtung auf diesem Gerät fort."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συνεχίστε τη ρύθμιση σε αυτή τη συσκευή."
           }
         },
         "en" : {
@@ -4266,6 +4470,12 @@
             "value" : "Einrichtung wird fortgesetzt"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συνέχιση ρύθμισης"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4389,6 +4599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tresor erstellen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δημιουργία θυρίδας"
           }
         },
         "en" : {
@@ -4516,6 +4732,12 @@
             "value" : "Tresor wird erstellt"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δημιουργία θυρίδας"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4639,6 +4861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entscheiden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απόφαση."
           }
         },
         "en" : {
@@ -4766,6 +4994,12 @@
             "value" : "Die Geräteauthentifizierung ist vorübergehend nicht verfügbar. Prüfen Sie später erneut."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ο έλεγχος ταυτότητας της συσκευής δεν είναι προσωρινά διαθέσιμος. Ελέγξτε ξανά αργότερα."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4889,6 +5123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geräteunterstützung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υποστήριξη συσκευής"
           }
         },
         "en" : {
@@ -5016,6 +5256,12 @@
             "value" : "Verschlüsselungsschlüssel gewechselt."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το κλειδί κρυπτογράφησης άλλαξε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5139,6 +5385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Genaue Bedingungen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ακριβείς όροι."
           }
         },
         "en" : {
@@ -5266,6 +5518,12 @@
             "value" : "Beispiel · %lld von %lld"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Παράδειγμα · %lld από %lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5389,6 +5647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vertraute Stimme."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Γνώριμη φωνή."
           }
         },
         "en" : {
@@ -5516,6 +5780,12 @@
             "value" : "Familie"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οικογένεια"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5639,6 +5909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zum Tresor"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μετάβαση στη θυρίδα"
           }
         },
         "en" : {
@@ -5766,6 +6042,12 @@
             "value" : "Haptisches Feedback"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απτική απόκριση"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5889,6 +6171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "So funktioniert Pact"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πώς λειτουργεί το Pact"
           }
         },
         "en" : {
@@ -6016,6 +6304,12 @@
             "value" : "Öffnen Sie in den Einstellungen „Face ID & Code“ und aktivieren Sie einen Code."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στις Ρυθμίσεις, ανοίξτε «Face ID και κωδικός» και ενεργοποιήστε κωδικό πρόσβασης."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6139,6 +6433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffnen Sie in den Einstellungen „Touch ID & Code“ und aktivieren Sie einen Code."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στις Ρυθμίσεις, ανοίξτε «Touch ID και κωδικός» και ενεργοποιήστε κωδικό πρόσβασης."
           }
         },
         "en" : {
@@ -6266,6 +6566,12 @@
             "value" : "Aktivieren Sie in den Einstellungen einen Gerätecode."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στις Ρυθμίσεις, ενεργοποιήστε κωδικό πρόσβασης συσκευής."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6389,6 +6695,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In dieser Version können Sie auf Ihrem Telefon einen Tresor einrichten. Die Übungen verwenden Beispieldaten. Dabei werden nie Telefone gekoppelt und nie Anfragen gesendet."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σε αυτή την έκδοση μπορείτε να ρυθμίσετε μια θυρίδα στο τηλέφωνό σας. Οι ασκήσεις χρησιμοποιούν δείγματα δεδομένων. Δεν συνδέουν ποτέ τηλέφωνα ούτε στέλνουν αιτήματα."
           }
         },
         "en" : {
@@ -6516,6 +6828,12 @@
             "value" : "Schlüssel für eingehende Anfragen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κλειδί για εισερχόμενα αιτήματα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6639,6 +6957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es beginnt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ξεκινά"
           }
         },
         "en" : {
@@ -6766,6 +7090,12 @@
             "value" : "Tresor sperren"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κλείδωμα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6889,6 +7219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beim Sperren des Tresors wird der nicht gespeicherte Name verworfen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το κλείδωμα της θυρίδας απορρίπτει το μη αποθηκευμένο όνομα."
           }
         },
         "en" : {
@@ -7016,6 +7352,12 @@
             "value" : "Treffen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συνάντηση."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7139,6 +7481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mein Tresor"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η θυρίδα μου"
           }
         },
         "en" : {
@@ -7266,6 +7614,12 @@
             "value" : "Nächste Szene"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επόμενη σκηνή"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7389,6 +7743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eine Anfrage."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ένα αίτημα."
           }
         },
         "en" : {
@@ -7516,6 +7876,12 @@
             "value" : "Auf diesem Gerät öffnen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άνοιγμα σε αυτή τη συσκευή"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7636,6 +8002,12 @@
           }
         },
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "el" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -7766,6 +8138,12 @@
             "value" : "Pact kann nicht auf den Tresor zugreifen. Entsperren Sie Ihr Gerät und prüfen Sie erneut."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν έχει πρόσβαση στη θυρίδα. Ξεκλειδώστε τη συσκευή σας και ελέγξτε ξανά."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7889,6 +8267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact kann dieses Format nicht lesen. Prüfen Sie den Tresor erneut."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπορεί να διαβάσει αυτή τη μορφή. Ελέγξτε ξανά τη θυρίδα."
           }
         },
         "en" : {
@@ -8016,6 +8400,12 @@
             "value" : "Pact kann den Tresor nicht verifizieren. Behalten Sie die Daten und prüfen Sie das Gerät erneut."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπορεί να επαληθεύσει τη θυρίδα. Κρατήστε τα δεδομένα και ελέγξτε ξανά τη συσκευή."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8139,6 +8529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact prüft erneut, wenn Sie zurückkehren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact ελέγχει ξανά όταν επιστρέψετε."
           }
         },
         "en" : {
@@ -8266,6 +8662,12 @@
             "value" : "Pact konnte den Vorgang nicht abschließen. Versuchen Sie es erneut."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπόρεσε να ολοκληρώσει την ενέργεια. Δοκιμάστε ξανά."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8389,6 +8791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact speichert Ihre verschlüsselten Daten auf diesem Gerät."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact αποθηκεύει τα κρυπτογραφημένα δεδομένα σας σε αυτή τη συσκευή."
           }
         },
         "en" : {
@@ -8516,6 +8924,12 @@
             "value" : "Pausieren"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Παύση"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8639,6 +9053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Persönlich"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προσωπικά"
           }
         },
         "en" : {
@@ -8766,6 +9186,12 @@
             "value" : "Abspielen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναπαραγωγή"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8889,6 +9315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einstellungen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προτιμήσεις"
           }
         },
         "en" : {
@@ -9016,6 +9448,12 @@
             "value" : "Beispielantwort lesen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανάγνωση δείγματος απάντησης"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9139,6 +9577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Echte Bitte?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αληθινό αίτημα;"
           }
         },
         "en" : {
@@ -9266,6 +9710,12 @@
             "value" : "Empfangsschlüssel gewechselt."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το κλειδί παραλήπτη άλλαξε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9389,6 +9839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verschlüsselungsschlüssel erneuern"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αλλαγή κλειδιού κρυπτογράφησης"
           }
         },
         "en" : {
@@ -9516,6 +9972,12 @@
             "value" : "Schlüssel erneuern"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αλλαγή κλειδιού"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9639,6 +10101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Empfangsschlüssel erneuern"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αλλαγή κλειδιού παραλήπτη"
           }
         },
         "en" : {
@@ -9766,6 +10234,12 @@
             "value" : "Empfangsschlüssel erneuern?"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να αλλάξει το κλειδί παραλήπτη;"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9889,6 +10363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Name speichern"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποθήκευση ονόματος"
           }
         },
         "en" : {
@@ -10016,6 +10496,12 @@
             "value" : "Gespeicherter Name"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποθηκευμένο όνομα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10139,6 +10625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Name wird gespeichert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποθήκευση ονόματος"
           }
         },
         "en" : {
@@ -10266,6 +10758,12 @@
             "value" : "Beispiel ansehen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείτε ένα παράδειγμα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10389,6 +10887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gerätecode einrichten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ορίστε κωδικό πρόσβασης συσκευής"
           }
         },
         "en" : {
@@ -10516,6 +11020,12 @@
             "value" : "Einrichtung unvollständig"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η ρύθμιση δεν ολοκληρώθηκε"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10639,6 +11149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anmeldung abgebrochen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η είσοδος στη θυρίδα ακυρώθηκε"
           }
         },
         "en" : {
@@ -10766,6 +11282,12 @@
             "value" : "Signierte Antwort."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υπογεγραμμένη απάντηση."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10889,6 +11411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jemand, dessen Stimme wie die von Boris klingt, ruft Anna an und bittet sie, Geld zu überweisen. Sie legt auf. Wie kann sie prüfen, wer angefragt hat?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κάποιος με φωνή σαν του Boris τηλεφωνεί στην Anna και της ζητά να μεταφέρει χρήματα. Η Anna το κλείνει. Πώς μπορεί να ελέγξει ποιος έκανε το αίτημα;"
           }
         },
         "en" : {
@@ -11016,6 +11544,12 @@
             "value" : "Gespeicherte Daten"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποθηκευμένα δεδομένα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11139,6 +11673,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Änderung ist möglicherweise gespeichert. Entsperren Sie den Tresor, um sie zu prüfen. Pact wiederholt die Änderung nicht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η αλλαγή ίσως αποθηκεύτηκε. Ξεκλειδώστε τη θυρίδα για να την ελέγξετε. Το Pact δεν θα επαναλάβει την αλλαγή."
           }
         },
         "en" : {
@@ -11266,6 +11806,12 @@
             "value" : "Der Verschlüsselungsschlüssel schützt die Daten auf diesem Gerät. Beim Wechsel bleiben Ihre gespeicherten Daten erhalten."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το κλειδί κρυπτογράφησης προστατεύει δεδομένα σε αυτή τη συσκευή. Η αλλαγή του διατηρεί τα αποθηκευμένα δεδομένα σας."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11389,6 +11935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Nummer erhöht sich, wenn Sie den Schlüssel wechseln."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ο αριθμός αυξάνεται όταν αλλάζετε το κλειδί."
           }
         },
         "en" : {
@@ -11516,6 +12068,12 @@
             "value" : "Der vorherige Schlüssel kann nur noch bis zu 24 Stunden Anfragen empfangen. Ein Neustart, eine unsichere Uhrzeit oder eine weitere Erneuerung beendet diesen Zeitraum sofort. Danach kann Pact keine Anfragen für den vorherigen Schlüssel öffnen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το προηγούμενο κλειδί μπορεί μόνο να λαμβάνει αιτήματα, το πολύ για 24 ώρες. Μια επανεκκίνηση, ένα αβέβαιο ρολόι ή μια νέα αλλαγή κλειδιού τερματίζει αμέσως αυτή την περίοδο. Μετά από αυτό, το Pact δεν μπορεί να ανοίξει αιτήματα για το προηγούμενο κλειδί."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11639,6 +12197,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Empfangsschlüssel öffnet eingehende Anfragen. Ein separater Schlüssel schützt gespeicherte Daten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το κλειδί παραλήπτη ανοίγει τα εισερχόμενα αιτήματα. Χωριστό κλειδί προστατεύει τα αποθηκευμένα δεδομένα."
           }
         },
         "en" : {
@@ -11766,6 +12330,12 @@
             "value" : "Der gespeicherte Name wurde geändert. Wählen Sie erneut einen Namen oder verwenden Sie den gespeicherten."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το αποθηκευμένο όνομα άλλαξε. Επιλέξτε ξανά όνομα ή χρησιμοποιήστε το αποθηκευμένο όνομα."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11889,6 +12459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Telefon, das Anna mit Boris gekoppelt hat, hat eine Ablehnung für diese Anfrage signiert. Anna sendet kein Geld."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το τηλέφωνο του Boris, με το οποίο η Anna έκανε σύζευξη, υπέγραψε απόρριψη για αυτό το αίτημα. Η Anna δεν στέλνει χρήματα."
           }
         },
         "en" : {
@@ -12016,6 +12592,12 @@
             "value" : "Der gespeicherte Empfangsschlüssel passt zu diesem Tresor."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το αποθηκευμένο κλειδί παραλήπτη ταιριάζει με αυτή τη θυρίδα."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12139,6 +12721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Tresor wurde geändert. Entsperren Sie ihn erneut."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η θυρίδα άλλαξε. Ξεκλειδώστε την ξανά."
           }
         },
         "en" : {
@@ -12266,6 +12854,12 @@
             "value" : "Der Tresor ist gesperrt. Prüfen Sie ihn erneut, um ihn zu entsperren."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η θυρίδα είναι κλειδωμένη. Ελέγξτε την ξανά για να την ξεκλειδώσετε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12389,6 +12983,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Prüfungen testen nicht den Zugriff auf den Tresor."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτοί οι έλεγχοι δεν δοκιμάζουν την πρόσβαση στη θυρίδα."
           }
         },
         "en" : {
@@ -12516,6 +13116,12 @@
             "value" : "Dieses Gerät hat keine geschützte Hardware für Schlüssel. Der Tresor bewahrt seine Schlüssel im System-Schlüsselbund auf."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή η συσκευή δεν έχει προστατευμένο υλικό για κλειδιά. Η θυρίδα κρατά τα κλειδιά της στην κλειδοθήκη του συστήματος."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12639,6 +13245,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieses Gerät hat geschützte Hardware für Schlüssel. Signaturschlüssel müssen separat geprüft werden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή η συσκευή έχει προστατευμένο υλικό για κλειδιά. Τα κλειδιά υπογραφής χρειάζονται χωριστό έλεγχο."
           }
         },
         "en" : {
@@ -12766,6 +13378,12 @@
             "value" : "Dieser Name hilft Ihnen, den Tresor auf diesem Gerät zu erkennen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτό το όνομα σας βοηθά να αναγνωρίζετε τη θυρίδα σε αυτή τη συσκευή."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12889,6 +13507,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Einstellung gilt, bis Sie Pact neu starten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή η ρύθμιση ισχύει ώσπου να κάνετε επανεκκίνηση του Pact."
           }
         },
         "en" : {
@@ -13016,6 +13640,12 @@
             "value" : "Dieser Tresor verwendet ein früheres Format. Aktualisieren Sie ihn, um das Journal zu nutzen. Danach können ältere Versionen von Pact ihn nicht öffnen. Sie können die Aktualisierung nicht rückgängig machen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή η θυρίδα χρησιμοποιεί παλαιότερη μορφή. Αναβαθμίστε την για να χρησιμοποιήσετε το ημερολόγιο. Μετά την αναβάθμιση, παλαιότερες εκδόσεις του Pact δεν μπορούν να την ανοίξουν. Η αναβάθμιση δεν αναιρείται."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13139,6 +13769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser Tresor verwendet das aktuelle Format. Das Journal zeigt nur lokale Einträge. Der Austausch ist in der Release-Version deaktiviert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή η θυρίδα χρησιμοποιεί την τρέχουσα μορφή. Το ημερολόγιο δείχνει μόνο τοπικές εγγραφές. Η ανταλλαγή είναι απενεργοποιημένη στην έκδοση κυκλοφορίας."
           }
         },
         "en" : {
@@ -13266,6 +13902,12 @@
             "value" : "Um das Tresorformat zu sehen, entsperren Sie den Tresor und öffnen Sie „Lokales Journal“. Beim Vorbereiten des Journals wird ein Tresor mit früherem Format aktualisiert."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Για να δείτε τη μορφή της θυρίδας, ξεκλειδώστε τη θυρίδα και ανοίξτε το Τοπικό ημερολόγιο. Η προετοιμασία του ημερολογίου αναβαθμίζει μια θυρίδα παλαιότερης μορφής."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13389,6 +14031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut versuchen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δοκιμάστε ξανά"
           }
         },
         "en" : {
@@ -13516,6 +14164,12 @@
             "value" : "Probieren Sie es"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δοκιμάστε το"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13639,6 +14293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beispielcodes ausprobieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δοκιμή δειγμάτων κωδικών"
           }
         },
         "en" : {
@@ -13766,6 +14426,12 @@
             "value" : "Tresor entsperren"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ξεκλείδωμα θυρίδας"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13889,6 +14555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tresor wird entsperrt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ξεκλείδωμα θυρίδας"
           }
         },
         "en" : {
@@ -14016,6 +14688,12 @@
             "value" : "Nicht gespeicherte Änderung"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μη αποθηκευμένη αλλαγή"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14139,6 +14817,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwenden Sie die biometrische Authentifizierung oder Ihren Gerätecode."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρησιμοποιήστε βιομετρικό έλεγχο ταυτότητας ή τον κωδικό πρόσβασης της συσκευής σας."
           }
         },
         "en" : {
@@ -14266,6 +14950,12 @@
             "value" : "Gespeicherten Namen verwenden"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρήση του αποθηκευμένου ονόματος"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14389,6 +15079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwenden Sie Ihren Gerätecode."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρησιμοποιήστε τον κωδικό πρόσβασης της συσκευής σας."
           }
         },
         "en" : {
@@ -14516,6 +15212,12 @@
             "value" : "Tresor"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Θυρίδα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14639,6 +15341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tresor geprüft. Prüfen Sie die aktuellen Werte. Pact hat die Änderung nicht wiederholt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η θυρίδα ελέγχθηκε. Εξετάστε τις τρέχουσες τιμές. Το Pact δεν επανέλαβε την αλλαγή."
           }
         },
         "en" : {
@@ -14766,6 +15474,12 @@
             "value" : "Tresor gesperrt"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η θυρίδα είναι κλειδωμένη"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14889,6 +15603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tresorname"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Όνομα θυρίδας"
           }
         },
         "en" : {
@@ -15016,6 +15736,12 @@
             "value" : "Tresorname gespeichert."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το όνομα της θυρίδας αποθηκεύτηκε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15139,6 +15865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tresor nicht verfügbar"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η θυρίδα δεν είναι διαθέσιμη"
           }
         },
         "en" : {
@@ -15266,6 +15998,12 @@
             "value" : "Und wenn die Antwort"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κι αν η απάντηση"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15389,6 +16127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arbeit"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εργασία"
           }
         },
         "en" : {
@@ -15516,6 +16260,12 @@
             "value" : "Ihr lokaler Tresor"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η τοπική σας θυρίδα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15639,6 +16389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ihr Tresor ist gesperrt. Sie können es erneut versuchen, wenn Sie bereit sind."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η θυρίδα σας είναι κλειδωμένη. Μπορείτε να δοκιμάσετε ξανά όταν είστε έτοιμοι."
           }
         },
         "en" : {
@@ -15766,6 +16522,12 @@
             "value" : "persönlich."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "διά ζώσης."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15889,6 +16651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ja lautet?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "είναι ναι;"
           }
         },
         "en" : {
@@ -16016,6 +16784,12 @@
             "value" : "selbst aus."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "και εσείς."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16139,6 +16913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lokales Journal"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τοπικό ημερολόγιο"
           }
         },
         "en" : {
@@ -16266,6 +17046,12 @@
             "value" : "Nicht vorbereitet"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν έχει προετοιμαστεί"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16389,6 +17175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vorbereitet"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έχει προετοιμαστεί"
           }
         },
         "en" : {
@@ -16516,6 +17308,12 @@
             "value" : "Lokales Journal vorbereitet."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το τοπικό ημερολόγιο προετοιμάστηκε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16639,6 +17437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine lokalen Kontakte."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν υπάρχουν τοπικές επαφές."
           }
         },
         "en" : {
@@ -16766,6 +17570,12 @@
             "value" : "Bereiten Sie ein privates Journal für Kontaktbeschränkungen und Anfrageverlauf auf diesem Gerät vor."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προετοιμάστε σε αυτή τη συσκευή ένα ιδιωτικό ημερολόγιο για περιορισμούς επαφών και ιστορικό αιτημάτων."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16889,6 +17699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Journal wird vorbereitet"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προετοιμασία ημερολογίου"
           }
         },
         "en" : {
@@ -17016,6 +17832,12 @@
             "value" : "Journal vorbereiten"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προετοιμασία ημερολογίου"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17139,6 +17961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Aktualisierung importiert keine Testdaten und aktiviert keinen öffentlichen Austausch."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η αναβάθμιση δεν εισάγει δοκιμαστικά δεδομένα ούτε ενεργοποιεί δημόσια ανταλλαγή."
           }
         },
         "en" : {
@@ -17266,6 +18094,12 @@
             "value" : "Diesen Tresor aktualisieren?"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να αναβαθμιστεί αυτή η θυρίδα;"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17389,6 +18223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tresor aktualisieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναβάθμιση θυρίδας"
           }
         },
         "en" : {
@@ -17516,6 +18356,12 @@
             "value" : "Ältere Versionen von Pact können diesen Tresor dann nicht mehr öffnen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Παλαιότερες εκδόσεις του Pact δεν θα ανοίγουν πια αυτή τη θυρίδα."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17639,6 +18485,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Empfangene Anfrage"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αίτημα που λήφθηκε"
           }
         },
         "en" : {
@@ -17766,6 +18618,12 @@
             "value" : "Gesendete Anfrage"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αίτημα που στάλθηκε"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17889,6 +18747,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Frist"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προθεσμία"
           }
         },
         "en" : {
@@ -18016,6 +18880,12 @@
             "value" : "Aktiv"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ενεργή"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18139,6 +19009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ausgesetzt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σε αναστολή"
           }
         },
         "en" : {
@@ -18266,6 +19142,12 @@
             "value" : "Widerrufen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανακλήθηκε"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18389,6 +19271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prüfung ausstehend"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναμένει εξέταση"
           }
         },
         "en" : {
@@ -18516,6 +19404,12 @@
             "value" : "Antwort ausstehend"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναμένει απάντηση"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18639,6 +19533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Genehmigt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εγκρίθηκε"
           }
         },
         "en" : {
@@ -18766,6 +19666,12 @@
             "value" : "Abgelehnt"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απορρίφθηκε"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18889,6 +19795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abgelaufen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έληξε"
           }
         },
         "en" : {
@@ -19016,6 +19928,12 @@
             "value" : "Durch eine Vertrauensänderung ungültig"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ακυρώθηκε λόγω αλλαγής εμπιστοσύνης"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19139,6 +20057,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zugriffsverlauf"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ιστορικό πρόσβασης"
           }
         },
         "en" : {
@@ -19266,6 +20190,12 @@
             "value" : "Eine neue Prüfung ist erforderlich. Es wurde keine Antwort gespeichert."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απαιτείται νέα εξέταση. Δεν αποθηκεύτηκε απάντηση."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19389,6 +20319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warten Sie auf eine Antwort. Wiederholen Sie die Anfrage nicht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Περιμένετε απάντηση. Μην επαναλάβετε το αίτημα."
           }
         },
         "en" : {
@@ -19516,6 +20452,12 @@
             "value" : "Eine Antwort wurde gespeichert. Signieren Sie nicht erneut. Eine Zustellung ist hier nicht verfügbar."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μια απάντηση αποθηκεύτηκε. Μην υπογράψετε ξανά. Η παράδοση δεν είναι διαθέσιμη εδώ."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19639,6 +20581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prüfen Sie das gespeicherte Ergebnis."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ελέγξτε το αποθηκευμένο αποτέλεσμα."
           }
         },
         "en" : {
@@ -19766,6 +20714,12 @@
             "value" : "Sperren Sie den Tresor und öffnen Sie ihn erneut, um den gespeicherten Stand zu prüfen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κλειδώστε και ανοίξτε ξανά τη θυρίδα για να ελέγξετε την αποθηκευμένη κατάσταση."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19889,6 +20843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heben Sie die Zugriffsbeschränkung vor einer neuen Anfrage auf."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διευθετήστε τον περιορισμό πρόσβασης πριν από νέο αίτημα."
           }
         },
         "en" : {
@@ -20016,6 +20976,12 @@
             "value" : "Das Journal ist fast voll. Ein neuer Eintrag passt eventuell nicht mehr hinein."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το ημερολόγιο είναι σχεδόν γεμάτο. Μια νέα καταχώριση μπορεί να μη χωρέσει."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20139,6 +21105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entfernbare Bytes"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte που μπορούν να αφαιρεθούν"
           }
         },
         "en" : {
@@ -20266,6 +21238,12 @@
             "value" : "Journal-Kapazität"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χωρητικότητα ημερολογίου"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20389,6 +21367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnose"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγνωστικά"
           }
         },
         "en" : {
@@ -20516,6 +21500,12 @@
             "value" : "Geräteprüfungen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έλεγχοι συσκευής"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20639,6 +21629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Build-Bericht teilen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κοινοποίηση αναφοράς έκδοσης"
           }
         },
         "en" : {
@@ -20766,6 +21762,12 @@
             "value" : "Pact konnte die Version des Kerns nicht lesen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπόρεσε να διαβάσει την έκδοση του πυρήνα."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20889,6 +21891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Build-Bericht"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναφορά έκδοσης"
           }
         },
         "en" : {
@@ -21016,6 +22024,12 @@
             "value" : "Nur der Text in diesem Abschnitt wird geteilt. Geräteprüfungen bleiben auf diesem Telefon."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κοινοποιείται μόνο το κείμενο αυτής της ενότητας. Οι έλεγχοι συσκευής μένουν σε αυτό το τηλέφωνο."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21139,6 +22153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anfrage- und Antwortdaten löschen?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να διαγραφούν τα δεδομένα αιτημάτων και απαντήσεων;"
           }
         },
         "en" : {
@@ -21266,6 +22286,12 @@
             "value" : "Daten geschlossener Einträge löschen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή δεδομένων κλειστών καταχωρίσεων"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21389,6 +22415,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anfrage- und Antwortdaten gelöscht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα δεδομένα αιτημάτων και απαντήσεων διαγράφηκαν."
           }
         },
         "en" : {
@@ -21516,6 +22548,12 @@
             "value" : "Tage nach der Frist bis zur automatischen Bereinigung"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ημέρες μετά την προθεσμία πριν από την αυτόματη εκκαθάριση"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21639,6 +22677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Damit werden Anfrage- und Antwortdaten geschlossener Einträge, auch neuerer, dauerhaft entfernt. Offene Vorgänge und noch zustellbare Antworten bleiben erhalten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έτσι αφαιρούνται οριστικά τα δεδομένα αιτημάτων και απαντήσεων των κλειστών καταχωρίσεων, ακόμη και των πρόσφατων. Οι ενέργειες σε εκκρεμότητα και οι απαντήσεις που είναι ακόμη διαθέσιμες για παράδοση διατηρούνται."
           }
         },
         "en" : {
@@ -21766,6 +22810,12 @@
             "value" : "Ein lokaler Name verifiziert diesen Kontakt nicht."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ένα τοπικό όνομα δεν επαληθεύει αυτή την επαφή."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21889,6 +22939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein Neustart oder eine Uhränderung kann das Zeitfenster früher schließen. Öffnen Sie den Tresor erneut, um den aktuellen Stand zu prüfen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μια επανεκκίνηση ή μια αλλαγή ρολογιού μπορεί να κλείσει νωρίτερα το χρονικό περιθώριο. Ανοίξτε ξανά τη θυρίδα για να ελέγξετε την τρέχουσα κατάσταση."
           }
         },
         "en" : {

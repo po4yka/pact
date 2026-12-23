@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Πληροφορίες για το Pact</string>
+    <string name="about_core_version_label">Έκδοση του πυρήνα Rust</string>
+    <string name="about_profiles_title">Κρυπτογραφικά προφίλ</string>
+    <string name="about_profiles_note">Οι μορφές αυτών των προφίλ είναι υπό εξέταση.</string>
+    <string name="about_loading">Φόρτωση</string>
+    <string name="about_retry">Δοκιμάστε ξανά</string>
+
+    <string name="about_technical">Τεχνικές λεπτομέρειες</string>
+    <string name="profile_used">Χρησιμοποιείται σε αυτή την έκδοση</string>
+    <string name="profile_unused">Δεν χρησιμοποιείται σε αυτή την έκδοση</string>
+    <string name="profile_select">Επιλέξτε προφίλ</string>
+    <string name="profile_back">Πίσω στα προφίλ</string>
+    <string name="profile_title">Προφίλ</string>
+    <string name="profile_status_label">Κατάσταση</string>
+    <string name="profile_unknown">Αυτή η έκδοση του Pact δεν γνωρίζει αυτό το προφίλ.</string>
+
+    <string name="profile_purpose_signature">Ψηφιακές υπογραφές</string>
+    <string name="profile_purpose_capsule_encryption">Κρυπτογράφηση καψουλών</string>
+    <string name="profile_purpose_local_storage_encryption">Κρυπτογράφηση θυρίδας</string>
+
+    <string name="profile_status_implemented_candidate">Υλοποιημένη υποψήφια λύση</string>
+    <string name="profile_status_implemented_candidate_description">Το Pact χρησιμοποιεί αυτή την υποψήφια λύση για να κρυπτογραφεί τα τοπικά δεδομένα της θυρίδας. Η μορφή της είναι υπό εξέταση.</string>
+    <string name="profile_status_candidate">Υποψήφια λύση</string>
+    <string name="profile_status_candidate_description">Αυτό το προφίλ είναι υπό εξέταση. Αυτή η έκδοση του Pact δεν το χρησιμοποιεί.</string>
+
+    <string name="error_unsupported_capability">Αυτή η συσκευή ή αυτή η έκδοση του Pact δεν έχει την απαραίτητη δυνατότητα.</string>
+    <string name="error_locked">Το Pact είναι κλειδωμένο.</string>
+    <string name="error_cancelled">Η ενέργεια ακυρώθηκε.</string>
+    <string name="error_invalid_evidence">Μια απόδειξη δεν είναι έγκυρη. Το Pact απέρριψε την ενέργεια.</string>
+    <string name="error_stale_state">Τα δεδομένα δεν είναι τρέχοντα. Το Pact απέρριψε την ενέργεια.</string>
+    <string name="error_storage_failure">Το Pact δεν μπόρεσε να διαβάσει ή να γράψει τα δεδομένα του.</string>
+    <string name="error_malformed_input">Τα δεδομένα έχουν εσφαλμένη μορφή. Το Pact τα απέρριψε.</string>
+    <string name="error_internal_failure">Παρουσιάστηκε εσωτερικό σφάλμα στο Pact. Η ενέργεια δεν έχει αποτέλεσμα.</string>
+    <string name="error_outcome_unknown">Το Pact δεν μπόρεσε να επιβεβαιώσει το αποτέλεσμα. Ανοίξτε ξανά τα δεδομένα για να δείτε την τρέχουσα κατάσταση.</string>
+    <string name="about_token_label">Διαιρεμένη σφραγίδα Pact</string>
+    <string name="about_token_open">Χωρισμός των δύο μισών</string>
+    <string name="about_token_close">Ένωση των δύο μισών</string>
+    <string name="about_token_apart">Χωρισμένα</string>
+    <string name="about_token_aligned">Ευθυγραμμισμένα</string>
+    <string name="about_token_story">Η τομή και η σφραγίδα δείχνουν πώς ταιριάζουν τα δύο μισά μιας συμφωνίας. Στο Pact, εσείς και η επαφή σας συγκρίνετε κωδικούς.</string>
+    <string name="about_token_hint">Πατήστε τη σφραγίδα ή σύρετέ την στο πλάι.</string>
+    <string name="about_token_tap">Πατήστε τη σφραγίδα για να χωρίσετε ή να ευθυγραμμίσετε τα δύο μισά.</string>
+    <string name="diagnostics">Διαγνωστικά</string>
+    <string name="diagnostics_policy">Η ανταλλαγή είναι απενεργοποιημένη στην έκδοση κυκλοφορίας. Τα προφίλ πρωτοκόλλου χρειάζονται ακόμη έγκριση.</string>
+    <string name="diagnostics_format">Ξεκλειδώστε τη θυρίδα και ανοίξτε το Τοπικό ημερολόγιο για να δείτε την τρέχουσα μορφή. Αναβαθμίστε μια θυρίδα παλαιότερης μορφής για να χρησιμοποιήσετε το ημερολόγιο.</string>
+    <string name="diagnostics_report">Αναφορά έκδοσης</string>
+    <string name="diagnostics_privacy">Κοινοποιείται μόνο αυτή η αναφορά. Οι έλεγχοι συσκευής μένουν σε αυτό το τηλέφωνο.</string>
+    <string name="diagnostics_share">Κοινοποίηση αναφοράς έκδοσης</string>
+    <string name="diagnostics_close">Κλείσιμο</string>
+    <string name="diagnostics_unavailable">Το Pact δεν μπόρεσε να διαβάσει την έκδοση του πυρήνα.</string>
+    <string name="diagnostics_share_failed">Το Pact δεν μπόρεσε να ανοίξει το μενού κοινοποίησης.</string>
+</resources>

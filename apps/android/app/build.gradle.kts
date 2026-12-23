@@ -24,6 +24,7 @@ android {
             listOf(
                 "ar",
                 "de",
+                "el",
                 "en",
                 "fr",
                 "hi",

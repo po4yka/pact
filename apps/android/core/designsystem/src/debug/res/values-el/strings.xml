@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">Τα κλειδιά επαληθεύτηκαν διά ζώσης</string>
+    <string name="preview_fact_device">Η απάντηση προέρχεται από την επιτρεπόμενη συσκευή της επαφής Boris</string>
+    <string name="preview_fact_request">Το αίτημα με αυτά τα στοιχεία πληρωμής επιβεβαιώθηκε</string>
+    <string name="preview_fact_fresh">Η απάντηση αφορά το τρέχον αίτημά σας</string>
+    <string name="preview_fact_check">Χρειάζεται νέος έλεγχος</string>
+    <string name="preview_fact_check_detail">Το Pact δεν μπόρεσε να λάβει τα τρέχοντα δεδομένα κλειδιών αυτής της επαφής.</string>
+
+    <string name="preview_section_terms">Όροι</string>
+    <string name="preview_section_result">Αποτέλεσμα</string>
+    <string name="preview_term_amount">Ποσό</string>
+    <string name="preview_term_payee">Δικαιούχος</string>
+    <string name="preview_term_account">Λογαριασμός</string>
+    <string name="preview_term_purpose">Αιτιολογία</string>
+    <string name="preview_term_answer_by">Απάντηση έως</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Ενοίκιο Δεκεμβρίου, το διαμέρισμα στον δεύτερο όροφο</string>
+    <string name="preview_value_answer_by">2 Δεκεμβρίου 2026, 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Pixel του Boris</string>
+</resources>
