@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Esercitazione</string>
+    <string name="request_lesson">Leggi una risposta</string>
+    <string name="request_notice">Solo esercitazione. Questo esercizio non invia richieste.</string>
+    <string name="request_question">Cosa puoi concludere?</string>
+    <string name="contact_lesson">Confronta due codici</string>
+    <string name="contact_notice">Codici di esempio. Nessun dispositivo viene collegato.</string>
+    <string name="contact_instruction">Confronta ogni coppia. I segni servono solo a ricordare a che riga sei.</string>
+    <string name="contact_same">Tutte le righe coincidono</string>
+    <string name="contact_explain">Di persona, ogni telefono mostra una colonna. Confrontate le righe con lo stesso numero. Fermatevi se un carattere è diverso.</string>
+    <string name="contact_equal">Tutte le righe coincidono. Un controllo reale richiede anche che tu confermi chi è con te.</string>
+    <string name="contact_difference">I codici sono diversi nella riga %1$s. Interrompi il confronto.</string>
+    <string name="contact_row">Riga %1$s</string>
+    <string name="contact_retry">Nuovi codici</string>
+    <string name="lesson_correct">Corretto</string>
+    <string name="lesson_review">Controlla la spiegazione</string>
+    <string name="lesson_next">Esempio successivo</string>
+    <string name="lesson_reset">Ricomincia</string>
+    <string name="lesson_count">Esempio %1$s di %2$s</string>
+    <string name="request_decline">Il dispositivo ha firmato un rifiuto. Entrambe le firme sono valide.</string>
+    <string name="request_decline_why">Le firme indicano quali chiavi del dispositivo hanno firmato la risposta. Il dispositivo ha rifiutato la richiesta.</string>
+    <string name="request_expired">La scadenza è passata prima dell’arrivo della risposta.</string>
+    <string name="request_expired_why">Una risposta in ritardo non può confermare questa richiesta. Se serve, avvia un nuovo controllo.</string>
+    <string name="request_invalid">Una firma non corrisponde alla chiave prevista.</string>
+    <string name="request_invalid_why">Non puoi fare affidamento su questa risposta. Controllate insieme le chiavi di persona.</string>
+    <string name="request_unknown">L’app si è chiusa prima di poter verificare il risultato dell’invio di una risposta.</string>
+    <string name="request_unknown_why">Controlla lo stato salvato prima di riprovare. Un’interruzione non dimostra che l’invio non sia riuscito.</string>
+    <string name="request_approve">Il dispositivo ha firmato un’approvazione. Entrambe le firme sono valide e il controllo della scadenza ha avuto esito positivo.</string>
+    <string name="request_approve_why">Il dispositivo ha approvato questa richiesta. Questo non dimostra che un pagamento sia avvenuto.</string>
+    <string name="approved">Richiesta approvata</string>
+    <string name="declined">Richiesta rifiutata</string>
+    <string name="invalid">Impossibile verificare la risposta</string>
+    <string name="expired">Scadenza superata</string>
+    <string name="unknown">Esito sconosciuto</string>
+    <string name="requests_title">Risposta di esempio</string>
+    <string name="contacts_title">Codici di esempio</string>
+    <string name="lesson_your_answer">La tua risposta: %1$s</string>
+    <string name="lesson_correct_answer">Risposta corretta: %1$s</string>
+    <string name="contact_marked">Righe segnate: %1$s di %2$s</string>
+    <string name="contact_different">I codici sono diversi</string>
+    <string name="contact_which">Quale riga è diversa?</string>
+    <string name="contact_back">Torna ai codici</string>
+</resources>

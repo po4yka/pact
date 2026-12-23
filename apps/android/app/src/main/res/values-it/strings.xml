@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Autorizza l’accesso alla cassaforte</string>
+    <string name="vault_prompt_subtitle">Usa la biometria o la credenziale del dispositivo per questa operazione sulla chiave.</string>
+    <string name="tab_vault">Cassaforte</string>
+    <string name="shortcut_open">Apri Pact</string>
+    <string name="shortcut_lock_short">Blocca cassaforte</string>
+    <string name="shortcut_lock_long">Blocca la cassaforte</string>
+    <string name="preview_payment">Vedi l’anteprima di una richiesta di pagamento</string>
+    <string name="contacts_prompt_title">Apri i contatti salvati</string>
+    <string name="tab_examples">Esempi</string>
+    <string name="tab_codes">Codici</string>
+    <string name="tab_settings">Impostazioni</string>
+    <string name="practice_contacts">Apri contatti</string>
+    <string name="practice_requests">Apri richieste</string>
+    <string name="settings_practice">Esercitazione</string>
+    <string name="settings_help">Aiuto</string>
+    <string name="practice_finish">Termina l’esercitazione</string>
+    <string name="practice_codes">Confronta codici di esempio</string>
+    <string name="practice_replies">Leggi una risposta di esempio</string>
+    <string name="system_settings">Impostazioni di sistema di Pact</string>
+    <string name="about_pact">Informazioni su Pact</string>
+    <string name="mode_trial">Modalità di prova. Apri Contatti per fare un abbinamento o riprendere uno scambio di test.</string>
+    <string name="mode_local">Modalità locale. Prova una risposta di esempio. Puoi vedere l’anteprima delle bozze, ma non puoi inviarle.</string>
+    <string name="import_lock">Imposta un blocco schermo, poi apri di nuovo l’elemento condiviso.</string>
+    <string name="import_unavailable">Pact non è riuscito ad aprire questo elemento. Interrompi la registrazione dello schermo se è attiva, poi apri di nuovo l’elemento.</string>
+    <string name="import_retry">Apri di nuovo</string>
+    <string name="import_close">Chiudi</string>
+</resources>
