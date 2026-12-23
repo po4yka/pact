@@ -15,6 +15,12 @@
             "state" : "translated",
             "value" : "Закрыть"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapat"
+          }
         }
       }
     },
@@ -31,6 +37,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Действие отменено"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İşlem iptal edildi"
           }
         }
       }
@@ -49,6 +61,12 @@
             "state" : "translated",
             "value" : "Анна и Борис встретились, чтобы выполнить сопряжение телефонов. У двух частей договора совпадают края. Оба кода должны совпасть на обоих телефонах. Если хоть один знак отличается, остановитесь."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna ve Boris telefonlarını eşleştirmek için buluştu. Bölünmüş bir anlaşmanın kenarları birbirine oturur. İki kod da iki telefonda aynı olmalı. Tek karakter farklıysa durun."
+          }
         }
       }
     },
@@ -65,6 +83,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Анна отправляет зашифрованный запрос на телефон, сопряжение с которым она выполнила при встрече с Борисом. В запросе указаны получатель, сумма и срок для ответа."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna, Boris ile eşleştirdiği telefona şifreli bir istek gönderiyor. İstekte alıcı, tutar ve yanıt için son süre yazıyor."
           }
         }
       }
@@ -83,6 +107,12 @@
             "state" : "translated",
             "value" : "Во время последней проверки в Pact ещё хранился ключ получателя версии %@."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son kontrolde Pact, alıcı anahtarının %@ sürümünü tutuyordu."
+          }
         }
       }
     },
@@ -99,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Назад"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri"
           }
         }
       }
@@ -117,6 +153,12 @@
             "state" : "translated",
             "value" : "На обоих телефонах один и тот же учебный код. 2, 4, 7."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki telefon da aynı örnek kodu gösteriyor. 2, 4, 7."
+          }
         }
       }
     },
@@ -133,6 +175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Зарезервировано байт для открытых запросов"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık istekler için ayrılan bayt"
           }
         }
       }
@@ -151,6 +199,12 @@
             "state" : "translated",
             "value" : "Отменено"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İptal edildi"
+          }
         }
       }
     },
@@ -167,6 +221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Очистка сохраняет историю решений и не освобождает место для новых записей."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temizlik karar geçmişini korur ve yeni kayıtlar için yer açmaz."
           }
         }
       }
@@ -185,6 +245,12 @@
             "state" : "translated",
             "value" : "Обмен в релизной версии отключён. Профили протокола ещё не утверждены."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yayın sürümünde veri alışverişi kapalıdır. Protokol profilleri hâlâ onay bekliyor."
+          }
         }
       }
     },
@@ -201,6 +267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Как проверить просьбу о переводе? В учебном примере сопряжение не выполняется и запросы не отправляются."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir para isteğini nasıl kontrol edebilirsiniz? Bu örnek telefon bağlamaz ve istek göndermez."
           }
         }
       }
@@ -219,6 +291,12 @@
             "state" : "translated",
             "value" : "В этой тестовой версии можно создать хранилище, выполнить сопряжение с контактом и отправлять запросы. В упражнениях только примеры: сопряжение не выполняется и запросы не отправляются."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu test sürümünde bir kasa kurabilir, bir kişiyle eşleşebilir ve istek gönderebilirsiniz. Alıştırmalar örnek veri kullanır. Alıştırmalar hiçbir zaman telefonları bağlamaz veya istek göndermez."
+          }
         }
       }
     },
@@ -235,6 +313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версия ключа %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtar sürümü %@"
           }
         }
       }
@@ -253,6 +337,12 @@
             "state" : "translated",
             "value" : "Pact зашифрует сохранённые данные новым ключом. Данные сохранятся. Вернуться к прежнему ключу нельзя."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kayıtlı veriyi yeni bir anahtarla şifreler. Veriniz kalır. Önceki anahtara dönemezsiniz."
+          }
         }
       }
     },
@@ -269,6 +359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Записи"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlar"
           }
         }
       }
@@ -287,6 +383,12 @@
             "state" : "translated",
             "value" : "Зарезервировано записей для открытых запросов"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık istekler için ayrılan kayıtlar"
+          }
         }
       }
     },
@@ -303,6 +405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сменить ключ шифрования?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şifreleme anahtarı yenilensin mi?"
           }
         }
       }
@@ -321,6 +429,12 @@
             "state" : "translated",
             "value" : "Место, байт"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depolama, bayt"
+          }
         }
       }
     },
@@ -337,6 +451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ответ — «нет»."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt: hayır."
           }
         }
       }
@@ -355,6 +475,12 @@
             "state" : "translated",
             "value" : "Отмена"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vazgeç"
+          }
         }
       }
     },
@@ -371,6 +497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Изменение не подтверждено"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değişiklik doğrulanmadı"
           }
         }
       }
@@ -389,6 +521,12 @@
             "state" : "translated",
             "value" : "Смена ключа шифрования"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şifreleme anahtarı değiştiriliyor"
+          }
         }
       }
     },
@@ -405,6 +543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Смена ключа получателя"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alıcı anahtarı değiştiriliyor"
           }
         }
       }
@@ -423,6 +567,12 @@
             "state" : "translated",
             "value" : "Проверить снова"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden kontrol et"
+          }
         }
       }
     },
@@ -439,6 +589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверить хранение ключа получателя"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alıcı anahtarı depolamasını kontrol et"
           }
         }
       }
@@ -457,6 +613,12 @@
             "state" : "translated",
             "value" : "Проверить последнее изменение"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son değişikliği kontrol edin"
+          }
         }
       }
     },
@@ -473,6 +635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нужно сверить условия и проверить срок. Согласие относится только к этому запросу и не гарантирует, что перевод безопасен."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koşulları ve son süreyi kontrol edin. Onay yalnızca o istek için geçerlidir. Dolandırıcılık olasılığını ortadan kaldırmaz."
           }
         }
       }
@@ -491,6 +659,12 @@
             "state" : "translated",
             "value" : "Проверьте код-пароль в Настройках. Для защиты хранилища на этом устройстве нужен код-пароль."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar’da parolanızı kontrol edin. Pact’in bu cihazdaki kasayı korumak için parolaya ihtiyacı var."
+          }
         }
       }
     },
@@ -507,6 +681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверка ключа получателя"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alıcı anahtarı depolaması kontrol ediliyor"
           }
         }
       }
@@ -525,6 +705,12 @@
             "state" : "translated",
             "value" : "Проверка хранилища"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa kontrol ediliyor"
+          }
         }
       }
     },
@@ -541,6 +727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сверка."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karşılaştırın."
           }
         }
       }
@@ -559,6 +751,12 @@
             "state" : "translated",
             "value" : "Продолжить настройку"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuruluma devam et"
+          }
         }
       }
     },
@@ -575,6 +773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Продолжите настройку на этом устройстве."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulumu bu cihazda sürdürün."
           }
         }
       }
@@ -593,6 +797,12 @@
             "state" : "translated",
             "value" : "Продолжение настройки"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum sürdürülüyor"
+          }
         }
       }
     },
@@ -609,6 +819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Создать хранилище"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa oluştur"
           }
         }
       }
@@ -627,6 +843,12 @@
             "state" : "translated",
             "value" : "Создание хранилища"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa oluşturuluyor"
+          }
         }
       }
     },
@@ -643,6 +865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Решение."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karar verin."
           }
         }
       }
@@ -661,6 +889,12 @@
             "state" : "translated",
             "value" : "Аутентификация на устройстве временно недоступна. Повторите проверку позже."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihaz kimlik doğrulaması geçici olarak kullanılamıyor. Daha sonra yeniden kontrol edin."
+          }
         }
       }
     },
@@ -677,6 +911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Возможности устройства"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihaz desteği"
           }
         }
       }
@@ -695,6 +935,12 @@
             "state" : "translated",
             "value" : "Ключ шифрования изменён."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şifreleme anahtarı değiştirildi."
+          }
         }
       }
     },
@@ -711,6 +957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Точные условия."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kesin koşullar."
           }
         }
       }
@@ -729,6 +981,12 @@
             "state" : "translated",
             "value" : "Пример · %lld из %lld"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek · %1$lld/%2$lld"
+          }
         }
       }
     },
@@ -745,6 +1003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Знакомый голос."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanıdık ses."
           }
         }
       }
@@ -763,6 +1027,12 @@
             "state" : "translated",
             "value" : "Семья"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aile"
+          }
         }
       }
     },
@@ -779,6 +1049,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "К хранилищу"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasaya git"
           }
         }
       }
@@ -797,6 +1073,12 @@
             "state" : "translated",
             "value" : "Тактильные сигналы"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokunsal geri bildirim"
+          }
         }
       }
     },
@@ -813,6 +1095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Как работает Pact"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nasıl çalışır"
           }
         }
       }
@@ -831,6 +1119,12 @@
             "state" : "translated",
             "value" : "В Настройках откройте «Face ID и код-пароль» и включите код-пароль."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar’da Face ID ve Parola’yı açıp bir parola etkinleştirin."
+          }
         }
       }
     },
@@ -847,6 +1141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В Настройках откройте «Touch ID и код-пароль» и включите код-пароль."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar’da Touch ID ve Parola’yı açıp bir parola etkinleştirin."
           }
         }
       }
@@ -865,6 +1165,12 @@
             "state" : "translated",
             "value" : "Включите код-пароль устройства в Настройках."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar’da bir cihaz parolası etkinleştirin."
+          }
         }
       }
     },
@@ -881,6 +1187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В этой версии можно создать хранилище на телефоне. В упражнениях используются учебные данные. Сопряжение не выполняется, запросы не отправляются."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sürümde telefonunuzda bir kasa kurabilirsiniz. Alıştırmalar örnek veri kullanır. Telefon bağlamaz ve istek göndermez."
           }
         }
       }
@@ -899,6 +1211,12 @@
             "state" : "translated",
             "value" : "Ключ для входящих запросов"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelen istekler için anahtar"
+          }
         }
       }
     },
@@ -915,6 +1233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сначала —"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her şey yüz yüze"
           }
         }
       }
@@ -933,6 +1257,12 @@
             "state" : "translated",
             "value" : "Заблокировать хранилище"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasayı kilitle"
+          }
         }
       }
     },
@@ -949,6 +1279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "При блокировке хранилища несохранённое имя будет сброшено."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasayı kilitlerseniz kaydedilmemiş ad silinir."
           }
         }
       }
@@ -967,6 +1303,12 @@
             "state" : "translated",
             "value" : "Встреча."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buluşun."
+          }
         }
       }
     },
@@ -983,6 +1325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Моё хранилище"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasam"
           }
         }
       }
@@ -1001,6 +1349,12 @@
             "state" : "translated",
             "value" : "Следующая сцена"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki sahne"
+          }
         }
       }
     },
@@ -1017,6 +1371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Один запрос."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek istek."
           }
         }
       }
@@ -1035,6 +1395,12 @@
             "state" : "translated",
             "value" : "Открыто на этом устройстве"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihazda aç"
+          }
         }
       }
     },
@@ -1048,6 +1414,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -1069,6 +1441,12 @@
             "state" : "translated",
             "value" : "У Pact нет доступа к хранилищу. Разблокируйте устройство и повторите проверку."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kasaya erişemiyor. Cihazınızın kilidini açıp yeniden kontrol edin."
+          }
         }
       }
     },
@@ -1085,6 +1463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact не может прочитать этот формат. Проверьте хранилище ещё раз."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bu biçimi okuyamıyor. Kasayı yeniden kontrol edin."
           }
         }
       }
@@ -1103,6 +1487,12 @@
             "state" : "translated",
             "value" : "Pact не удалось проверить хранилище. Не удаляйте данные и повторите проверку устройства."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kasayı doğrulayamıyor. Veriyi silmeyin ve cihazı yeniden kontrol edin."
+          }
         }
       }
     },
@@ -1119,6 +1509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact проверит снова, когда вы вернётесь."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Döndüğünüzde Pact yeniden kontrol eder."
           }
         }
       }
@@ -1137,6 +1533,12 @@
             "state" : "translated",
             "value" : "Pact не удалось завершить действие. Попробуйте снова."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact işlemi tamamlayamadı. Yeniden deneyin."
+          }
         }
       }
     },
@@ -1153,6 +1555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact хранит ваши данные на этом устройстве в зашифрованном виде."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact şifrelenmiş verinizi bu cihazda saklar."
           }
         }
       }
@@ -1171,6 +1579,12 @@
             "state" : "translated",
             "value" : "Пауза"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duraklat"
+          }
         }
       }
     },
@@ -1187,6 +1601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Личное"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişisel"
           }
         }
       }
@@ -1205,6 +1625,12 @@
             "state" : "translated",
             "value" : "Продолжить"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oynat"
+          }
         }
       }
     },
@@ -1221,6 +1647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Настройки"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tercihler"
           }
         }
       }
@@ -1239,6 +1671,12 @@
             "state" : "translated",
             "value" : "Разобрать пример ответа"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek bir yanıt oku"
+          }
         }
       }
     },
@@ -1255,6 +1693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Можно верить?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerçek istek mi?"
           }
         }
       }
@@ -1273,6 +1717,12 @@
             "state" : "translated",
             "value" : "Ключ получателя изменён."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alıcı anahtarı değiştirildi."
+          }
         }
       }
     },
@@ -1289,6 +1739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сменить ключ шифрования"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şifreleme anahtarını yenile"
           }
         }
       }
@@ -1307,6 +1763,12 @@
             "state" : "translated",
             "value" : "Сменить ключ"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtarı yenile"
+          }
         }
       }
     },
@@ -1323,6 +1785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сменить ключ получателя"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alıcı anahtarını yenile"
           }
         }
       }
@@ -1341,6 +1809,12 @@
             "state" : "translated",
             "value" : "Сменить ключ получателя?"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alıcı anahtarı yenilensin mi?"
+          }
         }
       }
     },
@@ -1357,6 +1831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранить имя"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adı kaydet"
           }
         }
       }
@@ -1375,6 +1855,12 @@
             "state" : "translated",
             "value" : "Сохранённое имя"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı ad"
+          }
         }
       }
     },
@@ -1391,6 +1877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранение имени"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad kaydediliyor"
           }
         }
       }
@@ -1409,6 +1901,12 @@
             "state" : "translated",
             "value" : "Разобрать пример"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir örnek gör"
+          }
         }
       }
     },
@@ -1425,6 +1923,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Включите код-пароль"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir cihaz parolası belirleyin"
           }
         }
       }
@@ -1443,6 +1947,12 @@
             "state" : "translated",
             "value" : "Настройка не завершена"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum tamamlanmadı"
+          }
         }
       }
     },
@@ -1459,6 +1969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вход отменён"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum açma iptal edildi"
           }
         }
       }
@@ -1477,6 +1993,12 @@
             "state" : "translated",
             "value" : "Подписанный ответ."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmzalı yanıt."
+          }
         }
       }
     },
@@ -1493,6 +2015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Анне звонят и просят перевести деньги. Голос как у её друга Бориса. Анна кладёт трубку. Как проверить, что просьба от него?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesi Boris’e benzeyen biri Anna’yı arayıp para aktarmasını istiyor. Anna telefonu kapatıyor. İsteği kimin yaptığını nasıl kontrol edebilir?"
           }
         }
       }
@@ -1511,6 +2039,12 @@
             "state" : "translated",
             "value" : "Сохранённые данные"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saklanan veri"
+          }
         }
       }
     },
@@ -1527,6 +2061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Возможно, изменение уже сохранено. Разблокируйте хранилище для проверки. Pact не будет повторять действие."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değişiklik kaydedilmiş olabilir. Kontrol etmek için kasanın kilidini açın. Pact değişikliği yinelemeyecek."
           }
         }
       }
@@ -1545,6 +2085,12 @@
             "state" : "translated",
             "value" : "Ключ шифрования защищает данные на этом устройстве. При смене ключа данные сохранятся."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şifreleme anahtarı bu cihazdaki veriyi korur. Anahtarı değiştirdiğinizde kayıtlı veriniz kalır."
+          }
         }
       }
     },
@@ -1561,6 +2107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "При каждой смене ключа номер увеличивается."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtarı değiştirdiğinizde sayı artar."
           }
         }
       }
@@ -1579,6 +2131,12 @@
             "state" : "translated",
             "value" : "Не дольше 24 часов прежний ключ будет работать только для приёма запросов. Перезагрузка, ненадёжное системное время или ещё одна смена ключа сразу завершают этот срок. После этого Pact не сможет открыть запросы для прежнего ключа."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önceki anahtar en fazla 24 saat boyunca yalnızca istek alabilir. Yeniden başlatma, belirsiz bir saat veya yeni bir yenileme bu süreyi hemen bitirir. Sonrasında Pact önceki anahtara gelen istekleri açamaz."
+          }
         }
       }
     },
@@ -1595,6 +2153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ключ получателя открывает входящие запросы. Данные на устройстве защищает другой ключ."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alıcı anahtarı gelen istekleri açar. Saklanan veriyi ayrı bir anahtar korur."
           }
         }
       }
@@ -1613,6 +2177,12 @@
             "state" : "translated",
             "value" : "Сохранённое имя изменилось. Выберите имя ещё раз или используйте сохранённое."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı ad değişti. Yeniden bir ad seçin veya kayıtlı adı kullanın."
+          }
         }
       }
     },
@@ -1629,6 +2199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Анна выполнила сопряжение с телефоном Бориса при встрече. С этого телефона пришёл подписанный отказ на запрос. Анна не переводит деньги."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna’nın Boris ile eşleştirdiği telefon bu istek için bir ret imzaladı. Anna para göndermiyor."
           }
         }
       }
@@ -1647,6 +2223,12 @@
             "state" : "translated",
             "value" : "Сохранённый ключ получателя соответствует этому хранилищу."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saklanan alıcı anahtarı bu kasayla eşleşiyor."
+          }
         }
       }
     },
@@ -1663,6 +2245,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище изменилось. Разблокируйте его ещё раз."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa değişti. Kilidini yeniden açın."
           }
         }
       }
@@ -1681,6 +2269,12 @@
             "state" : "translated",
             "value" : "Хранилище заблокировано. Повторите проверку, чтобы разблокировать его."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa kilitli. Kilidini açmak için yeniden kontrol edin."
+          }
         }
       }
     },
@@ -1697,6 +2291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Эти проверки не подтверждают доступ к хранилищу."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kontroller kasaya erişimi sınamaz."
           }
         }
       }
@@ -1715,6 +2315,12 @@
             "state" : "translated",
             "value" : "На этом устройстве нет защищённого оборудования для ключей. Ключи хранилища находятся в системной Связке ключей."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihazda anahtarlar için korumalı donanım yok. Kasa, anahtarlarını sistem anahtar zincirinde tutar."
+          }
         }
       }
     },
@@ -1731,6 +2337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "На этом устройстве есть защищённое оборудование для ключей. Ключи подписи нужно проверять отдельно."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihazda anahtarlar için korumalı donanım var. İmzalama anahtarları için ayrı bir kontrol gerekir."
           }
         }
       }
@@ -1749,6 +2361,12 @@
             "state" : "translated",
             "value" : "Имя поможет вам узнать хранилище на этом устройстве."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu ad, bu cihazdaki kasayı tanımanıza yardım eder."
+          }
         }
       }
     },
@@ -1765,6 +2383,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Эта настройка действует до перезапуска Pact."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu ayar Pact’i yeniden başlatana kadar geçerlidir."
           }
         }
       }
@@ -1783,6 +2407,12 @@
             "state" : "translated",
             "value" : "Хранилище в прежнем формате. Обновите его, чтобы вести журнал. После обновления старые версии Pact не смогут его открыть. Отменить обновление нельзя."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kasa eski bir biçim kullanıyor. Günlüğü kullanmak için yükseltin. Yükseltmeden sonra Pact’in eski sürümleri onu açamaz. Yükseltmeyi geri alamazsınız."
+          }
         }
       }
     },
@@ -1799,6 +2429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище в текущем формате. В журнале видны только локальные записи. Обмен в релизной версии отключён."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kasa güncel biçimi kullanıyor. Günlük yalnızca yerel kayıtları gösterir. Yayın sürümünde veri alışverişi kapalıdır."
           }
         }
       }
@@ -1817,6 +2453,12 @@
             "state" : "translated",
             "value" : "Чтобы узнать формат хранилища, разблокируйте его и откройте «Локальный журнал». При подготовке журнала прежний формат обновится."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa biçimini görmek için kasanın kilidini açıp Yerel günlük’ü açın. Günlüğü hazırlamak eski biçimli bir kasayı yükseltir."
+          }
         }
       }
     },
@@ -1833,6 +2475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Повторить"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden dene"
           }
         }
       }
@@ -1851,6 +2499,12 @@
             "state" : "translated",
             "value" : "Попробуйте"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir de siz"
+          }
         }
       }
     },
@@ -1867,6 +2521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сравнить учебные коды"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek kodları dene"
           }
         }
       }
@@ -1885,6 +2545,12 @@
             "state" : "translated",
             "value" : "Разблокировать хранилище"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasanın kilidini aç"
+          }
         }
       }
     },
@@ -1901,6 +2567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разблокировка хранилища"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasanın kilidi açılıyor"
           }
         }
       }
@@ -1919,6 +2591,12 @@
             "state" : "translated",
             "value" : "Не сохранено"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedilmemiş değişiklik"
+          }
         }
       }
     },
@@ -1935,6 +2613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используйте биометрию или код-пароль устройства."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyometrik kimlik doğrulamayı veya cihaz parolanızı kullanın."
           }
         }
       }
@@ -1953,6 +2637,12 @@
             "state" : "translated",
             "value" : "Использовать сохранённое имя"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı adı kullan"
+          }
         }
       }
     },
@@ -1969,6 +2659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Введите код-пароль устройства."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihaz parolanızı kullanın."
           }
         }
       }
@@ -1987,6 +2683,12 @@
             "state" : "translated",
             "value" : "Хранилище"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa"
+          }
         }
       }
     },
@@ -2003,6 +2705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище проверено. Сверьте текущие значения. Pact не повторял действие."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa kontrol edildi. Geçerli değerleri inceleyin. Pact değişikliği yinelemedi."
           }
         }
       }
@@ -2021,6 +2729,12 @@
             "state" : "translated",
             "value" : "Хранилище заблокировано"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa kilitli"
+          }
         }
       }
     },
@@ -2037,6 +2751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Имя хранилища"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa adı"
           }
         }
       }
@@ -2055,6 +2775,12 @@
             "state" : "translated",
             "value" : "Имя хранилища сохранено."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa adı kaydedildi."
+          }
         }
       }
     },
@@ -2071,6 +2797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище недоступно"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa kullanılamıyor"
           }
         }
       }
@@ -2089,6 +2821,12 @@
             "state" : "translated",
             "value" : "А если в ответе"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peki yanıt"
+          }
         }
       }
     },
@@ -2105,6 +2843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Работа"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İş"
           }
         }
       }
@@ -2123,6 +2867,12 @@
             "state" : "translated",
             "value" : "Ваше локальное хранилище"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel kasanız"
+          }
         }
       }
     },
@@ -2139,6 +2889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище заблокировано. Вы можете повторить попытку в любое время."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasanız kilitli. Hazır olduğunuzda yeniden deneyebilirsiniz."
           }
         }
       }
@@ -2157,6 +2913,12 @@
             "state" : "translated",
             "value" : "личная встреча."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "başlar."
+          }
         }
       }
     },
@@ -2173,6 +2935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "«да»?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "evet olursa?"
           }
         }
       }
@@ -2191,6 +2959,12 @@
             "state" : "translated",
             "value" : "сами."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deneyin."
+          }
         }
       }
     },
@@ -2207,6 +2981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Локальный журнал"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel günlük"
           }
         }
       }
@@ -2225,6 +3005,12 @@
             "state" : "translated",
             "value" : "Не подготовлен"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazırlanmadı"
+          }
         }
       }
     },
@@ -2241,6 +3027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подготовлен"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazırlandı"
           }
         }
       }
@@ -2259,6 +3051,12 @@
             "state" : "translated",
             "value" : "Локальный журнал подготовлен."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel günlük hazırlandı."
+          }
         }
       }
     },
@@ -2275,6 +3073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Локальных контактов пока нет."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel kişi yok."
           }
         }
       }
@@ -2293,6 +3097,12 @@
             "state" : "translated",
             "value" : "Создайте на этом устройстве закрытый журнал для ограничений контактов и истории запросов."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihazdaki kişi kısıtlamaları ve istek geçmişi için özel bir günlük hazırlayın."
+          }
         }
       }
     },
@@ -2309,6 +3119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подготовка журнала"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günlük hazırlanıyor"
           }
         }
       }
@@ -2327,6 +3143,12 @@
             "state" : "translated",
             "value" : "Подготовить журнал"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günlüğü hazırla"
+          }
         }
       }
     },
@@ -2343,6 +3165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Обновление не переносит данные из тестовой версии и не включает обмен в релизной версии."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükseltme deneme verisini içe aktarmaz ve herkese açık veri alışverişini etkinleştirmez."
           }
         }
       }
@@ -2361,6 +3189,12 @@
             "state" : "translated",
             "value" : "Обновить хранилище?"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kasa yükseltilsin mi?"
+          }
         }
       }
     },
@@ -2377,6 +3211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Обновить хранилище"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasayı yükselt"
           }
         }
       }
@@ -2395,6 +3235,12 @@
             "state" : "translated",
             "value" : "Старые версии Pact больше не смогут открыть это хранилище."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact’in eski sürümleri bu kasayı artık açamayacak."
+          }
         }
       }
     },
@@ -2411,6 +3257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Входящий запрос"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alınan istek"
           }
         }
       }
@@ -2429,6 +3281,12 @@
             "state" : "translated",
             "value" : "Исходящий запрос"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gönderilen istek"
+          }
         }
       }
     },
@@ -2445,6 +3303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Срок ответа"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son süre"
           }
         }
       }
@@ -2463,6 +3327,12 @@
             "state" : "translated",
             "value" : "Доступ открыт"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etkin"
+          }
         }
       }
     },
@@ -2479,6 +3349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Доступ приостановлен"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duraklatıldı"
           }
         }
       }
@@ -2497,6 +3373,12 @@
             "state" : "translated",
             "value" : "Доступ отозван"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güven geri alındı"
+          }
         }
       }
     },
@@ -2513,6 +3395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ожидает проверки"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnceleme bekliyor"
           }
         }
       }
@@ -2531,6 +3419,12 @@
             "state" : "translated",
             "value" : "Ожидает ответа"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt bekleniyor"
+          }
         }
       }
     },
@@ -2547,6 +3441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подтверждено"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onaylandı"
           }
         }
       }
@@ -2565,6 +3465,12 @@
             "state" : "translated",
             "value" : "Отклонено"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reddedildi"
+          }
         }
       }
     },
@@ -2581,6 +3487,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Срок истёк"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süresi doldu"
           }
         }
       }
@@ -2599,6 +3511,12 @@
             "state" : "translated",
             "value" : "Недействительно из-за изменения доверия к контакту"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güven değişikliği nedeniyle geçersiz"
+          }
         }
       }
     },
@@ -2615,6 +3533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "История доступа"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erişim geçmişi"
           }
         }
       }
@@ -2633,6 +3557,12 @@
             "state" : "translated",
             "value" : "Требуется повторная проверка. Ответ не сохранён."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni bir inceleme gerekli. Yanıt kaydedilmedi."
+          }
         }
       }
     },
@@ -2649,6 +3579,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Дождитесь ответа. Не повторяйте запрос."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt bekleyin. İsteği yinelemeyin."
           }
         }
       }
@@ -2667,6 +3603,12 @@
             "state" : "translated",
             "value" : "Ответ сохранён. Не подписывайте его повторно. Отправка здесь недоступна."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir yanıt kaydedildi. Yeniden imzalamayın. Burada teslimat kullanılamıyor."
+          }
         }
       }
     },
@@ -2683,6 +3625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверьте сохранённый результат."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı sonucu kontrol edin."
           }
         }
       }
@@ -2701,6 +3649,12 @@
             "state" : "translated",
             "value" : "Заблокируйте и снова откройте хранилище, чтобы проверить сохранённое состояние."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı durumu kontrol etmek için kasayı kilitleyip yeniden açın."
+          }
         }
       }
     },
@@ -2717,6 +3671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перед новым запросом устраните ограничение доступа."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni bir istekten önce erişim kısıtlamasını giderin."
           }
         }
       }
@@ -2735,6 +3695,12 @@
             "state" : "translated",
             "value" : "Журнал почти заполнен. Для новой записи может не хватить места."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günlük neredeyse dolu. Yeni bir kayıt sığmayabilir."
+          }
         }
       }
     },
@@ -2751,6 +3717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Можно удалить, байт"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silinebilecek bayt"
           }
         }
       }
@@ -2769,6 +3741,12 @@
             "state" : "translated",
             "value" : "Заполнение журнала"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günlük kapasitesi"
+          }
         }
       }
     },
@@ -2785,6 +3763,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Диагностика"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanılama"
           }
         }
       }
@@ -2803,6 +3787,12 @@
             "state" : "translated",
             "value" : "Проверки устройства"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihaz kontrolleri"
+          }
         }
       }
     },
@@ -2819,6 +3809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поделиться отчётом о сборке"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derleme raporunu paylaş"
           }
         }
       }
@@ -2837,6 +3833,12 @@
             "state" : "translated",
             "value" : "Не удалось узнать версию ядра."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact çekirdek sürümünü okuyamadı."
+          }
         }
       }
     },
@@ -2853,6 +3855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отчёт о сборке"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derleme raporu"
           }
         }
       }
@@ -2871,6 +3879,12 @@
             "state" : "translated",
             "value" : "Передаётся только текст из этого раздела. Результаты проверок устройства остаются на этом телефоне."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca bu bölümdeki metin paylaşılır. Cihaz kontrolleri bu telefonda kalır."
+          }
         }
       }
     },
@@ -2887,6 +3901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удалить данные запросов и ответов?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstek ve yanıt verileri silinsin mi?"
           }
         }
       }
@@ -2905,6 +3925,12 @@
             "state" : "translated",
             "value" : "Удалить данные завершённых операций"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapalı kayıtların verilerini sil"
+          }
         }
       }
     },
@@ -2921,6 +3947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Данные запросов и ответов удалены."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstek ve yanıt verileri silindi."
           }
         }
       }
@@ -2939,6 +3971,12 @@
             "state" : "translated",
             "value" : "Дней после истечения срока до автоматической очистки"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son süreden otomatik temizliğe kadar geçen gün"
+          }
         }
       }
     },
@@ -2955,6 +3993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Данные запросов и ответов завершённых операций, даже недавних, будут удалены безвозвратно. Незавершённые операции и доступные для доставки ответы сохранятся."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu işlem, yakın zamandakiler dahil kapalı kayıtların istek ve yanıt verilerini kalıcı olarak siler. Bekleyen işlemler ve hâlâ teslim edilebilecek yanıtlar tutulur."
           }
         }
       }
@@ -2973,6 +4017,12 @@
             "state" : "translated",
             "value" : "Локальное имя не подтверждает личность контакта."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel ad bu kişiyi doğrulamaz."
+          }
         }
       }
     },
@@ -2989,6 +4039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "После перезагрузки или изменения времени срок может истечь раньше. Откройте хранилище заново, чтобы проверить состояние."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden başlatma veya saat değişikliği süre aralığını erken kapatabilir. Güncel durumu kontrol etmek için kasayı yeniden açın."
           }
         }
       }

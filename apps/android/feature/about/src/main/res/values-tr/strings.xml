@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Pact hakkında</string>
+    <string name="about_core_version_label">Rust çekirdeğinin sürümü</string>
+    <string name="about_profiles_title">Kriptografik profiller</string>
+    <string name="about_profiles_note">Bu profil biçimleri inceleniyor.</string>
+    <string name="about_loading">Yükleniyor</string>
+    <string name="about_retry">Yeniden dene</string>
+
+    <string name="about_technical">Teknik ayrıntılar</string>
+    <string name="profile_used">Bu sürümde kullanılıyor</string>
+    <string name="profile_unused">Bu sürümde kullanılmıyor</string>
+    <string name="profile_select">Bir profil seçin</string>
+    <string name="profile_back">Profillere dön</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Durum</string>
+    <string name="profile_unknown">Pact’in bu sürümü bu profili tanımıyor.</string>
+
+    <string name="profile_purpose_signature">Dijital imzalar</string>
+    <string name="profile_purpose_capsule_encryption">Kapsüllerin şifrelenmesi</string>
+    <string name="profile_purpose_local_storage_encryption">Kasa şifrelemesi</string>
+
+    <string name="profile_status_implemented_candidate">Uygulanmış aday</string>
+    <string name="profile_status_implemented_candidate_description">Pact, yerel kasa verisini şifrelemek için bu adayı kullanır. Biçimi inceleniyor.</string>
+    <string name="profile_status_candidate">Aday</string>
+    <string name="profile_status_candidate_description">Bu profil inceleniyor. Pact’in bu sürümü onu kullanmıyor.</string>
+
+    <string name="error_unsupported_capability">Bu cihaz veya Pact’in bu sürümü gerekli özelliğe sahip değil.</string>
+    <string name="error_locked">Pact kilitli.</string>
+    <string name="error_cancelled">İşlem iptal edildi.</string>
+    <string name="error_invalid_evidence">Bir kanıt geçerli değil. Pact işlemi kabul etmedi.</string>
+    <string name="error_stale_state">Veri güncel değil. Pact işlemi kabul etmedi.</string>
+    <string name="error_storage_failure">Pact verisini okuyamadı veya yazamadı.</string>
+    <string name="error_malformed_input">Verinin biçimi hatalı. Pact veriyi kabul etmedi.</string>
+    <string name="error_internal_failure">Pact’te bir iç hata oluştu. İşlemin bir sonucu yok.</string>
+    <string name="error_outcome_unknown">Pact sonucu teyit edemedi. Güncel durumu görmek için veriyi yeniden açın.</string>
+    <string name="about_token_label">İkiye bölünmüş Pact mührü</string>
+    <string name="about_token_open">Yarıları ayır</string>
+    <string name="about_token_close">Yarıları birleştir</string>
+    <string name="about_token_apart">Ayrı</string>
+    <string name="about_token_aligned">Hizalı</string>
+    <string name="about_token_story">Kesik ve mühür, bir anlaşmanın iki yarısının nasıl birbirine oturduğunu gösterir. Pact’te siz ve eşleştiğiniz kişi kodları karşılaştırırsınız.</string>
+    <string name="about_token_hint">Mühre dokunun veya mührü yana sürükleyin.</string>
+    <string name="about_token_tap">Yarıları ayırmak veya hizalamak için mühre dokunun.</string>
+    <string name="diagnostics">Tanılama</string>
+    <string name="diagnostics_policy">Yayın sürümünde veri alışverişi kapalıdır. Protokol profilleri hâlâ onay bekliyor.</string>
+    <string name="diagnostics_format">Şu anki biçimi görmek için kasanın kilidini açıp Yerel günlük’ü açın. Günlüğü kullanmak için eski biçimli bir kasayı yükseltin.</string>
+    <string name="diagnostics_report">Derleme raporu</string>
+    <string name="diagnostics_privacy">Yalnızca bu rapor paylaşılır. Cihaz kontrolleri bu telefonda kalır.</string>
+    <string name="diagnostics_share">Derleme raporunu paylaş</string>
+    <string name="diagnostics_close">Kapat</string>
+    <string name="diagnostics_unavailable">Pact çekirdek sürümünü okuyamadı.</string>
+    <string name="diagnostics_share_failed">Pact paylaşım menüsünü açamadı.</string>
+</resources>

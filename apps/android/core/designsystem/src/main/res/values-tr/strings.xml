@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="trust_state_verified">Yüz yüze doğrulandı</string>
+    <string name="trust_state_unverified">Doğrulanmadı</string>
+    <string name="trust_state_change_pending">Değişiklik önerildi</string>
+    <string name="trust_state_stale">Anahtar verisi güncel olmayabilir</string>
+    <string name="trust_state_suspended">Bu cihazda duraklatıldı</string>
+    <string name="trust_state_revoked">Güven geri alındı</string>
+    <string name="trust_state_recovery_pending">Yeni anahtarlar doğrulama bekliyor</string>
+    <string name="scan_progress">Okunan kod parçaları: %1$s/%2$s</string>
+    <string name="scan_reading">Kod okunuyor</string>
+</resources>
