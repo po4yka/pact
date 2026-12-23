@@ -58,6 +58,9 @@ fun transferSlots(
                     RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, directory)
                     RecoveryKeyNotice(model)
                     if (directory) {
+                        if (book.hasIdentity && book.devices.isEmpty()) {
+                            Text(stringResource(R.string.archive_updated))
+                        }
                         ManagementTools(model, book, radio, haptics)
                     } else {
                         RecoveryActions(model, book)

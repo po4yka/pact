@@ -250,7 +250,7 @@ fn old_key_overlap_does_not_extend_a_pending_request() {
 
 #[test]
 fn signed_header_pins_type_three_and_management_usage() {
-    let prefix = b"\x8b\x73Pact/SignedObject/1\x01\x01\x03\x01";
+    let prefix = b"\x8b\x78\x19Pact/Trial/SignedObject/1\x01\x01\x03\x01";
     for offset in [1, 2] {
         let (a, b) = paired();
         let offer = send(&a, a.session.rotate_key().unwrap());

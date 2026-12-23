@@ -12,7 +12,7 @@ use pact_types::ErrorCategory::{self, MalformedInput};
 pub const FILE_LIMIT: usize = 65_536;
 const MAX_SEALED: usize = FILE_LIMIT + 40;
 const HEADER: usize = 8;
-const AAD: &[u8] = b"Pact/BLE/1";
+const AAD: &[u8] = b"Pact/Trial/BLE/1";
 
 /// Validates exactly one canonical capsule without choosing a local route.
 ///
