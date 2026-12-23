@@ -22,11 +22,25 @@ from pathlib import Path
 MISSING = object()
 
 
+def only_adds_languages(base: object, side: object) -> bool:
+    """Whether a side changed a key only by new translations."""
+    if not isinstance(base, dict) or not isinstance(side, dict):
+        return False
+    before, after = base.get("localizations", {}), side.get("localizations", {})
+    same = all(after.get(tag) == unit for tag, unit in before.items())
+    return same and {**side, "localizations": before} == {**base, "localizations": before}
+
+
 def merge(base: object, ours: object, theirs: object, path: tuple[str, ...] = ()) -> object:
     if ours == theirs or theirs == base:
         return ours
     if ours == base:
         return theirs
+    # One side removed or replaced a text, and the other only translated it: the text is gone.
+    if path[-2:-1] == ("strings",) and MISSING in (ours, theirs):
+        if only_adds_languages(base, theirs if ours is MISSING else ours):
+            print(f"merge_xcstrings: removed text, translation dropped: {path[-1]}", file=sys.stderr)
+            return MISSING
     # One language of one key is the unit of a translation: do not mix two versions of it.
     atomic = path[-2:-1] == ("localizations",)
     if not atomic and isinstance(ours, dict) and isinstance(theirs, dict):

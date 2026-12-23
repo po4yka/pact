@@ -50,6 +50,12 @@ class MergeXcstringsTest(unittest.TestCase):
             )
             self.assertEqual((code, text), (0, catalog(separator, ja="はい", ko="네", ru="Да")))
 
+    def test_a_removed_text_stays_removed_when_the_other_side_only_translated_it(self) -> None:
+        removed = json.dumps({"sourceLanguage": "en", "strings": {}}, indent=2, separators=(",", " : ")) + "\n"
+        for ours, theirs in ((removed, catalog(" : ", fr="Oui", ru="Да")), (catalog(" : ", fr="Oui", ru="Да"), removed)):
+            code, text = self.conflict(ours, theirs)
+            self.assertEqual((code, json.loads(text)["strings"]), (0, {}))
+
     def test_two_texts_of_one_language_stay_in_conflict(self) -> None:
         code, text = self.conflict(catalog(" : ", fr="Oui", ru="Да"), catalog(" : ", fr="Si", ru="Да"))
         self.assertEqual(code, 1)
