@@ -167,7 +167,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     func testTheMeasuredExclusionKeepsRealClipping() {
         let window = CGRect(x: 0, y: 0, width: 440, height: 956)
         let text =
-            "Коды различаются. На этом телефоне ничего не сохранено. Остановите сопряжение и на другом телефоне. Начните заново, когда будете рядом, и сканируйте код прямо с его экрана."
+            "Коды различаются. Ничего не сохранено. Начните заново при встрече и сканируйте код прямо с другого телефона."
         let font: UIFont = .preferredFont(
             forTextStyle: .body,
             compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)
@@ -281,7 +281,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             if !configuration.russian {
                 XCTAssertTrue(
                     element(app, "pairing.stopped.text").label.hasPrefix(
-                        "The codes are different. Nothing was saved."
+                        "The codes are different. Nothing was saved on this phone."
                     )
                 )
             }
@@ -371,7 +371,8 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
 extension TrialPairingUITests {
     /// The user changes the name of this phone before the first offer. A blank
     /// name shows its error next to the field and makes no offer. The keyboard
-    /// moves the page, so the audit starts from the top again. After the first
+    /// moves the page, so the audit starts from the top again. With large text
+    /// the page is longer than one swipe. After the first
     /// offer the name is fixed, so "Start again" shows no field.
     @MainActor
     func testTheNameOfThisPhoneIsCheckedBeforeTheOffer() throws {
@@ -386,7 +387,7 @@ extension TrialPairingUITests {
             XCTAssertTrue(error.waitForExistence(timeout: Self.timeout), configuration.name)
             field.typeText("\n")
             XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout))
-            app.swipeDown()
+            for _ in 0..<3 { app.swipeDown() }
             try audit(app, "name-blank", configuration, still: "deviceName.error")
             tap(app, "pairing.start")
             XCTAssertTrue(error.exists, configuration.name)
