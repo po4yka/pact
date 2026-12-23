@@ -6,7 +6,7 @@ PLURALS has the CLDR cardinal categories. In the languages of ONE_IS_1, the
 category "one" is only the number 1, so a text can leave the number out.
 QUALIFIERS has the Android folders that differ from the tag: the Compose
 libraries have Chinese texts only with a region, and the resource filter drops
-them when it names a script. Android knows Indonesian by its old code.
+them when it names a script. Android knows Hebrew and Indonesian by their old codes.
 """
 
 from __future__ import annotations
@@ -30,20 +30,34 @@ PLURALS = {
     "it": {"one", "many", "other"},
     "pt": {"one", "many", "other"},
     "ar": {"zero", "one", "two", "few", "many", "other"},
+    "cs": {"one", "few", "many", "other"},
+    "da": {"one", "other"},
+    "el": {"one", "other"},
+    "fi": {"one", "other"},
+    "he": {"one", "two", "other"},
     "hi": {"one", "other"},
+    "hu": {"one", "other"},
+    "ka": {"one", "other"},
+    "nb": {"one", "other"},
     "nl": {"one", "other"},
     "pl": {"one", "few", "many", "other"},
+    "ro": {"one", "few", "other"},
     "ru": {"one", "few", "many", "other"},
+    "sv": {"one", "other"},
     "uk": {"one", "few", "many", "other"},
     "id": {"other"},
+    "ms": {"other"},
     "th": {"other"},
     "vi": {"other"},
     "ja": {"other"},
     "ko": {"other"},
     "zh": {"other"},
 }
-ONE_IS_1 = {"en", "ar", "de", "nl", "pl", "tr", "es", "it"}
-QUALIFIERS = {"id": "in", "zh-Hans": "zh-rCN", "zh-Hant": "zh-rTW"}
+ONE_IS_1 = {
+    *("en", "ar", "cs", "da", "de", "el", "es", "fi", "he", "hu"),
+    *("it", "ka", "nb", "nl", "pl", "ro", "sv", "tr"),
+}
+QUALIFIERS = {"he": "iw", "id": "in", "zh-Hans": "zh-rCN", "zh-Hant": "zh-rTW"}
 TEXT_ELEMENTS = ("string", "plurals", "string-array")
 
 
