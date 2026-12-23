@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">Ключі перевірено особисто</string>
+    <string name="preview_fact_device">Відповідь надійшла з дозволеного пристрою Бориса</string>
+    <string name="preview_fact_request">Запит із цими платіжними реквізитами підтверджено</string>
+    <string name="preview_fact_fresh">Це відповідь на ваш поточний запит</string>
+    <string name="preview_fact_check">Потрібна нова перевірка</string>
+    <string name="preview_fact_check_detail">Pact не вдалося отримати поточні дані ключів цього контакту.</string>
+
+    <string name="preview_section_terms">Умови</string>
+    <string name="preview_section_result">Результат</string>
+    <string name="preview_term_amount">Сума</string>
+    <string name="preview_term_payee">Отримувач</string>
+    <string name="preview_term_account">Рахунок</string>
+    <string name="preview_term_purpose">Призначення</string>
+    <string name="preview_term_answer_by">Відповісти до</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Борис Іванов</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Оренда за грудень, квартира на другому поверсі</string>
+    <string name="preview_value_answer_by">2 грудня 2026 р., 14:05</string>
+
+    <string name="preview_contact_name">Борис</string>
+    <string name="preview_contact_device">Pixel Бориса</string>
+</resources>

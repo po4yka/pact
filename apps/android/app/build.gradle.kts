@@ -36,6 +36,7 @@ android {
                 "ru",
                 "th",
                 "tr",
+                "uk",
                 "zh-rCN",
                 "zh-rTW",
                 "b+es+419",

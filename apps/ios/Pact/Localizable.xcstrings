@@ -94,6 +94,12 @@
             "value" : "Her çifti karşılaştırın. Hiçbir cihaz bağlanmadı."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порівняйте кожну пару. Жодні пристрої не прив’язані."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -199,6 +205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İşaretler yalnızca kaldığınız yeri bulmanıza yardım eder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позначки лише допомагають не збитися."
           }
         },
         "zh-Hans" : {
@@ -308,6 +320,12 @@
             "value" : "Kişileri aç"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити контакти"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -413,6 +431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İstekleri aç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити запити"
           }
         },
         "zh-Hans" : {
@@ -522,6 +546,12 @@
             "value" : "Yeniden dene"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спробувати ще раз"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -627,6 +657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu cihaz kod taramayı desteklemiyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей пристрій не підтримує сканування кодів."
           }
         },
         "zh-Hans" : {
@@ -736,6 +772,12 @@
             "value" : "Kod tarayıcı kullanılamıyor"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканер кодів недоступний"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -841,6 +883,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ekran kilidi ayarlayın, ardından paylaşılan öğeyi yeniden açın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштуйте блокування екрана, а потім відкрийте надісланий елемент ще раз."
           }
         },
         "zh-Hans" : {
@@ -950,6 +998,12 @@
             "value" : "Pact bu öğeyi açamadı. Ekran kaydı açıksa durdurun, ardından öğeyi yeniden açın."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не вдалося відкрити цей елемент. Якщо триває запис екрана, зупиніть його, а потім відкрийте елемент ще раз."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1055,6 +1109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeniden aç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити ще раз"
           }
         },
         "zh-Hans" : {
@@ -1164,6 +1224,12 @@
             "value" : "Kapat"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрити"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1269,6 +1335,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu ayar Pact’i yeniden başlatana kadar geçerlidir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це налаштування діє до перезапуску Pact."
           }
         },
         "zh-Hans" : {
@@ -1378,6 +1450,12 @@
             "value" : "Ayarlar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1483,6 +1561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alıştırmayı bitir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершити вправи"
           }
         },
         "zh-Hans" : {
@@ -1592,6 +1676,12 @@
             "value" : "Örnek kodları karşılaştır"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порівняти зразкові коди"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1697,6 +1787,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Örnek bir yanıt oku"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитати зразкову відповідь"
           }
         },
         "zh-Hans" : {
@@ -1806,6 +1902,12 @@
             "value" : "Dokunsal geri bildirim"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вібровідгук"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1911,6 +2013,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact için sistem ayarları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системні параметри Pact"
           }
         },
         "zh-Hans" : {
@@ -2020,6 +2128,12 @@
             "value" : "Pact hakkında"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про Pact"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2125,6 +2239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deneme modu. Eşleşmek veya bir test veri alışverişini sürdürmek için Kişiler’i açın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пробний режим. Відкрийте «Контакти», щоб створити пару або продовжити тестовий обмін."
           }
         },
         "zh-Hans" : {
@@ -2234,6 +2354,12 @@
             "value" : "Yerel mod. Örnek bir yanıtı deneyin. Taslakları önizleyebilirsiniz ancak gönderemezsiniz."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальний режим. Спробуйте зразкову відповідь. Чернетки можна переглядати, але не надсилати."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2339,6 +2465,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamam"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
           }
         },
         "zh-Hans" : {
@@ -2448,6 +2580,12 @@
             "value" : "İstek hazırla"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підготувати запит"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2553,6 +2691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir kişi seçmek için Pact’te İstekler’i açın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрийте «Запити» в Pact, щоб вибрати контакт."
           }
         },
         "zh-Hans" : {
@@ -2662,6 +2806,12 @@
             "value" : "Geç gelen bir yanıt bu isteği teyit edemez. Gerekirse yeni bir kontrol başlatın."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запізніла відповідь не може підтвердити цей запит. За потреби розпочніть нову перевірку."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2767,6 +2917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir imza beklenen anahtarla eşleşmiyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підпис не відповідає очікуваному ключу."
           }
         },
         "zh-Hans" : {
@@ -2876,6 +3032,12 @@
             "value" : "Hakkında"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про застосунок"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2981,6 +3143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tüm satırlar aynı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усі рядки збігаються"
           }
         },
         "zh-Hans" : {
@@ -3090,6 +3258,12 @@
             "value" : "Tüm satırlar aynı. Gerçek bir kontrolde yanınızdaki kişinin kim olduğunu da teyit etmeniz gerekir."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усі рядки збігаються. Справжня перевірка також вимагає, щоб ви підтвердили, хто поруч із вами."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3195,6 +3369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Açıklamayı inceleyin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перегляньте пояснення"
           }
         },
         "zh-Hans" : {
@@ -3304,6 +3484,12 @@
             "value" : "Yeniden denemeden önce kayıtlı durumu kontrol edin. Bir kesinti, gönderimin başarısız olduğunu kanıtlamaz."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перш ніж спробувати знову, перевірте збережений стан. Переривання не доводить, що надсилання не вдалося."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3409,6 +3595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Her çifti karşılaştırın. İşaretler yalnızca kaldığınız yeri bulmanıza yardım eder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порівняйте кожну пару. Позначки лише допомагають не збитися."
           }
         },
         "zh-Hans" : {
@@ -3518,6 +3710,12 @@
             "value" : "İki kodu karşılaştır"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порівняти два коди"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3623,6 +3821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kişiler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакти"
           }
         },
         "zh-Hans" : {
@@ -3732,6 +3936,12 @@
             "value" : "Doğru"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правильно"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3837,6 +4047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Doğru yanıt: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правильна відповідь: %@"
           }
         },
         "zh-Hans" : {
@@ -3946,6 +4162,12 @@
             "value" : "Süre doldu"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кінцевий термін минув"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4051,6 +4273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Örnek %1$lld/%2$lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приклад %lld з %lld"
           }
         },
         "zh-Hans" : {
@@ -4160,6 +4388,12 @@
             "value" : "Kasayı kilitle"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замкнути сховище"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4265,6 +4499,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact kasasını kilitler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замикає сховище Pact."
           }
         },
         "zh-Hans" : {
@@ -4374,6 +4614,12 @@
             "value" : "Yeni kodlar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нові коди"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4479,6 +4725,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sonraki örnek"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наступний приклад"
           }
         },
         "zh-Hans" : {
@@ -4588,6 +4840,12 @@
             "value" : "Pact’i aç"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити Pact"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4693,6 +4951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact’i açar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкриває Pact."
           }
         },
         "zh-Hans" : {
@@ -4802,6 +5066,12 @@
             "value" : "Sonuç bilinmiyor"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результат невідомий"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4907,6 +5177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alıştırma"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вправи"
           }
         },
         "zh-Hans" : {
@@ -5016,6 +5292,12 @@
             "value" : "Yalnızca alıştırma. Bu alıştırma istek göndermez."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лише вправа. Вона не надсилає жодних запитів."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5121,6 +5403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir yanıt oku"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитати відповідь"
           }
         },
         "zh-Hans" : {
@@ -5230,6 +5518,12 @@
             "value" : "Yanıt doğrulanamadı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відповідь не вдалося перевірити"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5335,6 +5629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İstek onaylandı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запит схвалено"
           }
         },
         "zh-Hans" : {
@@ -5444,6 +5744,12 @@
             "value" : "İstek reddedildi"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запит відхилено"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5549,6 +5855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İstekler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запити"
           }
         },
         "zh-Hans" : {
@@ -5658,6 +5970,12 @@
             "value" : "Satır %lld"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядок %lld"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5763,6 +6081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Baştan başla"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Почати знову"
           }
         },
         "zh-Hans" : {
@@ -5872,6 +6196,12 @@
             "value" : "Uygulama, yanıt gönderiminin sonucunu doğrulayamadan kapandı."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Застосунок закрився, перш ніж зміг перевірити результат надсилання відповіді."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5977,6 +6307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kodlar %lld. satırda farklı. Karşılaştırmayı durdurun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коди відрізняються в рядку %lld. Припиніть порівняння."
           }
         },
         "zh-Hans" : {
@@ -6086,6 +6422,12 @@
             "value" : "Yanıt gelmeden süre doldu."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кінцевий термін минув до надходження відповіді."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6191,6 +6533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cihaz bu isteği onayladı. Bu, bir ödeme yapıldığını kanıtlamaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пристрій схвалив цей запит. Це не доводить, що платіж відбувся."
           }
         },
         "zh-Hans" : {
@@ -6300,6 +6648,12 @@
             "value" : "Cihaz bir ret imzaladı. İki imza da geçerli."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пристрій підписав відмову. Обидва підписи дійсні."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6405,6 +6759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cihaz bir onay imzaladı. İki imza da geçerli. Yanıt süre dolmadan geldi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пристрій підписав схвалення. Обидва підписи й кінцевий термін пройшли перевірку."
           }
         },
         "zh-Hans" : {
@@ -6514,6 +6874,12 @@
             "value" : "İmzalar, yanıtı hangi cihaz anahtarlarının imzaladığını gösterir. Cihaz isteği reddetti."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підписи показують, які ключі пристрою підписали відповідь. Пристрій відхилив запит."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6619,6 +6985,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kasa kilitli."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сховище замкнено."
           }
         },
         "zh-Hans" : {
@@ -6728,6 +7100,12 @@
             "value" : "Bu cihazdaki korumalı Pact verisinin kilidini açın."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відімкніть захищені дані Pact на цьому пристрої."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6833,6 +7211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kasa"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сховище"
           }
         },
         "zh-Hans" : {
@@ -6942,6 +7326,12 @@
             "value" : "Nasıl bir sonuç çıkarabilirsiniz?"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Який висновок можна зробити?"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7047,6 +7437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yüz yüzeyken her telefon bir sütun gösterir. Aynı numaralı satırları karşılaştırın. Herhangi bir karakter farklıysa durun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Під час особистої зустрічі кожен телефон показує один стовпець. Порівняйте рядки з однаковими номерами. Зупиніться, якщо відрізняється хоча б один символ."
           }
         },
         "zh-Hans" : {
@@ -7156,6 +7552,12 @@
             "value" : "Bu yanıta güvenemezsiniz. Anahtarları yüz yüze birlikte kontrol edin."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На цю відповідь не можна покладатися. Перевірте ключі разом під час особистої зустрічі."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7261,6 +7663,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yanıtınız: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша відповідь: %@"
           }
         },
         "zh-Hans" : {
@@ -7370,6 +7778,12 @@
             "value" : "Yeni Pact isteği"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новий запит Pact"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7475,6 +7889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tanılama"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Діагностика"
           }
         },
         "zh-Hans" : {
@@ -7584,6 +8004,12 @@
             "value" : "İşaretlenen satırlar: %1$lld/%2$lld"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позначено рядків: %lld з %lld"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7689,6 +8115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kodlar farklı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коди різні"
           }
         },
         "zh-Hans" : {
@@ -7798,6 +8230,12 @@
             "value" : "Hangi satır farklı?"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Який рядок відрізняється?"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7903,6 +8341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Örnekler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приклади"
           }
         },
         "zh-Hans" : {
@@ -8012,6 +8456,12 @@
             "value" : "Kodlar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коди"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8117,6 +8567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Örnek yanıt"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зразкова відповідь"
           }
         },
         "zh-Hans" : {
@@ -8226,6 +8682,12 @@
             "value" : "Yalnızca alıştırma. Hiçbir cihaz bağlanmadı."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лише вправа. Жодні пристрої не прив’язані."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8331,6 +8793,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Örnek kodlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зразкові коди"
           }
         },
         "zh-Hans" : {

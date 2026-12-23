@@ -94,6 +94,12 @@
             "value" : "Pact eşleştirme, yakın mesafe aktarımı, istekler, yanıtlar ve acil durum kopyaları için QR kodlarını tarar."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact сканує QR-коди для створення пари, передавання поблизу, запитів, відповідей та аварійних копій."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -201,6 +207,12 @@
             "value" : "Pact bu cihazdaki verisini açmak için Face ID’yi veya parolanızı kullanır."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact використовує Face ID або ваш код допуску, щоб відкрити свої дані на цьому пристрої."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -306,6 +318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact, iki uygulama da açıkken yakındaki telefonlar arasında dosya aktarmak için Bluetooth kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact використовує Bluetooth, щоб передати файл між телефонами поблизу, доки відкриті обидва застосунки."
           }
         },
         "zh-Hans" : {

@@ -95,6 +95,12 @@
             "value" : "Değişiklik önerildi"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запропоновано зміну"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -200,6 +206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Okunan kod parçaları: %1$lld/%2$lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зчитано частин коду: %lld з %lld"
           }
         },
         "zh-Hans" : {
@@ -310,6 +322,12 @@
             "value" : "Anahtar verisi güncel olmayabilir"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані ключів можуть бути застарілими"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -416,6 +434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeni anahtarlar doğrulama bekliyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нові ключі чекають на перевірку"
           }
         },
         "zh-Hans" : {
@@ -526,6 +550,12 @@
             "value" : "Doğrulanmadı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не перевірено"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -631,6 +661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ekran kaydedilirken, yansıtılırken veya paylaşılırken Pact içeriğini gizler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact приховує свій вміст, коли триває запис, дублювання чи демонстрація екрана."
           }
         },
         "zh-Hans" : {
@@ -741,6 +777,12 @@
             "value" : "Bu cihazda duraklatıldı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Призупинено на цьому пристрої"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -846,6 +888,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kod okunuyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зчитування коду"
           }
         },
         "zh-Hans" : {
@@ -956,6 +1004,12 @@
             "value" : "Güven geri alındı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкликано"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1062,6 +1116,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yüz yüze doğrulandı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірено особисто"
           }
         },
         "zh-Hans" : {

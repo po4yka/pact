@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Новий запит</string>
+    <string name="camera_unavailable">Pact зараз не може зчитувати коди камерою. Закрийте цей екран і спробуйте ще раз або скористайтеся файлом, якщо цей екран пропонує таку дію.</string>
+    <string name="welcome_practice_text">У цій тестовій версії можна налаштувати сховище, створити пару з контактом і надсилати запити. Вправи використовують зразкові дані. Вони ніколи не прив’язують телефони й не надсилають запити.</string>
+</resources>
