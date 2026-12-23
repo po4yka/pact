@@ -20,6 +20,7 @@ android {
         localeFilters +=
             listOf(
                 "en",
+                "it",
                 "ru",
                 "b+es+419",
             )

@@ -16,6 +16,12 @@
             "value" : "Cerrar"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37,6 +43,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acción cancelada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azione annullata"
           }
         },
         "ru" : {
@@ -62,6 +74,12 @@
             "value" : "Anna y Boris se reunieron para emparejar sus teléfonos. Los bordes de un acuerdo dividido encajan. Ambos códigos deben coincidir en los dos teléfonos. Si un carácter es distinto, deténganse."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna e Boris si sono incontrati per collegare i loro telefoni. I bordi di un accordo diviso si incastrano. Entrambi i codici devono coincidere su entrambi i telefoni. Se un carattere è diverso, fermati."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -83,6 +101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna envía una solicitud cifrada al teléfono que asoció con Boris. Indica el destinatario, el monto y la fecha límite para responder."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna invia una richiesta cifrata al telefono che ha collegato con Boris. La richiesta indica il destinatario, l’importo e la scadenza per la risposta."
           }
         },
         "ru" : {
@@ -108,6 +132,12 @@
             "value" : "En la última comprobación, Pact conservaba la versión %@ de la clave de recepción."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All’ultimo controllo, Pact conservava la versione %@ della chiave destinatario."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -129,6 +159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atrás"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indietro"
           }
         },
         "ru" : {
@@ -154,6 +190,12 @@
             "value" : "Ambos teléfonos muestran el mismo código de ejemplo. 2, 4, 7."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrambi i telefoni mostrano lo stesso codice di esempio. 2, 4, 7."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -175,6 +217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes conservados para solicitudes abiertas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte riservati per le richieste aperte"
           }
         },
         "ru" : {
@@ -200,6 +248,12 @@
             "value" : "Cancelada"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richiesta annullata"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -221,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La limpieza conserva el historial de decisiones y no libera espacio para registros nuevos."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La pulizia mantiene la cronologia delle decisioni e non libera spazio per nuovi record."
           }
         },
         "ru" : {
@@ -246,6 +306,12 @@
             "value" : "El intercambio está desactivado en la versión de lanzamiento. Los perfiles de protocolo todavía necesitan aprobación."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo scambio è disattivato nella versione di rilascio. I profili di protocollo devono ancora essere approvati."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -267,6 +333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Cómo puedes comprobar una solicitud de dinero? Este ejemplo no empareja teléfonos ni envía solicitudes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come puoi controllare una richiesta di denaro? Questo esempio non collega telefoni e non invia richieste."
           }
         },
         "ru" : {
@@ -292,6 +364,12 @@
             "value" : "En esta versión de prueba, puedes configurar una bóveda, emparejar con un contacto y enviar solicitudes. Los ejercicios usan datos de ejemplo. Nunca emparejan teléfonos ni envían solicitudes."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In questa versione di test puoi configurare una cassaforte, fare l’abbinamento con un contatto e inviare richieste. Gli esercizi usano dati di esempio. Non collegano mai telefoni e non inviano richieste."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -313,6 +391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versión de la clave %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione chiave %@"
           }
         },
         "ru" : {
@@ -338,6 +422,12 @@
             "value" : "Pact cifra los datos guardados con una clave nueva. Tus datos se conservan. No puedes volver a la clave anterior."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cifra i dati salvati con una nuova chiave. I tuoi dati restano. Non puoi tornare alla chiave precedente."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -359,6 +449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registros"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record"
           }
         },
         "ru" : {
@@ -384,6 +480,12 @@
             "value" : "Registros conservados para solicitudes abiertas"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record riservati per le richieste aperte"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -405,6 +507,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Rotar la clave de cifrado?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituire la chiave di cifratura?"
           }
         },
         "ru" : {
@@ -430,6 +538,12 @@
             "value" : "Almacenamiento, bytes"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviazione, byte"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -451,6 +565,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La respuesta es no."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La risposta è no."
           }
         },
         "ru" : {
@@ -476,6 +596,12 @@
             "value" : "Cancelar"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -497,6 +623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cambio sin confirmar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica non confermata"
           }
         },
         "ru" : {
@@ -522,6 +654,12 @@
             "value" : "Cambiando la clave de cifrado"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambio della chiave di cifratura"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -543,6 +681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cambiando la clave de recepción"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambio della chiave destinatario"
           }
         },
         "ru" : {
@@ -568,6 +712,12 @@
             "value" : "Comprobar de nuevo"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla di nuovo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -589,6 +739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comprobar el almacenamiento de la clave de recepción"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla l’archiviazione della chiave destinatario"
           }
         },
         "ru" : {
@@ -614,6 +770,12 @@
             "value" : "Comprobar el último cambio"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla l’ultima modifica"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -635,6 +797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisa las condiciones y la fecha límite. La aprobación se aplica solo a esa solicitud. No puede descartar un fraude."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla le condizioni e la scadenza. L’approvazione vale solo per quella richiesta. Non può escludere una frode."
           }
         },
         "ru" : {
@@ -660,6 +828,12 @@
             "value" : "Revisa tu código en Configuración. Pact necesita un código para proteger la bóveda en este dispositivo."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla il codice in Impostazioni. Pact ha bisogno di un codice per proteggere la cassaforte su questo dispositivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -681,6 +855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comprobando el almacenamiento de la clave de recepción"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controllo dell’archiviazione della chiave destinatario"
           }
         },
         "ru" : {
@@ -706,6 +886,12 @@
             "value" : "Comprobando la bóveda"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controllo della cassaforte"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -727,6 +913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compara."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confrontare."
           }
         },
         "ru" : {
@@ -752,6 +944,12 @@
             "value" : "Continuar la configuración"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua la configurazione"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -773,6 +971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continúa la configuración en este dispositivo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua la configurazione su questo dispositivo."
           }
         },
         "ru" : {
@@ -798,6 +1002,12 @@
             "value" : "Continuando la configuración"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripresa della configurazione"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -819,6 +1029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Crear la bóveda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea cassaforte"
           }
         },
         "ru" : {
@@ -844,6 +1060,12 @@
             "value" : "Creando la bóveda"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creazione della cassaforte"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -865,6 +1087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Decide."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decidere."
           }
         },
         "ru" : {
@@ -890,6 +1118,12 @@
             "value" : "La autenticación del dispositivo no está disponible por ahora. Comprueba de nuevo más tarde."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’autenticazione del dispositivo è temporaneamente non disponibile. Controlla di nuovo più tardi."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -911,6 +1145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compatibilidad del dispositivo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supporto del dispositivo"
           }
         },
         "ru" : {
@@ -936,6 +1176,12 @@
             "value" : "Se cambió la clave de cifrado."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave di cifratura cambiata."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -957,6 +1203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Condiciones exactas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condizioni esatte."
           }
         },
         "ru" : {
@@ -982,6 +1234,12 @@
             "value" : "Ejemplo · %lld de %lld"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esempio · %lld di %lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1003,6 +1261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voz conocida."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voce nota."
           }
         },
         "ru" : {
@@ -1028,6 +1292,12 @@
             "value" : "Familia"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Famiglia"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1049,6 +1319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ir a la bóveda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai alla cassaforte"
           }
         },
         "ru" : {
@@ -1074,6 +1350,12 @@
             "value" : "Respuesta háptica"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback aptico"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1095,6 +1377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cómo funciona Pact"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come funziona Pact"
           }
         },
         "ru" : {
@@ -1120,6 +1408,12 @@
             "value" : "En Configuración, abre Face ID y código y activa un código."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Impostazioni, apri Face ID e codice e attiva un codice."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1141,6 +1435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En Configuración, abre Touch ID y código y activa un código."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Impostazioni, apri Touch ID e codice e attiva un codice."
           }
         },
         "ru" : {
@@ -1166,6 +1466,12 @@
             "value" : "En Configuración, activa un código para el dispositivo."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Impostazioni, attiva un codice per il dispositivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1187,6 +1493,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En esta versión, puedes configurar una bóveda en tu teléfono. Los ejercicios usan datos de ejemplo. Nunca emparejan teléfonos ni envían solicitudes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In questa versione puoi configurare una cassaforte sul telefono. Gli esercizi usano dati di esempio. Non collegano mai telefoni e non inviano richieste."
           }
         },
         "ru" : {
@@ -1212,6 +1524,12 @@
             "value" : "Clave para solicitudes recibidas"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave per le richieste in arrivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1233,6 +1551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todo empieza"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si comincia"
           }
         },
         "ru" : {
@@ -1258,6 +1582,12 @@
             "value" : "Bloquear la bóveda"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocca cassaforte"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1279,6 +1609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bloquear la bóveda descarta el nombre sin guardar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il blocco della cassaforte scarta il nome non salvato."
           }
         },
         "ru" : {
@@ -1304,6 +1640,12 @@
             "value" : "Reúnete."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incontrarsi."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1325,6 +1667,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mi bóveda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mia cassaforte"
           }
         },
         "ru" : {
@@ -1350,6 +1698,12 @@
             "value" : "Siguiente escena"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scena successiva"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1371,6 +1725,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una solicitud."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una richiesta."
           }
         },
         "ru" : {
@@ -1396,6 +1756,12 @@
             "value" : "Abrir en este dispositivo"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri su questo dispositivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1414,6 +1780,12 @@
           }
         },
         "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -1442,6 +1814,12 @@
             "value" : "Pact no puede acceder a la bóveda. Desbloquea tu dispositivo y comprueba de nuevo."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non può accedere alla cassaforte. Sblocca il dispositivo e controlla di nuovo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1463,6 +1841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact no puede leer este formato. Comprueba la bóveda de nuevo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non può leggere questo formato. Controlla di nuovo la cassaforte."
           }
         },
         "ru" : {
@@ -1488,6 +1872,12 @@
             "value" : "Pact no puede verificar la bóveda. Conserva los datos y comprueba el dispositivo de nuevo."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non può verificare la cassaforte. Conserva i dati e controlla di nuovo il dispositivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1509,6 +1899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact vuelve a comprobar cuando regresas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact controlla di nuovo quando torni."
           }
         },
         "ru" : {
@@ -1534,6 +1930,12 @@
             "value" : "Pact no pudo completar la operación. Intenta de nuevo."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non è riuscito a completare l’operazione. Riprova."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1555,6 +1957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact guarda tus datos cifrados en este dispositivo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact conserva i tuoi dati cifrati su questo dispositivo."
           }
         },
         "ru" : {
@@ -1580,6 +1988,12 @@
             "value" : "Pausar"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1601,6 +2015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personale"
           }
         },
         "ru" : {
@@ -1626,6 +2046,12 @@
             "value" : "Reproducir"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproduci"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1647,6 +2073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preferencias"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferenze"
           }
         },
         "ru" : {
@@ -1672,6 +2104,12 @@
             "value" : "Leer una respuesta de ejemplo"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi una risposta di esempio"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1693,6 +2131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Solicitud real?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richiesta vera?"
           }
         },
         "ru" : {
@@ -1718,6 +2162,12 @@
             "value" : "Se cambió la clave de recepción."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave destinatario cambiata."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1739,6 +2189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotar la clave de cifrado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituisci chiave di cifratura"
           }
         },
         "ru" : {
@@ -1764,6 +2220,12 @@
             "value" : "Rotar la clave"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituisci chiave"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1785,6 +2247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotar la clave de recepción"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituisci chiave destinatario"
           }
         },
         "ru" : {
@@ -1810,6 +2278,12 @@
             "value" : "¿Rotar la clave de recepción?"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituire la chiave destinatario?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1831,6 +2305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardar el nombre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva nome"
           }
         },
         "ru" : {
@@ -1856,6 +2336,12 @@
             "value" : "Nombre guardado"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome salvato"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1877,6 +2363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardando el nombre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvataggio del nome"
           }
         },
         "ru" : {
@@ -1902,6 +2394,12 @@
             "value" : "Ver un ejemplo"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda un esempio"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1923,6 +2421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configura un código para el dispositivo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imposta un codice per il dispositivo"
           }
         },
         "ru" : {
@@ -1948,6 +2452,12 @@
             "value" : "La configuración está incompleta"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La configurazione è incompleta"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1969,6 +2479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inicio de sesión cancelado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accesso annullato"
           }
         },
         "ru" : {
@@ -1994,6 +2510,12 @@
             "value" : "Respuesta firmada."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risposta firmata."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2015,6 +2537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alguien que suena como Boris llama a Anna y le pide que transfiera dinero. Ella cuelga. ¿Cómo puede comprobar quién hizo la solicitud?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualcuno con una voce come quella di Boris chiama Anna e le chiede di trasferire denaro. Anna riattacca. Come può controllare chi ha fatto la richiesta?"
           }
         },
         "ru" : {
@@ -2040,6 +2568,12 @@
             "value" : "Datos guardados"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati conservati"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2061,6 +2595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es posible que el cambio se haya guardado. Desbloquea la bóveda para comprobarlo. Pact no repetirá el cambio."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La modifica potrebbe essere salvata. Sblocca la cassaforte per controllarla. Pact non ripeterà la modifica."
           }
         },
         "ru" : {
@@ -2086,6 +2626,12 @@
             "value" : "La clave de cifrado protege los datos de este dispositivo. Cambiarla conserva tus datos guardados."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La chiave di cifratura protegge i dati su questo dispositivo. Se la cambi, i dati salvati restano."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2107,6 +2653,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El número aumenta cuando cambias la clave."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il numero aumenta quando cambi la chiave."
           }
         },
         "ru" : {
@@ -2132,6 +2684,12 @@
             "value" : "La clave anterior solo puede recibir solicitudes durante un máximo de 24 horas. Un reinicio, un reloj incierto u otra rotación terminan este periodo de inmediato. Después, Pact no puede abrir solicitudes para la clave anterior."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per un massimo di 24 ore, la chiave precedente può solo ricevere richieste. Un riavvio, un orologio incerto o un’altra sostituzione terminano subito questo periodo. Dopo, Pact non può aprire richieste destinate alla chiave precedente."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2153,6 +2711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La clave de recepción abre las solicitudes recibidas. Otra clave protege los datos guardados."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La chiave destinatario apre le richieste in arrivo. Una chiave separata protegge i dati conservati."
           }
         },
         "ru" : {
@@ -2178,6 +2742,12 @@
             "value" : "El nombre guardado cambió. Selecciona un nombre de nuevo o usa el nombre guardado."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il nome salvato è cambiato. Seleziona di nuovo un nome o usa quello salvato."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2199,6 +2769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El teléfono que Anna asoció con Boris firmó un rechazo para esta solicitud. Anna no envía dinero."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il telefono che Anna ha collegato a Boris ha firmato un rifiuto per questa richiesta. Anna non invia denaro."
           }
         },
         "ru" : {
@@ -2224,6 +2800,12 @@
             "value" : "La clave de recepción guardada corresponde a esta bóveda."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La chiave destinatario conservata corrisponde a questa cassaforte."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2245,6 +2827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La bóveda cambió. Desbloquéala de nuevo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cassaforte è cambiata. Sbloccala di nuovo."
           }
         },
         "ru" : {
@@ -2270,6 +2858,12 @@
             "value" : "La bóveda está bloqueada. Compruébala de nuevo para desbloquearla."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cassaforte è bloccata. Controllala di nuovo per sbloccarla."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2291,6 +2885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estas comprobaciones no prueban el acceso a la bóveda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questi controlli non verificano se la cassaforte è accessibile."
           }
         },
         "ru" : {
@@ -2316,6 +2916,12 @@
             "value" : "Este dispositivo no tiene hardware protegido para claves. La bóveda guarda sus claves en el llavero del sistema."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo dispositivo non ha hardware protetto per le chiavi. La cassaforte conserva le chiavi nel portachiavi di sistema."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2337,6 +2943,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este dispositivo tiene hardware protegido para claves. Las claves de firma necesitan una comprobación aparte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo dispositivo ha hardware protetto per le chiavi. Le chiavi di firma richiedono un controllo separato."
           }
         },
         "ru" : {
@@ -2362,6 +2974,12 @@
             "value" : "Este nombre te ayuda a identificar la bóveda en este dispositivo."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo nome ti aiuta a identificare la cassaforte su questo dispositivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2383,6 +3001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este ajuste se aplica hasta que reinicies Pact."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa impostazione vale fino al riavvio di Pact."
           }
         },
         "ru" : {
@@ -2408,6 +3032,12 @@
             "value" : "Esta bóveda usa un formato anterior. Actualízala para usar el registro. Después de la actualización, las versiones anteriores de Pact no pueden abrirla. La actualización no se puede deshacer."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa cassaforte usa un formato precedente. Aggiornala per usare il registro. Dopo l’aggiornamento, le versioni precedenti di Pact non possono aprirla. Non puoi annullare l’aggiornamento."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2429,6 +3059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta bóveda usa el formato actual. El registro muestra solo registros locales. El intercambio está desactivado en la versión de lanzamiento."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa cassaforte usa il formato attuale. Il registro mostra solo record locali. Lo scambio è disattivato nella versione di rilascio."
           }
         },
         "ru" : {
@@ -2454,6 +3090,12 @@
             "value" : "Para ver el formato de la bóveda, desbloquea la bóveda y abre Registro local. Preparar el registro actualiza una bóveda en formato anterior."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per vedere il formato della cassaforte, sblocca la cassaforte e apri Registro locale. La preparazione del registro aggiorna una cassaforte in un formato precedente."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2475,6 +3117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intentar de nuevo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
           }
         },
         "ru" : {
@@ -2500,6 +3148,12 @@
             "value" : "Pruébalo"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provalo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2521,6 +3175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Probar códigos de ejemplo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prova i codici di esempio"
           }
         },
         "ru" : {
@@ -2546,6 +3206,12 @@
             "value" : "Desbloquear la bóveda"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sblocca cassaforte"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2567,6 +3233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desbloqueando la bóveda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sblocco della cassaforte"
           }
         },
         "ru" : {
@@ -2592,6 +3264,12 @@
             "value" : "Cambio sin guardar"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica non salvata"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2613,6 +3291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usa la autenticación biométrica o el código de tu dispositivo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’autenticazione biometrica o il codice del dispositivo."
           }
         },
         "ru" : {
@@ -2638,6 +3322,12 @@
             "value" : "Usar el nombre guardado"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa il nome salvato"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2659,6 +3349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usa el código de tu dispositivo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa il codice del dispositivo."
           }
         },
         "ru" : {
@@ -2684,6 +3380,12 @@
             "value" : "Bóveda"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cassaforte"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2705,6 +3407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se comprobó la bóveda. Revisa los valores actuales. Pact no repitió el cambio."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cassaforte controllata. Esamina i valori attuali. Pact non ha ripetuto la modifica."
           }
         },
         "ru" : {
@@ -2730,6 +3438,12 @@
             "value" : "Bóveda bloqueada"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cassaforte bloccata"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2751,6 +3465,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nombre de la bóveda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome della cassaforte"
           }
         },
         "ru" : {
@@ -2776,6 +3496,12 @@
             "value" : "Se guardó el nombre de la bóveda."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome della cassaforte salvato."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2797,6 +3523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bóveda no disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cassaforte non disponibile"
           }
         },
         "ru" : {
@@ -2822,6 +3554,12 @@
             "value" : "¿Y si la respuesta"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E se la risposta"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2843,6 +3581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trabajo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavoro"
           }
         },
         "ru" : {
@@ -2868,6 +3612,12 @@
             "value" : "Tu bóveda local"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua cassaforte locale"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2889,6 +3639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu bóveda está bloqueada. Puedes intentar de nuevo cuando quieras."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua cassaforte è bloccata. Puoi riprovare quando vuoi."
           }
         },
         "ru" : {
@@ -2914,6 +3670,12 @@
             "value" : "en persona."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "di persona."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2935,6 +3697,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "es que sí?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "è sì?"
           }
         },
         "ru" : {
@@ -2960,6 +3728,12 @@
             "value" : "por tu cuenta."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da te."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2981,6 +3755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registro local"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro locale"
           }
         },
         "ru" : {
@@ -3006,6 +3786,12 @@
             "value" : "Sin preparar"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non preparato"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3027,6 +3813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparato"
           }
         },
         "ru" : {
@@ -3052,6 +3844,12 @@
             "value" : "Registro local preparado."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro locale preparato."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3073,6 +3871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay contactos locales."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun contatto locale."
           }
         },
         "ru" : {
@@ -3098,6 +3902,12 @@
             "value" : "Prepara un registro privado de restricciones de contactos e historial de solicitudes en este dispositivo."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepara un registro privato per le limitazioni dei contatti e la cronologia delle richieste su questo dispositivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3119,6 +3929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparando el registro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparazione del registro"
           }
         },
         "ru" : {
@@ -3144,6 +3960,12 @@
             "value" : "Preparar el registro"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepara registro"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3165,6 +3987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La actualización no importa datos de prueba ni activa el intercambio público."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’aggiornamento non importa dati di prova e non attiva lo scambio pubblico."
           }
         },
         "ru" : {
@@ -3190,6 +4018,12 @@
             "value" : "¿Actualizar esta bóveda?"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornare questa cassaforte?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3211,6 +4045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizar la bóveda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna cassaforte"
           }
         },
         "ru" : {
@@ -3236,6 +4076,12 @@
             "value" : "Las versiones anteriores de Pact ya no abrirán esta bóveda."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le versioni precedenti di Pact non apriranno più questa cassaforte."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3257,6 +4103,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitud recibida"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richiesta ricevuta"
           }
         },
         "ru" : {
@@ -3282,6 +4134,12 @@
             "value" : "Solicitud enviada"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richiesta inviata"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3303,6 +4161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fecha límite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scadenza"
           }
         },
         "ru" : {
@@ -3328,6 +4192,12 @@
             "value" : "Activo"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3349,6 +4219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En pausa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sospeso"
           }
         },
         "ru" : {
@@ -3374,6 +4250,12 @@
             "value" : "Confianza revocada"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revocato"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3395,6 +4277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pendiente de revisión"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In attesa di esame"
           }
         },
         "ru" : {
@@ -3420,6 +4308,12 @@
             "value" : "Pendiente de respuesta"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In attesa di risposta"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3441,6 +4335,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aprobada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approvata"
           }
         },
         "ru" : {
@@ -3466,6 +4366,12 @@
             "value" : "Rechazada"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richiesta rifiutata"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3487,6 +4393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vencida"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richiesta scaduta"
           }
         },
         "ru" : {
@@ -3512,6 +4424,12 @@
             "value" : "Invalidada por un cambio de confianza"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalidata da una modifica della fiducia"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3533,6 +4451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historial de acceso"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cronologia dell’accesso"
           }
         },
         "ru" : {
@@ -3558,6 +4482,12 @@
             "value" : "Se requiere una revisión nueva. No se guardó ninguna respuesta."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve un nuovo esame. Nessuna risposta è stata salvata."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3579,6 +4509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espera una respuesta. No repitas la solicitud."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attendi una risposta. Non ripetere la richiesta."
           }
         },
         "ru" : {
@@ -3604,6 +4540,12 @@
             "value" : "Se guardó una respuesta. No firmes de nuevo. Aquí no se puede entregar."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È stata salvata una risposta. Non firmare di nuovo. La consegna non è disponibile qui."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3625,6 +4567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisa el resultado guardado."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla il risultato salvato."
           }
         },
         "ru" : {
@@ -3650,6 +4598,12 @@
             "value" : "Bloquea y vuelve a abrir la bóveda para revisar el estado guardado."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocca e riapri la cassaforte per controllare lo stato salvato."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3671,6 +4625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resuelve la restricción de acceso antes de una solicitud nueva."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risolvi la limitazione di accesso prima di una nuova richiesta."
           }
         },
         "ru" : {
@@ -3696,6 +4656,12 @@
             "value" : "El registro está casi lleno. Es posible que una entrada nueva no quepa."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il registro è quasi pieno. Una nuova voce potrebbe non starci."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3717,6 +4683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes que se pueden eliminar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte che si possono rimuovere"
           }
         },
         "ru" : {
@@ -3742,6 +4714,12 @@
             "value" : "Capacidad del registro"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacità del registro"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3763,6 +4741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnóstico"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostica"
           }
         },
         "ru" : {
@@ -3788,6 +4772,12 @@
             "value" : "Comprobaciones del dispositivo"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlli del dispositivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3809,6 +4799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartir el informe de compilación"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi il report della build"
           }
         },
         "ru" : {
@@ -3834,6 +4830,12 @@
             "value" : "Pact no pudo leer la versión del núcleo."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non è riuscito a leggere la versione del core."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3855,6 +4857,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Informe de compilación"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report della build"
           }
         },
         "ru" : {
@@ -3880,6 +4888,12 @@
             "value" : "Solo se comparte el texto de esta sección. Las comprobaciones del dispositivo permanecen en este teléfono."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viene condiviso solo il testo di questa sezione. I controlli del dispositivo restano su questo telefono."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3901,6 +4915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Eliminar los datos de solicitudes y respuestas?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare i dati di richieste e risposte?"
           }
         },
         "ru" : {
@@ -3926,6 +4946,12 @@
             "value" : "Eliminar datos de entradas cerradas"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina i dati delle voci chiuse"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3947,6 +4973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se eliminaron los datos de solicitudes y respuestas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati di richieste e risposte eliminati."
           }
         },
         "ru" : {
@@ -3972,6 +5004,12 @@
             "value" : "Días después de la fecha límite antes de la limpieza automática"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giorni dopo la scadenza prima della pulizia automatica"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3993,6 +5031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esto elimina de forma permanente los datos de solicitudes y respuestas de entradas cerradas, incluso las recientes. Se conservan las operaciones pendientes y las respuestas que todavía se pueden entregar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa operazione rimuove in modo permanente i dati di richieste e risposte delle voci chiuse, anche di quelle recenti. Le operazioni in sospeso e le risposte ancora disponibili per la consegna vengono conservate."
           }
         },
         "ru" : {
@@ -4018,6 +5062,12 @@
             "value" : "Un nombre local no verifica este contacto."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un nome locale non verifica questo contatto."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4039,6 +5089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un reinicio o un cambio de reloj pueden cerrar antes el plazo. Vuelve a abrir la bóveda para revisar el estado actual."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un riavvio o una modifica dell’orologio possono chiudere in anticipo la finestra di tempo. Riapri la cassaforte per controllare lo stato attuale."
           }
         },
         "ru" : {
