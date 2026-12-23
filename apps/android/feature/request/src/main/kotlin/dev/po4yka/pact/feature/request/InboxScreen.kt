@@ -72,6 +72,7 @@ fun InboxScreen(
     saved: LazyListScope.() -> Unit = {},
 ) {
     val context = LocalContext.current
+    ShowMessage(state.message, list)
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -144,28 +145,7 @@ private fun LazyListScope.inboxRows(
         item { IncomingRow(incoming, contactLabel, actions.openIncoming) }
     }
     if (state.outgoing) {
-        item {
-            val outgoing =
-                stringResource(
-                    if (durable) R.string.inbox_request_to else R.string.inbox_outgoing,
-                    contactLabel,
-                )
-            ListItem(
-                modifier = Modifier.sensitiveData(),
-                supportingContent = {
-                    if (state.receiveOnly) Text(stringResource(R.string.inbox_outgoing_waiting))
-                    else
-                        SendAgain(
-                            R.string.inbox_outgoing_waiting,
-                            R.string.inbox_resend_request,
-                            outgoing,
-                            actions.sendRequestAgain,
-                        )
-                },
-            ) {
-                Text(outgoing, Modifier.sensitiveData())
-            }
-        }
+        item { OutgoingRow(state, contactLabel, actions, durable) }
     }
     if (state.answer) {
         item {
@@ -230,7 +210,7 @@ private val InboxState.holdsSession: Boolean
     get() = hasContact || incoming != null || outgoing || answer
 
 @Composable
-private fun SendAgain(status: Int?, action: Int, headline: String, onClick: () -> Unit) {
+internal fun SendAgain(status: Int?, action: Int, headline: String, onClick: () -> Unit) {
     val label = stringResource(action)
     Column {
         if (status != null) Text(stringResource(status), Modifier.sensitiveData())

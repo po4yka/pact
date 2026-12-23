@@ -91,6 +91,27 @@ class TrialQrScanTest {
         assertTrue(frame.closed)
     }
 
+    @Test
+    fun theAnalyzerReportsADecoderThatFailsAndThenReadsAgain() {
+        var frames = 0
+        val decoder =
+            object : QrDecoder {
+                override fun decode(frame: LumaFrame): String? {
+                    if (frames++ == 0) {
+                        throw QrDecoderUnavailable(IllegalStateException("No decoder"))
+                    }
+                    return null
+                }
+            }
+        val readable = mutableListOf<Boolean>()
+        val analyzer = QrAnalyzer({ decoder }, { readable += it }) {}
+        val frame = LumaFrame(ByteArray(16), 4, 4, 4)
+
+        repeat(2) { analyzer.analyze(FrameProxy(frame)) }
+
+        assertEquals(listOf(false, true), readable)
+    }
+
     private fun scan(frames: List<LumaFrame>): List<String> {
         val texts = mutableListOf<String>()
         val analyzer = QrAnalyzer(::ZxingQrDecoder) { texts += it }

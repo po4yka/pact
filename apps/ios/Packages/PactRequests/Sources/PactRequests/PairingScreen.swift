@@ -41,6 +41,7 @@ struct PairingFlowView: View {
     /// True from "Add contact" until the core returns. The dismissal of the
     /// sheet in this time is not a cancel.
     @State private var adding = false
+    @State private var stopping = false
 
     /// The device name of the other phone, from the second code.
     private var deviceName: String {
@@ -55,7 +56,16 @@ struct PairingFlowView: View {
                 .toolbar { toolbar }
                 .interactiveDismissDisabled()
         }
-        .onChange(of: model.step) { titleFocused = true }
+        .alert(Text(requestsText("Stop this pairing?")), isPresented: $stopping) {
+            Button(requestsText("Stop pairing"), role: .destructive) { model.close() }
+            Button(requestsText("Continue pairing"), role: .cancel) {}
+        } message: {
+            Text(requestsText("You and your contact must then start again with a new code."))
+        }
+        .onChange(of: model.step) {
+            stopping = false
+            titleFocused = true
+        }
         .keepsScreenOn(model.inProgress)
         .sheet(isPresented: confirming) {
             ConfirmationSheet(
@@ -92,8 +102,8 @@ struct PairingFlowView: View {
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            if case .scan = model.step {
+        if case .scan = model.step {
+            ToolbarItem(placement: .primaryAction) {
                 Button {
                     model.showCode()
                 } label: {
@@ -101,9 +111,12 @@ struct PairingFlowView: View {
                 }
                 .disabled(model.busy)
                 .accessibilityIdentifier("pairing.scan.showCode")
-            } else if model.step != .waiting {
+            }
+        }
+        ToolbarItem(placement: .cancellationAction) {
+            if model.step != .waiting {
                 Button {
-                    model.close()
+                    if model.inProgress { stopping = true } else { model.close() }
                 } label: {
                     Label {
                         Text(requestsText("Close pairing"))
@@ -316,7 +329,7 @@ struct PairingLiveCode: View {
 
     var body: some View {
         if let part = model.part {
-            PairingQrImage(part: part)
+            PairingQrImage(part: part).changingCodeHint()
         }
     }
 }

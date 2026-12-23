@@ -136,7 +136,7 @@ Enter an amount in major units, the currency code, the payee, the account and th
 
 ### Saved requests in trial builds
 
-Open **Contacts** or **Requests**, select **Open saved contacts and requests** and authenticate. Pair in person, then select the device to resume a request, review, or reply. **All contacts and history** returns to the list. The core allows an open operation for each contact. Cancellation affects this device only. Open **Contact details and history** and select **Revoke device** to block that device locally. Check the fingerprint before confirming.
+Open **Contacts** or **Requests**, select **Unlock contacts and requests** and authenticate. Pair in person, then select the device to resume a request, review, or reply. **All contacts and history** returns to the list. The core allows an open operation for each contact. Cancellation affects this device only. Open **Contact details and history** and select **Block device** to block that device locally. Check the fingerprint before confirming.
 
 In **Contacts**, select **Add a contact remotely** or **Review received file**. Use one private chat for files and a different, previously verified chat for both Pact codes. The steps include instructions for Signal, Telegram secret chats and iMessage. You can also ask a mutual in-person contact to act as a witness. To resume, unlock Contacts and select **Continue exchange**. Before you close the exchange, check that both people received the signed confirmations. Only contact checks are available until you pair in person. See [Remote contacts](../../docs/adr/0046-remote-contacts.md) for both roles and recovery.
 

@@ -129,7 +129,7 @@
                         editing = true
                     }
                 }
-                Button(requestsText("Revoke device"), role: .destructive, action: revoke)
+                Button(requestsText("Block device"), role: .destructive, action: revoke)
                 let records = snapshot.history(for: contact)
                 if records.isEmpty { Text(requestsText("No requests.")) }
                 ForEach(records.indices, id: \.self) { index in
@@ -161,7 +161,7 @@
                 || (alias.utf8.count <= 64 && TrialDeviceName.normalized(alias) == alias)
             if !valid {
                 Text(
-                    requestsText("Use up to 64 UTF-8 bytes, single spaces and visible characters.")
+                    requestsText("Use a shorter name, with single spaces and no hidden characters.")
                 )
             }
             Button(

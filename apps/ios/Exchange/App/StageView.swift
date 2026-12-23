@@ -9,6 +9,7 @@ private enum TrialMode { case contact, quorum, admission }
 struct StageView: View {
     let model: StageModel
     @State private var mode = TrialMode.contact
+    @State private var ending = false
 
     var body: some View {
         NavigationStack {
@@ -35,21 +36,29 @@ struct StageView: View {
                 } else if phase != .unavailable {
                     Section { content }
                 }
-                if case .admission = model.step {
-                    Button("Lock admission on this device") { model.end() }
-                } else if model.step != .idle || model.busy {
-                    Button(role: .destructive) {
-                        model.end()
-                    } label: {
-                        if phase == .first || phase == .second {
-                            Text("Codes differ. End test")
-                        } else {
-                            Text("End test")
-                        }
-                    }
-                }
+                endAction(comparing: phase == .first || phase == .second)
             }
             .navigationTitle("Pact Test")
+            .alert("End the test?", isPresented: $ending) {
+                Button("End test", role: .destructive) { model.end() }
+                Button("Continue the test", role: .cancel) {}
+            } message: {
+                Text("The unfinished exchange ends. Everyone in the test must then start again.")
+            }
+        }
+    }
+
+    /// Different codes end the test at once. Each other end asks first.
+    @ViewBuilder
+    private func endAction(comparing: Bool) -> some View {
+        if case .admission = model.step {
+            Button("Lock admission on this device") { model.end() }
+        } else if model.step != .idle || model.busy {
+            Button(role: .destructive) {
+                if comparing { model.end() } else { ending = true }
+            } label: {
+                Text(comparing ? "Codes differ. End test" : "End test")
+            }
         }
     }
 

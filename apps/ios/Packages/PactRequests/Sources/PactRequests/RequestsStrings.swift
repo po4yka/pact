@@ -34,7 +34,7 @@ public nonisolated enum ApprovalPromptReason {
 
     /// The unlock prompt for the authenticated contact journal.
     public static var openJournal: String {
-        String(localized: requestsText("Open saved contacts and requests"))
+        String(localized: requestsText("Unlock contacts and requests"))
     }
 
     /// The reason for signing a request to confirm a payment claim.
@@ -113,7 +113,7 @@ extension ApprovalError {
         switch self {
         case .outcomeUnknown: requestsText("Result unknown. Unlock and check the saved state.")
         case .cancelled:
-            requestsText("The system prompt was cancelled. Try again when you are ready.")
+            requestsText("The system prompt was canceled. Try again when you are ready.")
         case .timedOut: requestsText("The system prompt closed after its time limit. Try again.")
         case .authorizationUnavailable:
             requestsText(

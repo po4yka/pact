@@ -52,7 +52,7 @@ class VaultRussianTest {
         }
         compose.onNodeWithText("Личное").assertIsDisplayed()
         compose.onNodeWithText("Заблокировать").assertIsDisplayed()
-        compose.onNodeWithText("Ключ поколения 2").assertIsDisplayed()
+        compose.onNodeWithText("Версия ключа: 2").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_overview_ru.png")
         compose.onNodeWithText("Имя хранилища").performClick()

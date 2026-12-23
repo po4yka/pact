@@ -19,7 +19,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         tapButton(
             app,
             configuration.russian
-                ? "Открыть сохранённые контакты и запросы" : "Open saved contacts and requests"
+                ? "Разблокировать контакты и запросы" : "Unlock contacts and requests"
         )
         return app
     }

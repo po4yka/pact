@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.DeviceChange
+import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RequestException
@@ -262,6 +263,46 @@ class PersistentRequestsTest {
         model.drafts.sendPayment(screen, draft, deferred = true)
         runCurrent()
         assertEquals(listOf(null, draft), signed)
+    }
+
+    @Test
+    fun aRequestWithAnUnknownResultDoesNotGetTheDeadlineOfTheLastOne() = runTest {
+        val directory = Directory()
+        var saved = false
+        val engine =
+            object : PersistentRequests by directory {
+                override suspend fun requestDeferred(payment: PaymentInput?) = byteArrayOf(1)
+
+                override suspend fun request(): ByteArray {
+                    saved = true
+                    throw RequestException(RequestFailure.OutcomeUnknown)
+                }
+
+                override suspend fun select(contact: SavedContact): ResumedContact =
+                    if (saved) ResumedContact(contact, byteArrayOf(2), null, null)
+                    else directory.select(contact)
+            }
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(directory.first)
+        runCurrent()
+        model.cancel()
+        runCurrent()
+        model.drafts.sendDeferredCheck(checkNotNull(model.book.value))
+        runCurrent()
+        assertEquals(Freshness.Deferred, model.state.value.outgoingDeadline?.freshness)
+        model.back()
+        model.cancel()
+        runCurrent()
+        model.sendContactCheck()
+        runCurrent()
+        model.unlock()
+        runCurrent()
+        model.select(directory.first)
+        runCurrent()
+        assertTrue(model.state.value.outgoing)
+        assertNull(model.state.value.outgoingDeadline)
     }
 
     @Test

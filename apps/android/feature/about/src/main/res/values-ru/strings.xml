@@ -44,12 +44,12 @@
     <string name="about_token_hint">Коснитесь печати или потяните её в сторону.</string>
     <string name="about_token_tap">Коснитесь печати, чтобы раздвинуть или совместить половинки.</string>
     <string name="diagnostics">Диагностика</string>
-    <string name="diagnostics_policy">Публичный обмен отключён. Профили протокола ещё не утверждены.</string>
-    <string name="diagnostics_format">Чтобы узнать текущий формат, разблокируйте хранилище и откройте «Локальный журнал». Подготовка журнала обновляет формат 2 до формата 3.</string>
+    <string name="diagnostics_policy">Обмен в релизной версии отключён. Профили протокола ещё не утверждены.</string>
+    <string name="diagnostics_format">Чтобы узнать текущий формат, разблокируйте хранилище и откройте «Локальный журнал». Хранилище в прежнем формате обновите, чтобы вести журнал.</string>
     <string name="diagnostics_report">Отчёт о сборке</string>
     <string name="diagnostics_privacy">Отправляется только этот отчёт. Результаты проверки устройства останутся на телефоне.</string>
-    <string name="diagnostics_share">Поделиться отчётом</string>
+    <string name="diagnostics_share">Поделиться отчётом о сборке</string>
     <string name="diagnostics_close">Закрыть</string>
-    <string name="diagnostics_unavailable">Не удалось получить версию ядра.</string>
+    <string name="diagnostics_unavailable">Не удалось узнать версию ядра.</string>
     <string name="diagnostics_share_failed">Не удалось открыть меню отправки.</string>
 </resources>

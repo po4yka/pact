@@ -40,6 +40,9 @@ public final class SavedInbox {
     /// The contact that the last pairing added, until the next operation.
     private(set) var newContact: Data?
     @ObservationIgnored private var arrivalShown = false
+    /// The last packet that this unlocked session sent to each contact, with its reply window. A
+    /// later request to the contact has another packet, so it never gets this window.
+    @ObservationIgnored private var sent: [Data: (packet: Data, freshness: ApprovalFreshness)] = [:]
     private(set) var checkHistoryAfterUnlock = false
 
     private(set) var historyRef: Data?
@@ -54,11 +57,13 @@ public final class SavedInbox {
 
     #if DEBUG
         let badge = PendingBadge()
+        /// A second file arrived while the first one waits. The first file ends this state.
+        var fileWaiting = false
         private(set) var trust = ContactTrust.empty
         /// True while the recovery key of a new archive is on the screen.
         var archiveKeyPending = false
-        var invitation: Data?
-        var pending: TrialTransfer?
+        var invitation: Data? { didSet { if invitation == nil { fileWaiting = false } } }
+        var pending: TrialTransfer? { didSet { if pending == nil { fileWaiting = false } } }
         var invalidFile = false
         var readingFile = false
         var transferGeneration: Int { generation }
@@ -169,8 +174,8 @@ public final class SavedInbox {
     }
 
     /// Stops prompts and removes every visible value from memory.
-    public func lock() {
-        let loss = lossNotice
+    public func lock(_ reason: LockReason? = nil) {
+        let loss = lossNotice ?? (snapshot == nil ? nil : reason?.text)
         close()
         deviceName = DeviceNameDraft(normalize: session.normalizedDeviceName)
         failure = loss
@@ -215,6 +220,7 @@ public final class SavedInbox {
         inbox = nil
         snapshot = nil
         newContact = nil
+        sent = [:]
         failure = nil
         invalidEvent = false
         busy = false
@@ -315,12 +321,16 @@ public final class SavedInbox {
                 model.onDecisionSaved = { [weak self] in
                     if let self { badge.refresh(self) }
                 }
-                model.onOutgoing = { [weak self] id, packet in
+                model.onOutgoing = { [weak self, weak model] id, packet in
                     guard let self else { return }
+                    sent[id] = model?.outgoingDeadline.map { (packet, $0.freshness) }
                     CloudAlerts.notifyIfEnabled(relationshipId: id, packet: packet, directory: self)
                 }
             #endif
-            model.restore(selection, records: next.records)
+            let window = sent[selection.contact.id].flatMap {
+                $0.packet == selection.outgoing ? $0.freshness : nil
+            }
+            model.restore(selection, records: next.records, sent: window)
             inbox = model
         } else if case .pair = action {
             let name = next.hasIdentity ? nil : deviceName
@@ -332,6 +342,7 @@ public final class SavedInbox {
 
     private func finishPairing() {
         let saved = pairing?.step == .waiting
+        let untouched = pairing?.began == false
         pairing?.dispose()
         pairing = nil
         if saved {
@@ -343,8 +354,9 @@ public final class SavedInbox {
                 guard generation == start else { return }
                 markNewContact(known)
             }
-        } else {
+        } else if !untouched {
             lock()
+            failure = requestsText("Pairing stopped. Unlock contacts to continue.")
         }
     }
 
@@ -359,6 +371,25 @@ public final class SavedInbox {
 }
 
 extension SavedInbox {
+    /// Why Pact locked without a request of the user.
+    public enum LockReason: Sendable {
+        /// The user took a screenshot.
+        case screenshot
+        /// The background stay reached the limit.
+        case background
+        /// The system recorded or shared the screen.
+        case capture
+
+        var text: LocalizedStringResource {
+            switch self {
+            case .screenshot: requestsText("Pact locked because you took a screenshot.")
+            case .background:
+                requestsText("Pact locked because it was in the background for 5 minutes or more.")
+            case .capture: requestsText("Pact locked because the screen was recorded or shared.")
+            }
+        }
+    }
+
     /// The new contact on the first call only. The list can appear again, for example after a tab
     /// switch, and must not highlight and announce the contact again.
     func takeArrival() -> Data? {

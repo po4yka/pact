@@ -160,10 +160,17 @@ private struct WelcomeTextLayout: Layout {
     }
 }
 
+private var pairingPractice: LocalizedStringResource {
+    vaultText(
+        "In this test version, you can set up a vault, pair with a contact and send requests. The exercises use sample data. They never link phones or send requests."
+    )
+}
+
 struct WelcomeText: View {
     let type: WelcomeTypography
     @ScaledMetric(relativeTo: .body) private var textHeight: CGFloat = 117
     @AccessibilityFocusState private var focused: WelcomeStep?
+    @Environment(\.pairingAvailable) private var pairingAvailable
 
     var body: some View {
         WelcomeTextLayout(progress: type.progress) {
@@ -190,7 +197,7 @@ struct WelcomeText: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($focused, equals: page)
-                Text(scene.body)
+                Text(page == .practice && pairingAvailable ? pairingPractice : scene.body)
                     .font(.body).lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(minHeight: textHeight, alignment: .topLeading)

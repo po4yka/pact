@@ -85,7 +85,7 @@ class PersistentScreensTest {
         }
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
-        compose.onNodeWithText("Stop trusting this device").assertDoesNotExist()
+        compose.onNodeWithText("Block this device").assertDoesNotExist()
         compose.onNode(hasText("B") and hasText("Open requests")).performClick()
         compose.runOnIdle {
             assertEquals(1, opened)
@@ -197,6 +197,29 @@ class PersistentScreensTest {
         compose.onNodeWithText("Sign payment question").assertDoesNotExist()
         compose.onRoot().captureRoboImage("src/test/screenshots/payment_preview.png")
     }
+
+    @Test
+    fun aGroupedAccountIsCheckedAndSentWithoutSpaces() {
+        val accounts = mutableListOf<String>()
+        compose.setContent {
+            Themed {
+                PaymentScreen(
+                    preview = {
+                        accounts += it.account
+                        CLAIM
+                    },
+                    diagnose = { error("Unexpected diagnosis for a valid draft") },
+                    close = {},
+                    contact = "Dana",
+                    send = { draft, _ -> accounts += draft.account },
+                )
+            }
+        }
+        compose.onNodeWithText("Account").performTextInput("DE89 3704 0044 ")
+        compose.onNodeWithText("Review details").performScrollTo().performClick()
+        compose.onNodeWithText("Sign payment question").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("DE8937040044", "DE8937040044"), accounts) }
+    }
 }
 
 @RunWith(AndroidJUnit4::class)
@@ -223,7 +246,7 @@ class RevocationDialogTest {
         compose.onNode(dialog and hasText("Cancel")).performClick()
         compose.runOnIdle { assertEquals(2, model.book.value?.devices?.size) }
         compose.runOnIdle { model.previewRevocation(byteArrayOf(1)) }
-        compose.onNode(dialog and hasText("Stop trusting this device")).performClick()
+        compose.onNode(dialog and hasText("Block this device")).performClick()
         compose.runOnIdle { assertEquals(listOf(directory.first), model.book.value?.devices) }
     }
 

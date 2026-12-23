@@ -6,11 +6,14 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "11 3 * * *"
+  workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -102,7 +105,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        check: [default, tsan, asan, variants, stage, lint]
+        check: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["default","tsan","asan","variants","stage","lint"]' || '["default","stage","lint"]') }}
     env:
       PACT_IOS_DESTINATION: platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2
     steps:
@@ -259,6 +262,7 @@ jobs:
           persist-credentials: false
 
       - name: Collect all test inventories
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: ios-tests-*
@@ -267,4 +271,5 @@ jobs:
           digest-mismatch: error
 
       - name: Require the same tests and skips in each configuration
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 tools/ios_results.py compare

@@ -52,11 +52,13 @@ public struct VaultDiagnostics: View {
         List {
             Section {
                 Text(
-                    vaultText("Public exchange is off. The protocol profiles still need approval.")
+                    vaultText(
+                        "Exchange is off in the release version. The protocol profiles still need approval."
+                    )
                 )
                 Text(
                     vaultText(
-                        "To see the current format, unlock the vault and open Local journal. Preparing the journal changes format 2 to format 3."
+                        "To see the vault format, unlock the vault and open Local journal. Preparing the journal upgrades a vault in an earlier format."
                     )
                 )
             }

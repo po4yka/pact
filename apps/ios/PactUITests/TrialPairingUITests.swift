@@ -305,6 +305,11 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         let show = element(app, "pairing.scan.showCode")
         XCTAssertTrue(show.waitForExistence(timeout: Self.timeout))
         XCTAssertEqual(show.label, "Show my code")
+        tap(app, "pairing.close")
+        let stop = app.alerts["Stop this pairing?"]
+        XCTAssertTrue(stop.waitForExistence(timeout: Self.timeout))
+        stop.buttons["Continue pairing"].tap()
+        XCTAssertTrue(stop.waitForNonExistence(timeout: Self.timeout))
         show.tap()
         XCTAssertTrue(element(app, "pairing.show.scan").waitForExistence(timeout: Self.timeout))
     }

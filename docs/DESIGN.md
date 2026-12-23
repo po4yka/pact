@@ -259,16 +259,17 @@ The text below states the property of [ARCHITECTURE.md §16.4](ARCHITECTURE.md#1
 
 Full text, at item 5 of the review screen, until the user commits the first approval:
 
-> **The person who asked can show your approval to others**
+> **`<device name>` can show your approval to others**
 >
-> When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.
+> When you approve, this device signs your answer. `<device name>` keeps the signed answer and can show it to other people. Those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.
 
 Short line, at item 5 of each later review that has an approve decision:
 
-> The person who asked can show your signed approval to others.
+> `<device name>` can show your signed approval to others.
 
 Rules:
 
+- `<device name>` is the name in the signed card of the requester, in a bidirectional isolate.
 - The text is part of the review screen. It is not a separate step and has no button of its own ([§5.2](#52-review), rule 3 of the confirmation).
 - The Rust core reports in `PreparedApproval` whether the user committed an approval before ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). The vault keeps this fact; its record is open ([§10.1](#101-open-items)). The UI keeps no flag of its own, and Pact stores no state in `UserDefaults` or `SharedPreferences` ([PLATFORM-STACK.md §5](PLATFORM-STACK.md#5-excluded-technologies)).
 - The same pattern as the carrier warning applies: the full text once, then a short line, so that the fact stays visible without habituation to a long text ([§5.5](#55-sending-a-capsule)).
@@ -348,7 +349,7 @@ The separate Stage B quorum trial shows the role, scope, two fingerprint checks 
 
 In Stage B, warn that a new session replaces the previous test key and routes. Describe an export as a local handoff. The app cannot confirm delivery or recall a copy.
 
-Show the recipient generation separately from the vault encryption key generation. Ask for confirmation before rotation. Explain that the previous recipient key can only receive for up to 24 hours. A reboot, uncertain clock or another rotation can end this period early. Show a retained generation only as stored state. It is no guarantee of remaining time.
+Show the recipient generation separately from the vault encryption key generation. Ask for confirmation before each rotation. Explain that the previous recipient key can only receive for up to 24 hours. A reboot, uncertain clock or another rotation can end this period early. Show a retained generation only as stored state. It is no guarantee of remaining time.
 
 ## 6. Writing
 

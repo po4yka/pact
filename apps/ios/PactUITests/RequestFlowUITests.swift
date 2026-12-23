@@ -73,7 +73,7 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(element(app, "review.header").waitForExistence(timeout: Self.timeout))
         try approve(app)
         XCTAssertTrue(element(app, "flow.failure").waitForExistence(timeout: Self.timeout))
-        XCTAssertTrue(text(app, "Authorization cancelled").exists)
+        XCTAssertTrue(text(app, "Authorization canceled").exists)
         XCTAssertTrue(text(app, "Pact sent no answer.").exists)
         capture(app, name: "failure-cancelled")
         app.buttons["Review again"].tap()

@@ -141,6 +141,7 @@ private fun EnrollmentActions(
         TransferButton(R.string.device_proof) { confirmProof = true }
         if (confirmProof)
             TransferConfirm(
+                R.string.confirm_create_proof,
                 stringResource(R.string.device_proof_confirm, selected.label),
                 {
                     confirmProof = false
@@ -157,6 +158,7 @@ private fun EnrollmentActions(
             )
         OpenDeviceDocument(
             R.string.device_admit,
+            R.string.confirm_sign_link,
             stringResource(R.string.device_admit_confirm, selected.label),
             operation,
         ) { proof ->
@@ -216,6 +218,7 @@ private fun AcceptDeviceLink(
 @Composable
 internal fun OpenDeviceDocument(
     label: Int,
+    action: Int,
     body: String,
     operation: DirectoryOperation,
     failure: Int = R.string.device_failed,
@@ -234,6 +237,7 @@ internal fun OpenDeviceDocument(
     TransferButton(label, open)
     input?.let { bytes ->
         TransferConfirm(
+            action,
             body,
             {
                 input = null

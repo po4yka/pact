@@ -53,6 +53,7 @@ internal fun PrintEmergency(model: InboxModel, radio: RadioUi, text: String) {
         TransferButton(R.string.paper_print) { preparing = true }
         if (preparing)
             TransferConfirm(
+                R.string.paper_print,
                 stringResource(R.string.paper_warning),
                 {
                     preparing = false
@@ -85,6 +86,7 @@ internal fun ScanEmergency(
     }
     checked?.let { copy ->
         TransferConfirm(
+            R.string.confirm_share_revocation,
             stringResource(R.string.paper_confirm, copy.deviceId),
             {
                 checked = null

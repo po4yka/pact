@@ -72,6 +72,18 @@ internal class PairingModelTest : PairingModelHarness() {
     }
 
     @Test
+    fun aStepThatChangesUnderTheStopQuestionClosesTheQuestion() = runModelTest {
+        val a = started(phone("A"))
+        val b = started(phone("B"))
+        exchange(a, b, 1)
+        a.model.back()
+        assertTrue(a.model.state.value.stopping)
+        a.model.codesDiffer()
+        assertEquals(PairingStep.Stopped(StopReason.Mismatch), a.step)
+        assertFalse(a.model.state.value.stopping)
+    }
+
+    @Test
     fun aMismatchAtTheFirstComparisonLocksAndStops() = runModelTest {
         val a = started(phone("A"))
         val b = started(phone("B"))
@@ -121,6 +133,15 @@ internal class PairingModelTest : PairingModelHarness() {
         val a = phone("A")
         val b = phone("B")
         prepare(a, b)
+        if (a.model.state.value.step.inProgress) {
+            val step = a.model.state.value.step
+            a.model.back()
+            a.model.keepPairing()
+            a.model.back()
+            assertTrue(a.model.state.value.stopping)
+            assertEquals(step, a.model.state.value.step)
+            assertEquals(0, a.session.locks)
+        }
         a.model.back()
         assertEquals(1, a.session.locks)
         assertEquals(1, a.exits)
@@ -166,6 +187,7 @@ internal class PairingModelTest : PairingModelHarness() {
         runCurrent()
         exchange(a, b, 2)
         a.model.codesMatch()
+        a.model.back()
         a.model.back()
         assertEquals(1, a.session.locks)
         assertEquals(1, a.exits)
@@ -225,6 +247,7 @@ internal class PairingModelTest : PairingModelHarness() {
         inbox.startPairing()
         (inbox.route.value as RequestRoute.Pairing).model.start()
         runCurrent()
+        inbox.back()
         inbox.back()
         runCurrent()
         assertEquals(RequestRoute.Inbox, inbox.route.value)

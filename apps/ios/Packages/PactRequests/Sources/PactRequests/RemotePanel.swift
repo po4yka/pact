@@ -221,7 +221,7 @@
                 .buttonStyle(.borderedProminent)
             } else {
                 LabeledContent {
-                    Text(verbatim: state.method.isolatedWitness)
+                    Text(remoteMethod(state.method))
                 } label: {
                     Text(requestsText("Verification method"))
                 }
@@ -296,7 +296,7 @@
             } else if [.introduction, .receipt].contains(step) && !state.code.isEmpty {
                 DisclosureGroup {
                     LabeledContent {
-                        Text(verbatim: state.method.isolatedWitness)
+                        Text(remoteMethod(state.method))
                     } label: {
                         Text(requestsText("Previously verified chat for codes"))
                     }
@@ -324,14 +324,17 @@
             }
             if !state.method.isEmpty && [.receipt, .saved].contains(step) {
                 LabeledContent {
-                    Text(verbatim: state.method.isolatedWitness)
+                    Text(remoteMethod(state.method))
                 } label: {
                     Text(requestsText("Verification method"))
                 }
             }
             if state.expires.timeIntervalSince1970 > 0 {
                 LabeledContent {
-                    Text(state.expires, format: .dateTime)
+                    Text(
+                        state.expires,
+                        format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                    )
                 } label: {
                     Text(
                         step == .saved

@@ -193,6 +193,7 @@ internal fun TrustConfirmation(
 ) {
     AlertDialog(
         onDismissRequest = cancel,
+        title = { Text(stringResource(action)) },
         text = { Text(body, Modifier.verticalScroll(rememberScrollState()).sensitiveData()) },
         confirmButton = {
             ProtectWindow()

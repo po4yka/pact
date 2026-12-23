@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.ffi.AuthorizationStep
@@ -87,7 +88,7 @@ class OutcomeScreenTest {
     @Test
     fun aCancelledPromptSaysThatPactSentNoAnswerAndOffersTheReviewAgain() {
         show(DecisionState.Failed(DecisionFailure.Cancelled))
-        compose.onNodeWithText("Authorization cancelled").assertIsDisplayed()
+        compose.onNodeWithText("Authorization canceled").assertIsDisplayed()
         compose.onNodeWithText("Pact sent no answer.").assertIsDisplayed()
         compose.onNodeWithText("Review again").assertIsDisplayed()
         compose.onNodeWithText("Done").assertIsDisplayed()
@@ -123,7 +124,7 @@ class OutcomeScreenTest {
             DecisionState.Failed(DecisionFailure.Cancelled),
             actions = NO_ACTIONS.copy(reviewable = false),
         )
-        compose.onNodeWithText("Authorization cancelled").assertIsDisplayed()
+        compose.onNodeWithText("Authorization canceled").assertIsDisplayed()
         compose.onNodeWithText("Done").assertIsDisplayed()
         assertEquals(
             0,
@@ -450,6 +451,10 @@ class ResultScreenTest {
         showResult(DEFERRED_DECLINED_RESULT, dark = true)
         compose.onNodeWithText("Ответ — отказ").assertDoesNotExist()
         compose.onNodeWithText("Устройство отклонило запрос").assertIsDisplayed()
+        compose
+            .onNodeWithText("Остановитесь.", substring = true)
+            .performScrollTo()
+            .assertIsDisplayed()
         compose
             .onNodeWithText(
                 "Ответ пришёл через 3 часа 5 минут после запроса. Свежесть зависит от часов этого устройства.",
