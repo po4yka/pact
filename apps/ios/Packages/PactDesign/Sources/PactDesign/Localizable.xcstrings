@@ -17,6 +17,12 @@
             "value" : "Changement proposé"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica proposta"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38,6 +44,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parties du code lues : %lld sur %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parti del codice lette: %lld di %lld"
           }
         },
         "ru" : {
@@ -64,6 +76,12 @@
             "value" : "Données de clé peut-être périmées"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati delle chiavi potrebbero non essere aggiornati"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -86,6 +104,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelles clés en attente de vérification"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuove chiavi in attesa di verifica"
           }
         },
         "ru" : {
@@ -112,6 +136,12 @@
             "value" : "Non vérifié"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non verificato"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -133,6 +163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact masque son contenu lorsque l’écran est enregistré, dupliqué ou partagé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nasconde il suo contenuto mentre lo schermo viene registrato, duplicato o condiviso."
           }
         },
         "ru" : {
@@ -159,6 +195,12 @@
             "value" : "Suspendu sur cet appareil"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In pausa su questo dispositivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -180,6 +222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lecture du code"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura del codice"
           }
         },
         "ru" : {
@@ -206,6 +254,12 @@
             "value" : "Révoqué"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revocato"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -228,6 +282,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifié en personne"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificato di persona"
           }
         },
         "ru" : {
