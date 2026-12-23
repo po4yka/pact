@@ -4,7 +4,7 @@
     <string name="review_title">요청 검토</string>
     <string name="review_close">요청 닫기</string>
     <string name="review_question_contact_check">위 기기에서 연락 확인을 요청해요. 응답할까요?</string>
-    <string name="review_question_claim">이 송금을 요청했나요?</string>
+    <string name="review_question_claim">@string/confirm_question</string>
     <string name="review_terms_title">조건</string>
     <string name="terms_amount">금액</string>
     <string name="terms_payee">받는 사람</string>
@@ -35,7 +35,7 @@
     <string name="confirm_cancel">취소</string>
 
     <string name="prompt_approve">요청 승인</string>
-    <string name="prompt_decline">요청 거절</string>
+    <string name="prompt_decline">요청 거절하기</string>
     <string name="prompt_step">%2$s단계 중 %1$s단계</string>
     <string name="progress_waiting">기기 인증 대기 중</string>
 
@@ -64,7 +64,7 @@
     <string name="signed_approved">이 요청을 승인했어요</string>
     <string name="signed_declined">이 요청을 거절했어요</string>
     <string name="signed_send">응답에 서명했어요. 요청한 사람에게 보내세요.</string>
-    <string name="signed_send_answer">응답 보내기</string>
+    <string name="signed_send_answer" tools:ignore="DuplicateStrings">응답 보내기</string>
     <string name="signed_done">완료</string>
     <string name="back_to_requests">요청 목록으로 돌아가기</string>
 
@@ -120,7 +120,7 @@
     <string name="inbox_request_failed">Pact가 요청을 만들지 못했어요. “%1$s” 연락처와의 세션이 종료됐어요.</string>
 
     <string name="send_title_request">요청 보내기</string>
-    <string name="send_title_answer">응답 보내기</string>
+    <string name="send_title_answer" tools:ignore="DuplicateStrings">응답 보내기</string>
     <string name="send_short_line">다른 앱은 Pact 데이터를 누가 받는지 볼 수 있어요.</string>
     <string name="send_candidate_line">시험용 형식. 테스트 데이터만 사용하세요.</string>
     <string name="send_action">텍스트 공유</string>
@@ -172,7 +172,7 @@
     <string name="payment_check">세부 정보 검토</string>
     <string name="payment_edit">세부 정보 수정</string>
     <string name="book_title">연락처</string>
-    <string name="book_devices">페어링한 기기</string>
+    <string name="book_devices">페어링한 기기 목록</string>
     <string name="book_continue">선택한 기기 · %1$s</string>
     <string name="book_locked">연락처와 요청이 잠겨 있어요. 열려면 본인 인증을 하세요.</string>
     <string name="book_select">요청을 주고받으려면 페어링한 기기를 선택하세요.</string>
@@ -206,7 +206,7 @@
     <string name="history_status">%1$s · %2$s</string>
     <string name="history_payment">송금 확인 질문</string>
     <string name="history_check">연락 확인</string>
-    <string name="history_pending">응답 대기 중</string>
+    <string name="history_pending">답변 대기 중</string>
     <string name="history_reviewing">내 결정 대기 중</string>
     <string name="history_approved">확인됨</string>
     <string name="history_declined">거절됨</string>

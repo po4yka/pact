@@ -7,7 +7,7 @@
     <string name="tab_vault">보관함</string>
     <string name="shortcut_open">Pact 열기</string>
     <string name="shortcut_lock_short">보관함 잠금</string>
-    <string name="shortcut_lock_long">보관함 잠금</string>
+    <string name="shortcut_lock_long">보관함 잠그기</string>
     <string name="preview_payment">송금 요청 미리보기</string>
     <string name="contacts_prompt_title">저장된 연락처 열기</string>
     <string name="tab_examples">예시</string>
