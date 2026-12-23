@@ -135,6 +135,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -313,6 +319,12 @@
             "value": "%1$@. Conjunto de chaves de D2: %2$@"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Set D2 %2$@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -483,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Um círculo em comum significa que o Repassador tem a identidade de teste e o Leitor no mesmo círculo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un cerc comun înseamnă că Releul are identitatea de test și Cititorul în același cerc."
           }
         },
         "ru": {
@@ -657,6 +675,12 @@
             "value": "Uma proposta de chave verificada bloqueia novas exportações desta resposta. O Pact não pode recolher cópias anteriores."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O propunere de cheie verificată blochează alte exporturi ale acestui răspuns. Pact nu poate retrage copiile anterioare."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -827,6 +851,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uma proposta de chave verificada encerra esta solicitação. Depois disso, não é possível assinar uma resposta."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O propunere de cheie verificată închide această cerere. După aceea nu mai poți semna un răspuns."
           }
         },
         "ru": {
@@ -1001,6 +1031,12 @@
             "value": "Admitir D2 para verificações de contato de teste"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admite D2 pentru verificări de contact de test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1171,6 +1207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Admitir este dispositivo somente para verificações de contato"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admite acest dispozitiv doar pentru verificări de contact"
           }
         },
         "ru": {
@@ -1345,6 +1387,12 @@
             "value": "Depois de retomar, exporte o pacote salvo. Copie de out para o in do par pretendido. Uma exportação local não gera recibo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După reluare, exportă pachetul salvat. Copiază out în dosarul in al participantului vizat. Un export local nu oferă o confirmare de primire."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1515,6 +1563,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Os quatro códigos e as configurações coincidem"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate cele patru coduri și setările se potrivesc"
           }
         },
         "ru": {
@@ -1689,6 +1743,12 @@
             "value": "Permitir que D1 compartilhe meus dados de contato com D2"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite ca D1 să trimită detaliile mele de contact către D2"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1859,6 +1919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Permitir que o intermediário compartilhe este contato com o dispositivo admitido"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite intermediarului să partajeze acest contact cu dispozitivul admis"
           }
         },
         "ru": {
@@ -2033,6 +2099,12 @@
             "value": "Comprovante de exibição confiável do Android verificado."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dovada afișajului de încredere Android a fost verificată."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2203,6 +2275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solicitar uma verificação de contato"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cere o verificare de contact"
           }
         },
         "ru": {
@@ -2377,6 +2455,12 @@
             "value": "Autorização %lld de %lld · %@"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizarea %lld din %lld · %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2547,6 +2631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autorização interrompida. Destranque o cofre para retomar uma admissão salva."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizarea s-a oprit. Descuie seiful pentru a relua o admitere salvată."
           }
         },
         "ru": {
@@ -2721,6 +2811,12 @@
             "value": "O tempo da autorização se esgotou. Confira o estado salvo antes de tentar de novo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizarea a expirat. Verifică starea salvată înainte de a încerca din nou."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2891,6 +2987,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A autorização foi cancelada. O teste terminou."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizarea a fost anulată. Testul s-a încheiat."
           }
         },
         "ru": {
@@ -3065,6 +3167,12 @@
             "value": "Autorize uma operação de chave de teste do Pact."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizează o operațiune cu o cheie de test Pact."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3235,6 +3343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autorize a operação do cofre da Etapa B."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizează operațiunea cu seiful etapei B."
           }
         },
         "ru": {
@@ -3409,6 +3523,12 @@
             "value": "As duas assinaturas corresponderam às chaves desta sessão."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambele semnături au corespuns cheilor din această sesiune."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3579,6 +3699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulează"
           }
         },
         "ru": {
@@ -3753,6 +3879,12 @@
             "value": "Cancelar admissão neste dispositivo"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulează admiterea pe acest dispozitiv"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3923,6 +4055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol confirmou a verificação de contato de teste. As duas assinaturas foram verificadas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol a confirmat verificarea de contact de test. Ambele semnături au fost verificate."
           }
         },
         "ru": {
@@ -4097,6 +4235,12 @@
             "value": "Carol recusou a verificação de contato de teste. As duas assinaturas foram verificadas."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol a refuzat verificarea de contact de test. Ambele semnături au fost verificate."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4267,6 +4411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · Contato"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Contact"
           }
         },
         "ru": {
@@ -4441,6 +4591,12 @@
             "value": "Conferir desafio e assinar comprovante"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică provocarea și semnează dovada"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4611,6 +4767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conferir proposta e assinar desafio"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică propunerea și semnează provocarea"
           }
         },
         "ru": {
@@ -4785,6 +4947,12 @@
             "value": "Confira o dispositivo e o escopo. Os dois votos são necessários. Encerre o teste se discordar."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică dispozitivul și domeniul. Sunt necesare ambele voturi. Încheie testul dacă nu ești de acord."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4955,6 +5123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Confira o código do dispositivo e o suporte do Secure Enclave a P-256 e ML-DSA-87."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică codul de acces al dispozitivului și suportul Secure Enclave pentru P-256 și ML-DSA-87."
           }
         },
         "ru": {
@@ -5129,6 +5303,12 @@
             "value": "Confira o código do dispositivo e o suporte do Secure Enclave a P-256 e ML-DSA-87. O teste terminou."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică codul de acces al dispozitivului și suportul Secure Enclave pentru P-256 și ML-DSA-87. Testul s-a încheiat."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5299,6 +5479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conferindo o comando no cofre…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se verifică comanda în seif…"
           }
         },
         "ru": {
@@ -5473,6 +5659,12 @@
             "value": "Conferindo a exportação antes da entrega local…"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se verifică exportul înainte de predarea locală…"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5643,6 +5835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Partes do código lidas: %lld de %lld"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Părți de cod citite: %lld din %lld"
           }
         },
         "ru": {
@@ -5817,6 +6015,12 @@
             "value": "Os códigos diferem. Encerrar teste"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codurile diferă. Încheie testul"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5987,6 +6191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coletor"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colector"
           }
         },
         "ru": {
@@ -6161,6 +6371,12 @@
             "value": "Círculo em comum no Repassador"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerc comun la Releu"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6331,6 +6547,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compare presencialmente cada caractere nas duas telas. Cancele a admissão se algo for diferente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparați în persoană fiecare caracter de pe ambele ecrane. Anulați admiterea dacă ceva diferă."
           }
         },
         "ru": {
@@ -6505,6 +6727,12 @@
             "value": "Compare presencialmente cada caractere nas duas telas. Encerre o teste se algo for diferente."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparați în persoană fiecare caracter de pe ambele ecrane. Încheiați testul dacă ceva diferă."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6675,6 +6903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparar a impressão digital completa do vínculo privado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compară amprenta completă a legăturii private"
           }
         },
         "ru": {
@@ -6849,6 +7083,12 @@
             "value": "Comparar a impressão digital completa do cartão público"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compară amprenta completă a cardului public"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7019,6 +7259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compare dois códigos presencialmente, primeiro o da oferta e depois o da apresentação."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparați în persoană două coduri, mai întâi pentru ofertă și apoi pentru prezentare."
           }
         },
         "ru": {
@@ -7193,6 +7439,12 @@
             "value": "Comparação 1 de 2 · Dados públicos"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparația 1 din 2 · Date publice"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7363,6 +7615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparação 2 de 2 · Dados criptografados"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparația 2 din 2 · Date criptate"
           }
         },
         "ru": {
@@ -7537,6 +7795,12 @@
             "value": "Confirmar verificação de contato de teste"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmă verificarea de contact de test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7707,6 +7971,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eventos conflitantes. Novas operações estão bloqueadas. Encerre o teste em todos os dispositivos."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evenimente contradictorii. Operațiunile următoare sunt blocate. Încheie testul pe toate dispozitivele."
           }
         },
         "ru": {
@@ -7881,6 +8151,12 @@
             "value": "Verificação de contato"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificare de contact"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8051,6 +8327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Atualização de chave de contato"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizarea cheii contactului"
           }
         },
         "ru": {
@@ -8225,6 +8507,12 @@
             "value": "Continuar o teste"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă testul"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8395,6 +8683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copie de out para o Coletor antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază out către Colector înainte de operațiunea următoare. Pact nu poate confirma livrarea și nu poate retrage o copie."
           }
         },
         "ru": {
@@ -8569,6 +8863,12 @@
             "value": "Copie de out para o Coletor. Aguarde o evento completo. Coloque-o no in deste dispositivo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază out către Colector. Așteaptă evenimentul complet. Pune-l în dosarul in al acestui dispozitiv."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8739,6 +9039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copie de out para o Leitor antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază out către Cititor înainte de operațiunea următoare. Pact nu poate confirma livrarea și nu poate retrage o copie."
           }
         },
         "ru": {
@@ -8913,6 +9219,12 @@
             "value": "Copie de out para o Repassador antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază out către Releu înainte de operațiunea următoare. Pact nu poate confirma livrarea și nu poate retrage o copie."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9083,6 +9395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copie de out para o Votante antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază out către Votant înainte de operațiunea următoare. Pact nu poate confirma livrarea și nu poate retrage o copie."
           }
         },
         "ru": {
@@ -9257,6 +9575,12 @@
             "value": "Copie de out para o in do outro dispositivo. Coloque a resposta dele no in deste dispositivo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază out în dosarul in al celuilalt dispozitiv. Pune răspunsul lui în dosarul in al acestui dispozitiv."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9427,6 +9751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copie de out para o in do outro dispositivo. Este dispositivo não consegue saber se o arquivo chegou."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază out în dosarul in al celuilalt dispozitiv. Acest dispozitiv nu poate ști dacă a ajuns."
           }
         },
         "ru": {
@@ -9601,6 +9931,12 @@
             "value": "Copie o desafio de out para o in da outra pessoa. Coloque o comprovante dela no in deste dispositivo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază provocarea din out în dosarul in al celuilalt participant. Pune dovada lui în dosarul in al acestui dispozitiv."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9771,6 +10107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copie a proposta de chave de out para o in da outra pessoa. Coloque o desafio dela no in deste dispositivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază propunerea de cheie din out în dosarul in al celuilalt participant. Pune provocarea lui în dosarul in al acestui dispozitiv."
           }
         },
         "ru": {
@@ -9945,6 +10287,12 @@
             "value": "Copie o comprovante de out para o in da outra pessoa. Peça que ela o verifique. O Pact não pode confirmar a entrega."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază dovada din out în dosarul in al celuilalt participant. Cere-i să o verifice. Pact nu poate confirma livrarea."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -10115,6 +10463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copie o arquivo necessário para este dispositivo por USB e tente de novo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază prin USB fișierul necesar pe acest dispozitiv, apoi încearcă din nou."
           }
         },
         "ru": {
@@ -10289,6 +10643,12 @@
             "value": "Copie seu cartão de out para os três pares. Coloque no in deste dispositivo um arquivo de par por vez."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază cardul tău din out către toți ceilalți trei participanți. Pune în dosarul in al acestui dispozitiv câte un singur fișier de participant o dată."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -10459,6 +10819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copie sua apresentação de out para os três pares. Coloque no in deste dispositivo um arquivo de par por vez."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază prezentarea ta din out către toți ceilalți trei participanți. Pune în dosarul in al acestui dispozitiv câte un singur fișier de participant o dată."
           }
         },
         "ru": {
@@ -10633,6 +10999,12 @@
             "value": "D1 cria vínculos separados com Carol e D2. D2 pode usar o vínculo admitido para uma verificação de contato de teste. Não recebe permissão de gerenciamento."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 configurează legături separate cu Carol și D2. D2 poate folosi legătura admisă pentru o verificare de contact de test. Nu primește permisiune de administrare."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -10803,6 +11175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 vai apresentar seu dispositivo e as chaves verificadas dele a D2. Depois, D2 e este dispositivo precisam confirmar diretamente as próprias chaves."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 îi va prezenta lui D2 dispozitivul tău și cheile lui verificate. D2 și acest dispozitiv trebuie apoi să își confirme direct propriile chei."
           }
         },
         "ru": {
@@ -10977,6 +11355,12 @@
             "value": "D1 · Dispositivo existente"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Dispozitiv existent"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -11147,6 +11531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 pede que você confirme o recebimento desta verificação de contato de teste. Nenhum pagamento é autorizado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 îți cere să confirmi primirea acestei verificări de contact de test. Nu este autorizată nicio plată."
           }
         },
         "ru": {
@@ -11321,6 +11711,12 @@
             "value": "D2 pode trocar verificações de contato de teste com o contato selecionado após a confirmação direta das chaves. D2 não recebe autoridade de gerenciamento."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 poate face schimb de verificări de contact de test cu contactul selectat după confirmarea directă a cheilor. D2 nu primește autoritate de administrare."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -11491,6 +11887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · Dispositivo novo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Dispozitiv nou"
           }
         },
         "ru": {
@@ -11665,6 +12067,12 @@
             "value": "Prazo %@"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termen %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -11835,6 +12243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recusar verificação de contato de teste"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuză verificarea de contact de test"
           }
         },
         "ru": {
@@ -12009,6 +12423,12 @@
             "value": "Teste de desenvolvimento. Compare os dispositivos presencialmente. Este teste não pode aprovar um pagamento."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test de dezvoltare. Comparați dispozitivele în persoană. Acest test nu poate aproba o plată."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -12179,6 +12599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rota direta confirmada para uma verificação de contato de teste"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rută directă confirmată pentru o verificare de contact de test"
           }
         },
         "ru": {
@@ -12353,6 +12779,12 @@
             "value": "Descartar admissão"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renunță la admitere"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -12523,6 +12955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descartar a admissão salva neste dispositivo?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renunți la admiterea salvată a acestui dispozitiv?"
           }
         },
         "ru": {
@@ -12697,6 +13135,12 @@
             "value": "Evento duplicado. A política local não mudou de novo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eveniment duplicat. Politica locală nu s-a schimbat din nou."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -12867,6 +13311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Encerrar teste"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încheie testul"
           }
         },
         "ru": {
@@ -13041,6 +13491,12 @@
             "value": "Encerrar o teste?"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Închei testul?"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -13211,6 +13667,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trocar desafios X-Wing diretos e confirmações de recebimento"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faceți schimb direct de provocări X-Wing și confirmări de primire"
           }
         },
         "ru": {
@@ -13385,6 +13847,12 @@
             "value": "Trocar arquivos por USB"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faceți schimb de fișiere prin USB"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -13555,6 +14023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trocar pacotes de configuração do vínculo privado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faceți schimb de pachete de configurare a legăturii private"
           }
         },
         "ru": {
@@ -13729,6 +14203,12 @@
             "value": "Trocar cartões públicos com o par indicado"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faceți schimb de carduri publice cu participantul indicat"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -13899,6 +14379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Troque as apresentações por USB. Em cada dispositivo, copie de out para o in do outro."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faceți schimbul prezentării prin USB. Pe fiecare dispozitiv, copiază out în dosarul in al celuilalt dispozitiv."
           }
         },
         "ru": {
@@ -14073,6 +14559,12 @@
             "value": "Troque as ofertas de emparelhamento por USB. Em cada dispositivo, copie de out para o in do outro."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faceți schimbul ofertei de asociere prin USB. Pe fiecare dispozitiv, copiază out în dosarul in al celuilalt dispozitiv."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -14243,6 +14735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar para o Repassador"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportă pentru Releu"
           }
         },
         "ru": {
@@ -14417,6 +14915,12 @@
             "value": "Exportar para o Votante"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportă pentru Votant"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -14587,6 +15091,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar o pacote salvo de novo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportă din nou pachetul salvat"
           }
         },
         "ru": {
@@ -14761,6 +15271,12 @@
             "value": "Exportar a resposta salva de novo"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportă din nou răspunsul salvat"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -14931,6 +15447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporte separadamente para cada destinatário. A próxima exportação substitui out."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportă separat pentru fiecare destinatar. Următorul export înlocuiește out."
           }
         },
         "ru": {
@@ -15105,6 +15627,12 @@
             "value": "Buscar lista do Google e conferir chave do Android"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preia lista Google și verifică cheia Android"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -15275,6 +15803,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Encaminhar para o Leitor"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redirecționează către Cititor"
           }
         },
         "ru": {
@@ -15449,6 +15983,12 @@
             "value": "O encaminhamento para o Leitor está bloqueado. Ele exige escopo de identidade e um círculo em comum no Repassador."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redirecționarea către Cititor este blocată. Ea necesită domeniul identității și un cerc comun la Releu."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -15619,6 +16159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grupo %lld de %lld, %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupul %lld din %lld, %@"
           }
         },
         "ru": {
@@ -15793,6 +16339,12 @@
             "value": "Comparei o código completo do cartão com meu par"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am comparat codul complet al cardului cu celălalt participant"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -15963,6 +16515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparei o código completo de configuração com meu par"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am comparat codul complet de configurare cu celălalt participant"
           }
         },
         "ru": {
@@ -16137,6 +16695,12 @@
             "value": "Copiei o comprovante"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am copiat dovada"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -16307,6 +16871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se chegar um evento encaminhado, coloque-o no in deste dispositivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă sosește un eveniment redirecționat, pune-l în dosarul in al acestui dispozitiv."
           }
         },
         "ru": {
@@ -16481,6 +17051,12 @@
             "value": "Se a outra pessoa do teste registrou uma chave de confirmação do Android, informe o assinante do APK a partir do seu próprio host confiável. Buscar a lista de revogação compartilha com o Google o endereço de rede deste dispositivo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă celălalt tester a înregistrat o cheie de confirmare Android, furnizează semnatarul APK de pe propria ta gazdă de încredere. Preluarea listei de revocări îi dezvăluie companiei Google adresa de rețea a acestui dispozitiv."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -16651,6 +17227,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Presencialmente, confira as quatro funções, o escopo e o círculo. Compare o código inteiro do cartão nas quatro telas. Encerre o teste se algo for diferente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În persoană, verificați toate cele patru roluri, domeniul și cercul. Comparați întregul cod al cardului pe toate cele patru ecrane. Încheiați testul dacă ceva diferă."
           }
         },
         "ru": {
@@ -16825,6 +17407,12 @@
             "value": "Presencialmente, confira as quatro funções, o escopo e o círculo. Compare o código inteiro da apresentação nas quatro telas. Encerre o teste se algo for diferente."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În persoană, verificați toate cele patru roluri, domeniul și cercul. Comparați întregul cod de prezentare pe toate cele patru ecrane. Încheiați testul dacă ceva diferă."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -16995,6 +17583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manter admissão"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrează admiterea"
           }
         },
         "ru": {
@@ -17169,6 +17763,12 @@
             "value": "Mantenha os apps de teste abertos. Iniciar substitui a chave de teste e as rotas anteriores. A assinatura pode exigir duas autorizações."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ține aplicațiile de test deschise. Pornirea înlocuiește cheia și rutele de test anterioare. Semnarea poate necesita două autorizări."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -17339,6 +17939,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trancar admissão neste dispositivo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încuie admiterea pe acest dispozitiv"
           }
         },
         "ru": {
@@ -17513,6 +18119,12 @@
             "value": "Não"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -17683,6 +18295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sem comprovante de exibição confiável."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicio dovadă de afișaj de încredere."
           }
         },
         "ru": {
@@ -17857,6 +18475,12 @@
             "value": "Um dispositivo solicita uma verificação de contato de teste. O outro lê a solicitação criptografada."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dispozitiv cere o verificare de contact de test. Celălalt citește cererea criptată."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -18027,6 +18651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uma alteração de política de teste. Coletor e Votante pertencem à mesma identidade de teste. A versão 2 remove do Votante a permissão de aprovação de teste para a identidade inteira."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O singură modificare de politică de test. Colectorul și Votantul aparțin aceleiași identități de test. Versiunea 2 elimină permisiunea de aprobare de test de pe Votant pentru întreaga identitate."
           }
         },
         "ru": {
@@ -18201,6 +18831,12 @@
             "value": "Uma alteração de política de teste. Coletor e Votante pertencem à mesma identidade de teste. A versão 2 remove do Votante a permissão de aprovação de teste somente na relação com o Repassador."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O singură modificare de politică de test. Colectorul și Votantul aparțin aceleiași identități de test. Versiunea 2 elimină permisiunea de aprobare de test de pe Votant doar pentru relația cu Releul."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -18373,6 +19009,12 @@
             "value": "Um único voto não pode mudar a política."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un singur vot nu poate modifica politica."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -18540,6 +19182,12 @@
           }
         },
         "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -18717,6 +19365,12 @@
             "value": "Pact Test"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -18887,6 +19541,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O Pact oculta o conteúdo enquanto a tela está sendo gravada, espelhada ou compartilhada."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact își ascunde conținutul cât timp ecranul este înregistrat, oglindit sau partajat."
           }
         },
         "ru": {
@@ -19061,6 +19721,12 @@
             "value": "O Pact rejeitou a troca. Inicie um novo teste com todos os participantes."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact a respins schimbul. Începeți un test nou cu toți participanții."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -19231,6 +19897,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O Pact rejeitou esta operação. Confira o dispositivo, a função e o arquivo de entrada antes de retomar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact a respins această operațiune. Verifică dispozitivul, rolul și fișierul de intrare înainte de a relua."
           }
         },
         "ru": {
@@ -19405,6 +20077,12 @@
             "value": "Dispositivo emparelhado"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispozitiv asociat"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -19575,6 +20253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preparando o pacote salvo…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se pregătește pachetul salvat…"
           }
         },
         "ru": {
@@ -19749,6 +20433,12 @@
             "value": "Coloque o evento completo do Coletor no in deste dispositivo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune în dosarul in al acestui dispozitiv evenimentul complet al Colectorului."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -19919,6 +20609,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coloque o voto criptografado do Votante no in deste dispositivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune în dosarul in al acestui dispozitiv votul criptat al Votantului."
           }
         },
         "ru": {
@@ -20093,6 +20789,12 @@
             "value": "Coloque no in deste dispositivo a resposta exportada antes da atualização. O prazo original continua valendo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune în dosarul in al acestui dispozitiv răspunsul exportat înainte de actualizare. Termenul inițial se aplică în continuare."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -20263,6 +20965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quórum"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cvorum"
           }
         },
         "ru": {
@@ -20437,6 +21145,12 @@
             "value": "%lld de 3 arquivos de pares lidos"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fișiere citite de la participanți: %lld din 3"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -20607,6 +21321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ler o próximo cartão"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește cardul următor"
           }
         },
         "ru": {
@@ -20781,6 +21501,12 @@
             "value": "Ler a próxima apresentação"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește prezentarea următoare"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -20951,6 +21677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ler a configuração criptografada do par"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește configurarea criptată a celuilalt participant"
           }
         },
         "ru": {
@@ -21125,6 +21857,12 @@
             "value": "Ler o cartão público do par"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește cardul public al celuilalt participant"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -21295,6 +22033,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ler a apresentação endereçada pelo intermediário"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește prezentarea adresată de intermediar"
           }
         },
         "ru": {
@@ -21469,6 +22213,12 @@
             "value": "Ler a resposta direta do contato"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește răspunsul direct al contactului"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -21639,6 +22389,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ler o consentimento assinado do contato"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește consimțământul semnat al contactului"
           }
         },
         "ru": {
@@ -21813,6 +22569,12 @@
             "value": "Ler a oferta do novo dispositivo para este contato"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește oferta dispozitivului nou pentru acest contact"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -21983,6 +22745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ler o contato selecionado enviado pelo intermediário"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește de la intermediar contactul selectat"
           }
         },
         "ru": {
@@ -22157,6 +22925,12 @@
             "value": "Ler a resposta assinada na nova rota"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește răspunsul semnat pe ruta nouă"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -22327,6 +23101,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ler a apresentação recebida"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește prezentarea primită"
           }
         },
         "ru": {
@@ -22501,6 +23281,12 @@
             "value": "Ler a oferta recebida"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește oferta primită"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -22671,6 +23457,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ler a solicitação recebida"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește cererea primită"
           }
         },
         "ru": {
@@ -22845,6 +23637,12 @@
             "value": "Leitor"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cititor"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -23015,6 +23813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lendo código"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se citește codul"
           }
         },
         "ru": {
@@ -23189,6 +23993,12 @@
             "value": "Receber os comprovantes de posse do novo dispositivo"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primește dovezile de posesie ale dispozitivului nou"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -23359,6 +24169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Receber do intermediário a admissão assinada do dispositivo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primește de la intermediar admiterea semnată a dispozitivului"
           }
         },
         "ru": {
@@ -23533,6 +24349,12 @@
             "value": "Os destinatários podem guardar e mostrar os votos assinados. O Pact não pode recolher uma cópia."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destinatarii pot păstra și arăta voturile semnate. Pact nu poate retrage o copie."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -23703,6 +24525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reemitir a resposta salva para este arquivo de entrada"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemite răspunsul salvat pentru acest fișier de intrare"
           }
         },
         "ru": {
@@ -23877,6 +24705,12 @@
             "value": "Relação com o Repassador"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relația cu Releul"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -24047,6 +24881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repassador"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Releu"
           }
         },
         "ru": {
@@ -24221,6 +25061,12 @@
             "value": "O Repassador tem um círculo em comum"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Releul are un cerc comun"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -24391,6 +25237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reabra o cofre de admissão para conferir a etapa salva antes de outra transferência."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redeschide seiful de admitere pentru a verifica pasul salvat înaintea unui alt transfer."
           }
         },
         "ru": {
@@ -24565,6 +25417,12 @@
             "value": "Reenviar a verificação de contato de teste salva"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retrimite verificarea de contact de test salvată"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -24735,6 +25593,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retomar do cofre"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reia din seif"
           }
         },
         "ru": {
@@ -24909,6 +25773,12 @@
             "value": "Trocar a chave e assinar a proposta"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotește și semnează propunerea"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -25079,6 +25949,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escopo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domeniu"
           }
         },
         "ru": {
@@ -25253,6 +26129,12 @@
             "value": "Segundo dispositivo"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al doilea dispozitiv"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -25423,6 +26305,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviar desafio X-Wing direto"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite provocarea X-Wing directă"
           }
         },
         "ru": {
@@ -25597,6 +26485,12 @@
             "value": "Mostrar o código atual"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arată codul curent"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -25767,6 +26661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Assinar uma recusa para D2"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semnează un refuz pentru D2"
           }
         },
         "ru": {
@@ -25941,6 +26841,12 @@
             "value": "Assinar uma verificação de contato de teste para Carol"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semnează o verificare de contact de test pentru Carol"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -26111,6 +27017,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Assine este teste do Pact com ML-DSA-87."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semnează acest test Pact cu ML-DSA-87."
           }
         },
         "ru": {
@@ -26285,6 +27197,12 @@
             "value": "Assine este teste do Pact com P-256."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semnează acest test Pact cu P-256."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -26455,6 +27373,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Assine este teste com a chave de gerenciamento ML-DSA-87."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semnează acest test cu cheia de administrare ML-DSA-87."
           }
         },
         "ru": {
@@ -26629,6 +27553,12 @@
             "value": "Assine este teste com a chave de gerenciamento P-256."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semnează acest test cu cheia de administrare P-256."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -26799,6 +27729,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Confirmação da verificação de contato de teste assinada"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmarea verificării de contact de test a fost semnată"
           }
         },
         "ru": {
@@ -26973,6 +27909,12 @@
             "value": "Recusa assinada"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuzul a fost semnat"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -27143,6 +28085,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar admissão como %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Începe admiterea ca %@"
           }
         },
         "ru": {
@@ -27317,6 +28265,12 @@
             "value": "Iniciar emparelhamento"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Începe asocierea"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -27487,6 +28441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar teste de quórum"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pornește testul de cvorum"
           }
         },
         "ru": {
@@ -27661,6 +28621,12 @@
             "value": "Toque em um grupo para destacá-lo durante a leitura. Isso não confirma uma correspondência."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atinge un grup pentru a-l evidenția în timp ce citești. Acest lucru nu confirmă o potrivire."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -27831,6 +28797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Teste"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
           }
         },
         "ru": {
@@ -28005,6 +28977,12 @@
             "value": "Verificação de contato de teste\nDo dispositivo emparelhado %@\nConfirme que você recebeu esta solicitação de teste, ou recuse-a. Nenhum pagamento é autorizado."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificare de contact de test\\nDe la dispozitivul asociat %@\\nConfirmă că ai primit această cerere de test sau refuz-o. Nu este autorizată nicio plată."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -28175,6 +29153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A alteração pode estar salva. Esta sessão terminou. Encerre o teste em todos os dispositivos e emparelhe de novo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este posibil ca modificarea să fi fost salvată. Sesiunea s-a încheiat. Încheie testul pe toate dispozitivele și faceți din nou asocierea."
           }
         },
         "ru": {
@@ -28349,6 +29333,12 @@
             "value": "O código não está disponível. Encerre este teste."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codul nu este disponibil. Încheie acest test."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -28519,6 +29509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O prazo passou."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termenul a trecut."
           }
         },
         "ru": {
@@ -28693,6 +29689,12 @@
             "value": "O código completo coincide nos dois dispositivos"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codul complet se potrivește pe ambele dispozitive"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -28863,6 +29865,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A operação falhou. Inicie um novo teste."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operațiunea a eșuat. Începe un test nou."
           }
         },
         "ru": {
@@ -29037,6 +30045,12 @@
             "value": "O dispositivo emparelhado confirmou a verificação de contato de teste"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispozitivul asociat a confirmat verificarea de contact de test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -29207,6 +30221,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O dispositivo emparelhado recusou a verificação de contato de teste"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispozitivul asociat a refuzat verificarea de contact de test"
           }
         },
         "ru": {
@@ -29381,6 +30401,12 @@
             "value": "Quem solicitou pode mostrar sua aprovação a outras pessoas"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persoana care a cerut poate arăta aprobarea ta altora"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -29551,6 +30577,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A resposta chegou em até cinco minutos."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Răspunsul a sosit în cel mult cinci minute."
           }
         },
         "ru": {
@@ -30049,6 +31081,30 @@
             }
           }
         },
+        "ro": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Cererea se încheie în %lld minut."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Cererea se încheie în %lld minute."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Cererea se încheie în %lld de minute."
+                }
+              }
+            }
+          }
+        },
         "ru": {
           "variations": {
             "plural": {
@@ -30293,6 +31349,12 @@
             "value": "A solicitação termina em 1 minuto."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cererea se încheie în 1 minut."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -30463,6 +31525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A solicitação termina em menos de 1 minuto."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cererea se încheie în mai puțin de 1 minut."
           }
         },
         "ru": {
@@ -30637,6 +31705,12 @@
             "value": "A solicitação ou a sessão não está mais vigente. Inicie outro teste."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cererea sau sesiunea nu mai este actuală. Începe alt test."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -30807,6 +31881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O teste não conseguiu obter do Google dados de revogação atuais. A sessão terminou."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testul nu a putut obține de la Google date de revocare actuale. Sesiunea s-a încheiat."
           }
         },
         "ru": {
@@ -30981,6 +32061,12 @@
             "value": "O teste não conseguiu ler ou gravar um arquivo protegido. Confira os arquivos e comece de novo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testul nu a putut citi sau scrie un fișier protejat. Verifică fișierele și ia-o de la început."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -31151,6 +32237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A troca inacabada termina. Depois disso, todos no teste precisam começar de novo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schimbul neterminat se încheie. Toți participanții la test trebuie apoi să o ia de la început."
           }
         },
         "ru": {
@@ -31325,6 +32417,12 @@
             "value": "Este dispositivo"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acest dispozitiv"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -31495,6 +32593,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Isso encerra a recuperação local e as exportações repetidas. Os pacotes já copiados para outros dispositivos permanecem neles."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acest lucru încheie recuperarea locală și exporturile repetate. Pachetele deja copiate pe alte dispozitive rămân acolo."
           }
         },
         "ru": {
@@ -31669,6 +32773,12 @@
             "value": "Isso substitui out. A chave X-Wing anterior só pode receber por até 24 horas. Uma reinicialização, um relógio incerto ou outra troca de chave encerra esse período. O prazo da solicitação continua o mesmo."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acest lucru înlocuiește out. Cheia X-Wing anterioară mai poate doar primi, cel mult 24 de ore. O repornire, un ceas nesigur sau o altă rotație încheie această perioadă. Termenul cererii rămâne același."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -31839,6 +32949,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta etapa não está mais disponível. Retome uma admissão pendente antes do prazo original ou cancele-a antes de começar de novo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acest pas nu mai este disponibil. Reia o admitere în așteptare înainte de termenul ei inițial sau anuleaz-o înainte de a începe din nou."
           }
         },
         "ru": {
@@ -32013,6 +33129,12 @@
             "value": "Para continuar após uma reinicialização, desbloqueie este dispositivo na mesma inicialização, dentro dos cinco minutos originais."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pentru a continua după o repornire, deblochează acest dispozitiv în aceeași sesiune de pornire, în cele cel mult cinci minute inițiale."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -32183,6 +33305,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Para testar uma resposta offline, salve no host confiável a resposta exportada pela outra pessoa antes de trocar a chave."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pentru a testa un răspuns offline, salvează pe gazda de încredere răspunsul exportat de celălalt participant înainte de rotație."
           }
         },
         "ru": {
@@ -32357,6 +33485,12 @@
             "value": "Transfira os arquivos de teste por um host USB confiável. O host pode guardar cópias."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transferă fișierele de test printr-o gazdă USB de încredere. Gazda poate păstra copii."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -32527,6 +33661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Teste concluído"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probă încheiată"
           }
         },
         "ru": {
@@ -32701,6 +33841,12 @@
             "value": "A chave de contato foi atualizada. O Pact não pode exportar de novo a resposta salva nem recolher uma cópia anterior."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheia contactului a fost actualizată. Pact nu poate exporta din nou răspunsul salvat și nu poate retrage o copie anterioară."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -32871,6 +34017,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A chave de contato foi atualizada. Esta solicitação está encerrada. Encerre este teste nos dois dispositivos e emparelhe de novo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheia contactului a fost actualizată. Această cerere este închisă. Încheie testul pe ambele dispozitive și faceți din nou asocierea."
           }
         },
         "ru": {
@@ -33045,6 +34197,12 @@
             "value": "Use quatro dispositivos. Dê uma função diferente a cada um. Escolha o mesmo escopo e círculo nos quatro."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosiți patru dispozitive. Dați fiecăruia un rol diferit. Alegeți același domeniu și același cerc pe toate patru."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -33215,6 +34373,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conferências do cofre para esta decisão: %lld. O Pact confere o comando, prepara o arquivo e confere a exportação. Você também autoriza as duas chaves de assinatura."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificări ale seifului pentru această decizie: %lld. Pact verifică comanda, pregătește fișierul și verifică exportul. Tu autorizezi și ambele chei de semnare."
           }
         },
         "ru": {
@@ -33389,6 +34553,12 @@
             "value": "Os dois votos foram verificados e a versão 2 foi aplicada aqui."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambele voturi au fost verificate, iar versiunea 2 a fost aplicată aici."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -33559,6 +34729,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar e aplicar o evento"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică și aplică evenimentul"
           }
         },
         "ru": {
@@ -33733,6 +34909,12 @@
             "value": "Verificar outra cópia"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică altă copie"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -33903,6 +35085,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar o pacote recebido"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică pachetul primit"
           }
         },
         "ru": {
@@ -34077,6 +35265,12 @@
             "value": "Verificar o comprovante e atualizar a chave de contato"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică dovada și actualizează cheia contactului"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -34247,6 +35441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar a resposta recebida"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică răspunsul primit"
           }
         },
         "ru": {
@@ -34421,6 +35621,12 @@
             "value": "Verificar o voto e aplicar o evento"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică votul și aplică evenimentul"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -34591,6 +35797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Da versão 1 para a 2 somente na relação com o Repassador. Remover do Votante (%@) a permissão de aprovação de teste. As duas permissões de gerenciamento permanecem. Tanto o Coletor quanto o Votante precisam assinar. Nenhum pagamento é autorizado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la versiunea 1 la versiunea 2 doar pentru relația cu Releul. Elimină permisiunea de aprobare de test de pe Votant (%@). Ambele permisiuni de administrare rămân. Colectorul și Votantul trebuie să semneze amândoi. Nu este autorizată nicio plată."
           }
         },
         "ru": {
@@ -34765,6 +35977,12 @@
             "value": "Da versão 1 para a 2 na identidade de teste. Remover do Votante (%@) a permissão de aprovação de teste. As duas permissões de gerenciamento permanecem. Tanto o Coletor quanto o Votante precisam assinar. Nenhum pagamento é autorizado."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la versiunea 1 la versiunea 2 pentru identitatea de test. Elimină permisiunea de aprobare de test de pe Votant (%@). Ambele permisiuni de administrare rămân. Colectorul și Votantul trebuie să semneze amândoi. Nu este autorizată nicio plată."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -34935,6 +36153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votar para remover a permissão de teste"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votează pentru eliminarea permisiunii de test"
           }
         },
         "ru": {
@@ -35109,6 +36333,12 @@
             "value": "Votante"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votant"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -35279,6 +36509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aguardando um arquivo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se așteaptă un fișier"
           }
         },
         "ru": {
@@ -35453,6 +36689,12 @@
             "value": "Aguardando a operação"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se așteaptă operațiunea"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -35623,6 +36865,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quando você aprova, este dispositivo assina sua resposta. Quem solicitou guarda a resposta assinada. Essa pessoa pode mostrá-la a outras pessoas, que podem conferir que este dispositivo a assinou. O Pact não pode retirar uma resposta assinada. O Pact não decide se uma resposta assinada tem efeito legal."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când aprobi, acest dispozitiv îți semnează răspunsul. Persoana care a cerut păstrează răspunsul semnat. Îl poate arăta altor persoane, iar acestea pot verifica faptul că acest dispozitiv l-a semnat. Pact nu poate retrage un răspuns semnat. Pact nu decide dacă un răspuns semnat are efect juridic."
           }
         },
         "ru": {
@@ -35797,6 +37045,12 @@
             "value": "Identidade de teste inteira"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întreaga identitate de test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -35967,6 +37221,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sim"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da"
           }
         },
         "ru": {
@@ -36141,6 +37401,12 @@
             "value": "Você assinou uma confirmação para D2."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai semnat o confirmare pentru D2."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -36313,6 +37579,12 @@
             "value": "Você assinou uma recusa para D2."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai semnat un refuz pentru D2."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -36483,6 +37755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "contato"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contact"
           }
         },
         "ru": {

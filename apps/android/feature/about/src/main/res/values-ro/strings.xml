@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Despre Pact</string>
+    <string name="about_core_version_label">Versiunea nucleului Rust</string>
+    <string name="about_profiles_title">Profiluri criptografice</string>
+    <string name="about_profiles_note">Aceste formate de profil sunt în curs de evaluare.</string>
+    <string name="about_loading">Se încarcă</string>
+    <string name="about_retry">Încearcă din nou</string>
+
+    <string name="about_technical">Detalii tehnice</string>
+    <string name="profile_used">Folosit în această versiune</string>
+    <string name="profile_unused">Nefolosit în această versiune</string>
+    <string name="profile_select">Selectează un profil</string>
+    <string name="profile_back">Înapoi la profiluri</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Stare</string>
+    <string name="profile_unknown">Această versiune Pact nu cunoaște acest profil.</string>
+
+    <string name="profile_purpose_signature">Semnături digitale</string>
+    <string name="profile_purpose_capsule_encryption">Criptarea capsulelor</string>
+    <string name="profile_purpose_local_storage_encryption">Criptarea seifului</string>
+
+    <string name="profile_status_implemented_candidate">Candidat implementat</string>
+    <string name="profile_status_implemented_candidate_description">Pact folosește acest candidat pentru a cripta datele locale ale seifului. Formatul lui este în curs de evaluare.</string>
+    <string name="profile_status_candidate">Candidat</string>
+    <string name="profile_status_candidate_description">Acest profil este în curs de evaluare. Această versiune Pact nu îl folosește.</string>
+
+    <string name="error_unsupported_capability">Acest dispozitiv sau această versiune Pact nu are capacitatea necesară.</string>
+    <string name="error_locked">Pact este încuiat.</string>
+    <string name="error_cancelled">Operațiunea a fost anulată.</string>
+    <string name="error_invalid_evidence">O dovadă nu este validă. Pact a respins operațiunea.</string>
+    <string name="error_stale_state">Datele nu sunt actuale. Pact a respins operațiunea.</string>
+    <string name="error_storage_failure">Pact nu a putut citi sau scrie datele sale.</string>
+    <string name="error_malformed_input">Datele au un format incorect. Pact le-a respins.</string>
+    <string name="error_internal_failure">Pact a avut o eroare internă. Operațiunea nu are rezultat.</string>
+    <string name="error_outcome_unknown">Pact nu a putut confirma rezultatul. Deschide din nou datele pentru a vedea starea curentă.</string>
+    <string name="about_token_label">Sigiliu Pact despicat</string>
+    <string name="about_token_open">Separă jumătățile</string>
+    <string name="about_token_close">Apropie jumătățile</string>
+    <string name="about_token_apart">Separate</string>
+    <string name="about_token_aligned">Aliniate</string>
+    <string name="about_token_story">Tăietura și sigiliul arată cum se potrivesc cele două jumătăți ale unui acord. În Pact, tu și contactul tău comparați coduri.</string>
+    <string name="about_token_hint">Atinge sigiliul sau trage-l într-o parte.</string>
+    <string name="about_token_tap">Atinge sigiliul pentru a separa sau a alinia jumătățile.</string>
+    <string name="diagnostics">Diagnosticare</string>
+    <string name="diagnostics_policy">Schimbul este dezactivat în versiunea publicată. Profilurile de protocol mai au nevoie de aprobare.</string>
+    <string name="diagnostics_format">Descuie seiful și deschide Jurnal local pentru a vedea formatul curent. Actualizează un seif cu format anterior pentru a folosi jurnalul.</string>
+    <string name="diagnostics_report">Raport de compilare</string>
+    <string name="diagnostics_privacy">Se partajează doar acest raport. Verificările dispozitivului rămân pe acest telefon.</string>
+    <string name="diagnostics_share">Partajează raportul de compilare</string>
+    <string name="diagnostics_close">Închide</string>
+    <string name="diagnostics_unavailable">Pact nu a putut citi versiunea nucleului.</string>
+    <string name="diagnostics_share_failed">Pact nu a putut deschide meniul de partajare.</string>
+</resources>

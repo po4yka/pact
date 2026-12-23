@@ -136,6 +136,12 @@
             "value" : "%@, não usado aqui, %@"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Nefolosit aici, %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -313,6 +319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, usado aqui, %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Folosit aici, %@"
           }
         },
         "ru" : {
@@ -494,6 +506,12 @@
             "value" : "Um comprovante não é válido. O Pact rejeitou a operação."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O dovadă nu este validă. Pact a respins operațiunea."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -671,6 +689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sobre o Pact"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despre Pact"
           }
         },
         "ru" : {
@@ -852,6 +876,12 @@
             "value" : "Juntar as metades de novo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adu jumătățile înapoi"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1029,6 +1059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidato"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Candidat"
           }
         },
         "ru" : {
@@ -1210,6 +1246,12 @@
             "value" : "Perfis criptográficos"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profiluri criptografice"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1387,6 +1429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Assinaturas digitais"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semnături digitale"
           }
         },
         "ru" : {
@@ -1568,6 +1616,12 @@
             "value" : "Criptografia de cápsulas"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criptarea capsulelor"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1745,6 +1799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Metades separadas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jumătăți separate"
           }
         },
         "ru" : {
@@ -1926,6 +1986,12 @@
             "value" : "Metades alinhadas"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jumătăți aliniate"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2103,6 +2169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidato implementado"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Candidat implementat"
           }
         },
         "ru" : {
@@ -2284,6 +2356,12 @@
             "value" : "Carregando"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se încarcă"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2461,6 +2539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Separar as metades"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depărtează jumătățile"
           }
         },
         "ru" : {
@@ -2642,6 +2726,12 @@
             "value" : "Separa e junta as metades."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depărtează jumătățile și le apropie la loc."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2819,6 +2909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não usado nesta versão"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nefolosit în această versiune"
           }
         },
         "ru" : {
@@ -3000,6 +3096,12 @@
             "value" : "O Pact não pode mostrar estes dados"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu poate afișa aceste date"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3177,6 +3279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Pact não conseguiu confirmar o resultado. Abra os dados de novo para ver o estado atual."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu a putut confirma rezultatul. Deschide din nou datele pentru a vedea starea curentă."
           }
         },
         "ru" : {
@@ -3358,6 +3466,12 @@
             "value" : "O Pact não conseguiu ler ou gravar os próprios dados."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu a putut citi sau scrie datele sale."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3535,6 +3649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Pact teve um erro interno. A operação não tem resultado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact a avut o eroare internă. Operațiunea nu are rezultat."
           }
         },
         "ru" : {
@@ -3716,6 +3836,12 @@
             "value" : "O Pact está trancado."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact este încuiat."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3893,6 +4019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Pact usa este candidato para criptografar os dados do cofre local. O formato dele está em revisão."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact folosește acest candidat pentru a cripta datele locale ale seifului. Formatul lui este în curs de evaluare."
           }
         },
         "ru" : {
@@ -4074,6 +4206,12 @@
             "value" : "Perfil"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4251,6 +4389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selecione um perfil"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selectează un profil"
           }
         },
         "ru" : {
@@ -4432,6 +4576,12 @@
             "value" : "Mostra o perfil"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arată profilul"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4609,6 +4759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selo do Pact dividido"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigiliu Pact despicat"
           }
         },
         "ru" : {
@@ -4790,6 +4946,12 @@
             "value" : "Status"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stare"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4967,6 +5129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toque no selo ou arraste-o para o lado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atinge sigiliul sau trage-l într-o parte."
           }
         },
         "ru" : {
@@ -5148,6 +5316,12 @@
             "value" : "Toque para juntar as metades de novo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atinge pentru a aduce jumătățile înapoi."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5325,6 +5499,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toque para separar as metades."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atinge pentru a depărta jumătățile."
           }
         },
         "ru" : {
@@ -5506,6 +5686,12 @@
             "value" : "Detalhes técnicos"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalii tehnice"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5683,6 +5869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O corte e o selo mostram como as duas metades de um acordo se encaixam. No Pact, você e seu contato comparam códigos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tăietura și sigiliul arată cum se potrivesc cele două jumătăți ale unui acord. În Pact, tu și contactul tău comparați coduri."
           }
         },
         "ru" : {
@@ -5864,6 +6056,12 @@
             "value" : "Os dados têm um formato incorreto. O Pact os rejeitou."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele au un format incorect. Pact le-a respins."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6041,6 +6239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os dados não são atuais. O Pact rejeitou a operação."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele nu sunt actuale. Pact a respins operațiunea."
           }
         },
         "ru" : {
@@ -6222,6 +6426,12 @@
             "value" : "A operação foi cancelada."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operațiunea a fost anulată."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6399,6 +6609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estes formatos de perfil estão em revisão."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceste formate de profil sunt în curs de evaluare."
           }
         },
         "ru" : {
@@ -6580,6 +6796,12 @@
             "value" : "Este dispositivo ou esta versão do Pact não tem a capacidade necessária."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest dispozitiv sau această versiune Pact nu are capacitatea necesară."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6757,6 +6979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este perfil está em revisão. Esta versão do Pact não o usa."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest profil este în curs de evaluare. Această versiune Pact nu îl folosește."
           }
         },
         "ru" : {
@@ -6938,6 +7166,12 @@
             "value" : "Esta versão do Pact não conhece este perfil."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Această versiune Pact nu cunoaște acest profil."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7115,6 +7349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tentar de novo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încearcă din nou"
           }
         },
         "ru" : {
@@ -7296,6 +7536,12 @@
             "value" : "Perfil desconhecido"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil necunoscut"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7473,6 +7719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usado nesta versão"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folosit în această versiune"
           }
         },
         "ru" : {
@@ -7654,6 +7906,12 @@
             "value" : "Criptografia do cofre"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criptarea seifului"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7833,6 +8091,12 @@
             "value" : "Versão do núcleo em Rust"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versiunea nucleului Rust"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8010,6 +8274,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versão do núcleo em Rust, %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versiunea nucleului Rust, %@"
           }
         },
         "ru" : {

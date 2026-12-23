@@ -136,6 +136,12 @@
             "value" : "Fechar"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Închide"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -313,6 +319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ação cancelada"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acțiune anulată"
           }
         },
         "ru" : {
@@ -494,6 +506,12 @@
             "value" : "Anna e Boris se encontraram para emparelhar os celulares. As bordas de um acordo dividido se encaixam. Os dois códigos precisam coincidir nos dois celulares. Se um caractere for diferente, parem."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna și Boris s-au întâlnit ca să își asocieze telefoanele. Marginile unui acord despicat se potrivesc. Ambele coduri trebuie să se potrivească pe ambele telefoane. Dacă diferă un singur caracter, opriți-vă."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -671,6 +689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna envia uma solicitação criptografada ao celular que emparelhou com o de Boris. A solicitação informa o destinatário, o valor e o prazo para resposta."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna trimite o cerere criptată către telefonul pe care l-a asociat cu Boris. Cererea indică destinatarul, suma și termenul pentru răspuns."
           }
         },
         "ru" : {
@@ -852,6 +876,12 @@
             "value" : "Na última conferência, o Pact manteve a versão %@ da chave do destinatário."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ultima verificare, Pact păstra versiunea %@ a cheii de destinatar."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1029,6 +1059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voltar"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Înapoi"
           }
         },
         "ru" : {
@@ -1210,6 +1246,12 @@
             "value" : "Os dois celulares mostram o mesmo código de exemplo. 2, 4, 7."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambele telefoane arată același cod de exemplu. 2, 4, 7."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1387,6 +1429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes mantidos para solicitações abertas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Octeți păstrați pentru cererile deschise"
           }
         },
         "ru" : {
@@ -1568,6 +1616,12 @@
             "value" : "Cancelada"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anulată"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1745,6 +1799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A limpeza mantém o histórico de decisões e não libera espaço para novos registros."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curățarea păstrează istoricul deciziilor și nu face loc pentru înregistrări noi."
           }
         },
         "ru" : {
@@ -1926,6 +1986,12 @@
             "value" : "A troca está desativada na versão de lançamento. Os perfis de protocolo ainda precisam de aprovação."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schimbul este dezactivat în versiunea publicată. Profilurile de protocol mai au nevoie de aprobare."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2103,6 +2169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Como conferir um pedido de dinheiro? Este exemplo não emparelha celulares nem envia solicitações."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cum poți verifica o cerere de bani? Acest exemplu nu asociază telefoane și nu trimite cereri."
           }
         },
         "ru" : {
@@ -2284,6 +2356,12 @@
             "value" : "Nesta versão de teste, você pode configurar um cofre, emparelhar com um contato e enviar solicitações. Os exercícios usam dados de exemplo. Eles nunca emparelham celulares nem enviam solicitações."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În această versiune de test poți configura un seif, poți face asocierea cu un contact și poți trimite cereri. Exercițiile folosesc date de exemplu. Ele nu asociază niciodată telefoane și nu trimit cereri."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2461,6 +2539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versão da chave: %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versiunea cheii %@"
           }
         },
         "ru" : {
@@ -2642,6 +2726,12 @@
             "value" : "O Pact criptografa os dados salvos com uma nova chave. Seus dados permanecem. Não é possível voltar à chave anterior."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact criptează datele salvate cu o cheie nouă. Datele tale rămân. Nu poți reveni la cheia anterioară."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2819,6 +2909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registros"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Înregistrări"
           }
         },
         "ru" : {
@@ -3000,6 +3096,12 @@
             "value" : "Registros mantidos para solicitações abertas"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Înregistrări păstrate pentru cererile deschise"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3177,6 +3279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trocar a chave de criptografia?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotești cheia de criptare?"
           }
         },
         "ru" : {
@@ -3358,6 +3466,12 @@
             "value" : "Armazenamento, bytes"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spațiu de stocare, octeți"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3535,6 +3649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A resposta é não."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Răspunsul este nu."
           }
         },
         "ru" : {
@@ -3716,6 +3836,12 @@
             "value" : "Cancelar"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anulează"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3893,6 +4019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alteração não confirmada"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificare neconfirmată"
           }
         },
         "ru" : {
@@ -4074,6 +4206,12 @@
             "value" : "Trocando a chave de criptografia"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se schimbă cheia de criptare"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4251,6 +4389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trocando a chave do destinatário"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se schimbă cheia de destinatar"
           }
         },
         "ru" : {
@@ -4432,6 +4576,12 @@
             "value" : "Conferir de novo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică din nou"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4609,6 +4759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conferir o armazenamento da chave do destinatário"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică stocarea cheii de destinatar"
           }
         },
         "ru" : {
@@ -4790,6 +4946,12 @@
             "value" : "Conferir a última alteração"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică ultima modificare"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4967,6 +5129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confira os termos e o prazo. A aprovação vale somente para aquela solicitação. Ela não descarta a possibilidade de fraude."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică condițiile și termenul. Aprobarea este valabilă doar pentru acea cerere. Nu poate exclude frauda."
           }
         },
         "ru" : {
@@ -5148,6 +5316,12 @@
             "value" : "Confira seu código nos Ajustes. O Pact precisa de um código para proteger o cofre neste dispositivo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică codul de acces în Setări. Pact are nevoie de un cod de acces pentru a proteja seiful de pe acest dispozitiv."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5325,6 +5499,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conferindo o armazenamento da chave do destinatário"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se verifică stocarea cheii de destinatar"
           }
         },
         "ru" : {
@@ -5506,6 +5686,12 @@
             "value" : "Conferindo o cofre"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se verifică seiful"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5683,6 +5869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparem."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparați."
           }
         },
         "ru" : {
@@ -5864,6 +6056,12 @@
             "value" : "Continuar configuração"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuă configurarea"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6041,6 +6239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue a configuração neste dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuă configurarea pe acest dispozitiv."
           }
         },
         "ru" : {
@@ -6222,6 +6426,12 @@
             "value" : "Continuando a configuração"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se continuă configurarea"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6399,6 +6609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Criar cofre"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creează seiful"
           }
         },
         "ru" : {
@@ -6580,6 +6796,12 @@
             "value" : "Criando cofre"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se creează seiful"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6757,6 +6979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Decidam."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decide."
           }
         },
         "ru" : {
@@ -6938,6 +7166,12 @@
             "value" : "A autenticação do dispositivo está temporariamente indisponível. Confira de novo mais tarde."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autentificarea dispozitivului este temporar indisponibilă. Verifică din nou mai târziu."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7115,6 +7349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suporte do dispositivo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suportul dispozitivului"
           }
         },
         "ru" : {
@@ -7296,6 +7536,12 @@
             "value" : "Chave de criptografia trocada."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia de criptare a fost schimbată."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7473,6 +7719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Termos exatos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condiții exacte."
           }
         },
         "ru" : {
@@ -7654,6 +7906,12 @@
             "value" : "Exemplo · %lld de %lld"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemplu · %lld din %lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7831,6 +8089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voz conhecida."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voce cunoscută."
           }
         },
         "ru" : {
@@ -8012,6 +8276,12 @@
             "value" : "Família"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Familie"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8189,6 +8459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ir para o cofre"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mergi la seif"
           }
         },
         "ru" : {
@@ -8370,6 +8646,12 @@
             "value" : "Resposta tátil"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback haptic"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8547,6 +8829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Como o Pact funciona"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cum funcționează Pact"
           }
         },
         "ru" : {
@@ -8728,6 +9016,12 @@
             "value" : "Nos Ajustes, abra Face ID e Código e ative um código."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În Setări, deschide Face ID și cod de acces și activează un cod de acces."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8905,6 +9199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nos Ajustes, abra Touch ID e Código e ative um código."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În Setări, deschide Touch ID și cod de acces și activează un cod de acces."
           }
         },
         "ru" : {
@@ -9086,6 +9386,12 @@
             "value" : "Nos Ajustes, ative um código do dispositivo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În Setări, activează un cod de acces pentru dispozitiv."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9263,6 +9569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nesta versão, você pode configurar um cofre no seu celular. Os exercícios usam dados de exemplo. Eles nunca emparelham celulares nem enviam solicitações."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În această versiune poți configura un seif pe telefon. Exercițiile folosesc date de exemplu. Ele nu asociază niciodată telefoane și nu trimit cereri."
           }
         },
         "ru" : {
@@ -9444,6 +9756,12 @@
             "value" : "Chave para solicitações recebidas"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia pentru cererile primite"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9621,6 +9939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Começa"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Totul începe"
           }
         },
         "ru" : {
@@ -9802,6 +10126,12 @@
             "value" : "Trancar cofre"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încuie seiful"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9979,6 +10309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trancar o cofre descarta o nome não salvo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încuierea seifului anulează numele nesalvat."
           }
         },
         "ru" : {
@@ -10160,6 +10496,12 @@
             "value" : "Encontrem-se."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Întâlniți-vă."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10337,6 +10679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meu cofre"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seiful meu"
           }
         },
         "ru" : {
@@ -10518,6 +10866,12 @@
             "value" : "Próxima cena"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scena următoare"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10695,6 +11049,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma solicitação."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O singură cerere."
           }
         },
         "ru" : {
@@ -10876,6 +11236,12 @@
             "value" : "Aberto neste dispositivo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide pe acest dispozitiv"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11050,6 +11416,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "ro" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -11234,6 +11606,12 @@
             "value" : "O Pact não consegue acessar o cofre. Desbloqueie seu dispositivo e confira de novo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu poate accesa seiful. Deblochează dispozitivul și verifică din nou."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11411,6 +11789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Pact não consegue ler este formato. Confira o cofre de novo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu poate citi acest format. Verifică din nou seiful."
           }
         },
         "ru" : {
@@ -11592,6 +11976,12 @@
             "value" : "O Pact não pode verificar o cofre. Mantenha os dados e confira o dispositivo de novo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu poate verifica seiful. Păstrează datele și verifică din nou dispozitivul."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11769,6 +12159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Pact confere de novo quando você volta."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verifică din nou când revii."
           }
         },
         "ru" : {
@@ -11950,6 +12346,12 @@
             "value" : "O Pact não conseguiu concluir a operação. Tente de novo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu a putut finaliza operațiunea. Încearcă din nou."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12127,6 +12529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Pact armazena seus dados criptografados neste dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact stochează datele tale criptate pe acest dispozitiv."
           }
         },
         "ru" : {
@@ -12308,6 +12716,12 @@
             "value" : "Pausar"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauză"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12485,6 +12899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pessoal"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal"
           }
         },
         "ru" : {
@@ -12666,6 +13086,12 @@
             "value" : "Reproduzir"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redă"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12843,6 +13269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preferências"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferințe"
           }
         },
         "ru" : {
@@ -13024,6 +13456,12 @@
             "value" : "Ler uma resposta de exemplo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citește un răspuns de exemplu"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13201,6 +13639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pedido verdadeiro?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerere reală?"
           }
         },
         "ru" : {
@@ -13382,6 +13826,12 @@
             "value" : "Chave do destinatário trocada."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia de destinatar a fost schimbată."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13559,6 +14009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trocar chave de criptografia"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotește cheia de criptare"
           }
         },
         "ru" : {
@@ -13740,6 +14196,12 @@
             "value" : "Trocar chave"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotește cheia"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13917,6 +14379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trocar chave do destinatário"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotește cheia de destinatar"
           }
         },
         "ru" : {
@@ -14098,6 +14566,12 @@
             "value" : "Trocar a chave do destinatário?"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotești cheia de destinatar?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14275,6 +14749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar nome"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvează numele"
           }
         },
         "ru" : {
@@ -14456,6 +14936,12 @@
             "value" : "Nome salvo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nume salvat"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14633,6 +15119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvando nome"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se salvează numele"
           }
         },
         "ru" : {
@@ -14814,6 +15306,12 @@
             "value" : "Ver um exemplo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vezi un exemplu"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14991,6 +15489,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Defina um código para o dispositivo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setează un cod de acces pentru dispozitiv"
           }
         },
         "ru" : {
@@ -15172,6 +15676,12 @@
             "value" : "A configuração está incompleta"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurarea nu este completă"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15349,6 +15859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Login cancelado"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autentificare anulată"
           }
         },
         "ru" : {
@@ -15530,6 +16046,12 @@
             "value" : "Resposta assinada."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Răspuns semnat."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15707,6 +16229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alguém com a voz parecida com a de Boris liga para Anna e pede que ela transfira dinheiro. Ela desliga. Como ela pode conferir quem fez o pedido?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cineva cu o voce asemănătoare cu a lui Boris o sună pe Anna și îi cere să transfere bani. Anna închide. Cum poate verifica cine a făcut cererea?"
           }
         },
         "ru" : {
@@ -15888,6 +16416,12 @@
             "value" : "Dados armazenados"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date stocate"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16065,6 +16599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A alteração pode estar salva. Destranque o cofre para conferir. O Pact não vai repetir a alteração."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este posibil ca modificarea să fie salvată. Descuie seiful pentru a verifica. Pact nu va repeta modificarea."
           }
         },
         "ru" : {
@@ -16246,6 +16786,12 @@
             "value" : "A chave de criptografia protege os dados neste dispositivo. Trocá-la mantém seus dados salvos."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia de criptare protejează datele de pe acest dispozitiv. Schimbarea ei îți păstrează datele salvate."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16423,6 +16969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O número aumenta quando você troca a chave."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numărul crește când schimbi cheia."
           }
         },
         "ru" : {
@@ -16604,6 +17156,12 @@
             "value" : "A chave anterior só pode receber solicitações por até 24 horas. Uma reinicialização, um relógio incerto ou outra troca de chave encerra esse período imediatamente. Depois disso, o Pact não pode abrir solicitações para a chave anterior."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia anterioară mai poate doar primi cereri, cel mult 24 de ore. O repornire, un ceas nesigur sau o altă rotație încheie imediat această perioadă. După aceea, Pact nu poate deschide cereri pentru cheia anterioară."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16781,6 +17339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A chave do destinatário abre as solicitações recebidas. Uma chave separada protege os dados armazenados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia de destinatar deschide cererile primite. O cheie separată protejează datele stocate."
           }
         },
         "ru" : {
@@ -16962,6 +17526,12 @@
             "value" : "O nome salvo mudou. Selecione um nome de novo ou use o nome salvo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numele salvat s-a schimbat. Selectează din nou un nume sau folosește numele salvat."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17139,6 +17709,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O celular que Anna emparelhou com o de Boris assinou uma recusa a esta solicitação. Anna não envia dinheiro."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefonul pe care Anna l-a asociat cu Boris a semnat un refuz pentru această cerere. Anna nu trimite bani."
           }
         },
         "ru" : {
@@ -17320,6 +17896,12 @@
             "value" : "A chave do destinatário armazenada corresponde a este cofre."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia de destinatar stocată corespunde acestui seif."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17497,6 +18079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O cofre mudou. Destranque-o de novo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seiful s-a schimbat. Descuie-l din nou."
           }
         },
         "ru" : {
@@ -17678,6 +18266,12 @@
             "value" : "O cofre está trancado. Confira de novo para destrancá-lo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seiful este încuiat. Verifică-l din nou pentru a-l descuia."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17855,6 +18449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Essas conferências não testam o acesso ao cofre."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceste verificări nu testează accesul la seif."
           }
         },
         "ru" : {
@@ -18036,6 +18636,12 @@
             "value" : "Este dispositivo não tem hardware protegido para chaves. O cofre guarda as chaves no chaveiro do sistema."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest dispozitiv nu are hardware protejat pentru chei. Seiful își păstrează cheile în portcheiul sistemului."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18213,6 +18819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este dispositivo tem hardware protegido para chaves. As chaves de assinatura precisam de uma conferência separada."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest dispozitiv are hardware protejat pentru chei. Cheile de semnare necesită o verificare separată."
           }
         },
         "ru" : {
@@ -18394,6 +19006,12 @@
             "value" : "Este nome ajuda você a identificar o cofre neste dispositivo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest nume te ajută să identifici seiful pe acest dispozitiv."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18571,6 +19189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este ajuste vale até você reiniciar o Pact."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Această setare se aplică până la repornirea Pact."
           }
         },
         "ru" : {
@@ -18752,6 +19376,12 @@
             "value" : "Este cofre usa um formato anterior. Atualize-o para usar o diário. Depois da atualização, versões anteriores do Pact não podem abri-lo. Não é possível desfazer a atualização."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest seif folosește un format anterior. Actualizează-l pentru a folosi jurnalul. După actualizare, versiunile mai vechi Pact nu îl pot deschide. Actualizarea nu poate fi anulată."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18929,6 +19559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este cofre usa o formato atual. O diário mostra somente registros locais. A troca está desativada na versão de lançamento."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest seif folosește formatul curent. Jurnalul arată doar înregistrări locale. Schimbul este dezactivat în versiunea publicată."
           }
         },
         "ru" : {
@@ -19110,6 +19746,12 @@
             "value" : "Para ver o formato do cofre, destranque o cofre e abra o Diário local. Preparar o diário atualiza um cofre em formato anterior."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pentru a vedea formatul seifului, descuie seiful și deschide Jurnal local. Pregătirea jurnalului actualizează un seif cu format anterior."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19287,6 +19929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tentar de novo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încearcă din nou"
           }
         },
         "ru" : {
@@ -19468,6 +20116,12 @@
             "value" : "Experimente"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încearcă"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19645,6 +20299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Testar códigos de exemplo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încearcă coduri de exemplu"
           }
         },
         "ru" : {
@@ -19826,6 +20486,12 @@
             "value" : "Destrancar cofre"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descuie seiful"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20003,6 +20669,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Destrancando cofre"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se descuie seiful"
           }
         },
         "ru" : {
@@ -20184,6 +20856,12 @@
             "value" : "Alteração não salva"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificare nesalvată"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20361,6 +21039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use a autenticação biométrica ou o código do seu dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folosește autentificarea biometrică sau codul de acces al dispozitivului."
           }
         },
         "ru" : {
@@ -20542,6 +21226,12 @@
             "value" : "Usar nome salvo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folosește numele salvat"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20719,6 +21409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use o código do seu dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folosește codul de acces al dispozitivului."
           }
         },
         "ru" : {
@@ -20900,6 +21596,12 @@
             "value" : "Cofre"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seif"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21077,6 +21779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cofre conferido. Revise os valores atuais. O Pact não repetiu a alteração."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seif verificat. Revizuiește valorile curente. Pact nu a repetat modificarea."
           }
         },
         "ru" : {
@@ -21258,6 +21966,12 @@
             "value" : "Cofre trancado"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seif încuiat"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21435,6 +22149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome do cofre"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numele seifului"
           }
         },
         "ru" : {
@@ -21616,6 +22336,12 @@
             "value" : "Nome do cofre salvo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numele seifului a fost salvat."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21793,6 +22519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cofre indisponível"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seif indisponibil"
           }
         },
         "ru" : {
@@ -21974,6 +22706,12 @@
             "value" : "E se a resposta"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Și dacă răspunsul"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22151,6 +22889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trabalho"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviciu"
           }
         },
         "ru" : {
@@ -22332,6 +23076,12 @@
             "value" : "Seu cofre local"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seiful tău local"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22509,6 +23259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu cofre está trancado. Você pode tentar de novo quando quiser."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seiful tău este încuiat. Poți încerca din nou când dorești."
           }
         },
         "ru" : {
@@ -22690,6 +23446,12 @@
             "value" : "presencialmente."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "în persoană."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22867,6 +23629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "for sim?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "este da?"
           }
         },
         "ru" : {
@@ -23048,6 +23816,12 @@
             "value" : "por conta própria."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "și tu."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23225,6 +23999,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diário local"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal local"
           }
         },
         "ru" : {
@@ -23406,6 +24186,12 @@
             "value" : "Não preparado"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepregătit"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23583,6 +24369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparado"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregătit"
           }
         },
         "ru" : {
@@ -23764,6 +24556,12 @@
             "value" : "Diário local preparado."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnalul local este pregătit."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23941,6 +24739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum contato local."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niciun contact local."
           }
         },
         "ru" : {
@@ -24122,6 +24926,12 @@
             "value" : "Prepare um diário privado para as restrições de contatos e o histórico de solicitações neste dispositivo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregătește pe acest dispozitiv un jurnal privat pentru restricțiile contactelor și istoricul cererilor."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24299,6 +25109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparando o diário"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se pregătește jurnalul"
           }
         },
         "ru" : {
@@ -24480,6 +25296,12 @@
             "value" : "Preparar diário"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregătește jurnalul"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24657,6 +25479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A atualização não importa dados de teste nem ativa a troca pública."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizarea nu importă date de probă și nu activează schimbul public."
           }
         },
         "ru" : {
@@ -24838,6 +25666,12 @@
             "value" : "Atualizar este cofre?"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizezi acest seif?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25015,6 +25849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualizar cofre"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizează seiful"
           }
         },
         "ru" : {
@@ -25196,6 +26036,12 @@
             "value" : "Versões anteriores do Pact não vão mais abrir este cofre."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versiunile mai vechi Pact nu vor mai deschide acest seif."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25373,6 +26219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitação recebida"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerere primită"
           }
         },
         "ru" : {
@@ -25554,6 +26406,12 @@
             "value" : "Solicitação enviada"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerere trimisă"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25731,6 +26589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prazo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termen"
           }
         },
         "ru" : {
@@ -25912,6 +26776,12 @@
             "value" : "Ativo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activ"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26089,6 +26959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suspenso"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suspendat"
           }
         },
         "ru" : {
@@ -26270,6 +27146,12 @@
             "value" : "Revogado"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revocat"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26447,6 +27329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aguardando revisão"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se așteaptă revizuirea"
           }
         },
         "ru" : {
@@ -26628,6 +27516,12 @@
             "value" : "Aguardando resposta"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se așteaptă răspunsul"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26805,6 +27699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aprovada"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprobată"
           }
         },
         "ru" : {
@@ -26986,6 +27886,12 @@
             "value" : "Recusada"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refuzată"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27163,6 +28069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expirada"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expirată"
           }
         },
         "ru" : {
@@ -27344,6 +28256,12 @@
             "value" : "Invalidada por uma mudança de confiança"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalidată de o modificare a încrederii"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27521,6 +28439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Histórico de acesso"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Istoricul accesului"
           }
         },
         "ru" : {
@@ -27702,6 +28626,12 @@
             "value" : "É necessária uma nova revisão. Nenhuma resposta foi salva."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este necesară o revizuire nouă. Niciun răspuns nu a fost salvat."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27879,6 +28809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aguarde uma resposta. Não repita a solicitação."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Așteaptă un răspuns. Nu repeta cererea."
           }
         },
         "ru" : {
@@ -28060,6 +28996,12 @@
             "value" : "Uma resposta foi salva. Não assine de novo. A entrega não está disponível aqui."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un răspuns a fost salvat. Nu semna din nou. Livrarea nu este disponibilă aici."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28237,6 +29179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confira o resultado salvo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică rezultatul salvat."
           }
         },
         "ru" : {
@@ -28418,6 +29366,12 @@
             "value" : "Tranque e reabra o cofre para conferir o estado salvo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încuie și redeschide seiful pentru a verifica starea salvată."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28595,6 +29549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resolva a restrição de acesso antes de uma nova solicitação."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezolvă restricția de acces înaintea unei cereri noi."
           }
         },
         "ru" : {
@@ -28776,6 +29736,12 @@
             "value" : "O diário está quase cheio. Uma nova entrada pode não caber."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnalul este aproape plin. Este posibil ca o intrare nouă să nu încapă."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28953,6 +29919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes que podem ser removidos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Octeți care pot fi eliminați"
           }
         },
         "ru" : {
@@ -29134,6 +30106,12 @@
             "value" : "Capacidade do diário"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacitatea jurnalului"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29311,6 +30289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnóstico"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnosticare"
           }
         },
         "ru" : {
@@ -29492,6 +30476,12 @@
             "value" : "Conferências do dispositivo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificările dispozitivului"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29669,6 +30659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartilhar relatório da compilação"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partajează raportul de compilare"
           }
         },
         "ru" : {
@@ -29850,6 +30846,12 @@
             "value" : "O Pact não conseguiu ler a versão do núcleo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu a putut citi versiunea nucleului."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30027,6 +31029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Relatório da compilação"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raport de compilare"
           }
         },
         "ru" : {
@@ -30208,6 +31216,12 @@
             "value" : "Somente o texto desta seção é compartilhado. As conferências do dispositivo ficam neste celular."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se partajează doar textul din această secțiune. Verificările dispozitivului rămân pe acest telefon."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30385,6 +31399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apagar os dados de solicitações e respostas?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ștergi datele cererilor și răspunsurilor?"
           }
         },
         "ru" : {
@@ -30566,6 +31586,12 @@
             "value" : "Apagar dados de entradas encerradas"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Șterge datele intrărilor închise"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30743,6 +31769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dados de solicitações e respostas apagados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele cererilor și răspunsurilor au fost șterse."
           }
         },
         "ru" : {
@@ -30924,6 +31956,12 @@
             "value" : "Dias após o prazo antes da limpeza automática"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zile după termen până la curățarea automată"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31101,6 +32139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Isso remove permanentemente os dados de solicitações e respostas de entradas encerradas, mesmo as recentes. Operações pendentes e respostas ainda disponíveis para entrega são mantidas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest lucru elimină definitiv datele cererilor și răspunsurilor pentru intrările închise, chiar și cele recente. Operațiunile în așteptare și răspunsurile încă disponibile pentru livrare sunt păstrate."
           }
         },
         "ru" : {
@@ -31282,6 +32326,12 @@
             "value" : "Um nome local não verifica este contato."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un nume local nu verifică acest contact."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31459,6 +32509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma reinicialização ou uma mudança de relógio pode fechar a janela de tempo antes. Reabra o cofre para conferir o estado atual."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O repornire sau o modificare a ceasului poate închide mai devreme intervalul de timp. Redeschide seiful pentru a verifica starea curentă."
           }
         },
         "ru" : {

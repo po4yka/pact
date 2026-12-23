@@ -137,6 +137,12 @@
             "value" : "Alteração proposta"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificare propusă"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -314,6 +320,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partes do código lidas: %lld de %lld"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Părți de cod citite: %lld din %lld"
           }
         },
         "ru" : {
@@ -496,6 +508,12 @@
             "value" : "Os dados das chaves podem estar desatualizados"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele despre chei pot fi învechite"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -674,6 +692,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Novas chaves aguardando verificação"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chei noi care așteaptă verificarea"
           }
         },
         "ru" : {
@@ -856,6 +880,12 @@
             "value" : "Sem verificação"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neverificat"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1033,6 +1063,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Pact oculta o conteúdo enquanto a tela está sendo gravada, espelhada ou compartilhada."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact își ascunde conținutul cât timp ecranul este înregistrat, oglindit sau partajat."
           }
         },
         "ru" : {
@@ -1215,6 +1251,12 @@
             "value" : "Em pausa neste dispositivo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În pauză pe acest dispozitiv"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1392,6 +1434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lendo código"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se citește codul"
           }
         },
         "ru" : {
@@ -1574,6 +1622,12 @@
             "value" : "Revogado"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revocat"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1752,6 +1806,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verificado presencialmente"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificat în persoană"
           }
         },
         "ru" : {

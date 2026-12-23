@@ -43,6 +43,7 @@ android {
                 "nl",
                 "pl",
                 "pt-rBR",
+                "ro",
                 "ru",
                 "th",
                 "tr",

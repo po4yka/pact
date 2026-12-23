@@ -373,5 +373,22 @@
     "\\bmilitær(?:\\s+|-)?(?:grad|kvalitet|standard|nivå)",
     "\\boverføringen\\s+er\\s+(?:sikker|trygg)",
     "\\bkan\\s+ikke\\s+(?:bli\\s+)?(?:hackes|hacket|knekkes|knekt|forfalskes|forfalsket|brytes|brutt)"
+  ],
+  "ro": [
+    "\\bindestructibil\\w*",
+    "\\b(?:incasabil|inviolabil|impenetrabil|invulnerabil|inatacabil|indescifrabil|nehackuibil|nepiratabil|infailibil)\\w*",
+    "\\bde\\s+(?:nespart|nefalsificat|nepătruns)\\b",
+    "\\b(?:imposibil\\w*|cu\\s+neputin[țţ][ăa])\\s+(?:de\\s+|să\\s+(?:fie\\s+)?)(?:spar(?:t|g)\\w*|hackui\\w*|piratat\\w*|pirateze|falsific\\w*|compromi[sț]\\w*)",
+    "\\b(?:rezisten|sigur|securiza|proteja|imun)\\w*\\s+(?:la|împotriva|în\\s+fa[țţ]a|contra|fa[țţ][ăa]\\s+de)\\s+(?:(?:atacuril?or|atacuri|atacurile|unui|unor)\\s+)?(?:(?:cu|ale)\\s+)?(?:(?:calculatoarel?or|calculatoare|calculator\\w*|computer\\w*)\\s+)?cuantic\\w*",
+    "\\b(?:sigur|rezisten)\\w*\\s+cuantic\\w*",
+    "\\b(?:o\\s+fraud[ăa]|frauda|fraudele|o\\s+intruziune|intruziunea|intruziunile|atacul|atacurile|un\\s+atac|o\\s+falsificare|falsificarea|falsurile|falsificările)\\s+(?:(?:este|e|sunt|va\\s+fi|vor\\s+fi)\\s+)?imposibil\\w*\\b(?!\\s+de\\b)",
+    "\\bimposibil[ăa]?\\s+(?:(?:este|e)\\s+)?(?:frauda|falsificarea|intruziunea)\\b",
+    "(?<!\\bnu este )(?<!\\bnu e )(?<!\\bnu sunt )(?<!\\bnu ești )(?<!\\bnu suntem )(?<!\\bnu sunteți )(?<!\\bnu pare )(?<!\\bnu este pe deplin )(?:\\b100\\s*%|\\b100\\s+la\\s+sut[ăa]|\\bsut[ăa]\\s+la\\s+sut[ăa]|\\bcomplet|\\btotal|\\bperfect|\\babsolut|\\bpe\\s+deplin|\\bîn\\s+totalitate)\\s+(?:(?:sigur|securizat|securiza[tț]|proteja[tț])(?:[ăaeiu]\\w*)?\\b|în\\s+siguran[țţ][ăa]\\b)",
+    "(?<!\\bnu este )(?<!\\bnu e )(?<!\\bnu sunt )(?<!\\bnu ești )(?<!\\bnu suntem )(?<!\\bnu sunteți )(?<!\\bnu pare )(?<!\\bnu este pe deplin )\\b(?:sigur|securiza[tț]|proteja[tț])\\w*\\s+(?:100\\s*%|100\\s+la\\s+sut[ăa]|sut[ăa]\\s+la\\s+sut[ăa]|în\\s+totalitate|pe\\s+deplin|complet\\b)",
+    "(?<!nu oferă )(?<!nu există )(?<!nu garantează )(?<!nu oferă o )(?<!nu există o )(?<!nu înseamnă )\\b(?:securitat|siguran[țţ])(?:e|ea|a|ă)\\b\\s+(?:(?:este|e)\\s+)?(?:absolut|total|deplin|complet|garantat)(?:[ăa])?\\b",
+    "(?<!\\bnu )\\b(?:garantat\\w*\\s+(?:sigur|securizat)\\w*|(?:garant[ăa]m|garanteaz[ăa])\\s+(?:securitatea|siguran[țţ]a))\\b",
+    "\\b(?:de\\s+(?:grad|nivel|calitate|clas[ăa])|criptare[a]?|criptografi[ea]a?|securitate[a]?|protec[țţ]i[ea]a?|standard\\w*)\\s+militar[ăaei]?\\b",
+    "\\b(?:(?:transferul|plata|tranzac[țţ]ia)\\s+(?:este|e|va\\s+fi)|(?:transferurile|plă[țţ]ile|tranzac[țţ]iile)\\s+(?:sunt|vor\\s+fi))\\s+(?:(?:complet|total|absolut|perfect)\\s+)?(?:(?:sigur|securizat)[ăe]?\\b|în\\s+siguran[țţ][ăa]\\b)",
+    "\\bnu\\s+(?:(?:îl|o|îi|le)\\s+)?(?:(?:poate|pot|va\\s+putea|vor\\s+putea)\\s+(?:fi\\s+)?(?:(?:niciodată|nicicum)\\s+)?|se\\s+(?:poate|pot)\\s+)(?:sparge|spart[ăaei]?|hackui|hackuit[ăaei]?|pirata|piratat[ăaei]?|falsifica|falsificat[ăaei]?|compromis[ăaei]?|compromite)\\b"
   ]
 }
