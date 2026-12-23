@@ -27,6 +27,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -151,6 +157,12 @@
             "value": "%1$@. Paquete de claves de D2 %2$@"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. D2:n nippu %2$@"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -267,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un círculo en común significa que el Intermediario tiene la identidad de prueba y el Lector en el mismo círculo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteinen piiri tarkoittaa, että Välittäjällä testi-identiteetti ja Lukija ovat samassa piirissä."
           }
         },
         "fr": {
@@ -387,6 +405,12 @@
             "value": "Una propuesta de clave verificada impide nuevas exportaciones de esta respuesta. Pact no puede retirar las copias anteriores."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmennettu avainehdotus estää tämän vastauksen viennit jatkossa. Pact ei voi perua aiempia kopioita."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -503,6 +527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Una propuesta de clave verificada cierra esta solicitud. Después no puedes firmar una respuesta."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmennettu avainehdotus sulkee tämän pyynnön. Et voi sen jälkeen allekirjoittaa vastausta."
           }
         },
         "fr": {
@@ -623,6 +653,12 @@
             "value": "Admitir D2 para comprobaciones de contacto de prueba"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liitä D2 testitarkistuksiin"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -739,6 +775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Admite este dispositivo solo para comprobaciones de contacto"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liitä tämä laite vain yhteyshenkilön tarkistuksia varten"
           }
         },
         "fr": {
@@ -859,6 +901,12 @@
             "value": "Después de reanudar, exporta el paquete guardado. Copia out al archivo in del destinatario previsto. Una exportación local no da acuse de recibo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun olet jatkanut, vie tallennettu paketti. Kopioi tiedosto out aiotun vastapuolen tiedostoksi in. Paikallinen vienti ei anna kuittausta."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -975,6 +1023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los cuatro códigos y ajustes coinciden"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaikki neljä koodia ja asetukset täsmäävät"
           }
         },
         "fr": {
@@ -1095,6 +1149,12 @@
             "value": "Permitir que D1 comparta mis datos de contacto con D2"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salli D1:n jakaa yhteystietoni D2:lle"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -1211,6 +1271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Permite que el intermediario comparta este contacto con el dispositivo admitido"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salli järjestäjän jakaa tämä yhteyshenkilö liitetylle laitteelle"
           }
         },
         "fr": {
@@ -1331,6 +1397,12 @@
             "value": "Prueba de pantalla de confianza de Android verificada."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Androidin luotetun näytön todiste varmennettu."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -1447,6 +1519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pedir una comprobación de contacto"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pyydä tarkistusta"
           }
         },
         "fr": {
@@ -1567,6 +1645,12 @@
             "value": "Autorización %lld de %lld · %@"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valtuutus %lld / %lld · %@"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -1683,6 +1767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La autorización se detuvo. Desbloquea la bóveda para reanudar una admisión guardada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valtuutus keskeytyi. Avaa holvin lukitus, niin voit jatkaa tallennettua liittämistä."
           }
         },
         "fr": {
@@ -1803,6 +1893,12 @@
             "value": "La autorización agotó el tiempo de espera. Revisa el estado guardado antes de intentar de nuevo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valtuutus aikakatkaistiin. Tarkista tallennettu tila ennen kuin yrität uudelleen."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -1919,6 +2015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La autorización se canceló. La prueba terminó."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valtuutus peruutettiin. Testi päättyi."
           }
         },
         "fr": {
@@ -2039,6 +2141,12 @@
             "value": "Autoriza una operación con una clave de prueba de Pact."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valtuuta Pactin testiavaimen käyttö."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -2155,6 +2263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autoriza la operación de bóveda de la etapa B."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valtuuta Stage B -holvin toiminto."
           }
         },
         "fr": {
@@ -2275,6 +2389,12 @@
             "value": "Ambas firmas coinciden con las claves de esta sesión."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molemmat allekirjoitukset vastasivat tämän istunnon avaimia."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -2391,6 +2511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peruuta"
           }
         },
         "fr": {
@@ -2511,6 +2637,12 @@
             "value": "Cancelar la admisión en este dispositivo"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peruuta liittäminen tällä laitteella"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -2627,6 +2759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol confirmó la comprobación de contacto de prueba. Se verificaron ambas firmas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol vahvisti testitarkistuksen. Molemmat allekirjoitukset varmennettiin."
           }
         },
         "fr": {
@@ -2747,6 +2885,12 @@
             "value": "Carol rechazó la comprobación de contacto de prueba. Se verificaron ambas firmas."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol hylkäsi testitarkistuksen. Molemmat allekirjoitukset varmennettiin."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -2863,6 +3007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · Contacto"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Yhteyshenkilö"
           }
         },
         "fr": {
@@ -2983,6 +3133,12 @@
             "value": "Comprobar el desafío y firmar la prueba"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista haaste ja allekirjoita todiste"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -3099,6 +3255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobar la propuesta y firmar el desafío"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista ehdotus ja allekirjoita haaste"
           }
         },
         "fr": {
@@ -3219,6 +3381,12 @@
             "value": "Comprueba el dispositivo y el alcance. Se necesitan ambos votos. Termina la prueba si no estás de acuerdo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista laite ja laajuus. Molemmat äänet tarvitaan. Lopeta testi, jos olet eri mieltä."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -3335,6 +3503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprueba el código del dispositivo y que Secure Enclave admita P-256 y ML-DSA-87."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista laitteen pääsykoodi ja Secure Enclaven P-256- ja ML-DSA-87-tuki."
           }
         },
         "fr": {
@@ -3455,6 +3629,12 @@
             "value": "Comprueba el código del dispositivo y que Secure Enclave admita P-256 y ML-DSA-87. La prueba terminó."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista laitteen pääsykoodi ja Secure Enclaven P-256- ja ML-DSA-87-tuki. Testi päättyi."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -3571,6 +3751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobando el comando en la bóveda…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistetaan komentoa holvissa…"
           }
         },
         "fr": {
@@ -3691,6 +3877,12 @@
             "value": "Comprobando la exportación antes de la entrega local…"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistetaan vientiä ennen paikallista luovutusta…"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -3807,6 +3999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Partes del código leídas: %lld de %lld"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luettuja koodin osia: %lld / %lld"
           }
         },
         "fr": {
@@ -3927,6 +4125,12 @@
             "value": "Los códigos son distintos. Terminar la prueba"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koodit eroavat. Lopeta testi"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -4043,6 +4247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recolector"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kerääjä"
           }
         },
         "fr": {
@@ -4163,6 +4373,12 @@
             "value": "Círculo en común en el Intermediario"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteinen piiri Välittäjällä"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -4279,6 +4495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparen en persona cada carácter en ambas pantallas. Cancela la admisión si algo es distinto."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verratkaa kasvotusten jokaista merkkiä molemmilla näytöillä. Peruuta liittäminen, jos mikään eroaa."
           }
         },
         "fr": {
@@ -4399,6 +4621,12 @@
             "value": "Comparen en persona cada carácter en ambas pantallas. Termina la prueba si algo es distinto."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verratkaa kasvotusten jokaista merkkiä molemmilla näytöillä. Lopettakaa testi, jos mikään eroaa."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -4515,6 +4743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compara la huella digital completa del vínculo privado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verratkaa yksityisen yhteyden koko sormenjälkeä"
           }
         },
         "fr": {
@@ -4635,6 +4869,12 @@
             "value": "Compara la huella digital completa de la tarjeta pública"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verratkaa julkisen kortin koko sormenjälkeä"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -4751,6 +4991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparen dos códigos en persona: primero el de la oferta y luego el de la presentación."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verratkaa kasvotusten kahta koodia: ensin tarjouksen ja sitten esittelyn koodia."
           }
         },
         "fr": {
@@ -4871,6 +5117,12 @@
             "value": "Comparación 1 de 2 · Datos públicos"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertailu 1 / 2 · Julkiset tiedot"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -4987,6 +5239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparación 2 de 2 · Datos cifrados"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertailu 2 / 2 · Salatut tiedot"
           }
         },
         "fr": {
@@ -5107,6 +5365,12 @@
             "value": "Confirmar la comprobación de contacto de prueba"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vahvista testitarkistus"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -5223,6 +5487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hay eventos en conflicto. Las operaciones siguientes están bloqueadas. Termina la prueba en todos los dispositivos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tapahtumat ovat ristiriidassa. Muut toiminnot on estetty. Lopettakaa testi kaikilla laitteilla."
           }
         },
         "fr": {
@@ -5343,6 +5613,12 @@
             "value": "Comprobación de contacto"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteyshenkilön tarkistus"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -5459,6 +5735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualización de la clave del contacto"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteyshenkilön avainpäivitys"
           }
         },
         "fr": {
@@ -5579,6 +5861,12 @@
             "value": "Continuar la prueba"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jatka testiä"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -5695,6 +5983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia out al Recolector antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi tiedosto out Kerääjälle ennen seuraavaa toimintoa. Pact ei voi vahvistaa toimitusta eikä perua kopiota."
           }
         },
         "fr": {
@@ -5815,6 +6109,12 @@
             "value": "Copia out al Recolector. Espera el evento completo. Ponlo en el archivo in de este dispositivo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi tiedosto out Kerääjälle. Odota valmista tapahtumaa. Tallenna se tämän laitteen tiedostoksi in."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -5931,6 +6231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia out al Lector antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi tiedosto out Lukijalle ennen seuraavaa toimintoa. Pact ei voi vahvistaa toimitusta eikä perua kopiota."
           }
         },
         "fr": {
@@ -6051,6 +6357,12 @@
             "value": "Copia out al Intermediario antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi tiedosto out Välittäjälle ennen seuraavaa toimintoa. Pact ei voi vahvistaa toimitusta eikä perua kopiota."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -6167,6 +6479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia out al Votante antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi tiedosto out Äänestäjälle ennen seuraavaa toimintoa. Pact ei voi vahvistaa toimitusta eikä perua kopiota."
           }
         },
         "fr": {
@@ -6287,6 +6605,12 @@
             "value": "Copia out al archivo in del otro dispositivo. Pon su respuesta en el archivo in de este dispositivo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi tiedosto out toisen laitteen tiedostoksi in. Tallenna sen vastaus tämän laitteen tiedostoksi in."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -6403,6 +6727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia out al archivo in del otro dispositivo. Este dispositivo no puede saber si llegó."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi tiedosto out toisen laitteen tiedostoksi in. Tämä laite ei voi tietää, saapuiko se."
           }
         },
         "fr": {
@@ -6523,6 +6853,12 @@
             "value": "Copia el desafío de out al archivo in de la otra parte. Pon su prueba en el archivo in de este dispositivo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi haaste, tiedosto out, vastapuolen tiedostoksi in. Tallenna hänen todisteensa tämän laitteen tiedostoksi in."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -6639,6 +6975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia la propuesta de clave de out al archivo in de la otra parte. Pon su desafío en el archivo in de este dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi avainehdotus, tiedosto out, vastapuolen tiedostoksi in. Tallenna hänen haasteensa tämän laitteen tiedostoksi in."
           }
         },
         "fr": {
@@ -6759,6 +7101,12 @@
             "value": "Copia la prueba de out al archivo in de la otra parte. Pídele que la verifique. Pact no puede confirmar la entrega."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi todiste, tiedosto out, vastapuolen tiedostoksi in. Pyydä häntä varmentamaan se. Pact ei voi vahvistaa toimitusta."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -6875,6 +7223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia el archivo necesario a este dispositivo por USB e intenta de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi tarvittava tiedosto tähän laitteeseen USB:llä ja yritä sitten uudelleen."
           }
         },
         "fr": {
@@ -6995,6 +7349,12 @@
             "value": "Copia tu tarjeta de out a los otros tres participantes. Pon el archivo de un participante a la vez en el archivo in de este dispositivo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi korttisi, tiedosto out, kaikille kolmelle vastapuolelle. Tallenna yhden vastapuolen tiedosto kerrallaan tämän laitteen tiedostoksi in."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -7111,6 +7471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia tu presentación de out a los otros tres participantes. Pon el archivo de un participante a la vez en el archivo in de este dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi esittelysi, tiedosto out, kaikille kolmelle vastapuolelle. Tallenna yhden vastapuolen tiedosto kerrallaan tämän laitteen tiedostoksi in."
           }
         },
         "fr": {
@@ -7231,6 +7597,12 @@
             "value": "D1 configura vínculos separados con Carol y con D2. D2 puede usar el vínculo admitido para una comprobación de contacto de prueba. No recibe permisos de administración."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 muodostaa erilliset yhteydet Carolin ja D2:n kanssa. D2 voi käyttää liitettyä yhteyttä testitarkistukseen. Se ei saa hallintaoikeutta."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -7347,6 +7719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 presentará tu dispositivo y sus claves verificadas a D2. Después, D2 y este dispositivo deben confirmar directamente sus propias claves."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 esittelee laitteesi ja sen varmennetut avaimet D2:lle. D2:n ja tämän laitteen on sen jälkeen vahvistettava omat avaimensa suoraan."
           }
         },
         "fr": {
@@ -7467,6 +7845,12 @@
             "value": "D1 · Dispositivo existente"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Nykyinen laite"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -7583,6 +7967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 te pide confirmar que recibiste esta comprobación de contacto de prueba. No se autoriza ningún pago."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 pyytää sinua vahvistamaan, että sait tämän testitarkistuksen. Mitään maksua ei valtuuteta."
           }
         },
         "fr": {
@@ -7703,6 +8093,12 @@
             "value": "D2 puede intercambiar comprobaciones de contacto de prueba con el contacto seleccionado después de la confirmación directa de claves. D2 no recibe autoridad de administración."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 voi vaihtaa testitarkistuksia valitun yhteyshenkilön kanssa suoran avainvahvistuksen jälkeen. D2 ei saa hallintavaltuuksia."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -7819,6 +8215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · Dispositivo nuevo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Uusi laite"
           }
         },
         "fr": {
@@ -7939,6 +8341,12 @@
             "value": "Fecha límite %@"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Määräaika %@"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -8055,6 +8463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechazar la comprobación de contacto de prueba"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hylkää testitarkistus"
           }
         },
         "fr": {
@@ -8175,6 +8589,12 @@
             "value": "Prueba de desarrollo. Comparen los dispositivos en persona. Esta prueba no puede aprobar un pago."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kehitystesti. Verratkaa laitteita kasvotusten. Tämä testi ei voi hyväksyä maksua."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -8291,6 +8711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ruta directa confirmada para una comprobación de contacto de prueba"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suora reitti vahvistettu testitarkistusta varten"
           }
         },
         "fr": {
@@ -8411,6 +8837,12 @@
             "value": "Descartar la admisión"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hylkää liittäminen"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -8527,6 +8959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Descartar la admisión guardada en este dispositivo?"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hylätäänkö tämän laitteen tallennettu liittäminen?"
           }
         },
         "fr": {
@@ -8647,6 +9085,12 @@
             "value": "Evento duplicado. La política local no cambió de nuevo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tapahtuma on kaksoiskappale. Paikallinen käytäntö ei muuttunut uudelleen."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -8763,6 +9207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminar la prueba"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lopeta testi"
           }
         },
         "fr": {
@@ -8883,6 +9333,12 @@
             "value": "¿Terminar la prueba?"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lopetetaanko testi?"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -8999,6 +9455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intercambia desafíos X-Wing directos y acuses de recibo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihtakaa suorat X-Wing-haasteet ja kuittaukset"
           }
         },
         "fr": {
@@ -9119,6 +9581,12 @@
             "value": "Intercambiar archivos por USB"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihtakaa tiedostot USB:llä"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -9235,6 +9703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intercambia paquetes de configuración del vínculo privado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihtakaa yksityisen yhteyden määrityspaketit"
           }
         },
         "fr": {
@@ -9355,6 +9829,12 @@
             "value": "Intercambia tarjetas públicas con el participante indicado"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihtakaa julkiset kortit osoitetun vastapuolen kanssa"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -9471,6 +9951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intercambia la presentación por USB. En cada dispositivo, copia out al archivo in del otro dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihtakaa esittely USB:llä. Kopioikaa kummallakin laitteella tiedosto out toisen laitteen tiedostoksi in."
           }
         },
         "fr": {
@@ -9591,6 +10077,12 @@
             "value": "Intercambia la oferta de emparejamiento por USB. En cada dispositivo, copia out al archivo in del otro dispositivo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihtakaa pariliitostarjous USB:llä. Kopioikaa kummallakin laitteella tiedosto out toisen laitteen tiedostoksi in."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -9707,6 +10199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar para el Intermediario"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie Välittäjälle"
           }
         },
         "fr": {
@@ -9827,6 +10325,12 @@
             "value": "Exportar para el Votante"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie Äänestäjälle"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -9943,6 +10447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar de nuevo el paquete guardado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie tallennettu paketti uudelleen"
           }
         },
         "fr": {
@@ -10063,6 +10573,12 @@
             "value": "Exportar de nuevo la respuesta guardada"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie tallennettu vastaus uudelleen"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -10179,6 +10695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporta por separado para cada destinatario. La siguiente exportación reemplaza el archivo out."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie erikseen kullekin vastaanottajalle. Seuraava vienti korvaa tiedoston out."
           }
         },
         "fr": {
@@ -10299,6 +10821,12 @@
             "value": "Obtener la lista de Google y comprobar la clave de Android"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hae Googlen luettelo ja tarkista Android-avain"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -10415,6 +10943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reenviar al Lector"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähetä edelleen Lukijalle"
           }
         },
         "fr": {
@@ -10535,6 +11069,12 @@
             "value": "El reenvío al Lector está bloqueado. Requiere alcance de identidad y un círculo en común en el Intermediario."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edelleenlähetys Lukijalle on estetty. Se vaatii identiteetin laajuuden ja yhteisen piirin Välittäjällä."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -10651,6 +11191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grupo %lld de %lld, %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ryhmä %lld / %lld, %@"
           }
         },
         "fr": {
@@ -10771,6 +11317,12 @@
             "value": "Comparé el código completo de la tarjeta con la otra parte"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertasin kortin koko koodia vastapuoleni kanssa"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -10887,6 +11439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparé el código completo de configuración con la otra parte"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertasin määrityksen koko koodia vastapuoleni kanssa"
           }
         },
         "fr": {
@@ -11007,6 +11565,12 @@
             "value": "Copié la prueba"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioin todisteen"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -11123,6 +11687,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Si llega un evento reenviado, ponlo en el archivo in de este dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jos edelleen lähetetty tapahtuma saapuu, tallenna se tämän laitteen tiedostoksi in."
           }
         },
         "fr": {
@@ -11243,6 +11813,12 @@
             "value": "Si la otra persona registró una clave de confirmación de Android, proporciona el firmante del APK desde tu propio host de confianza. Al obtener la lista de revocación, Google recibe la dirección de red de este dispositivo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jos toinen testaaja rekisteröi Android-vahvistusavaimen, anna APK:n allekirjoittaja omalta luotetulta isäntäkoneeltasi. Mitätöintiluettelon haku paljastaa tämän laitteen verkko-osoitteen Googlelle."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -11359,6 +11935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En persona, comprueben los cuatro roles, el alcance y el círculo. Comparen el código completo de la tarjeta en las cuatro pantallas. Termina la prueba si algo es distinto."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistakaa kasvotusten kaikki neljä roolia, laajuus ja piiri. Verratkaa koko kortin koodia kaikilla neljällä näytöllä. Lopettakaa testi, jos mikään eroaa."
           }
         },
         "fr": {
@@ -11479,6 +12061,12 @@
             "value": "En persona, comprueben los cuatro roles, el alcance y el círculo. Comparen el código completo de la presentación en las cuatro pantallas. Termina la prueba si algo es distinto."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistakaa kasvotusten kaikki neljä roolia, laajuus ja piiri. Verratkaa koko esittelyn koodia kaikilla neljällä näytöllä. Lopettakaa testi, jos mikään eroaa."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -11595,6 +12183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conservar la admisión"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Säilytä liittäminen"
           }
         },
         "fr": {
@@ -11715,6 +12309,12 @@
             "value": "Mantén abiertas las apps de prueba. Al comenzar, se reemplazan la clave y las rutas de la prueba anterior. Firmar puede requerir dos autorizaciones."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pidä testisovellukset avoinna. Aloittaminen korvaa edellisen testiavaimen ja reitit. Allekirjoittaminen voi vaatia kaksi valtuutusta."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -11831,6 +12431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bloquear la admisión en este dispositivo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lukitse liittäminen tällä laitteella"
           }
         },
         "fr": {
@@ -11951,6 +12557,12 @@
             "value": "No"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -12067,6 +12679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay prueba de pantalla de confianza."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luotetun näytön todistetta ei ole."
           }
         },
         "fr": {
@@ -12187,6 +12805,12 @@
             "value": "Un dispositivo pide una comprobación de contacto de prueba. El otro lee la solicitud cifrada."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toinen laite pyytää testitarkistusta. Toinen lukee salatun pyynnön."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -12303,6 +12927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un cambio de política de prueba. El Recolector y el Votante pertenecen a la misma identidad de prueba. La versión 2 quita al Votante el permiso de aprobación de prueba para toda la identidad."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yksi testikäytännön muutos. Kerääjä ja Äänestäjä kuuluvat samaan testi-identiteettiin. Versio 2 poistaa testien hyväksymisoikeuden Äänestäjältä koko identiteetin osalta."
           }
         },
         "fr": {
@@ -12423,6 +13053,12 @@
             "value": "Un cambio de política de prueba. El Recolector y el Votante pertenecen a la misma identidad de prueba. La versión 2 quita al Votante el permiso de aprobación de prueba solo para la relación con el Intermediario."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yksi testikäytännön muutos. Kerääjä ja Äänestäjä kuuluvat samaan testi-identiteettiin. Versio 2 poistaa testien hyväksymisoikeuden Äänestäjältä vain suhteessa Välittäjään."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -12541,6 +13177,12 @@
             "value": "Un solo voto no puede cambiar la política."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yksi ääni ei voi muuttaa käytäntöä."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -12654,6 +13296,12 @@
           }
         },
         "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "fi": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -12777,6 +13425,12 @@
             "value": "Pact Test"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -12893,6 +13547,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact oculta su contenido mientras se graba, se duplica o se comparte la pantalla."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact piilottaa sisältönsä, kun näyttöä tallennetaan, peilataan tai jaetaan."
           }
         },
         "fr": {
@@ -13013,6 +13673,12 @@
             "value": "Pact no aceptó el intercambio. Inicia una prueba nueva con todos los participantes."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact torjui vaihdon. Aloittakaa uusi testi kaikkien osallistujien kanssa."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -13129,6 +13795,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact no aceptó esta operación. Comprueba el dispositivo, el rol y el archivo de entrada antes de reanudar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact torjui tämän toiminnon. Tarkista laite, rooli ja syötetiedosto ennen kuin jatkat."
           }
         },
         "fr": {
@@ -13249,6 +13921,12 @@
             "value": "Dispositivo emparejado"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pariliitetty laite"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -13365,6 +14043,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preparando el paquete guardado…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valmistellaan tallennettua pakettia…"
           }
         },
         "fr": {
@@ -13485,6 +14169,12 @@
             "value": "Pon el evento completo del Recolector en el archivo in de este dispositivo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallenna Kerääjän valmis tapahtuma tämän laitteen tiedostoksi in."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -13601,6 +14291,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pon el voto cifrado del Votante en el archivo in de este dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallenna Äänestäjän salattu ääni tämän laitteen tiedostoksi in."
           }
         },
         "fr": {
@@ -13721,6 +14417,12 @@
             "value": "Pon en el archivo in de este dispositivo la respuesta que se exportó antes de la actualización. La fecha límite original sigue vigente."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallenna ennen päivitystä viety vastaus tämän laitteen tiedostoksi in. Alkuperäinen määräaika on edelleen voimassa."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -13837,6 +14539,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cuórum"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kvoorumi"
           }
         },
         "fr": {
@@ -13957,6 +14665,12 @@
             "value": "Archivos de participantes leídos: %lld de 3"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastapuolten tiedostoja luettu: %lld / 3"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -14073,6 +14787,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leer la siguiente tarjeta"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue seuraava kortti"
           }
         },
         "fr": {
@@ -14193,6 +14913,12 @@
             "value": "Leer la siguiente presentación"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue seuraava esittely"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -14309,6 +15035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leer la configuración cifrada de la otra parte"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue vastapuolen salattu määritys"
           }
         },
         "fr": {
@@ -14429,6 +15161,12 @@
             "value": "Leer la tarjeta pública de la otra parte"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue vastapuolen julkinen kortti"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -14545,6 +15283,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lee la presentación que el intermediario dirige a este dispositivo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue järjestäjän sinulle osoittama esittely"
           }
         },
         "fr": {
@@ -14665,6 +15409,12 @@
             "value": "Lee la respuesta directa del contacto"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue yhteyshenkilön suora vastaus"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -14781,6 +15531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lee el consentimiento firmado del contacto"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue yhteyshenkilön allekirjoittama suostumus"
           }
         },
         "fr": {
@@ -14901,6 +15657,12 @@
             "value": "Lee la oferta del dispositivo nuevo para este contacto"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue uuden laitteen tarjous tälle yhteyshenkilölle"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -15017,6 +15779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lee los datos del contacto seleccionado que envía el intermediario"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue valittu yhteyshenkilö järjestäjältä"
           }
         },
         "fr": {
@@ -15137,6 +15905,12 @@
             "value": "Lee la respuesta firmada en la ruta nueva"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue allekirjoitettu vastaus uutta reittiä pitkin"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -15253,6 +16027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leer su presentación"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue toisen esittely"
           }
         },
         "fr": {
@@ -15373,6 +16153,12 @@
             "value": "Leer su oferta"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue toisen tarjous"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -15489,6 +16275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leer su solicitud"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue toisen pyyntö"
           }
         },
         "fr": {
@@ -15609,6 +16401,12 @@
             "value": "Lector"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lukija"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -15725,6 +16523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leyendo el código"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luetaan koodia"
           }
         },
         "fr": {
@@ -15845,6 +16649,12 @@
             "value": "Recibe las pruebas de posesión de claves del dispositivo nuevo"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastaanota uuden laitteen todisteet avainten hallussapidosta"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -15961,6 +16771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recibe del intermediario la admisión firmada del dispositivo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastaanota järjestäjältä allekirjoitettu laitteen liittäminen"
           }
         },
         "fr": {
@@ -16081,6 +16897,12 @@
             "value": "Los destinatarios pueden conservar y mostrar los votos firmados. Pact no puede retirar una copia."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastaanottajat voivat säilyttää ja näyttää allekirjoitetut äänet. Pact ei voi perua kopiota."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -16197,6 +17019,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volver a emitir la respuesta guardada para este archivo de entrada"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie tallennettu vastaus uudelleen tähän syötetiedostoon"
           }
         },
         "fr": {
@@ -16317,6 +17145,12 @@
             "value": "Relación con el Intermediario"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suhde Välittäjään"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -16433,6 +17267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intermediario"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välittäjä"
           }
         },
         "fr": {
@@ -16553,6 +17393,12 @@
             "value": "El Intermediario tiene un círculo en común"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välittäjällä on yhteinen piiri"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -16669,6 +17515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vuelve a abrir la bóveda de admisión para revisar el paso guardado antes de otra transferencia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa liittämisholvi uudelleen ja tarkista tallennettu vaihe ennen uutta siirtoa."
           }
         },
         "fr": {
@@ -16789,6 +17641,12 @@
             "value": "Reenviar la comprobación de contacto de prueba guardada"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähetä tallennettu testitarkistus uudelleen"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -16905,6 +17763,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reanudar desde la bóveda"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jatka holvista"
           }
         },
         "fr": {
@@ -17025,6 +17889,12 @@
             "value": "Rotar y firmar la propuesta"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihda avain ja allekirjoita ehdotus"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -17141,6 +18011,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alcance"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laajuus"
           }
         },
         "fr": {
@@ -17261,6 +18137,12 @@
             "value": "Segundo dispositivo"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toinen laite"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -17377,6 +18259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviar un desafío X-Wing directo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähetä suora X-Wing-haaste"
           }
         },
         "fr": {
@@ -17497,6 +18385,12 @@
             "value": "Mostrar el código actual"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä nykyinen koodi"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -17613,6 +18507,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Firmar un rechazo para D2"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allekirjoita kieltäytyminen D2:lle"
           }
         },
         "fr": {
@@ -17733,6 +18633,12 @@
             "value": "Firmar una comprobación de contacto de prueba para Carol"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allekirjoita testitarkistus Carolille"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -17849,6 +18755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Firma esta prueba de Pact con ML-DSA-87."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allekirjoita tämä Pact-testi: ML-DSA-87."
           }
         },
         "fr": {
@@ -17969,6 +18881,12 @@
             "value": "Firma esta prueba de Pact con P-256."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allekirjoita tämä Pact-testi: P-256."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -18085,6 +19003,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Firma esta prueba con la clave de administración ML-DSA-87."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allekirjoita tämä testi ML-DSA-87-hallinta-avaimella."
           }
         },
         "fr": {
@@ -18205,6 +19129,12 @@
             "value": "Firma esta prueba con la clave de administración P-256."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allekirjoita tämä testi P-256-hallinta-avaimella."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -18321,6 +19251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se firmó una confirmación de la comprobación de contacto de prueba"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testitarkistuksen vahvistus allekirjoitettu"
           }
         },
         "fr": {
@@ -18441,6 +19377,12 @@
             "value": "Se firmó un rechazo"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kieltäytyminen allekirjoitettu"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -18557,6 +19499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar la admisión como %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aloita liittäminen roolissa %@"
           }
         },
         "fr": {
@@ -18677,6 +19625,12 @@
             "value": "Iniciar el emparejamiento"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aloita pariliitos"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -18793,6 +19747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar la prueba de cuórum"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aloita kvoorumitesti"
           }
         },
         "fr": {
@@ -18913,6 +19873,12 @@
             "value": "Toca un grupo para resaltarlo mientras lees. Esto no confirma que coincida."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korosta ryhmä lukemisen ajaksi napauttamalla sitä. Tämä ei vahvista vastaavuutta."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -19029,6 +19995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prueba"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testi"
           }
         },
         "fr": {
@@ -19149,6 +20121,12 @@
             "value": "Comprobación de contacto de prueba\nDel dispositivo emparejado %@\nConfirma que recibiste esta solicitud de prueba o recházala. No se autoriza ningún pago."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteyshenkilön testitarkistus\nPariliitetyltä laitteelta %@\nVahvista, että sait tämän testipyynnön, tai kieltäydy. Mitään maksua ei valtuuteta."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -19265,6 +20243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Es posible que el cambio se haya guardado. Esta sesión terminó. Termina la prueba en todos los dispositivos y vuelve a emparejarlos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muutos on voinut tallentua. Tämä istunto päättyi. Lopettakaa testi kaikilla laitteilla ja muodostakaa pari uudelleen."
           }
         },
         "fr": {
@@ -19385,6 +20369,12 @@
             "value": "El código no está disponible. Termina esta prueba."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koodi ei ole käytettävissä. Lopeta tämä testi."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -19501,6 +20491,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La fecha límite pasó."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Määräaika on umpeutunut."
           }
         },
         "fr": {
@@ -19621,6 +20617,12 @@
             "value": "El código completo coincide en ambos dispositivos"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koko koodi täsmää molemmilla laitteilla"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -19737,6 +20739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La operación falló. Inicia una prueba nueva."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toiminto epäonnistui. Aloita uusi testi."
           }
         },
         "fr": {
@@ -19857,6 +20865,12 @@
             "value": "El dispositivo emparejado confirmó la comprobación de contacto de prueba"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pariliitetty laite vahvisti testitarkistuksen"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -19973,6 +20987,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El dispositivo emparejado rechazó la comprobación de contacto de prueba"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pariliitetty laite hylkäsi testitarkistuksen"
           }
         },
         "fr": {
@@ -20093,6 +21113,12 @@
             "value": "La persona que hizo la solicitud puede mostrar tu aprobación a otras personas"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pyytäjä voi näyttää hyväksyntäsi muille"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -20209,6 +21235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La respuesta llegó en menos de cinco minutos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastaus saapui viiden minuutin kuluessa."
           }
         },
         "fr": {
@@ -20408,6 +21440,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "La solicitud termina en %lld minutos."
+                }
+              }
+            }
+          }
+        },
+        "fi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pyyntö päättyy %lld minuutin kuluttua."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pyyntö päättyy %lld minuutin kuluttua."
                 }
               }
             }
@@ -20723,6 +21773,12 @@
             "value": "La solicitud termina en 1 minuto."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pyyntö päättyy 1 minuutin kuluttua."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -20839,6 +21895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La solicitud termina en menos de 1 minuto."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pyyntö päättyy alle 1 minuutin kuluttua."
           }
         },
         "fr": {
@@ -20959,6 +22021,12 @@
             "value": "La solicitud o la sesión ya no está vigente. Inicia otra prueba."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pyyntö tai istunto ei ole enää ajan tasalla. Aloita toinen testi."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -21075,6 +22143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La prueba no pudo obtener datos de revocación recientes de Google. La sesión terminó."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testi ei saanut Googlelta tuoreita mitätöintitietoja. Istunto päättyi."
           }
         },
         "fr": {
@@ -21195,6 +22269,12 @@
             "value": "La prueba no pudo leer o escribir un archivo protegido. Revisa los archivos y comienza de nuevo."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testi ei voinut lukea tai kirjoittaa suojattua tiedostoa. Tarkista tiedostot ja aloita uudelleen."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -21311,6 +22391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El intercambio sin terminar finaliza. Después, todas las personas de la prueba deben comenzar de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskeneräinen vaihto päättyy. Kaikkien testiin osallistuvien on sitten aloitettava uudelleen."
           }
         },
         "fr": {
@@ -21431,6 +22517,12 @@
             "value": "Este dispositivo"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä laite"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -21547,6 +22639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esto termina la recuperación local y las exportaciones repetidas. Los paquetes que ya se copiaron a otros dispositivos permanecen allí."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä päättää paikallisen palautuksen ja uudet viennit. Muille laitteille jo kopioidut paketit jäävät niille."
           }
         },
         "fr": {
@@ -21667,6 +22765,12 @@
             "value": "Esto reemplaza el archivo out. La clave X-Wing anterior solo puede recibir durante un máximo de 24 horas. Un reinicio, un reloj incierto u otra rotación terminan este periodo. La fecha límite de la solicitud no cambia."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä korvaa tiedoston out. Edellinen X-Wing-avain voi vain vastaanottaa enintään 24 tunnin ajan. Uudelleenkäynnistys, epävarma kello tai uusi avaimen vaihto päättää tämän jakson. Pyynnön määräaika pysyy samana."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -21783,6 +22887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Este paso ya no está disponible. Reanuda una admisión pendiente antes de su fecha límite original o cancélala antes de comenzar de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä vaihe ei ole enää käytettävissä. Jatka keskeneräistä liittämistä ennen sen alkuperäistä määräaikaa tai peruuta se ennen kuin aloitat uudelleen."
           }
         },
         "fr": {
@@ -21903,6 +23013,12 @@
             "value": "Para continuar después de un reinicio de la app, desbloquea este dispositivo en el mismo arranque dentro de los cinco minutos originales."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jos haluat jatkaa uudelleenkäynnistyksen jälkeen, avaa tämän laitteen lukitus saman käynnistyksen aikana alkuperäisten viiden minuutin kuluessa."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -22019,6 +23135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Para probar una respuesta sin conexión, guarda su respuesta exportada en el host de confianza antes de rotar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jos haluat testata offline-vastausta, tallenna vastapuolen viemä vastaus luotetulle isäntäkoneelle ennen vaihtoa."
           }
         },
         "fr": {
@@ -22139,6 +23261,12 @@
             "value": "Transfiere los archivos de prueba con un host USB de confianza. El host puede conservar copias."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirrä testitiedostot luotetun USB-isännän kautta. Isäntä voi säilyttää kopioita."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -22255,6 +23383,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prueba completada"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokeilu valmis"
           }
         },
         "fr": {
@@ -22375,6 +23509,12 @@
             "value": "Se actualizó la clave del contacto. Pact no puede exportar de nuevo la respuesta guardada ni retirar una copia anterior."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteyshenkilön avain päivitettiin. Pact ei voi viedä tallennettua vastausta uudelleen eikä perua aiempaa kopiota."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -22491,6 +23631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se actualizó la clave del contacto. Esta solicitud está cerrada. Termina esta prueba en ambos dispositivos y vuelve a emparejarlos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteyshenkilön avain päivitettiin. Tämä pyyntö on suljettu. Lopettakaa testi molemmilla laitteilla ja muodostakaa pari uudelleen."
           }
         },
         "fr": {
@@ -22611,6 +23757,12 @@
             "value": "Usa cuatro dispositivos. Asigna un rol distinto a cada uno. Elige el mismo alcance y círculo en los cuatro."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käyttäkää neljää laitetta. Antakaa kullekin eri rooli. Valitkaa kaikilla neljällä sama laajuus ja piiri."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -22727,6 +23879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobaciones de la bóveda para esta decisión: %lld. Pact comprueba el comando, prepara el archivo y comprueba la exportación. Además, autorizas ambas claves de firma."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holvin tarkistuksia tätä päätöstä varten: %lld. Pact tarkistaa komennon, valmistelee tiedoston ja tarkistaa viennin. Lisäksi valtuutat molemmat allekirjoitusavaimet."
           }
         },
         "fr": {
@@ -22847,6 +24005,12 @@
             "value": "Se verificaron ambos votos y la versión 2 se aplicó aquí."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molemmat äänet varmennettiin ja versio 2 otettiin käyttöön tällä laitteella."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -22963,6 +24127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar y aplicar el evento"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmenna ja ota tapahtuma käyttöön"
           }
         },
         "fr": {
@@ -23083,6 +24253,12 @@
             "value": "Verificar otra copia"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmenna toinen kopio"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -23199,6 +24375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar el paquete recibido"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmenna saapuva paketti"
           }
         },
         "fr": {
@@ -23319,6 +24501,12 @@
             "value": "Verificar la prueba y actualizar la clave del contacto"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmenna todiste ja päivitä yhteyshenkilön avain"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -23435,6 +24623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar su respuesta"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmenna toisen vastaus"
           }
         },
         "fr": {
@@ -23555,6 +24749,12 @@
             "value": "Verificar el voto y aplicar el evento"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmenna ääni ja ota tapahtuma käyttöön"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -23671,6 +24871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De la versión 1 a la 2 solo para la relación con el Intermediario. Quita al Votante (%@) el permiso de aprobación de prueba. Ambos permisos de administración se conservan. El Recolector y el Votante deben firmar. No se autoriza ningún pago."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versio 1 → 2 vain suhteessa Välittäjään. Poista testien hyväksymisoikeus Äänestäjältä (%@). Molemmat hallintaoikeudet säilyvät. Kerääjän ja Äänestäjän on molempien allekirjoitettava. Mitään maksua ei valtuuteta."
           }
         },
         "fr": {
@@ -23791,6 +24997,12 @@
             "value": "De la versión 1 a la 2 para la identidad de prueba. Quita al Votante (%@) el permiso de aprobación de prueba. Ambos permisos de administración se conservan. El Recolector y el Votante deben firmar. No se autoriza ningún pago."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testi-identiteetin versio 1 → 2. Poista testien hyväksymisoikeus Äänestäjältä (%@). Molemmat hallintaoikeudet säilyvät. Kerääjän ja Äänestäjän on molempien allekirjoitettava. Mitään maksua ei valtuuteta."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -23907,6 +25119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votar para quitar el permiso de prueba"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Äänestä testioikeuden poistamisesta"
           }
         },
         "fr": {
@@ -24027,6 +25245,12 @@
             "value": "Votante"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Äänestäjä"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -24143,6 +25367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esperando un archivo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odotetaan tiedostoa"
           }
         },
         "fr": {
@@ -24263,6 +25493,12 @@
             "value": "Esperando la operación"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odotetaan toimintoa"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -24379,6 +25615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cuando apruebas, este dispositivo firma tu respuesta. La persona que hizo la solicitud conserva la respuesta firmada. Puede mostrarla a otras personas, y ellas pueden comprobar que este dispositivo la firmó. Pact no puede retirar una respuesta firmada. Pact no decide si una respuesta firmada tiene efectos legales."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun hyväksyt, tämä laite allekirjoittaa vastauksesi. Pyytäjä säilyttää allekirjoitetun vastauksen. Hän voi näyttää sen muille, ja he voivat tarkistaa, että tämä laite allekirjoitti sen. Pact ei voi ottaa allekirjoitettua vastausta takaisin. Pact ei ratkaise, onko allekirjoitetulla vastauksella oikeudellista vaikutusta."
           }
         },
         "fr": {
@@ -24499,6 +25741,12 @@
             "value": "Toda la identidad de prueba"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koko testi-identiteetti"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -24615,6 +25863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sí"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kyllä"
           }
         },
         "fr": {
@@ -24735,6 +25989,12 @@
             "value": "Firmaste una confirmación para D2."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allekirjoitit vahvistuksen D2:lle."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -24853,6 +26113,12 @@
             "value": "Firmaste un rechazo para D2."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allekirjoitit kieltäytymisen D2:lle."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -24969,6 +26235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "contacto"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yhteyshenkilö"
           }
         },
         "fr": {

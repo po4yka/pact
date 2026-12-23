@@ -22,6 +22,7 @@ android {
                 "ar",
                 "de",
                 "en",
+                "fi",
                 "fr",
                 "hi",
                 "in",
