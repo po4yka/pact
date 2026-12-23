@@ -6,10 +6,8 @@
     <string name="transfer_open">Öppna en .pact-fil</string>
     <string name="transfer_share">Dela en .pact-fil</string>
     <string name="transfer_save">Spara en .pact-fil</string>
-    <string name="transfer_waiting">En annan app skickade data till Pact. Välj kontakten för en förfrågan eller ett svar innan du öppnar dem.</string>
+    <string name="transfer_waiting">En annan app skickade data till Pact. Pact söker efter kontakten när du öppnar dessa data.</string>
     <string name="transfer_shared">Öppna delade data</string>
-    <string name="transfer_check">Kontrollera dessa data mot den valda enheten %1$s? Det signerar inget svar.</string>
-    <string name="transfer_select">Välj kontakten först och öppna sedan filen igen.</string>
     <string name="transfer_error">Det gick inte att överföra eller verifiera uppgifterna. Kontrollera filen och försök igen.</string>
     <string name="transfer_saved">Filen sparades.</string>
     <string name="transfer_block">Kontrollera den signerade återkallelsen och visa den matchande sparade enheten?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Skapa beviset</string>
     <string name="confirm_share_revocation">Dela återkallelsen</string>
     <string name="confirm_check_revocation">Kontrollera återkallelsen</string>
-    <string name="confirm_check_packet">Kontrollera uppgifterna</string>
     <string name="confirm_sign_link">Signera länken</string>
     <string name="confirm_check_file">Kontrollera filen</string>
     <string name="confirm_accept_file">Godta filen</string>

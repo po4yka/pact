@@ -125,6 +125,7 @@
     <string name="send_short_line">მეორე აპი ხედავს, ვინ იღებს თქვენს Pact-მონაცემებს.</string>
     <string name="send_candidate_line">საცდელი ფორმატი. გამოიყენეთ მხოლოდ სატესტო მონაცემები.</string>
     <string name="send_action">ტექსტის გაზიარება</string>
+    <string name="send_message_note">ეს Pact-ის შეტყობინებაა. მის გასახსნელად დააკოპირეთ მთელი ტექსტი და ჩასვით Pact-ის აპში.</string>
     <string name="send_explain_title">გაგზავნამდე</string>
     <string name="send_explain_text">აპი, რომლითაც აგზავნით, ხედავს, რომ Pact-მონაცემებს აგზავნით და ვის უგზავნით. შეტყობინებას ვერ კითხულობს. აპის მფლობელ კომპანიას შეუძლია ეს ინფორმაცია შეინახოს და სხვებს გადასცეს.</string>
     <string name="send_explain_continue">გაგრძელება</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">წავიკითხო კოდი გაცვლის ბუფერიდან და შევამოწმო მისი ხელმოწერები? დაბლოკვამდე მოწყობილობის განხილვა შეგიძლიათ.</string>
     <string name="book_save">კოდის შესანახად გაზიარება</string>
     <string name="book_paste_rejected">Pact-მა ეს შეტყობინება ვერ გახსნა. შეამოწმეთ არჩეული მოწყობილობა და შეტყობინება.</string>
+    <string name="arrival_title">შევამოწმო ეს შეტყობინება?</string>
+    <string name="arrival_body">ეს შეტყობინება მიუთითებს თქვენს დაწყვილებაზე ამ კონტაქტთან. Pact-ს გამგზავნი ჯერ არ დაუმოწმებია. ეს შემოწმება პასუხს ხელს არ აწერს.</string>
+    <string name="arrival_check">შეტყობინების შემოწმება</string>
+    <string name="arrival_unknown_title">შესაბამისი კონტაქტი არ არის</string>
+    <string name="arrival_unknown">ეს შეტყობინება ამ ტელეფონის არცერთ კონტაქტს არ შეესაბამება. ის შეიძლება ძველი იყოს ან სხვა ტელეფონისთვის იყოს განკუთვნილი. სთხოვეთ გამგზავნს ახალი შეტყობინება Pact-იდან.</string>
     <string name="book_request_failed">Pact-მა მოთხოვნა ვერ შექმნა. შეამოწმეთ არჩეული მოწყობილობა და მისი მიმდინარე მოთხოვნები.</string>
     <string name="book_failed">Pact-მა ცვლილება ვერ დაადასტურა. მიმდინარე მდგომარეობის შესამოწმებლად გახსენით შენახული კონტაქტები.</string>
     <string name="book_revoked">Pact-მა მოწყობილობა ამ ტელეფონზე დაბლოკა.</string>

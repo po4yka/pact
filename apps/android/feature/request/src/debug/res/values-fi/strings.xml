@@ -6,10 +6,8 @@
     <string name="transfer_open">Avaa .pact-tiedosto</string>
     <string name="transfer_share">Jaa .pact-tiedosto</string>
     <string name="transfer_save">Tallenna .pact-tiedosto</string>
-    <string name="transfer_waiting">Toinen sovellus lähetti tietoja Pactiin. Valitse pyynnön tai vastauksen yhteyshenkilö ennen kuin avaat sen.</string>
+    <string name="transfer_waiting">Toinen sovellus lähetti tietoja Pactiin. Pact etsii yhteyshenkilöä, kun avaat tiedot.</string>
     <string name="transfer_shared">Avaa jaetut tiedot</string>
-    <string name="transfer_check">Tarkistetaanko nämä tiedot valittua laitetta %1$s vasten? Tämä ei allekirjoita vastausta.</string>
-    <string name="transfer_select">Valitse ensin yhteyshenkilö ja avaa tiedosto sitten uudelleen.</string>
     <string name="transfer_error">Tietoja ei voitu siirtää tai varmentaa. Tarkista tiedosto ja yritä uudelleen.</string>
     <string name="transfer_saved">Tiedosto tallennettu.</string>
     <string name="transfer_block">Tarkistetaanko allekirjoitettu mitätöinti ja näytetään vastaava tallennettu laite?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Luo todiste</string>
     <string name="confirm_share_revocation">Jaa mitätöinti</string>
     <string name="confirm_check_revocation">Tarkista mitätöinti</string>
-    <string name="confirm_check_packet">Tarkista tiedot</string>
     <string name="confirm_sign_link">Allekirjoita linkitys</string>
     <string name="confirm_check_file">Tarkista tiedosto</string>
     <string name="confirm_accept_file">Hyväksy tiedosto</string>

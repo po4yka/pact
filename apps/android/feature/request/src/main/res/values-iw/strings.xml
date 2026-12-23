@@ -126,6 +126,7 @@
     <string name="send_short_line">היישום האחר רואה מי מקבל את נתוני Pact שלך.</string>
     <string name="send_candidate_line">מבנה ניסיוני. יש להשתמש בנתוני בדיקה בלבד.</string>
     <string name="send_action">שיתוף טקסט</string>
+    <string name="send_message_note">זו הודעת Pact. כדי לפתוח אותה, יש להעתיק את כל הטקסט ולהדביק אותו ביישום Pact.</string>
     <string name="send_explain_title">לפני השליחה</string>
     <string name="send_explain_text">היישום שדרכו שולחים יכול לראות שנשלחים נתוני Pact, ואל מי. הוא לא יכול לקרוא את ההודעה. החברה שמפעילה את היישום יכולה לשמור את המידע הזה ולמסור אותו לאחרים.</string>
     <string name="send_explain_continue">המשך</string>
@@ -194,6 +195,11 @@
     <string name="book_import_body">לקרוא את הקוד מלוח ההעתקה ולבדוק את החתימות שלו? אפשר לעיין במכשיר לפני החסימה.</string>
     <string name="book_save">שיתוף הקוד לשמירה</string>
     <string name="book_paste_rejected">\u200FPact לא הצליח לפתוח את ההודעה הזו. יש לבדוק את המכשיר שנבחר ואת ההודעה.</string>
+    <string name="arrival_title">לבדוק את ההודעה הזו?</string>
+    <string name="arrival_body">ההודעה הזו מזהה את הצימוד שלך עם איש הקשר הזה. Pact עדיין לא אימת את השולח. הבדיקה הזו אינה חותמת על תשובה.</string>
+    <string name="arrival_check">בדיקת ההודעה</string>
+    <string name="arrival_unknown_title">אין איש קשר מתאים</string>
+    <string name="arrival_unknown">ההודעה הזו לא מתאימה לאף איש קשר בטלפון הזה. ייתכן שהיא ישנה, או שהיא מיועדת לטלפון אחר. יש לבקש מהשולח הודעה חדשה מ-Pact.</string>
     <string name="book_request_failed">\u200FPact לא הצליח ליצור את הבקשה. יש לבדוק את המכשיר שנבחר ואת הבקשות הנוכחיות שלו.</string>
     <string name="book_failed">\u200FPact לא הצליח לאשר את השינוי. יש לפתוח את אנשי הקשר השמורים כדי לבדוק את המצב הנוכחי.</string>
     <string name="book_revoked">\u200FPact חסם את המכשיר בטלפון הזה.</string>

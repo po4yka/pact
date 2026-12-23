@@ -6,10 +6,8 @@
     <string name="transfer_open">.pact ფაილის გახსნა</string>
     <string name="transfer_share">.pact ფაილის გაზიარება</string>
     <string name="transfer_save">.pact ფაილის შენახვა</string>
-    <string name="transfer_waiting">სხვა აპმა Pact-ს მონაცემები გაუგზავნა. გახსნამდე აირჩიეთ კონტაქტი მოთხოვნისთვის ან პასუხისთვის.</string>
+    <string name="transfer_waiting">სხვა აპმა Pact-ს მონაცემები გაუგზავნა. Pact კონტაქტს მონაცემების გახსნისას ეძებს.</string>
     <string name="transfer_shared">გაზიარებული მონაცემების გახსნა</string>
-    <string name="transfer_check">შევამოწმო ეს მონაცემები არჩეული მოწყობილობის მიხედვით: %1$s? ეს პასუხს ხელს არ აწერს.</string>
-    <string name="transfer_select">ჯერ აირჩიეთ კონტაქტი, შემდეგ ფაილი ხელახლა გახსენით.</string>
     <string name="transfer_error">მონაცემები ვერ გადაიცა ან ვერ შემოწმდა. შეამოწმეთ ფაილი და სცადეთ ხელახლა.</string>
     <string name="transfer_saved">ფაილი შენახულია.</string>
     <string name="transfer_block">შევამოწმო ნდობის ხელმოწერილი გაუქმება და ვაჩვენო შესაბამისი შენახული მოწყობილობა?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">დადასტურების შექმნა</string>
     <string name="confirm_share_revocation">ნდობის გაუქმების გაზიარება</string>
     <string name="confirm_check_revocation">ნდობის გაუქმების შემოწმება</string>
-    <string name="confirm_check_packet">მონაცემების შემოწმება</string>
     <string name="confirm_sign_link">მიბმის ხელმოწერა</string>
     <string name="confirm_check_file">ფაილის შემოწმება</string>
     <string name="confirm_accept_file">ფაილის მიღება</string>

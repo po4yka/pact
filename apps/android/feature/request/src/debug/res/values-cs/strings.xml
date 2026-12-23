@@ -6,10 +6,8 @@
     <string name="transfer_open">Otevřít soubor .pact</string>
     <string name="transfer_share">Sdílet soubor .pact</string>
     <string name="transfer_save">Uložit soubor .pact</string>
-    <string name="transfer_waiting">Jiná aplikace poslala data do aplikace Pact. Před jejich otevřením vyberte kontakt pro žádost nebo odpověď.</string>
+    <string name="transfer_waiting">Jiná aplikace poslala data do aplikace Pact. Pact vyhledá kontakt, až data otevřete.</string>
     <string name="transfer_shared">Otevřít sdílená data</string>
-    <string name="transfer_check">Zkontrolovat tato data vůči vybranému zařízení %1$s? Tím se nepodepisuje žádná odpověď.</string>
-    <string name="transfer_select">Nejdřív vyberte kontakt a potom soubor otevřete znovu.</string>
     <string name="transfer_error">Tato data se nepodařilo přenést nebo ověřit. Zkontrolujte soubor a zkuste to znovu.</string>
     <string name="transfer_saved">Soubor uložen.</string>
     <string name="transfer_block">Zkontrolovat podepsané odvolání a zobrazit odpovídající uložené zařízení?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Vytvořit důkaz</string>
     <string name="confirm_share_revocation">Sdílet odvolání</string>
     <string name="confirm_check_revocation">Zkontrolovat odvolání</string>
-    <string name="confirm_check_packet">Zkontrolovat data</string>
     <string name="confirm_sign_link">Podepsat propojení</string>
     <string name="confirm_check_file">Zkontrolovat soubor</string>
     <string name="confirm_accept_file">Přijmout soubor</string>

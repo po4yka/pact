@@ -6,10 +6,8 @@
     <string name="transfer_open">Άνοιγμα αρχείου .pact</string>
     <string name="transfer_share">Κοινοποίηση αρχείου .pact</string>
     <string name="transfer_save">Αποθήκευση αρχείου .pact</string>
-    <string name="transfer_waiting">Μια άλλη εφαρμογή έστειλε δεδομένα στο Pact. Επιλέξτε την επαφή για αίτημα ή απάντηση πριν τα ανοίξετε.</string>
+    <string name="transfer_waiting">Μια άλλη εφαρμογή έστειλε δεδομένα στο Pact. Το Pact αναζητά την επαφή όταν ανοίγετε τα δεδομένα.</string>
     <string name="transfer_shared">Άνοιγμα κοινόχρηστων δεδομένων</string>
-    <string name="transfer_check">Να ελεγχθούν αυτά τα δεδομένα με βάση την επιλεγμένη συσκευή %1$s; Αυτό δεν υπογράφει απάντηση.</string>
-    <string name="transfer_select">Επιλέξτε πρώτα την επαφή και μετά ανοίξτε ξανά το αρχείο.</string>
     <string name="transfer_error">Δεν ήταν δυνατή η μεταφορά ή η επαλήθευση αυτών των δεδομένων. Ελέγξτε το αρχείο και δοκιμάστε ξανά.</string>
     <string name="transfer_saved">Το αρχείο αποθηκεύτηκε.</string>
     <string name="transfer_block">Να ελεγχθεί η υπογεγραμμένη ανάκληση και να εμφανιστεί η αντίστοιχη αποθηκευμένη συσκευή;</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Δημιουργία απόδειξης</string>
     <string name="confirm_share_revocation">Κοινοποίηση ανάκλησης</string>
     <string name="confirm_check_revocation">Έλεγχος ανάκλησης</string>
-    <string name="confirm_check_packet">Έλεγχος δεδομένων</string>
     <string name="confirm_sign_link">Υπογραφή σύνδεσης</string>
     <string name="confirm_check_file">Έλεγχος αρχείου</string>
     <string name="confirm_accept_file">Αποδοχή αρχείου</string>

@@ -6,10 +6,8 @@
     <string name="transfer_open">.pact fájl megnyitása</string>
     <string name="transfer_share">.pact fájl megosztása</string>
     <string name="transfer_save">.pact fájl mentése</string>
-    <string name="transfer_waiting">Egy másik alkalmazás adatot küldött a Pactnak. A megnyitás előtt válassza ki a kéréshez vagy válaszhoz tartozó névjegyet.</string>
+    <string name="transfer_waiting">Egy másik alkalmazás adatot küldött a Pactnak. A Pact akkor keresi a névjegyet, amikor Ön megnyitja az adatokat.</string>
     <string name="transfer_shared">Megosztott adatok megnyitása</string>
-    <string name="transfer_check">Ellenőrzi, hogy ezek az adatok a kiválasztott eszközhöz tartoznak-e: %1$s? Ezzel nem ír alá választ.</string>
-    <string name="transfer_select">Előbb válassza ki a névjegyet, majd nyissa meg újra a fájlt.</string>
     <string name="transfer_error">Az adatokat nem sikerült átvinni vagy ellenőrizni. Ellenőrizze a fájlt, és próbálja újra.</string>
     <string name="transfer_saved">A fájl mentve.</string>
     <string name="transfer_block">Ellenőrzi az aláírt visszavonást, és megjeleníti a hozzá tartozó mentett eszközt?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Bizonyíték létrehozása</string>
     <string name="confirm_share_revocation">Visszavonás megosztása</string>
     <string name="confirm_check_revocation">Visszavonás ellenőrzése</string>
-    <string name="confirm_check_packet">Adatok ellenőrzése</string>
     <string name="confirm_sign_link">Összekapcsolás aláírása</string>
     <string name="confirm_check_file">Fájl ellenőrzése</string>
     <string name="confirm_accept_file">Fájl elfogadása</string>

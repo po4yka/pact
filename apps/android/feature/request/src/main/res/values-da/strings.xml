@@ -125,6 +125,7 @@
     <string name="send_short_line">Den anden app kan se, hvem der modtager dine Pact-data.</string>
     <string name="send_candidate_line">Prøveformat. Brug kun testdata.</string>
     <string name="send_action">Del tekst</string>
+    <string name="send_message_note">Dette er en Pact-besked. Åbn den ved at kopiere hele teksten og indsætte den i Pact-appen.</string>
     <string name="send_explain_title">Før du sender</string>
     <string name="send_explain_text">Appen, du sender med, kan se, at du sender Pact-data, og til hvem. Den kan ikke læse beskeden. Virksomheden bag appen kan gemme disse oplysninger og give dem til andre.</string>
     <string name="send_explain_continue">Fortsæt</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">Vil du læse koden fra udklipsholderen og tjekke dens signaturer? Du kan gennemgå enheden, før du blokerer den.</string>
     <string name="book_save">Del koden til opbevaring</string>
     <string name="book_paste_rejected">Pact kunne ikke åbne denne besked. Tjek den valgte enhed og beskeden.</string>
+    <string name="arrival_title">Vil du tjekke denne besked?</string>
+    <string name="arrival_body">Beskeden henviser til din parring med denne kontakt. Pact har endnu ikke verificeret afsenderen. Dette tjek signerer ikke et svar.</string>
+    <string name="arrival_check">Tjek beskeden</string>
+    <string name="arrival_unknown_title">Ingen matchende kontakt</string>
+    <string name="arrival_unknown">Beskeden matcher ikke nogen kontakt på denne telefon. Den kan være gammel, eller den kan være til en anden telefon. Bed afsenderen om en ny besked fra Pact.</string>
     <string name="book_request_failed">Pact kunne ikke oprette anmodningen. Tjek den valgte enhed og dens aktuelle anmodninger.</string>
     <string name="book_failed">Pact kunne ikke bekræfte ændringen. Åbn gemte kontakter for at tjekke den aktuelle tilstand.</string>
     <string name="book_revoked">Pact har blokeret enheden på denne telefon.</string>
