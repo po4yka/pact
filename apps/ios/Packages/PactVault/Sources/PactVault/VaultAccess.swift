@@ -19,6 +19,7 @@ struct VaultAccess: View {
     var mode: String?
     var onDiscAppearance: () -> Void = {}
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var confirmingReset = false
 
     var body: some View {
         ScrollView {
@@ -69,10 +70,13 @@ struct VaultAccess: View {
                 if entry == .create || entry == .unlock {
                     accessDisc
                 } else {
-                    Image(systemName: "arrow.clockwise.circle")
-                        .font(.system(size: 50, weight: .regular))
-                        .frame(height: 90)
-                        .accessibilityHidden(true)
+                    Image(
+                        systemName: entry == .orphaned
+                            ? "exclamationmark.triangle" : "arrow.clockwise.circle"
+                    )
+                    .font(.system(size: 50, weight: .regular))
+                    .frame(height: 90)
+                    .accessibilityHidden(true)
                 }
                 Text(entry.heading)
                     .font(.title2.bold())
@@ -85,6 +89,12 @@ struct VaultAccess: View {
                     )
                 } else if entry == .resume {
                     Text(vaultText("Continue setup on this device."))
+                } else if entry == .orphaned {
+                    Text(
+                        vaultText(
+                            "Pact cannot find the earlier vault data on this device. It cannot be recovered. You can delete the old keys and create a new vault."
+                        )
+                    )
                 }
             }
             .multilineTextAlignment(.center)
@@ -122,6 +132,8 @@ struct VaultAccess: View {
         } else if opening, let entry {
             ProgressView { Text(entry.progress) }
                 .frame(minHeight: 60)
+        } else if next == .orphaned {
+            reset
         } else {
             Button {
                 if let next {
@@ -135,6 +147,41 @@ struct VaultAccess: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.borderedProminent)
+        }
+    }
+
+    @ViewBuilder private var reset: some View {
+        Button(role: .destructive) {
+            confirmingReset = true
+        } label: {
+            Text(actionTitle)
+                .font(.title3.bold())
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityIdentifier("vault.reset")
+        .onDisappear { confirmingReset = false }
+        .alert(Text(vaultText("Delete the old vault keys?")), isPresented: $confirmingReset) {
+            Button(role: .cancel) {
+            } label: {
+                Text(vaultText("Cancel"))
+            }
+            Button(role: .destructive) {
+                perform(.orphaned)
+            } label: {
+                Text(vaultText("Delete old keys"))
+            }
+        } message: {
+            Text(
+                vaultText(
+                    "You cannot undo this. If the earlier data returns, Pact cannot open it."
+                )
+            )
+        }
+        Button {
+            retry()
+        } label: {
+            Text(vaultText("Check again")).frame(minHeight: 44)
         }
     }
 
@@ -192,6 +239,7 @@ extension VaultEntry {
         case .create: vaultText("Your local vault")
         case .resume: vaultText("Setup is incomplete")
         case .unlock: vaultText("Vault locked")
+        case .orphaned: vaultText("Vault unavailable")
         }
     }
 
@@ -200,6 +248,7 @@ extension VaultEntry {
         case .create: vaultText("Create vault")
         case .resume: vaultText("Continue setup")
         case .unlock: vaultText("Unlock vault")
+        case .orphaned: vaultText("Delete old keys")
         }
     }
 
@@ -208,6 +257,7 @@ extension VaultEntry {
         case .create: vaultText("Creating vault")
         case .resume: vaultText("Continuing setup")
         case .unlock: vaultText("Unlocking vault")
+        case .orphaned: vaultText("Checking vault")
         }
     }
 }

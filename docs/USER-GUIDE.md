@@ -215,4 +215,5 @@ Complete the offer, challenge and proof separately with each waiting contact. If
 | **Result unknown** | Do not sign again. Unlock the saved requests and check the history. If the outcome is still unknown, stop. |
 | A file is rejected | Check the recipient, file type and step. Open `.pactdevice` files in the matching device or circle screen. Ask for the original file again. |
 | The request expired | Start a fresh request. Check all details again. |
+| On iPhone, Pact cannot find the earlier vault data | iOS can keep the keys after you delete Pact. The earlier vault cannot be recovered. Select **Delete old keys**, confirm it, and create a new vault. |
 | The phone cannot sign | Check the device lock and authorization settings. If the required hardware is unavailable, stop the trial on this phone. |

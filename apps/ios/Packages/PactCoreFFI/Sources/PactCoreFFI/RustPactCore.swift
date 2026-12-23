@@ -334,8 +334,17 @@ public final class RustPactVault: PactVault {
                 case .create: VaultEntry.create
                 case .resume: VaultEntry.resume
                 case .unlock: VaultEntry.unlock
+                case .orphaned: VaultEntry.orphaned
                 }
             }
+        }
+    }
+
+    /// Deletes the keys that have no vault. No prompt shows.
+    public func reset() async throws(PactCoreError) {
+        try await BlockingCall<Void>().run(on: CoreQueues.information) {
+            () throws(PactCoreError) in
+            try callCore { try self.controller.resetVault() }
         }
     }
 

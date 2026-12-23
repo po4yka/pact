@@ -33616,6 +33616,770 @@
           }
         }
       }
+    },
+    "Pact cannot find the earlier vault data on this device. It cannot be recovered. You can delete the old keys and create a new vault." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لـ Pact العثور على بيانات الخزنة السابقة على هذا الجهاز. ولا يمكن استردادها. يمكنك حذف المفاتيح القديمة وإنشاء خزنة جديدة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact na tomto zařízení nemůže najít data dřívějšího trezoru. Nelze je obnovit. Můžete smazat staré klíče a vytvořit nový trezor."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke finde dataene fra den tidligere boks på denne enhed. De kan ikke gendannes. Du kan slette de gamle nøgler og oprette en ny boks."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kann die Daten des früheren Tresors auf diesem Gerät nicht finden. Sie können nicht wiederhergestellt werden. Sie können die alten Schlüssel löschen und einen neuen Tresor erstellen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν βρίσκει τα δεδομένα της προηγούμενης θυρίδας σε αυτή τη συσκευή. Δεν μπορούν να ανακτηθούν. Μπορείτε να διαγράψετε τα παλιά κλειδιά και να δημιουργήσετε νέα θυρίδα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cannot find the earlier vault data on this device. It cannot be recovered. You can delete the old keys and create a new vault."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no encuentra los datos de la bóveda anterior en este dispositivo. No se pueden recuperar. Puedes eliminar las claves antiguas y crear una bóveda nueva."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei löydä aiemman holvin tietoja tästä laitteesta. Niitä ei voi palauttaa. Voit poistaa vanhat avaimet ja luoda uuden holvin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne trouve pas les données de l’ancien coffre sur cet appareil. Elles ne peuvent pas être récupérées. Vous pouvez supprimer les anciennes clés et créer un nouveau coffre."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא מוצא את נתוני הכספת הקודמת במכשיר הזה. אי אפשר לשחזר אותם. אפשר למחוק את המפתחות הישנים וליצור כספת חדשה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact को इस डिवाइस पर पिछले वॉल्ट का डेटा नहीं मिल रहा है। उसे वापस नहीं लाया जा सकता। आप पुरानी कुंजियाँ मिटाकर नया वॉल्ट बना सकते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact nem találja a korábbi széf adatait ezen az eszközön. Ezek nem állíthatók helyre. Törölheti a régi kulcsokat, és új széfet hozhat létre."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menemukan data brankas sebelumnya di perangkat ini. Data itu tidak dapat dipulihkan. Anda dapat menghapus kunci lama dan membuat brankas baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non trova i dati della cassaforte precedente su questo dispositivo. Non si possono recuperare. Puoi eliminare le vecchie chiavi e creare una nuova cassaforte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactはこの端末で以前の保管庫のデータを見つけられません。そのデータは復元できません。古い鍵を削除して、新しい保管庫を作成できます。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ამ მოწყობილობაზე წინა საცავის მონაცემებს ვერ პოულობს. მათი აღდგენა შეუძლებელია. შეგიძლიათ წაშალოთ ძველი გასაღებები და შექმნათ ახალი საცავი."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 이 기기에서 이전 보관함의 데이터를 찾을 수 없어요. 이 데이터는 복구할 수 없어요. 이전 키를 삭제하고 새 보관함을 만들 수 있어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat mencari data peti besi terdahulu pada peranti ini. Data itu tidak dapat dipulihkan. Anda boleh memadamkan kunci lama dan mencipta peti besi baharu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact finner ikke dataene fra det tidligere hvelvet på denne enheten. De kan ikke gjenopprettes. Du kan slette de gamle nøklene og opprette et nytt hvelv."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan de gegevens van de eerdere kluis niet vinden op dit apparaat. Ze kunnen niet worden hersteld. Je kunt de oude sleutels verwijderen en een nieuwe kluis maken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie może znaleźć danych wcześniejszego sejfu na tym urządzeniu. Nie można ich odzyskać. Możesz usunąć stare klucze i utworzyć nowy sejf."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não encontra os dados do cofre anterior neste dispositivo. Eles não podem ser recuperados. Você pode apagar as chaves antigas e criar um novo cofre."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu găsește datele seifului anterior pe acest dispozitiv. Ele nu pot fi recuperate. Poți șterge cheile vechi și poți crea un seif nou."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не находит данные прежнего хранилища на этом устройстве. Восстановить их нельзя. Можно удалить старые ключи и создать новое хранилище."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact hittar inte det tidigare valvets data på den här enheten. De kan inte återställas. Du kan radera de gamla nycklarna och skapa ett nytt valv."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ไม่พบข้อมูลของห้องนิรภัยเดิมในอุปกรณ์นี้ ข้อมูลนั้นกู้คืนไม่ได้ คุณสามารถลบคีย์เก่าและสร้างห้องนิรภัยใหม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bu cihazda önceki kasanın verilerini bulamıyor. Bu veriler kurtarılamaz. Eski anahtarları silip yeni bir kasa oluşturabilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не знаходить дані попереднього сховища на цьому пристрої. Відновити їх неможливо. Можна видалити старі ключі та створити нове сховище."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không tìm thấy dữ liệu của két trước đây trên thiết bị này. Không thể khôi phục dữ liệu đó. Bạn có thể xóa các khóa cũ và tạo két mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 在这台设备上找不到之前保险库的数据。这些数据无法恢复。你可以删除旧密钥并创建新的保险库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 在此裝置上找不到先前保險庫的資料。這些資料無法復原。你可以刪除舊金鑰並建立新的保險庫。"
+          }
+        }
+      }
+    },
+    "Delete old keys" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف المفاتيح القديمة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smazat staré klíče"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slet gamle nøgler"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte Schlüssel löschen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή παλιών κλειδιών"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete old keys"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar claves antiguas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista vanhat avaimet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer les anciennes clés"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחיקת המפתחות הישנים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पुरानी कुंजियाँ मिटाएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Régi kulcsok törlése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus kunci lama"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina le vecchie chiavi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古い鍵を削除"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ძველი გასაღებების წაშლა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 키 삭제"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Padam kunci lama"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slett gamle nøkler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oude sleutels verwijderen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń stare klucze"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar chaves antigas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Șterge cheile vechi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить старые ключи"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera gamla nycklar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลบคีย์เก่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski anahtarları sil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити старі ключі"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa khóa cũ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除旧密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除舊金鑰"
+          }
+        }
+      }
+    },
+    "Delete the old vault keys?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد حذف مفاتيح الخزنة القديمة؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smazat staré klíče trezoru?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du slette boksens gamle nøgler?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte Tresorschlüssel löschen?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή των παλιών κλειδιών της θυρίδας;"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the old vault keys?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar las claves antiguas de la bóveda?"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistetaanko holvin vanhat avaimet?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer les anciennes clés du coffre ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למחוק את המפתחות הישנים של הכספת?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉल्ट की पुरानी कुंजियाँ मिटाएँ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Törli a széf régi kulcsait?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus kunci lama brankas?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare le vecchie chiavi della cassaforte?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保管庫の古い鍵を削除しますか？"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "წაიშალოს საცავის ძველი გასაღებები?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함의 이전 키를 삭제할까요?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Padam kunci lama peti besi?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du slette de gamle nøklene til hvelvet?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De oude sleutels van de kluis verwijderen?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usunąć stare klucze sejfu?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar as chaves antigas do cofre?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ștergi cheile vechi ale seifului?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить старые ключи хранилища?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vill du radera valvets gamla nycklar?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลบคีย์เก่าของห้องนิรภัยไหม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasanın eski anahtarları silinsin mi?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити старі ключі сховища?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa các khóa cũ của két?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要删除保险库的旧密钥吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要刪除保險庫的舊金鑰嗎？"
+          }
+        }
+      }
+    },
+    "You cannot undo this. If the earlier data returns, Pact cannot open it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكنك التراجع عن هذا. إذا عادت البيانات السابقة، فلن يتمكن Pact من فتحها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuto akci nelze vrátit. Pokud se dřívější data znovu objeví, Pact je neotevře."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan ikke fortryde dette. Hvis de tidligere data vender tilbage, kan Pact ikke åbne dem."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie können dies nicht rückgängig machen. Wenn die früheren Daten wieder auftauchen, kann Pact sie nicht öffnen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν μπορείτε να το αναιρέσετε. Αν επανέλθουν τα προηγούμενα δεδομένα, το Pact δεν θα μπορεί να τα ανοίξει."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot undo this. If the earlier data returns, Pact cannot open it."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No puedes deshacer esta acción. Si los datos anteriores vuelven, Pact no podrá abrirlos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tätä ei voi kumota. Jos aiemmat tiedot palaavat, Pact ei voi avata niitä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette action est irréversible. Si les anciennes données réapparaissent, Pact ne pourra pas les ouvrir."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אי אפשר לבטל את הפעולה הזו. אם הנתונים הקודמים יחזרו, Pact לא יוכל לפתוח אותם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इसे पहले जैसा नहीं किया जा सकता। अगर पिछला डेटा वापस आ जाए, तो Pact उसे नहीं खोल पाएगा।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a művelet nem vonható vissza. Ha a korábbi adatok visszakerülnek, a Pact nem tudja megnyitni őket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tindakan ini tidak dapat diurungkan. Jika data sebelumnya kembali, Pact tidak dapat membukanya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non puoi annullare questa azione. Se i dati precedenti ricompaiono, Pact non potrà aprirli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この操作は取り消せません。以前のデータが戻っても、Pactでは開けません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ მოქმედების გაუქმება შეუძლებელია. თუ წინა მონაცემები დაბრუნდება, Pact მათ ვერ გახსნის."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 작업은 취소할 수 없어요. 이전 데이터가 다시 생겨도 Pact에서 열 수 없어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tindakan ini tidak boleh dibuat asal. Jika data terdahulu kembali, Pact tidak dapat membukanya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan ikke angre dette. Hvis de tidligere dataene kommer tilbake, kan ikke Pact åpne dem."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je kunt dit niet ongedaan maken. Als de eerdere gegevens terugkomen, kan Pact ze niet openen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tej czynności nie można cofnąć. Jeśli wcześniejsze dane wrócą, Pact ich nie otworzy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível desfazer esta ação. Se os dados anteriores voltarem, o Pact não poderá abri-los."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu poți anula această acțiune. Dacă datele anterioare reapar, Pact nu le va putea deschide."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это действие нельзя отменить. Если прежние данные появятся снова, Pact не сможет их открыть."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan inte ångra detta. Om tidigare data kommer tillbaka kan Pact inte öppna dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณเลิกทำการดำเนินการนี้ไม่ได้ หากข้อมูลเดิมกลับมา Pact จะเปิดข้อมูลนั้นไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu işlemi geri alamazsınız. Önceki veriler geri gelirse Pact bunları açamaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цю дію не можна скасувати. Якщо попередні дані з’являться знову, Pact не зможе їх відкрити."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn không thể hoàn tác thao tác này. Nếu dữ liệu trước đây xuất hiện lại, Pact không thể mở dữ liệu đó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此操作无法撤销。如果之前的数据再次出现，Pact 将无法打开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此操作無法還原。如果先前的資料再次出現，Pact 將無法開啟。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

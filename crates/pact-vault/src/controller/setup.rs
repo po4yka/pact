@@ -15,7 +15,18 @@ pub enum VaultEntry {
     Resume,
     /// The published database must be authenticated.
     Unlock,
+    /// Protected slots exist, but no database or setup file does. Only [`super::Vault::reset`] leaves this state.
+    Orphaned,
 }
+
+const SLOTS: [SecretItem; 6] = [
+    SecretItem::VaultDekA,
+    SecretItem::VaultDekB,
+    SecretItem::RecipientSeedA,
+    SecretItem::RecipientSeedB,
+    SecretItem::VaultAnchorA,
+    SecretItem::VaultAnchorB,
+];
 
 impl super::Vault {
     /// Checks only the local file and slot metadata, without a prompt.
@@ -24,15 +35,41 @@ impl super::Vault {
     ///
     /// Rejects a retired handle, an unavailable lease or ambiguous state.
     pub fn entry(&self) -> Result<VaultEntry> {
-        let check = || {
-            if self.closed.load(std::sync::atomic::Ordering::Acquire) {
-                Err(ErrorCategory::Locked)
-            } else {
-                Ok(())
-            }
-        };
-        check()?;
+        self.require_open()?;
+        self.inspect(&VaultLease::acquire(&self.directory)?)
+    }
+
+    /// Deletes the protected slots that have no database. The caller must first get the
+    /// confirmation of the user, because a database that comes back can then not open.
+    ///
+    /// # Errors
+    ///
+    /// Refuses each state other than [`VaultEntry::Orphaned`] without a deletion. After an
+    /// interruption, the slots that remain keep that state, so a new call can complete it.
+    pub fn reset(&self) -> Result<()> {
+        self.require_open()?;
         let lease = VaultLease::acquire(&self.directory)?;
+        if self.inspect(&lease)? != VaultEntry::Orphaned {
+            return Err(ErrorCategory::StaleState);
+        }
+        for item in SLOTS {
+            self.require_open()?;
+            self.storage.delete(item)?;
+        }
+        match self.inspect(&lease)? {
+            VaultEntry::Create => Ok(()),
+            _ => Err(STORAGE),
+        }
+    }
+
+    fn require_open(&self) -> Result<()> {
+        if self.closed.load(std::sync::atomic::Ordering::Acquire) {
+            return Err(ErrorCategory::Locked);
+        }
+        Ok(())
+    }
+
+    fn inspect(&self, lease: &VaultLease) -> Result<VaultEntry> {
         (self.protect_files)()?;
         let entry = if lease.exists(false)? {
             VaultEntry::Unlock
@@ -42,22 +79,18 @@ impl super::Vault {
                 VaultEntry::Resume
             } else {
                 lease.require_empty_setup()?;
-                for item in [
-                    SecretItem::VaultDekA,
-                    SecretItem::VaultDekB,
-                    SecretItem::RecipientSeedA,
-                    SecretItem::RecipientSeedB,
-                    SecretItem::VaultAnchorA,
-                    SecretItem::VaultAnchorB,
-                ] {
-                    if self.storage.contains(item)? {
-                        return Err(STORAGE);
-                    }
+                let mut orphaned = false;
+                for item in SLOTS {
+                    orphaned |= self.storage.contains(item)?;
                 }
-                VaultEntry::Create
+                if orphaned {
+                    VaultEntry::Orphaned
+                } else {
+                    VaultEntry::Create
+                }
             }
         };
-        check()?;
+        self.require_open()?;
         Ok(entry)
     }
 }

@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.PactException
 import dev.po4yka.pact.core.ffi.generated.VaultBootTime as GeneratedVaultBootTime
 import dev.po4yka.pact.core.ffi.generated.VaultClockProvider
 import dev.po4yka.pact.core.ffi.generated.VaultController
@@ -198,6 +199,7 @@ private class RustVaultSession(private val handle: VaultHandle) : VaultSession {
             GeneratedVaultEntry.CREATE -> VaultEntry.CREATE
             GeneratedVaultEntry.RESUME -> VaultEntry.RESUME
             GeneratedVaultEntry.UNLOCK -> VaultEntry.UNLOCK
+            GeneratedVaultEntry.ORPHANED -> throw PactException.StorageFailure()
         }
     }
 
