@@ -70,7 +70,7 @@ nonisolated struct QuorumTrial: Equatable, Sendable {
 nonisolated enum Round: Sendable {
     case card, introduction
 
-    // Whole sentences: a translation cannot correct a sentence that receives a word.
+    /// Whole sentences: a translation cannot correct a sentence that receives a word.
     var copyToPeers: LocalizedStringKey {
         switch self {
         case .card:
@@ -118,4 +118,21 @@ nonisolated enum QuorumAction: Sendable {
     case match(Round)
     case vote, collect, apply
     case send(Role)
+}
+
+extension QuorumReview {
+    nonisolated var terms: String {
+        switch scope {
+        case .identity:
+            String(
+                localized:
+                    "Version 1 to 2 for the test identity. Remove test approval permission from Voter (\(voter)). Both management permissions remain. Collector and Voter must both sign. No payment is authorized."
+            )
+        case .relationship:
+            String(
+                localized:
+                    "Version 1 to 2 for only the relationship with Relay. Remove test approval permission from Voter (\(voter)). Both management permissions remain. Collector and Voter must both sign. No payment is authorized."
+            )
+        }
+    }
 }

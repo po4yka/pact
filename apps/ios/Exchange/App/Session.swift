@@ -279,7 +279,7 @@ nonisolated final class Session: Sendable {
             return .receive(.introduction, 0)
         case .match(.introduction):
             try files.removeOutput()
-            return .review(Self.terms(try core.quorumConfirm()))
+            return .review(try core.quorumConfirm().terms)
         case .vote:
             try files.removeOutput()
             if let packet = try core.quorumVote() {
@@ -354,21 +354,6 @@ nonisolated final class Session: Sendable {
 }
 
 private extension Session {
-    nonisolated static func terms(_ review: QuorumReview) -> String {
-        switch review.scope {
-        case .identity:
-            String(
-                localized:
-                    "Version 1 to 2 for the test identity. Remove test approval permission from Voter (\(review.voter)). Both management permissions remain. Collector and Voter must both sign. No payment is authorized."
-            )
-        case .relationship:
-            String(
-                localized:
-                    "Version 1 to 2 for only the relationship with Relay. Remove test approval permission from Voter (\(review.voter)). Both management permissions remain. Collector and Voter must both sign. No payment is authorized."
-            )
-        }
-    }
-
     nonisolated func admissionStep(_ view: AdmissionView, core: Exchange) throws -> Step {
         if view.hasPacket {
             signer.report(String(localized: "Preparing the saved packet…"))

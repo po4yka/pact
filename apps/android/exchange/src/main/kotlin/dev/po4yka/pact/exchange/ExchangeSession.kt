@@ -105,10 +105,7 @@ internal class ExchangeSession(
         native.prompts.requireActive()
         if (action.opensSession(previous)) {
             if (admission) files.clear() else clear()
-            exchange =
-                native.vault().use {
-                    Exchange(native, files.directory.toString(), it)
-                }
+            exchange = native.vault().use { Exchange(native, files.directory.toString(), it) }
         }
         val core = checkNotNull(exchange)
         native.prompts.requireActive()
@@ -119,10 +116,13 @@ internal class ExchangeSession(
                 }
             }
             is Action -> contactCheck(core, action, previous)
-            is QuorumTrial -> QuorumSession(core, files, ::publish).start(action)
-            is QuorumAction -> QuorumSession(core, files, ::publish).advance(action, previous)
+            is QuorumTrial -> quorum(core).start(action)
+            is QuorumAction -> quorum(core).advance(action, previous)
         }
     }
+
+    private fun quorum(core: Exchange) =
+        QuorumSession(core, files, { id, voter -> native.text(id, voter) }, ::publish)
 
     private fun contactCheck(core: Exchange, action: Action, previous: ScreenState): ScreenState {
         fun send(packet: ByteArray, next: Stage): ScreenState {

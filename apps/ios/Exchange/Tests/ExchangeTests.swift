@@ -82,7 +82,7 @@ nonisolated struct ExchangeTests {
         let request = try first.request()
         try first.handoff(packet: request)
         let review = try second.review(capsule: request)
-        #expect(review.contains("From paired device"))
+        #expect(review.filter { $0 != " " }.count == 64)
         let deadline = try first.deadlineSeconds()
         #expect(try second.deadlineSeconds() == deadline)
         let packet = try second.reply(approve: approve)
