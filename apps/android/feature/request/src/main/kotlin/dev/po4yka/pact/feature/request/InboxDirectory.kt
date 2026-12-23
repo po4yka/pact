@@ -21,10 +21,68 @@ internal class InboxDirectory(
     private val mutableState: MutableStateFlow<InboxState>,
     private val mutableRoute: MutableStateFlow<RequestRoute>,
     private val book: StateFlow<ContactBook?>,
-    private val launchExclusive: (suspend () -> Unit) -> Unit,
+    private val launchExclusive: (suspend () -> Unit) -> Boolean,
 ) {
     var pendingBadge: ((Int, Boolean) -> Unit)? = null
         private set
+
+    /** The capsule that waits for the user after its route selected a contact. */
+    val arrival = MutableStateFlow<Arrival?>(null)
+
+    /**
+     * Selects the contact whose route [capsule] names (ADR-051). The route is only a hint: the user
+     * starts the check, and the core verifies the sender. [taken] runs when the capsule is kept.
+     * Returns false without a change while another operation runs or the directory is locked.
+     */
+    fun open(capsule: ByteArray, taken: () -> Unit): Boolean {
+        val engine = persistent
+        if (engine == null || book.value == null) return false
+        return launchExclusive {
+            mutableState.update { it.copy(message = null) }
+            val sender = engine.sender(capsule)
+            currentCoroutineContext().ensureActive()
+            arrive(engine, capsule, sender)
+            taken()
+        }
+    }
+
+    /** True when [capsule] names another contact than the selected one. The user sees that one. */
+    suspend fun redirect(engine: PersistentRequests, capsule: ByteArray): Boolean {
+        val sender = engine.sender(capsule)
+        currentCoroutineContext().ensureActive()
+        if (sender == null || sender.deviceId == book.value?.selected?.deviceId) return false
+        arrive(engine, capsule, sender)
+        return true
+    }
+
+    private suspend fun arrive(
+        engine: PersistentRequests,
+        capsule: ByteArray,
+        sender: SavedContact?,
+    ) {
+        if (sender?.access == ContactAccess.Paused) {
+            mutableState.update { it.copy(message = InboxMessage.ContactPaused) }
+            return
+        }
+        if (sender != null && sender.deviceId != book.value?.selected?.deviceId) {
+            contents.reload(engine, sender)
+            currentCoroutineContext().ensureActive()
+        }
+        if (sender == null || sender.deviceId == book.value?.selected?.deviceId) {
+            arrival.value = Arrival(capsule.copyOf(), sender)
+        } else {
+            mutableState.update { it.copy(message = InboxMessage.RotationPending) }
+        }
+    }
+
+    /** Returns the capsule only for a check of the contact that the dialog showed. */
+    fun close(shown: Arrival, check: Boolean): ByteArray? {
+        val sender = shown.contact?.deviceId
+        val current = arrival.compareAndSet(shown, null) && sender != null
+        return shown.capsule.takeIf {
+            check && current && sender == book.value?.selected?.deviceId
+        }
+    }
 
     fun badgeForSession(post: ((Int, Boolean) -> Unit)?) {
         if (post == null) pendingBadge?.invoke(0, false)

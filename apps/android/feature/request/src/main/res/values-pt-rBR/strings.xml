@@ -126,6 +126,7 @@
     <string name="send_short_line">O outro app vê quem recebe seus dados do Pact.</string>
     <string name="send_candidate_line">Formato de teste. Use somente dados de teste.</string>
     <string name="send_action">Compartilhar texto</string>
+    <string name="send_message_note">Esta é uma mensagem do Pact. Para abrir, copie todo o texto e cole no app Pact.</string>
     <string name="send_explain_title">Antes de enviar</string>
     <string name="send_explain_text">O app usado para o envio pode ver que você envia dados do Pact, e para quem. Ele não consegue ler a mensagem. A empresa que opera o app pode guardar essas informações e repassá-las a terceiros.</string>
     <string name="send_explain_continue">Continuar</string>
@@ -194,6 +195,11 @@
     <string name="book_import_body">Ler o código da área de transferência e conferir as assinaturas dele? Você pode revisar o dispositivo antes de bloqueá-lo.</string>
     <string name="book_save">Compartilhar o código para guardá-lo</string>
     <string name="book_paste_rejected">O Pact não conseguiu abrir esta mensagem. Confira o dispositivo selecionado e a mensagem.</string>
+    <string name="arrival_title">Conferir esta mensagem?</string>
+    <string name="arrival_body">Esta mensagem indica seu emparelhamento com este contato. O Pact ainda não verificou o remetente. Esta conferência não assina uma resposta.</string>
+    <string name="arrival_check">Conferir mensagem</string>
+    <string name="arrival_unknown_title">Nenhum contato corresponde</string>
+    <string name="arrival_unknown">Esta mensagem não corresponde a nenhum contato neste telefone. Ela pode ser antiga ou ser para outro telefone. Peça ao remetente uma nova mensagem do Pact.</string>
     <string name="book_request_failed">O Pact não conseguiu criar a solicitação. Confira o dispositivo selecionado e as solicitações atuais dele.</string>
     <string name="book_failed">O Pact não conseguiu confirmar a alteração. Abra os contatos salvos para conferir o estado atual.</string>
     <string name="book_revoked">O Pact bloqueou o dispositivo neste celular.</string>

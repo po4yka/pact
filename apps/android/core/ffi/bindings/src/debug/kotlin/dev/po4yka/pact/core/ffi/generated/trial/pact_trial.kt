@@ -903,6 +903,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_request_payment_deferred(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_delivery_contact(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept_device(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_admit_device(
@@ -1112,6 +1114,8 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_request_deferred(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_request_payment_deferred(`ptr`: Long,`payment`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_delivery_contact(`ptr`: Long,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_accept_device(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
@@ -1476,6 +1480,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request_payment_deferred() and 0xFFFF) != 24876) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_delivery_contact() and 0xFFFF) != 57985) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept_device() and 0xFFFF) != 54868) {
@@ -2637,6 +2644,19 @@ public interface TrialExchangeInterface {
     fun `requestPaymentDeferred`(`payment`: TrialPayment): kotlin.ByteArray
 
     /**
+     * Finds the active contact whose inbound route the clear header names.
+     *
+     * The result is only a hint for the selection. This call opens no key, selects no contact and
+     * proves nothing about the sender. Returns nothing for a malformed capsule, an unknown or
+     * expired route, and a reference that more than one contact uses.
+     *
+     * # Errors
+     *
+     * Fails on a lock, a clock failure or invalid pins.
+     */
+    fun `deliveryContact`(`packet`: kotlin.ByteArray): kotlin.ByteArray?
+
+    /**
      * Record a public admission between two locally verified devices.
      * A repeat of the same event does not create a second record.
      *
@@ -3560,6 +3580,32 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
         it,
 
         FfiConverterTypeTrialPayment.lower(`payment`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Finds the active contact whose inbound route the clear header names.
+     *
+     * The result is only a hint for the selection. This call opens no key, selects no contact and
+     * proves nothing about the sender. Returns nothing for a malformed capsule, an unknown or
+     * expired route, and a reference that more than one contact uses.
+     *
+     * # Errors
+     *
+     * Fails on a lock, a clock failure or invalid pins.
+     */
+    @Throws(TrialException::class)override fun `deliveryContact`(`packet`: kotlin.ByteArray): kotlin.ByteArray? {
+            return FfiConverterOptionalByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_delivery_contact(
+        it,
+
+        FfiConverterByteArray.lower(`packet`),_status)
 }
     }
     )

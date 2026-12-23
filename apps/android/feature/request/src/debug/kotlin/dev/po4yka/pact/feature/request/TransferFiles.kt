@@ -47,8 +47,7 @@ fun readSharedTransfer(intent: Intent?): IncomingTransfer? =
                 val text = CapsuleText.bounded(intent.getStringExtra(Intent.EXTRA_TEXT))
                 text
                     ?.takeIf {
-                        it.trimStart().startsWith(CapsuleText.PREFIX) ||
-                            it.startsWith("pact-revoke1:")
+                        CapsuleText.candidates(it).isNotEmpty() || it.startsWith("pact-revoke1:")
                     }
                     ?.let { IncomingTransfer(null, it) }
             }

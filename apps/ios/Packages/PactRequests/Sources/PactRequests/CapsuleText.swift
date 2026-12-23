@@ -19,15 +19,22 @@ public nonisolated enum CapsuleText {
             .replacing("=", with: "")
     }
 
-    /// The bytes of a pasted text, or `nil` when the text is not a Pact
-    /// message. The length check comes first and counts the white space
-    /// around the text. Only the URL alphabet is accepted.
+    /// The message for another app. `note` tells the reader what to do, and
+    /// the capsule is the last paragraph. The note must not give the kind,
+    /// the terms or the deadline (ADR-051).
+    static func message(note: String, _ bytes: Data) -> String {
+        "\(note)\n\n\(encode(bytes))"
+    }
+
+    /// The bytes of a pasted text, or `nil` when the text does not have
+    /// exactly one capsule. The length check comes first and counts the whole
+    /// text. White space separates the capsule from the note and from the text
+    /// that a messenger adds. Only the URL alphabet is accepted.
     public static func decode(_ text: String) -> Data? {
         guard text.utf16.count <= maximumLength else { return nil }
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard trimmed.hasPrefix(prefix) else { return nil }
-        let body = trimmed.dropFirst(prefix.count)
-        guard !body.isEmpty else { return nil }
+        let found = text.split(whereSeparator: \.isWhitespace).filter { $0.hasPrefix(prefix) }
+        guard found.count == 1, let body = found.first?.dropFirst(prefix.count), !body.isEmpty
+        else { return nil }
         let alphabet = Set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
         let unpadded = body.prefix { $0 != "=" }
         let padding = body.dropFirst(unpadded.count)

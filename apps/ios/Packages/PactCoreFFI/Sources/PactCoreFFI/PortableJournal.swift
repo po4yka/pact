@@ -11,6 +11,8 @@
         public var debugDescription: String { description }
 
         case notificationInvitation(Data), notificationTag(Data, String, Data?)
+        /// Finds the contact whose route a received capsule names. The result proves nothing.
+        case sender(Data)
         case rotation(Data), startRotation(Data), advanceRotation(Data, Data)
         case introduceContact(Data, Data), previewIntroduction(Data, Data), advanceIntroduction(
             Data,
@@ -94,6 +96,7 @@
         public var debugDescription: String { description }
 
         case invitation(code: String, tag: String), notificationTag(String?)
+        case sender(Data?)
         case rotation(DeviceRotation), introduction(ContactIntroduction?)
         case circle([CircleMember]), report(Data), inspected(CircleReport)
         case remote(RemoteProgress)

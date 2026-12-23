@@ -124,6 +124,7 @@
     <string name="send_short_line">另一個 App 看得到誰會收到你的 Pact 資料。</string>
     <string name="send_candidate_line">試用格式。僅使用測試資料。</string>
     <string name="send_action">分享文字</string>
+    <string name="send_message_note">這是一則 Pact 訊息。若要開啟，請複製全部文字，再貼到 Pact App 中。</string>
     <string name="send_explain_title">傳送之前</string>
     <string name="send_explain_text">你用來傳送的 App 可以看到你傳送了 Pact 資料以及傳給誰。它無法讀取訊息內容。營運該 App 的公司可能保存這些資訊並提供給他人。</string>
     <string name="send_explain_continue">繼續</string>
@@ -192,6 +193,11 @@
     <string name="book_import_body">要從剪貼簿讀取代碼並檢查其簽章嗎？封鎖前你可以先檢視裝置。</string>
     <string name="book_save">分享代碼以妥善保存</string>
     <string name="book_paste_rejected">Pact 無法開啟此訊息。請檢查選取的裝置和訊息。</string>
+    <string name="arrival_title">要檢查此訊息嗎？</string>
+    <string name="arrival_body">此訊息指明了你與此聯絡人的配對。Pact 尚未驗證傳送者。此檢查不會簽署回覆。</string>
+    <string name="arrival_check">檢查訊息</string>
+    <string name="arrival_unknown_title">沒有相符的聯絡人</string>
+    <string name="arrival_unknown">此訊息與這支手機上的任何聯絡人都不相符。它可能是舊訊息，或是要傳給另一支手機的訊息。請傳送者從 Pact 傳送新的訊息。</string>
     <string name="book_request_failed">Pact 無法建立請求。請檢查選取的裝置及其目前的請求。</string>
     <string name="book_failed">Pact 無法確認變更。請開啟已儲存的聯絡人以查看目前狀態。</string>
     <string name="book_revoked">Pact 已在此手機上封鎖該裝置。</string>

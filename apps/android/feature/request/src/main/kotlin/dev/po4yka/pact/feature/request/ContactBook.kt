@@ -19,6 +19,9 @@ internal class ContactBook(
     val added: NewContact? = null,
 )
 
+/** A received capsule and the contact that its route names, or null when no route matches. */
+internal class Arrival(val capsule: ByteArray, val contact: SavedContact?)
+
 internal val SavedContact.label: String
     get() = "${isolated(name)} · $deviceId"
 

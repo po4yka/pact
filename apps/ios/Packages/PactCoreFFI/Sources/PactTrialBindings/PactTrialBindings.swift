@@ -974,6 +974,19 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func requestPaymentDeferred(payment: TrialPayment) throws  -> Data
 
     /**
+     * Finds the active contact whose inbound route the clear header names.
+     *
+     * The result is only a hint for the selection. This call opens no key, selects no contact and
+     * proves nothing about the sender. Returns nothing for a malformed capsule, an unknown or
+     * expired route, and a reference that more than one contact uses.
+     *
+     * # Errors
+     *
+     * Fails on a lock, a clock failure or invalid pins.
+     */
+    func deliveryContact(packet: Data) throws  -> Data?
+
+    /**
      * Record a public admission between two locally verified devices.
      * A repeat of the same event does not create a second record.
      *
@@ -1787,6 +1800,27 @@ open func requestPaymentDeferred(payment: TrialPayment)throws  -> Data  {
     uniffi_pact_trial_fn_method_trialexchange_request_payment_deferred(
             self.uniffiCloneHandle(),
         FfiConverterTypeTrialPayment_lower(payment),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Finds the active contact whose inbound route the clear header names.
+     *
+     * The result is only a hint for the selection. This call opens no key, selects no contact and
+     * proves nothing about the sender. Returns nothing for a malformed capsule, an unknown or
+     * expired route, and a reference that more than one contact uses.
+     *
+     * # Errors
+     *
+     * Fails on a lock, a clock failure or invalid pins.
+     */
+open func deliveryContact(packet: Data)throws  -> Data?  {
+    return try  FfiConverterOptionData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_delivery_contact(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(packet),uniffiCallStatus
     )
 })
 }
@@ -9701,6 +9735,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_request_payment_deferred() != 24876) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_delivery_contact() != 57985) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_accept_device() != 54868) {

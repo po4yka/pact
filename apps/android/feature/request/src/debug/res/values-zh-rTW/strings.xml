@@ -6,10 +6,8 @@
     <string name="transfer_open">開啟 .pact 檔案</string>
     <string name="transfer_share">分享 .pact 檔案</string>
     <string name="transfer_save">儲存 .pact 檔案</string>
-    <string name="transfer_waiting">另一個 App 傳送了資料給 Pact。開啟前，請先選取要處理請求或回覆的聯絡人。</string>
+    <string name="transfer_waiting">另一個 App 傳送了資料給 Pact。你開啟資料時，Pact 會尋找聯絡人。</string>
     <string name="transfer_shared">開啟分享的資料</string>
-    <string name="transfer_check">要用選取的裝置 %1$s 檢查此資料嗎？這不會簽署回覆。</string>
-    <string name="transfer_select">請先選取聯絡人，再重新開啟檔案。</string>
     <string name="transfer_error">無法傳輸或驗證此資料。請檢查檔案後再試一次。</string>
     <string name="transfer_saved">檔案已儲存。</string>
     <string name="transfer_block">要檢查已簽署的撤銷資料並顯示相符的已儲存裝置嗎？</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">建立證明</string>
     <string name="confirm_share_revocation">分享撤銷資料</string>
     <string name="confirm_check_revocation">檢查撤銷資料</string>
-    <string name="confirm_check_packet">檢查資料</string>
     <string name="confirm_sign_link">簽署連結</string>
     <string name="confirm_check_file">檢查檔案</string>
     <string name="confirm_accept_file">接受檔案</string>

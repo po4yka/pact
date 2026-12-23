@@ -697,7 +697,7 @@ One capsule has three representations. Each one decodes to the same capsule byte
 
 - a `.pact` file;
 - an image with one or more QR codes, which Pact reads from the camera or from the photo library;
-- text in an armored encoding, which the user can paste into a message.
+- text in an armored encoding, which the user can paste into a message. In the trial, a short note before the text tells the reader how to open it ([ADR-051](adr/0051-delivery-hints.md)).
 
 A capsule is larger than the capacity of one QR code, so the image representation uses several codes. The largest QR symbol (version 40, error correction level L) holds 2,953 bytes. A capsule of 7,000 bytes needs three such symbols, and more symbols at smaller versions. The image representation uses Multipart UR with fountain-coded frames, also as an animated QR code. The text representation uses base64url with a short header. [QR code capacity][s-qr-capacity], [Multipart UR][s-multipart-ur]. The image and the text exist for carriers that filter or damage file attachments. They do not hide the format: a carrier that looks for Pact data can recognize it.
 

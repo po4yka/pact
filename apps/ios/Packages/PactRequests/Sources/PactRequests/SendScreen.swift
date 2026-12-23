@@ -176,7 +176,12 @@ struct SendScreen: View {
                     if selected == .save { document = file } else { file.share() }
                 }
             #endif
-            if selected == .text { SharePresenter.present(CapsuleText.encode(packet)) }
+            if selected == .text {
+                let note = requestsText(
+                    "This is a Pact message. To open it, copy the whole text and paste it in the Pact app."
+                )
+                SharePresenter.present(CapsuleText.message(note: String(localized: note), packet))
+            }
         }
     }
 }

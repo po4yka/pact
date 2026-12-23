@@ -120,6 +120,8 @@ internal class TrialRequestSession(
         it.resumeContact(contact)
     }
 
+    override suspend fun sender(capsule: ByteArray): SavedContact? = call { it.sender(capsule) }
+
     override suspend fun recoveryTasks(
         contacts: ImmutableList<SavedContact>,
     ): ImmutableList<RecoveryTask> = call { exchange ->

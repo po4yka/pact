@@ -6,10 +6,8 @@
     <string name="transfer_open">Открыть файл .pact</string>
     <string name="transfer_share">Поделиться файлом .pact</string>
     <string name="transfer_save">Сохранить файл .pact</string>
-    <string name="transfer_waiting">В Pact пришли данные из другого приложения. Для запроса или ответа сначала выберите контакт.</string>
+    <string name="transfer_waiting">В Pact пришли данные из другого приложения. Когда вы откроете их, Pact найдёт контакт.</string>
     <string name="transfer_shared">Открыть полученные данные</string>
-    <string name="transfer_check">Проверить данные для выбранного устройства %1$s? Ответ не будет подписан.</string>
-    <string name="transfer_select">Сначала выберите контакт и откройте файл снова.</string>
     <string name="transfer_error">Не удалось передать или проверить данные. Проверьте файл и повторите попытку.</string>
     <string name="transfer_saved">Файл сохранён.</string>
     <string name="transfer_block">Проверить подпись кода отзыва и показать найденное устройство?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Создать доказательство</string>
     <string name="confirm_share_revocation">Передать код отзыва</string>
     <string name="confirm_check_revocation">Проверить код отзыва</string>
-    <string name="confirm_check_packet">Проверить данные</string>
     <string name="confirm_sign_link">Подписать привязку</string>
     <string name="confirm_check_file">Проверить файл</string>
     <string name="confirm_accept_file">Принять файл</string>

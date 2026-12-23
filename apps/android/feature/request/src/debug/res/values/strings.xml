@@ -6,10 +6,8 @@
     <string name="transfer_open">Open a .pact file</string>
     <string name="transfer_share">Share a .pact file</string>
     <string name="transfer_save">Save a .pact file</string>
-    <string name="transfer_waiting">Another app sent data to Pact. Select the contact for a request or reply before opening it.</string>
+    <string name="transfer_waiting">Another app sent data to Pact. Pact looks for the contact when you open the data.</string>
     <string name="transfer_shared">Open shared data</string>
-    <string name="transfer_check">Check this data against the selected device %1$s? This does not sign an answer.</string>
-    <string name="transfer_select">Select the contact first, then open the file again.</string>
     <string name="transfer_error">Could not transfer or verify this data. Check the file and try again.</string>
     <string name="transfer_saved">File saved.</string>
     <string name="transfer_block">Check the signed revocation and show the matching saved device?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Create proof</string>
     <string name="confirm_share_revocation">Share revocation</string>
     <string name="confirm_check_revocation">Check revocation</string>
-    <string name="confirm_check_packet">Check data</string>
     <string name="confirm_sign_link">Sign link</string>
     <string name="confirm_check_file">Check file</string>
     <string name="confirm_accept_file">Accept file</string>

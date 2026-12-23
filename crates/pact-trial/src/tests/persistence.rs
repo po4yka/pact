@@ -5,6 +5,7 @@ mod aliases;
 mod circle;
 mod compatibility;
 mod deferred;
+mod delivery;
 mod devices;
 mod emergency;
 mod introduction;

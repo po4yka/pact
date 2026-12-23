@@ -124,6 +124,7 @@
     <string name="send_short_line">共有に使うアプリには、Pactのデータを誰が受け取るかがわかります。</string>
     <string name="send_candidate_line">試用形式です。テストデータだけを使ってください。</string>
     <string name="send_action">テキストを共有</string>
+    <string name="send_message_note">これはPactのメッセージです。開くには、テキスト全体をコピーしてPactアプリに貼り付けてください。</string>
     <string name="send_explain_title">送信する前に</string>
     <string name="send_explain_text">送信に使うアプリには、あなたがPactのデータを送ることと、その宛先がわかります。メッセージの内容は読めません。アプリの運営会社は、この情報を保持して他者に提供できます。</string>
     <string name="send_explain_continue">続ける</string>
@@ -192,6 +193,11 @@
     <string name="book_import_body">クリップボードからコードを読み取って、署名を確認しますか。ブロックする前に端末を確認できます。</string>
     <string name="book_save">保管用にコードを共有</string>
     <string name="book_paste_rejected">Pactはこのメッセージを開けませんでした。選択した端末とメッセージを確認してください。</string>
+    <string name="arrival_title">このメッセージを確認しますか？</string>
+    <string name="arrival_body">このメッセージには、この連絡先とのペアリングが指定されています。Pactはまだ送信者を確認していません。この確認では回答に署名しません。</string>
+    <string name="arrival_check">メッセージを確認</string>
+    <string name="arrival_unknown_title">一致する連絡先がありません</string>
+    <string name="arrival_unknown">このメッセージは、この電話のどの連絡先とも一致しません。古いメッセージか、別の電話宛ての可能性があります。Pactから新しいメッセージを送るよう、送信者に依頼してください。</string>
     <string name="book_request_failed">Pactはリクエストを作成できませんでした。選択した端末と、その現在のリクエストを確認してください。</string>
     <string name="book_failed">Pactは変更を確認できませんでした。保存した連絡先を開いて、現在の状態を確認してください。</string>
     <string name="book_revoked">Pactはこの端末で相手の端末をブロックしました。</string>

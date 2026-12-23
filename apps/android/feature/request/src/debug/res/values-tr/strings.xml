@@ -6,10 +6,8 @@
     <string name="transfer_open">.pact dosyası aç</string>
     <string name="transfer_share">.pact dosyası paylaş</string>
     <string name="transfer_save">.pact dosyası kaydet</string>
-    <string name="transfer_waiting">Başka bir uygulama Pact’e veri gönderdi. Açmadan önce bir istek veya yanıt için kişiyi seçin.</string>
+    <string name="transfer_waiting">Başka bir uygulama Pact’e veri gönderdi. Veriyi açtığınızda Pact kişiyi arar.</string>
     <string name="transfer_shared">Paylaşılan veriyi aç</string>
-    <string name="transfer_check">Bu veri seçilen cihaza göre kontrol edilsin mi? Cihaz: %1$s. Bu işlem bir yanıtı imzalamaz.</string>
-    <string name="transfer_select">Önce kişiyi seçin, ardından dosyayı yeniden açın.</string>
     <string name="transfer_error">Bu veri aktarılamadı veya doğrulanamadı. Dosyayı kontrol edip yeniden deneyin.</string>
     <string name="transfer_saved">Dosya kaydedildi.</string>
     <string name="transfer_block">İmzalı güven iptali kontrol edilip eşleşen kayıtlı cihaz gösterilsin mi?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Kanıt oluştur</string>
     <string name="confirm_share_revocation">Güven iptalini paylaş</string>
     <string name="confirm_check_revocation">Güven iptalini kontrol et</string>
-    <string name="confirm_check_packet">Veriyi kontrol et</string>
     <string name="confirm_sign_link">Bağlantıyı imzala</string>
     <string name="confirm_check_file">Dosyayı kontrol et</string>
     <string name="confirm_accept_file">Dosyayı kabul et</string>

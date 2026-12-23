@@ -125,6 +125,7 @@
     <string name="send_short_line">Die andere App sieht, wer Ihre Pact-Daten erhält.</string>
     <string name="send_candidate_line">Testformat. Verwenden Sie nur Testdaten.</string>
     <string name="send_action">Text teilen</string>
+    <string name="send_message_note">Dies ist eine Pact-Nachricht. Kopieren Sie zum Öffnen den ganzen Text und fügen Sie ihn in der Pact-App ein.</string>
     <string name="send_explain_title">Vor dem Senden</string>
     <string name="send_explain_text">Die App, mit der Sie senden, kann sehen, dass Sie Pact-Daten senden und an wen. Die Nachricht kann sie nicht lesen. Das Unternehmen, das die App betreibt, kann diese Informationen speichern und an andere weitergeben.</string>
     <string name="send_explain_continue" tools:ignore="DuplicateStrings">Weiter</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">Den Code aus der Zwischenablage lesen und seine Signaturen prüfen? Vor dem Blockieren können Sie das Gerät ansehen.</string>
     <string name="book_save">Code zum Aufbewahren teilen</string>
     <string name="book_paste_rejected">Pact konnte diese Nachricht nicht öffnen. Prüfen Sie das ausgewählte Gerät und die Nachricht.</string>
+    <string name="arrival_title">Diese Nachricht prüfen?</string>
+    <string name="arrival_body">Diese Nachricht nennt Ihre Kopplung mit diesem Kontakt. Pact hat den Absender noch nicht geprüft. Diese Prüfung signiert keine Antwort.</string>
+    <string name="arrival_check">Nachricht prüfen</string>
+    <string name="arrival_unknown_title">Kein passender Kontakt</string>
+    <string name="arrival_unknown">Diese Nachricht passt zu keinem Kontakt auf diesem Telefon. Sie ist möglicherweise alt oder für ein anderes Telefon bestimmt. Bitten Sie den Absender um eine neue Nachricht aus Pact.</string>
     <string name="book_request_failed">Pact konnte die Anfrage nicht erstellen. Prüfen Sie das ausgewählte Gerät und dessen offene Anfragen.</string>
     <string name="book_failed">Pact konnte die Änderung nicht bestätigen. Öffnen Sie die gespeicherten Kontakte, um den aktuellen Stand zu prüfen.</string>
     <string name="book_revoked">Pact hat das Gerät auf diesem Telefon blockiert.</string>

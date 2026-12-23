@@ -148,17 +148,29 @@ class InboxModel(
      * of this device that waits makes the text an answer; else it is a request to review.
      */
     fun paste(text: String?) {
-        receivePacket(text?.let(CapsuleText::decode))
+        val capsule = text?.let(CapsuleText::decode)
+        if (capsule == null || persistent == null || state.value.hasContact) receivePacket(capsule)
+        else openArrival(capsule)
+    }
+
+    internal val arrival = directory.arrival.asStateFlow()
+
+    internal fun openArrival(capsule: ByteArray, taken: () -> Unit = {}): Boolean =
+        directory.open(capsule, taken)
+
+    internal fun closeArrival(shown: Arrival, check: Boolean) {
+        if (!busy) directory.close(shown, check)?.let(::receivePacket)
     }
 
     internal fun receivePacket(capsule: ByteArray?) {
-        if (persistent != null && !state.value.hasContact) return
+        if (persistent != null && book.value == null) return
         dismissMessage()
-        if (capsule == null) {
-            mutableState.update { it.copy(message = InboxMessage.NothingUsable) }
-            return
-        }
+        if (capsule == null)
+            return mutableState.update { it.copy(message = InboxMessage.NothingUsable) }
+        if (persistent != null && !state.value.hasContact) return
         launchExclusive {
+            if (persistent != null && directory.redirect(persistent, capsule))
+                return@launchExclusive
             try {
                 if (state.value.outgoing) {
                     val request = contents.waitingRequest(persistent)
@@ -322,6 +334,7 @@ class InboxModel(
         mutableSending.value = false
         recoveryKey.value = null
         deviceName.reset()
+        directory.arrival.value = null
         mutableBook.value = null
         flows.stopReview()
         flows.stopPairing()
@@ -482,8 +495,9 @@ class InboxModel(
         mutableState.update { it.copy(message = InboxMessage.StorageFailed) }
     }
 
-    internal fun launchExclusive(block: suspend () -> Unit) {
-        if (busy) return
+    /** Returns false without a start while another operation runs. */
+    internal fun launchExclusive(block: suspend () -> Unit): Boolean {
+        if (busy) return false
         busy = true
         task = scope.launch {
             try {
@@ -495,6 +509,7 @@ class InboxModel(
                 if (isActive) busy = false
             }
         }
+        return true
     }
 }
 

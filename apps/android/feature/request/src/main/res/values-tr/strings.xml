@@ -125,6 +125,7 @@
     <string name="send_short_line">Diğer uygulama Pact verinizi kimin aldığını görür.</string>
     <string name="send_candidate_line">Deneme biçimi. Yalnızca test verisi kullanın.</string>
     <string name="send_action">Metni paylaş</string>
+    <string name="send_message_note">Bu bir Pact mesajıdır. Açmak için metnin tamamını kopyalayıp Pact uygulamasına yapıştırın.</string>
     <string name="send_explain_title">Göndermeden önce</string>
     <string name="send_explain_text">Gönderim için kullandığınız uygulama, Pact verisi gönderdiğinizi ve kime gönderdiğinizi görebilir. Mesajı okuyamaz. Uygulamayı işleten şirket bu bilgiyi saklayıp başkalarına verebilir.</string>
     <string name="send_explain_continue">Devam</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">Kod panodan okunup imzaları kontrol edilsin mi? Engellemeden önce cihazı inceleyebilirsiniz.</string>
     <string name="book_save">Saklamak için kodu paylaş</string>
     <string name="book_paste_rejected">Pact bu mesajı açamadı. Seçilen cihazı ve mesajı kontrol edin.</string>
+    <string name="arrival_title">Bu mesaj kontrol edilsin mi?</string>
+    <string name="arrival_body">Bu mesaj, bu kişiyle eşleşmenizi belirtiyor. Pact göndereni henüz doğrulamadı. Bu kontrol bir yanıtı imzalamaz.</string>
+    <string name="arrival_check">Mesajı kontrol et</string>
+    <string name="arrival_unknown_title">Eşleşen kişi yok</string>
+    <string name="arrival_unknown">Bu mesaj, bu telefondaki hiçbir kişiyle eşleşmiyor. Eski olabilir veya başka bir telefon için olabilir. Gönderenden Pact ile yeni bir mesaj göndermesini isteyin.</string>
     <string name="book_request_failed">Pact isteği oluşturamadı. Seçilen cihazı ve şu anki isteklerini kontrol edin.</string>
     <string name="book_failed">Pact değişikliği teyit edemedi. Güncel durumu kontrol etmek için kayıtlı kişileri açın.</string>
     <string name="book_revoked">Pact cihazı bu telefonda engelledi.</string>

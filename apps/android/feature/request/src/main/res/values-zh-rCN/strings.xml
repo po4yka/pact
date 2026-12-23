@@ -117,6 +117,7 @@
     <string name="send_short_line">另一款应用能看到谁收到了你的 Pact 数据。</string>
     <string name="send_candidate_line">试用格式。仅使用测试数据。</string>
     <string name="send_action">分享文本</string>
+    <string name="send_message_note">这是一条 Pact 消息。要打开它，请复制全部文本，然后粘贴到 Pact 应用中。</string>
     <string name="send_explain_title">发送之前</string>
     <string name="send_explain_text">你用来发送的应用能看到你在发送 Pact 数据以及发给谁。它无法读取消息内容。运营该应用的公司可以保留这些信息并提供给他人。</string>
     <string name="send_explain_continue">继续</string>
@@ -185,6 +186,11 @@
     <string name="book_import_body">要从剪贴板读取代码并检查其签名吗？屏蔽设备前你可以先审核。</string>
     <string name="book_save">分享代码以妥善保管</string>
     <string name="book_paste_rejected">Pact 无法打开此消息。检查所选设备和消息。</string>
+    <string name="arrival_title">要检查此消息吗？</string>
+    <string name="arrival_body">此消息指明了你与此联系人的配对。Pact 尚未验证发送者。此检查不会对答复签名。</string>
+    <string name="arrival_check">检查消息</string>
+    <string name="arrival_unknown_title">没有匹配的联系人</string>
+    <string name="arrival_unknown">此消息与这部手机上的任何联系人都不匹配。它可能是旧消息，或者是发给另一部手机的。请让发送者从 Pact 发送一条新消息。</string>
     <string name="book_request_failed">Pact 无法创建请求。检查所选设备及其当前请求。</string>
     <string name="book_failed">Pact 无法确认该更改。打开已保存的联系人以检查当前状态。</string>
     <string name="book_revoked">Pact 已在这部手机上屏蔽该设备。</string>
