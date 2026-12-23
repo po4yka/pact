@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">da</string>
+    <string name="trust_state_verified">Verificeret personligt</string>
+    <string name="trust_state_unverified">Ikke verificeret</string>
+    <string name="trust_state_change_pending">Ændring foreslået</string>
+    <string name="trust_state_stale">Nøgledata kan være forældede</string>
+    <string name="trust_state_suspended">Sat på pause på denne enhed</string>
+    <string name="trust_state_revoked">Tilbagekaldt</string>
+    <string name="trust_state_recovery_pending">Nye nøgler afventer verificering</string>
+    <string name="scan_progress">Læste kodedele: %1$s af %2$s</string>
+    <string name="scan_reading">Læser koden</string>
+</resources>

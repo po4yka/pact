@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Autorisér adgang til boksen</string>
+    <string name="vault_prompt_subtitle">Brug din biometri eller enhedens skærmlås til denne nøglehandling.</string>
+    <string name="tab_vault">Boks</string>
+    <string name="shortcut_open">Åbn Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lås boksen</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Lås boksen</string>
+    <string name="preview_payment">Forhåndsvis en betalingsanmodning</string>
+    <string name="contacts_prompt_title">Åbn gemte kontakter</string>
+    <string name="tab_examples">Eksempler</string>
+    <string name="tab_codes">Koder</string>
+    <string name="tab_settings">Indstillinger</string>
+    <string name="practice_contacts">Åbn kontakter</string>
+    <string name="practice_requests">Åbn anmodninger</string>
+    <string name="settings_practice">Øvelse</string>
+    <string name="settings_help">Hjælp</string>
+    <string name="practice_finish">Afslut øvelsen</string>
+    <string name="practice_codes">Sammenlign eksempelkoder</string>
+    <string name="practice_replies">Læs et eksempelsvar</string>
+    <string name="system_settings">Systemindstillinger for Pact</string>
+    <string name="about_pact">Om Pact</string>
+    <string name="mode_trial">Prøvetilstand. Åbn Kontakter for at parre eller genoptage en testudveksling.</string>
+    <string name="mode_local">Lokal tilstand. Prøv et eksempelsvar. Du kan se udkast, men du kan ikke sende dem.</string>
+    <string name="import_lock">Indstil en skærmlås, og åbn derefter det delte emne igen.</string>
+    <string name="import_unavailable">Pact kunne ikke åbne dette emne. Stop en eventuel skærmoptagelse, og åbn emnet igen.</string>
+    <string name="import_retry">Åbn igen</string>
+    <string name="import_close">Luk</string>
+</resources>

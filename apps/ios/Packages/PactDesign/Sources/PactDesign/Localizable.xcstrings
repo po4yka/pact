@@ -11,6 +11,12 @@
             "value" : "تغيير مقترح"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ændring foreslået"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -134,6 +140,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أجزاء الرمز المقروءة: %lld من %lld"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læste kodedele: %lld af %lld"
           }
         },
         "de" : {
@@ -262,6 +274,12 @@
             "value" : "قد تكون بيانات المفاتيح قديمة"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøgledata kan være forældede"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -386,6 +404,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مفاتيح جديدة بانتظار التحقق"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye nøgler afventer verificering"
           }
         },
         "de" : {
@@ -514,6 +538,12 @@
             "value" : "لم يتم التحقق"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke verificeret"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -637,6 +667,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يخفي Pact محتواه أثناء تسجيل الشاشة أو عكسها أو مشاركتها."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skjuler sit indhold, mens skærmen optages, spejles eller deles."
           }
         },
         "de" : {
@@ -765,6 +801,12 @@
             "value" : "موقوف مؤقتًا على هذا الجهاز"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sat på pause på denne enhed"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -888,6 +930,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ قراءة الرمز"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læser koden"
           }
         },
         "de" : {
@@ -1016,6 +1064,12 @@
             "value" : "الثقة ملغاة"
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbagekaldt"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1140,6 +1194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم التحقق حضوريًا"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificeret personligt"
           }
         },
         "de" : {

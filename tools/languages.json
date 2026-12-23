@@ -258,5 +258,18 @@
     "(?:بمستوى|بدرجة|من\\s+الدرجة|بمعايير)\\s+(?:ال)?عسكري",
     "(?:التحويل|النقل)\\s+آمن",
     "لا\\s+يمكن\\s+(?:اختراق|كسر|تزوير|قرصنة)"
+  ],
+  "da": [
+    "\\bubrydelig(?:t|e)?\\b",
+    "\\buhackbar(?:t|e)?\\b",
+    "\\b(?:hacker|forfalsknings)sikk?(?:er|ert|re|ret)\\b",
+    "\\bkvante[-\\s]?(?:sikker(?:t)?|sikre|sikret|resistent(?:e)?)\\b",
+    "\\b(?:svindel|bedrageri|(?:et\\s+)?indbrud|(?:et\\s+)?angreb|forfalskning)\\s+er\\s+(?:umulig(?:t)?|udelukket)\\b",
+    "\\b(?:100\\s*(?:%|procent)|helt|fuldstændigt?|fuldkomment?|totalt|perfekt|absolut)\\s+sik(?:ker|kert|re)\\b(?!\\s+på)",
+    "\\bgaranteret\\s+sik(?:ker|kert|re)\\b",
+    "\\bmilitær(?:kvalitet|grad|niveau|klasse|standard|[-\\s]+(?:grade|kvalitet|niveau|klasse|standard))",
+    "\\b(?:overførs(?:el|len)|overførselen)\\s+er\\s+sikker\\b",
+    "\\bkan\\s+(?:ikke|aldrig)\\s+(?:blive\\s+)?(?:hackes|hacket|brydes|brudt|forfalskes|forfalsket)\\b",
+    "\\b(?:ikke|aldrig)\\s+kan\\s+(?:blive\\s+)?(?:hackes|hacket|brydes|brudt|forfalskes|forfalsket)\\b"
   ]
 }

@@ -9,6 +9,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -131,6 +137,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "‏⁨%1$@⁩. حزمة D2 رقم ⁨%2$@⁩"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. D2-pakke %2$@"
           }
         },
         "de": {
@@ -257,6 +269,12 @@
             "value": "تعني الدائرة المشتركة أن هوية الاختبار والقارئ لدى الوسيط الناقل في الدائرة نفسها."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fælles kreds betyder, at Videresender har testidentiteten og Læser i samme kreds."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -373,6 +391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يمنع مقترح المفتاح الذي تم التحقق منه أي تصدير آخر لهذا الرد. لا يمكن لـ Pact استرجاع النسخ السابقة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et verificeret nøgleforslag blokerer for yderligere eksport af dette svar. Pact kan ikke kalde tidligere kopier tilbage."
           }
         },
         "de": {
@@ -493,6 +517,12 @@
             "value": "يؤدي مقترح المفتاح الذي تم التحقق منه إلى إغلاق هذا الطلب. لا يمكنك توقيع رد بعد ذلك."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et verificeret nøgleforslag lukker denne anmodning. Du kan ikke signere et svar derefter."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -609,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "قبول D2 لفحوص تجريبية لجهة الاتصال"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optag D2 til test-kontakttjek"
           }
         },
         "de": {
@@ -729,6 +765,12 @@
             "value": "قبول هذا الجهاز لفحوص جهة الاتصال فقط"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optag denne enhed, men kun til kontakttjek"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -845,6 +887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "بعد الاستئناف، يجب تصدير الحزمة المحفوظة. يُنسخ من out إلى المجلد in لدى الطرف النظير المقصود. لا يعطي التصدير المحلي أي إيصال."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efter en genoptagelse skal du eksportere den gemte pakke. Kopiér out til in på den enhed, der skal modtage den. En lokal eksport giver ingen kvittering."
           }
         },
         "de": {
@@ -965,6 +1013,12 @@
             "value": "الرموز والإعدادات الأربعة متطابقة"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle fire koder og indstillinger er ens"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1081,6 +1135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "السماح لـ D1 بمشاركة بيانات الاتصال الخاصة بي مع D2"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillad, at D1 deler mine kontaktoplysninger med D2"
           }
         },
         "de": {
@@ -1201,6 +1261,12 @@
             "value": "السماح للجهاز الوسيط بمشاركة جهة الاتصال هذه مع الجهاز المقبول"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillad, at formidleren deler denne kontakt med den optagne enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1317,6 +1383,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تم التحقق من إثبات العرض الموثوق في Android."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beviset fra Androids betroede visning er verificeret."
           }
         },
         "de": {
@@ -1437,6 +1509,12 @@
             "value": "طلب فحص جهة الاتصال"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bed om et kontakttjek"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1553,6 +1631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "التفويض %lld من %lld · ⁨%@⁩"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisation %lld af %lld · %@"
           }
         },
         "de": {
@@ -1673,6 +1757,12 @@
             "value": "توقف التفويض. يجب فتح قفل الخزنة لاستئناف قبول محفوظ."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisationen stoppede. Lås boksen op for at genoptage en gemt optagelse."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1789,6 +1879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "انتهت مهلة التفويض. يجب فحص الحالة المحفوظة قبل المحاولة مرة أخرى."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiden til autorisation udløb. Tjek den gemte tilstand, før du prøver igen."
           }
         },
         "de": {
@@ -1909,6 +2005,12 @@
             "value": "أُلغي التفويض. انتهى الاختبار."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisationen blev annulleret. Testen er afsluttet."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2025,6 +2127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب تفويض عملية مفتاح تجريبية في Pact."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisér en handling med en Pact-testnøgle."
           }
         },
         "de": {
@@ -2145,6 +2253,12 @@
             "value": "يجب تفويض عملية خزنة المرحلة B."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisér handlingen i boksen til trin B."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2261,6 +2375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تطابق التوقيعان مع المفاتيح من هذه الجلسة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begge signaturer passede til nøglerne fra denne session."
           }
         },
         "de": {
@@ -2381,6 +2501,12 @@
             "value": "إلغاء"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annullér"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2497,6 +2623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "إلغاء القبول على هذا الجهاز"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annullér enhedsoptagelsen på denne enhed"
           }
         },
         "de": {
@@ -2617,6 +2749,12 @@
             "value": "أكدت Carol فحص جهة الاتصال التجريبي. تم التحقق من التوقيعين."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol bekræftede test-kontakttjekket. Begge signaturer er verificeret."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2733,6 +2871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "رفضت Carol فحص جهة الاتصال التجريبي. تم التحقق من التوقيعين."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol afviste test-kontakttjekket. Begge signaturer er verificeret."
           }
         },
         "de": {
@@ -2853,6 +2997,12 @@
             "value": "‏Carol · جهة اتصال"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Kontakt"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2969,6 +3119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "فحص التحدي وتوقيع الإثبات"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek udfordringen, og signér beviset"
           }
         },
         "de": {
@@ -3089,6 +3245,12 @@
             "value": "فحص المقترح وتوقيع التحدي"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek forslaget, og signér udfordringen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3205,6 +3367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب فحص الجهاز والنطاق. يلزم التصويتان كلاهما. يجب إنهاء الاختبار في حالة عدم الموافقة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek enheden og omfanget. Begge stemmer er nødvendige. Afslut testen, hvis du er uenig."
           }
         },
         "de": {
@@ -3325,6 +3493,12 @@
             "value": "يجب فحص رمز دخول الجهاز ودعم Secure Enclave لـ P-256 وML-DSA-87."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek enhedens adgangskode og Secure Enclaves understøttelse af P-256 og ML-DSA-87."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3441,6 +3615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب فحص رمز دخول الجهاز ودعم Secure Enclave لـ P-256 وML-DSA-87. انتهى الاختبار."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek enhedens adgangskode og Secure Enclaves understøttelse af P-256 og ML-DSA-87. Testen er afsluttet."
           }
         },
         "de": {
@@ -3561,6 +3741,12 @@
             "value": "جارٍ فحص الأمر في الخزنة…"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjekker kommandoen i boksen…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3677,6 +3863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "جارٍ فحص التصدير قبل التسليم المحلي…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjekker eksporten før lokal overdragelse…"
           }
         },
         "de": {
@@ -3797,6 +3989,12 @@
             "value": "أجزاء الرمز المقروءة: %lld من %lld"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læste kodedele: %lld af %lld"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3913,6 +4111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "الرموز مختلفة. إنهاء الاختبار"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koderne er forskellige. Afslut testen"
           }
         },
         "de": {
@@ -4033,6 +4237,12 @@
             "value": "المجمِّع"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsamler"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4149,6 +4359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "دائرة مشتركة عند الوسيط الناقل"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fælles kreds hos Videresender"
           }
         },
         "de": {
@@ -4269,6 +4485,12 @@
             "value": "يجب حضوريًا مقارنة كل حرف على الشاشتين. ويجب إلغاء القبول إذا اختلف أي شيء."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign alle tegn på begge skærme personligt. Annullér optagelsen, hvis noget er forskelligt."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4385,6 +4607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب حضوريًا مقارنة كل حرف على الشاشتين. ويجب إنهاء الاختبار إذا اختلف أي شيء."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign alle tegn på begge skærme personligt. Afslut testen, hvis noget er forskelligt."
           }
         },
         "de": {
@@ -4505,6 +4733,12 @@
             "value": "مقارنة البصمة الرقمية الكاملة للرابط الخاص"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign hele fingeraftrykket for den private forbindelse"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4621,6 +4855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "مقارنة البصمة الرقمية الكاملة للبطاقة العامة"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign hele fingeraftrykket for det offentlige kort"
           }
         },
         "de": {
@@ -4741,6 +4981,12 @@
             "value": "يجب مقارنة رمزين حضوريًا، أولًا للعرض ثم للتعريف."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign to koder personligt, først for tilbuddet og derefter for introduktionen."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4857,6 +5103,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "المقارنة 1 من 2 · بيانات عامة"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligning 1 af 2 · Offentlige data"
           }
         },
         "de": {
@@ -4977,6 +5229,12 @@
             "value": "المقارنة 2 من 2 · بيانات مشفّرة"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligning 2 af 2 · Krypterede data"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5093,6 +5351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تأكيد فحص جهة الاتصال التجريبي"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekræft test-kontakttjek"
           }
         },
         "de": {
@@ -5213,6 +5477,12 @@
             "value": "أحداث متعارضة. تم حظر العمليات اللاحقة. يجب إنهاء الاختبار على جميع الأجهزة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hændelserne er i konflikt. Flere handlinger er blokeret. Afslut testen på alle enheder."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5329,6 +5599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "فحص جهة الاتصال"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakttjek"
           }
         },
         "de": {
@@ -5449,6 +5725,12 @@
             "value": "تحديث مفتاح جهة الاتصال"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdatering af kontaktnøgle"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5565,6 +5847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "متابعة الاختبار"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsæt testen"
           }
         },
         "de": {
@@ -5685,6 +5973,12 @@
             "value": "يجب النسخ من out إلى المجمِّع قبل العملية التالية. لا يمكن لـ Pact تأكيد التسليم ولا استرجاع نسخة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Indsamler før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5801,6 +6095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب النسخ من out إلى المجمِّع، وانتظار الحدث الكامل، ووضعه في المجلد in على هذا الجهاز."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Indsamler. Vent på den fuldstændige hændelse. Læg den i denne enheds in."
           }
         },
         "de": {
@@ -5921,6 +6221,12 @@
             "value": "يجب النسخ من out إلى القارئ قبل العملية التالية. لا يمكن لـ Pact تأكيد التسليم ولا استرجاع نسخة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Læser før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6037,6 +6343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب النسخ من out إلى الوسيط الناقل قبل العملية التالية. لا يمكن لـ Pact تأكيد التسليم ولا استرجاع نسخة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Videresender før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage."
           }
         },
         "de": {
@@ -6157,6 +6469,12 @@
             "value": "يجب النسخ من out إلى المصوِّت قبل العملية التالية. لا يمكن لـ Pact تأكيد التسليم ولا استرجاع نسخة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til Stemmegiver før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6273,6 +6591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب النسخ من out إلى المجلد in على الجهاز الآخر، ووضع رده في المجلد in على هذا الجهاز."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til den anden enheds in. Læg svaret derfra i denne enheds in."
           }
         },
         "de": {
@@ -6393,6 +6717,12 @@
             "value": "يجب النسخ من out إلى المجلد in على الجهاز الآخر. لا يمكن لهذا الجهاز معرفة ما إذا كان قد وصل."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér out til den anden enheds in. Denne enhed kan ikke se, om det kom frem."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6509,6 +6839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب نسخ التحدي من out إلى المجلد in لدى الطرف الآخر، ووضع إثباته في المجلد in على هذا الجهاز."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér udfordringen fra out til den anden parts in. Læg den anden parts bevis i denne enheds in."
           }
         },
         "de": {
@@ -6629,6 +6965,12 @@
             "value": "يجب نسخ مقترح المفتاح من out إلى المجلد in لدى الطرف الآخر، ووضع تحديه في المجلد in على هذا الجهاز."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér nøgleforslaget fra out til den anden parts in. Læg den anden parts udfordring i denne enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6745,6 +7087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب نسخ الإثبات من out إلى المجلد in لدى الطرف الآخر، والطلب منه التحقق من الإثبات. لا يمكن لـ Pact تأكيد التسليم."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér beviset fra out til den anden parts in. Bed den anden part verificere det. Pact kan ikke bekræfte levering."
           }
         },
         "de": {
@@ -6865,6 +7213,12 @@
             "value": "يجب نسخ الملف المطلوب إلى هذا الجهاز عبر USB، ثم المحاولة مرة أخرى."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér den nødvendige fil til denne enhed via USB, og prøv igen."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6981,6 +7335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب نسخ بطاقتك من out إلى الأطراف النظيرة الثلاثة. ويوضع ملف طرف نظير واحد في كل مرة في المجلد in على هذا الجهاز."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér dit kort fra out til alle de tre andre enheder. Læg én fil ad gangen fra de andre i denne enheds in."
           }
         },
         "de": {
@@ -7101,6 +7461,12 @@
             "value": "يجب نسخ تعريفك من out إلى الأطراف النظيرة الثلاثة. ويوضع ملف طرف نظير واحد في كل مرة في المجلد in على هذا الجهاز."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér din introduktion fra out til alle de tre andre enheder. Læg én fil ad gangen fra de andre i denne enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7217,6 +7583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يُعدّ D1 روابط منفصلة مع Carol وD2. يمكن لـ D2 استخدام الرابط المقبول لفحص تجريبي لجهة الاتصال. لا يحصل على أي إذن إدارة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 opretter separate forbindelser med Carol og D2. Efter optagelsen kan D2 bruge forbindelsen til et test-kontakttjek. D2 får ingen administrationstilladelse."
           }
         },
         "de": {
@@ -7337,6 +7709,12 @@
             "value": "سيعرّف D1 الجهاز D2 بجهازك وبمفاتيحه التي تم التحقق منها. بعد ذلك يجب على D2 وهذا الجهاز تأكيد مفتاحيهما مباشرة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 introducerer din enhed og dens verificerede nøgler for D2. D2 og denne enhed skal derefter selv bekræfte deres egne nøgler direkte."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7453,6 +7831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "‏D1 · الجهاز الحالي"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Eksisterende enhed"
           }
         },
         "de": {
@@ -7573,6 +7957,12 @@
             "value": "يطلب D2 منك تأكيد استلام فحص جهة الاتصال التجريبي هذا. لا يتم تفويض أي دفع."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 beder dig bekræfte, at du har modtaget dette test-kontakttjek. Der autoriseres ingen betaling."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7689,6 +8079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يمكن لـ D2 تبادل فحوص تجريبية لجهة الاتصال مع جهة الاتصال المحددة بعد التأكيد المباشر للمفتاح. لا يحصل D2 على أي صلاحية إدارة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 kan udveksle test-kontakttjek med den valgte kontakt efter direkte nøglebekræftelse. D2 får ingen administrationsbeføjelser."
           }
         },
         "de": {
@@ -7809,6 +8205,12 @@
             "value": "‏D2 · الجهاز الجديد"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Ny enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7925,6 +8327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "الموعد النهائي ⁨%@⁩"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frist %@"
           }
         },
         "de": {
@@ -8045,6 +8453,12 @@
             "value": "رفض فحص جهة الاتصال التجريبي"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afvis test-kontakttjek"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8161,6 +8575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "اختبار تطويري. يجب مقارنة الأجهزة حضوريًا. لا يمكن لهذا الاختبار الموافقة على دفع."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udviklingstest. Sammenlign enhederne personligt. Denne test kan ikke godkende en betaling."
           }
         },
         "de": {
@@ -8281,6 +8701,12 @@
             "value": "تم تأكيد المسار المباشر لفحص تجريبي لجهة الاتصال"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den direkte rute er bekræftet til et test-kontakttjek"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8397,6 +8823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "التخلص من القبول"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kassér enhedsoptagelsen"
           }
         },
         "de": {
@@ -8517,6 +8949,12 @@
             "value": "هل يتم التخلص من القبول المحفوظ على هذا الجهاز؟"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vil du kassere den gemte enhedsoptagelse på denne enhed?"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8633,6 +9071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "حدث مكرر. لم تتغير السياسة المحلية مرة أخرى."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hændelsen er en dublet. Den lokale politik blev ikke ændret igen."
           }
         },
         "de": {
@@ -8753,6 +9197,12 @@
             "value": "إنهاء الاختبار"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afslut testen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8869,6 +9319,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "هل يتم إنهاء الاختبار؟"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vil du afslutte testen?"
           }
         },
         "de": {
@@ -8989,6 +9445,12 @@
             "value": "تبادل تحديات X-Wing المباشرة وإشعارات الاستلام"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl direkte X-Wing-udfordringer og kvitteringer"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9105,6 +9567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تبادل الملفات عبر USB"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl filer via USB"
           }
         },
         "de": {
@@ -9225,6 +9693,12 @@
             "value": "تبادل حزم إعداد الرابط الخاص"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl opsætningspakker til den private forbindelse"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9341,6 +9815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تبادل البطاقات العامة مع الطرف النظير المحدد"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl offentlige kort med den angivne part"
           }
         },
         "de": {
@@ -9461,6 +9941,12 @@
             "value": "يجب تبادل التعريف عبر USB. على كل جهاز، يُنسخ من out إلى المجلد in على الجهاز الآخر."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl introduktionen via USB. Kopiér på hver enhed out til den anden enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9577,6 +10063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب تبادل عرض الإقران عبر USB. على كل جهاز، يُنسخ من out إلى المجلد in على الجهاز الآخر."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udveksl parringstilbuddet via USB. Kopiér på hver enhed out til den anden enheds in."
           }
         },
         "de": {
@@ -9697,6 +10189,12 @@
             "value": "التصدير للوسيط الناقل"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér til Videresender"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9813,6 +10311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "التصدير للمصوِّت"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér til Stemmegiver"
           }
         },
         "de": {
@@ -9933,6 +10437,12 @@
             "value": "تصدير الحزمة المحفوظة مرة أخرى"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér den gemte pakke igen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10049,6 +10559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تصدير الرد المحفوظ مرة أخرى"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér det gemte svar igen"
           }
         },
         "de": {
@@ -10169,6 +10685,12 @@
             "value": "يجب التصدير لكل مستلم على حدة. يستبدل التصدير التالي محتوى out."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér særskilt til hver modtager. Den næste eksport erstatter out."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10285,6 +10807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "جلب قائمة Google وفحص مفتاح Android"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hent Googles liste, og tjek Android-nøglen"
           }
         },
         "de": {
@@ -10405,6 +10933,12 @@
             "value": "إعادة التوجيه إلى القارئ"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresend til Læser"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10521,6 +11055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "إعادة التوجيه إلى القارئ محظورة. تتطلب نطاق الهوية ودائرة مشتركة عند الوسيط الناقل."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresendelse til Læser er blokeret. Den kræver identitetsomfang og en fælles kreds hos Videresender."
           }
         },
         "de": {
@@ -10641,6 +11181,12 @@
             "value": "المجموعة %lld من %lld، ⁨%@⁩"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe %lld af %lld, %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10757,6 +11303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "قارنتُ رمز البطاقة كاملًا مع الطرف النظير"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeg har sammenlignet hele kortkoden med den anden part"
           }
         },
         "de": {
@@ -10877,6 +11429,12 @@
             "value": "قارنتُ رمز الإعداد كاملًا مع الطرف النظير"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeg har sammenlignet hele opsætningskoden med den anden part"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10993,6 +11551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "نسختُ الإثبات"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeg har kopieret beviset"
           }
         },
         "de": {
@@ -11113,6 +11677,12 @@
             "value": "إذا وصل حدث معاد توجيهه، فيجب وضعه في المجلد in على هذا الجهاز."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommer der en videresendt hændelse, så læg den i denne enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11229,6 +11799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "إذا سجّل المختبِر الآخر مفتاح تأكيد Android، فيجب توفير موقّع APK من مضيفك الموثوق. يؤدي جلب قائمة الإبطال إلى مشاركة عنوان شبكة هذا الجهاز مع Google."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har den anden tester registreret en Android-bekræftelsesnøgle, så angiv APK’ens signeringscertifikat fra din egen betroede vært. Når tilbagekaldelseslisten hentes, får Google denne enheds netværksadresse."
           }
         },
         "de": {
@@ -11349,6 +11925,12 @@
             "value": "يجب حضوريًا فحص الأدوار الأربعة والنطاق والدائرة، ومقارنة رمز البطاقة كاملًا على الشاشات الأربع. ويجب إنهاء الاختبار إذا اختلف أي شيء."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek alle fire roller, omfang og kreds personligt. Sammenlign hele kortkoden på alle fire skærme. Afslut testen, hvis noget er forskelligt."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11465,6 +12047,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب حضوريًا فحص الأدوار الأربعة والنطاق والدائرة، ومقارنة رمز التعريف كاملًا على الشاشات الأربع. ويجب إنهاء الاختبار إذا اختلف أي شيء."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek alle fire roller, omfang og kreds personligt. Sammenlign hele introduktionskoden på alle fire skærme. Afslut testen, hvis noget er forskelligt."
           }
         },
         "de": {
@@ -11585,6 +12173,12 @@
             "value": "الاحتفاظ بالقبول"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behold enhedsoptagelsen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11701,6 +12295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب إبقاء تطبيقات الاختبار مفتوحة. يؤدي البدء إلى استبدال مفتاح الاختبار السابق ومساراته. قد يتطلب التوقيع تفويضين."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold testapps åbne. Når du starter, erstattes den tidligere testnøgle og de tidligere ruter. Signering kan kræve to autorisationer."
           }
         },
         "de": {
@@ -11821,6 +12421,12 @@
             "value": "قفل القبول على هذا الجهاز"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lås enhedsoptagelsen på denne enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -11937,6 +12543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "لا"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nej"
           }
         },
         "de": {
@@ -12057,6 +12669,12 @@
             "value": "لا يوجد إثبات للعرض الموثوق."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet bevis fra en betroet visning."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12173,6 +12791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يطلب أحد الجهازين فحصًا تجريبيًا لجهة الاتصال، ويقرأ الآخر الطلب المشفّر."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den ene enhed beder om et test-kontakttjek. Den anden læser den krypterede anmodning."
           }
         },
         "de": {
@@ -12293,6 +12917,12 @@
             "value": "تغيير تجريبي واحد في السياسة. المجمِّع والمصوِّت ينتميان إلى هوية الاختبار نفسها. يزيل الإصدار 2 إذن الموافقة التجريبية من المصوِّت للهوية كاملة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én testændring af politikken. Indsamler og Stemmegiver hører til den samme testidentitet. Version 2 fjerner tilladelsen til testgodkendelse fra Stemmegiver for hele identiteten."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12409,6 +13039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تغيير تجريبي واحد في السياسة. المجمِّع والمصوِّت ينتميان إلى هوية الاختبار نفسها. يزيل الإصدار 2 إذن الموافقة التجريبية من المصوِّت للعلاقة مع الوسيط الناقل فقط."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én testændring af politikken. Indsamler og Stemmegiver hører til den samme testidentitet. Version 2 fjerner tilladelsen til testgodkendelse fra Stemmegiver, kun for relationen til Videresender."
           }
         },
         "de": {
@@ -12529,6 +13165,12 @@
             "value": "لا يمكن لصوت واحد تغيير السياسة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én stemme kan ikke ændre politikken."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12642,6 +13284,12 @@
     "Pact": {
       "localizations": {
         "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "da": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -12765,6 +13413,12 @@
             "value": "Pact Test"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -12881,6 +13535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يخفي Pact محتواه أثناء تسجيل الشاشة أو عكسها أو مشاركتها."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact skjuler sit indhold, mens skærmen optages, spejles eller deles."
           }
         },
         "de": {
@@ -13001,6 +13661,12 @@
             "value": "رفض Pact التبادل. يجب بدء اختبار جديد مع جميع المشاركين."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact afviste udvekslingen. Start en ny test med alle deltagere."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13117,6 +13783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "رفض Pact هذه العملية. يجب فحص الجهاز والدور وملف الإدخال قبل الاستئناف."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact afviste denne handling. Tjek enheden, rollen og inputfilen, før du genoptager."
           }
         },
         "de": {
@@ -13237,6 +13909,12 @@
             "value": "الجهاز المقترن"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parret enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13353,6 +14031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "جارٍ تجهيز الحزمة المحفوظة…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbereder den gemte pakke…"
           }
         },
         "de": {
@@ -13473,6 +14157,12 @@
             "value": "يجب وضع الحدث الكامل من المجمِّع في المجلد in على هذا الجهاز."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læg den fuldstændige hændelse fra Indsamler i denne enheds in."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13589,6 +14279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب وضع الصوت المشفّر من المصوِّت في المجلد in على هذا الجهاز."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læg den krypterede stemme fra Stemmegiver i denne enheds in."
           }
         },
         "de": {
@@ -13709,6 +14405,12 @@
             "value": "يجب وضع الرد المصدّر قبل التحديث في المجلد in على هذا الجهاز. يظل الموعد النهائي الأصلي ساريًا."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læg det svar, der blev eksporteret før opdateringen, i denne enheds in. Den oprindelige frist gælder stadig."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13825,6 +14527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "النصاب"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quorum"
           }
         },
         "de": {
@@ -13945,6 +14653,12 @@
             "value": "تمت قراءة %lld من 3 ملفات للأطراف النظيرة"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld af 3 filer fra de andre er læst"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14061,6 +14775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "قراءة البطاقة التالية"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs næste kort"
           }
         },
         "de": {
@@ -14181,6 +14901,12 @@
             "value": "قراءة التعريف التالي"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs næste introduktion"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14297,6 +15023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "قراءة الإعداد المشفّر من الطرف النظير"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den anden parts krypterede opsætning"
           }
         },
         "de": {
@@ -14417,6 +15149,12 @@
             "value": "قراءة البطاقة العامة للطرف النظير"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den anden parts offentlige kort"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14533,6 +15271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "قراءة التعريف الموجّه من الجهاز الوسيط"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs formidlerens adresserede introduktion"
           }
         },
         "de": {
@@ -14653,6 +15397,12 @@
             "value": "قراءة الرد المباشر من جهة الاتصال"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs kontaktens direkte svar"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -14769,6 +15519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "قراءة الموافقة الموقّعة من جهة الاتصال"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs kontaktens signerede samtykke"
           }
         },
         "de": {
@@ -14889,6 +15645,12 @@
             "value": "قراءة عرض الجهاز الجديد لجهة الاتصال هذه"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den nye enheds tilbud til denne kontakt"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -15005,6 +15767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "قراءة جهة الاتصال المحددة من الجهاز الوسيط"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den valgte kontakt fra formidleren"
           }
         },
         "de": {
@@ -15125,6 +15893,12 @@
             "value": "قراءة الرد الموقّع على المسار الجديد"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs det signerede svar på den nye rute"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -15241,6 +16015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "قراءة تعريف الطرف الآخر"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den andens introduktion"
           }
         },
         "de": {
@@ -15361,6 +16141,12 @@
             "value": "قراءة عرض الطرف الآخر"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den andens tilbud"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -15477,6 +16263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "قراءة طلب الطرف الآخر"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs den andens anmodning"
           }
         },
         "de": {
@@ -15597,6 +16389,12 @@
             "value": "القارئ"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læser"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -15713,6 +16511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "جارٍ قراءة الرمز"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læser koden"
           }
         },
         "de": {
@@ -15833,6 +16637,12 @@
             "value": "استلام إثباتات الحيازة من الجهاز الجديد"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modtag den nye enheds beviser for nøglebesiddelse"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -15949,6 +16759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "استلام قبول الجهاز الموقّع من الجهاز الوسيط"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modtag den signerede optagelse af enheden fra formidleren"
           }
         },
         "de": {
@@ -16069,6 +16885,12 @@
             "value": "يمكن للمستلمين الاحتفاظ بالأصوات الموقّعة وعرضها. لا يمكن لـ Pact استرجاع نسخة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modtagerne kan gemme og vise de signerede stemmer. Pact kan ikke kalde en kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -16185,6 +17007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "إعادة إصدار الرد المحفوظ لملف الإدخال هذا"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udsted det gemte svar igen til denne inputfil"
           }
         },
         "de": {
@@ -16305,6 +17133,12 @@
             "value": "العلاقة مع الوسيط الناقل"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relationen til Videresender"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -16421,6 +17255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "الوسيط الناقل"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresender"
           }
         },
         "de": {
@@ -16541,6 +17381,12 @@
             "value": "لدى الوسيط الناقل دائرة مشتركة"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videresender har en fælles kreds"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -16657,6 +17503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب إعادة فتح خزنة القبول لفحص الخطوة المحفوظة قبل نقل آخر."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn boksen med optagelsen igen for at tjekke det gemte trin før endnu en overførsel."
           }
         },
         "de": {
@@ -16777,6 +17629,12 @@
             "value": "إعادة إرسال فحص جهة الاتصال التجريبي المحفوظ"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send det gemte test-kontakttjek igen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -16893,6 +17751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "الاستئناف من الخزنة"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genoptag fra boksen"
           }
         },
         "de": {
@@ -17013,6 +17877,12 @@
             "value": "تدوير المفتاح وتوقيع المقترح"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udskift nøglen, og signér forslaget"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -17129,6 +17999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "النطاق"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omfang"
           }
         },
         "de": {
@@ -17249,6 +18125,12 @@
             "value": "الجهاز الثاني"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anden enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -17365,6 +18247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "إرسال تحدي X-Wing المباشر"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send direkte X-Wing-udfordring"
           }
         },
         "de": {
@@ -17485,6 +18373,12 @@
             "value": "إظهار الرمز الحالي"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis den aktuelle kode"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -17601,6 +18495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "توقيع رفض لـ D2"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér en afvisning til D2"
           }
         },
         "de": {
@@ -17721,6 +18621,12 @@
             "value": "توقيع فحص تجريبي لجهة الاتصال لـ Carol"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér et test-kontakttjek til Carol"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -17837,6 +18743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب توقيع اختبار Pact هذا باستخدام ML-DSA-87."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér denne Pact-test med ML-DSA-87."
           }
         },
         "de": {
@@ -17957,6 +18869,12 @@
             "value": "يجب توقيع اختبار Pact هذا باستخدام P-256."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér denne Pact-test med P-256."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -18073,6 +18991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "يجب توقيع هذا الاختبار بمفتاح الإدارة ML-DSA-87."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér denne test med ML-DSA-87-administrationsnøglen."
           }
         },
         "de": {
@@ -18193,6 +19117,12 @@
             "value": "يجب توقيع هذا الاختبار بمفتاح الإدارة P-256."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signér denne test med P-256-administrationsnøglen."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -18309,6 +19239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تم توقيع تأكيد لفحص جهة الاتصال التجريبي"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har signeret en bekræftelse af test-kontakttjekket"
           }
         },
         "de": {
@@ -18429,6 +19365,12 @@
             "value": "تم توقيع رفض"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har signeret en afvisning"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -18545,6 +19487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "بدء القبول بصفة ⁨%@⁩"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start enhedsoptagelsen som %@"
           }
         },
         "de": {
@@ -18665,6 +19613,12 @@
             "value": "بدء الإقران"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start parring"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -18781,6 +19735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "بدء اختبار النصاب"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start quorumtest"
           }
         },
         "de": {
@@ -18901,6 +19861,12 @@
             "value": "يمكن الضغط على مجموعة لتمييزها أثناء القراءة. لا يؤكد ذلك التطابق."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryk på en gruppe for at fremhæve den, mens du læser. Det bekræfter ikke, at de er ens."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -19017,6 +19983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "اختبار"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
           }
         },
         "de": {
@@ -19137,6 +20109,12 @@
             "value": "فحص تجريبي لجهة الاتصال\nمن الجهاز المقترن ⁨%@⁩\nيجب تأكيد استلام طلب الاختبار هذا، أو رفضه. لا يتم تفويض أي دفع."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test-kontakttjek\nFra parret enhed %@\nBekræft, at du har modtaget denne testanmodning, eller afvis. Der autoriseres ingen betaling."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -19253,6 +20231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ربما تم حفظ التغيير. انتهت هذه الجلسة. يجب إنهاء الاختبار على جميع الأجهزة والإقران مرة أخرى."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændringen kan være gemt. Sessionen er afsluttet. Afslut testen på alle enheder, og par igen."
           }
         },
         "de": {
@@ -19373,6 +20357,12 @@
             "value": "الرمز غير متاح. يجب إنهاء هذا الاختبار."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koden er ikke tilgængelig. Afslut denne test."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -19489,6 +20479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "انقضى الموعد النهائي."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fristen er udløbet."
           }
         },
         "de": {
@@ -19609,6 +20605,12 @@
             "value": "الرمز الكامل متطابق على الجهازين"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hele koden er ens på begge enheder"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -19725,6 +20727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "فشلت العملية. يجب بدء اختبار جديد."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handlingen mislykkedes. Start en ny test."
           }
         },
         "de": {
@@ -19845,6 +20853,12 @@
             "value": "أكد الجهاز المقترن فحص جهة الاتصال التجريبي"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den parrede enhed bekræftede test-kontakttjekket"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -19961,6 +20975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "رفض الجهاز المقترن فحص جهة الاتصال التجريبي"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den parrede enhed afviste test-kontakttjekket"
           }
         },
         "de": {
@@ -20081,6 +21101,12 @@
             "value": "يمكن لصاحب الطلب عرض موافقتك على آخرين"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den, der spurgte, kan vise din godkendelse til andre"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -20197,6 +21223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "وصل الرد خلال خمس دقائق."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svaret kom inden for fem minutter."
           }
         },
         "de": {
@@ -20348,6 +21380,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "ينتهي الطلب خلال %lld دقيقة."
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Anmodningen udløber om %lld minut."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Anmodningen udløber om %lld minutter."
                 }
               }
             }
@@ -20711,6 +21761,12 @@
             "value": "ينتهي الطلب خلال دقيقة واحدة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmodningen udløber om 1 minut."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -20827,6 +21883,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ينتهي الطلب خلال أقل من دقيقة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmodningen udløber om mindre end 1 minut."
           }
         },
         "de": {
@@ -20947,6 +22009,12 @@
             "value": "لم يعد الطلب أو الجلسة حاليًا. يجب بدء اختبار آخر."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmodningen eller sessionen er ikke længere aktuel. Start en ny test."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -21063,6 +22131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تعذر على الاختبار الحصول على بيانات إبطال حديثة من Google. انتهت الجلسة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testen kunne ikke hente friske tilbagekaldelsesdata fra Google. Sessionen er afsluttet."
           }
         },
         "de": {
@@ -21183,6 +22257,12 @@
             "value": "تعذر على الاختبار قراءة ملف محمي أو الكتابة فيه. يجب فحص الملفات والبدء من جديد."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testen kunne ikke læse eller skrive en beskyttet fil. Tjek filerne, og start igen."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -21299,6 +22379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ينتهي التبادل غير المكتمل. يجب على جميع المشاركين في الاختبار البدء من جديد بعد ذلك."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den igangværende udveksling stopper. Alle i testen skal derefter starte igen."
           }
         },
         "de": {
@@ -21419,6 +22505,12 @@
             "value": "هذا الجهاز"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne enhed"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -21535,6 +22627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ينهي هذا الاستعادة المحلية وإعادة التصدير. تبقى الحزم التي نُسخت إلى أجهزة أخرى هناك."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det afslutter lokal gendannelse og gentagen eksport. Pakker, der allerede er kopieret til andre enheder, bliver der."
           }
         },
         "de": {
@@ -21655,6 +22753,12 @@
             "value": "يستبدل هذا محتوى out. لا يمكن لمفتاح X-Wing السابق سوى الاستلام لمدة تصل إلى 24 ساعة. تنهي إعادة التشغيل أو عدم دقة الساعة أو تدوير آخر هذه المدة. يبقى الموعد النهائي للطلب كما هو."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette erstatter out. Den tidligere X-Wing-nøgle kan kun modtage i op til 24 timer. En genstart, et usikkert ur eller en ny udskiftning afslutter perioden. Anmodningens frist er uændret."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -21771,6 +22875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "هذه الخطوة لم تعد متاحة. يجب استئناف القبول المعلّق قبل موعده النهائي الأصلي، أو إلغاؤه قبل البدء من جديد."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette trin er ikke længere tilgængeligt. Genoptag en ventende optagelse før dens oprindelige frist, eller annullér den, før du starter igen."
           }
         },
         "de": {
@@ -21891,6 +23001,12 @@
             "value": "للمتابعة بعد إعادة تشغيل التطبيق، يجب فتح قفل هذا الجهاز خلال الدقائق الخمس الأصلية ودون إعادة تشغيل الجهاز."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vil du fortsætte, efter at appen er genstartet, så lås denne enhed op inden for de oprindelige fem minutter og uden at genstarte enheden."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -22007,6 +23123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "لاختبار رد دون اتصال، يجب حفظ الرد الذي صدّره الطرف الآخر على المضيف الموثوق قبل التدوير."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vil du teste et offlinesvar, så gem den anden parts eksporterede svar på den betroede vært, før du udskifter."
           }
         },
         "de": {
@@ -22127,6 +23249,12 @@
             "value": "يجب نقل ملفات الاختبار عبر مضيف USB موثوق. يمكن للمضيف الاحتفاظ بنسخ."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overfør testfiler via en betroet USB-vært. Værten kan beholde kopier."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -22243,6 +23371,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "اكتملت التجربة"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøven er gennemført"
           }
         },
         "de": {
@@ -22363,6 +23497,12 @@
             "value": "تم تحديث مفتاح جهة الاتصال. لا يمكن لـ Pact تصدير الرد المحفوظ مرة أخرى ولا استرجاع نسخة سابقة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktnøglen er opdateret. Pact kan ikke eksportere det gemte svar igen eller kalde en tidligere kopi tilbage."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -22479,6 +23619,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "تم تحديث مفتاح جهة الاتصال. أُغلق هذا الطلب. يجب إنهاء هذا الاختبار على الجهازين والإقران مرة أخرى."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktnøglen er opdateret. Denne anmodning er lukket. Afslut testen på begge enheder, og par igen."
           }
         },
         "de": {
@@ -22599,6 +23745,12 @@
             "value": "يجب استخدام أربعة أجهزة، ولكل منها دور مختلف. ويجب اختيار النطاق نفسه والدائرة نفسها على الأجهزة الأربعة."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug fire enheder. Giv hver sin rolle. Vælg det samme omfang og den samme kreds på alle fire."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -22715,6 +23867,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "عمليات التحقق في الخزنة لهذا القرار: %lld. يفحص Pact الأمر، ويجهّز الملف، ويفحص التصدير. كما يجب تفويض مفتاحَي التوقيع كليهما."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bokstjek til denne beslutning: %lld. Pact tjekker kommandoen, forbereder filen og tjekker eksporten. Du autoriserer også begge signeringsnøgler."
           }
         },
         "de": {
@@ -22835,6 +23993,12 @@
             "value": "تم التحقق من الصوتين وتطبيق الإصدار 2 هنا."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begge stemmer er verificeret, og version 2 er anvendt her."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -22951,6 +24115,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "التحقق من الحدث وتطبيقه"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér og anvend hændelsen"
           }
         },
         "de": {
@@ -23071,6 +24241,12 @@
             "value": "التحقق من نسخة أخرى"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér endnu en kopi"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -23187,6 +24363,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "التحقق من الحزمة الواردة"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér den indkommende pakke"
           }
         },
         "de": {
@@ -23307,6 +24489,12 @@
             "value": "التحقق من الإثبات وتحديث مفتاح جهة الاتصال"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér beviset, og opdatér kontaktnøglen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -23423,6 +24611,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "التحقق من رد الطرف الآخر"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér den andens svar"
           }
         },
         "de": {
@@ -23543,6 +24737,12 @@
             "value": "التحقق من الصوت وتطبيق الحدث"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificér stemmen, og anvend hændelsen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -23659,6 +24859,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "من الإصدار 1 إلى 2 للعلاقة مع الوسيط الناقل فقط. إزالة إذن الموافقة التجريبية من المصوِّت (⁨%@⁩). يبقى إذنا الإدارة كلاهما. يجب أن يوقّع المجمِّع والمصوِّت كلاهما. لا يتم تفويض أي دفع."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version 1 til 2 kun for relationen til Videresender. Fjern tilladelsen til testgodkendelse fra Stemmegiver (%@). Begge administrationstilladelser bevares. Indsamler og Stemmegiver skal begge signere. Der autoriseres ingen betaling."
           }
         },
         "de": {
@@ -23779,6 +24985,12 @@
             "value": "من الإصدار 1 إلى 2 لهوية الاختبار. إزالة إذن الموافقة التجريبية من المصوِّت (⁨%@⁩). يبقى إذنا الإدارة كلاهما. يجب أن يوقّع المجمِّع والمصوِّت كلاهما. لا يتم تفويض أي دفع."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version 1 til 2 for testidentiteten. Fjern tilladelsen til testgodkendelse fra Stemmegiver (%@). Begge administrationstilladelser bevares. Indsamler og Stemmegiver skal begge signere. Der autoriseres ingen betaling."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -23895,6 +25107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "التصويت لصالح إزالة إذن الاختبار"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stem for at fjerne testtilladelsen"
           }
         },
         "de": {
@@ -24015,6 +25233,12 @@
             "value": "المصوِّت"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stemmegiver"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -24131,6 +25355,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "في انتظار ملف"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på en fil"
           }
         },
         "de": {
@@ -24251,6 +25481,12 @@
             "value": "في انتظار العملية"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på handlingen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -24367,6 +25603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "عند الموافقة، يوقّع هذا الجهاز ردك. ويحتفظ صاحب الطلب بالرد الموقّع. ويمكنه عرضه على أشخاص آخرين، ويمكن لهؤلاء التحقق من أن هذا الجهاز وقّعه. لا يمكن لـ Pact استرجاع رد موقّع. ولا يقرر Pact ما إذا كان للرد الموقّع أثر قانوني."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Når du godkender, signerer denne enhed dit svar. Den, der spurgte, gemmer det signerede svar. Personen kan vise det til andre, og de kan tjekke, at denne enhed har signeret det. Pact kan ikke trække et signeret svar tilbage. Pact afgør ikke, om et signeret svar har retsvirkning."
           }
         },
         "de": {
@@ -24487,6 +25729,12 @@
             "value": "هوية الاختبار كاملة"
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hele testidentiteten"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -24603,6 +25851,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "نعم"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja"
           }
         },
         "de": {
@@ -24723,6 +25977,12 @@
             "value": "وقّعت تأكيدًا لـ D2."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har signeret en bekræftelse til D2."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -24841,6 +26101,12 @@
             "value": "وقّعت رفضًا لـ D2."
           }
         },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har signeret en afvisning til D2."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -24957,6 +26223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "جهة اتصال"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kontakt"
           }
         },
         "de": {

@@ -10,6 +10,12 @@
             "value" : "يمسح Pact رموز QR للإقران والنقل القريب والطلبات والردود ونسخ الطوارئ."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact scanner QR-koder til parring, overførsler i nærheden, anmodninger, svar og nødkopier."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,6 +141,12 @@
             "value" : "يستخدم Pact ‏Face ID أو رمز الدخول لفتح بياناته على هذا الجهاز."
           }
         },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bruger Face ID eller din adgangskode til at åbne sine data på denne enhed."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -258,6 +270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يستخدم Pact ‏Bluetooth لنقل ملف بين هاتفين قريبين أثناء فتح التطبيقين."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bruger Bluetooth til at overføre en fil mellem telefoner i nærheden, mens begge apps er åbne."
           }
         },
         "de" : {
