@@ -94,6 +94,12 @@
             "value" : "閉じる"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დახურვა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -253,6 +259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "操作がキャンセルされました"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მოქმედება გაუქმდა"
           }
         },
         "ko" : {
@@ -416,6 +428,12 @@
             "value" : "AnnaとBorisは、端末をペアリングするために会いました。分かれた合意の縁がぴったり合います。両方の端末で両方のコードが一致する必要があります。1文字でも違えば中止します。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ანა და ბორისი თავიანთი ტელეფონების დასაწყვილებლად შეხვდნენ. გაყოფილი შეთანხმების კიდეები ერთმანეთს ერგება. ორივე კოდი ორივე ტელეფონზე უნდა ემთხვეოდეს. თუ ერთი სიმბოლოც განსხვავდება, შეჩერდით."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -575,6 +593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annaは、ペアリングしたBorisの端末に暗号化されたリクエストを送ります。リクエストには、受取人、金額、回答期限が記されています。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ანა დაშიფრულ მოთხოვნას უგზავნის ტელეფონს, რომელთანაც ბორისთან შეხვედრისას დაწყვილდა. მასში მითითებულია მიმღები, თანხა და პასუხის ვადა."
           }
         },
         "ko" : {
@@ -738,6 +762,12 @@
             "value" : "直近の確認時点で、Pactは受信鍵バージョン %@ を保持していました。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ბოლო შემოწმებისას Pact ინახავდა მიმღები გასაღების ვერსიას %@."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -897,6 +927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "戻る"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "უკან"
           }
         },
         "ko" : {
@@ -1060,6 +1096,12 @@
             "value" : "両方の端末に同じサンプルコードが表示されます。2、4、7。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ორივე ტელეფონი ერთსა და იმავე ნიმუშის კოდს აჩვენებს: 2, 4, 7."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1219,6 +1261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未完了のリクエスト用に保持しているバイト数"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ღია მოთხოვნებისთვის შენახული ბაიტები"
           }
         },
         "ko" : {
@@ -1382,6 +1430,12 @@
             "value" : "キャンセル済み"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გაუქმებული"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1541,6 +1595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "整理しても判断の履歴は保持され、新しい記録用の空きは増えません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასუფთავება გადაწყვეტილებების ისტორიას ინახავს და ახალი ჩანაწერებისთვის ადგილს არ ათავისუფლებს."
           }
         },
         "ko" : {
@@ -1704,6 +1764,12 @@
             "value" : "リリース版ではやり取り機能はオフです。プロトコルプロファイルはまだ承認が必要です。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გამოშვებულ ვერსიაში გაცვლა გამორთულია. პროტოკოლის პროფილები ჯერ კიდევ საჭიროებს დამტკიცებას."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1863,6 +1929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "お金を求める依頼は、どう確認すればよいでしょうか。この例では、端末のペアリングやリクエストの送信は行いません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "როგორ შეამოწმებთ ფულის მოთხოვნას? ეს მაგალითი არ აწყვილებს ტელეფონებს და არ აგზავნის მოთხოვნებს."
           }
         },
         "ko" : {
@@ -2026,6 +2098,12 @@
             "value" : "このテスト版では、保管庫の作成、連絡先とのペアリング、リクエストの送信ができます。練習はサンプルデータを使います。端末のペアリングやリクエストの送信は行いません。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ სატესტო ვერსიაში შეგიძლიათ საცავის შექმნა, კონტაქტთან დაწყვილება და მოთხოვნების გაგზავნა. სავარჯიშოები ნიმუშის მონაცემებს იყენებს. ისინი არასდროს აკავშირებს ტელეფონებს და არასდროს აგზავნის მოთხოვნებს."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2185,6 +2263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "鍵バージョン %@"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღების ვერსია %@"
           }
         },
         "ko" : {
@@ -2348,6 +2432,12 @@
             "value" : "Pactは保存データを新しい鍵で暗号化します。データは残ります。以前の鍵には戻せません。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact შენახულ მონაცემებს ახალი გასაღებით შიფრავს. თქვენი მონაცემები რჩება. წინა გასაღებზე დაბრუნება შეუძლებელია."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2507,6 +2597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "記録"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჩანაწერები"
           }
         },
         "ko" : {
@@ -2670,6 +2766,12 @@
             "value" : "未完了のリクエスト用に保持している記録"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ღია მოთხოვნებისთვის შენახული ჩანაწერები"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2829,6 +2931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "暗号化鍵を更新しますか。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შევცვალო დაშიფვრის გასაღები?"
           }
         },
         "ko" : {
@@ -2992,6 +3100,12 @@
             "value" : "使用容量（バイト）"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მეხსიერება, ბაიტი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3151,6 +3265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "答えは「いいえ」。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პასუხია „არა“."
           }
         },
         "ko" : {
@@ -3314,6 +3434,12 @@
             "value" : "キャンセル"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გაუქმება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3473,6 +3599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "変更は未確認"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ცვლილება დაუდასტურებელია"
           }
         },
         "ko" : {
@@ -3636,6 +3768,12 @@
             "value" : "暗号化鍵を変更中"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაშიფვრის გასაღების შეცვლა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3795,6 +3933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "受信鍵を変更中"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მიმღები გასაღების შეცვლა"
           }
         },
         "ko" : {
@@ -3958,6 +4102,12 @@
             "value" : "もう一度確認"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ხელახლა შემოწმება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4117,6 +4267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "受信鍵の保存を確認"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შენახული მიმღები გასაღების შემოწმება"
           }
         },
         "ko" : {
@@ -4280,6 +4436,12 @@
             "value" : "直前の変更を確認してください"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეამოწმეთ ბოლო ცვლილება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4439,6 +4601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "条件と期限を確認してください。承認はそのリクエストにだけ適用されます。詐欺の可能性は否定できません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეამოწმეთ პირობები და ვადა. დამტკიცება მხოლოდ იმ მოთხოვნას ეხება. ის თაღლითობას ვერ გამორიცხავს."
           }
         },
         "ko" : {
@@ -4602,6 +4770,12 @@
             "value" : "設定でパスコードを確認してください。この端末の保管庫を保護するために、Pactにはパスコードが必要です。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეამოწმეთ კოდი „პარამეტრებში“. ამ მოწყობილობაზე საცავის დასაცავად Pact-ს კოდი სჭირდება."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4761,6 +4935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "受信鍵の保存を確認中"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მოწმდება მიმღები გასაღების შენახვა"
           }
         },
         "ko" : {
@@ -4924,6 +5104,12 @@
             "value" : "保管庫を確認中"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავი მოწმდება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5083,6 +5269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "照合する。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეადარეთ."
           }
         },
         "ko" : {
@@ -5246,6 +5438,12 @@
             "value" : "設定を続ける"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაყენების გაგრძელება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5405,6 +5603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この端末の設定を続けてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გააგრძელეთ დაყენება ამ მოწყობილობაზე."
           }
         },
         "ko" : {
@@ -5568,6 +5772,12 @@
             "value" : "設定を続行中"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაყენება გრძელდება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5727,6 +5937,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫を作成"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის შექმნა"
           }
         },
         "ko" : {
@@ -5890,6 +6106,12 @@
             "value" : "保管庫を作成中"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავი იქმნება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6049,6 +6271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "判断する。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გადაწყვიტეთ."
           }
         },
         "ko" : {
@@ -6212,6 +6440,12 @@
             "value" : "端末の認証は一時的に利用できません。後でもう一度確認してください。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მოწყობილობის ავთენტიფიკაცია დროებით მიუწვდომელია. მოგვიანებით შეამოწმეთ."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6371,6 +6605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "端末の対応状況"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მოწყობილობის მხარდაჭერა"
           }
         },
         "ko" : {
@@ -6534,6 +6774,12 @@
             "value" : "暗号化鍵を変更しました。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაშიფვრის გასაღები შეიცვალა."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6693,6 +6939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "明確な条件。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ზუსტი პირობები."
           }
         },
         "ko" : {
@@ -6856,6 +7108,12 @@
             "value" : "例・%lld／%lld"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მაგალითი · %lld / %lld"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7015,6 +7273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "聞き慣れた声。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნაცნობი ხმა."
           }
         },
         "ko" : {
@@ -7178,6 +7442,12 @@
             "value" : "家族用"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ოჯახი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7337,6 +7607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫へ"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავზე გადასვლა"
           }
         },
         "ko" : {
@@ -7500,6 +7776,12 @@
             "value" : "触覚フィードバック"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ვიბრაციული გამოხმაურება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7659,6 +7941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactの仕組み"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "როგორ მუშაობს Pact"
           }
         },
         "ko" : {
@@ -7822,6 +8110,12 @@
             "value" : "設定で「Face IDとパスコード」を開き、パスコードをオンにしてください。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„პარამეტრებში“ გახსენით „Face ID & Passcode“ და ჩართეთ კოდი."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7981,6 +8275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定で「Touch IDとパスコード」を開き、パスコードをオンにしてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„პარამეტრებში“ გახსენით „Touch ID & Passcode“ და ჩართეთ კოდი."
           }
         },
         "ko" : {
@@ -8144,6 +8444,12 @@
             "value" : "設定で端末のパスコードをオンにしてください。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„პარამეტრებში“ ჩართეთ მოწყობილობის კოდი."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8303,6 +8609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "このバージョンでは、端末に保管庫を作成できます。練習はサンプルデータを使います。端末のペアリングやリクエストの送信は行いません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ ვერსიაში შეგიძლიათ ტელეფონზე საცავი შექმნათ. სავარჯიშოები ნიმუშის მონაცემებს იყენებს. ისინი არასდროს აწყვილებს ტელეფონებს და არ აგზავნის მოთხოვნებს."
           }
         },
         "ko" : {
@@ -8466,6 +8778,12 @@
             "value" : "受信リクエスト用の鍵"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შემოსული მოთხოვნების გასაღები"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8625,6 +8943,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "始まりは"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ყველაფერი იწყება"
           }
         },
         "ko" : {
@@ -8788,6 +9112,12 @@
             "value" : "保管庫をロック"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის ჩაკეტვა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8947,6 +9277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫をロックすると、未保存の名前は破棄されます。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის ჩაკეტვისას შეუნახავი სახელი იკარგება."
           }
         },
         "ko" : {
@@ -9110,6 +9446,12 @@
             "value" : "会う。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეხვდით."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9269,6 +9611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "マイ保管庫"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჩემი საცავი"
           }
         },
         "ko" : {
@@ -9432,6 +9780,12 @@
             "value" : "次の場面"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შემდეგი სცენა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9591,6 +9945,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1つの依頼。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ერთი მოთხოვნა."
           }
         },
         "ko" : {
@@ -9754,6 +10114,12 @@
             "value" : "この端末で開く"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ მოწყობილობაზე გახსნა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9910,6 +10276,12 @@
           }
         },
         "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "ka" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -10076,6 +10448,12 @@
             "value" : "Pactは保管庫にアクセスできません。端末のロックを解除して、もう一度確認してください。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-ს საცავზე წვდომა არ აქვს. განბლოკეთ მოწყობილობა და ხელახლა შეამოწმეთ."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10235,6 +10613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactはこの形式を読み取れません。保管庫をもう一度確認してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ამ ფორმატს ვერ კითხულობს. ხელახლა შეამოწმეთ საცავი."
           }
         },
         "ko" : {
@@ -10398,6 +10782,12 @@
             "value" : "Pactは保管庫を検証できません。データを保持して、端末をもう一度確認してください。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact საცავს ვერ ამოწმებს. შეინახეთ მონაცემები და მოწყობილობა ხელახლა შეამოწმეთ."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10557,6 +10947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "戻ると、Pactがもう一度確認します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაბრუნებისას Pact ხელახლა შეამოწმებს."
           }
         },
         "ko" : {
@@ -10720,6 +11116,12 @@
             "value" : "Pactは操作を完了できませんでした。もう一度お試しください。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-მა ოპერაცია ვერ დაასრულა. სცადეთ ხელახლა."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10879,6 +11281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactは、暗号化したデータをこの端末に保存します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact თქვენს დაშიფრულ მონაცემებს ამ მოწყობილობაზე ინახავს."
           }
         },
         "ko" : {
@@ -11042,6 +11450,12 @@
             "value" : "一時停止"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პაუზა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11201,6 +11615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "個人用"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პირადი"
           }
         },
         "ko" : {
@@ -11364,6 +11784,12 @@
             "value" : "再生"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაკვრა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11523,6 +11949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "環境設定"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პარამეტრები"
           }
         },
         "ko" : {
@@ -11686,6 +12118,12 @@
             "value" : "サンプルの回答を読む"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნიმუშის პასუხის წაკითხვა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11845,6 +12283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "本当の依頼？"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნამდვილი თხოვნა?"
           }
         },
         "ko" : {
@@ -12008,6 +12452,12 @@
             "value" : "受信鍵を変更しました。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მიმღები გასაღები შეიცვალა."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12167,6 +12617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "暗号化鍵を更新"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაშიფვრის გასაღების შეცვლა"
           }
         },
         "ko" : {
@@ -12330,6 +12786,12 @@
             "value" : "鍵を更新"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღების შეცვლა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12489,6 +12951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "受信鍵を更新"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მიმღები გასაღების შეცვლა"
           }
         },
         "ko" : {
@@ -12652,6 +13120,12 @@
             "value" : "受信鍵を更新しますか。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შევცვალო მიმღები გასაღები?"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12811,6 +13285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "名前を保存"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "სახელის შენახვა"
           }
         },
         "ko" : {
@@ -12974,6 +13454,12 @@
             "value" : "保存済みの名前"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შენახული სახელი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13133,6 +13619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "名前を保存中"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "სახელი ინახება"
           }
         },
         "ko" : {
@@ -13296,6 +13788,12 @@
             "value" : "例を見る"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მაგალითის ნახვა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13455,6 +13953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "端末のパスコードを設定"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დააყენეთ მოწყობილობის კოდი"
           }
         },
         "ko" : {
@@ -13618,6 +14122,12 @@
             "value" : "設定が完了していません"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაყენება დაუსრულებელია"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13777,6 +14287,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "認証がキャンセルされました"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შესვლა გაუქმდა"
           }
         },
         "ko" : {
@@ -13940,6 +14456,12 @@
             "value" : "署名付きの回答。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ხელმოწერილი პასუხი."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14099,6 +14621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Borisに似た声の人がAnnaに電話をかけ、送金を頼みます。Annaは電話を切ります。依頼した人が誰かを、どうやって確認できるでしょうか。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ბორისის ხმის მსგავსი ხმით ვიღაც ანას ურეკავს და ფულის გადარიცხვას სთხოვს. ანა ყურმილს კიდებს. როგორ შეამოწმოს, ვისგან იყო ეს თხოვნა?"
           }
         },
         "ko" : {
@@ -14262,6 +14790,12 @@
             "value" : "保存データ"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შენახული მონაცემები"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14421,6 +14955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "変更は保存された可能性があります。確認するには保管庫のロックを解除してください。Pactは変更を繰り返しません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ცვლილება შესაძლოა შენახული იყოს. შესამოწმებლად გახსენით საცავი. Pact ცვლილებას არ გაიმეორებს."
           }
         },
         "ko" : {
@@ -14584,6 +15124,12 @@
             "value" : "暗号化鍵は、この端末のデータを保護します。鍵を変更しても保存データは保持されます。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაშიფვრის გასაღები ამ მოწყობილობის მონაცემებს იცავს. მისი შეცვლისას შენახული მონაცემები რჩება."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14743,6 +15289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "鍵を変更すると番号が増えます。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღების შეცვლისას ნომერი იზრდება."
           }
         },
         "ko" : {
@@ -14906,6 +15458,12 @@
             "value" : "以前の鍵でリクエストを受信できるのは最長24時間です。再起動、時計が不確かな場合、または次の鍵更新があると、この期間はすぐに終了します。その後は、以前の鍵宛てのリクエストを開けません。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "წინა გასაღებით მხოლოდ მოთხოვნების მიღებაა შესაძლებელი, არაუმეტეს 24 საათის განმავლობაში. გადატვირთვა, საათის გაურკვეველი მდგომარეობა ან კიდევ ერთი შეცვლა ამ პერიოდს მაშინვე წყვეტს. ამის შემდეგ Pact წინა გასაღებისთვის განკუთვნილ მოთხოვნებს ვერ გახსნის."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15065,6 +15623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "受信鍵は受信リクエストを開きます。保存データは別の鍵が保護します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მიმღები გასაღები შემოსულ მოთხოვნებს ხსნის. შენახულ მონაცემებს ცალკე გასაღები იცავს."
           }
         },
         "ko" : {
@@ -15228,6 +15792,12 @@
             "value" : "保存されている名前が変わりました。もう一度名前を選択するか、保存済みの名前を使ってください。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შენახული სახელი შეიცვალა. სახელი ხელახლა აირჩიეთ ან შენახული გამოიყენეთ."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15387,6 +15957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AnnaがペアリングしたBorisの端末が、このリクエストへの拒否に署名しました。Annaは送金しません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ტელეფონმა, რომელთანაც ანა ბორისთან შეხვედრისას დაწყვილდა, ამ მოთხოვნაზე უარს მოაწერა ხელი. ანა ფულს არ აგზავნის."
           }
         },
         "ko" : {
@@ -15550,6 +16126,12 @@
             "value" : "保存された受信鍵は、この保管庫と一致します。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შენახული მიმღები გასაღები ამ საცავს ემთხვევა."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15709,6 +16291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫が変更されました。もう一度ロックを解除してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავი შეიცვალა. ხელახლა გახსენით."
           }
         },
         "ko" : {
@@ -15872,6 +16460,12 @@
             "value" : "保管庫はロックされています。ロックを解除するには、もう一度確認してください。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავი ჩაკეტილია. გასახსნელად ხელახლა შეამოწმეთ."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16031,6 +16625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "これらの確認は、保管庫へのアクセスはテストしません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს შემოწმებები საცავზე წვდომას არ ამოწმებს."
           }
         },
         "ko" : {
@@ -16194,6 +16794,12 @@
             "value" : "この端末には、鍵用の保護されたハードウェアがありません。保管庫は鍵をシステムのキーチェーンに保管します。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ მოწყობილობას გასაღებებისთვის დაცული აპარატურა არ აქვს. საცავი თავის გასაღებებს სისტემურ Keychain-ში ინახავს."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16353,6 +16959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この端末には、鍵用の保護されたハードウェアがあります。署名鍵には別の確認が必要です。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ მოწყობილობას გასაღებებისთვის დაცული აპარატურა აქვს. ხელმოწერის გასაღებებს ცალკე შემოწმება სჭირდება."
           }
         },
         "ko" : {
@@ -16516,6 +17128,12 @@
             "value" : "この名前は、この端末で保管庫を見分けるのに役立ちます。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს სახელი ამ მოწყობილობაზე საცავის ამოცნობაში გეხმარებათ."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16675,6 +17293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この設定はPactを再起動するまで適用されます。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს პარამეტრი Pact-ის გადატვირთვამდე მოქმედებს."
           }
         },
         "ko" : {
@@ -16838,6 +17462,12 @@
             "value" : "この保管庫は以前の形式を使っています。記録を使うにはアップグレードしてください。アップグレード後は、以前のバージョンのPactでは開けません。アップグレードは元に戻せません。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს საცავი ძველ ფორმატს იყენებს. ჟურნალის გამოსაყენებლად განაახლეთ. განახლების შემდეგ Pact-ის ძველი ვერსიები მას ვერ გახსნის. განახლების გაუქმება შეუძლებელია."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16997,6 +17627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この保管庫は現在の形式を使っています。記録に表示されるのは、この端末内の記録だけです。リリース版ではやり取り機能はオフです。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს საცავი მიმდინარე ფორმატს იყენებს. ჟურნალი მხოლოდ ლოკალურ ჩანაწერებს აჩვენებს. გამოშვებულ ვერსიაში გაცვლა გამორთულია."
           }
         },
         "ko" : {
@@ -17160,6 +17796,12 @@
             "value" : "保管庫の形式を確認するには、保管庫のロックを解除して「ローカル記録」を開いてください。記録を準備すると、以前の形式の保管庫はアップグレードされます。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის ფორმატის სანახავად გახსენით საცავი, შემდეგ გახსენით „ლოკალური ჟურნალი“. ჟურნალის მომზადება ძველი ფორმატის საცავს აახლებს."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17319,6 +17961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "もう一度試す"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ხელახლა ცდა"
           }
         },
         "ko" : {
@@ -17482,6 +18130,12 @@
             "value" : "試して"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "სცადეთ"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17641,6 +18295,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サンプルコードを試す"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნიმუშის კოდების ცდა"
           }
         },
         "ko" : {
@@ -17804,6 +18464,12 @@
             "value" : "保管庫のロックを解除"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის გახსნა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17963,6 +18629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫のロックを解除中"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავი იხსნება"
           }
         },
         "ko" : {
@@ -18126,6 +18798,12 @@
             "value" : "未保存の変更"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეუნახავი ცვლილება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18285,6 +18963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "生体認証または端末のパスコードを使ってください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გამოიყენეთ ბიომეტრიული ავთენტიფიკაცია ან მოწყობილობის კოდი."
           }
         },
         "ko" : {
@@ -18448,6 +19132,12 @@
             "value" : "保存済みの名前を使う"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შენახული სახელის გამოყენება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18607,6 +19297,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "端末のパスコードを使ってください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გამოიყენეთ მოწყობილობის კოდი."
           }
         },
         "ko" : {
@@ -18770,6 +19466,12 @@
             "value" : "保管庫"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18929,6 +19631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫を確認しました。現在の値を確認してください。Pactは変更を繰り返していません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავი შემოწმდა. გადახედეთ მიმდინარე მნიშვნელობებს. Pact-ს ცვლილება არ გაუმეორებია."
           }
         },
         "ko" : {
@@ -19092,6 +19800,12 @@
             "value" : "保管庫はロックされています"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავი ჩაკეტილია"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19251,6 +19965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫の名前"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის სახელი"
           }
         },
         "ko" : {
@@ -19414,6 +20134,12 @@
             "value" : "保管庫の名前を保存しました。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის სახელი შენახულია."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19573,6 +20299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫を利用できません"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავი მიუწვდომელია"
           }
         },
         "ko" : {
@@ -19736,6 +20468,12 @@
             "value" : "もし回答が"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "რა მოხდება, თუ პასუხი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19895,6 +20633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仕事用"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "სამსახური"
           }
         },
         "ko" : {
@@ -20058,6 +20802,12 @@
             "value" : "ローカル保管庫"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "თქვენი ლოკალური საცავი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20217,6 +20967,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫はロックされています。準備ができたらもう一度お試しください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "თქვენი საცავი ჩაკეტილია. როცა მზად იქნებით, ხელახლა სცადეთ."
           }
         },
         "ko" : {
@@ -20380,6 +21136,12 @@
             "value" : "対面。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პირისპირ."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20539,6 +21301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「はい」なら？"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "იქნება „კი“?"
           }
         },
         "ko" : {
@@ -20702,6 +21470,12 @@
             "value" : "みましょう。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "თავად."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20861,6 +21635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ローカル記録"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ლოკალური ჟურნალი"
           }
         },
         "ko" : {
@@ -21024,6 +21804,12 @@
             "value" : "未準備"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "არ არის მომზადებული"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21183,6 +21969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "準備済み"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მომზადებულია"
           }
         },
         "ko" : {
@@ -21346,6 +22138,12 @@
             "value" : "ローカル記録を準備しました。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ლოკალური ჟურნალი მომზადდა."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21505,6 +22303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ローカルの連絡先はありません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ლოკალური კონტაქტები არ არის."
           }
         },
         "ko" : {
@@ -21668,6 +22472,12 @@
             "value" : "この端末の連絡先の制限とリクエスト履歴を記録する、非公開の記録を準備します。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მოამზადეთ პირადი ჟურნალი ამ მოწყობილობაზე კონტაქტების შეზღუდვებისა და მოთხოვნების ისტორიისთვის."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21827,6 +22637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "記録を準備中"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჟურნალი მზადდება"
           }
         },
         "ko" : {
@@ -21990,6 +22806,12 @@
             "value" : "記録を準備"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჟურნალის მომზადება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22149,6 +22971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "アップグレードしても、試用データは読み込まれず、公開のやり取り機能も有効になりません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "განახლება საცდელ მონაცემებს არ შემოიტანს და საჯარო გაცვლას არ ჩართავს."
           }
         },
         "ko" : {
@@ -22312,6 +23140,12 @@
             "value" : "この保管庫をアップグレードしますか。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "განვაახლო ეს საცავი?"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22471,6 +23305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫をアップグレード"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის განახლება"
           }
         },
         "ko" : {
@@ -22634,6 +23474,12 @@
             "value" : "以前のバージョンのPactでは、この保管庫を開けなくなります。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-ის ძველი ვერსიები ამ საცავს ვეღარ გახსნის."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22793,6 +23639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "受信したリクエスト"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მიღებული მოთხოვნა"
           }
         },
         "ko" : {
@@ -22956,6 +23808,12 @@
             "value" : "送信したリクエスト"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გაგზავნილი მოთხოვნა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23115,6 +23973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "期限"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ვადა"
           }
         },
         "ko" : {
@@ -23278,6 +24142,12 @@
             "value" : "有効"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "აქტიური"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23437,6 +24307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一時停止中"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეჩერებული"
           }
         },
         "ko" : {
@@ -23600,6 +24476,12 @@
             "value" : "取り消し済み"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნდობა გაუქმებულია"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23759,6 +24641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "確認待ち"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "განხილვას ელოდება"
           }
         },
         "ko" : {
@@ -23922,6 +24810,12 @@
             "value" : "回答待ち"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პასუხს ელოდება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24081,6 +24975,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "承認済み"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დამტკიცებული"
           }
         },
         "ko" : {
@@ -24244,6 +25144,12 @@
             "value" : "拒否済み"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "უარყოფილი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24403,6 +25309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "期限切れ"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ვადაგასული"
           }
         },
         "ko" : {
@@ -24566,6 +25478,12 @@
             "value" : "信頼の変更により無効"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ძალადაკარგულია ნდობის ცვლილების გამო"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24725,6 +25643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "アクセス履歴"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "წვდომის ისტორია"
           }
         },
         "ko" : {
@@ -24888,6 +25812,12 @@
             "value" : "新しい確認が必要です。回答は保存されていません。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საჭიროა ახალი განხილვა. პასუხი არ შენახულა."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25047,6 +25977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "回答をお待ちください。リクエストを繰り返さないでください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაელოდეთ პასუხს. მოთხოვნა არ გაიმეოროთ."
           }
         },
         "ko" : {
@@ -25210,6 +26146,12 @@
             "value" : "回答は保存されました。もう一度署名しないでください。ここでは配信できません。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პასუხი შენახულია. ხელახლა ხელი არ მოაწეროთ. მიწოდება აქ მიუწვდომელია."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25369,6 +26311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存した結果を確認してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეამოწმეთ შენახული შედეგი."
           }
         },
         "ko" : {
@@ -25532,6 +26480,12 @@
             "value" : "保存された状態を確認するには、保管庫をロックして開き直してください。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შენახული მდგომარეობის შესამოწმებლად ჩაკეტეთ და ხელახლა გახსენით საცავი."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25691,6 +26645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新しいリクエストの前に、アクセス制限を解消してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ახალ მოთხოვნამდე მოხსენით წვდომის შეზღუდვა."
           }
         },
         "ko" : {
@@ -25854,6 +26814,12 @@
             "value" : "記録はほぼいっぱいです。新しい項目が入らない可能性があります。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჟურნალი თითქმის სავსეა. ახალი ჩანაწერი შესაძლოა არ ჩაეტიოს."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26013,6 +26979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "削除できるバイト数"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "წასაშლელად გამოსადეგი ბაიტები"
           }
         },
         "ko" : {
@@ -26176,6 +27148,12 @@
             "value" : "記録の容量"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჟურნალის ტევადობა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26335,6 +27313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "診断"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დიაგნოსტიკა"
           }
         },
         "ko" : {
@@ -26498,6 +27482,12 @@
             "value" : "端末の確認"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მოწყობილობის შემოწმებები"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26657,6 +27647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ビルドレポートを共有"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ანაწყობის ანგარიშის გაზიარება"
           }
         },
         "ko" : {
@@ -26820,6 +27816,12 @@
             "value" : "Pactはコアのバージョンを読み取れませんでした。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-მა ბირთვის ვერსია ვერ წაიკითხა."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26979,6 +27981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ビルドレポート"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ანაწყობის ანგარიში"
           }
         },
         "ko" : {
@@ -27142,6 +28150,12 @@
             "value" : "共有されるのはこのセクションのテキストだけです。端末の確認結果はこの端末に残ります。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ზიარდება მხოლოდ ამ განყოფილების ტექსტი. მოწყობილობის შემოწმებები ამ ტელეფონში რჩება."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27301,6 +28315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "リクエストと回答のデータを削除しますか。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "წავშალო მოთხოვნისა და პასუხის მონაცემები?"
           }
         },
         "ko" : {
@@ -27464,6 +28484,12 @@
             "value" : "終了した項目のデータを削除"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დახურული ჩანაწერების მონაცემების წაშლა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27623,6 +28649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "リクエストと回答のデータを削除しました。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მოთხოვნისა და პასუხის მონაცემები წაიშალა."
           }
         },
         "ko" : {
@@ -27786,6 +28818,12 @@
             "value" : "期限から自動整理までの日数"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დღეები ვადიდან ავტომატურ გასუფთავებამდე"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27945,6 +28983,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近のものを含め、終了した項目のリクエストと回答のデータを完全に削除します。保留中の操作と、配信できる回答は保持されます。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს სამუდამოდ შლის დახურული, მათ შორის ბოლოდროინდელი, ჩანაწერების მოთხოვნისა და პასუხის მონაცემებს. მომლოდინე ოპერაციები და ჯერ კიდევ მისაწოდებელი პასუხები ინახება."
           }
         },
         "ko" : {
@@ -28108,6 +29152,12 @@
             "value" : "ローカル名は、この連絡先の検証にはなりません。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ლოკალური სახელი ამ კონტაქტს არ ამოწმებს."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28267,6 +29317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再起動や時計の変更で、期間が早く終了することがあります。現在の状態を確認するには、保管庫を開き直してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გადატვირთვამ ან საათის შეცვლამ დროის ფანჯარა შესაძლოა ადრე დახუროს. მიმდინარე მდგომარეობის შესამოწმებლად საცავი ხელახლა გახსენით."
           }
         },
         "ko" : {

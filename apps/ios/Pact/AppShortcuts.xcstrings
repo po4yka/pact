@@ -94,6 +94,12 @@
             "value" : "${applicationName}でリクエストを準備"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მოთხოვნის მომზადება აპში ${applicationName}"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -253,6 +259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName}をロック"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჩაკეტე ${applicationName}"
           }
         },
         "ko" : {
@@ -416,6 +428,12 @@
             "value" : "${applicationName}の保管庫をロック"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის ჩაკეტვა აპში ${applicationName}"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -575,6 +593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName}を開く"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გახსენი ${applicationName}"
           }
         },
         "ko" : {

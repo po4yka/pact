@@ -95,6 +95,12 @@
             "value" : "未検証"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შემოთავაზებულია ცვლილება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -254,6 +260,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "読み取ったコードの部分：%lld／%lld"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "წაკითხულია კოდის ნაწილები: %lld / %lld"
           }
         },
         "ko" : {
@@ -418,6 +430,12 @@
             "value" : "鍵データが古い可能性があります"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღების მონაცემები შესაძლოა მოძველებული იყოს"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -578,6 +596,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新しい鍵が確認待ちです"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ახალი გასაღებები შემოწმებას ელოდება"
           }
         },
         "ko" : {
@@ -742,6 +766,12 @@
             "value" : "対面で検証済み"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეუმოწმებელი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -901,6 +931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "画面の収録、ミラーリング、共有の間、Pactは内容を非表示にします。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact შიგთავსს მალავს, როცა ეკრანი იწერება, დუბლირდება ან ზიარდება."
           }
         },
         "ko" : {
@@ -1065,6 +1101,12 @@
             "value" : "この端末で一時停止中"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეჩერებულია ამ მოწყობილობაზე"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1224,6 +1266,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "コードを読み取り中"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "კოდი იკითხება"
           }
         },
         "ko" : {
@@ -1388,6 +1436,12 @@
             "value" : "取り消し済み"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნდობა გაუქმებულია"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1548,6 +1602,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "対面で確認済み"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პირისპირ შემოწმებული"
           }
         },
         "ko" : {
