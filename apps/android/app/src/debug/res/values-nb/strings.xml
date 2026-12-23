@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Ny forespørsel</string>
+    <string name="camera_unavailable">Pact kan ikke lese koder med kameraet nå. Lukk denne skjermen og prøv igjen, eller bruk en fil hvis denne skjermen tilbyr det.</string>
+    <string name="welcome_practice_text">I denne testversjonen kan du opprette et hvelv, parkoble med en kontakt og sende forespørsler. Øvelsene bruker eksempeldata. De parkobler aldri telefoner og sender aldri forespørsler.</string>
+</resources>

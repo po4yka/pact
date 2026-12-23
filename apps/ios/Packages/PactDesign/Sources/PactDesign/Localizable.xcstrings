@@ -65,6 +65,12 @@
             "value" : "변경 제안됨"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endring foreslått"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -188,6 +194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "읽은 코드 조각: %2$lld개 중 %1$lld개"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodedeler lest: %lld av %lld"
           }
         },
         "nl" : {
@@ -316,6 +328,12 @@
             "value" : "키 데이터가 오래됐을 수 있음"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøkkeldata kan være utdatert"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -440,6 +458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새 키 확인 대기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye nøkler venter på verifisering"
           }
         },
         "nl" : {
@@ -568,6 +592,12 @@
             "value" : "확인 안 됨"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke verifisert"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -691,6 +721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "화면을 녹화, 미러링 또는 공유하는 동안 Pact는 내용을 숨겨요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skjuler innholdet mens skjermen tas opp, speiles eller deles."
           }
         },
         "nl" : {
@@ -819,6 +855,12 @@
             "value" : "이 기기에서 일시 중지됨"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satt på pause på denne enheten"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -942,6 +984,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "코드 읽는 중"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leser kode"
           }
         },
         "nl" : {
@@ -1070,6 +1118,12 @@
             "value" : "철회됨"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbakekalt"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1194,6 +1248,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "직접 만나 확인됨"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifisert ved personlig møte"
           }
         },
         "nl" : {

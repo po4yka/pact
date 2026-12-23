@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Om Pact</string>
+    <string name="about_core_version_label">Versjon av Rust-kjernen</string>
+    <string name="about_profiles_title">Kryptografiske profiler</string>
+    <string name="about_profiles_note">Disse profilformatene er under vurdering.</string>
+    <string name="about_loading">Laster inn</string>
+    <string name="about_retry">Prøv igjen</string>
+
+    <string name="about_technical">Tekniske detaljer</string>
+    <string name="profile_used">Brukes i denne versjonen</string>
+    <string name="profile_unused">Brukes ikke i denne versjonen</string>
+    <string name="profile_select">Velg en profil</string>
+    <string name="profile_back">Tilbake til profilene</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">Denne versjonen av Pact kjenner ikke denne profilen.</string>
+
+    <string name="profile_purpose_signature">Digitale signaturer</string>
+    <string name="profile_purpose_capsule_encryption">Kryptering av kapsler</string>
+    <string name="profile_purpose_local_storage_encryption">Kryptering av hvelvet</string>
+
+    <string name="profile_status_implemented_candidate">Implementert kandidat</string>
+    <string name="profile_status_implemented_candidate_description">Pact bruker denne kandidaten til å kryptere lokale hvelvdata. Formatet er under vurdering.</string>
+    <string name="profile_status_candidate">Kandidat</string>
+    <string name="profile_status_candidate_description">Denne profilen er under vurdering. Denne versjonen av Pact bruker den ikke.</string>
+
+    <string name="error_unsupported_capability">Denne enheten eller denne versjonen av Pact har ikke den nødvendige funksjonen.</string>
+    <string name="error_locked">Pact er låst.</string>
+    <string name="error_cancelled">Operasjonen ble avbrutt.</string>
+    <string name="error_invalid_evidence">Et bevis er ikke gyldig. Pact avviste operasjonen.</string>
+    <string name="error_stale_state">Dataene er ikke oppdaterte. Pact avviste operasjonen.</string>
+    <string name="error_storage_failure">Pact kunne ikke lese eller skrive dataene sine.</string>
+    <string name="error_malformed_input">Dataene har feil format. Pact avviste dem.</string>
+    <string name="error_internal_failure">Pact hadde en intern feil. Operasjonen har ikke noe resultat.</string>
+    <string name="error_outcome_unknown">Pact kunne ikke bekrefte resultatet. Åpne dataene igjen for å se gjeldende tilstand.</string>
+    <string name="about_token_label">Delt Pact-segl</string>
+    <string name="about_token_open">Skill halvdelene</string>
+    <string name="about_token_close">Sett sammen halvdelene</string>
+    <string name="about_token_apart">Atskilt</string>
+    <string name="about_token_aligned">Satt sammen</string>
+    <string name="about_token_story">Snittet og seglet viser hvordan de to halvdelene av en avtale passer sammen. I Pact sammenligner du og kontakten din koder.</string>
+    <string name="about_token_hint">Trykk på seglet eller dra det sidelengs.</string>
+    <string name="about_token_tap">Trykk på seglet for å skille eller sette sammen halvdelene.</string>
+    <string name="diagnostics">Diagnostikk</string>
+    <string name="diagnostics_policy">Utveksling er slått av i utgivelsesversjonen. Protokollprofilene må fortsatt godkjennes.</string>
+    <string name="diagnostics_format">Lås opp hvelvet og åpne Lokal logg for å se gjeldende format. Et hvelv i et tidligere format må oppgraderes før du kan bruke loggen.</string>
+    <string name="diagnostics_report">Byggrapport</string>
+    <string name="diagnostics_privacy">Bare denne rapporten deles. Enhetskontrollene forblir på denne telefonen.</string>
+    <string name="diagnostics_share">Del byggrapporten</string>
+    <string name="diagnostics_close">Lukk</string>
+    <string name="diagnostics_unavailable">Pact kunne ikke lese kjerneversjonen.</string>
+    <string name="diagnostics_share_failed">Pact kunne ikke åpne delingsmenyen.</string>
+</resources>

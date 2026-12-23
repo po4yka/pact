@@ -64,6 +64,12 @@
             "value" : "각 쌍을 비교하세요. 페어링되는 기기는 없어요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammenlign hvert par. Ingen enheter er parkoblet."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -187,6 +193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "표시는 읽던 위치를 기억하는 데만 써요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markeringene hjelper deg bare med å holde oversikten."
           }
         },
         "nl" : {
@@ -314,6 +326,12 @@
             "value" : "연락처 열기"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne kontakter"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -437,6 +455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청 열기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne forespørsler"
           }
         },
         "nl" : {
@@ -564,6 +588,12 @@
             "value" : "다시 시도"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igjen"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -687,6 +717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기는 코드 스캔을 지원하지 않아요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne enheten støtter ikke kodeskanning."
           }
         },
         "nl" : {
@@ -814,6 +850,12 @@
             "value" : "코드 스캐너 사용 불가"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodeskanneren er ikke tilgjengelig"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -937,6 +979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "화면 잠금을 설정한 후 공유 항목을 다시 여세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angi en skjermlås, og åpne deretter det delte elementet igjen."
           }
         },
         "nl" : {
@@ -1064,6 +1112,12 @@
             "value" : "Pact가 이 항목을 열 수 없었어요. 화면 녹화 중이면 중지한 후 항목을 다시 여세요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke åpne dette elementet. Stopp skjermopptaket hvis det er aktivt, og åpne elementet igjen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1187,6 +1241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 열기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne igjen"
           }
         },
         "nl" : {
@@ -1314,6 +1374,12 @@
             "value" : "닫기"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukk"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1437,6 +1503,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 설정은 Pact를 다시 시작할 때까지 적용돼요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne innstillingen gjelder til du starter Pact på nytt."
           }
         },
         "nl" : {
@@ -1564,6 +1636,12 @@
             "value" : "설정"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Innstillinger"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1687,6 +1765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "연습 종료"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avslutt øvingen"
           }
         },
         "nl" : {
@@ -1814,6 +1898,12 @@
             "value" : "예시 코드 비교"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammenlign eksempelkoder"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1937,6 +2027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예시 응답 읽기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les et eksempelsvar"
           }
         },
         "nl" : {
@@ -2064,6 +2160,12 @@
             "value" : "햅틱 피드백"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptisk tilbakemelding"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2187,6 +2289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact의 시스템 설정"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systeminnstillinger for Pact"
           }
         },
         "nl" : {
@@ -2314,6 +2422,12 @@
             "value" : "Pact 정보"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om Pact"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2437,6 +2551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시험 모드예요. 페어링하거나 테스트 교환을 재개하려면 ‘연락처’를 여세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøvemodus. Åpne Kontakter for å parkoble eller gjenoppta en testutveksling."
           }
         },
         "nl" : {
@@ -2564,6 +2684,12 @@
             "value" : "로컬 모드예요. 예시 응답을 사용해 보세요. 초안은 미리 볼 수 있지만 보낼 수는 없어요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokal modus. Prøv et eksempelsvar. Du kan forhåndsvise utkast, men du kan ikke sende dem."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2687,6 +2813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "완료"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferdig"
           }
         },
         "nl" : {
@@ -2814,6 +2946,12 @@
             "value" : "요청 준비"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klargjør forespørsel"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2937,6 +3075,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact에서 ‘요청’을 열어 연락처를 선택하세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne Forespørsler i Pact for å velge en kontakt."
           }
         },
         "nl" : {
@@ -3064,6 +3208,12 @@
             "value" : "늦게 온 응답으로는 이 요청을 확인할 수 없어요. 필요하면 새로 확인을 시작하세요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et for sent svar kan ikke bekrefte denne forespørselen. Start en ny kontroll ved behov."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3187,6 +3337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서명이 예상한 키와 일치하지 않아요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En signatur samsvarer ikke med den forventede nøkkelen."
           }
         },
         "nl" : {
@@ -3314,6 +3470,12 @@
             "value" : "정보"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3437,6 +3599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모든 줄이 일치함"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle rader er like"
           }
         },
         "nl" : {
@@ -3564,6 +3732,12 @@
             "value" : "모든 줄이 일치해요. 실제 확인에서는 함께 있는 사람이 누구인지도 확인해야 해요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle rader er like. En ekte kontroll krever også at du bekrefter hvem som er der sammen med deg."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3687,6 +3861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설명 확인"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller forklaringen"
           }
         },
         "nl" : {
@@ -3814,6 +3994,12 @@
             "value" : "다시 시도하기 전에 저장된 상태를 확인하세요. 중단됐다는 사실이 전송 실패의 증거는 아니에요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller den lagrede tilstanden før du prøver igjen. Et avbrudd beviser ikke at sendingen mislyktes."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3937,6 +4123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "각 쌍을 비교하세요. 표시는 읽던 위치를 기억하는 데만 써요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammenlign hvert par. Markeringene hjelper deg bare med å holde oversikten."
           }
         },
         "nl" : {
@@ -4064,6 +4256,12 @@
             "value" : "두 코드 비교"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammenlign to koder"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4187,6 +4385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "연락처"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakter"
           }
         },
         "nl" : {
@@ -4314,6 +4518,12 @@
             "value" : "정답"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riktig"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4437,6 +4647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정답: %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riktig svar: %@"
           }
         },
         "nl" : {
@@ -4564,6 +4780,12 @@
             "value" : "기한 만료"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fristen har gått ut"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4687,6 +4909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예시 %lld/%lld"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempel %lld av %lld"
           }
         },
         "nl" : {
@@ -4814,6 +5042,12 @@
             "value" : "보관함 잠금"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås hvelvet"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4937,6 +5171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact의 보관함을 잠가요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Låser hvelvet i Pact."
           }
         },
         "nl" : {
@@ -5064,6 +5304,12 @@
             "value" : "새 코드"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye koder"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5187,6 +5433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다음 예시"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neste eksempel"
           }
         },
         "nl" : {
@@ -5314,6 +5566,12 @@
             "value" : "Pact 열기"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne Pact"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5437,6 +5695,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact를 열어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpner Pact."
           }
         },
         "nl" : {
@@ -5564,6 +5828,12 @@
             "value" : "결과 알 수 없음"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukjent utfall"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5687,6 +5957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "연습"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Øving"
           }
         },
         "nl" : {
@@ -5814,6 +6090,12 @@
             "value" : "연습 전용이에요. 이 연습에서는 요청을 보내지 않아요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bare øving. Denne øvelsen sender ingen forespørsler."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5937,6 +6219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "응답 읽기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les et svar"
           }
         },
         "nl" : {
@@ -6064,6 +6352,12 @@
             "value" : "응답 확인 실패"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svaret kunne ikke verifiseres"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6187,6 +6481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청 승인됨"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forespørselen er godkjent"
           }
         },
         "nl" : {
@@ -6314,6 +6614,12 @@
             "value" : "요청 거절됨"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forespørselen er avslått"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6437,6 +6743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forespørsler"
           }
         },
         "nl" : {
@@ -6564,6 +6876,12 @@
             "value" : "%lld번 줄"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %lld"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6687,6 +7005,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 시작"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start på nytt"
           }
         },
         "nl" : {
@@ -6814,6 +7138,12 @@
             "value" : "앱이 응답 전송 결과를 확인하기 전에 종료됐어요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appen ble lukket før den kunne verifisere om et svar ble sendt."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6937,6 +7267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld번 줄의 코드가 달라요. 비교를 중지하세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodene er forskjellige i rad %lld. Stopp sammenligningen."
           }
         },
         "nl" : {
@@ -7064,6 +7400,12 @@
             "value" : "응답이 도착하기 전에 기한이 지났어요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fristen gikk ut før svaret kom."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7187,6 +7529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기기가 이 요청을 승인했어요. 이것이 송금이 이루어졌다는 증거는 아니에요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheten godkjente denne forespørselen. Dette beviser ikke at en betaling har skjedd."
           }
         },
         "nl" : {
@@ -7314,6 +7662,12 @@
             "value" : "기기가 거절에 서명했어요. 두 서명 모두 유효해요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheten signerte et avslag. Begge signaturene er gyldige."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7437,6 +7791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기기가 승인에 서명했어요. 두 서명과 기한이 모두 확인을 통과했어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enheten signerte en godkjenning. Begge signaturene er gyldige, og fristkontrollen er bestått."
           }
         },
         "nl" : {
@@ -7564,6 +7924,12 @@
             "value" : "서명은 어느 기기 키가 응답에 서명했는지 보여 줘요. 그 기기가 요청을 거절했어요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaturene viser hvilke enhetsnøkler som signerte svaret. Enheten avslo forespørselen."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7687,6 +8053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함이 잠겼어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvelvet er låst."
           }
         },
         "nl" : {
@@ -7814,6 +8186,12 @@
             "value" : "이 기기의 보호된 Pact 데이터를 잠금 해제하세요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås opp beskyttede Pact-data på denne enheten."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7937,6 +8315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvelv"
           }
         },
         "nl" : {
@@ -8064,6 +8448,12 @@
             "value" : "어떤 결론을 내릴 수 있나요?"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hva kan du konkludere?"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8187,6 +8577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "직접 만나면 각 휴대전화에 열이 하나씩 표시돼요. 번호가 같은 줄을 비교하세요. 글자가 하나라도 다르면 중지하세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ved personlig møte viser hver telefon én kolonne. Sammenlign rader med samme nummer. Stopp hvis et tegn er forskjellig."
           }
         },
         "nl" : {
@@ -8314,6 +8710,12 @@
             "value" : "이 응답은 신뢰할 수 없어요. 직접 만나 함께 키를 확인하세요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan ikke stole på dette svaret. Kontroller nøklene sammen ved personlig møte."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8437,6 +8839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "내 답: %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditt svar: %@"
           }
         },
         "nl" : {
@@ -8564,6 +8972,12 @@
             "value" : "새 Pact 요청"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny Pact-forespørsel"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8687,6 +9101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "진단"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostikk"
           }
         },
         "nl" : {
@@ -8814,6 +9234,12 @@
             "value" : "표시한 줄: %lld/%lld"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markerte rader: %lld av %lld"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8937,6 +9363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "코드가 다름"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodene er forskjellige"
           }
         },
         "nl" : {
@@ -9064,6 +9496,12 @@
             "value" : "어느 줄이 다른가요?"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvilken rad er forskjellig?"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9187,6 +9625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예시"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempler"
           }
         },
         "nl" : {
@@ -9314,6 +9758,12 @@
             "value" : "코드"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koder"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9437,6 +9887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예시 응답"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempelsvar"
           }
         },
         "nl" : {
@@ -9564,6 +10020,12 @@
             "value" : "연습 전용이에요. 페어링되는 기기는 없어요."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bare øving. Ingen enheter er parkoblet."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9687,6 +10149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예시 코드"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempelkoder"
           }
         },
         "nl" : {

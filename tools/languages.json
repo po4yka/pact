@@ -258,5 +258,16 @@
     "(?:بمستوى|بدرجة|من\\s+الدرجة|بمعايير)\\s+(?:ال)?عسكري",
     "(?:التحويل|النقل)\\s+آمن",
     "لا\\s+يمكن\\s+(?:اختراق|كسر|تزوير|قرصنة)"
+  ],
+  "nb": [
+    "\\buknekkelig",
+    "\\buhackbar",
+    "\\bkvante[-\\s]?(?:sikker|trygg|resistent|bestandig)",
+    "\\b(?:svindel|innbrudd|et\\s+innbrudd|angrep|et\\s+angrep|forfalskning)\\s+er\\s+(?:helt\\s+)?umulig",
+    "\\b(?:100\\s*%|helt|fullstendig|totalt|perfekt|absolutt)\\s+(?:sikker|trygg)",
+    "\\bgarantert\\s+(?:sikker|trygg)",
+    "\\bmilitær(?:\\s+|-)?(?:grad|kvalitet|standard|nivå)",
+    "\\boverføringen\\s+er\\s+(?:sikker|trygg)",
+    "\\bkan\\s+ikke\\s+(?:bli\\s+)?(?:hackes|hacket|knekkes|knekt|forfalskes|forfalsket|brytes|brutt)"
   ]
 }
