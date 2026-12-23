@@ -28,6 +28,12 @@
             "value" : "%@, non utilisé ici, %@"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, यहाँ इस्तेमाल नहीं होता, %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -103,6 +109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, utilisé ici, %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, यहाँ इस्तेमाल होता है, %@"
           }
         },
         "it" : {
@@ -182,6 +194,12 @@
             "value" : "Une preuve n’est pas valide. Pact a rejeté l’opération."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक प्रमाण मान्य नहीं है। Pact ने कार्रवाई अस्वीकार की।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -257,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À propos de Pact"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact के बारे में"
           }
         },
         "it" : {
@@ -336,6 +360,12 @@
             "value" : "Ramener les moitiés"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से वापस लाएँ"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidat"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैंडिडेट"
           }
         },
         "it" : {
@@ -490,6 +526,12 @@
             "value" : "Profils cryptographiques"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रिप्टोग्राफ़िक प्रोफ़ाइल"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -565,6 +607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signatures numériques"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिजिटल हस्ताक्षर"
           }
         },
         "it" : {
@@ -644,6 +692,12 @@
             "value" : "Chiffrement des capsules"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैप्सूल का एन्क्रिप्शन"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -719,6 +773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moitiés séparées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से अलग हैं"
           }
         },
         "it" : {
@@ -798,6 +858,12 @@
             "value" : "Moitiés alignées"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से मिले हुए हैं"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -873,6 +939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidat mis en œuvre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लागू किया गया कैंडिडेट"
           }
         },
         "it" : {
@@ -952,6 +1024,12 @@
             "value" : "Chargement"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लोड हो रहा है"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1027,6 +1105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Écarter les moitiés"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से अलग करें"
           }
         },
         "it" : {
@@ -1106,6 +1190,12 @@
             "value" : "Écarte les moitiés puis les ramène."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्सों को अलग करके वापस लाता है।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non utilisé dans cette version"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस वर्ज़न में इस्तेमाल नहीं होता"
           }
         },
         "it" : {
@@ -1260,6 +1356,12 @@
             "value" : "Pact ne peut pas afficher ces données"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact यह डेटा नहीं दिखा सकता"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1335,6 +1437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact n’a pas pu confirmer le résultat. Rouvrez les données pour voir l’état actuel."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact नतीजे की पुष्टि नहीं कर सका। मौजूदा स्थिति देखने के लिए डेटा फिर खोलें।"
           }
         },
         "it" : {
@@ -1414,6 +1522,12 @@
             "value" : "Pact n’a pas pu lire ou écrire ses données."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact अपना डेटा पढ़ या लिख नहीं सका।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1489,6 +1603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact a rencontré une erreur interne. L’opération n’a pas de résultat."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact में अंदरूनी गड़बड़ी हुई। कार्रवाई का कोई नतीजा नहीं है।"
           }
         },
         "it" : {
@@ -1568,6 +1688,12 @@
             "value" : "Pact est verrouillé."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact लॉक है।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1643,6 +1769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact utilise ce candidat pour chiffrer les données locales du coffre. Son format est en cours d’examen."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact लोकल वॉल्ट डेटा को एन्क्रिप्ट करने के लिए इस कैंडिडेट का इस्तेमाल करता है। इसके फ़ॉर्मैट की समीक्षा चल रही है।"
           }
         },
         "it" : {
@@ -1722,6 +1854,12 @@
             "value" : "Profil"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1797,6 +1935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sélectionnez un profil"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल चुनें"
           }
         },
         "it" : {
@@ -1876,6 +2020,12 @@
             "value" : "Affiche le profil"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल दिखाता है"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1951,6 +2101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sceau Pact en deux moitiés"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दो हिस्सों वाली Pact सील"
           }
         },
         "it" : {
@@ -2030,6 +2186,12 @@
             "value" : "État"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्थिति"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2105,6 +2267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touchez le sceau ou faites-le glisser sur le côté."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सील पर टैप करें या उसे बगल की ओर खींचें।"
           }
         },
         "it" : {
@@ -2184,6 +2352,12 @@
             "value" : "Touchez pour ramener les moitiés."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से वापस लाने के लिए टैप करें।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2259,6 +2433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touchez pour écarter les moitiés."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिस्से अलग करने के लिए टैप करें।"
           }
         },
         "it" : {
@@ -2338,6 +2518,12 @@
             "value" : "Détails techniques"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तकनीकी विवरण"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2413,6 +2599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La découpe et le sceau montrent comment les deux moitiés d’un accord s’assemblent. Dans Pact, vous et votre contact comparez des codes."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कट और सील दिखाते हैं कि किसी समझौते के दो हिस्से कैसे साथ जुड़ते हैं। Pact में कोड का मिलान आपको और आपके संपर्क को करना होता है।"
           }
         },
         "it" : {
@@ -2492,6 +2684,12 @@
             "value" : "Le format des données est incorrect. Pact les a rejetées."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेटा का फ़ॉर्मैट गलत है। Pact ने उसे अस्वीकार किया।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2567,6 +2765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les données ne sont pas actuelles. Pact a rejeté l’opération."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेटा अप-टू-डेट नहीं है। Pact ने कार्रवाई अस्वीकार की।"
           }
         },
         "it" : {
@@ -2646,6 +2850,12 @@
             "value" : "L’opération a été annulée."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कार्रवाई रद्द की गई।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2721,6 +2931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ces formats de profil sont en cours d’examen."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इन प्रोफ़ाइल फ़ॉर्मैट की समीक्षा चल रही है।"
           }
         },
         "it" : {
@@ -2800,6 +3016,12 @@
             "value" : "Cet appareil ou cette version de Pact ne dispose pas de la capacité nécessaire."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस या Pact के इस वर्ज़न में ज़रूरी क्षमता नहीं है।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2875,6 +3097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce profil est en cours d’examen. Cette version de Pact ne l’utilise pas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस प्रोफ़ाइल की समीक्षा चल रही है। Pact का यह वर्ज़न इसका इस्तेमाल नहीं करता।"
           }
         },
         "it" : {
@@ -2954,6 +3182,12 @@
             "value" : "Cette version de Pact ne connaît pas ce profil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact का यह वर्ज़न इस प्रोफ़ाइल को नहीं जानता।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3029,6 +3263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर कोशिश करें"
           }
         },
         "it" : {
@@ -3108,6 +3348,12 @@
             "value" : "Profil inconnu"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अज्ञात प्रोफ़ाइल"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3183,6 +3429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisé dans cette version"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस वर्ज़न में इस्तेमाल होता है"
           }
         },
         "it" : {
@@ -3262,6 +3514,12 @@
             "value" : "Chiffrement du coffre"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉल्ट एन्क्रिप्शन"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3339,6 +3597,12 @@
             "value" : "Version du cœur Rust"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust कोर का वर्ज़न"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3414,6 +3678,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version du cœur Rust, %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust कोर का वर्ज़न, %@"
           }
         },
         "it" : {

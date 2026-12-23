@@ -28,6 +28,12 @@
             "value" : "Comparez chaque paire. Aucun appareil n’est appairé."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर जोड़े का मिलान करें। कोई डिवाइस लिंक नहीं है।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -103,6 +109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les marques servent uniquement à vous repérer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निशान सिर्फ़ आपकी जगह याद रखने में मदद करते हैं।"
           }
         },
         "it" : {
@@ -182,6 +194,12 @@
             "value" : "Ouvrir les contacts"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपर्क खोलें"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -257,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir les demandes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुरोध खोलें"
           }
         },
         "it" : {
@@ -336,6 +360,12 @@
             "value" : "Réessayer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर कोशिश करें"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cet appareil ne permet pas de scanner des codes."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह डिवाइस कोड स्कैनिंग को सपोर्ट नहीं करता।"
           }
         },
         "it" : {
@@ -490,6 +526,12 @@
             "value" : "Scanner de codes indisponible"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड स्कैनर उपलब्ध नहीं है"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -565,6 +607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Définissez un verrouillage d’écran, puis rouvrez l’élément partagé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्क्रीन लॉक सेट करें, फिर शेयर किया गया आइटम दोबारा खोलें।"
           }
         },
         "it" : {
@@ -644,6 +692,12 @@
             "value" : "Pact n’a pas pu ouvrir cet élément. Arrêtez l’enregistrement de l’écran s’il est actif, puis rouvrez l’élément."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact यह आइटम नहीं खोल सका। स्क्रीन रिकॉर्डिंग चालू हो तो बंद करें, फिर आइटम दोबारा खोलें।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -719,6 +773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rouvrir"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दोबारा खोलें"
           }
         },
         "it" : {
@@ -798,6 +858,12 @@
             "value" : "Fermer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बंद करें"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -873,6 +939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce réglage s’applique jusqu’au redémarrage de Pact."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह सेटिंग Pact रीस्टार्ट होने तक लागू रहती है।"
           }
         },
         "it" : {
@@ -952,6 +1024,12 @@
             "value" : "Réglages"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1027,6 +1105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminer l’exercice"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभ्यास खत्म करें"
           }
         },
         "it" : {
@@ -1106,6 +1190,12 @@
             "value" : "Comparer des codes d’exemple"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सैंपल कोड का मिलान करें"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lire une réponse d’exemple"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सैंपल जवाब पढ़ें"
           }
         },
         "it" : {
@@ -1260,6 +1356,12 @@
             "value" : "Retour haptique"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हैप्टिक फ़ीडबैक"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1335,6 +1437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réglages système de Pact"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact के लिए सिस्टम सेटिंग"
           }
         },
         "it" : {
@@ -1414,6 +1522,12 @@
             "value" : "À propos de Pact"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact के बारे में"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1489,6 +1603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mode d’essai. Ouvrez Contacts pour effectuer un appairage ou reprendre un échange de test."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रायल मोड। पेयर करने या टेस्ट एक्सचेंज फिर शुरू करने के लिए संपर्क खोलें।"
           }
         },
         "it" : {
@@ -1568,6 +1688,12 @@
             "value" : "Mode local. Essayez une réponse d’exemple. Vous pouvez prévisualiser des brouillons, mais pas les envoyer."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लोकल मोड। सैंपल जवाब आज़माएँ। ड्राफ़्ट का प्रीव्यू देखा जा सकता है, लेकिन उन्हें भेजा नहीं जा सकता।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1643,6 +1769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हो गया"
           }
         },
         "it" : {
@@ -1722,6 +1854,12 @@
             "value" : "Préparer la demande"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुरोध तैयार करें"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1797,6 +1935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez Demandes dans Pact pour choisir un contact."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपर्क चुनने के लिए Pact में अनुरोध खोलें।"
           }
         },
         "it" : {
@@ -1876,6 +2020,12 @@
             "value" : "Une réponse tardive ne peut pas confirmer cette demande. Démarrez une nouvelle vérification si nécessaire."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "देर से आया जवाब इस अनुरोध की पुष्टि नहीं कर सकता। ज़रूरत हो तो नई जाँच शुरू करें।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1951,6 +2101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une signature ne correspond pas à la clé attendue."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक हस्ताक्षर अपेक्षित कुंजी से मेल नहीं खाता।"
           }
         },
         "it" : {
@@ -2030,6 +2186,12 @@
             "value" : "À propos"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact के बारे में"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2105,6 +2267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toutes les lignes correspondent"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी पंक्तियाँ मेल खाती हैं"
           }
         },
         "it" : {
@@ -2184,6 +2352,12 @@
             "value" : "Toutes les lignes correspondent. Une vraie vérification exige aussi que vous confirmiez qui est avec vous."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी पंक्तियाँ मेल खाती हैं। असली जाँच में यह पुष्टि भी ज़रूरी है कि आपके साथ कौन है।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2259,6 +2433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voir l’explication"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्पष्टीकरण देखें"
           }
         },
         "it" : {
@@ -2338,6 +2518,12 @@
             "value" : "Vérifiez l’état enregistré avant de réessayer. Une interruption ne prouve pas que l’envoi a échoué."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर कोशिश करने से पहले सेव की गई स्थिति जाँचें। रुकावट से यह साबित नहीं होता कि भेजना फ़ेल हुआ।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2413,6 +2599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparez chaque paire. Les marques servent uniquement à vous repérer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर जोड़े का मिलान करें। निशान सिर्फ़ आपकी जगह याद रखने में मदद करते हैं।"
           }
         },
         "it" : {
@@ -2492,6 +2684,12 @@
             "value" : "Comparer deux codes"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दो कोड का मिलान करें"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2567,6 +2765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contacts"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपर्क"
           }
         },
         "it" : {
@@ -2646,6 +2850,12 @@
             "value" : "Correct"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सही"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2721,6 +2931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bonne réponse : %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सही जवाब: %@"
           }
         },
         "it" : {
@@ -2800,6 +3016,12 @@
             "value" : "Échéance passée"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समय-सीमा बीत गई"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2875,6 +3097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exemple %lld sur %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld में से उदाहरण %1$lld"
           }
         },
         "it" : {
@@ -2954,6 +3182,12 @@
             "value" : "Verrouiller le coffre"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉल्ट लॉक करें"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3029,6 +3263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verrouille le coffre de Pact."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact का वॉल्ट लॉक करता है।"
           }
         },
         "it" : {
@@ -3108,6 +3348,12 @@
             "value" : "Nouveaux codes"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नए कोड"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3183,6 +3429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exemple suivant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगला उदाहरण"
           }
         },
         "it" : {
@@ -3262,6 +3514,12 @@
             "value" : "Ouvrir Pact"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact खोलें"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3337,6 +3595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvre Pact."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact खोलता है।"
           }
         },
         "it" : {
@@ -3416,6 +3680,12 @@
             "value" : "Résultat inconnu"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नतीजा पता नहीं"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3491,6 +3761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exercices"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभ्यास"
           }
         },
         "it" : {
@@ -3570,6 +3846,12 @@
             "value" : "Exercice uniquement. Cet exercice n’envoie aucune demande."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ अभ्यास। इस अभ्यास में कोई अनुरोध नहीं भेजा जाता।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3645,6 +3927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lire une réponse"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब पढ़ें"
           }
         },
         "it" : {
@@ -3724,6 +4012,12 @@
             "value" : "La réponse n’a pas pu être vérifiée"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब सत्यापित नहीं हो सका"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3799,6 +4093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demande approuvée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुरोध मंज़ूर हुआ"
           }
         },
         "it" : {
@@ -3878,6 +4178,12 @@
             "value" : "Demande refusée"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुरोध अस्वीकार हुआ"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3953,6 +4259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demandes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुरोध"
           }
         },
         "it" : {
@@ -4032,6 +4344,12 @@
             "value" : "Ligne %lld"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4107,6 +4425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recommencer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर से शुरू करें"
           }
         },
         "it" : {
@@ -4186,6 +4510,12 @@
             "value" : "L’application s’est fermée avant de pouvoir vérifier le résultat de l’envoi d’une réponse."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब भेजने का नतीजा सत्यापित होने से पहले ऐप बंद हो गया।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4261,6 +4591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les codes diffèrent à la ligne %lld. Arrêtez la comparaison."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %lld में कोड अलग हैं। मिलान रोक दें।"
           }
         },
         "it" : {
@@ -4340,6 +4676,12 @@
             "value" : "L’échéance est passée avant l’arrivée de la réponse."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब आने से पहले समय-सीमा बीत गई।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4415,6 +4757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’appareil a approuvé cette demande. Cela ne prouve pas qu’un paiement a eu lieu."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस ने इस अनुरोध को मंज़ूरी दी। इससे यह साबित नहीं होता कि कोई भुगतान हुआ।"
           }
         },
         "it" : {
@@ -4494,6 +4842,12 @@
             "value" : "L’appareil a signé un refus. Les deux signatures sont valides."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस ने इनकार पर हस्ताक्षर किए। दोनों हस्ताक्षर मान्य हैं।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4569,6 +4923,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’appareil a signé une approbation. Les deux signatures et l’échéance ont été vérifiées avec succès."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस ने मंज़ूरी पर हस्ताक्षर किए। दोनों हस्ताक्षर और समय-सीमा की जाँच पास हुई।"
           }
         },
         "it" : {
@@ -4648,6 +5008,12 @@
             "value" : "Les signatures indiquent quelles clés d’appareil ont signé la réponse. L’appareil a refusé la demande."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हस्ताक्षर दिखाते हैं कि किन डिवाइस कुंजियों ने जवाब पर हस्ताक्षर किए। डिवाइस ने अनुरोध अस्वीकार किया।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4723,6 +5089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le coffre est verrouillé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉल्ट लॉक है।"
           }
         },
         "it" : {
@@ -4802,6 +5174,12 @@
             "value" : "Déverrouillez les données protégées de Pact sur cet appareil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस पर सुरक्षित Pact डेटा अनलॉक करें।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4877,6 +5255,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coffre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉल्ट"
           }
         },
         "it" : {
@@ -4956,6 +5340,12 @@
             "value" : "Que pouvez-vous conclure ?"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इससे क्या नतीजा निकाला जा सकता है?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5031,6 +5421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En personne, chaque téléphone affiche une colonne. Comparez les lignes qui portent le même numéro. Arrêtez si un caractère diffère."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आमने-सामने होने पर हर फ़ोन एक कॉलम दिखाता है। एक ही नंबर वाली पंक्तियों का मिलान करें। एक भी कैरेक्टर अलग हो तो रुक जाएँ।"
           }
         },
         "it" : {
@@ -5110,6 +5506,12 @@
             "value" : "Vous ne pouvez pas vous fier à cette réponse. Vérifiez les clés ensemble en personne."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस जवाब पर भरोसा नहीं किया जा सकता। आमने-सामने मिलकर कुंजियाँ जाँचें।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5185,6 +5587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre réponse : %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका जवाब: %@"
           }
         },
         "it" : {
@@ -5264,6 +5672,12 @@
             "value" : "Nouvelle demande Pact"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नया Pact अनुरोध"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5339,6 +5753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostics"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डायग्नोस्टिक"
           }
         },
         "it" : {
@@ -5418,6 +5838,12 @@
             "value" : "Lignes marquées : %lld sur %lld"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निशान लगी पंक्तियाँ: %2$lld में से %1$lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5493,6 +5919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les codes sont différents"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड अलग हैं"
           }
         },
         "it" : {
@@ -5572,6 +6004,12 @@
             "value" : "Quelle ligne diffère ?"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कौन सी पंक्ति अलग है?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5647,6 +6085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exemples"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उदाहरण"
           }
         },
         "it" : {
@@ -5726,6 +6170,12 @@
             "value" : "Codes"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5801,6 +6251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réponse d’exemple"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सैंपल जवाब"
           }
         },
         "it" : {
@@ -5880,6 +6336,12 @@
             "value" : "Exercice uniquement. Aucun appareil n’est appairé."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ अभ्यास। कोई डिवाइस लिंक नहीं है।"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5955,6 +6417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Codes d’exemple"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सैंपल कोड"
           }
         },
         "it" : {
