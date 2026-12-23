@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Benarkan akses peti besi</string>
     <string name="vault_prompt_subtitle">Gunakan biometrik atau kelayakan peranti anda untuk operasi kunci ini.</string>
     <string name="tab_vault">Peti besi</string>
     <string name="shortcut_open">Buka Pact</string>
-    <string name="shortcut_lock_short">Kunci peti besi</string>
-    <string name="shortcut_lock_long">Kunci peti besi</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Kunci peti besi</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Kunci peti besi</string>
     <string name="preview_payment">Pratonton permintaan bayaran</string>
     <string name="contacts_prompt_title">Buka kenalan yang disimpan</string>
     <string name="tab_examples">Contoh</string>

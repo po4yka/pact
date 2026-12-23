@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="review_title">Semak permintaan</string>
+    <string name="review_title" tools:ignore="DuplicateStrings">Semak permintaan</string>
     <string name="review_close">Tutup permintaan</string>
     <string name="review_question_contact_check">Peranti di atas meminta semakan kenalan. Adakah anda mahu menjawab?</string>
     <string name="review_question_claim">Adakah anda meminta bayaran ini?</string>
@@ -27,7 +27,7 @@
     <string name="prompts_two">Peranti anda meminta anda mengesahkan 2 kali.</string>
     <string name="decision_approve_contact_check">Jawab semakan kenalan</string>
     <string name="decision_approve_claim">Sahkan bahawa saya meminta %1$s</string>
-    <string name="decision_decline">Tolak permintaan</string>
+    <string name="decision_decline" tools:ignore="DuplicateStrings">Tolak permintaan</string>
 
     <string name="confirm_title">Sahkan kelulusan anda</string>
     <string name="confirm_contact_check">Anda akan menjawab semakan kenalan.</string>
@@ -35,7 +35,7 @@
     <string name="confirm_cancel">Batal</string>
 
     <string name="prompt_approve">Luluskan permintaan</string>
-    <string name="prompt_decline">Tolak permintaan</string>
+    <string name="prompt_decline" tools:ignore="DuplicateStrings">Tolak permintaan</string>
     <string name="prompt_step">Langkah %1$s daripada %2$s</string>
     <string name="progress_waiting">Menunggu kebenaran peranti</string>
 
@@ -98,7 +98,7 @@
     <string name="inbox_title">Permintaan</string>
     <string name="inbox_no_contact">Bergandingan dengan kenalan secara bersemuka untuk menghantar dan menerima permintaan.</string>
     <string name="inbox_empty">Tiada permintaan.</string>
-    <string name="inbox_contact_label">Peranti yang digandingkan</string>
+    <string name="inbox_contact_label" tools:ignore="DuplicateStrings">Peranti yang digandingkan</string>
     <string name="deferred_check">Hantar semakan kenalan 24 jam</string>
     <string name="deferred_reply">Benarkan 24 jam untuk membalas</string>
     <string name="deferred_limit">Permintaan kekal terbuka sehingga 24 jam dan bukan 5 minit. Selepas mulaan semula, semakan masa bergantung pada jam peranti.</string>
@@ -110,7 +110,7 @@
     <string name="inbox_answer">Jawapan anda kepada %1$s</string>
     <string name="inbox_resend_request">Hantar semula permintaan</string>
     <string name="inbox_resend_answer">Hantar semula balasan</string>
-    <string name="inbox_review_request">Semak permintaan</string>
+    <string name="inbox_review_request" tools:ignore="DuplicateStrings">Semak permintaan</string>
     <string name="inbox_end_session">Tamatkan sesi</string>
     <string name="inbox_end_session_title">Tamatkan sesi?</string>
     <string name="inbox_end_session_text">Pact akan melupakan peranti yang digandingkan dan permintaan terbuka. Untuk meneruskan, bergandingan semula.</string>
@@ -172,7 +172,7 @@
     <string name="payment_check">Semak butiran</string>
     <string name="payment_edit">Edit butiran</string>
     <string name="book_title">Kenalan</string>
-    <string name="book_devices">Peranti yang digandingkan</string>
+    <string name="book_devices" tools:ignore="DuplicateStrings">Peranti yang digandingkan</string>
     <string name="book_continue">Peranti dipilih · %1$s</string>
     <string name="book_locked">Kenalan dan permintaan dikunci. Sahkan identiti anda untuk membukanya.</string>
     <string name="book_select">Pilih peranti yang digandingkan untuk menghantar dan menerima permintaan.</string>
