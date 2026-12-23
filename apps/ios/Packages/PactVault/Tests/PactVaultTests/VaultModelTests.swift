@@ -11,9 +11,20 @@ actor DelayedVault: PactVault {
     private var response: CheckedContinuation<Result<VaultStatus, PactCoreError>, Never>?
     private var started: CheckedContinuation<Void, Never>?
 
-    private let next: VaultEntry
-    init(_ next: VaultEntry = .unlock) { self.next = next }
+    private var next: VaultEntry
+    private(set) var resets = 0
+    private let resetFailure: PactCoreError?
+    init(_ next: VaultEntry = .unlock, resetFailure: PactCoreError? = nil) {
+        self.next = next
+        self.resetFailure = resetFailure
+    }
     func entry() async throws(PactCoreError) -> VaultEntry { next }
+
+    func reset() async throws(PactCoreError) {
+        resets += 1
+        if let resetFailure { throw resetFailure }
+        next = .create
+    }
 
     func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
         let result = await withCheckedContinuation { continuation in

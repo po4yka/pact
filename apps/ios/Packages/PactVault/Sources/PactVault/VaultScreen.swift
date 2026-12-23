@@ -143,7 +143,11 @@ public struct VaultScreen: View {
             readiness: readiness,
             perform: { next in
                 guard visible, next == model.entry else { return }
-                model.start(next == .unlock ? .unlock : .create)
+                if next == .orphaned {
+                    Task { await model.deleteOrphanedKeys() }
+                } else {
+                    model.start(next == .unlock ? .unlock : .create)
+                }
             },
             retry: { Task { await refresh() } },
             opening: model.isBusy,

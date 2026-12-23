@@ -847,6 +847,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_prepare_journal(
     ): Int
+    external fun uniffi_pact_ffi_checksum_method_vaultcontroller_reset_vault(
+    ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_recipient_seed(
@@ -913,6 +915,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_prepare_journal(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_reset_vault(`ptr`: Long,uniffi_out_err: Pointer,
+    ): Unit
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_recipient_seed(`ptr`: Long,uniffi_out_err: Pointer,
@@ -1095,6 +1099,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_prepare_journal() and 0xFFFF) != 3022) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_reset_vault() and 0xFFFF) != 62204) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek() and 0xFFFF) != 34095) {
@@ -1679,6 +1686,15 @@ public interface VaultControllerInterface {
     fun `prepareJournal`(): VaultStatus
 
     /**
+     * Deletes the keys that have no vault, after the user confirms this.
+     *
+     * # Errors
+     *
+     * Refuses each state other than orphaned keys without a deletion.
+     */
+    fun `resetVault`()
+
+    /**
      * Rotates the DEK of an unlocked vault.
      *
      * # Errors
@@ -1943,6 +1959,26 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
     }
     )
     }
+
+
+
+    /**
+     * Deletes the keys that have no vault, after the user confirms this.
+     *
+     * # Errors
+     *
+     * Refuses each state other than orphaned keys without a deletion.
+     */
+    @Throws(PactException::class)override fun `resetVault`()
+        =
+    callWithHandle {
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_reset_vault(
+        it,
+        _status)
+}
+    }
+
 
 
 
@@ -4661,7 +4697,11 @@ enum class VaultEntry {
     /**
      * Authenticate the existing vault.
      */
-    UNLOCK;
+    UNLOCK,
+    /**
+     * Keys exist without a vault. The user can only confirm their deletion.
+     */
+    ORPHANED;
 
 
 

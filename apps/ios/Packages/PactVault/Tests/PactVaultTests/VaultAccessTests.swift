@@ -15,6 +15,7 @@ private final class CancellableVault: PactVault {
         if Task.isCancelled { throw .cancelled }
         return .create
     }
+    func reset() async throws(PactCoreError) { throw .unsupportedCapability }
     func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
         throw .unsupportedCapability
     }
@@ -36,7 +37,7 @@ private final class CancellableVault: PactVault {
         #expect(!model.checking)
     }
 
-    @Test(arguments: [VaultEntry.create, .resume, .unlock])
+    @Test(arguments: [VaultEntry.create, .resume, .unlock, .orphaned])
     func theNextActionAgreesWithItsSnapshot(entry: VaultEntry) {
         let screen = NavigationStack {
             VaultAccess(

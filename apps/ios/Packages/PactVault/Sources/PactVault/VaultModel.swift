@@ -142,10 +142,35 @@ public final class VaultModel {
         }
     }
 
+    /// Deletes the keys of a vault that is no longer on the device. Call it only after the user
+    /// confirms this. Then it reads the entry again.
+    func deleteOrphanedKeys() async {
+        await Task { await resetVault() }.value
+    }
+
+    private func resetVault() async {
+        guard screenVisible, !checking, !isBusy, entry == .orphaned, let handle = vault else {
+            return
+        }
+        checking = true
+        do throws(PactCoreError) {
+            try await handle.reset()
+            guard vault === handle else { return }
+            checking = false
+            await readEntry()
+        } catch {
+            guard vault === handle else { return }
+            lock()
+            record(error)
+        }
+    }
+
     /// Captures the handle before dispatch. A later lock also invalidates queued calls.
     @discardableResult
     public func start(_ action: VaultAction) -> Task<Void, Never>? {
-        guard screenVisible, !isBusy, !checking, permits(action) else { return nil }
+        guard screenVisible, !isBusy, !checking, entry != .orphaned, permits(action) else {
+            return nil
+        }
         let pending = verification
         do {
             let handle = try session()

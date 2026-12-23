@@ -111,6 +111,8 @@ pub enum VaultEntry {
     Resume,
     /// Authenticate the existing vault.
     Unlock,
+    /// Keys exist without a vault. The user can only confirm their deletion.
+    Orphaned,
 }
 
 /// A controller for one foreground application session.
@@ -158,8 +160,18 @@ impl VaultController {
                 pact_vault::VaultEntry::Create => VaultEntry::Create,
                 pact_vault::VaultEntry::Resume => VaultEntry::Resume,
                 pact_vault::VaultEntry::Unlock => VaultEntry::Unlock,
+                pact_vault::VaultEntry::Orphaned => VaultEntry::Orphaned,
             })
         }))
+    }
+
+    /// Deletes the keys that have no vault, after the user confirms this.
+    ///
+    /// # Errors
+    ///
+    /// Refuses each state other than orphaned keys without a deletion.
+    pub fn reset_vault(&self) -> Result<(), PactError> {
+        guard(AssertUnwindSafe(|| Ok(self.0.reset()?)))
     }
 
     /// Creates the first vault or completes authenticated initial setup after interruption.

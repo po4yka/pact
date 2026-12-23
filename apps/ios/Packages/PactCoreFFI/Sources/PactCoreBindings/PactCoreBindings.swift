@@ -713,6 +713,15 @@ public protocol VaultControllerProtocol: AnyObject, Sendable {
     func prepareJournal() throws  -> VaultStatus
 
     /**
+     * Deletes the keys that have no vault, after the user confirms this.
+     *
+     * # Errors
+     *
+     * Refuses each state other than orphaned keys without a deletion.
+     */
+    func resetVault() throws
+
+    /**
      * Rotates the DEK of an unlocked vault.
      *
      * # Errors
@@ -902,6 +911,21 @@ open func prepareJournal()throws  -> VaultStatus  {
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
+}
+
+    /**
+     * Deletes the keys that have no vault, after the user confirms this.
+     *
+     * # Errors
+     *
+     * Refuses each state other than orphaned keys without a deletion.
+     */
+open func resetVault()throws   {try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_method_vaultcontroller_reset_vault(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
 }
 
     /**
@@ -4711,6 +4735,10 @@ public enum VaultEntry: Equatable, Hashable {
      * Authenticate the existing vault.
      */
     case unlock
+    /**
+     * Keys exist without a vault. The user can only confirm their deletion.
+     */
+    case orphaned
 
 
 
@@ -4738,6 +4766,8 @@ public struct FfiConverterTypeVaultEntry: FfiConverterRustBuffer {
 
         case 3: return .unlock
 
+        case 4: return .orphaned
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -4756,6 +4786,10 @@ public struct FfiConverterTypeVaultEntry: FfiConverterRustBuffer {
 
         case .unlock:
             writeInt(&buf, Int32(3))
+
+
+        case .orphaned:
+            writeInt(&buf, Int32(4))
 
         }
     }
@@ -5904,6 +5938,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_prepare_journal() != 3022) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_ffi_checksum_method_vaultcontroller_reset_vault() != 62204) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek() != 34095) {

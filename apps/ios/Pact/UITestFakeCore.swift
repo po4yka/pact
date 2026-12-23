@@ -53,7 +53,7 @@
     /// The guide tests use only the entry check. They cannot open or write a vault.
     nonisolated final class UITestVault: PactVault {
         enum State: String {
-            case create, resume, unlock, failure
+            case create, resume, unlock, orphaned, failure
         }
 
         private let state: State
@@ -64,9 +64,12 @@
             case .create: return .create
             case .resume: return .resume
             case .unlock: return .unlock
+            case .orphaned: return .orphaned
             case .failure: throw .locked
             }
         }
+
+        func reset() async throws(PactCoreError) { throw .unsupportedCapability }
 
         func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
             throw .unsupportedCapability

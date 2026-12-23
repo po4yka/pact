@@ -64,12 +64,17 @@ public struct VaultBootTime: Sendable {
 /// An action that can be offered before authentication.
 public enum VaultEntry: Sendable, Equatable {
     case create, resume, unlock
+    /// Keys exist without a vault. Only ``PactVault/reset()`` leaves this state.
+    case orphaned
 }
 
 /// One native handle to a Rust vault session.
 public protocol PactVault: AnyObject, Sendable {
     /// Checks file and slot metadata without a prompt.
     func entry() async throws(PactCoreError) -> VaultEntry
+
+    /// Deletes the keys that have no vault, after the user confirms this. It refuses each other state.
+    func reset() async throws(PactCoreError)
 
     /// Completes an action on a background executor. It can show a system prompt.
     func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus

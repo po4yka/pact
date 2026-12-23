@@ -250,20 +250,77 @@ fn entry_does_not_create_open_or_overwrite_a_vault() -> TestResult {
 
 #[test]
 fn ambiguous_or_inaccessible_storage_never_offers_initial_setup() -> TestResult {
-    for name in [
-        "vault.sqlite3-wal",
-        "setup.sqlite3-shm",
-        "test-key-a",
-        "test-seed-b",
-        "test-anchor-a",
-    ] {
+    for name in ["vault.sqlite3-wal", "setup.sqlite3-shm"] {
         let dir = Directory::new()?;
         fs::write(dir.0.join(name), [1])?;
-        assert!(vault(&dir.0, "")?.entry().is_err());
+        fs::write(dir.0.join("test-key-a"), [1])?;
+        let core = vault(&dir.0, "")?;
+        assert_eq!(core.entry(), Err(ErrorCategory::StaleState));
+        assert_eq!(core.reset(), Err(ErrorCategory::StaleState));
         assert_eq!(fs::read(dir.0.join(name))?, [1]);
+        assert!(dir.0.join("test-key-a").try_exists()?);
     }
     let dir = Directory::new()?;
+    fs::write(dir.0.join("test-key-a"), [1])?;
     let core = with_file_hook(&dir.0, || Err(ErrorCategory::StorageFailure))?;
     assert_eq!(core.entry(), Err(ErrorCategory::StorageFailure));
+    assert_eq!(core.reset(), Err(ErrorCategory::StorageFailure));
+    assert!(dir.0.join("test-key-a").try_exists()?);
     Ok(())
+}
+
+#[test]
+fn keys_without_a_database_stay_until_an_explicit_reset() -> TestResult {
+    use crate::VaultEntry;
+    for name in ["test-key-a", "test-seed-b", "test-anchor-a"] {
+        let dir = Directory::new()?;
+        fs::write(dir.0.join(name), [1])?;
+        let core = vault(&dir.0, "")?;
+        assert_eq!(core.entry()?, VaultEntry::Orphaned);
+        assert_eq!(fs::read(dir.0.join(name))?, [1]);
+        core.reset()?;
+        assert!(!dir.0.join(name).try_exists()?);
+        assert_eq!(core.entry()?, VaultEntry::Create);
+    }
+    let dir = Directory::new()?;
+    vault(&dir.0, "")?.create()?;
+    fs::remove_file(dir.0.join("vault.sqlite3"))?;
+    let core = vault(&dir.0, "")?;
+    assert_eq!(core.entry()?, VaultEntry::Orphaned);
+    assert!(core.create().is_err());
+    core.reset()?;
+    core.create()?;
+    assert_vault_opens(&dir.0)
+}
+
+#[test]
+fn a_reset_refuses_each_state_that_has_a_database_or_a_closed_handle() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    assert_eq!(core.reset(), Err(ErrorCategory::StaleState));
+    fs::write(dir.0.join("setup.sqlite3"), [])?;
+    assert_eq!(core.reset(), Err(ErrorCategory::StaleState));
+    core.create()?;
+    let next = vault(&dir.0, "")?;
+    assert_eq!(next.reset(), Err(ErrorCategory::StaleState));
+    next.lock()?;
+    assert_eq!(next.reset(), Err(ErrorCategory::Locked));
+    assert_vault_opens(&dir.0)
+}
+
+#[test]
+fn an_interrupted_reset_completes_on_the_next_call() -> TestResult {
+    use crate::VaultEntry;
+    let dir = Directory::new()?;
+    for name in ["test-key-a", "test-anchor-a", "test-anchor-b"] {
+        fs::write(dir.0.join(name), [1])?;
+    }
+    let failing = vault(&dir.0, "late-delete")?;
+    assert_eq!(failing.reset(), Err(ErrorCategory::StorageFailure));
+    assert!(dir.0.join("test-anchor-b").try_exists()?);
+    let core = vault(&dir.0, "")?;
+    assert_eq!(core.entry()?, VaultEntry::Orphaned);
+    core.reset()?;
+    core.create()?;
+    assert_vault_opens(&dir.0)
 }
