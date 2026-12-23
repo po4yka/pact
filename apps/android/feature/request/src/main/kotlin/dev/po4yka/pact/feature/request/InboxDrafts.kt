@@ -30,6 +30,29 @@ internal class InboxDrafts(
             route.value = RequestRoute.Payment(selected)
     }
 
+    /**
+     * Opens the same draft again after a cancelled prompt. The reload of the directory makes new
+     * contact objects, so the draft needs a new route.
+     */
+    fun reopen(screen: RequestRoute): Boolean {
+        val current = book.value
+        val selected = current?.selected ?: return false
+        val next =
+            when (screen) {
+                is RequestRoute.Proposal ->
+                    RequestRoute.Proposal(selected, current.devices, screen.editor).takeIf {
+                        screen.contact.deviceId == selected.deviceId
+                    }
+                is RequestRoute.Payment ->
+                    RequestRoute.Payment(selected, screen.editor).takeIf {
+                        screen.contact.deviceId == selected.deviceId
+                    }
+                else -> null
+            }
+        if (next != null) route.value = next
+        return next != null
+    }
+
     fun sendDeferredCheck(displayed: ContactBook) {
         if (
             route.value == RequestRoute.Inbox &&

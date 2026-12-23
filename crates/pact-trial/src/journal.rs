@@ -214,6 +214,8 @@ pub(crate) struct Live {
 pub(crate) struct Journal {
     /// A pre-policy snapshot can already occupy the new event reserve.
     pub(crate) legacy_excess: usize,
+    /// The stored signatures use production labels. [`crate::archive::retire`] keeps the history.
+    pub(crate) old_labels: bool,
     pub(crate) device_keys: crate::rotation::DeviceKeys,
     pub(crate) profile: Option<Profile>,
     pub(crate) remote: Secret,

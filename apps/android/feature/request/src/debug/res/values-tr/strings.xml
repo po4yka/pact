@@ -44,7 +44,7 @@
     <string name="replace_title">Kayıp bir telefonu değiştir</string>
     <string name="replace_source">Bu arşivi oluşturan telefon</string>
     <string name="replace_new">Yeni cihaz kimliği</string>
-    <string name="replace_old">Bu arşivde cihaz kartı yok. Her kişiden eski telefonunuzu engellemesini ve yüz yüze yeniden eşleşmesini isteyin.</string>
+    <string name="replace_old">Her kişiyle yüz yüze yeniden eşleşin. Bu kayıtlar kaybettiğiniz bir telefondan geliyorsa her kişiden o telefonu engellemesini de isteyin.</string>
     <string name="replace_guide">Acil durum kopyası yazdırdıysanız Kişiler’de tüm sayfaları tarayıp cihaz kimliğini karşılaştırın. Aksi halde ayrı .pact güven iptali dosyasını kontrol edin. İkisi de yoksa her kişiden kayıp telefonu engellemesini isteyin.</string>
     <string name="replace_pick">Eski güven iptali dosyasını kontrol et</string>
     <string name="replace_mismatch">Pact bu dosyanın arşivi oluşturan telefona ait olduğunu doğrulayamadı.</string>
@@ -89,6 +89,7 @@
     <string name="archive_digits">%1$s/64 karakter. 0–9 ve a–f kullanın. Boşluk ekleyebilirsiniz.</string>
     <string name="archive_records">Kurtarılan veri</string>
     <string name="archive_history">Bu geçmiş kayıtları bir cihazı doğrulayamaz veya bir isteğe izin veremez. Yüz yüze yeniden eşleşin.</string>
+    <string name="archive_updated">Bir güncelleme kişilerinizi kaldırdıysa adlarını ve eski kararları görmek için önce “Cihazları ve kurtarmayı yönet”, ardından “Kurtarılan veri” bölümünü açın. Engellemediğiniz her kişiyle yeniden eşleşin.</string>
     <string name="archive_empty">Bu telefonda kurtarılan veri yok.</string>
     <string name="archive_clear">Kurtarılan veriyi sil</string>
     <string name="archive_confirm_clear">Kurtarılan tüm kişiler, ayarlar ve geçmiş bu telefondan silinsin mi? Mevcut eşleşmeler ve harici arşivler olduğu gibi kalır.</string>

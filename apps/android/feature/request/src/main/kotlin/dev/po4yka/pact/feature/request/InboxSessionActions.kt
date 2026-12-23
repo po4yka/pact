@@ -4,6 +4,8 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -61,6 +63,7 @@ internal fun EndSessionDialog(confirm: () -> Unit, cancel: () -> Unit, durable: 
                 stringResource(
                     if (durable) R.string.book_close_session else R.string.inbox_end_session_text,
                 ),
+                Modifier.verticalScroll(rememberScrollState()),
             )
         },
         confirmButton = {

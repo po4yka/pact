@@ -93,10 +93,23 @@ internal class InboxDirectory(
         mutableState.update { state -> state.copy(message = InboxMessage.Revoked) }
     }
 
+    /**
+     * A request that expires before the cancel is stale. This is not a storage failure. The error
+     * closes the exchange, so the contact must be selected again.
+     */
     fun cancel() = withBook {
-        it.cancelPending()
-        contents.reload(it)
-        mutableState.update { state -> state.copy(message = InboxMessage.Cancelled) }
+        var closed: SavedContact? = null
+        val message =
+            try {
+                it.cancelPending()
+                InboxMessage.Cancelled
+            } catch (error: RequestException) {
+                if (error.failure != RequestFailure.Stale) throw error
+                closed = book.value?.selected
+                InboxMessage.NotSendable
+            }
+        contents.reload(it, closed)
+        mutableState.update { state -> state.copy(message = message) }
     }
 
     fun journal(contact: SavedContact?) {

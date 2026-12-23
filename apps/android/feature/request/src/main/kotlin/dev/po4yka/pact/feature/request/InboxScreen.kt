@@ -72,7 +72,7 @@ fun InboxScreen(
     saved: LazyListScope.() -> Unit = {},
 ) {
     val context = LocalContext.current
-    ShowMessage(state.message, list)
+    ShowMessage(state, list)
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,

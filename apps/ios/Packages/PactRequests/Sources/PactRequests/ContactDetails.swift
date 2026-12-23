@@ -68,6 +68,13 @@
         var body: some View {
             if snapshot.contacts.isEmpty {
                 Text(requestsText("Pair with a contact before you send your first request."))
+                if snapshot.hasIdentity {
+                    Text(
+                        requestsText(
+                            "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block."
+                        )
+                    )
+                }
             } else {
                 Section {
                     TextField(text: $search.query) {

@@ -34,3 +34,11 @@ Keep the restored data separate from active contacts. Apply the feedback prefere
 ## Device acceptance
 
 Transfer an archive in both directions across platforms. Compare names, fingerprints, history, terms and settings. Check a wrong key, a truncated file, lock and full storage during import. Reopen the app after each attempt. Verify that there is either a complete import or no change, that the old phone cannot sign as the new one and that the new phone cannot receive the old phone's requests.
+
+## Upgrade from production labels
+
+Before 23 December 2026, the trial signed under production labels ([decision 1](0049-protocol-freeze.md#decisions)). A journal from such a build has a layout version from 1 through 7. The current versions are the same layouts plus 8.
+
+When the application opens an old journal, it makes a new local card with the same device name, the same platform keys and a new device ID. The old contacts and decisions become restored data, and a pending request becomes cancelled. A blocked device stays blocked: its card stays in the journal, so its keys cannot pair again. The first transaction commits the result over the old bytes with the usual compare-and-swap. If that write fails, the old journal stays and the next start tries again. If the records do not fit the limits, the upgrade drops the oldest decisions.
+
+The upgrade does not keep active contacts, the signed evidence of a block, the guide for a lost phone, device links, permissions, routes, the replay index, the trust circle or local contact names. Pair again in person with each contact that you did not block. An old paper or file copy of a self-revocation does not verify any more: make a new copy. A copy from a lost phone cannot be made again. Thus the check of an old revocation file also fails for an archive from an earlier build. Ask each contact to block the lost phone.
