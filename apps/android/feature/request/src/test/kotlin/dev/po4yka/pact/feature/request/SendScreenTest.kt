@@ -16,8 +16,8 @@ import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.SavedContact
 import java.time.Clock
 import java.time.ZoneOffset
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -93,7 +93,7 @@ class SendScreenTest {
 
     @Test
     fun anUnknownSenderDialogClosesWithoutTheNameOfARequest() {
-        val model = InboxModel(Directory(), CoroutineScope(Dispatchers.Unconfined))
+        val model = InboxModel(Directory(), CoroutineScope(EmptyCoroutineContext))
         compose.setContent { Themed { ArrivalDialog(Arrival(byteArrayOf(1), null), model) } }
         compose.onNodeWithText("Close").assertIsDisplayed()
         compose.onNodeWithText("Close the request").assertDoesNotExist()
