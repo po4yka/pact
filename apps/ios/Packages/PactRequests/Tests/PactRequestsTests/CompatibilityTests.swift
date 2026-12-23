@@ -2,6 +2,7 @@
 
 import Foundation
 import PactCoreFFI
+import PactDesign
 import Testing
 
 @testable import PactRequests
@@ -61,5 +62,11 @@ struct CompatibilityTests {
         var text = DeadlineText.interactiveText(until: end, now: now)
         text.locale = Locale(identifier: "en")
         #expect(String(localized: text) == fields[2])
+    }
+
+    @Test func aRegionWithOtherDigitsStillReadsArabic() {
+        var text = requestsText("Requests")
+        text.locale = Locale(identifier: "ar_EG").latinDigits
+        #expect(String(localized: text) == "الطلبات")
     }
 }

@@ -133,7 +133,7 @@ struct InboxScreen: View {
                     ConfirmationSheet(
                         title: requestsText("Allow 24 hours to reply"),
                         message: replyWindowWarning,
-                        detail: contact.name.isolated + " · " + contact.fingerprint,
+                        detail: contact.name.isolated + " · " + contact.fingerprint.inValueOrder(),
                         action: requestsText("Send a 24-hour contact check"),
                         destructive: false,
                         identifier: "inbox.deferredConfirmation"

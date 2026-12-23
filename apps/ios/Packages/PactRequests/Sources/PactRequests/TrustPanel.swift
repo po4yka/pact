@@ -154,7 +154,7 @@
 
         private func history(_ record: TrustHistory) -> some View {
             Section {
-                Text(verbatim: record.participants).font(.callout.monospaced())
+                Text(verbatim: record.participants.inValueOrder()).font(.callout.monospaced())
                 Text(record.assessment)
                 if record.localSecondary {
                     Text(requestsText("This policy applies to this phone."))

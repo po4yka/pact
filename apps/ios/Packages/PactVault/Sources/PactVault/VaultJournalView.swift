@@ -215,7 +215,7 @@ private struct JournalUsage: View {
         let format = IntegerFormatStyle<UInt32>.number.locale(locale)
         let maximum = limit.map { " / " + $0.formatted(format) } ?? ""
         return LabeledContent {
-            Text(verbatim: used.formatted(format) + maximum).monospacedDigit()
+            Text(verbatim: (used.formatted(format) + maximum).inValueOrder()).monospacedDigit()
         } label: {
             Text(label)
         }

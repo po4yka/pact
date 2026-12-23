@@ -19,4 +19,11 @@ struct ValueTextTests {
         #expect("12ab 34".inValueOrder(rightToLeft: false) == "12ab 34")
         #expect("".inValueOrder(rightToLeft: true) == "")
     }
+
+    @Test func eachLineHasItsOwnIsolate() {
+        #expect(
+            "A\n\n1 2".inValueOrder(rightToLeft: true)
+                == "\u{2068}A\u{2069}\n\n\u{2068}1 2\u{2069}"
+        )
+    }
 }

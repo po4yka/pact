@@ -93,7 +93,7 @@ class TextDirectionTest {
         compose.setContent { locale = textLocale() }
         compose.waitForIdle()
         assertEquals("ar", locale.language)
-        val date = DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date(0))
+        val date = DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date(15_000_000_000))
         assertTrue(date, date.contains("1970"))
     }
 

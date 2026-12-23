@@ -205,7 +205,7 @@
                         $0.fingerprint == id && !$0.revoked
                     }) {
                         Text(verbatim: contact.name)
-                        Text(verbatim: id).font(.caption.monospaced())
+                        Text(verbatim: id.inValueOrder()).font(.caption.monospaced())
                     }
                 }
                 Text(
@@ -239,7 +239,7 @@
                             "Write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive."
                         )
                     )
-                    Text(verbatim: ArchiveKeyEntry.grouped(key))
+                    Text(verbatim: ArchiveKeyEntry.grouped(key).inValueOrder())
                         .font(.body.monospaced())
                         .privacySensitive()
                         .fixedSize(horizontal: false, vertical: true)

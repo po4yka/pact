@@ -53,7 +53,7 @@ struct DecisionLabel: View {
         VStack(spacing: 2) {
             Text(title)
             if case .claimConfirmation(let claim) = terms {
-                Text(verbatim: claim.amount)
+                Text(verbatim: claim.amount.inValueOrder())
             }
         }
         .font(.title3.bold())

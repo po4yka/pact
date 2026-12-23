@@ -213,7 +213,7 @@
         }
 
         @ViewBuilder private func authorize(_ state: RemoteProgress) -> some View {
-            Text(verbatim: state.peer).font(.callout.monospaced())
+            Text(verbatim: state.peer.inValueOrder()).font(.callout.monospaced())
             if step == .preview {
                 Button(requestsText("Sign this introduction")) {
                     Task { await run(.endorse, editor.reviewed) }
@@ -249,7 +249,10 @@
                         Button {
                             editor.witness = contact.id; pick(.delegate)
                         } label: {
-                            Text(verbatim: contact.name.isolated + " · " + contact.fingerprint)
+                            Text(
+                                verbatim: contact.name.isolated + " · "
+                                    + contact.fingerprint.inValueOrder()
+                            )
                         }
                     }
                 } header: {
@@ -317,7 +320,7 @@
             recovery(state)
             if !state.peer.isEmpty && ![.preview, .confirm, .second].contains(step) {
                 DisclosureGroup {
-                    Text(verbatim: state.peer).font(.callout.monospaced())
+                    Text(verbatim: state.peer.inValueOrder()).font(.callout.monospaced())
                 } label: {
                     Text(requestsText("Device and fingerprint"))
                 }

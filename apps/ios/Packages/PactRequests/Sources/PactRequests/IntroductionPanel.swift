@@ -162,7 +162,7 @@
                             confirmation: requestsText("Ask for consent")
                         )
                     } label: {
-                        Text(verbatim: label(peer)).font(.body.monospaced())
+                        Text(verbatim: label(peer).inValueOrder()).font(.body.monospaced())
                     }
                 }
             } header: {
@@ -191,7 +191,9 @@
             } else if let target = step?.destination, !value.packet.isEmpty {
                 Section {
                     Text(target)
-                    Text(verbatim: value.peerName + "\n" + value.peerID).font(.body.monospaced())
+                    Text(verbatim: (value.peerName + "\n" + value.peerID).inValueOrder()).font(
+                        .body.monospaced()
+                    )
                     Button(requestsText("Save introduction file")) {
                         Task { await deliver(value, share: false) }
                     }

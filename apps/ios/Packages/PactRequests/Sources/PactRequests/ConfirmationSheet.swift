@@ -29,7 +29,7 @@ struct ConfirmationSheet: View {
                 Section {
                     Text(message)
                         .accessibilityIdentifier("\(identifier).message")
-                    if let detail { Text(verbatim: detail).font(.body.monospaced()) }
+                    if let detail { Text(verbatim: detail.inValueOrder()).font(.body.monospaced()) }
                 }
                 Section {
                     VStack(spacing: 12) {

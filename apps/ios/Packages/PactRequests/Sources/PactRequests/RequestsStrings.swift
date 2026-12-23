@@ -184,10 +184,3 @@ extension ApprovalError {
         }
     }
 #endif
-
-/// A number in a text has the digits of the other phone.
-nonisolated func inLatinDigits(_ text: LocalizedStringResource) -> LocalizedStringResource {
-    var result = text
-    result.locale = result.locale.latinDigits
-    return result
-}

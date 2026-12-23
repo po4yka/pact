@@ -249,7 +249,8 @@ nonisolated final class Signer: ExchangeNative {
     private func authorization(_ progress: Authorization, purpose: String) -> String {
         let text = String(
             localized:
-                "Authorization \(Int(progress.position)) of \(Int(progress.total)) · \(purpose)"
+                "Authorization \(Int(progress.position)) of \(Int(progress.total)) · \(purpose)",
+            locale: .current.latinDigits
         )
         report(text)
         return text
