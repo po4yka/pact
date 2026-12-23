@@ -15,6 +15,12 @@
             "state" : "translated",
             "value" : "Сверьте пары. Сопряжение не выполняется."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比对每一组。不会配对任何设备。"
+          }
         }
       }
     },
@@ -31,6 +37,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отметки лишь помогают не потерять строку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标记只用于帮助你记住位置。"
           }
         }
       }
@@ -49,6 +61,12 @@
             "state" : "translated",
             "value" : "Открыть контакты"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开联系人"
+          }
         }
       }
     },
@@ -65,6 +83,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открыть запросы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进行中的请求"
           }
         }
       }
@@ -83,6 +107,12 @@
             "state" : "translated",
             "value" : "Повторить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
+          }
         }
       }
     },
@@ -99,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Это устройство не поддерживает сканирование кодов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这台设备不支持扫描代码。"
           }
         }
       }
@@ -117,6 +153,12 @@
             "state" : "translated",
             "value" : "Сканер кодов недоступен"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代码扫描器不可用"
+          }
         }
       }
     },
@@ -133,6 +175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Настройте блокировку экрана и снова откройте полученный файл или текст."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置屏幕锁定，然后再次打开分享的项目。"
           }
         }
       }
@@ -151,6 +199,12 @@
             "state" : "translated",
             "value" : "Не удалось открыть файл или текст. Остановите запись экрана, если она идёт, и повторите попытку."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 无法打开此项目。如果正在录屏，请先停止，然后再次打开该项目。"
+          }
         }
       }
     },
@@ -167,6 +221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Откройте повторно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次打开"
           }
         }
       }
@@ -185,6 +245,12 @@
             "state" : "translated",
             "value" : "Закрыть"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭"
+          }
         }
       }
     },
@@ -201,6 +267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Эта настройка действует до перезапуска Pact."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设置在你重启 Pact 之前有效。"
           }
         }
       }
@@ -219,6 +291,12 @@
             "state" : "translated",
             "value" : "Настройки"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置"
+          }
         }
       }
     },
@@ -235,6 +313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Завершить тренировку"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结束练习"
           }
         }
       }
@@ -253,6 +337,12 @@
             "state" : "translated",
             "value" : "Сравнить учебные коды"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比对示例代码"
+          }
         }
       }
     },
@@ -269,6 +359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разобрать пример ответа"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "阅读示例回复"
           }
         }
       }
@@ -287,6 +383,12 @@
             "state" : "translated",
             "value" : "Тактильные сигналы"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "触感反馈"
+          }
         }
       }
     },
@@ -303,6 +405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Системные настройки Pact"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 的系统设置"
           }
         }
       }
@@ -321,6 +429,12 @@
             "state" : "translated",
             "value" : "О Pact"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于 Pact"
+          }
         }
       }
     },
@@ -337,6 +451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пробный режим. Откройте «Контакты», чтобы выполнить сопряжение или продолжить тестовый обмен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "试用模式。打开“联系人”以配对或继续测试交换。"
           }
         }
       }
@@ -355,6 +475,12 @@
             "state" : "translated",
             "value" : "Локальный режим. Разберите пример ответа. Черновики можно просматривать, обмен отключён."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本地模式。试用示例回复。你可以预览草稿，但无法发送。"
+          }
         }
       }
     },
@@ -371,6 +497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Готово"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
           }
         }
       }
@@ -389,6 +521,12 @@
             "state" : "translated",
             "value" : "Подготовить запрос"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "准备请求"
+          }
         }
       }
     },
@@ -405,6 +543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открывает запросы в Pact для выбора контакта."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Pact 中打开“请求”以选择联系人。"
           }
         }
       }
@@ -423,6 +567,12 @@
             "state" : "translated",
             "value" : "Поздний ответ не подтверждает запрос. При необходимости начните новую проверку."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "迟到的回复无法确认此请求。如有需要，发起新的核查。"
+          }
         }
       }
     },
@@ -439,6 +589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Одна подпись не соответствует ожидаемому ключу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "某个签名与预期密钥不匹配。"
           }
         }
       }
@@ -457,6 +613,12 @@
             "state" : "translated",
             "value" : "О Pact"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于"
+          }
         }
       }
     },
@@ -473,6 +635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Все строки совпадают"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有行一致"
           }
         }
       }
@@ -491,6 +659,12 @@
             "state" : "translated",
             "value" : "Все строки совпадают. При настоящей сверке также убедитесь, что перед вами нужный человек."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有行一致。真实核查还要求你确认与你在一起的是谁。"
+          }
         }
       }
     },
@@ -507,6 +681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Посмотрите пояснение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看解释"
           }
         }
       }
@@ -525,6 +705,12 @@
             "state" : "translated",
             "value" : "Прежде чем повторять действие, проверьте сохранённое состояние. Прерывание не доказывает, что отправка не удалась."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试前先检查已保存的状态。中断并不能证明发送失败。"
+          }
         }
       }
     },
@@ -541,6 +727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сверьте пары. Отметки лишь помогают не потерять строку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比对每一组。标记只用于帮助你记住位置。"
           }
         }
       }
@@ -559,6 +751,12 @@
             "state" : "translated",
             "value" : "Сверьте два кода"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比对两个代码"
+          }
         }
       }
     },
@@ -575,6 +773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Контакты"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "联系人"
           }
         }
       }
@@ -593,6 +797,12 @@
             "state" : "translated",
             "value" : "Верно"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正确"
+          }
         }
       }
     },
@@ -609,6 +819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Правильный ответ: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正确答案：%@"
           }
         }
       }
@@ -627,6 +843,12 @@
             "state" : "translated",
             "value" : "Срок истёк"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已超过截止时间"
+          }
         }
       }
     },
@@ -643,6 +865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пример %1$lld из %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示例 %lld/%lld"
           }
         }
       }
@@ -661,6 +889,12 @@
             "state" : "translated",
             "value" : "Заблокировать хранилище"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁定保险库"
+          }
         }
       }
     },
@@ -677,6 +911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Блокирует хранилище Pact."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁定 Pact 的保险库。"
           }
         }
       }
@@ -695,6 +935,12 @@
             "state" : "translated",
             "value" : "Новые коды"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新代码"
+          }
         }
       }
     },
@@ -711,6 +957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Следующий пример"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一个示例"
           }
         }
       }
@@ -729,6 +981,12 @@
             "state" : "translated",
             "value" : "Открыть Pact"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Pact"
+          }
         }
       }
     },
@@ -745,6 +1003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открывает Pact."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Pact。"
           }
         }
       }
@@ -763,6 +1027,12 @@
             "state" : "translated",
             "value" : "Результат неизвестен"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结果未知"
+          }
         }
       }
     },
@@ -779,6 +1049,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тренировка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "练习"
           }
         }
       }
@@ -797,6 +1073,12 @@
             "state" : "translated",
             "value" : "Это тренировка. Запросы не отправляются."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅供练习。本练习不发送任何请求。"
+          }
         }
       }
     },
@@ -813,6 +1095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разберите ответ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "阅读回复"
           }
         }
       }
@@ -831,6 +1119,12 @@
             "state" : "translated",
             "value" : "Не удалось проверить ответ"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法验证回复"
+          }
         }
       }
     },
@@ -847,6 +1141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Запрос подтверждён"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请求已批准"
           }
         }
       }
@@ -865,6 +1165,12 @@
             "state" : "translated",
             "value" : "Запрос отклонён"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请求已拒绝"
+          }
         }
       }
     },
@@ -881,6 +1187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Запросы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请求"
           }
         }
       }
@@ -899,6 +1211,12 @@
             "state" : "translated",
             "value" : "Строка %1$lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 行"
+          }
         }
       }
     },
@@ -915,6 +1233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пройти ещё раз"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新开始"
           }
         }
       }
@@ -933,6 +1257,12 @@
             "state" : "translated",
             "value" : "Приложение закрылось до проверки результата отправки ответа."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用在能够验证回复发送结果之前已关闭。"
+          }
         }
       }
     },
@@ -949,6 +1279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В строке %1$lld есть отличие. Остановите сверку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 行的代码不同。请停止比对。"
           }
         }
       }
@@ -967,6 +1303,12 @@
             "state" : "translated",
             "value" : "Ответ поступил после истечения срока."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回复送达前已超过截止时间。"
+          }
         }
       }
     },
@@ -983,6 +1325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Устройство подтвердило этот запрос. Это не доказывает, что платёж состоялся."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该设备批准了此请求。这不能证明付款已经发生。"
           }
         }
       }
@@ -1001,6 +1349,12 @@
             "state" : "translated",
             "value" : "Устройство подписало отказ. Обе подписи верны."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该设备签名表示拒绝。两个签名均有效。"
+          }
         }
       }
     },
@@ -1017,6 +1371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Устройство подписало согласие. Обе подписи верны, ответ пришёл вовремя."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该设备签名表示批准。两个签名和截止时间检查均通过。"
           }
         }
       }
@@ -1035,6 +1395,12 @@
             "state" : "translated",
             "value" : "Подписи показывают, ключами какого устройства подписан ответ. Устройство отклонило запрос."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "签名显示哪些设备密钥对回复签了名。该设备拒绝了请求。"
+          }
         }
       }
     },
@@ -1051,6 +1417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище заблокировано."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保险库已锁定。"
           }
         }
       }
@@ -1069,6 +1441,12 @@
             "state" : "translated",
             "value" : "Разблокируйте защищённые данные Pact на этом устройстве."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁这台设备上受保护的 Pact 数据。"
+          }
         }
       }
     },
@@ -1085,6 +1463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保险库"
           }
         }
       }
@@ -1103,6 +1487,12 @@
             "state" : "translated",
             "value" : "Какой вывод можно сделать?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你能得出什么结论？"
+          }
         }
       }
     },
@@ -1119,6 +1509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "При встрече на каждом телефоне свой столбец. Сверяйте строки с одинаковым номером. Если хоть один знак отличается, остановитесь."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当面进行时，每部手机显示一列。比对编号相同的行。只要有任何字符不同就停止。"
           }
         }
       }
@@ -1137,6 +1533,12 @@
             "state" : "translated",
             "value" : "На этот ответ нельзя полагаться. Сверьте ключи при личной встрече."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不能依赖此回复。请当面一起检查密钥。"
+          }
         }
       }
     },
@@ -1153,6 +1555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ваш ответ: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的答案：%@"
           }
         }
       }
@@ -1171,6 +1579,12 @@
             "state" : "translated",
             "value" : "Новый запрос в Pact"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新的 Pact 请求"
+          }
         }
       }
     },
@@ -1187,6 +1601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Диагностика"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "诊断"
           }
         }
       }
@@ -1205,6 +1625,12 @@
             "state" : "translated",
             "value" : "Отмечено строк: %lld из %lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已标记行数：%lld/%lld"
+          }
         }
       }
     },
@@ -1221,6 +1647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коды различаются"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代码不同"
           }
         }
       }
@@ -1239,6 +1671,12 @@
             "state" : "translated",
             "value" : "В какой строке отличие?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "哪一行不同？"
+          }
         }
       }
     },
@@ -1255,6 +1693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Примеры"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示例"
           }
         }
       }
@@ -1273,6 +1717,12 @@
             "state" : "translated",
             "value" : "Коды"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代码"
+          }
         }
       }
     },
@@ -1289,6 +1739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пример ответа"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示例回复"
           }
         }
       }
@@ -1307,6 +1763,12 @@
             "state" : "translated",
             "value" : "Тренировка. Сопряжение не выполняется."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅供练习。不会配对任何设备。"
+          }
         }
       }
     },
@@ -1323,6 +1785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Учебные коды"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示例代码"
           }
         }
       }

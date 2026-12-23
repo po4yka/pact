@@ -16,6 +16,12 @@
             "state" : "translated",
             "value" : "Предложено изменение"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已提出更改"
+          }
         }
       }
     },
@@ -32,6 +38,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Считано частей кода: %1$lld из %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已读取码段：%lld/%lld"
           }
         }
       }
@@ -51,6 +63,12 @@
             "state" : "translated",
             "value" : "Данные ключей могли устареть"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密钥数据可能已过时"
+          }
         }
       }
     },
@@ -68,6 +86,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новые ключи ждут проверки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新密钥等待验证"
           }
         }
       }
@@ -87,6 +111,12 @@
             "state" : "translated",
             "value" : "Не проверено"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未验证"
+          }
         }
       }
     },
@@ -103,6 +133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact скрывает содержимое во время записи, дублирования или трансляции экрана."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕被录制、镜像或共享时，Pact 会隐藏其内容。"
           }
         }
       }
@@ -122,6 +158,12 @@
             "state" : "translated",
             "value" : "Приостановлено на этом устройстве"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此设备上已暂停"
+          }
         }
       }
     },
@@ -138,6 +180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Считывание кода"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取代码"
           }
         }
       }
@@ -157,6 +205,12 @@
             "state" : "translated",
             "value" : "Доверие отозвано"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已撤销"
+          }
         }
       }
     },
@@ -174,6 +228,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сверено при личной встрече"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已当面验证"
           }
         }
       }

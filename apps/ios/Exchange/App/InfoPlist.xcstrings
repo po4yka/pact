@@ -14,6 +14,12 @@
             "state": "translated",
             "value": "Тест Pact"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
         }
       }
     },
@@ -29,6 +35,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тест Pact использует Face ID или код-пароль для подписи тестового сообщения на этом устройстве."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test 使用面容 ID 或你的密码在这台设备上对测试消息签名。"
           }
         }
       }

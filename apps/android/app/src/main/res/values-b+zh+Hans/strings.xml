@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">授权访问保险库</string>
+    <string name="vault_prompt_subtitle">使用生物识别或设备凭据进行此密钥操作。</string>
+    <string name="tab_vault">保险库</string>
+    <string name="shortcut_open">打开 Pact</string>
+    <string name="shortcut_lock_short">锁定保险库</string>
+    <string name="shortcut_lock_long">锁定保险库</string>
+    <string name="preview_payment">预览付款请求</string>
+    <string name="contacts_prompt_title">打开已保存的联系人</string>
+    <string name="tab_examples">示例</string>
+    <string name="tab_codes">代码</string>
+    <string name="tab_settings">设置</string>
+    <string name="practice_contacts">打开联系人</string>
+    <string name="practice_requests">进行中的请求</string>
+    <string name="settings_practice">练习</string>
+    <string name="settings_help">帮助</string>
+    <string name="practice_finish">结束练习</string>
+    <string name="practice_codes">比对示例代码</string>
+    <string name="practice_replies">阅读示例回复</string>
+    <string name="system_settings">Pact 的系统设置</string>
+    <string name="about_pact">关于 Pact</string>
+    <string name="mode_trial">试用模式。打开“联系人”以配对或继续测试交换。</string>
+    <string name="mode_local">本地模式。试用示例回复。你可以预览草稿，但无法发送。</string>
+    <string name="import_lock">设置屏幕锁定，然后再次打开分享的项目。</string>
+    <string name="import_unavailable">Pact 无法打开此项目。如果正在录屏，请先停止，然后再次打开该项目。</string>
+    <string name="import_retry">再次打开</string>
+    <string name="import_close">关闭</string>
+</resources>

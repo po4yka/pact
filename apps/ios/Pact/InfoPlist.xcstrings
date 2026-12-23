@@ -15,6 +15,12 @@
             "state" : "translated",
             "value" : "Pact сканирует QR-коды для сопряжения, передачи данных рядом, запросов, ответов и аварийных копий."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 扫描二维码，用于配对、近距离传输、请求、回复和紧急副本。"
+          }
         }
       }
     },
@@ -32,6 +38,12 @@
             "state" : "translated",
             "value" : "Pact использует Face ID или код-пароль для доступа к данным на этом устройстве."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 使用面容 ID 或你的密码在这台设备上打开其数据。"
+          }
         }
       }
     },
@@ -48,6 +60,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact использует Bluetooth для передачи файла между телефонами поблизости, пока оба приложения открыты."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当两个应用都打开时，Pact 使用蓝牙在附近的手机之间传输文件。"
           }
         }
       }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="trust_state_verified">已当面验证</string>
+    <string name="trust_state_unverified">未验证</string>
+    <string name="trust_state_change_pending">已提出更改</string>
+    <string name="trust_state_stale">密钥数据可能已过时</string>
+    <string name="trust_state_suspended">在此设备上已暂停</string>
+    <string name="trust_state_revoked">已撤销</string>
+    <string name="trust_state_recovery_pending">新密钥等待验证</string>
+    <string name="scan_progress">已读取码段：%1$s/%2$s</string>
+    <string name="scan_reading">读取代码</string>
+</resources>
