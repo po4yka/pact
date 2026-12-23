@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -41,7 +42,9 @@ public fun isolated(name: String): String =
  */
 internal fun pactTypography(layoutDirection: LayoutDirection): Typography {
     val align = if (layoutDirection == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left
-    fun TextStyle.directed() = copy(textDirection = TextDirection.ContentOrLtr, textAlign = align)
+    val lines = LineBreak.Simple.copy(wordBreak = LineBreak.WordBreak.Phrase)
+    fun TextStyle.directed() =
+        copy(textDirection = TextDirection.ContentOrLtr, textAlign = align, lineBreak = lines)
     return with(Typography()) {
         copy(
             displayLarge = displayLarge.directed(),
