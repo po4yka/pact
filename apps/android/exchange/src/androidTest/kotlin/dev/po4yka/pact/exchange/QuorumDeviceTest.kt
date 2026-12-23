@@ -99,7 +99,7 @@ private class Participant(directory: Path) : AutoCloseable {
     private val files = PrivateTransfer(directory)
     private val core = testExchange(directory.toString())
     private val session =
-        QuorumSession(core, files) { packet, checkHandoff ->
+        QuorumSession(core, files, { _, voter -> voter }) { packet, checkHandoff ->
             files.send(packet) { publish ->
                 checkHandoff()
                 publish()

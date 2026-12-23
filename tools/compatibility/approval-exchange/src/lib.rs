@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 mod admission;
-pub use admission::{AdmissionAction, AdmissionRole, AdmissionView};
+pub use admission::{AdmissionAction, AdmissionRole, AdmissionStep, AdmissionView};
 mod api;
 mod attestation;
 mod capsule;
@@ -11,11 +11,11 @@ mod pair;
 mod pairing;
 mod quorum;
 mod session;
-pub use quorum::{QuorumResult, QuorumRole, QuorumScope};
+pub use quorum::{QuorumResult, QuorumReview, QuorumRole, QuorumScope};
 
 pub use api::{
     Authorization, ContactDecision, ContactResult, Exchange, ExchangeClock, ExchangeError,
-    ExchangeLanguage, ExchangeNative, PublicKeys,
+    ExchangeNative, PublicKeys,
 };
 
 uniffi::setup_scaffolding!();

@@ -218,7 +218,7 @@ private struct WelcomeHeadline: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(word(0) + AttributedString(" ") + word(1)).lineMotion(type, .lead, old: old)
+            Text(word(0) + AttributedString(wordSpace) + word(1)).lineMotion(type, .lead, old: old)
             Text(word(2)).lineMotion(type, .focus, old: old)
         }
         .font(.largeTitle.bold())
@@ -227,9 +227,14 @@ private struct WelcomeHeadline: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(vaultText("How Pact works")))
         .accessibilityValue(
-            Text(verbatim: words.map { String(localized: $0) }.joined(separator: " "))
+            Text(verbatim: words.map { String(localized: $0) }.joined(separator: wordSpace))
         )
         .accessibilityAddTraits(.isHeader)
+    }
+
+    /// Chinese and Japanese end a word here with a full-width stop, which takes no space.
+    private var wordSpace: String {
+        String(localized: words[0]).hasSuffix("。") ? "" : " "
     }
 
     private func word(_ item: Int) -> AttributedString {

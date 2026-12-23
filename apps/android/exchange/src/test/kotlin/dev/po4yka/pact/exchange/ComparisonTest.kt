@@ -7,6 +7,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import uniffi.approval_exchange.AdmissionAction
 import uniffi.approval_exchange.AdmissionRole
+import uniffi.approval_exchange.AdmissionStep
 import uniffi.approval_exchange.AdmissionView
 import uniffi.approval_exchange.QuorumRole
 import uniffi.approval_exchange.QuorumScope
@@ -24,7 +25,9 @@ class ComparisonTest {
         val view =
             AdmissionView(
                 AdmissionRole.DEVICE,
-                "",
+                AdmissionStep.DIRECT,
+                null,
+                null,
                 code,
                 listOf(action, AdmissionAction.RETRY),
                 true,

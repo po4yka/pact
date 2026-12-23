@@ -4,6 +4,7 @@ package dev.po4yka.pact.exchange
 
 import android.os.SystemClock
 import android.security.ConfirmationPrompt
+import androidx.annotation.StringRes
 import dev.po4yka.pact.core.ffi.SecureStorageBridge
 import dev.po4yka.pact.core.ffi.VaultClockBridge
 import dev.po4yka.pact.core.ffi.bridged
@@ -18,7 +19,6 @@ import java.util.concurrent.atomic.AtomicReference
 import uniffi.approval_exchange.Authorization
 import uniffi.approval_exchange.ExchangeClock
 import uniffi.approval_exchange.ExchangeException
-import uniffi.approval_exchange.ExchangeLanguage
 import uniffi.approval_exchange.ExchangeNative
 import uniffi.approval_exchange.PublicKeys
 
@@ -34,15 +34,14 @@ internal class AndroidNative(
     private val enableConfirmation: Boolean,
     private val initial: Operation = Action.START,
 ) : ExchangeNative {
-    val language =
-        if (activity.resources.configuration.locales[0].language == "ru") ExchangeLanguage.RUSSIAN
-        else ExchangeLanguage.ENGLISH
     val admission: Boolean = initial is AdmissionCommand
     private val resume = initial == AdmissionCommand.Resume || initial == AdmissionCommand.Cancel
     private val store = SigningKeys(activity.packageManager, admission)
     private val confirmed = AtomicReference<ByteArray?>()
     val prompts = Prompts(activity)
     var report: (String) -> Unit = {}
+
+    fun text(@StringRes id: Int, vararg args: Any): String = activity.getString(id, *args)
 
     fun phase(label: Int) = report(activity.getString(label))
 

@@ -47,7 +47,7 @@ fn signed_decline_survives_resume_and_exact_redelivery() {
     assert!(restored.actions.contains(&Action::Decline));
     assert_eq!(restored.deadline_seconds, Some(expiry));
     let signed = apply(&c, Action::Decline, &[]);
-    assert_eq!(signed.step, "You signed a decline for D2.");
+    assert_eq!(signed.step, crate::AdmissionStep::Declined);
     let answer = packet(&c);
     let prompts = c.prompts.load(Ordering::Acquire);
     restart(&mut c, 3);
@@ -60,10 +60,7 @@ fn signed_decline_survives_resume_and_exact_redelivery() {
     assert_eq!(packet(&c), answer);
     assert_eq!(c.prompts.load(Ordering::Acquire), prompts);
     let result = receive(&d, &answer);
-    assert_eq!(
-        result.step,
-        "Carol declined the test contact check. Both signatures verified."
-    );
+    assert_eq!(result.step, crate::AdmissionStep::Declined);
     assert!(!result.actions.contains(&Action::Resend));
     restart(&mut d, 2);
     assert_eq!(d.session.admission_resume().unwrap().step, result.step);
