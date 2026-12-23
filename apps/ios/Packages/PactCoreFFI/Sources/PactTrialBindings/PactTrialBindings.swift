@@ -1344,7 +1344,7 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      *
      * # Errors
      *
-     * Rejects a signed revocation, a linked device, an unknown device and a failed commit.
+     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit.
      */
     func removeDevice(relationshipId: Data) throws
 
@@ -2491,7 +2491,7 @@ open func remoteStage()throws  -> String  {
      *
      * # Errors
      *
-     * Rejects a signed revocation, a linked device, an unknown device and a failed commit.
+     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit.
      */
 open func removeDevice(relationshipId: Data)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
         uniffiCallStatus in
@@ -10125,7 +10125,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_remote_stage() != 29271) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_remove_device() != 2049) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_remove_device() != 2628) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_saved_devices() != 63614) {

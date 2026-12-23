@@ -55,7 +55,7 @@ class BlockedDevicesTest {
             .onNode(
                 hasText("Remove from this phone") and
                     hasAnyAncestor(isDialog()) and
-                    hasClickAction()
+                    hasClickAction(),
             )
             .performClick()
         compose.waitForIdle()
