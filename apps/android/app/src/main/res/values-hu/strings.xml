@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Széf-hozzáférés engedélyezése</string>
+    <string name="vault_prompt_subtitle">Ehhez a kulcsművelethez használja a biometrikus azonosítást vagy az eszköz hitelesítő adatát.</string>
+    <string name="tab_vault">Széf</string>
+    <string name="shortcut_open">Pact megnyitása</string>
+    <string name="shortcut_lock_short">Széf zárolása</string>
+    <string name="shortcut_lock_long">A széf zárolása</string>
+    <string name="preview_payment">Fizetési kérés előnézete</string>
+    <string name="contacts_prompt_title">Mentett névjegyek megnyitása</string>
+    <string name="tab_examples">Példák</string>
+    <string name="tab_codes">Kódok</string>
+    <string name="tab_settings">Beállítások</string>
+    <string name="practice_contacts">Névjegyek megnyitása</string>
+    <string name="practice_requests">Kérések megnyitása</string>
+    <string name="settings_practice">Gyakorlás</string>
+    <string name="settings_help">Súgó</string>
+    <string name="practice_finish">Gyakorlás befejezése</string>
+    <string name="practice_codes">Mintakódok összehasonlítása</string>
+    <string name="practice_replies">Mintaválasz elolvasása</string>
+    <string name="system_settings">A Pact rendszerbeállításai</string>
+    <string name="about_pact">A Pactról</string>
+    <string name="mode_trial">Próbamód. Nyissa meg a Névjegyek lapot a párosításhoz vagy egy tesztcsere folytatásához.</string>
+    <string name="mode_local">Helyi mód. Próbáljon ki egy mintaválaszt. A vázlatok megtekinthetők, de nem küldhetők el.</string>
+    <string name="import_lock">Állítson be képernyőzárat, majd nyissa meg újra a megosztott elemet.</string>
+    <string name="import_unavailable">A Pact nem tudta megnyitni ezt az elemet. Ha képernyőrögzítés fut, állítsa le, majd nyissa meg újra az elemet.</string>
+    <string name="import_retry">Megnyitás újra</string>
+    <string name="import_close">Bezárás</string>
+</resources>

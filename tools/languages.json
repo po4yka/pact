@@ -326,5 +326,16 @@
     "(?:(?:בדרגה|ברמה|בדרגת|ברמת|בתקן|דרגה|רמה)\\s+צבאי|הצפנה\\s+צבאית|תקן\\s+צבאי)",
     "(?:ה?העברה|ה?העברת\\s+ה?כסף)\\s+(?:(?:הזו|הזאת|היא|שלך)\\s+){0,2}(?:בטוחה|מאובטחת)\\b",
     "(?:אי[-\\s]+אפשר|לא\\s+ניתן|אין\\s+(?:אפשרות|דרך))\\s+(?:לפרוץ|לפצח|לשבור|לזייף|לחדור)\\b"
+  ],
+  "hu": [
+    "\\b(?:fel)?törhetetlen",
+    "\\b(?:(?:meg)?h(?:e|a)(?:kk|ck)elhetetlen|h(?:acker|ekker)biztos)",
+    "\\bkvantum(?:számítógép)?[-\\s]?(?:biztos|biztonságos|álló|ellenálló|rezisztens)|\\bkvantum\\w*\\s+(?:ellen|szemben)\\s+(?:is\\s+)?(?:védett|biztonságos|ellenálló)",
+    "\\b(?:csalás|betörés|behatolás|feltörés|támadás|hamisítás)\\w*\\s+(?:is\\s+)?(?:lehetetlen|kizárt)|\\b(?:lehetetlen|kizárt)\\s+(?:a\\s+|az\\s+)?(?:csalás|betörés|behatolás|feltörés|támadás|hamisítás)\\b",
+    "(?<!\\bnem\\s)(?:\\b100\\s*%(?:-?(?:ig|osan|ban))?|\\b(?:teljesen|tökéletesen|abszolút|maximálisan|száz\\s+százalék(?:ig|osan|ban)))\\s+(?:biztonságos|biztonságban|védett)",
+    "\\bgarantáltan\\s+(?:biztonságos|biztonságban|védett)|\\bgarantált(?:an)?\\s+(?:a\\s+)?(?:biztonság|védelem|védelm)",
+    "\\bkatonai\\s+(?:szint|fokozat|minőség|erősség|osztály)",
+    "\\b(?:átutalás|utalás|átvitel|tranzakció|fizetés)\\w*\\s+(?:teljesen\\s+)?biztonságos\\b",
+    "\\bnem\\s+(?:lehet\\s+)?(?:(?:fel|meg)?törni|feltörni|(?:meg)?hekkelni|(?:meg)?hamisítani)\\b|\\bnem\\s+(?:(?:meg)?(?:törhető|hekkelhető|hamisítható)\\b|törhet(?:ő|ik)\\s+fel|hamisítható(?:\\s+meg)?)|\\b(?:feltörni|meghamisítani|meghekkelni)\\s+(?:lehetetlen|nem\\s+lehet)"
   ]
 }

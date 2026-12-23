@@ -31,6 +31,7 @@ android {
                 "fi",
                 "fr",
                 "hi",
+                "hu",
                 "in",
                 "it",
                 "iw",

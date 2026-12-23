@@ -69,6 +69,12 @@
             "value": "Pact Test"
           }
         },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "id": {
           "stringUnit": {
             "state": "translated",
@@ -221,6 +227,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test इस डिवाइस पर टेस्ट संदेश पर हस्ताक्षर करने के लिए Face ID या आपके पासकोड का इस्तेमाल करता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Pact Test Face ID-t vagy az Ön jelkódját használja egy tesztüzenet aláírásához ezen az eszközön."
           }
         },
         "id": {

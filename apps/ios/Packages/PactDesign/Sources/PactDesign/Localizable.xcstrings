@@ -71,6 +71,12 @@
             "value" : "बदलाव प्रस्तावित"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Módosítási javaslat"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -224,6 +230,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कोड के पढ़े गए हिस्से: %2$lld में से %1$lld"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beolvasott kódrészek: %lld/%lld"
           }
         },
         "id" : {
@@ -382,6 +394,12 @@
             "value" : "कुंजी डेटा पुराना हो सकता है"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kulcsadatok elavultak lehetnek"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -536,6 +554,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "नई कुंजियों का सत्यापन बाकी"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az új kulcsok ellenőrzésre várnak"
           }
         },
         "id" : {
@@ -694,6 +718,12 @@
             "value" : "सत्यापित नहीं"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem ellenőrzött"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -847,6 +877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्क्रीन रिकॉर्ड, मिरर या शेयर होते समय Pact अपनी सामग्री छिपाता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact elrejti a tartalmát, amíg a képernyőt rögzítik, tükrözik vagy megosztják."
           }
         },
         "id" : {
@@ -1005,6 +1041,12 @@
             "value" : "इस डिवाइस पर रोका गया"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ezen az eszközön szüneteltetve"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1158,6 +1200,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कोड पढ़ा जा रहा है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kód beolvasása"
           }
         },
         "id" : {
@@ -1316,6 +1364,12 @@
             "value" : "भरोसा रद्द"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visszavonva"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1470,6 +1524,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आमने-सामने सत्यापित"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Személyesen ellenőrizve"
           }
         },
         "id" : {

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">A Pactról</string>
+    <string name="about_core_version_label">A Rust mag verziója</string>
+    <string name="about_profiles_title">Kriptográfiai profilok</string>
+    <string name="about_profiles_note">Ezek a profilformátumok felülvizsgálat alatt állnak.</string>
+    <string name="about_loading">Betöltés</string>
+    <string name="about_retry">Újrapróbálás</string>
+
+    <string name="about_technical">Műszaki részletek</string>
+    <string name="profile_used">Ez a verzió használja</string>
+    <string name="profile_unused">Ez a verzió nem használja</string>
+    <string name="profile_select">Válasszon profilt</string>
+    <string name="profile_back">Vissza a profilokhoz</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Állapot</string>
+    <string name="profile_unknown">A Pact ezen verziója nem ismeri ezt a profilt.</string>
+
+    <string name="profile_purpose_signature">Digitális aláírások</string>
+    <string name="profile_purpose_capsule_encryption">Kapszulák titkosítása</string>
+    <string name="profile_purpose_local_storage_encryption">Széftitkosítás</string>
+
+    <string name="profile_status_implemented_candidate">Megvalósított jelölt</string>
+    <string name="profile_status_implemented_candidate_description">A Pact ezt a jelöltet használja a helyi széfadatok titkosítására. A formátuma felülvizsgálat alatt áll.</string>
+    <string name="profile_status_candidate">Jelölt</string>
+    <string name="profile_status_candidate_description">Ez a profil felülvizsgálat alatt áll. A Pact ezen verziója nem használja.</string>
+
+    <string name="error_unsupported_capability">Ez az eszköz vagy a Pact ezen verziója nem rendelkezik a szükséges képességgel.</string>
+    <string name="error_locked">A Pact zárolva van.</string>
+    <string name="error_cancelled">A művelet megszakítva.</string>
+    <string name="error_invalid_evidence">Egy bizonyíték érvénytelen. A Pact elutasította a műveletet.</string>
+    <string name="error_stale_state">Az adatok nem aktuálisak. A Pact elutasította a műveletet.</string>
+    <string name="error_storage_failure">A Pact nem tudta olvasni vagy írni az adatait.</string>
+    <string name="error_malformed_input">Az adatok formátuma hibás. A Pact elutasította őket.</string>
+    <string name="error_internal_failure">A Pactban belső hiba történt. A műveletnek nincs eredménye.</string>
+    <string name="error_outcome_unknown">A Pact nem tudta megerősíteni az eredményt. Nyissa meg újra az adatokat az aktuális állapot megtekintéséhez.</string>
+    <string name="about_token_label">Kettéosztott Pact-pecsét</string>
+    <string name="about_token_open">Pecsétfelek szétválasztása</string>
+    <string name="about_token_close">Pecsétfelek összeillesztése</string>
+    <string name="about_token_apart">Szétválasztva</string>
+    <string name="about_token_aligned">Összeillesztve</string>
+    <string name="about_token_story">A vágás és a pecsét azt mutatja, hogyan illeszkedik össze egy megállapodás két fele. A Pactban Ön és a névjegye kódokat hasonlítanak össze.</string>
+    <string name="about_token_hint">Koppintson a pecsétre, vagy húzza oldalra.</string>
+    <string name="about_token_tap">Koppintson a pecsétre a pecsétfelek szétválasztásához vagy összeillesztéséhez.</string>
+    <string name="diagnostics">Diagnosztika</string>
+    <string name="diagnostics_policy">Az adatcsere a kiadási verzióban ki van kapcsolva. A protokollprofilok még jóváhagyásra várnak.</string>
+    <string name="diagnostics_format">Oldja fel a széfet, és nyissa meg a Helyi naplót az aktuális formátum megtekintéséhez. A naplóhoz frissítse a korábbi formátumú széfet.</string>
+    <string name="diagnostics_report">Összeállítási jelentés</string>
+    <string name="diagnostics_privacy">Csak ez a jelentés lesz megosztva. Az eszközellenőrzések ezen a telefonon maradnak.</string>
+    <string name="diagnostics_share">Összeállítási jelentés megosztása</string>
+    <string name="diagnostics_close">Bezárás</string>
+    <string name="diagnostics_unavailable">A Pact nem tudta beolvasni a mag verzióját.</string>
+    <string name="diagnostics_share_failed">A Pact nem tudta megnyitni a megosztási menüt.</string>
+</resources>

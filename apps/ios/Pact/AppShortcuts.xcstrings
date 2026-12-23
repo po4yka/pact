@@ -70,6 +70,12 @@
             "value" : "${applicationName} में अनुरोध तैयार करें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}: kérés előkészítése"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -223,6 +229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName} लॉक करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} zárolása"
           }
         },
         "id" : {
@@ -380,6 +392,12 @@
             "value" : "${applicationName} में वॉल्ट लॉक करें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Széf zárolása itt: ${applicationName}"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -533,6 +551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName} खोलें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} megnyitása"
           }
         },
         "id" : {

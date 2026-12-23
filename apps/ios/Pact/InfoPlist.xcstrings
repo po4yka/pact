@@ -70,6 +70,12 @@
             "value" : "Pact पेयरिंग, आस-पास ट्रांसफ़र, अनुरोध, जवाब और इमरजेंसी कॉपी के लिए QR कोड स्कैन करता है।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact QR-kódokat olvas be párosításhoz, közeli átvitelhez, kérésekhez, válaszokhoz és vészhelyzeti példányokhoz."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -225,6 +231,12 @@
             "value" : "Pact इस डिवाइस पर अपना डेटा खोलने के लिए Face ID या आपका पासकोड इस्तेमाल करता है।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact a Face ID-t vagy az Ön jelkódját használja az adatai megnyitásához ezen az eszközön."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -378,6 +390,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact दोनों ऐप खुले रहने पर आस-पास के फ़ोन के बीच फ़ाइल ट्रांसफ़र करने के लिए Bluetooth इस्तेमाल करता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact Bluetooth-t használ fájlok átvitelére közeli telefonok között, amíg mindkét alkalmazás nyitva van."
           }
         },
         "id" : {
