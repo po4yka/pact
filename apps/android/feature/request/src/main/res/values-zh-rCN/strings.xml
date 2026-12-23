@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<resources>
-    <string name="review_title">审核请求</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="review_title" tools:ignore="DuplicateStrings">审核请求</string>
     <string name="review_close">关闭请求</string>
     <string name="review_question_contact_check">上面的设备请求进行联系人核查。你要回复吗？</string>
     <string name="review_question_claim">是你请求了这笔付款吗？</string>
@@ -16,7 +16,7 @@
     </plurals>
     <string name="deadline_under_minute">请求将在不到 1 分钟后结束</string>
     <string name="deadline_answer_by">请在 %1$s 前回复</string>
-    <string name="deadline_expired">请求已过期</string>
+    <string name="deadline_expired" tools:ignore="DuplicateStrings">请求已过期</string>
     <string name="freshness_interactive">实时请求，最长开放 5 分钟</string>
     <string name="freshness_deferred">延时请求。其时效取决于这台设备的时钟。</string>
     <string name="key_data_not_current">密钥数据可能已过时</string>
@@ -27,13 +27,13 @@
     <string name="prompts_two">你的设备会请你确认 2 次。</string>
     <string name="decision_approve_contact_check">回复联系人核查</string>
     <string name="decision_approve_claim">确认我请求了 %1$s</string>
-    <string name="decision_decline">拒绝请求</string>
+    <string name="decision_decline" tools:ignore="DuplicateStrings">拒绝请求</string>
     <string name="confirm_title">确认你的批准</string>
     <string name="confirm_contact_check">你即将回复联系人核查。</string>
     <string name="confirm_claim">Pact 不会转账。</string>
     <string name="confirm_cancel">取消</string>
     <string name="prompt_approve">批准请求</string>
-    <string name="prompt_decline">拒绝请求</string>
+    <string name="prompt_decline" tools:ignore="DuplicateStrings">拒绝请求</string>
     <string name="prompt_step">第 %1$s 步，共 %2$s 步</string>
     <string name="progress_waiting">正在等待设备授权</string>
     <string name="failure_cancelled_title">授权已取消</string>
@@ -46,7 +46,7 @@
     <string name="failure_lockout">尝试次数过多。用 PIN 码、图案或密码解锁设备，然后重新审核请求。</string>
     <string name="failure_unavailable_title">无法进行授权</string>
     <string name="failure_unavailable">这台设备目前无法确认你的身份。请在 Android 设置中检查屏幕锁定和生物识别，然后重试。</string>
-    <string name="failure_expired_title">请求已过期</string>
+    <string name="failure_expired_title" tools:ignore="DuplicateStrings">请求已过期</string>
     <string name="failure_expired">答复准备好之前已超过截止时间。请向请求方索取新请求。</string>
     <string name="failure_unknown_title">结果未知</string>
     <string name="failure_unknown_session">Pact 无法确认答复是否已保存。不要再次做出决定。</string>
@@ -60,7 +60,7 @@
     <string name="signed_approved">你批准了此请求</string>
     <string name="signed_declined">你拒绝了此请求</string>
     <string name="signed_send">答复已签名。将它发送给请求方。</string>
-    <string name="signed_send_answer">发送答复</string>
+    <string name="signed_send_answer" tools:ignore="DuplicateStrings">发送答复</string>
     <string name="signed_done">完成</string>
     <string name="back_to_requests">返回请求</string>
     <string name="result_title">结果</string>
@@ -92,7 +92,7 @@
     <string name="inbox_title">请求</string>
     <string name="inbox_no_contact">与联系人当面配对后即可收发请求。</string>
     <string name="inbox_empty">没有请求。</string>
-    <string name="inbox_contact_label">已配对设备</string>
+    <string name="inbox_contact_label" tools:ignore="DuplicateStrings">已配对设备</string>
     <string name="deferred_check">发送 24 小时联系人核查</string>
     <string name="deferred_reply">允许 24 小时内回复</string>
     <string name="deferred_limit">请求最长开放 24 小时，而不是 5 分钟。重启后，时间检查取决于设备时钟。</string>
@@ -102,7 +102,7 @@
     <string name="inbox_outgoing">发给%1$s的联系人核查</string>
     <string name="inbox_outgoing_waiting">正在等待答复</string>
     <string name="inbox_answer">你给%1$s的答复</string>
-    <string name="inbox_review_request">审核请求</string>
+    <string name="inbox_review_request" tools:ignore="DuplicateStrings">审核请求</string>
     <string name="inbox_resend_request">再次发送请求</string>
     <string name="inbox_resend_answer">再次发送回复</string>
     <string name="inbox_end_session">结束会话</string>
@@ -113,7 +113,7 @@
     <string name="inbox_paste_rejected">Pact 无法打开此消息。与%1$s的会话已结束。</string>
     <string name="inbox_request_failed">Pact 无法创建请求。与%1$s的会话已结束。</string>
     <string name="send_title_request">发送请求</string>
-    <string name="send_title_answer">发送答复</string>
+    <string name="send_title_answer" tools:ignore="DuplicateStrings">发送答复</string>
     <string name="send_short_line">另一款应用能看到谁收到了你的 Pact 数据。</string>
     <string name="send_candidate_line">试用格式。仅使用测试数据。</string>
     <string name="send_action">分享文本</string>
@@ -165,7 +165,7 @@
     <string name="payment_check">审核详情</string>
     <string name="payment_edit">编辑详情</string>
     <string name="book_title">联系人</string>
-    <string name="book_devices">已配对设备</string>
+    <string name="book_devices" tools:ignore="DuplicateStrings">已配对设备</string>
     <string name="book_continue">所选设备 · %1$s</string>
     <string name="book_locked">联系人和请求已锁定。确认身份以打开它们。</string>
     <string name="book_select">选择一台已配对设备以收发请求。</string>

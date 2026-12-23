@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">授权访问保险库</string>
     <string name="vault_prompt_subtitle">使用生物识别或设备凭据进行此密钥操作。</string>
     <string name="tab_vault">保险库</string>
     <string name="shortcut_open">打开 Pact</string>
-    <string name="shortcut_lock_short">锁定保险库</string>
-    <string name="shortcut_lock_long">锁定保险库</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">锁定保险库</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">锁定保险库</string>
     <string name="preview_payment">预览付款请求</string>
     <string name="contacts_prompt_title">打开已保存的联系人</string>
     <string name="tab_examples">示例</string>
