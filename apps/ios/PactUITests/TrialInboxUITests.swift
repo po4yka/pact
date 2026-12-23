@@ -8,8 +8,8 @@ import XCTest
 /// signer without a system prompt replaces the passcode prompt, which a
 /// simulator test cannot answer. Each screen gets the accessibility audit
 /// in English, in Russian, in the dark appearance and at large text, with
-/// the exclusions of `auditInClearView` and one measured exclusion: see
-/// `isMeasuredClippedReport`.
+/// the exclusions of `auditInClearView` and two measured exclusions: see
+/// `isMeasuredClippedReport` and `isMeasuredDynamicTypeReport`.
 nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     override func setUp() {
         continueAfterFailure = false
@@ -70,6 +70,11 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
             capture(app, name: "trial-\(scenario)-\(configuration.name)")
             try auditInClearView(app) { issue in
                 Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
+                    || issue.auditType == .dynamicType
+                        && Self.isMeasuredDynamicTypeReport(
+                            issue.compactDescription,
+                            identifier: issue.element?.identifier ?? ""
+                        )
             }
             app.terminate()
         }
@@ -213,13 +218,20 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(element(app, "review.header").waitForExistence(timeout: Self.timeout))
     }
 
-    /// The texts that the text-clipped check reports in Russian only. Each is a
-    /// text in a section footer, which the screenshots show in full. The body
-    /// font is the largest font of these texts, so the measurement is
-    /// conservative.
+    /// The texts that the text-clipped check reports in Russian only, which the
+    /// screenshots show in full. The first three are in a section footer. The body
+    /// font is the largest font of these three, so the measurement is
+    /// conservative. The note of the contact check is a list row in the footnote
+    /// font, so its measurement uses that font and the padding of the row.
     static let measuredClippedTexts: Set<String> = [
-        "inbox.noContact", "send.format", "send.deliveryNotice",
+        "inbox.noContact", "send.format", "send.deliveryNotice", contactCheckNote,
     ]
+
+    static let contactCheckNote = "inbox.contactCheckNote"
+
+    /// The padding above and below the text of the note in its row. On iOS 27.2
+    /// the row is 81.67 pt high and its 3 footnote lines are 54 pt high.
+    static let noteRowPadding: CGFloat = 13.5
 
     /// The horizontal inset of the text in its footer frame, on each side.
     static let footerInset: CGFloat = 20
@@ -242,16 +254,20 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         guard issue.auditType == .textClipped, let element = issue.element,
             measuredClippedTexts.contains(element.identifier)
         else { return false }
+        let note = element.identifier == contactCheckNote
         return holdsText(
             element.label,
             in: element.frame,
             window: app.windows.firstMatch.frame,
-            largeText: configuration.largeText
+            largeText: configuration.largeText,
+            padding: note ? noteRowPadding : 0,
+            style: note ? .footnote : .body
         )
     }
 
-    /// True when `frame` is in `window` and is at least as tall as `label` in the
-    /// body font, at the frame width less `inset` on each side. SwiftUI sets 3
+    /// True when `frame`, less `padding` above and below, is in `window` and is at
+    /// least as tall as `label` in the font of `style`, at the frame width less
+    /// `inset` on each side. SwiftUI sets 3
     /// body lines in 64.33 pt: the measurement without the leading of the font
     /// gives 64.29 pt, and with the leading 66 pt. Thus the measurement does not
     /// add the leading and is not rounded up, and `pixelTolerance` permits the
@@ -262,6 +278,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         window: CGRect,
         largeText: Bool,
         inset: CGFloat = footerInset,
+        padding: CGFloat = 0,
         style: UIFont.TextStyle = .body
     ) -> Bool {
         guard !label.isEmpty, window.contains(frame) else { return false }
@@ -278,9 +295,25 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
             attributes: [.font: font],
             context: nil
         )
-        return needed.height <= frame.height + pixelTolerance
+        return needed.height <= frame.height - 2 * padding + pixelTolerance
     }
 
+    /// The texts with a measured Dynamic Type report on the inbox of a paired
+    /// contact. The report follows the position of a text, not its font. On iOS
+    /// 27.2, "Payment request" passes at y = 308, without the note of the contact
+    /// check above it, and gets the report at y = 390, below the note. The paste
+    /// note passes without the note of the contact check, and gets the report at
+    /// y = 506. ``testTheInboxRowsGrowWithTheTextSize()`` measures that both texts
+    /// follow the text size.
+    static let measuredDynamicTypeTexts: Set<String> = ["inbox.payment", "inbox.pasteNote"]
+
+    /// True for the "partially unsupported" report on a text of
+    /// `measuredDynamicTypeTexts`. A fixed font gives "unsupported" at the same
+    /// position, and that report stays a failure.
+    static func isMeasuredDynamicTypeReport(_ report: String, identifier: String) -> Bool {
+        report == RequestFlowAuditUITests.partialDynamicType
+            && measuredDynamicTypeTexts.contains(identifier)
+    }
 }
 
 extension TrialInboxUITests {
@@ -316,6 +349,67 @@ extension TrialInboxUITests {
         outside.origin.y = 940
         XCTAssertFalse(Self.holdsText(format, in: outside, window: window, largeText: false))
         XCTAssertFalse(Self.holdsText("", in: formatFrame, window: window, largeText: false))
+    }
+
+    /// The exclusion accepts the note of the contact check at its reported frame,
+    /// and rejects a row that is one footnote line shorter.
+    func testTheNoteExclusionRejectsARowThatLosesALine() {
+        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
+        let note =
+            "Проверка связи просит другой телефон подтвердить, что это тот же телефон, "
+            + "с которым вы создали пару. Она не определяет, кто держит телефон в руках."
+        let holds: (CGRect) -> Bool = { frame in
+            Self.holdsText(
+                note,
+                in: frame,
+                window: window,
+                largeText: false,
+                padding: Self.noteRowPadding,
+                style: .footnote
+            )
+        }
+        let frame = CGRect(x: 20, y: 308, width: 400, height: 81.67)
+        XCTAssertTrue(holds(frame))
+        var short = frame
+        short.size.height -= 18
+        XCTAssertFalse(holds(short))
+        XCTAssertFalse(holds(frame.offsetBy(dx: 0, dy: 600)))
+    }
+
+    /// A fixed font, and a partial report on another text, stay failures.
+    func testTheDynamicTypeExclusionRejectsAFixedFontAndOtherTexts() {
+        let partial = RequestFlowAuditUITests.partialDynamicType
+        let fixed = "Dynamic Type font sizes are unsupported"
+        for identifier in Self.measuredDynamicTypeTexts {
+            XCTAssertTrue(Self.isMeasuredDynamicTypeReport(partial, identifier: identifier))
+            XCTAssertFalse(Self.isMeasuredDynamicTypeReport(fixed, identifier: identifier))
+        }
+        for identifier in ["", "inbox.sendContactCheck", "inbox.contactCheckNote", "inbox.empty"] {
+            XCTAssertFalse(Self.isMeasuredDynamicTypeReport(partial, identifier: identifier))
+        }
+    }
+
+    /// Each text of `measuredDynamicTypeTexts` is taller at the accessibility size
+    /// XXL than at the default size, so it follows Dynamic Type.
+    @MainActor
+    func testTheInboxRowsGrowWithTheTextSize() {
+        var heights: [String: CGFloat] = [:]
+        for large in [false, true] {
+            let app = launch("paired", FlowConfiguration(name: "size", largeText: large))
+            XCTAssertTrue(element(app, "inbox.empty").waitForExistence(timeout: Self.timeout))
+            for identifier in Self.measuredDynamicTypeTexts.sorted() {
+                let item = element(app, identifier)
+                scrollTo(item, in: app)
+                let height = item.frame.height
+                if let normal = heights[identifier] {
+                    XCTAssertGreaterThan(height, normal * 1.5, identifier)
+                } else {
+                    XCTAssertGreaterThan(height, 0, identifier)
+                }
+                heights[identifier] = height
+            }
+            app.terminate()
+        }
     }
 
     /// VoiceOver reads the texts of the incoming row as one element, and it reads no chevron
