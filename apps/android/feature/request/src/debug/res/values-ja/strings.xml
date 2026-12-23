@@ -44,7 +44,7 @@
     <string name="replace_title">紛失した端末を置き換える</string>
     <string name="replace_source">このアーカイブを作成した端末</string>
     <string name="replace_new">新しい端末ID</string>
-    <string name="replace_old">このアーカイブには端末カードがありません。各連絡先に、古い端末をブロックして対面でもう一度ペアリングするよう依頼してください。</string>
+    <string name="replace_old">各連絡先と対面でもう一度ペアリングしてください。これらの記録が紛失した端末のものである場合は、各連絡先にその端末のブロックも依頼してください。</string>
     <string name="replace_guide">緊急用コピーを印刷した場合は、「連絡先」ですべてのページをスキャンし、端末IDを照合してください。印刷していない場合は、別の.pact取り消しファイルを確認してください。どちらもない場合は、各連絡先に紛失した端末のブロックを依頼してください。</string>
     <string name="replace_pick">以前の取り消しファイルを確認</string>
     <string name="replace_mismatch">Pactは、このファイルがアーカイブを作成した端末のものだと検証できませんでした。</string>
@@ -329,4 +329,5 @@
     <string name="confirm_check_file">ファイルを確認</string>
     <string name="confirm_accept_file">ファイルを受け付ける</string>
     <string name="pact_working">Pactは処理中です。アプリを開いたままにしてください。</string>
+    <string name="archive_updated">更新で連絡先が削除された場合は、「端末と復旧を管理」の「復元されたデータ」を開くと、その名前と以前の判断を確認できます。ブロックしていない各連絡先と、もう一度ペアリングしてください。</string>
 </resources>

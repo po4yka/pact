@@ -171,7 +171,7 @@ impl Card {
     pub(crate) fn bundle(&self) -> Result<KeyBundleHash> {
         let mut w = Writer::default();
         w.array(2)?;
-        w.text("Pact/DeviceKeyBundle/1")?;
+        w.text("Pact/Trial/DeviceKeyBundle/1")?;
         w.array(2)?;
         w.bytes(&self.hash)?;
         w.null()?;
@@ -189,7 +189,7 @@ impl Card {
             member: MemberReference::from_bytes(self.nonce),
             bundle,
             signer_hash,
-            signer: PinnedSigningBundle::new(
+            signer: PinnedSigningBundle::trial(
                 self.device,
                 signer_hash,
                 KeyPurpose::ApprovalSigning,
@@ -256,7 +256,7 @@ fn signing_hash(
 ) -> Result<KeyBundleHash> {
     let mut w = Writer::default();
     w.array(4)?;
-    w.text("Pact/SigningBundle/1")?;
+    w.text("Pact/Trial/SigningBundle/1")?;
     w.bytes(bundle.as_bytes())?;
     w.uint(usage)?;
     w.array(5)?;

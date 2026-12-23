@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -33,15 +34,15 @@ private class ReceivedUpdate(val report: CircleReport, val packet: ByteArray)
 internal fun CircleActions(model: InboxModel, book: ContactBook) {
     val devices = model.persistent as? DeviceEnrollment ?: return
     if (!book.hasIdentity) return
-    val operation = remember(model, book) { DirectoryOperation(model, book) }
-    var members by remember { mutableStateOf<ImmutableList<CircleMember>?>(null) }
+    val operation = retain(model, book) { DirectoryOperation(model, book) }
+    var members by retain { mutableStateOf<ImmutableList<CircleMember>?>(null) }
     TransferButton(R.string.circle_title) {
         operation.run(R.string.circle_failed) {
             members = devices.circleMembers().toImmutableList()
         }
     }
     members?.let { list ->
-        var peer by remember(list) { mutableStateOf<CircleMember?>(null) }
+        var peer by retain(list) { mutableStateOf<CircleMember?>(null) }
         val close = { if (peer != null) peer = null else members = null }
         key(peer) {
             CircleDialog(close) {
@@ -172,7 +173,7 @@ private fun SendCircleUpdate(
     operation: DirectoryOperation,
 ) {
     var pending by remember { mutableStateOf<CircleMember?>(null) }
-    var output by remember { mutableStateOf<DeviceDocument?>(null) }
+    var output by retain { mutableStateOf<DeviceDocument?>(null) }
     Text(stringResource(R.string.circle_choose))
     members
         .filter { it.canReportTo(peer) }

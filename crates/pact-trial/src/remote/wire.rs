@@ -26,7 +26,7 @@ impl File<'_> {
     pub(super) fn encode(&self) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.array(6)?;
-        w.text("Pact/Invite/1")?;
+        w.text("Pact/Trial/Invite/1")?;
         w.uint(self.kind)?;
         w.bytes(&self.id)?;
         w.uint(self.expires)?;
@@ -42,7 +42,7 @@ pub(super) fn read(bytes: &[u8], now: u64) -> Result<File<'_>> {
     }
     let mut r = Reader::new(bytes);
     r.array(6)?;
-    if r.text(32)? != "Pact/Invite/1" {
+    if r.text(32)? != "Pact/Trial/Invite/1" {
         return Err(Rejected);
     }
     let f = File {
@@ -141,7 +141,7 @@ impl Pending {
     pub(super) fn context(&self) -> Result<[u8; 64]> {
         let mut w = Writer::default();
         w.array(3)?;
-        w.text("Pact/Remote/ContactCheck/1")?;
+        w.text("Pact/Trial/Remote/ContactCheck/1")?;
         w.bytes(&self.offer)?;
         w.bytes(&self.answer)?;
         Ok(digest(&w.finish()))
@@ -157,7 +157,7 @@ impl Pending {
     }
     pub(super) fn code(&self, head: &[u8; 64], sender: bool) -> Result<String> {
         let stage = if self.received.is_empty() { 1 } else { 2 };
-        let hash = digest(&self.statement(head, sender, "Pact/Compare/1")?);
+        let hash = digest(&self.statement(head, sender, "Pact/Trial/Compare/1")?);
         Ok(format!("pact-check{stage}:{}", fingerprint(&hash)))
     }
     pub(super) fn reference(&self, now: u64) -> Result<Vec<u8>> {

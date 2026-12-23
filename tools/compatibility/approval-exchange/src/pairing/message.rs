@@ -4,7 +4,7 @@ use super::{Pair, Reader, Rejected, Result, Writer, Zeroizing, digest};
 
 const UPDATE: u64 = 3;
 const MANAGEMENT: u64 = 1;
-const LABEL: &str = "Pact/SignedObject/1";
+const LABEL: &str = "Pact/Trial/SignedObject/1";
 
 pub(super) fn message(pair: &Pair, local: bool, body: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
     let (a, b) = if local {

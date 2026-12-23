@@ -6,9 +6,14 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -143,7 +148,16 @@ internal fun AboutLayout(
 private fun ProfilePane(selection: ProfileKey?, detail: @Composable (ProfileKey) -> Unit) {
     val pane: @Composable (ProfileKey?) -> Unit = { profile ->
         if (profile == null) {
-            Box(Modifier.padding(24.dp), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier.fillMaxSize()
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(
+                            WindowInsetsSides.Vertical + WindowInsetsSides.End,
+                        ),
+                    )
+                    .padding(24.dp),
+                contentAlignment = Alignment.Center,
+            ) {
                 Text(
                     stringResource(R.string.profile_select),
                     style = MaterialTheme.typography.titleMedium,

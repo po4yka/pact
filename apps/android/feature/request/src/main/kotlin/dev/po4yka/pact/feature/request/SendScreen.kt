@@ -137,7 +137,12 @@ internal fun CarrierExplanation(onContinue: () -> Unit, onCancel: () -> Unit) {
     AlertDialog(
         onDismissRequest = onCancel,
         title = { Text(stringResource(R.string.send_explain_title)) },
-        text = { Text(stringResource(R.string.send_explain_text)) },
+        text = {
+            Text(
+                stringResource(R.string.send_explain_text),
+                Modifier.verticalScroll(rememberScrollState()),
+            )
+        },
         confirmButton = {
             ProtectWindow()
             TextButton(onClick = onContinue) {
