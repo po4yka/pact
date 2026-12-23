@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">ka</string>
+    <string name="trust_state_verified">პირისპირ შემოწმებული</string>
+    <string name="trust_state_unverified">შეუმოწმებელი</string>
+    <string name="trust_state_change_pending">შემოთავაზებულია ცვლილება</string>
+    <string name="trust_state_stale">გასაღების მონაცემები შესაძლოა მოძველებული იყოს</string>
+    <string name="trust_state_suspended">შეჩერებულია ამ მოწყობილობაზე</string>
+    <string name="trust_state_revoked">ნდობა გაუქმებულია</string>
+    <string name="trust_state_recovery_pending">ახალი გასაღებები შემოწმებას ელოდება</string>
+    <string name="scan_progress">წაკითხულია კოდის ნაწილები: %1$s / %2$s</string>
+    <string name="scan_reading">კოდი იკითხება</string>
+</resources>

@@ -58,6 +58,12 @@
             "value" : "%@、ここでは未使用、%@"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, აქ არ გამოიყენება, %@"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -181,6 +187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@、ここで使用、%@"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, აქ გამოიყენება, %@"
           }
         },
         "ko" : {
@@ -308,6 +320,12 @@
             "value" : "証明が無効です。Pactは操作を受け付けませんでした。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დადასტურება არასწორია. Pact-მა ოპერაცია უარყო."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -431,6 +449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactについて"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-ის შესახებ"
           }
         },
         "ko" : {
@@ -558,6 +582,12 @@
             "value" : "半分ずつを戻す"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნახევრების უკან შეერთება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -681,6 +711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "候補"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "კანდიდატი"
           }
         },
         "ko" : {
@@ -808,6 +844,12 @@
             "value" : "暗号プロファイル"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "კრიპტოგრაფიული პროფილები"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -931,6 +973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "デジタル署名"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ციფრული ხელმოწერები"
           }
         },
         "ko" : {
@@ -1058,6 +1106,12 @@
             "value" : "カプセルの暗号化"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "კაფსულების დაშიფვრა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "半分ずつが分かれています"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნახევრები გაშორებულია"
           }
         },
         "ko" : {
@@ -1308,6 +1368,12 @@
             "value" : "半分ずつがそろっています"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნახევრები შეერთებულია"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1431,6 +1497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "実装済みの候補"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "რეალიზებული კანდიდატი"
           }
         },
         "ko" : {
@@ -1558,6 +1630,12 @@
             "value" : "読み込み中"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "იტვირთება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1681,6 +1759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "半分ずつを離す"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნახევრების გაშორება"
           }
         },
         "ko" : {
@@ -1808,6 +1892,12 @@
             "value" : "半分ずつを離して戻します。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "აშორებს ნახევრებს და აბრუნებს უკან."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1931,6 +2021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "このバージョンでは未使用"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "არ გამოიყენება ამ ვერსიაში"
           }
         },
         "ko" : {
@@ -2058,6 +2154,12 @@
             "value" : "Pactはこのデータを表示できません"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ამ მონაცემებს ვერ აჩვენებს"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2181,6 +2283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactは結果を確認できませんでした。現在の状態を確認するには、データをもう一度開いてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-მა შედეგი ვერ დაადასტურა. მიმდინარე მდგომარეობის სანახავად მონაცემები ხელახლა გახსენით."
           }
         },
         "ko" : {
@@ -2308,6 +2416,12 @@
             "value" : "Pactはデータを読み書きできませんでした。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-მა თავისი მონაცემები ვერ წაიკითხა ან ვერ ჩაწერა."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2431,6 +2545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactで内部エラーが発生しました。この操作の結果はありません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-ში შიდა შეცდომა მოხდა. ოპერაციას შედეგი არ აქვს."
           }
         },
         "ko" : {
@@ -2558,6 +2678,12 @@
             "value" : "Pactはロックされています。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ჩაკეტილია."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2681,6 +2807,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactはこの候補を使って、端末内の保管庫データを暗号化します。この形式はレビュー中です。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ამ კანდიდატს საცავის ლოკალური მონაცემების დასაშიფრად იყენებს. მისი ფორმატი განხილვის პროცესშია."
           }
         },
         "ko" : {
@@ -2808,6 +2940,12 @@
             "value" : "プロファイル"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პროფილი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2931,6 +3069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "プロファイルを選択"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "აირჩიეთ პროფილი"
           }
         },
         "ko" : {
@@ -3058,6 +3202,12 @@
             "value" : "プロファイルを表示します"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "აჩვენებს პროფილს"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3181,6 +3331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2つに分かれたPactの印"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-ის გაყოფილი ბეჭედი"
           }
         },
         "ko" : {
@@ -3308,6 +3464,12 @@
             "value" : "ステータス"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "სტატუსი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3431,6 +3593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "印をタップするか、横にドラッグしてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეეხეთ ბეჭედს ან გაათრიეთ გვერდზე."
           }
         },
         "ko" : {
@@ -3558,6 +3726,12 @@
             "value" : "タップすると半分ずつが戻ります。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეეხეთ ნახევრების შესაერთებლად."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3681,6 +3855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "タップすると半分ずつが離れます。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეეხეთ ნახევრების გასაშორებლად."
           }
         },
         "ko" : {
@@ -3808,6 +3988,12 @@
             "value" : "技術的な詳細"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ტექნიკური დეტალები"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3931,6 +4117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切れ目と印は、合意の2つの半分がどう組み合わさるかを表します。Pactでは、あなたと連絡先がコードを照合します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჭრილი და ბეჭედი აჩვენებს, როგორ ერგება ერთმანეთს შეთანხმების ორი ნახევარი. Pact-ში თქვენ და თქვენი კონტაქტი კოდებს ადარებთ."
           }
         },
         "ko" : {
@@ -4058,6 +4250,12 @@
             "value" : "データの形式が正しくありません。Pactは受け付けませんでした。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მონაცემებს არასწორი ფორმატი აქვს. Pact-მა ისინი უარყო."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4181,6 +4379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "データが最新ではありません。Pactは操作を受け付けませんでした。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მონაცემები აქტუალური არ არის. Pact-მა ოპერაცია უარყო."
           }
         },
         "ko" : {
@@ -4308,6 +4512,12 @@
             "value" : "操作はキャンセルされました。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ოპერაცია გაუქმდა."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4431,6 +4641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "これらのプロファイル形式はレビュー中です。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ პროფილების ფორმატები განხილვის პროცესშია."
           }
         },
         "ko" : {
@@ -4558,6 +4774,12 @@
             "value" : "この端末またはこのバージョンのPactには、必要な機能がありません。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ მოწყობილობას ან Pact-ის ამ ვერსიას საჭირო შესაძლებლობა არ აქვს."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4681,6 +4903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "このプロファイルはレビュー中です。このバージョンのPactでは使用していません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს პროფილი განხილვის პროცესშია. Pact-ის ეს ვერსია მას არ იყენებს."
           }
         },
         "ko" : {
@@ -4808,6 +5036,12 @@
             "value" : "このバージョンのPactは、このプロファイルに対応していません。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-ის ეს ვერსია ამ პროფილს არ იცნობს."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4931,6 +5165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "もう一度試す"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ხელახლა ცდა"
           }
         },
         "ko" : {
@@ -5058,6 +5298,12 @@
             "value" : "不明なプロファイル"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "უცნობი პროფილი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5181,6 +5427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "このバージョンで使用"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გამოიყენება ამ ვერსიაში"
           }
         },
         "ko" : {
@@ -5308,6 +5560,12 @@
             "value" : "保管庫の暗号化"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "საცავის დაშიფვრა"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5433,6 +5691,12 @@
             "value" : "Rustコアのバージョン"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust-ის ბირთვის ვერსია"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5556,6 +5820,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rustコアのバージョン、%@"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust-ის ბირთვის ვერსია, %@"
           }
         },
         "ko" : {

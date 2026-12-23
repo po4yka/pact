@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">ახალი მოთხოვნა</string>
+    <string name="camera_unavailable">Pact-ს ახლა კამერით კოდების წაკითხვა არ შეუძლია. დახურეთ ეს ეკრანი და სცადეთ ხელახლა, ან გამოიყენეთ ფაილი, თუ ეს ეკრანი ამას გთავაზობთ.</string>
+    <string name="welcome_practice_text">ამ სატესტო ვერსიაში შეგიძლიათ საცავის შექმნა, კონტაქტთან დაწყვილება და მოთხოვნების გაგზავნა. სავარჯიშოები ნიმუშის მონაცემებს იყენებს. ისინი არასდროს აკავშირებს ტელეფონებს და არასდროს აგზავნის მოთხოვნებს.</string>
+</resources>
