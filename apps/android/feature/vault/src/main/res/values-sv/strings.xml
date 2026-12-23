@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Byter mottagarnyckel…</string>
     <string name="vault_rotated_recipient">Mottagarnyckeln byttes.</string>
     <string name="vault_recipient_title">Byta mottagarnyckel?</string>
-    <string name="vault_intro">Den här versionen av Pact lagrar krypterade data på den här enheten.</string>
+    <string name="vault_intro">Den här versionen av Pact lagrar krypterade data på den här enheten. Om du tar bort skärmlåset, även för en kort stund, går valvets data och sparade kontakter förlorade och kan inte återställas.</string>
     <string name="vault_checking">Kontrollerar valvet…</string>
     <string name="vault_retry">Kontrollera igen</string>
     <string name="vault_open_security_settings">Öppna säkerhetsinställningarna</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Bekräfta bytet av mottagarnyckel</string>
     <string name="vault_verify_seed">Kontrollera mottagarnyckelns lagring</string>
     <string name="vault_seed_checked">Den lagrade mottagarnyckeln hör till det här valvet.</string>
-    <string name="vault_unsupported">Android kunde inte ge det nyckelskydd eller den autentisering som krävs. Se enhetens stöd nedan.</string>
+    <string name="vault_unsupported">Android kunde inte ge det nyckelskydd eller den autentisering som krävs. Välj ”Visa enhetsuppgifter” nedan.</string>
     <string name="vault_locked">Valvet är låst. Kontrollera det igen för att låsa upp det.</string>
     <string name="vault_cancelled">Valvet är låst. Du kan försöka igen när du är redo.</string>
     <string name="vault_invalid">Pact kan inte verifiera valvet. Behåll uppgifterna och kontrollera enheten igen.</string>
     <string name="vault_stale">Valvet har ändrats. Lås upp det igen.</string>
-    <string name="vault_storage">Pact kommer inte åt valvet. Kontrollera enhetens inställningar och försök igen.</string>
+    <string name="vault_storage">Pact kommer inte åt valvet. Lås upp den här enheten och kontrollera igen. Om du tog bort skärmlåset efter att du skapade valvet kan dess data inte återställas. Endast i det fallet: börja om genom att rensa Pacts lagring i Androids inställningar. Då raderas alla Pact-data på den här telefonen.</string>
     <string name="vault_malformed">Pact kan inte läsa det här formatet. Kontrollera valvet igen.</string>
     <string name="vault_internal">Pact kunde inte slutföra åtgärden. Försök igen.</string>
     <string name="vault_outcome_unknown">Ändringen kan vara sparad. Kontrollera valvet och lås upp det för att se det aktuella tillståndet. Pact upprepar inte ändringen.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Automatisk rensning — %1$s dagar efter svarstidens slut. Byte som kan rensas — %2$s.</string>
     <string name="journal_near_limit">Journalen är nästan full. En ny förfrågan kanske inte får plats.</string>
     <string name="journal_clean">Granska rensningen</string>
-    <string name="journal_remove_warning">Radera data för förfrågningar och svar permanent för alla avslutade åtgärder, även nyliga? Svar som fortfarande kan levereras sparas. Poster och beslut finns kvar. Rensningen ger inte plats för nya poster.</string>
+    <string name="journal_remove_warning">Radera data för förfrågningar och svar permanent för alla avslutade åtgärder, även nyligen avslutade? Svar som fortfarande kan levereras sparas. Poster och beslut finns kvar. Rensningen kan frigöra lagringsutrymme, men den minskar inte antalet poster.</string>
     <string name="journal_cleaned">Rensningen är klar. Kontrollera ledigt utrymme.</string>
     <string name="journal_removed">Data för förfrågningar och svar raderades.</string>
     <string name="journal_remove">Radera data för avslutade poster</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Stängd på grund av ändrat förtroende</string>
     <string name="journal_check">Granskning krävs före ett beslut.</string>
     <string name="journal_wait">Vänta på ett svar.</string>
-    <string name="journal_retry">Ett sparat svar finns. Leverans kräver en ny kontroll.</string>
+    <string name="journal_retry">Ett svar är sparat. Signera inte igen. Du kan inte skicka det från den här skärmen.</string>
     <string name="journal_inspect">Kontrollera det sparade utfallet.</string>
     <string name="journal_none">Ingen ytterligare åtgärd.</string>
     <string name="journal_reopen">Lås och öppna valvet igen innan du fortsätter.</string>

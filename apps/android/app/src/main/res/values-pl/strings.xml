@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Zezwól na dostęp do sejfu</string>
-    <string name="vault_prompt_subtitle">Do tej operacji na kluczu użyj biometrii lub blokady ekranu urządzenia.</string>
+    <string name="vault_prompt_subtitle">Aby kontynuować, użyj biometrii lub blokady ekranu.</string>
     <string name="tab_vault">Sejf</string>
     <string name="shortcut_open">Otwórz Pact</string>
     <string name="shortcut_lock_short">Zablokuj sejf</string>

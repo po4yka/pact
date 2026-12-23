@@ -300,7 +300,7 @@ extension InboxScreen {
         if model.canResend(kind) {
             let action =
                 kind == .request
-                ? requestsText("Send request again") : requestsText("Send reply again")
+                ? requestsText("Send this request") : requestsText("Send this answer")
             Button(action) { model.send(kind) }
                 .buttonStyle(.borderless)
                 .tint(Color(uiColor: .label))

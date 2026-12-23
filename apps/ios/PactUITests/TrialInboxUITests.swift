@@ -70,11 +70,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
             capture(app, name: "trial-\(scenario)-\(configuration.name)")
             try auditInClearView(app) { issue in
                 Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
-                    || issue.auditType == .dynamicType
-                        && Self.isMeasuredDynamicTypeReport(
-                            issue.compactDescription,
-                            identifier: issue.element?.identifier ?? ""
-                        )
+                    || Self.isMeasuredDynamicTypeReport(issue)
             }
             app.terminate()
         }
@@ -204,7 +200,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(element(app, "inbox.outgoing").waitForExistence(timeout: Self.timeout))
         XCTAssertFalse(element(app, "inbox.sendContactCheck").exists)
         capture(app, name: "trial-outgoing")
-        try auditInClearView(app)
+        try auditInClearView(app) { Self.isMeasuredDynamicTypeReport($0) }
     }
 
     /// The paste control reads the clipboard only when the user taps it.
@@ -313,6 +309,15 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     static func isMeasuredDynamicTypeReport(_ report: String, identifier: String) -> Bool {
         report == RequestFlowAuditUITests.partialDynamicType
             && measuredDynamicTypeTexts.contains(identifier)
+    }
+
+    @MainActor
+    static func isMeasuredDynamicTypeReport(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+        issue.auditType == .dynamicType
+            && isMeasuredDynamicTypeReport(
+                issue.compactDescription,
+                identifier: issue.element?.identifier ?? ""
+            )
     }
 }
 

@@ -5,7 +5,7 @@
     <string name="welcome_help">Sådan virker Pact</string>
     <string name="welcome_example">Hvordan kan du tjekke en anmodning om penge? Dette eksempel parrer ikke telefoner og sender ikke anmodninger.</string>
     <string name="welcome_brand">Pact</string>
-    <string name="welcome_meet">Mødes.</string>
+    <string name="welcome_meet">Mød hinanden.</string>
     <string name="welcome_compare">Sammenlign.</string>
     <string name="welcome_decide">Beslut.</string>
     <string name="welcome_start">Se et eksempel</string>
@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Skifter modtagernøglen…</string>
     <string name="vault_rotated_recipient">Modtagernøglen er skiftet.</string>
     <string name="vault_recipient_title">Vil du udskifte modtagernøglen?</string>
-    <string name="vault_intro">Denne version af Pact gemmer krypterede data på denne enhed.</string>
+    <string name="vault_intro">Denne version af Pact gemmer krypterede data på denne enhed. Fjerner du skærmlåsen, selv kortvarigt, går boksens data og gemte kontakter tabt og kan ikke gendannes.</string>
     <string name="vault_checking">Tjekker boksen…</string>
     <string name="vault_retry">Tjek igen</string>
     <string name="vault_open_security_settings">Åbn sikkerhedsindstillinger</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Bekræft udskiftning af modtagernøglen</string>
     <string name="vault_verify_seed">Tjek lagringen af modtagernøglen</string>
     <string name="vault_seed_checked">Den gemte modtagernøgle passer til denne boks.</string>
-    <string name="vault_unsupported">Android kunne ikke levere den nødvendige nøglebeskyttelse eller autentificering. Tjek enhedens understøttelse nedenfor.</string>
+    <string name="vault_unsupported">Android kunne ikke levere den nødvendige nøglebeskyttelse eller autentificering. Vælg “Vis enhedsoplysninger” nedenfor.</string>
     <string name="vault_locked">Boksen er låst. Tjek den igen for at låse den op.</string>
     <string name="vault_cancelled">Boksen er låst. Du kan prøve igen, når du er klar.</string>
     <string name="vault_invalid">Pact kan ikke verificere boksen. Behold dataene, og tjek enheden igen.</string>
     <string name="vault_stale">Boksen er ændret. Lås den op igen.</string>
-    <string name="vault_storage">Pact har ikke adgang til boksen. Tjek enhedens indstillinger, og prøv igen.</string>
+    <string name="vault_storage">Pact har ikke adgang til boksen. Lås denne enhed op, og tjek igen. Fjernede du skærmlåsen, efter at du oprettede boksen, kan dens data ikke gendannes. Kun i det tilfælde skal du starte forfra ved at rydde Pacts lagerplads i Android-indstillingerne. Det sletter alle Pact-data på denne telefon.</string>
     <string name="vault_malformed">Pact kan ikke læse dette format. Tjek boksen igen.</string>
     <string name="vault_internal">Pact kunne ikke gennemføre handlingen. Prøv igen.</string>
     <string name="vault_outcome_unknown">Ændringen kan være gemt. Tjek boksen, og lås den op for at se den aktuelle tilstand. Pact gentager ikke ændringen.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Automatisk oprydning — %1$s dage efter fristen. Byte, der kan ryddes — %2$s.</string>
     <string name="journal_near_limit">Journalen er næsten fuld. Der er måske ikke plads til en ny anmodning.</string>
     <string name="journal_clean">Gennemgå oprydning</string>
-    <string name="journal_remove_warning">Vil du slette anmodnings- og svardata for alle lukkede handlinger permanent, også de nyeste? Svar, der stadig kan leveres, bevares. Poster og beslutninger bliver. Oprydningen giver ikke plads til nye poster.</string>
+    <string name="journal_remove_warning">Vil du slette anmodnings- og svardata for alle lukkede handlinger permanent, også de nyeste? Svar, der stadig kan leveres, bevares. Poster og beslutninger bliver. Oprydningen kan frigøre lagerplads, men den reducerer ikke antallet af poster.</string>
     <string name="journal_cleaned">Oprydningen er færdig. Tjek den ledige kapacitet.</string>
     <string name="journal_removed">Anmodnings- og svardata er slettet.</string>
     <string name="journal_remove">Slet data for lukkede poster</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Lukket på grund af en tillidsændring</string>
     <string name="journal_check">Gennemgang er nødvendig før en beslutning.</string>
     <string name="journal_wait">Vent på et svar.</string>
-    <string name="journal_retry">Der findes et gemt svar. Levering kræver et nyt tjek.</string>
+    <string name="journal_retry">Et svar er gemt. Signér ikke igen. Du kan ikke sende det fra denne skærm.</string>
     <string name="journal_inspect">Tjek det gemte udfald.</string>
     <string name="journal_none">Ingen yderligere handling.</string>
     <string name="journal_reopen">Lås boksen, og åbn den igen, før du fortsætter.</string>

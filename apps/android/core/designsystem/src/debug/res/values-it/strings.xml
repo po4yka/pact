@@ -4,7 +4,7 @@
     <string name="preview_fact_keys">Le chiavi sono state verificate di persona</string>
     <string name="preview_fact_device">La risposta proviene dal dispositivo autorizzato di Boris</string>
     <string name="preview_fact_request">La richiesta con questi dati di pagamento è confermata</string>
-    <string name="preview_fact_fresh">La risposta è alla tua richiesta attuale</string>
+    <string name="preview_fact_fresh">La risposta corrisponde alla tua richiesta attuale</string>
     <string name="preview_fact_check">È necessario un nuovo controllo</string>
     <string name="preview_fact_check_detail">Pact non è riuscito a ottenere i dati attuali delle chiavi di questo contatto.</string>
 

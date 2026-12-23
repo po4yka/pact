@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Otorisasi akses brankas</string>
-    <string name="vault_prompt_subtitle">Gunakan biometrik atau kredensial perangkat Anda untuk operasi kunci ini.</string>
+    <string name="vault_prompt_subtitle">Gunakan biometrik atau kunci layar Anda untuk melanjutkan.</string>
     <string name="tab_vault">Brankas</string>
     <string name="shortcut_open">Buka Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Kunci brankas</string>

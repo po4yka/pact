@@ -78,7 +78,11 @@ struct VaultAccess: View {
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
                 if entry == .create {
-                    Text(vaultText("Pact stores your encrypted data on this device."))
+                    Text(
+                        vaultText(
+                            "Pact stores your encrypted data on this device. If you turn off the device passcode, even for a short time, the vault data and saved contacts are lost and cannot be recovered."
+                        )
+                    )
                 } else if entry == .resume {
                     Text(vaultText("Continue setup on this device."))
                 }
@@ -230,7 +234,9 @@ extension PactCoreError {
             vaultText("Pact cannot verify the vault. Keep the data and check the device again.")
         case .staleState: vaultText("The vault changed. Unlock it again.")
         case .storageFailure:
-            vaultText("Pact cannot access the vault. Unlock your device and check again.")
+            vaultText(
+                "Pact cannot access the vault. Unlock this device and check again. If the passcode was turned off after you created the vault, its data cannot be recovered."
+            )
         case .malformedInput: vaultText("Pact cannot read this format. Check the vault again.")
         case .internalFailure: vaultText("Pact could not complete the operation. Try again.")
         case .outcomeUnknown:

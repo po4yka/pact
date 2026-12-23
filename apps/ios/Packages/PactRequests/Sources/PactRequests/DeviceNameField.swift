@@ -20,7 +20,7 @@ nonisolated enum DeviceNameIssue: Sendable, Equatable {
         case .tooLong: requestsText("This name is too long. Use a shorter name.")
         case .character:
             requestsText(
-                "This name has a character that Pact cannot use. Use letters, digits and spaces."
+                "This name has a hidden or unsupported character. Delete it and type the name again."
             )
         }
     }

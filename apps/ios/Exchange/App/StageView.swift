@@ -76,7 +76,7 @@ struct StageView: View {
                 AdmissionSetup(model: model)
             } else {
                 Text(
-                    "Keep the test apps open. Starting replaces the previous test key and routes. Signing can require two authorizations."
+                    "Keep the test apps open. Starting replaces the previous test key and connections. Signing can require two authorizations."
                 )
                 if mode == .quorum {
                     QuorumSetup(model: model)
@@ -90,14 +90,14 @@ struct StageView: View {
             QuorumView(model: model, trial: trial, step: step)
         case .offer:
             transfer(
-                "Exchange the pairing offer by USB. On each device, copy out to the other device’s in."
+                "Exchange the pairing offer by USB. On each device, copy the “out” file to the other device as its “in” file."
             )
             button("Read their offer", .compare)
         case .firstCode(let code):
             comparison(code, match: .introduce)
         case .introduction:
             transfer(
-                "Exchange the introduction by USB. On each device, copy out to the other device’s in."
+                "Exchange the introduction by USB. On each device, copy the “out” file to the other device as its “in” file."
             )
             button("Read their introduction", .inspect(android: false))
             Text(
@@ -111,20 +111,22 @@ struct StageView: View {
             button("Ask for a contact check", .request)
             button("Read their request", .review)
             rotate(expiry: nil)
-            button("Check proposal and sign challenge", .update(.challenge(.paired)))
+            button("Check key offer and sign challenge", .update(.challenge(.paired)))
         case .proposal(let expiry):
             Text(
-                "Copy the key proposal from out to their in. Put their challenge in this device’s in."
+                "Copy the key offer from the “out” file to them as their “in” file. Put their challenge on this device as the “in” file."
             )
             if let expiry { Deadline(expiry: expiry) }
             button("Check challenge and sign proof", .update(.prove(expiry: expiry)))
         case .challenge(let prior):
-            Text("Copy the challenge from out to their in. Put their proof in this device’s in.")
+            Text(
+                "Copy the challenge from the “out” file to them as their “in” file. Put their proof on this device as the “in” file."
+            )
             button("Verify proof and update contact key", .update(.accept(prior)))
         case .proof(let expiry):
             let current = model.generation
             Text(
-                "Copy the proof from out to their in. Ask them to verify it. Pact cannot confirm delivery."
+                "Copy the proof from the “out” file to them as their “in” file. Ask them to verify it. Pact cannot confirm delivery."
             )
             if let expiry { Deadline(expiry: expiry) }
             Button("I copied the proof") { model.didCopyProof(generation: current) }
@@ -142,9 +144,9 @@ struct StageView: View {
             review(text, expiry: expiry)
             DisclosureGroup("Contact key update") {
                 Text(
-                    "A verified key proposal closes this request. You cannot sign an answer after that."
+                    "A verified key offer closes this request. You cannot sign an answer after that."
                 )
-                button("Check proposal and sign challenge", .update(.challenge(.review)))
+                button("Check key offer and sign challenge", .update(.challenge(.review)))
             }
         case .sent(let approved):
             if approved {
@@ -152,12 +154,14 @@ struct StageView: View {
             } else {
                 Text("Signed a decline")
             }
-            Text("Copy out to the other device’s in. This device cannot tell if it arrived.")
+            Text(
+                "Copy the “out” file to the other device as its “in” file. This device cannot tell if it arrived."
+            )
             button("Export saved reply again", .resend(approved))
             Text(
-                "A verified key proposal blocks further exports of this reply. Pact cannot recall earlier copies."
+                "A verified key offer blocks further exports of this reply. Pact cannot recall earlier copies."
             )
-            button("Check proposal and sign challenge", .update(.challenge(.sent)))
+            button("Check key offer and sign challenge", .update(.challenge(.sent)))
         case .received(let result):
             Group {
                 switch result.decision {
@@ -186,10 +190,12 @@ struct StageView: View {
     private func waiting(expiry: UInt64, updated: Bool) -> some View {
         if updated {
             Text(
-                "Put the reply exported before the update in this device’s in. The original deadline still applies."
+                "Put the reply exported before the update on this device as the “in” file. The original deadline still applies."
             )
         } else {
-            Text("Copy out to the other device’s in. Put its reply in this device’s in.")
+            Text(
+                "Copy the “out” file to the other device as its “in” file. Put its reply on this device as the “in” file."
+            )
         }
         Deadline(expiry: expiry)
         button("Verify their reply", .accept)
@@ -204,11 +210,11 @@ struct StageView: View {
     private func rotate(expiry: UInt64?) -> some View {
         let current = model.generation
         return ConfirmDecision(
-            label: String(localized: "Rotate and sign proposal"),
+            label: String(localized: "Rotate and sign key offer"),
             text:
                 String(
                     localized:
-                        "This replaces out. The previous X-Wing key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same."
+                        "This replaces the “out” file. The previous X-Wing key can only receive messages for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same."
                 )
         ) {
             model.run(.update(.rotate(expiry: expiry)), generation: current)

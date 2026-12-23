@@ -52,8 +52,8 @@ After step 3, either tester can replace the local X-Wing recipient key. For the 
 
 Each update step removes the previous `out`. Copy the required packets before you continue.
 
-1. On the device that owns the key, select **Rotate test recipient key**. Confirm **Rotate and sign proposal**. Copy its `out` to the contact's `in`.
-2. On the contact device, expand **Contact key update** during a review. Select **Check proposal and sign challenge**. Copy the challenge from its `out` to the owner's `in`.
+1. On the device that owns the key, select **Rotate test recipient key**. Confirm **Rotate and sign key offer**. Copy its `out` to the contact's `in`.
+2. On the contact device, expand **Contact key update** during a review. Select **Check key offer and sign challenge**. Copy the challenge from its `out` to the owner's `in`.
 3. On the owner's device, select **Check challenge and sign proof**. Copy the proof from its `out` to the contact's `in`. Select **I copied the proof**.
 4. On the contact device, select **Verify proof and update contact key**. Check this device in person to see that it accepted the proof. The owner cannot confirm delivery from a local export.
 

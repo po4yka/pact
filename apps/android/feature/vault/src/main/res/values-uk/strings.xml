@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Заміна ключа одержувача…</string>
     <string name="vault_rotated_recipient">Ключ одержувача замінено.</string>
     <string name="vault_recipient_title">Замінити ключ одержувача?</string>
-    <string name="vault_intro">Ця версія Pact зберігає зашифровані дані на цьому пристрої.</string>
+    <string name="vault_intro">Ця версія Pact зберігає зашифровані дані на цьому пристрої. Якщо прибрати блокування екрана, навіть на короткий час, дані сховища та збережені контакти буде втрачено, і відновити їх неможливо.</string>
     <string name="vault_checking">Перевірка сховища…</string>
     <string name="vault_retry">Перевірити ще раз</string>
     <string name="vault_open_security_settings">Відкрити налаштування безпеки</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Підтвердити заміну ключа одержувача</string>
     <string name="vault_verify_seed">Перевірити зберігання ключа одержувача</string>
     <string name="vault_seed_checked">Збережений ключ одержувача відповідає цьому сховищу.</string>
-    <string name="vault_unsupported">Android не зміг забезпечити потрібний захист ключа чи автентифікацію. Перевірте підтримку пристрою нижче.</string>
+    <string name="vault_unsupported">Android не зміг забезпечити потрібний захист ключа чи автентифікацію. Виберіть нижче «Показати відомості про пристрій».</string>
     <string name="vault_locked">Сховище замкнено. Перевірте його ще раз, щоб відімкнути.</string>
     <string name="vault_cancelled">Сховище замкнено. Можете спробувати ще раз, коли будете готові.</string>
     <string name="vault_invalid">Pact не може перевірити сховище. Не видаляйте дані та перевірте пристрій ще раз.</string>
     <string name="vault_stale">Сховище змінилося. Відімкніть його ще раз.</string>
-    <string name="vault_storage">Pact не може отримати доступ до сховища. Перевірте налаштування пристрою та спробуйте ще раз.</string>
+    <string name="vault_storage">Pact не може отримати доступ до сховища. Розблокуйте цей пристрій і перевірте ще раз. Якщо ви прибрали блокування екрана після створення сховища, його дані відновити неможливо. Лише в такому разі, щоб почати знову, очистьте пам’ять застосунку Pact у налаштуваннях Android. Це видалить усі дані Pact на цьому телефоні.</string>
     <string name="vault_malformed">Pact не може прочитати цей формат. Перевірте сховище ще раз.</string>
     <string name="vault_internal">Pact не вдалося завершити операцію. Спробуйте ще раз.</string>
     <string name="vault_outcome_unknown">Можливо, зміну збережено. Перевірте сховище та відімкніть його, щоб побачити поточний стан. Pact не повторить зміну.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Автоматичне очищення, днів після кінцевого терміну: %1$s. Доступно для очищення байтів: %2$s.</string>
     <string name="journal_near_limit">Журнал майже заповнений. Новий запит може не вміститися.</string>
     <string name="journal_clean">Переглянути очищення</string>
-    <string name="journal_remove_warning">Остаточно видалити дані запитів і відповідей усіх закритих операцій, зокрема нещодавніх? Відповіді, які ще можна доставити, залишаться. Записи й рішення залишаться. Очищення не звільняє місця для нових записів.</string>
+    <string name="journal_remove_warning">Остаточно видалити дані запитів і відповідей усіх закритих операцій, зокрема нещодавніх? Відповіді, які ще можна доставити, залишаться. Записи й рішення залишаться. Очищення може звільнити пам’ять, але не зменшує кількість записів.</string>
     <string name="journal_cleaned">Очищення завершено. Перевірте доступну місткість.</string>
     <string name="journal_removed">Дані запитів і відповідей видалено.</string>
     <string name="journal_remove">Видалити дані закритих записів</string>
@@ -155,7 +155,7 @@
     <string name="journal_date_unknown">Дата недоступна</string>
     <string name="journal_active">Активний</string>
     <string name="journal_suspended">Призупинений</string>
-    <string name="journal_revoked">Відкликано</string>
+    <string name="journal_revoked">Відкликаний</string>
     <string name="journal_review">Очікує перегляду</string>
     <string name="journal_pending">Очікує відповіді</string>
     <string name="journal_approved">Схвалено</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Закрито через зміну довіри</string>
     <string name="journal_check">Перш ніж вирішити, треба переглянути.</string>
     <string name="journal_wait">Дочекайтеся відповіді.</string>
-    <string name="journal_retry">Є збережена відповідь. Для доставки потрібна нова перевірка.</string>
+    <string name="journal_retry">Відповідь збережено. Не підписуйте ще раз. Із цього екрана її не можна надіслати.</string>
     <string name="journal_inspect">Перевірте збережений результат.</string>
     <string name="journal_none">Подальших дій немає.</string>
     <string name="journal_reopen">Перш ніж продовжити, замкніть сховище й відкрийте знову.</string>

@@ -4,7 +4,7 @@
     <string name="practice">Øving</string>
     <string name="request_lesson">Les et svar</string>
     <string name="request_notice">Bare øving. Denne øvelsen sender ingen forespørsler.</string>
-    <string name="request_question">Hva kan du konkludere?</string>
+    <string name="request_question">Hva kan du konkludere med?</string>
     <string name="contact_lesson">Sammenlign to koder</string>
     <string name="contact_notice">Eksempelkoder. Ingen enheter er parkoblet.</string>
     <string name="contact_instruction">Sammenlign hvert par. Markeringene hjelper deg bare med å holde oversikten.</string>

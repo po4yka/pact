@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Vaihdetaan vastaanottoavainta…</string>
     <string name="vault_rotated_recipient">Vastaanottoavain vaihdettu.</string>
     <string name="vault_recipient_title">Vaihdetaanko vastaanottoavain?</string>
-    <string name="vault_intro">Tämä Pactin versio säilyttää salattuja tietoja tällä laitteella.</string>
+    <string name="vault_intro">Tämä Pactin versio säilyttää salattuja tietoja tällä laitteella. Jos poistat näytön lukituksen, vaikka vain hetkeksi, holvin tiedot ja tallennetut yhteyshenkilöt menetetään, eikä niitä voi palauttaa.</string>
     <string name="vault_checking">Tarkistetaan holvia…</string>
     <string name="vault_retry">Tarkista uudelleen</string>
     <string name="vault_open_security_settings">Avaa suojausasetukset</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Vahvista vastaanottoavaimen vaihto</string>
     <string name="vault_verify_seed">Tarkista vastaanottoavaimen tallennus</string>
     <string name="vault_seed_checked">Tallennettu vastaanottoavain vastaa tätä holvia.</string>
-    <string name="vault_unsupported">Android ei voinut tarjota vaadittua avaimen suojausta tai todennusta. Tarkista laitteen tuki alta.</string>
+    <string name="vault_unsupported">Android ei voinut tarjota vaadittua avaimen suojausta tai todennusta. Valitse alta ”Näytä laitteen tiedot”.</string>
     <string name="vault_locked">Holvi on lukittu. Avaa sen lukitus tarkistamalla se uudelleen.</string>
     <string name="vault_cancelled">Holvi on lukittu. Voit yrittää uudelleen, kun olet valmis.</string>
     <string name="vault_invalid">Pact ei voi varmentaa holvia. Säilytä tiedot ja tarkista laite uudelleen.</string>
     <string name="vault_stale">Holvi muuttui. Avaa sen lukitus uudelleen.</string>
-    <string name="vault_storage">Pact ei pääse holviin. Tarkista laitteen asetukset ja yritä uudelleen.</string>
+    <string name="vault_storage">Pact ei pääse holviin. Avaa tämän laitteen lukitus ja tarkista uudelleen. Jos poistit näytön lukituksen holvin luomisen jälkeen, sen tietoja ei voi palauttaa. Vain siinä tapauksessa aloita alusta tyhjentämällä Pactin tallennustila Androidin asetuksissa. Tämä poistaa kaikki Pactin tiedot tästä puhelimesta.</string>
     <string name="vault_malformed">Pact ei voi lukea tätä muotoa. Tarkista holvi uudelleen.</string>
     <string name="vault_internal">Pact ei voinut suorittaa toimintoa. Yritä uudelleen.</string>
     <string name="vault_outcome_unknown">Muutos on voinut tallentua. Näet nykyisen tilan, kun tarkistat holvin ja avaat sen lukituksen. Pact ei toista muutosta.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Automaattinen siivous — %1$s päivää määräajan jälkeen. Siivottavissa olevia tavuja — %2$s.</string>
     <string name="journal_near_limit">Loki on lähes täynnä. Uusi pyyntö ei ehkä mahdu.</string>
     <string name="journal_clean">Tarkista siivous</string>
-    <string name="journal_remove_warning">Poistetaanko kaikkien suljettujen toimintojen pyyntö- ja vastaustiedot pysyvästi, myös viimeaikaiset? Vielä toimitettavissa olevat vastaukset säilytetään. Merkinnät ja päätökset säilyvät. Siivous ei tee tilaa uusille merkinnöille.</string>
+    <string name="journal_remove_warning">Poistetaanko kaikkien suljettujen toimintojen pyyntö- ja vastaustiedot pysyvästi, myös viimeaikaiset? Vielä toimitettavissa olevat vastaukset säilytetään. Merkinnät ja päätökset säilyvät. Siivous voi vapauttaa tallennustilaa, mutta se ei vähennä merkintöjen määrää.</string>
     <string name="journal_cleaned">Siivous on valmis. Tarkista vapaa tila.</string>
     <string name="journal_removed">Pyyntö- ja vastaustiedot poistettu.</string>
     <string name="journal_remove">Poista suljettujen merkintöjen tiedot</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Suljettu luottamuksen muutoksen vuoksi</string>
     <string name="journal_check">Tarkastelu vaaditaan ennen päätöstä.</string>
     <string name="journal_wait">Odota vastausta.</string>
-    <string name="journal_retry">Tallennettu vastaus on olemassa. Toimittaminen vaatii uuden tarkistuksen.</string>
+    <string name="journal_retry">Vastaus on tallennettu. Älä allekirjoita uudelleen. Et voi lähettää sitä tästä näkymästä.</string>
     <string name="journal_inspect">Tarkista tallennettu lopputulos.</string>
     <string name="journal_none">Ei muita toimia.</string>
     <string name="journal_reopen">Lukitse holvi ja avaa se uudelleen ennen kuin jatkat.</string>

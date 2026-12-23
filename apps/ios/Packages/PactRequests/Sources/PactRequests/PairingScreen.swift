@@ -71,7 +71,7 @@ struct PairingFlowView: View {
             ConfirmationSheet(
                 title: requestsText("Add this contact?"),
                 message: requestsText(
-                    "You add the device “\(deviceName)” as a contact. You can send each other contact checks, payment questions and action proposals. Each answer needs a confirmation on the phone that answers. Add it only if you compared both codes with this person in front of you."
+                    "You add the device “\(deviceName)” as a contact. You can send each other contact checks, payment requests and action proposals. Each answer needs a confirmation on the phone that answers. Add it only if you compared both codes with this person in front of you."
                 ),
                 action: requestsText("Add contact"),
                 destructive: false,
@@ -138,7 +138,7 @@ struct PairingFlowView: View {
                 heading(requestsText("Pair with a contact"))
                 paragraph(
                     requestsText(
-                        "Meet in person for two rounds. In each round, scan each other’s phones and compare 16 rows of eight characters."
+                        "Meet in person. Each phone shows and scans a QR code. Then compare two codes. Each code has 16 rows of 8 characters. If you turn off the device passcode, even for a short time, your saved contacts and keys are lost and cannot be recovered."
                     )
                 )
             } actions: {
@@ -167,7 +167,7 @@ struct PairingFlowView: View {
                 heading(requestsText("Waiting for completion"))
                 paragraph(
                     requestsText(
-                        "This phone saved the contact. Wait until the other phone also adds you, then tap Done."
+                        "This phone saved the contact. Wait until the other phone also adds you, then tap Done. If the pairing stops on the other phone, it cannot open your requests. Tap Done, block this contact, tap “Remove from this phone” under “Blocked devices”, then pair again."
                     )
                 )
             } actions: {
@@ -309,14 +309,16 @@ struct PairingFlowView: View {
         case .outcomeUnknown: requestsText("Result unknown. Unlock and check the saved state.")
         case .mismatch:
             requestsText(
-                "The codes are different. Nothing was saved. Start again when you are together, and scan the code directly from the other phone."
+                "The codes are different. Nothing was saved on this phone. Stop on the other phone too. Start again when you are together, and scan the code directly from the other phone."
             )
         case .code:
             requestsText(
-                "This code cannot be used. Nothing was saved. Start again and scan the code on the other phone."
+                "This code cannot be used. Nothing was saved on this phone. Start again on both phones and scan the code on the other phone."
             )
         case .failure:
-            requestsText("Pact could not finish the pairing. Nothing was saved. Start again.")
+            requestsText(
+                "Pact could not finish the pairing. Nothing was saved on this phone. Start again on both phones."
+            )
         }
     }
 }

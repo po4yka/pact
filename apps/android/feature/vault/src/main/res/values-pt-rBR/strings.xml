@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Trocando a chave do destinatário…</string>
     <string name="vault_rotated_recipient">Chave do destinatário trocada.</string>
     <string name="vault_recipient_title">Trocar a chave do destinatário?</string>
-    <string name="vault_intro">Esta versão do Pact armazena dados criptografados neste dispositivo.</string>
+    <string name="vault_intro">Esta versão do Pact armazena dados criptografados neste dispositivo. Se você remover o bloqueio de tela, mesmo por pouco tempo, os dados do cofre e os contatos salvos serão perdidos e não poderão ser recuperados.</string>
     <string name="vault_checking">Conferindo o cofre…</string>
     <string name="vault_retry">Conferir de novo</string>
     <string name="vault_open_security_settings">Abrir configurações de segurança</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Confirmar a troca da chave do destinatário</string>
     <string name="vault_verify_seed">Conferir o armazenamento da chave do destinatário</string>
     <string name="vault_seed_checked">A chave do destinatário armazenada corresponde a este cofre.</string>
-    <string name="vault_unsupported">O Android não conseguiu fornecer a proteção de chave ou a autenticação necessárias. Confira o suporte do dispositivo abaixo.</string>
+    <string name="vault_unsupported">O Android não conseguiu fornecer a proteção de chave ou a autenticação necessárias. Selecione “Mostrar detalhes do dispositivo” abaixo.</string>
     <string name="vault_locked">O cofre está trancado. Confira de novo para destrancá-lo.</string>
     <string name="vault_cancelled">O cofre está trancado. Você pode tentar de novo quando quiser.</string>
     <string name="vault_invalid">O Pact não pode verificar o cofre. Mantenha os dados e confira o dispositivo de novo.</string>
     <string name="vault_stale">O cofre mudou. Destranque-o de novo.</string>
-    <string name="vault_storage">O Pact não consegue acessar o cofre. Confira as configurações do dispositivo e tente de novo.</string>
+    <string name="vault_storage">O Pact não consegue acessar o cofre. Desbloqueie este dispositivo e confira de novo. Se você removeu o bloqueio de tela depois de criar o cofre, os dados dele não podem ser recuperados. Somente nesse caso, para começar de novo, limpe o armazenamento do Pact nas Configurações do Android. Isso apaga todos os dados do Pact neste celular.</string>
     <string name="vault_malformed">O Pact não consegue ler este formato. Confira o cofre de novo.</string>
     <string name="vault_internal">O Pact não conseguiu concluir a operação. Tente de novo.</string>
     <string name="vault_outcome_unknown">A alteração pode estar salva. Confira o cofre e destranque-o para ver o estado atual. O Pact não vai repetir a alteração.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Limpeza automática — %1$s dias após o prazo. Bytes disponíveis para limpeza — %2$s.</string>
     <string name="journal_near_limit">O diário está quase cheio. Uma nova solicitação pode não caber.</string>
     <string name="journal_clean">Revisar limpeza</string>
-    <string name="journal_remove_warning">Apagar permanentemente os dados de solicitações e respostas de todas as operações encerradas, inclusive as recentes? As respostas ainda disponíveis para entrega são mantidas. Os registros e as decisões permanecem. A limpeza não libera espaço para novos registros.</string>
+    <string name="journal_remove_warning">Apagar permanentemente os dados de solicitações e respostas de todas as operações encerradas, inclusive as recentes? As respostas ainda disponíveis para entrega são mantidas. Os registros e as decisões permanecem. A limpeza pode liberar armazenamento, mas não reduz o número de registros.</string>
     <string name="journal_cleaned">Limpeza concluída. Confira a capacidade disponível.</string>
     <string name="journal_removed">Dados de solicitações e respostas apagados.</string>
     <string name="journal_remove">Apagar dados de entradas encerradas</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Encerrada por uma mudança de confiança</string>
     <string name="journal_check">É necessária uma revisão antes de uma decisão.</string>
     <string name="journal_wait">Aguarde uma resposta.</string>
-    <string name="journal_retry">Há uma resposta salva. A entrega exige uma nova verificação.</string>
+    <string name="journal_retry">Há uma resposta salva. Não assine de novo. Não é possível enviá-la nesta tela.</string>
     <string name="journal_inspect">Confira o resultado salvo.</string>
     <string name="journal_none">Nenhuma outra ação.</string>
     <string name="journal_reopen">Tranque e reabra o cofre antes de continuar.</string>

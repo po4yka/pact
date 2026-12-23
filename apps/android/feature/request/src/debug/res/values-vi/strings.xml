@@ -10,7 +10,7 @@
     <string name="transfer_error">Không chuyển hoặc xác minh được dữ liệu này. Kiểm tra tệp rồi thử lại.</string>
     <string name="transfer_saved">Đã lưu tệp.</string>
     <string name="transfer_block">Kiểm tra bản thu hồi có chữ ký và hiện thiết bị đã lưu khớp với nó?</string>
-    <string name="radio_denied">Để dùng Bluetooth, hãy cấp quyền Thiết bị ở gần.</string>
+    <string name="radio_denied">Để dùng Bluetooth, hãy mở Cài đặt Android, rồi vào Ứng dụng, Pact, Quyền và cho phép Thiết bị ở gần.</string>
     <string name="radio_failed">Truyền qua Bluetooth đã dừng. Giữ cả hai ứng dụng mở, kiểm tra Bluetooth và quyền, rồi bắt đầu lại.</string>
     <string name="radio_sent">Việc truyền đã kết thúc. Điều này không xác nhận một quyết định.</string>
     <string name="radio_receive">Nhận qua Bluetooth · Hiện mã</string>
@@ -22,11 +22,10 @@
     <string name="radio_scan">Quét mã Bluetooth trên điện thoại Android kia.</string>
     <string name="radio_wait">Giữ cả hai ứng dụng mở.</string>
     <string name="device_links">Liên kết thiết bị của tôi</string>
-    <string name="device_steps">Ghép đôi trực tiếp hai điện thoại và so sánh cả hai mã. Trên điện thoại mới, gửi một bằng chứng. Trên điện thoại chính, ký liên kết và gửi lại cho điện thoại mới.</string>
-    <string name="device_link">Điện thoại chính: %1$s · %2$s
-Điện thoại thứ hai: %3$s · %4$s</string>
+    <string name="device_steps">Ghép đôi trực tiếp hai điện thoại và so sánh cả hai mã. Trên điện thoại mới, gửi một bằng chứng. Trên điện thoại chính, ký liên kết và gửi lại cho điện thoại mới. Sau đó, trên điện thoại mới, chạm “Mở liên kết đã ký”.</string>
+    <string name="device_link">Điện thoại chính: %1$s · %2$s\nĐiện thoại đã liên kết: %3$s · %4$s</string>
     <string name="device_resend">Gửi lại liên kết đã ký</string>
-    <string name="device_select">Trước tiên chọn điện thoại kia của bạn trong Liên hệ.</string>
+    <string name="device_select">Trước tiên, trong Liên hệ, chạm “Mở yêu cầu” trên thẻ của điện thoại bạn cần. Sau đó quay lại Liên hệ và mở lại mục này.</string>
     <string name="device_proof">Điện thoại mới · Tạo bằng chứng</string>
     <string name="device_proof_confirm">Chứng minh quyền kiểm soát cả hai cặp khóa với %1$s? Sau khi liên kết, điện thoại chính đó sẽ có thể hạn chế hoặc thu hồi điện thoại bạn đang cầm. Chỉ tiếp tục nếu cả hai điện thoại là của bạn. Mỗi cặp sẽ có hai lời nhắc.</string>
     <string name="device_proof_ready">Gửi bằng chứng này đến điện thoại chính. Tệp nhận diện cả hai thiết bị.</string>
@@ -34,7 +33,7 @@
     <string name="device_admit_confirm">Ký liên kết tới %1$s? Chỉ liên kết điện thoại của chính bạn. Sau đó bạn có thể hạn chế hoặc thu hồi nó. Mỗi liên hệ vẫn phải ghép đôi riêng.</string>
     <string name="device_event_ready">Gửi tệp đã ký này đến điện thoại mới. Tệp nhận diện cả hai điện thoại. Mỗi người nhận phải ghép đôi riêng với cả hai điện thoại.</string>
     <string name="device_accept">Mở liên kết đã ký</string>
-    <string name="device_accept_confirm">Kiểm tra cả hai ID. Điện thoại chính có thể hạn chế hoặc thu hồi vĩnh viễn điện thoại thứ hai qua các bản cập nhật đã ký. Mỗi liên hệ phải xác minh riêng các bản cập nhật này. Lưu liên kết này?</string>
+    <string name="device_accept_confirm">Kiểm tra cả hai ID. Điện thoại chính có thể hạn chế hoặc thu hồi vĩnh viễn điện thoại đã liên kết qua các bản cập nhật đã ký. Mỗi liên hệ phải xác minh riêng các bản cập nhật này. Lưu liên kết này?</string>
     <string name="device_accepted">Đã xác minh và lưu liên kết đã ký.</string>
     <string name="device_failed">Không xác minh được liên kết. Kiểm tra thiết bị đã chọn, việc ghép đôi và tệp.</string>
     <string name="device_save">Lưu .pactdevice</string>
@@ -43,9 +42,9 @@
     <string name="replace_source">Điện thoại đã tạo bản lưu trữ này</string>
     <string name="replace_new">ID thiết bị mới</string>
     <string name="replace_old">Gặp trực tiếp từng liên hệ để ghép đôi lại. Nếu các bản ghi này đến từ điện thoại bạn đã mất, cũng hãy đề nghị từng liên hệ chặn điện thoại đó.</string>
-    <string name="replace_guide">Nếu bạn đã in bản sao khẩn cấp, hãy quét mọi trang trong Liên hệ và so sánh ID thiết bị. Nếu không, hãy kiểm tra tệp thu hồi .pact riêng. Nếu thiếu cả hai, đề nghị từng liên hệ chặn điện thoại bị mất.</string>
+    <string name="replace_guide">Nếu bạn đã in bản sao khẩn cấp, hãy mở “Quản lý thiết bị và khôi phục” trong Liên hệ, chạm “Quét bản sao khẩn cấp”, quét mọi trang và so sánh ID thiết bị. Nếu không, hãy kiểm tra tệp thu hồi .pact riêng. Nếu thiếu cả hai, đề nghị từng liên hệ chặn điện thoại bị mất.</string>
     <string name="replace_pick">Kiểm tra tệp thu hồi cũ</string>
-    <string name="replace_mismatch">Pact không xác minh được tệp này cho điện thoại đã tạo bản lưu trữ.</string>
+    <string name="replace_mismatch">Pact không xác minh được tệp này cho điện thoại đã tạo bản lưu trữ. Hãy chọn tệp thu hồi .pact của điện thoại đó. Nếu bạn không có tệp này, đề nghị từng liên hệ chặn điện thoại đó.</string>
     <string name="replace_share">Chia sẻ tệp đã xác minh</string>
     <string name="replace_warning">Tệp khớp với điện thoại cũ. Chỉ gửi cho các liên hệ của điện thoại đó. Người nhận có thể nhận ra và chặn điện thoại đó. Liên hệ ngoại tuyến phải nhận và áp dụng tệp. Việc chia sẻ không xác nhận là đã chặn.</string>
     <string name="replace_remaining">Liên hệ cần ghép đôi lại</string>
@@ -74,7 +73,7 @@
     <string name="circle_ready">Chỉ gửi tệp .pactdevice này cho người nhận đã chọn. Việc lưu hoặc chia sẻ không xác nhận là tệp đã đến nơi.</string>
     <string name="circle_time">Thời gian do người gửi báo: %1$s. Tệp có thể đã cũ.</string>
     <string name="circle_inquiry">Người gửi yêu cầu một bản thu hồi có chữ ký. Yêu cầu này không chứng minh điều gì về tình trạng hiện tại của điện thoại. Để trả lời, hãy đóng phần này và chuyển tiếp bản thu hồi có chữ ký của điện thoại đó nếu bạn có.</string>
-    <string name="circle_warning">Người gửi đã chuyển tiếp bản thu hồi do điện thoại dưới đây ký. Áp dụng bản này sẽ chặn điện thoại đó và khóa Pact trên thiết bị này.</string>
+    <string name="circle_warning">Người gửi đã chuyển tiếp bản thu hồi do điện thoại dưới đây ký. Áp dụng bản này sẽ chặn điện thoại đó và khóa Pact trên thiết bị này. Bạn không thể hoàn tác.</string>
     <string name="circle_apply">Xác minh và chặn</string>
     <string name="circle_failed">Không xác minh được bản cập nhật. Kiểm tra tệp, điện thoại đã chọn và vòng trên cả hai thiết bị.</string>
     <string name="archive_export">Xuất bản lưu trữ mã hóa</string>
@@ -91,7 +90,7 @@
     <string name="archive_empty">Điện thoại này không có dữ liệu đã khôi phục.</string>
     <string name="archive_clear">Xóa dữ liệu đã khôi phục</string>
     <string name="archive_confirm_clear">Xóa toàn bộ liên hệ, cài đặt và lịch sử đã khôi phục khỏi điện thoại này? Các lần ghép đôi hiện tại và bản lưu trữ bên ngoài vẫn còn nguyên.</string>
-    <string name="archive_cleared">Đã xóa dữ liệu khôi phục.</string>
+    <string name="archive_cleared">Đã xóa dữ liệu đã khôi phục.</string>
     <string name="archive_haptics_on">Dùng cài đặt đã lưu trữ · Bật rung phản hồi</string>
     <string name="archive_haptics_off">Dùng cài đặt đã lưu trữ · Tắt rung phản hồi</string>
     <string name="archive_applied">Đã đặt rung phản hồi cho phiên này.</string>
@@ -149,7 +148,7 @@
     <string name="rotation_failure">Không hoàn tất được việc đổi khóa. Kiểm tra thiết bị và tệp, rồi mở lại bước đã lưu.</string>
     <string name="rotation_deliver">Lưu hoặc chia sẻ tệp đổi khóa</string>
     <string name="remote_title">Thêm liên hệ từ xa</string>
-    <string name="remote_start">Chỉ có kiểm tra liên hệ. Với thanh toán, hãy gặp trực tiếp. Lời mời có hiệu lực 24 giờ. Chia sẻ riêng tư. Lời mời chứa tên thiết bị, ID và khóa công khai của bạn. Khóa riêng ở lại đây.</string>
+    <string name="remote_start">Chỉ có kiểm tra liên hệ. Với thanh toán, hãy gặp trực tiếp. Lời mời có hiệu lực 24 giờ. Chia sẻ riêng tư. Lời mời chứa tên thiết bị, ID và khóa công khai của bạn. Khóa riêng ở lại đây. Nếu bạn gỡ khóa màn hình, dù chỉ trong thời gian ngắn, các liên hệ và khóa đã lưu sẽ bị mất và không thể khôi phục.</string>
     <string name="remote_create">Tạo lời mời</string>
     <string name="remote_open">Mở tệp .pactinvite</string>
     <string name="remote_shared">Xem tệp đã nhận</string>
@@ -159,7 +158,7 @@
     <string name="remote_telegram">Telegram · Dùng đúng cuộc trò chuyện bí mật ban đầu trên cùng thiết bị, chỉ khi bạn đã xác minh độc lập hình ảnh khóa trước lượt trao đổi này. Không dùng cuộc trò chuyện bí mật mới hay cuộc trò chuyện đám mây để kiểm tra.</string>
     <string name="remote_imessage">iMessage · Trên thiết bị Apple, mở Tin nhắn → tên → Xác minh liên hệ. Cả hai người phải đã bật Xác minh khóa liên hệ và đã xác minh nhau. Dừng nếu có cảnh báo hoặc chuyển sang SMS, MMS hay RCS.</string>
     <string name="remote_offer">Gửi lời mời. Mở phản hồi tại đây. Thiết bị này chưa được xác minh.</string>
-    <string name="remote_first">Kiểm tra 1 trên 2. Mỗi người gửi mã Pact của riêng mình. Hai mã khác nhau. Dán toàn bộ tin nhắn bạn nhận được.</string>
+    <string name="remote_first">Kiểm tra 1 trên 2. Mỗi người trong hai bạn gửi mã Pact của riêng mình. Hai mã của hai bạn khác nhau, và điều này là bình thường. Dán toàn bộ tin nhắn bạn nhận được.</string>
     <string name="remote_introduction">Quay lại cuộc trò chuyện gửi tệp ban đầu. Mỗi người phải gửi bản giới thiệu của mình và mở tệp của người kia.</string>
     <string name="remote_second">Kiểm tra 2 trên 2. Gửi mã mới của bạn trong cùng cuộc trò chuyện đã xác minh. Dán mã mới của người kia.</string>
     <string name="remote_confirm">Xem lại thiết bị và người làm chứng. Cả hai thiết bị phải ký để hoàn tất.</string>
@@ -183,7 +182,7 @@
     <string name="remote_cancel_body">Dừng trên thiết bị này? Bạn không thể dùng lại lời mời này tại đây. Không thu lại được các tệp đã chia sẻ.</string>
     <string name="remote_done">Đóng lượt trao đổi</string>
     <string name="remote_later">Tiếp tục sau</string>
-    <string name="remote_failed">Không xác minh được bước này. Kiểm tra tệp, mã và liên hệ đã chọn. Nếu mã khác nhau, hãy dừng lại và liên lạc với người đó bằng cách độc lập.</string>
+    <string name="remote_failed">Không xác minh được bước này. Kiểm tra tệp, bước và liên hệ đã chọn. Nếu mã từ người kia không vượt qua bước kiểm tra, hãy dừng lại và liên lạc với người đó bằng cách độc lập.</string>
     <string name="remote_short">Liên hệ từ xa</string>
     <string name="remote_resume">Tiếp tục trao đổi</string>
     <string name="remote_plan">Chọn hai kênh khác nhau hoặc nhờ một liên hệ chung. Pact không thể xác minh cuộc trò chuyện hay việc gửi đến.</string>
@@ -242,9 +241,9 @@
     <string name="qr_send_help">Chỉ cho liên hệ đã chọn xem mã này. Giữ mã mở cho đến khi điện thoại kia đọc đủ mọi phần.</string>
     <string name="paper_print">Lưu mã QR khẩn cấp dưới dạng PDF</string>
     <string name="paper_title">Pact  /  Thu hồi khẩn cấp</string>
-    <string name="paper_steps">Liên hệ → Quét bản sao khẩn cấp. Để tất cả các trang cùng một chỗ và giữ kín.</string>
+    <string name="paper_steps">Liên hệ → Quản lý thiết bị và khôi phục → Quét bản sao khẩn cấp. Giữ kín, không tách trang.</string>
     <string name="paper_warning">Bất kỳ ai có các trang này đều gửi được bản thu hồi có chữ ký của điện thoại này. Lưu PDF ngoại tuyến, in trên máy in tin cậy và quét mọi trang để kiểm tra bản in. Cất riêng khỏi bản lưu trữ và khóa khôi phục.</string>
-    <string name="paper_saved">In tất cả các trang. Trong Liên hệ, chọn Quét bản sao khẩn cấp và kiểm tra ID thiết bị. Xóa các tệp tạm sau khi in.</string>
+    <string name="paper_saved">In tất cả các trang. Trong Liên hệ, mở “Quản lý thiết bị và khôi phục”, chạm “Quét bản sao khẩn cấp” và kiểm tra ID thiết bị. Xóa các tệp tạm sau khi in.</string>
     <string name="paper_failed">Không tạo được bản sao khẩn cấp. Kiểm tra dung lượng còn trống và xuất lại bản thu hồi.</string>
     <string name="paper_help">Để kiểm tra bản đã in hoặc báo mất điện thoại, hãy quét mọi mã trên đó. Bạn tự quyết định có chia sẻ bản thu hồi hay không.</string>
     <string name="paper_scan">Quét bản sao khẩn cấp</string>
@@ -254,13 +253,10 @@
     <string name="policy_linked">Thiết bị đã liên kết. Mỗi điện thoại giữ quyền riêng.</string>
     <string name="policy_checks">Chỉ kiểm tra liên hệ</string>
     <string name="policy_full">Cho phép mọi hành động mà các lần ghép đôi hiện có cho phép</string>
-    <string name="policy_revoked">Thu hồi vĩnh viễn điện thoại thứ hai</string>
+    <string name="policy_revoked">Thu hồi vĩnh viễn điện thoại đã liên kết</string>
     <string name="policy_state_full">Mọi hành động mà các lần ghép đôi hiện có cho phép</string>
-    <string name="policy_state_revoked">Đã thu hồi vĩnh viễn điện thoại thứ hai</string>
-    <string name="policy_devices">Điện thoại chính
-%1$s · %2$s
-Điện thoại thứ hai
-%3$s · %4$s</string>
+    <string name="policy_state_revoked">Đã thu hồi vĩnh viễn điện thoại đã liên kết</string>
+    <string name="policy_devices">Điện thoại chính\n%1$s · %2$s\nĐiện thoại đã liên kết\n%3$s · %4$s</string>
     <string name="policy_current">Phiên bản mới nhất trên thiết bị này: %1$s. Điện thoại khác có thể có thay đổi mới hơn.</string>
     <string name="policy_older">Đã nhận rồi. Phiên bản này cũ hơn chính sách hiện hành.</string>
     <string name="policy_missing">Thiếu bằng chứng. Hãy xin phiên bản %1$s. Yêu cầu tạm dừng cho đến khi lấp đủ các chỗ thiếu.</string>
@@ -268,15 +264,15 @@
     <string name="policy_rollback">Có thể đã bị quay về bản cũ. Dừng lại và xác minh lịch sử với chủ sở hữu.</string>
     <string name="policy_blocked">Liên kết bị chặn hoặc thu hồi</string>
     <string name="policy_event">Phiên bản %1$s · %2$s</string>
-    <string name="policy_help">Với phiên bản 2, trước tiên dùng “Mở liên kết đã ký”. Nhập các thay đổi sau này tại đây. Xin chủ sở hữu mọi phiên bản còn thiếu.</string>
+    <string name="policy_help">Với phiên bản 2, hãy đóng màn hình này, mở “Liên kết thiết bị của tôi” và chạm “Mở liên kết đã ký”. Kiểm tra các thay đổi sau này tại đây. Đề nghị chủ sở hữu gửi mọi phiên bản còn thiếu.</string>
     <string name="policy_import">Kiểm tra bản cập nhật tin cậy</string>
-    <string name="policy_this">Đây là điện thoại thứ hai. Hạn chế áp dụng cho mọi liên hệ của nó.</string>
+    <string name="policy_this">Đây là điện thoại đã liên kết. Hạn chế áp dụng cho mọi liên hệ của nó.</string>
     <string name="policy_send">Lưu hoặc chia sẻ phiên bản này</string>
     <string name="policy_share">Chỉ chia sẻ với người đã biết cả hai điện thoại. Họ phải kiểm tra từng tệp.</string>
     <string name="policy_failed">Không xác minh được thay đổi. Kiểm tra cả hai thiết bị, liên kết đã ký và tệp đã chọn.</string>
     <string name="policy_queued">Lấp một chỗ thiếu cũng có thể kích hoạt các thay đổi đã lưu dưới đây:</string>
-    <string name="policy_confirm">Lưu bản cập nhật đã ký này? Thay đổi mới kết thúc các yêu cầu bị ảnh hưởng và có thể hạn chế hoặc chặn vĩnh viễn điện thoại thứ hai.</string>
-    <string name="policy_sign">Ký thay đổi này? Thay đổi kết thúc các yêu cầu bị ảnh hưởng. Gửi tệp đã ký đến điện thoại thứ hai và từng liên hệ biết cả hai điện thoại.</string>
+    <string name="policy_confirm">Lưu bản cập nhật đã ký này? Thay đổi mới kết thúc các yêu cầu bị ảnh hưởng và có thể hạn chế hoặc chặn vĩnh viễn điện thoại đã liên kết.</string>
+    <string name="policy_sign">Ký thay đổi này? Thay đổi kết thúc các yêu cầu bị ảnh hưởng. Gửi tệp đã ký đến điện thoại đã liên kết và từng liên hệ biết cả hai điện thoại.</string>
     <string name="policy_remove">Không thể hoàn tác. Thao tác này kết thúc các yêu cầu bị ảnh hưởng. Chỉ ký nếu đây là điện thoại cần thu hồi. Gửi tệp cho từng liên hệ biết cả hai điện thoại.</string>
     <string name="generation_status">Phiên bản khóa nhận của thiết bị %1$s · Liên hệ đang chờ: %2$s</string>
     <string name="generation_overlap">Khóa trước có thể còn nhận tin chưa hết hạn trong tối đa 24 giờ. Khởi động lại hoặc một lần đổi khóa khác có thể kết thúc thời gian này sớm hơn.</string>
@@ -284,14 +280,14 @@
     <string name="generation_start">Đổi khóa cho mọi liên hệ</string>
     <string name="generation_emergency">Đổi khóa khẩn cấp</string>
     <string name="generation_pending">%1$s · Cần xác nhận</string>
-    <string name="generation_stop">Ngừng mọi đường truyền trước đó và hủy các lượt trao đổi đang chờ ngay bây giờ? Bạn phải xác nhận khóa mới với từng liên hệ. Không thể hoàn tác.</string>
-    <string name="generation_plan">Tạm dừng yêu cầu mới cho mọi liên hệ? Bạn phải xác nhận khóa mới với từng liên hệ. Một lần đổi trước đó hoặc các khóa tách biệt có thể đóng các đường truyền cũ ngay lập tức. Trước tiên hãy hoàn tất các yêu cầu đang mở và lấy mọi bằng chứng còn chờ từ các điện thoại khác.</string>
+    <string name="generation_stop">Ngừng dùng mọi khóa trước đó và hủy các lượt trao đổi đang chờ ngay bây giờ? Bạn phải xác nhận khóa mới với từng liên hệ. Không thể hoàn tác.</string>
+    <string name="generation_plan">Tạm dừng yêu cầu mới cho mọi liên hệ? Bạn phải xác nhận khóa mới với từng liên hệ. Một lần đổi khác hoặc một khóa đã tạo trước đó cho riêng một liên hệ có thể ngừng ngay các khóa cũ. Trước tiên hãy hoàn tất các yêu cầu đang mở và lấy mọi bằng chứng còn chờ từ các điện thoại khác.</string>
     <string name="badge_help">Trong phiên đã mở khóa này, cho phép trình khởi chạy hiện số yêu cầu đang chờ khi có thông báo mới. Một số trình khởi chạy chỉ hiện một chấm. Con số có thể đã cũ. Khóa lại sẽ xóa nó.</string>
     <string name="badge_channel">Yêu cầu Pact đang chờ</string>
     <string name="badge_on">Bật số đếm cho phiên này</string>
     <string name="badge_off">Tắt số đếm</string>
     <string name="qr_stopped">Ứng dụng đã chuyển sang chạy nền. Mở lại phần truyền bằng QR và quét đủ cả bộ.</string>
-    <string name="radio_background">Ứng dụng đã tạm dừng. Bắt đầu lời mời Bluetooth mới và giữ cả hai ứng dụng mở.</string>
+    <string name="radio_background">Ứng dụng đã tạm dừng. Bắt đầu lại bằng một mã Bluetooth mới và giữ cả hai ứng dụng mở.</string>
     <string name="radio_timeout">Bluetooth hết thời gian. Giữ hai điện thoại gần nhau và thử lại bằng mã mới.</string>
     <string name="radio_mismatch">Mã này không khớp với lượt truyền. Một điện thoại phải gửi và điện thoại kia phải nhận. Dùng mã Bluetooth mới.</string>
     <string name="device_manage">Quản lý thiết bị và khôi phục</string>
@@ -320,7 +316,7 @@
     <string name="pending_remote">Tiếp tục xác minh từ xa. Kiểm tra mã với liên hệ.</string>
     <string name="pending_rotation">Tiếp tục đổi khóa cho thiết bị này.</string>
     <string name="pending_intro">Kiểm tra lượt giới thiệu đã lưu trước bước tiếp theo.</string>
-    <string name="pending_trust">Yêu cầu đang tạm dừng. Kiểm tra lịch sử tin cậy trong Liên hệ.</string>
+    <string name="pending_trust">Yêu cầu đang tạm dừng. Trong Liên hệ, mở “Quản lý thiết bị và khôi phục” → “Lịch sử tin cậy và quyền”.</string>
     <string name="pending_open">Mở trong Yêu cầu</string>
     <string name="remote_limit">Chỉ kiểm tra liên hệ cho đến khi bạn gặp trực tiếp.</string>
     <string name="confirm_create_proof">Tạo bằng chứng</string>

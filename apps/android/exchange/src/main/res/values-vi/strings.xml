@@ -3,8 +3,8 @@
 <resources>
     <string name="app_name">Trao đổi thử nghiệm Pact</string>
     <string name="test_scope">Ghép đôi trực tiếp cho một lượt kiểm tra liên hệ thử nghiệm. Phiên này kết thúc khi bạn rời màn hình.</string>
-    <string name="transfer">Dùng máy chủ USB tin cậy để sao chép gói thử nghiệm. Pact không thể xác nhận việc chuyển đến hay thu lại các bản đã xuất.</string>
-    <string name="requirements">Khi bắt đầu, khóa và đường truyền thử nghiệm trước đó bị thay thế. Két thử nghiệm cần được cho phép. Việc chấp thuận và cập nhật khóa dùng các khóa phần cứng riêng. Mỗi cặp chữ ký cần hai lần cho phép.</string>
+    <string name="transfer">Dùng máy tính tin cậy nối qua USB để sao chép gói thử nghiệm. Pact không thể xác nhận việc chuyển đến hay thu lại các bản đã xuất.</string>
+    <string name="requirements">Khi bắt đầu, khóa và kết nối thử nghiệm trước đó bị thay thế. Két thử nghiệm cần được cho phép. Việc chấp thuận và cập nhật khóa dùng các khóa phần cứng riêng. Mỗi cặp chữ ký cần hai lần cho phép.</string>
     <string name="no_signing">Thiết bị này không thể bắt đầu thử nghiệm. ML-DSA-87 bằng phần cứng cần KeyMint 5 trở lên.</string>
     <string name="offer_confirmation">Đăng ký khóa Android Protected Confirmation. Người thử nghiệm kia sẽ nhận chứng chỉ chứng thực của khóa đó.</string>
     <string name="no_confirmation">Android Protected Confirmation không khả dụng trên thiết bị này.</string>
@@ -48,11 +48,11 @@ Khi bạn chấp thuận, thiết bị này ký câu trả lời của bạn. Ng
     <string name="no_input">Thiếu gói đến. Sao chép gói qua USB rồi thử lại.</string>
     <string name="manage_classic">Ký cập nhật khóa thử nghiệm bằng P-256</string>
     <string name="manage_quantum">Ký cập nhật khóa thử nghiệm bằng ML-DSA-87</string>
-    <string name="vault_title">Cho phép mở két Giai đoạn B</string>
+    <string name="vault_title">Cho phép mở két thử nghiệm</string>
     <string name="vault_subtitle">Mở dữ liệu thử nghiệm được bảo vệ trên thiết bị này.</string>
     <string name="resend">Xuất lại phản hồi đã lưu</string>
     <string name="rotate_key">Đổi khóa người nhận thử nghiệm của tôi</string>
-    <string name="rotate_warning">Thao tác này thay khóa X-Wing trên thiết bị của bạn. Khóa trước chỉ còn nhận được tối đa 24 giờ. Khởi động lại, đồng hồ không chắc chắn hoặc một lần đổi khóa khác sẽ kết thúc thời gian này sớm.</string>
+    <string name="rotate_warning">Thao tác này thay khóa X-Wing trên thiết bị của bạn. Khóa trước chỉ còn nhận được tin nhắn tối đa 24 giờ. Khởi động lại, đồng hồ không chắc chắn hoặc một lần đổi khóa khác sẽ kết thúc thời gian này sớm.</string>
     <string name="rotate_waiting">Để thử phản hồi đến chậm, trước tiên sao chép yêu cầu và để bên kia xuất phản hồi. Việc đổi khóa xóa yêu cầu khỏi thư mục xuất.</string>
     <string name="update_saved_reply">Đọc một đề nghị khóa sẽ xóa phản hồi này khỏi thư mục xuất. Đề nghị khóa đã xác minh chặn các lần xuất tiếp theo của phản hồi này.</string>
     <string name="update_during_review">Kiểm tra đề nghị khóa mới sẽ đóng yêu cầu này. Bạn sẽ không trả lời được nữa.</string>
@@ -81,30 +81,30 @@ Khi bạn chấp thuận, thiết bị này ký câu trả lời của bạn. Ng
     <string name="circle_no">Không có vòng chung tại Bên chuyển tiếp</string>
     <string name="quorum_terms">Một thay đổi thử nghiệm. Bên thu thập và Bên bỏ phiếu là thiết bị của cùng một danh tính thử nghiệm. Phiên bản 2 bỏ quyền chấp thuận thử nghiệm của Bên bỏ phiếu, thiết bị thứ hai, trong phạm vi đã chọn. Không có khoản thanh toán nào được cho phép.</string>
     <string name="quorum_instructions">Chọn vai trò khác nhau trên mỗi thiết bị. Dùng cùng phạm vi và thiết lập vòng trên cả bốn.</string>
-    <string name="quorum_disclosure">Việc chuyển tiếp cho Bên đọc biết về danh tính thử nghiệm và thay đổi chính sách của danh tính đó. Khi bắt đầu, khóa và đường truyền thử nghiệm trước đó bị thay thế. Giữ màn hình này mở.</string>
+    <string name="quorum_disclosure">Việc chuyển tiếp cho Bên đọc biết về danh tính thử nghiệm và thay đổi chính sách của danh tính đó. Khi bắt đầu, khóa và kết nối thử nghiệm trước đó bị thay thế. Giữ màn hình này mở.</string>
     <string name="start_quorum">Bắt đầu thử nghiệm túc số</string>
     <string name="quorum_settings">Thiết bị này là %1$s
 Phạm vi — %2$s
 %3$s</string>
-    <string name="share_roster">Sao chép out sang cả ba bên kia trước khi tiếp tục. Mỗi lần đặt một tệp của bên kia vào in của thiết bị này. Đã đọc %1$s trên 3.</string>
+    <string name="share_roster">Sao chép tệp “out” sang cả ba bên kia trước khi tiếp tục. Mỗi lần đặt một tệp của bên kia vào tệp “in” của thiết bị này. Đã đọc %1$s trên 3.</string>
     <string name="read_card">Đọc thẻ tiếp theo</string>
     <string name="next_intro">Đọc bản giới thiệu tiếp theo</string>
     <string name="quorum_compare">Lần kiểm tra %1$s trên 2. Khi gặp trực tiếp, so sánh toàn bộ mã trên cả bốn màn hình. Kiểm tra mọi vai trò, phạm vi và vòng. Kết thúc thử nghiệm nếu có điểm nào khác.</string>
     <string name="quorum_match">Cả bốn mã và thiết lập đều khớp</string>
     <string name="propose_vote">Bỏ phiếu gỡ quyền thử nghiệm</string>
     <string name="confirm_vote">Kiểm tra thiết bị và phạm vi. Cần cả hai phiếu. Phiếu này cần hai lần cho phép. Kết thúc thử nghiệm nếu bạn không đồng ý.</string>
-    <string name="collect_vote">Mới chỉ có phiếu của bạn. Chính sách chưa thay đổi. Đặt phiếu đã mã hóa của Bên bỏ phiếu vào in của thiết bị này.</string>
-    <string name="vote_ready">Sao chép phiếu đã mã hóa của bạn từ out sang Bên thu thập. Một phiếu không thể thay đổi chính sách. Chờ sự kiện hoàn chỉnh từ Bên thu thập.</string>
-    <string name="from_collector">Đặt sự kiện hoàn chỉnh từ Bên thu thập vào in của thiết bị này.</string>
-    <string name="from_relay">Đặt sự kiện được chuyển tiếp từ Bên chuyển tiếp vào in của thiết bị này.</string>
+    <string name="collect_vote">Mới chỉ có phiếu của bạn. Chính sách chưa thay đổi. Đặt phiếu đã mã hóa của Bên bỏ phiếu vào tệp “in” của thiết bị này.</string>
+    <string name="vote_ready">Sao chép phiếu đã mã hóa của bạn từ tệp “out” sang Bên thu thập. Một phiếu không thể thay đổi chính sách. Chờ sự kiện hoàn chỉnh từ Bên thu thập.</string>
+    <string name="from_collector">Đặt sự kiện hoàn chỉnh từ Bên thu thập vào tệp “in” của thiết bị này.</string>
+    <string name="from_relay">Đặt sự kiện được chuyển tiếp từ Bên chuyển tiếp vào tệp “in” của thiết bị này.</string>
     <string name="no_circle_at_relay">Bên chuyển tiếp không có vòng chung và không thể chuyển tiếp cho bạn. Bên đọc vẫn xác minh được một sự kiện danh tính đến.</string>
     <string name="apply_vote">Xác minh phiếu và áp dụng sự kiện</string>
     <string name="apply_event">Xác minh và áp dụng sự kiện</string>
     <string name="event_applied">Đã xác minh cả hai phiếu và áp dụng phiên bản 2 tại đây.</string>
     <string name="event_duplicate">Sự kiện trùng lặp. Chính sách trên thiết bị này không thay đổi thêm.</string>
     <string name="event_conflict">Các sự kiện xung đột. Mọi thao tác tiếp theo bị chặn. Kết thúc thử nghiệm trên cả bốn thiết bị.</string>
-    <string name="copy_event">Sao chép out sang %1$s trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao.</string>
-    <string name="separate_exports">Xuất riêng cho từng người nhận. Lần xuất tiếp theo sẽ thay out.</string>
+    <string name="copy_event">Sao chép tệp “out” sang %1$s trước thao tác tiếp theo. Pact không thể xác nhận việc chuyển đến hay thu lại bản sao.</string>
+    <string name="separate_exports">Xuất riêng cho từng người nhận. Lần xuất tiếp theo sẽ thay tệp “out”.</string>
     <string name="to_voter">Xuất cho Bên bỏ phiếu</string>
     <string name="to_relay">Xuất cho Bên chuyển tiếp</string>
     <string name="to_reader">Chuyển tiếp cho Bên đọc</string>
@@ -131,7 +131,7 @@ Phạm vi — %2$s
     <string name="admission_receive">Đọc gói đến</string>
     <string name="admission_challenge">Gửi thử thách X-Wing trực tiếp của tôi</string>
     <string name="admission_verify">Ký và gửi lượt kiểm tra liên hệ thử nghiệm trực tiếp</string>
-    <string name="admission_decline">Ký lời từ chối gửi D2</string>
+    <string name="admission_decline">Ký lời từ chối dành cho D2</string>
     <string name="admission_export">Xuất lại gói đã lưu</string>
     <string name="admission_exported">Gói đã lưu sẵn sàng để sao chép.</string>
     <string name="admission_cancel">Hủy lượt kết nạp đã lưu</string>
@@ -187,9 +187,9 @@ Phạm vi — %2$s
     <string name="admission_step_review">D2 yêu cầu bạn xác nhận đã nhận lượt kiểm tra liên hệ thử nghiệm này. Không có khoản thanh toán nào được cho phép.</string>
     <string name="admission_step_waiting">Đọc phản hồi đã ký trên đường truyền mới</string>
     <string name="admission_step_done_broker">Đã hoàn tất thử nghiệm</string>
-    <string name="admission_step_done_contact">Bạn đã ký xác nhận gửi D2.</string>
+    <string name="admission_step_done_contact">Bạn đã ký xác nhận dành cho D2.</string>
     <string name="admission_step_done">Carol đã xác nhận lượt kiểm tra liên hệ thử nghiệm. Đã xác minh cả hai chữ ký.</string>
-    <string name="admission_step_declined_contact">Bạn đã ký lời từ chối gửi D2.</string>
+    <string name="admission_step_declined_contact">Bạn đã ký lời từ chối dành cho D2.</string>
     <string name="admission_step_declined">Carol đã từ chối lượt kiểm tra liên hệ thử nghiệm. Đã xác minh cả hai chữ ký.</string>
     <string name="admission_step_peer">%1$s (%2$s)</string>
     <string name="admission_step_candidate">%1$s. Bộ khóa D2 %2$s</string>

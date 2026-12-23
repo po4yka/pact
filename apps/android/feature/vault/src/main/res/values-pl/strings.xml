@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Zmienianie klucza odbiorcy…</string>
     <string name="vault_rotated_recipient">Klucz odbiorcy zmieniony.</string>
     <string name="vault_recipient_title">Wymienić klucz odbiorcy?</string>
-    <string name="vault_intro">Ta wersja Pact przechowuje zaszyfrowane dane na tym urządzeniu.</string>
+    <string name="vault_intro">Ta wersja Pact przechowuje zaszyfrowane dane na tym urządzeniu. Jeśli usuniesz blokadę ekranu, nawet na krótko, dane sejfu i zapisane kontakty zostaną utracone i nie będzie można ich odzyskać.</string>
     <string name="vault_checking">Sprawdzanie sejfu…</string>
     <string name="vault_retry">Sprawdź ponownie</string>
     <string name="vault_open_security_settings">Otwórz ustawienia zabezpieczeń</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Potwierdź wymianę klucza odbiorcy</string>
     <string name="vault_verify_seed">Sprawdź przechowywanie klucza odbiorcy</string>
     <string name="vault_seed_checked">Zapisany klucz odbiorcy pasuje do tego sejfu.</string>
-    <string name="vault_unsupported">Android nie mógł zapewnić wymaganej ochrony klucza lub uwierzytelniania. Sprawdź poniżej, co obsługuje urządzenie.</string>
+    <string name="vault_unsupported">Android nie mógł zapewnić wymaganej ochrony klucza lub uwierzytelniania. Wybierz poniżej „Pokaż szczegóły urządzenia”.</string>
     <string name="vault_locked">Sejf jest zablokowany. Sprawdź go ponownie, aby go odblokować.</string>
     <string name="vault_cancelled">Sejf jest zablokowany. Możesz spróbować ponownie w dowolnym momencie.</string>
     <string name="vault_invalid">Pact nie może zweryfikować sejfu. Zachowaj dane i sprawdź urządzenie ponownie.</string>
     <string name="vault_stale">Sejf się zmienił. Odblokuj go ponownie.</string>
-    <string name="vault_storage">Pact nie ma dostępu do sejfu. Sprawdź ustawienia urządzenia i spróbuj ponownie.</string>
+    <string name="vault_storage">Pact nie ma dostępu do sejfu. Odblokuj to urządzenie i sprawdź ponownie. Jeśli po utworzeniu sejfu blokada ekranu została przez Ciebie usunięta, nie można odzyskać jego danych. Tylko w takim przypadku, aby zacząć od nowa, wyczyść pamięć aplikacji Pact w ustawieniach Androida. Usunie to wszystkie dane Pact na tym telefonie.</string>
     <string name="vault_malformed">Pact nie może odczytać tego formatu. Sprawdź sejf ponownie.</string>
     <string name="vault_internal">Pact nie mógł wykonać operacji. Spróbuj ponownie.</string>
     <string name="vault_outcome_unknown">Zmiana może być zapisana. Sprawdź sejf i odblokuj go, aby zobaczyć obecny stan. Pact nie powtórzy zmiany.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Dni od terminu do automatycznego czyszczenia: %1$s. Bajty dostępne do wyczyszczenia: %2$s.</string>
     <string name="journal_near_limit">Dziennik jest prawie pełny. Nowa prośba może się nie zmieścić.</string>
     <string name="journal_clean">Przejrzyj czyszczenie</string>
-    <string name="journal_remove_warning">Trwale usunąć dane próśb i odpowiedzi ze wszystkich zamkniętych operacji, także niedawnych? Odpowiedzi nadal dostępne do dostarczenia zostaną. Wpisy i decyzje pozostaną. Czyszczenie nie zwalnia miejsca na nowe wpisy.</string>
+    <string name="journal_remove_warning">Trwale usunąć dane próśb i odpowiedzi ze wszystkich zamkniętych operacji, także niedawnych? Odpowiedzi nadal dostępne do dostarczenia zostaną. Wpisy i decyzje pozostaną. Czyszczenie może zwolnić miejsce w pamięci, ale nie zmniejsza liczby wpisów.</string>
     <string name="journal_cleaned">Czyszczenie zakończone. Sprawdź dostępne miejsce.</string>
     <string name="journal_removed">Dane próśb i odpowiedzi usunięte.</string>
     <string name="journal_remove">Usuń dane zamkniętych wpisów</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Zamknięte przez zmianę zaufania</string>
     <string name="journal_check">Przed decyzją konieczne jest przejrzenie.</string>
     <string name="journal_wait">Poczekaj na odpowiedź.</string>
-    <string name="journal_retry">Istnieje zapisana odpowiedź. Dostarczenie wymaga nowego sprawdzenia.</string>
+    <string name="journal_retry">Odpowiedź jest zapisana. Nie podpisuj ponownie. Nie można jej wysłać z tego ekranu.</string>
     <string name="journal_inspect">Sprawdź zapisany wynik.</string>
     <string name="journal_none">Brak dalszych działań.</string>
     <string name="journal_reopen">Zablokuj sejf i otwórz go ponownie przed kontynuowaniem.</string>

@@ -4,7 +4,7 @@
     <string name="app_name">Pertukaran uji Pact</string>
     <string name="test_scope">Pasangkan perangkat secara tatap muka untuk satu pemeriksaan kontak uji. Sesi ini berakhir saat Anda meninggalkan layar.</string>
     <string name="transfer">Gunakan host USB tepercaya untuk menyalin paket uji. Pact tidak dapat mengonfirmasi pengiriman atau menarik kembali salinan yang diekspor.</string>
-    <string name="requirements">Memulai akan mengganti kunci dan rute uji sebelumnya. Brankas uji memerlukan otorisasi. Persetujuan dan pembaruan kunci memakai kunci perangkat keras yang terpisah. Tiap pasang tanda tangan memerlukan dua otorisasi.</string>
+    <string name="requirements">Memulai akan mengganti kunci dan koneksi uji sebelumnya. Brankas uji memerlukan otorisasi. Persetujuan dan pembaruan kunci memakai kunci perangkat keras yang terpisah. Tiap pasang tanda tangan memerlukan dua otorisasi.</string>
     <string name="no_signing">Perangkat ini tidak dapat memulai uji. ML-DSA-87 perangkat keras memerlukan KeyMint 5 atau yang lebih baru.</string>
     <string name="offer_confirmation">Daftarkan kunci Android Protected Confirmation. Penguji lain akan menerima sertifikat atestasinya.</string>
     <string name="no_confirmation">Android Protected Confirmation tidak tersedia di perangkat ini.</string>
@@ -46,11 +46,11 @@
     <string name="no_input">Paket masuk tidak ada. Salin lewat USB lalu coba lagi.</string>
     <string name="manage_classic">Tandatangani pembaruan kunci uji dengan P-256</string>
     <string name="manage_quantum">Tandatangani pembaruan kunci uji dengan ML-DSA-87</string>
-    <string name="vault_title">Otorisasi brankas Stage B</string>
+    <string name="vault_title">Otorisasi brankas uji</string>
     <string name="vault_subtitle">Buka data uji terlindung di perangkat ini.</string>
     <string name="resend">Ekspor lagi balasan tersimpan</string>
     <string name="rotate_key">Ganti kunci penerima uji saya</string>
-    <string name="rotate_warning">Ini mengganti kunci X-Wing lokal Anda. Kunci sebelumnya hanya dapat menerima hingga 24 jam. Mulai ulang, jam yang tidak pasti, atau penggantian lain mengakhiri periode ini lebih awal.</string>
+    <string name="rotate_warning">Ini mengganti kunci X-Wing lokal Anda. Kunci sebelumnya hanya dapat menerima pesan hingga 24 jam. Mulai ulang, jam yang tidak pasti, atau penggantian lain mengakhiri periode ini lebih awal.</string>
     <string name="rotate_waiting">Untuk menguji balasan tertunda, salin dulu permintaan dan minta rekan mengekspor balasan. Penggantian kunci menghapus permintaan dari folder ekspor.</string>
     <string name="update_saved_reply">Membaca tawaran kunci akan menghapus balasan ini dari folder ekspor. Tawaran kunci yang terverifikasi memblokir ekspor selanjutnya atas balasan ini.</string>
     <string name="update_during_review">Memeriksa tawaran kunci baru akan menutup permintaan ini. Anda tidak akan dapat menjawabnya.</string>
@@ -79,7 +79,7 @@
     <string name="circle_no">Tidak ada lingkaran bersama di Relai</string>
     <string name="quorum_terms">Satu perubahan uji. Pengumpul dan Pemilih adalah perangkat dari identitas uji yang sama. Versi 2 menghapus izin persetujuan uji dari Pemilih, perangkat kedua, dalam cakupan yang dipilih. Tidak ada pembayaran yang diotorisasi.</string>
     <string name="quorum_instructions">Pilih peran berbeda di tiap perangkat. Gunakan pengaturan cakupan dan lingkaran yang sama di keempatnya.</string>
-    <string name="quorum_disclosure">Penerusan memberi tahu Pembaca tentang identitas uji dan perubahan kebijakannya. Memulai akan mengganti kunci dan rute uji sebelumnya. Biarkan layar ini tetap terbuka.</string>
+    <string name="quorum_disclosure">Penerusan memberi tahu Pembaca tentang identitas uji dan perubahan kebijakannya. Memulai akan mengganti kunci dan koneksi uji sebelumnya. Biarkan layar ini tetap terbuka.</string>
     <string name="start_quorum">Mulai uji kuorum</string>
     <string name="quorum_settings">Perangkat ini adalah %1$s\nCakupan — %2$s\n%3$s</string>
     <string name="share_roster">Salin file “out” ke ketiga rekan sebelum melanjutkan. Simpan file rekan satu per satu sebagai file “in” di perangkat ini. Sudah dibaca: %1$s dari 3.</string>

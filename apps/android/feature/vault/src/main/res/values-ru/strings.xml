@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Меняем ключ получателя…</string>
     <string name="vault_rotated_recipient">Ключ получателя изменён.</string>
     <string name="vault_recipient_title">Сменить ключ получателя?</string>
-    <string name="vault_intro">Pact хранит зашифрованные данные на этом устройстве.</string>
+    <string name="vault_intro">Pact хранит зашифрованные данные на этом устройстве. Если отключить блокировку экрана, даже ненадолго, данные хранилища и сохранённые контакты будут потеряны без возможности восстановления.</string>
     <string name="vault_checking">Проверяем хранилище…</string>
     <string name="vault_retry">Проверить снова</string>
     <string name="vault_open_security_settings">Открыть настройки безопасности</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Подтвердить смену ключа получателя</string>
     <string name="vault_verify_seed">Проверить хранение ключа получателя</string>
     <string name="vault_seed_checked">Сохранённый ключ получателя соответствует этому хранилищу.</string>
-    <string name="vault_unsupported">Android не смог обеспечить нужную защиту ключей или подтвердить вход. Проверьте сведения об устройстве ниже.</string>
+    <string name="vault_unsupported">Android не смог обеспечить нужную защиту ключей или подтвердить вход. Нажмите «Показать сведения об устройстве» ниже.</string>
     <string name="vault_locked">Хранилище заблокировано. Повторите проверку, чтобы разблокировать его.</string>
     <string name="vault_cancelled">Хранилище заблокировано. Повторите попытку, когда будете готовы.</string>
     <string name="vault_invalid">Pact не удалось проверить хранилище. Не удаляйте данные и повторите проверку устройства.</string>
     <string name="vault_stale">Хранилище изменилось. Разблокируйте его ещё раз.</string>
-    <string name="vault_storage">Не удалось открыть хранилище. Проверьте настройки устройства и повторите попытку.</string>
+    <string name="vault_storage">Не удалось открыть хранилище. Разблокируйте устройство и повторите проверку. Если после создания хранилища вы отключали блокировку экрана, его данные восстановить нельзя. Только в этом случае, чтобы начать заново, очистите хранилище Pact в настройках Android. Это удалит все данные Pact на этом телефоне.</string>
     <string name="vault_malformed">Pact не может прочитать этот формат. Проверьте хранилище ещё раз.</string>
     <string name="vault_internal">Pact не удалось завершить действие. Попробуйте снова.</string>
     <string name="vault_outcome_unknown">Изменение могло сохраниться. Проверьте и разблокируйте хранилище, чтобы увидеть актуальные данные. Pact не будет повторять изменение.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Автоочистка через %1$s дн. после окончания срока действия. Доступно для очистки байт — %2$s.</string>
     <string name="journal_near_limit">Журнал почти заполнен. Для нового запроса может не хватить места.</string>
     <string name="journal_clean">Проверить перед очисткой</string>
-    <string name="journal_remove_warning">Навсегда удалить данные запросов и ответов всех завершённых операций, включая недавние? Ответы, ещё доступные для отправки, сохранятся. Записи и решения останутся. Очистка не освобождает место для новых записей.</string>
+    <string name="journal_remove_warning">Навсегда удалить данные запросов и ответов всех завершённых операций, включая недавние? Ответы, ещё доступные для отправки, сохранятся. Записи и решения останутся. Очистка может освободить память, но не уменьшает число записей.</string>
     <string name="journal_cleaned">Очистка завершена. Проверьте свободное место.</string>
     <string name="journal_removed">Данные запросов и ответов удалены.</string>
     <string name="journal_remove">Удалить данные завершённых операций</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Закрыто после изменения доверия к контакту</string>
     <string name="journal_check">Перед решением нужна проверка.</string>
     <string name="journal_wait">Дождитесь ответа.</string>
-    <string name="journal_retry">Ответ сохранён. Перед отправкой нужна повторная проверка.</string>
+    <string name="journal_retry">Ответ сохранён. Не подписывайте его повторно. С этого экрана отправить его нельзя.</string>
     <string name="journal_inspect">Проверьте сохранённый результат.</string>
     <string name="journal_none">Дополнительные действия не нужны.</string>
     <string name="journal_reopen">Перед продолжением заблокируйте и снова откройте хранилище.</string>

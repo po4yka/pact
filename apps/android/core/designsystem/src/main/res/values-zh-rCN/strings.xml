@@ -10,5 +10,5 @@
     <string name="trust_state_revoked">已撤销</string>
     <string name="trust_state_recovery_pending">新密钥等待验证</string>
     <string name="scan_progress">已读取码段：%1$s/%2$s</string>
-    <string name="scan_reading">读取代码</string>
+    <string name="scan_reading">正在读取代码</string>
 </resources>

@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">تفويض الوصول إلى الخزنة</string>
-    <string name="vault_prompt_subtitle">يجب استخدام المقاييس الحيوية أو بيانات اعتماد الجهاز لعملية المفتاح هذه.</string>
+    <string name="vault_prompt_subtitle">يجب استخدام المقاييس الحيوية أو قفل الشاشة للمتابعة.</string>
     <string name="tab_vault">الخزنة</string>
     <string name="shortcut_open">فتح Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">قفل الخزنة</string>

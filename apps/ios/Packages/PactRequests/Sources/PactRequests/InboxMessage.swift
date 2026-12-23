@@ -23,9 +23,13 @@ extension InboxMessage {
         switch self {
         case .failed(let failure): failure.journalMessage
         case .expired:
-            requestsText("The request or answer is no longer available.")
+            requestsText(
+                "The request or answer is no longer available. If you still need it, start a new request or ask for one."
+            )
         case .nothingUsable:
-            requestsText("The clipboard has no Pact request or answer.")
+            requestsText(
+                "The clipboard has no Pact request or answer. If it is a revocation code, use the paste button under “Lost device” in Contacts."
+            )
         case .couldNotOpen where selected:
             requestsText(
                 "Pact could not open this message. Check the selected contact and the message."

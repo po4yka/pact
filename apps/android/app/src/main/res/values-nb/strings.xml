@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Autoriser tilgang til hvelvet</string>
-    <string name="vault_prompt_subtitle">Bruk biometri eller skjermlåsen på enheten til denne nøkkeloperasjonen.</string>
+    <string name="vault_prompt_subtitle">Bruk biometri eller skjermlåsen for å fortsette.</string>
     <string name="tab_vault">Hvelv</string>
     <string name="shortcut_open">Åpne Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lås hvelvet</string>

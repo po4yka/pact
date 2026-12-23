@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">החלפת מפתח הנמען…</string>
     <string name="vault_rotated_recipient">מפתח הנמען הוחלף.</string>
     <string name="vault_recipient_title">להחליף את מפתח הנמען?</string>
-    <string name="vault_intro">הגרסה הזו של Pact שומרת נתונים מוצפנים במכשיר הזה.</string>
+    <string name="vault_intro">הגרסה הזו של Pact שומרת נתונים מוצפנים במכשיר הזה. אם תסיר את נעילת המסך, אפילו לזמן קצר, נתוני הכספת ואנשי הקשר השמורים יאבדו ולא יהיה אפשר לשחזר אותם.</string>
     <string name="vault_checking">בדיקת הכספת…</string>
     <string name="vault_retry">בדיקה חוזרת</string>
     <string name="vault_open_security_settings">פתיחת הגדרות האבטחה</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">אישור החלפת מפתח הנמען</string>
     <string name="vault_verify_seed">בדיקת אחסון מפתח הנמען</string>
     <string name="vault_seed_checked">מפתח הנמען השמור תואם לכספת הזו.</string>
-    <string name="vault_unsupported">\u200FAndroid לא הצליח לספק את הגנת המפתחות או את האימות הנדרשים. יש לבדוק להלן את התמיכה של המכשיר.</string>
+    <string name="vault_unsupported">‏Android לא הצליח לספק את הגנת המפתחות או את האימות הנדרשים. יש לבחור להלן ״הצגת פרטי המכשיר״.</string>
     <string name="vault_locked">הכספת נעולה. יש לבדוק אותה שוב כדי לבטל את הנעילה.</string>
     <string name="vault_cancelled">הכספת נעולה. אפשר לנסות שוב בכל עת.</string>
     <string name="vault_invalid">\u200FPact לא יכול לאמת את הכספת. אין למחוק את הנתונים. יש לבדוק את המכשיר שוב.</string>
     <string name="vault_stale">הכספת השתנתה. יש לבטל שוב את הנעילה.</string>
-    <string name="vault_storage">ל-Pact אין גישה לכספת. יש לבדוק את הגדרות המכשיר ולנסות שוב.</string>
+    <string name="vault_storage">ל-Pact אין גישה לכספת. יש לבטל את נעילת המכשיר הזה ולבדוק שוב. אם הסרת את נעילת המסך אחרי שיצרת את הכספת, אי אפשר לשחזר את הנתונים שלה. רק במקרה כזה, כדי להתחיל מחדש, יש לנקות את האחסון של Pact בהגדרות Android. פעולה זו מוחקת את כל הנתונים של Pact בטלפון הזה.</string>
     <string name="vault_malformed">\u200FPact לא יכול לקרוא את המבנה הזה. יש לבדוק את הכספת שוב.</string>
     <string name="vault_internal">\u200FPact לא הצליח להשלים את הפעולה. יש לנסות שוב.</string>
     <string name="vault_outcome_unknown">ייתכן שהשינוי נשמר. יש לבדוק את הכספת ולבטל את הנעילה כדי לראות את המצב הנוכחי. Pact לא יחזור על השינוי.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">ניקוי אוטומטי — \u2068%1$s\u2069 ימים אחרי המועד האחרון. בתים זמינים לניקוי — \u2068%2$s\u2069.</string>
     <string name="journal_near_limit">היומן כמעט מלא. ייתכן שלא יהיה מקום לבקשה חדשה.</string>
     <string name="journal_clean">עיון בניקוי</string>
-    <string name="journal_remove_warning">למחוק לצמיתות את נתוני הבקשות והתשובות של כל הפעולות הסגורות, כולל פעולות מהזמן האחרון? תשובות שעדיין זמינות למסירה נשמרות. הרשומות וההחלטות נשארות. הניקוי לא מפנה מקום לרשומות חדשות.</string>
+    <string name="journal_remove_warning">למחוק לצמיתות את נתוני הבקשות והתשובות של כל הפעולות הסגורות, כולל פעולות מהזמן האחרון? תשובות שעדיין זמינות למסירה נשמרות. הרשומות וההחלטות נשארות. הניקוי יכול לפנות אחסון, אך אינו מקטין את מספר הרשומות.</string>
     <string name="journal_cleaned">הניקוי הושלם. יש לבדוק את הקיבולת הזמינה.</string>
     <string name="journal_removed">נתוני הבקשות והתשובות נמחקו.</string>
     <string name="journal_remove">מחיקת נתוני הרשומות הסגורות</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">נסגר בגלל שינוי באמון</string>
     <string name="journal_check">נדרש עיון לפני החלטה.</string>
     <string name="journal_wait">יש להמתין לתשובה.</string>
-    <string name="journal_retry">קיימת תשובה שמורה. המסירה דורשת בדיקה חדשה.</string>
+    <string name="journal_retry">נשמרה תשובה. אין לחתום שוב. אי אפשר לשלוח אותה מהמסך הזה.</string>
     <string name="journal_inspect">יש לבדוק את התוצאה השמורה.</string>
     <string name="journal_none">אין פעולה נוספת.</string>
     <string name="journal_reopen">יש לנעול את הכספת ולפתוח אותה שוב לפני שממשיכים.</string>

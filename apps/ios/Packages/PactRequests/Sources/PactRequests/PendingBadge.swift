@@ -92,7 +92,7 @@
             } footer: {
                 Text(
                     requestsText(
-                        "The count is visible outside Pact until the journal locks. It includes only requests you need to answer."
+                        "The count is visible outside Pact until Pact locks. It includes only requests you need to answer."
                     )
                 )
             }

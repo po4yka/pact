@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">جارٍ تغيير مفتاح الاستلام…</string>
     <string name="vault_rotated_recipient">تم تغيير مفتاح الاستلام.</string>
     <string name="vault_recipient_title">هل يتم تدوير مفتاح الاستلام؟</string>
-    <string name="vault_intro">يخزّن هذا الإصدار من Pact البيانات المشفّرة على هذا الجهاز.</string>
+    <string name="vault_intro">يخزّن هذا الإصدار من Pact البيانات المشفّرة على هذا الجهاز. إذا أزلت قفل الشاشة، ولو لفترة قصيرة، فستُفقد بيانات الخزنة وجهات الاتصال المحفوظة ولا يمكن استردادها.</string>
     <string name="vault_checking">جارٍ فحص الخزنة…</string>
     <string name="vault_retry">الفحص مرة أخرى</string>
     <string name="vault_open_security_settings">فتح إعدادات الأمان</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">تأكيد تدوير مفتاح الاستلام</string>
     <string name="vault_verify_seed">فحص تخزين مفتاح الاستلام</string>
     <string name="vault_seed_checked">مفتاح الاستلام المخزّن يطابق هذه الخزنة.</string>
-    <string name="vault_unsupported">تعذر على Android توفير حماية المفتاح أو المصادقة المطلوبة. يجب فحص دعم الجهاز أدناه.</string>
+    <string name="vault_unsupported">تعذر على Android توفير حماية المفتاح أو المصادقة المطلوبة. يجب اختيار «إظهار تفاصيل الجهاز» أدناه.</string>
     <string name="vault_locked">الخزنة مقفلة. يجب فحصها مرة أخرى لفتح قفلها.</string>
     <string name="vault_cancelled">الخزنة مقفلة. يمكنك المحاولة مرة أخرى عند الاستعداد.</string>
     <string name="vault_invalid">لا يمكن لـ Pact التحقق من الخزنة. يجب الاحتفاظ بالبيانات وفحص الجهاز مرة أخرى.</string>
     <string name="vault_stale">تغيرت الخزنة. يجب فتح قفلها مرة أخرى.</string>
-    <string name="vault_storage">لا يمكن لـ Pact الوصول إلى الخزنة. يجب فحص إعدادات جهازك والمحاولة مرة أخرى.</string>
+    <string name="vault_storage">لا يمكن لـ Pact الوصول إلى الخزنة. يجب فتح قفل هذا الجهاز والفحص مرة أخرى. إذا أزلت قفل الشاشة بعد إنشاء الخزنة، فلا يمكن استرداد بياناتها. في هذه الحالة فقط، للبدء من جديد، يجب محو مساحة تخزين Pact في إعدادات Android. يؤدي هذا إلى حذف جميع بيانات Pact على هذا الهاتف.</string>
     <string name="vault_malformed">لا يمكن لـ Pact قراءة هذه الصيغة. يجب فحص الخزنة مرة أخرى.</string>
     <string name="vault_internal">تعذر على Pact إكمال العملية. يجب المحاولة مرة أخرى.</string>
     <string name="vault_outcome_unknown">ربما تم حفظ التغيير. يجب فحص الخزنة وفتح قفلها للاطلاع على الحالة الحالية. لن يكرر Pact التغيير.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">التنظيف التلقائي — بعد \u2068%1$s\u2069 من الأيام من الموعد النهائي. البايتات المتاحة للتنظيف — \u2068%2$s\u2069.</string>
     <string name="journal_near_limit">السجل ممتلئ تقريبًا. قد لا يتسع لطلب جديد.</string>
     <string name="journal_clean">مراجعة التنظيف</string>
-    <string name="journal_remove_warning">هل يتم حذف بيانات الطلبات والردود نهائيًا لجميع العمليات المغلقة، بما فيها الحديثة؟ يتم الاحتفاظ بالردود التي لا تزال متاحة للتسليم. تبقى السجلات والقرارات. لا يوفر التنظيف مساحة لسجلات جديدة.</string>
+    <string name="journal_remove_warning">هل يتم حذف بيانات الطلبات والردود نهائيًا لجميع العمليات المغلقة، بما فيها الحديثة؟ يتم الاحتفاظ بالردود التي لا تزال متاحة للتسليم. تبقى السجلات والقرارات. قد يحرر التنظيف مساحة تخزين، لكنه لا يقلل عدد السجلات.</string>
     <string name="journal_cleaned">اكتمل التنظيف. يجب فحص السعة المتاحة.</string>
     <string name="journal_removed">تم حذف بيانات الطلبات والردود.</string>
     <string name="journal_remove">حذف بيانات الإدخالات المغلقة</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">أُغلق بسبب تغيير في الثقة</string>
     <string name="journal_check">المراجعة مطلوبة قبل اتخاذ قرار.</string>
     <string name="journal_wait">يجب انتظار رد.</string>
-    <string name="journal_retry">يوجد رد محفوظ. يتطلب التسليم فحصًا جديدًا.</string>
+    <string name="journal_retry">يوجد رد محفوظ. لا يجوز التوقيع مرة أخرى. لا يمكنك إرساله من هذه الشاشة.</string>
     <string name="journal_inspect">يجب فحص النتيجة المحفوظة.</string>
     <string name="journal_none">لا يلزم أي إجراء آخر.</string>
     <string name="journal_reopen">يجب قفل الخزنة وإعادة فتحها قبل المتابعة.</string>

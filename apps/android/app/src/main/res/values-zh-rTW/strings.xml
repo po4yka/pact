@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">授權存取保險庫</string>
-    <string name="vault_prompt_subtitle">使用生物辨識或螢幕鎖定授權此金鑰作業。</string>
+    <string name="vault_prompt_subtitle">使用生物辨識或螢幕鎖定以繼續。</string>
     <string name="tab_vault">保險庫</string>
     <string name="shortcut_open">開啟 Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">鎖定保險庫</string>

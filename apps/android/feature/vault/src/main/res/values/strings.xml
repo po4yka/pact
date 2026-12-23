@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Changing recipient key…</string>
     <string name="vault_rotated_recipient">Recipient key changed.</string>
     <string name="vault_recipient_title">Rotate recipient key?</string>
-    <string name="vault_intro">This version of Pact stores encrypted data on this device.</string>
+    <string name="vault_intro">This version of Pact stores encrypted data on this device. If you remove the screen lock, even for a short time, the vault data and saved contacts are lost and cannot be recovered.</string>
     <string name="vault_checking">Checking vault…</string>
     <string name="vault_retry">Check again</string>
     <string name="vault_open_security_settings">Open security settings</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Confirm recipient key rotation</string>
     <string name="vault_verify_seed">Check recipient key storage</string>
     <string name="vault_seed_checked">The stored recipient key matches this vault.</string>
-    <string name="vault_unsupported">Android could not provide the required key protection or authentication. Check device support below.</string>
+    <string name="vault_unsupported">Android could not provide the required key protection or authentication. Select “Show device details” below.</string>
     <string name="vault_locked">The vault is locked. Check it again to unlock it.</string>
     <string name="vault_cancelled">The vault is locked. You can try again when you are ready.</string>
     <string name="vault_invalid">Pact cannot verify the vault. Keep the data and check the device again.</string>
     <string name="vault_stale">The vault changed. Unlock it again.</string>
-    <string name="vault_storage">Pact cannot access the vault. Check your device settings and try again.</string>
+    <string name="vault_storage">Pact cannot access the vault. Unlock this device and check again. If you removed the screen lock after you created the vault, its data cannot be recovered. Only in that case, to start again, clear Pact’s storage in Android settings. This deletes all Pact data on this phone.</string>
     <string name="vault_malformed">Pact cannot read this format. Check the vault again.</string>
     <string name="vault_internal">Pact could not complete the operation. Try again.</string>
     <string name="vault_outcome_unknown">The change may be saved. Check the vault and unlock it to see the current state. Pact will not repeat the change.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Automatic cleanup — %1$s days after the deadline. Bytes available for cleanup — %2$s.</string>
     <string name="journal_near_limit">The journal is almost full. A new request may not fit.</string>
     <string name="journal_clean">Review cleanup</string>
-    <string name="journal_remove_warning">Permanently delete request and reply data for all closed operations, including recent ones? Replies still available for delivery are kept. Records and decisions remain. Cleanup does not make room for new records.</string>
+    <string name="journal_remove_warning">Permanently delete request and reply data for all closed operations, including recent ones? Replies still available for delivery are kept. Records and decisions remain. Cleanup can free storage, but it does not reduce the number of records.</string>
     <string name="journal_cleaned">Cleanup complete. Check available capacity.</string>
     <string name="journal_removed">Request and reply data deleted.</string>
     <string name="journal_remove">Delete data of closed entries</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Closed by a trust change</string>
     <string name="journal_check">Review is required before a decision.</string>
     <string name="journal_wait">Wait for an answer.</string>
-    <string name="journal_retry">A saved reply exists. Delivery requires a new check.</string>
+    <string name="journal_retry">An answer is saved. Do not sign again. You cannot send it from this screen.</string>
     <string name="journal_inspect">Check the saved outcome.</string>
     <string name="journal_none">No further action.</string>
     <string name="journal_reopen">Lock and reopen the vault before continuing.</string>

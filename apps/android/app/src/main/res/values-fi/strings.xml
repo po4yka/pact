@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Valtuuta holvin käyttö</string>
-    <string name="vault_prompt_subtitle">Käytä biometriikkaa tai laitteen tunnistetietoa tähän avaintoimintoon.</string>
+    <string name="vault_prompt_subtitle">Jatka biometriikalla tai näytön lukituksella.</string>
     <string name="tab_vault">Holvi</string>
     <string name="shortcut_open">Avaa Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lukitse holvi</string>
