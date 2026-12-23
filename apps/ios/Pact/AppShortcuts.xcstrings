@@ -106,6 +106,12 @@
             "value" : "${applicationName}에서 요청 준비"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sediakan permintaan dalam ${applicationName}"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -271,6 +277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName} 잠금"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci ${applicationName}"
           }
         },
         "nl" : {
@@ -440,6 +452,12 @@
             "value" : "${applicationName}에서 보관함 잠금"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci peti besi dalam ${applicationName}"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -605,6 +623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName} 열기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka ${applicationName}"
           }
         },
         "nl" : {

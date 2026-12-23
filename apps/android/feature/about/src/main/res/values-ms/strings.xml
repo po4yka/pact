@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Perihal Pact</string>
+    <string name="about_core_version_label">Versi teras Rust</string>
+    <string name="about_profiles_title">Profil kriptografi</string>
+    <string name="about_profiles_note">Format profil ini sedang disemak.</string>
+    <string name="about_loading">Memuatkan</string>
+    <string name="about_retry">Cuba lagi</string>
+
+    <string name="about_technical">Butiran teknikal</string>
+    <string name="profile_used">Digunakan dalam versi ini</string>
+    <string name="profile_unused">Tidak digunakan dalam versi ini</string>
+    <string name="profile_select">Pilih profil</string>
+    <string name="profile_back">Kembali ke profil</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">Versi Pact ini tidak mengenali profil ini.</string>
+
+    <string name="profile_purpose_signature">Tandatangan digital</string>
+    <string name="profile_purpose_capsule_encryption">Penyulitan kapsul</string>
+    <string name="profile_purpose_local_storage_encryption">Penyulitan peti besi</string>
+
+    <string name="profile_status_implemented_candidate">Calon yang dilaksanakan</string>
+    <string name="profile_status_implemented_candidate_description">Pact menggunakan calon ini untuk menyulitkan data peti besi setempat. Formatnya sedang disemak.</string>
+    <string name="profile_status_candidate">Calon</string>
+    <string name="profile_status_candidate_description">Profil ini sedang disemak. Versi Pact ini tidak menggunakannya.</string>
+
+    <string name="error_unsupported_capability">Peranti ini atau versi Pact ini tidak mempunyai keupayaan yang diperlukan.</string>
+    <string name="error_locked">Pact dikunci.</string>
+    <string name="error_cancelled">Operasi telah dibatalkan.</string>
+    <string name="error_invalid_evidence">Satu bukti tidak sah. Pact menolak operasi itu.</string>
+    <string name="error_stale_state">Data tidak terkini. Pact menolak operasi itu.</string>
+    <string name="error_storage_failure">Pact tidak dapat membaca atau menulis datanya.</string>
+    <string name="error_malformed_input">Format data tidak betul. Pact menolaknya.</string>
+    <string name="error_internal_failure">Pact mengalami ralat dalaman. Operasi itu tiada hasil.</string>
+    <string name="error_outcome_unknown">Pact tidak dapat mengesahkan hasil. Buka data itu semula untuk melihat keadaan semasa.</string>
+    <string name="about_token_label">Cap Pact terbelah</string>
+    <string name="about_token_open">Pisahkan kedua-dua bahagian</string>
+    <string name="about_token_close">Satukan kedua-dua bahagian</string>
+    <string name="about_token_apart">Terpisah</string>
+    <string name="about_token_aligned">Sejajar</string>
+    <string name="about_token_story">Potongan dan cap itu menunjukkan cara dua bahagian perjanjian bercantum. Dalam Pact, anda dan kenalan anda membandingkan kod.</string>
+    <string name="about_token_hint">Ketik cap atau seretnya ke sisi.</string>
+    <string name="about_token_tap">Ketik cap untuk memisahkan atau menjajarkan kedua-dua bahagian.</string>
+    <string name="diagnostics">Diagnostik</string>
+    <string name="diagnostics_policy">Pertukaran dimatikan dalam versi keluaran. Profil protokol masih memerlukan kelulusan.</string>
+    <string name="diagnostics_format">Buka kunci peti besi dan buka Jurnal setempat untuk melihat format semasa. Naik taraf peti besi yang berformat lama untuk menggunakan jurnal.</string>
+    <string name="diagnostics_report">Laporan binaan</string>
+    <string name="diagnostics_privacy">Hanya laporan ini dikongsi. Semakan peranti kekal pada telefon ini.</string>
+    <string name="diagnostics_share">Kongsi laporan binaan</string>
+    <string name="diagnostics_close">Tutup</string>
+    <string name="diagnostics_unavailable">Pact tidak dapat membaca versi teras.</string>
+    <string name="diagnostics_share_failed">Pact tidak dapat membuka menu perkongsian.</string>
+</resources>

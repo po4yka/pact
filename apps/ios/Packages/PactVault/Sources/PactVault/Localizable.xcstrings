@@ -106,6 +106,12 @@
             "value" : "닫기"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutup"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -271,6 +277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "작업 취소됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tindakan dibatalkan"
           }
         },
         "nl" : {
@@ -440,6 +452,12 @@
             "value" : "Anna와 Boris는 만나서 휴대전화를 페어링했어요. 나눠 가진 약정서의 가장자리가 서로 맞아요. 두 코드는 두 휴대전화에서 모두 일치해야 해요. 한 글자라도 다르면 중단하세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna dan Boris berjumpa untuk menggandingkan telefon mereka. Tepi perjanjian yang terbelah itu bercantum. Kedua-dua kod mesti sepadan pada kedua-dua telefon. Jika satu aksara berbeza, berhenti."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -605,6 +623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna는 전에 Boris의 것으로 페어링한 휴대전화에 암호화된 요청을 보내요. 요청에는 받는 사람, 금액, 응답 기한이 적혀 있어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna menghantar permintaan yang disulitkan kepada telefon yang digandingkannya dengan Boris. Ia menyatakan penerima, jumlah dan tarikh akhir balasan."
           }
         },
         "nl" : {
@@ -774,6 +798,12 @@
             "value" : "마지막 확인 때 Pact는 수신 키 버전 %@도 보관하고 있었어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pada semakan terakhir, Pact mengekalkan versi kunci penerima %@."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -939,6 +969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "뒤로"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kembali"
           }
         },
         "nl" : {
@@ -1108,6 +1144,12 @@
             "value" : "두 휴대전화에 같은 예시 코드가 표시돼요. 2, 4, 7."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kedua-dua telefon menunjukkan kod contoh yang sama. 2, 4, 7."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1273,6 +1315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "열린 요청용으로 보관 중인 바이트"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bait disimpan untuk permintaan terbuka"
           }
         },
         "nl" : {
@@ -1442,6 +1490,12 @@
             "value" : "취소됨"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibatalkan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1607,6 +1661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정리해도 결정 내역은 남고, 새 기록을 위한 공간은 생기지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembersihan mengekalkan sejarah keputusan dan tidak membuka ruang untuk rekod baharu."
           }
         },
         "nl" : {
@@ -1776,6 +1836,12 @@
             "value" : "출시 버전에서는 교환이 꺼져 있어요. 프로토콜 프로필은 아직 승인이 필요해요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pertukaran dimatikan dalam versi keluaran. Profil protokol masih memerlukan kelulusan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1941,6 +2007,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "돈을 보내 달라는 요청은 어떻게 확인할 수 있을까요? 이 예시는 휴대전화를 페어링하거나 요청을 보내지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimanakah anda boleh menyemak permintaan wang? Contoh ini tidak memautkan telefon atau menghantar permintaan."
           }
         },
         "nl" : {
@@ -2110,6 +2182,12 @@
             "value" : "이 테스트 버전에서는 보관함을 설정하고, 연락처와 페어링하고, 요청을 보낼 수 있어요. 연습에는 예시 데이터를 사용해요. 연습에서는 휴대전화를 페어링하거나 요청을 보내지 않아요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam versi ujian ini, anda boleh menyediakan peti besi, bergandingan dengan kenalan dan menghantar permintaan. Latihan menggunakan data contoh. Latihan tidak pernah memautkan telefon atau menghantar permintaan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2275,6 +2353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "키 버전 %@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi kunci %@"
           }
         },
         "nl" : {
@@ -2444,6 +2528,12 @@
             "value" : "Pact가 저장된 데이터를 새 키로 암호화해요. 데이터는 그대로 남아요. 이전 키로 되돌릴 수 없어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyulitkan data yang disimpan dengan kunci baharu. Data anda kekal. Anda tidak boleh kembali ke kunci lama."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2609,6 +2699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rekod"
           }
         },
         "nl" : {
@@ -2778,6 +2874,12 @@
             "value" : "열린 요청용으로 보관 중인 기록"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rekod disimpan untuk permintaan terbuka"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2943,6 +3045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "암호화 키를 교체할까요?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gantikan kunci penyulitan?"
           }
         },
         "nl" : {
@@ -3112,6 +3220,12 @@
             "value" : "저장 공간(바이트)"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storan, bait"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3277,6 +3391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "대답은 ‘아니요’."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jawapannya tidak."
           }
         },
         "nl" : {
@@ -3446,6 +3566,12 @@
             "value" : "취소"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batal"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3611,6 +3737,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "변경 확인 안 됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan belum disahkan"
           }
         },
         "nl" : {
@@ -3780,6 +3912,12 @@
             "value" : "암호화 키 변경 중"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menukar kunci penyulitan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3945,6 +4083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키 변경 중"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menukar kunci penerima"
           }
         },
         "nl" : {
@@ -4114,6 +4258,12 @@
             "value" : "다시 확인"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semak sekali lagi"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4279,6 +4429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키 저장 상태 확인"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa storan kunci penerima"
           }
         },
         "nl" : {
@@ -4448,6 +4604,12 @@
             "value" : "마지막 변경 확인"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa perubahan terakhir"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4613,6 +4775,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "조건과 기한을 확인하세요. 승인은 해당 요청에만 적용돼요. 사기 가능성을 배제하지는 못해요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa terma dan tarikh akhir. Kelulusan hanya terpakai untuk permintaan itu. Ia tidak dapat menolak kemungkinan penipuan."
           }
         },
         "nl" : {
@@ -4782,6 +4950,12 @@
             "value" : "설정에서 암호를 확인하세요. 이 기기의 보관함을 보호하려면 암호가 필요해요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa kod laluan anda dalam Tetapan. Pact memerlukan kod laluan untuk melindungi peti besi pada peranti ini."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4947,6 +5121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키 저장소 확인 중"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyemak storan kunci penerima"
           }
         },
         "nl" : {
@@ -5116,6 +5296,12 @@
             "value" : "보관함 확인 중"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyemak peti besi"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5281,6 +5467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비교."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bandingkan."
           }
         },
         "nl" : {
@@ -5450,6 +5642,12 @@
             "value" : "설정 계속"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teruskan persediaan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5615,6 +5813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기에서 설정을 계속하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teruskan persediaan pada peranti ini."
           }
         },
         "nl" : {
@@ -5784,6 +5988,12 @@
             "value" : "설정 계속하는 중"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meneruskan persediaan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5949,6 +6159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함 만들기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cipta peti besi"
           }
         },
         "nl" : {
@@ -6118,6 +6334,12 @@
             "value" : "보관함 만드는 중"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mencipta peti besi"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6283,6 +6505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "결정."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putuskan."
           }
         },
         "nl" : {
@@ -6452,6 +6680,12 @@
             "value" : "기기 인증을 일시적으로 사용할 수 없어요. 나중에 다시 확인하세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengesahan peranti tidak tersedia buat sementara waktu. Semak semula kemudian."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6617,6 +6851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기기 지원"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sokongan peranti"
           }
         },
         "nl" : {
@@ -6786,6 +7026,12 @@
             "value" : "암호화 키가 변경됐어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penyulitan telah ditukar."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6951,6 +7197,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정확한 조건."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terma tepat."
           }
         },
         "nl" : {
@@ -7120,6 +7372,12 @@
             "value" : "예시 · %lld/%lld"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contoh · %lld daripada %lld"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7285,6 +7543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "익숙한 목소리."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suara yang dikenali."
           }
         },
         "nl" : {
@@ -7454,6 +7718,12 @@
             "value" : "가족"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keluarga"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7619,6 +7889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함으로 이동"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergi ke peti besi"
           }
         },
         "nl" : {
@@ -7788,6 +8064,12 @@
             "value" : "햅틱 피드백"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maklum balas haptik"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7953,6 +8235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 작동 방식"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara Pact berfungsi"
           }
         },
         "nl" : {
@@ -8122,6 +8410,12 @@
             "value" : "설정에서 ‘Face ID 및 암호’를 열고 암호를 켜세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam Tetapan, buka Face ID & Passcode dan hidupkan kod laluan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8287,6 +8581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설정에서 ‘Touch ID 및 암호’를 열고 암호를 켜세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam Tetapan, buka Touch ID & Passcode dan hidupkan kod laluan."
           }
         },
         "nl" : {
@@ -8456,6 +8756,12 @@
             "value" : "설정에서 기기 암호를 켜세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam Tetapan, hidupkan kod laluan peranti."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8621,6 +8927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 버전에서는 휴대전화에 보관함을 설정할 수 있어요. 연습에는 예시 데이터를 사용해요. 휴대전화를 페어링하거나 요청을 보내지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam versi ini, anda boleh menyediakan peti besi pada telefon anda. Latihan menggunakan data contoh. Latihan tidak pernah memautkan telefon atau menghantar permintaan."
           }
         },
         "nl" : {
@@ -8790,6 +9102,12 @@
             "value" : "들어오는 요청용 키"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci untuk permintaan masuk"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8955,6 +9273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시작은"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ia bermula"
           }
         },
         "nl" : {
@@ -9124,6 +9448,12 @@
             "value" : "보관함 잠금"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci peti besi"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9289,6 +9619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함을 잠그면 저장하지 않은 이름이 삭제돼요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengunci peti besi akan membuang nama yang belum disimpan."
           }
         },
         "nl" : {
@@ -9458,6 +9794,12 @@
             "value" : "만남."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jumpa."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9623,6 +9965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "내 보관함"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi saya"
           }
         },
         "nl" : {
@@ -9792,6 +10140,12 @@
             "value" : "다음 장면"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Babak seterusnya"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9957,6 +10311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청 하나."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satu permintaan."
           }
         },
         "nl" : {
@@ -10126,6 +10486,12 @@
             "value" : "이 기기에서 열림"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka pada peranti ini"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10288,6 +10654,12 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "ms" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -10460,6 +10832,12 @@
             "value" : "Pact가 보관함에 접근할 수 없어요. 기기를 잠금 해제하고 다시 확인하세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat mengakses peti besi. Buka kunci peranti anda dan semak sekali lagi."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10625,6 +11003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact가 이 형식을 읽을 수 없어요. 보관함을 다시 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat membaca format ini. Periksa peti besi sekali lagi."
           }
         },
         "nl" : {
@@ -10794,6 +11178,12 @@
             "value" : "Pact가 보관함을 확인할 수 없어요. 데이터를 유지하고 기기를 다시 확인하세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menentusahkan peti besi. Kekalkan data itu dan periksa peranti sekali lagi."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10959,6 +11349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "돌아오면 Pact가 다시 확인해요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyemak sekali lagi apabila anda kembali."
           }
         },
         "nl" : {
@@ -11128,6 +11524,12 @@
             "value" : "Pact가 작업을 완료하지 못했어요. 다시 시도하세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat melengkapkan operasi. Cuba lagi."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11293,6 +11695,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact는 암호화한 데이터를 이 기기에 저장해요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyimpan data anda yang disulitkan pada peranti ini."
           }
         },
         "nl" : {
@@ -11462,6 +11870,12 @@
             "value" : "일시 중지"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeda"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11627,6 +12041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peribadi"
           }
         },
         "nl" : {
@@ -11796,6 +12216,12 @@
             "value" : "재생"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mainkan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11961,6 +12387,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "환경설정"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keutamaan"
           }
         },
         "nl" : {
@@ -12130,6 +12562,12 @@
             "value" : "예시 응답 읽기"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baca balasan contoh"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12295,6 +12733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "진짜 요청일까요?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permintaan sebenar?"
           }
         },
         "nl" : {
@@ -12464,6 +12908,12 @@
             "value" : "수신 키가 변경됐어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penerima telah ditukar."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12629,6 +13079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "암호화 키 교체"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gantikan kunci penyulitan"
           }
         },
         "nl" : {
@@ -12798,6 +13254,12 @@
             "value" : "키 교체"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gantikan kunci"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12963,6 +13425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키 교체"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gantikan kunci penerima"
           }
         },
         "nl" : {
@@ -13132,6 +13600,12 @@
             "value" : "수신 키를 교체할까요?"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gantikan kunci penerima?"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13297,6 +13771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이름 저장"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan nama"
           }
         },
         "nl" : {
@@ -13466,6 +13946,12 @@
             "value" : "저장된 이름"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama yang disimpan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13631,6 +14117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이름 저장 중"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyimpan nama"
           }
         },
         "nl" : {
@@ -13800,6 +14292,12 @@
             "value" : "예시 보기"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat contoh"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13965,6 +14463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기기 암호 설정"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetapkan kod laluan peranti"
           }
         },
         "nl" : {
@@ -14134,6 +14638,12 @@
             "value" : "설정이 완료되지 않음"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persediaan belum lengkap"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14299,6 +14809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "인증 취소됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log masuk dibatalkan"
           }
         },
         "nl" : {
@@ -14468,6 +14984,12 @@
             "value" : "서명된 응답."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balasan bertandatangan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14633,6 +15155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boris와 목소리가 비슷한 사람이 Anna에게 전화해 돈을 보내 달라고 해요. Anna는 전화를 끊어요. 누가 요청했는지 어떻게 확인할 수 있을까요?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seseorang yang suaranya seperti Boris menelefon Anna dan memintanya memindahkan wang. Anna menamatkan panggilan. Bagaimanakah Anna boleh menyemak siapa yang membuat permintaan itu?"
           }
         },
         "nl" : {
@@ -14802,6 +15330,12 @@
             "value" : "저장된 데이터"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data yang disimpan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14967,6 +15501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "변경 사항이 저장됐을 수 있어요. 보관함을 잠금 해제해 확인하세요. Pact는 변경을 반복하지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan mungkin telah disimpan. Buka kunci peti besi untuk menyemaknya. Pact tidak akan mengulangi perubahan."
           }
         },
         "nl" : {
@@ -15136,6 +15676,12 @@
             "value" : "암호화 키는 이 기기의 데이터를 보호해요. 키를 바꿔도 저장한 데이터는 남아요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penyulitan melindungi data pada peranti ini. Menukarnya mengekalkan data yang anda simpan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15301,6 +15847,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "키를 변경하면 숫자가 올라가요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombor itu bertambah apabila anda menukar kunci."
           }
         },
         "nl" : {
@@ -15470,6 +16022,12 @@
             "value" : "이전 키는 최대 24시간 동안 요청을 받는 데만 쓸 수 있어요. 다시 시작하거나, 시계가 불확실하거나, 키를 한 번 더 교체하면 이 기간은 바로 끝나요. 그 뒤에는 Pact가 이전 키로 온 요청을 열 수 없어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci lama hanya boleh menerima permintaan sehingga 24 jam. Mulaan semula, jam yang tidak pasti atau penggantian lain menamatkan tempoh ini serta-merta. Selepas itu, Pact tidak dapat membuka permintaan bagi kunci lama."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15635,6 +16193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키는 받은 요청을 여는 데 써요. 저장된 데이터는 별도의 키가 보호해요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penerima membuka permintaan masuk. Kunci berasingan melindungi data yang disimpan."
           }
         },
         "nl" : {
@@ -15804,6 +16368,12 @@
             "value" : "저장된 이름이 바뀌었어요. 이름을 다시 선택하거나 저장된 이름을 사용하세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama yang disimpan telah berubah. Pilih nama sekali lagi atau gunakan nama yang disimpan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15969,6 +16539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna가 Boris의 것으로 페어링한 휴대전화가 이 요청에 대한 거절에 서명했어요. Anna는 돈을 보내지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon yang digandingkan Anna dengan Boris menandatangani penolakan bagi permintaan ini. Anna tidak menghantar wang."
           }
         },
         "nl" : {
@@ -16138,6 +16714,12 @@
             "value" : "저장된 수신 키가 이 보관함과 일치해요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penerima yang disimpan sepadan dengan peti besi ini."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16303,6 +16885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함이 변경됐어요. 다시 잠금 해제하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi telah berubah. Buka kuncinya semula."
           }
         },
         "nl" : {
@@ -16472,6 +17060,12 @@
             "value" : "보관함이 잠겨 있어요. 잠금 해제하려면 다시 확인하세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi dikunci. Semak sekali lagi untuk membuka kuncinya."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16637,6 +17231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 점검은 보관함 접근을 시험하지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semakan ini tidak menguji akses kepada peti besi."
           }
         },
         "nl" : {
@@ -16806,6 +17406,12 @@
             "value" : "이 기기에는 키를 위한 보호 하드웨어가 없어요. 보관함은 키를 시스템 키체인에 보관해요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peranti ini tiada perkakasan terlindung untuk kunci. Peti besi menyimpan kuncinya dalam rantai kunci sistem."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16971,6 +17577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기에는 키를 위한 보호 하드웨어가 있어요. 서명 키는 별도 확인이 필요해요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peranti ini mempunyai perkakasan terlindung untuk kunci. Kunci tandatangan memerlukan semakan berasingan."
           }
         },
         "nl" : {
@@ -17140,6 +17752,12 @@
             "value" : "이 이름은 이 기기의 보관함을 알아보는 데 써요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama ini membantu anda mengenal pasti peti besi pada peranti ini."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17305,6 +17923,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 설정은 Pact를 다시 시작할 때까지 적용돼요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetapan ini terpakai sehingga anda memulakan semula Pact."
           }
         },
         "nl" : {
@@ -17474,6 +18098,12 @@
             "value" : "이 보관함은 이전 형식을 사용해요. 기록장을 사용하려면 업그레이드하세요. 업그레이드 후에는 이전 버전의 Pact에서 열 수 없어요. 업그레이드는 되돌릴 수 없어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi ini menggunakan format terdahulu. Naik tarafnya untuk menggunakan jurnal. Selepas naik taraf, versi Pact yang lebih lama tidak dapat membukanya. Anda tidak boleh membuat asal naik taraf ini."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17639,6 +18269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 보관함은 현재 형식을 사용해요. 기록장에는 로컬 기록만 표시돼요. 출시 버전에서는 교환이 꺼져 있어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi ini menggunakan format semasa. Jurnal hanya menunjukkan rekod setempat. Pertukaran dimatikan dalam versi keluaran."
           }
         },
         "nl" : {
@@ -17808,6 +18444,12 @@
             "value" : "보관함 형식을 보려면 보관함을 잠금 해제하고 ‘로컬 기록장’을 여세요. 기록장을 준비하면 이전 형식의 보관함이 업그레이드돼요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk melihat format peti besi, buka kunci peti besi dan buka Jurnal setempat. Menyediakan jurnal menaik taraf peti besi berformat terdahulu."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17973,6 +18615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 시도"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuba lagi"
           }
         },
         "nl" : {
@@ -18142,6 +18790,12 @@
             "value" : "직접"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuba"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18307,6 +18961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예시 코드 사용해 보기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuba kod contoh"
           }
         },
         "nl" : {
@@ -18476,6 +19136,12 @@
             "value" : "보관함 잠금 해제"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka kunci peti besi"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18641,6 +19307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함 잠금 해제 중"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuka kunci peti besi"
           }
         },
         "nl" : {
@@ -18810,6 +19482,12 @@
             "value" : "저장 안 된 변경 사항"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan belum disimpan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18975,6 +19653,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "생체 인증이나 기기 암호를 사용하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan pengesahan biometrik atau kod laluan peranti anda."
           }
         },
         "nl" : {
@@ -19144,6 +19828,12 @@
             "value" : "저장된 이름 사용"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan nama yang disimpan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19309,6 +19999,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기기 암호를 사용하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan kod laluan peranti anda."
           }
         },
         "nl" : {
@@ -19478,6 +20174,12 @@
             "value" : "보관함"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19643,6 +20345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함을 확인했어요. 현재 값을 검토하세요. Pact는 변경을 반복하지 않았어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi disemak. Semak nilai semasa. Pact tidak mengulangi perubahan."
           }
         },
         "nl" : {
@@ -19812,6 +20520,12 @@
             "value" : "보관함 잠김"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi dikunci"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19977,6 +20691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함 이름"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama peti besi"
           }
         },
         "nl" : {
@@ -20146,6 +20866,12 @@
             "value" : "보관함 이름을 저장했어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama peti besi disimpan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20311,6 +21037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함을 사용할 수 없음"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi tidak tersedia"
           }
         },
         "nl" : {
@@ -20480,6 +21212,12 @@
             "value" : "응답이"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimana jika balasan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20645,6 +21383,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "업무"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kerja"
           }
         },
         "nl" : {
@@ -20814,6 +21558,12 @@
             "value" : "로컬 보관함"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi setempat anda"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20979,6 +21729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함이 잠겨 있어요. 준비되면 다시 시도할 수 있어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peti besi anda dikunci. Anda boleh cuba lagi apabila anda sedia."
           }
         },
         "nl" : {
@@ -21148,6 +21904,12 @@
             "value" : "직접 만나서."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "secara bersemuka."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21313,6 +22075,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "‘예’라면?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ialah ya?"
           }
         },
         "nl" : {
@@ -21482,6 +22250,12 @@
             "value" : "해 보세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sendiri."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21647,6 +22421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "로컬 기록장"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal setempat"
           }
         },
         "nl" : {
@@ -21816,6 +22596,12 @@
             "value" : "준비 안 됨"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum disediakan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21981,6 +22767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "준비됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah disediakan"
           }
         },
         "nl" : {
@@ -22150,6 +22942,12 @@
             "value" : "로컬 기록장을 준비했어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal setempat telah disediakan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22315,6 +23113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "로컬 연락처가 없어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiada kenalan setempat."
           }
         },
         "nl" : {
@@ -22484,6 +23288,12 @@
             "value" : "연락처 제한과 요청 기록을 위한 비공개 기록장을 이 기기에 준비하세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sediakan jurnal peribadi untuk sekatan kenalan dan sejarah permintaan pada peranti ini."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22649,6 +23459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록장 준비 중"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyediakan jurnal"
           }
         },
         "nl" : {
@@ -22818,6 +23634,12 @@
             "value" : "기록장 준비"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sediakan jurnal"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22983,6 +23805,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "업그레이드해도 시험 데이터를 가져오거나 공개 교환을 켜지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naik taraf tidak mengimport data percubaan atau mendayakan pertukaran awam."
           }
         },
         "nl" : {
@@ -23152,6 +23980,12 @@
             "value" : "이 보관함을 업그레이드할까요?"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naik taraf peti besi ini?"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23317,6 +24151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함 업그레이드"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naik taraf peti besi"
           }
         },
         "nl" : {
@@ -23486,6 +24326,12 @@
             "value" : "이전 버전의 Pact에서는 이 보관함을 더 이상 열 수 없어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi Pact yang lebih lama tidak akan dapat membuka peti besi ini lagi."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23651,6 +24497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "받은 요청"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permintaan diterima"
           }
         },
         "nl" : {
@@ -23820,6 +24672,12 @@
             "value" : "보낸 요청"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permintaan dihantar"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23985,6 +24843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기한"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarikh akhir"
           }
         },
         "nl" : {
@@ -24154,6 +25018,12 @@
             "value" : "활성"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktif"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24319,6 +25189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일시 중지됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digantung"
           }
         },
         "nl" : {
@@ -24488,6 +25364,12 @@
             "value" : "철회됨"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kepercayaan ditarik balik"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24653,6 +25535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "검토 대기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menunggu semakan"
           }
         },
         "nl" : {
@@ -24822,6 +25710,12 @@
             "value" : "응답 대기"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menunggu balasan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24987,6 +25881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "승인됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diluluskan"
           }
         },
         "nl" : {
@@ -25156,6 +26056,12 @@
             "value" : "거절됨"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditolak"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25321,6 +26227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기한 만료"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamat tempoh"
           }
         },
         "nl" : {
@@ -25490,6 +26402,12 @@
             "value" : "신뢰 변경으로 무효화됨"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak sah lagi akibat perubahan kepercayaan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25655,6 +26573,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "접근 내역"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejarah akses"
           }
         },
         "nl" : {
@@ -25824,6 +26748,12 @@
             "value" : "새로 검토해야 해요. 저장된 응답은 없어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semakan baharu diperlukan. Tiada jawapan disimpan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25989,6 +26919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "응답을 기다리세요. 요청을 반복하지 마세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunggu jawapan. Jangan ulangi permintaan."
           }
         },
         "nl" : {
@@ -26158,6 +27094,12 @@
             "value" : "응답이 저장됐어요. 다시 서명하지 마세요. 여기서는 전달할 수 없어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jawapan telah disimpan. Jangan tandatangani semula. Penghantaran tidak tersedia di sini."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26323,6 +27265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장된 결과를 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa hasil yang disimpan."
           }
         },
         "nl" : {
@@ -26492,6 +27440,12 @@
             "value" : "보관함을 잠갔다가 다시 열어 저장된 상태를 확인하세요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci dan buka semula peti besi untuk memeriksa keadaan yang disimpan."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26657,6 +27611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새 요청 전에 접근 제한을 해결하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selesaikan sekatan akses sebelum permintaan baharu."
           }
         },
         "nl" : {
@@ -26826,6 +27786,12 @@
             "value" : "기록장이 거의 가득 찼어요. 새 항목이 들어가지 않을 수 있어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal hampir penuh. Entri baharu mungkin tidak muat."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26991,6 +27957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "삭제할 수 있는 바이트"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bait yang layak dibuang"
           }
         },
         "nl" : {
@@ -27160,6 +28132,12 @@
             "value" : "기록장 용량"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapasiti jurnal"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27325,6 +28303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "진단"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostik"
           }
         },
         "nl" : {
@@ -27494,6 +28478,12 @@
             "value" : "기기 점검"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semakan peranti"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27659,6 +28649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "빌드 보고서 공유"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kongsi laporan binaan"
           }
         },
         "nl" : {
@@ -27828,6 +28824,12 @@
             "value" : "Pact가 코어 버전을 읽을 수 없었어요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat membaca versi teras."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27993,6 +28995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "빌드 보고서"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laporan binaan"
           }
         },
         "nl" : {
@@ -28162,6 +29170,12 @@
             "value" : "이 섹션의 텍스트만 공유돼요. 기기 점검 결과는 이 휴대전화에 남아요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya teks dalam bahagian ini dikongsi. Semakan peranti kekal pada telefon ini."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28327,6 +29341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청 및 응답 데이터를 삭제할까요?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Padam data permintaan dan balasan?"
           }
         },
         "nl" : {
@@ -28496,6 +29516,12 @@
             "value" : "종료된 항목의 데이터 삭제"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Padam data entri yang ditutup"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28661,6 +29687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청 및 응답 데이터를 삭제했어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data permintaan dan balasan telah dipadamkan."
           }
         },
         "nl" : {
@@ -28830,6 +29862,12 @@
             "value" : "자동 정리까지 기한 후 일수"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hari selepas tarikh akhir sebelum pembersihan automatik"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28995,6 +30033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 항목을 포함해 종료된 항목의 요청 및 응답 데이터가 영구 삭제돼요. 대기 중인 작업과 아직 전달할 수 있는 응답은 보관돼요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ini memadamkan secara kekal data permintaan dan balasan bagi entri yang ditutup, termasuk yang terkini. Operasi belum selesai dan balasan yang masih tersedia untuk dihantar akan disimpan."
           }
         },
         "nl" : {
@@ -29164,6 +30208,12 @@
             "value" : "로컬 이름은 이 연락처를 확인해 주지 않아요."
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama setempat tidak menentusahkan kenalan ini."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29329,6 +30379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 시작하거나 시계를 바꾸면 허용 시간이 일찍 끝날 수 있어요. 보관함을 다시 열어 현재 상태를 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulaan semula atau perubahan jam boleh menutup tetingkap masa lebih awal. Buka semula peti besi untuk memeriksa keadaan semasa."
           }
         },
         "nl" : {

@@ -105,6 +105,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -271,6 +277,12 @@
             "value": "%1$@. D2 키 묶음 %2$@"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Berkas D2 %2$@"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -429,6 +441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "공통 서클은 중계자가 테스트 신원과 열람자를 같은 서클에 둔 상태를 뜻해요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lingkaran bersama bermaksud Geganti mempunyai identiti ujian dan Pembaca dalam lingkaran yang sama."
           }
         },
         "nl": {
@@ -591,6 +609,12 @@
             "value": "확인된 키 제안이 있으면 이 응답을 더 이상 내보낼 수 없어요. Pact는 이전 사본을 회수할 수 없어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cadangan kunci yang ditentusahkan menyekat eksport seterusnya bagi balasan ini. Pact tidak dapat menarik balik salinan terdahulu."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -749,6 +773,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인된 키 제안이 있으면 이 요청이 종료돼요. 그 뒤에는 응답에 서명할 수 없어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cadangan kunci yang ditentusahkan menutup permintaan ini. Anda tidak boleh menandatangani jawapan selepas itu."
           }
         },
         "nl": {
@@ -911,6 +941,12 @@
             "value": "테스트 연락 확인용으로 D2 추가"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima D2 untuk semakan kenalan ujian"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -1069,6 +1105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락 확인 전용으로 이 기기 추가"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima peranti ini untuk semakan kenalan sahaja"
           }
         },
         "nl": {
@@ -1231,6 +1273,12 @@
             "value": "재개한 후 저장된 패킷을 내보내세요. out을 해당 상대 기기의 in에 복사하세요. 로컬 내보내기는 수신 확인을 주지 않아요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selepas menyambung semula, eksport paket yang disimpan. Salin out kepada in pihak lain yang dimaksudkan. Eksport setempat tidak memberikan resit."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -1389,6 +1437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "네 기기의 코드와 설정이 모두 일치함"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keempat-empat kod dan tetapan sepadan"
           }
         },
         "nl": {
@@ -1551,6 +1605,12 @@
             "value": "D1이 내 연락처 정보를 D2와 공유하도록 허용"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benarkan D1 berkongsi butiran kenalan saya dengan D2"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -1709,6 +1769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중개자가 이 연락처를 추가된 기기와 공유하도록 허용"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benarkan perantara berkongsi kenalan ini dengan peranti yang diterima masuk"
           }
         },
         "nl": {
@@ -1871,6 +1937,12 @@
             "value": "Android 신뢰 화면 증명을 확인했어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bukti paparan dipercayai Android telah ditentusahkan."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -2029,6 +2101,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락 확인 요청"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minta semakan kenalan"
           }
         },
         "nl": {
@@ -2191,6 +2269,12 @@
             "value": "인증 %lld/%lld · %@"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kebenaran %lld daripada %lld · %@"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -2349,6 +2433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "인증이 중단됐어요. 저장된 기기 추가를 재개하려면 보관함을 잠금 해제하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kebenaran dihentikan. Buka kunci peti besi untuk menyambung semula kemasukan yang disimpan."
           }
         },
         "nl": {
@@ -2511,6 +2601,12 @@
             "value": "인증 시간이 초과됐어요. 다시 시도하기 전에 저장된 상태를 확인하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa kebenaran telah tamat. Periksa keadaan yang disimpan sebelum anda mencuba lagi."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -2669,6 +2765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "인증이 취소되어 테스트가 종료됐어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kebenaran dibatalkan. Ujian telah tamat."
           }
         },
         "nl": {
@@ -2831,6 +2933,12 @@
             "value": "Pact 테스트 키 작업을 인증하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benarkan operasi kunci ujian Pact."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -2989,6 +3097,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stage B 보관함 작업을 인증하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benarkan operasi peti besi Stage B."
           }
         },
         "nl": {
@@ -3151,6 +3265,12 @@
             "value": "두 서명 모두 이 세션의 키와 일치했어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kedua-dua tandatangan sepadan dengan kunci daripada sesi ini."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -3309,6 +3429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batal"
           }
         },
         "nl": {
@@ -3471,6 +3597,12 @@
             "value": "이 기기에서 기기 추가 취소"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batalkan kemasukan pada peranti ini"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -3629,6 +3761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol의 기기가 테스트 연락 확인을 승인했어요. 두 서명 모두 확인됐어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol mengesahkan semakan kenalan ujian. Kedua-dua tandatangan ditentusahkan."
           }
         },
         "nl": {
@@ -3791,6 +3929,12 @@
             "value": "Carol의 기기가 테스트 연락 확인을 거절했어요. 두 서명 모두 확인됐어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol menolak semakan kenalan ujian. Kedua-dua tandatangan ditentusahkan."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -3949,6 +4093,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · 연락처"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Kenalan"
           }
         },
         "nl": {
@@ -4111,6 +4261,12 @@
             "value": "챌린지 확인 후 증명에 서명"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semak cabaran dan tandatangani bukti"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -4269,6 +4425,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "제안 확인 후 챌린지에 서명"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semak cadangan dan tandatangani cabaran"
           }
         },
         "nl": {
@@ -4431,6 +4593,12 @@
             "value": "기기와 범위를 확인하세요. 두 표가 모두 필요해요. 동의하지 않으면 테스트를 종료하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semak peranti dan skop. Kedua-dua undi diperlukan. Tamatkan ujian jika anda tidak bersetuju."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -4589,6 +4757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 암호와 Secure Enclave의 P-256, ML-DSA-87 지원을 확인하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa kod laluan peranti dan sokongan Secure Enclave untuk P-256 dan ML-DSA-87."
           }
         },
         "nl": {
@@ -4751,6 +4925,12 @@
             "value": "기기 암호와 Secure Enclave의 P-256, ML-DSA-87 지원을 확인하세요. 테스트가 종료됐어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa kod laluan peranti dan sokongan Secure Enclave untuk P-256 dan ML-DSA-87. Ujian telah tamat."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -4909,6 +5089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "보관함에서 명령 확인 중…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyemak arahan dalam peti besi…"
           }
         },
         "nl": {
@@ -5071,6 +5257,12 @@
             "value": "로컬 전달 전에 내보내기 확인 중…"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyemak eksport sebelum penyerahan setempat…"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -5229,6 +5421,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "읽은 코드 조각: %2$lld개 중 %1$lld개"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bahagian kod dibaca: %lld daripada %lld"
           }
         },
         "nl": {
@@ -5391,6 +5589,12 @@
             "value": "코드가 다름. 테스트 종료"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod berbeza. Tamatkan ujian"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -5549,6 +5753,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수집자"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengumpul"
           }
         },
         "nl": {
@@ -5711,6 +5921,12 @@
             "value": "중계자에 공통 서클 있음"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lingkaran bersama di Geganti"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -5869,6 +6085,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 만나 두 화면의 모든 글자를 비교하세요. 하나라도 다르면 기기 추가를 취소하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan setiap aksara pada kedua-dua skrin secara bersemuka. Batalkan kemasukan jika ada yang berbeza."
           }
         },
         "nl": {
@@ -6031,6 +6253,12 @@
             "value": "직접 만나 두 화면의 모든 글자를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan setiap aksara pada kedua-dua skrin secara bersemuka. Tamatkan ujian jika ada yang berbeza."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -6189,6 +6417,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비공개 연결의 전체 지문 비교"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan cap jari pautan peribadi penuh"
           }
         },
         "nl": {
@@ -6351,6 +6585,12 @@
             "value": "공개 카드의 전체 지문 비교"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan cap jari kad awam penuh"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -6509,6 +6749,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 만나 코드를 두 번 비교하세요. 먼저 제안, 그다음 소개의 코드예요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan dua kod secara bersemuka, mula-mula untuk tawaran dan kemudian untuk perkenalan."
           }
         },
         "nl": {
@@ -6671,6 +6917,12 @@
             "value": "첫 번째 비교(총 2개) · 공개 데이터"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perbandingan 1 daripada 2 · Data awam"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -6829,6 +7081,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 번째 비교(총 2개) · 암호화된 데이터"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perbandingan 2 daripada 2 · Data yang disulitkan"
           }
         },
         "nl": {
@@ -6991,6 +7249,12 @@
             "value": "테스트 연락 확인 승인"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sahkan semakan kenalan ujian"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -7149,6 +7413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "충돌하는 이벤트가 있어요. 이후 작업이 차단돼요. 모든 기기에서 테스트를 종료하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peristiwa bercanggah. Operasi seterusnya disekat. Tamatkan ujian pada semua peranti."
           }
         },
         "nl": {
@@ -7311,6 +7581,12 @@
             "value": "연락 확인"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semakan kenalan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -7469,6 +7745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처 키 업데이트"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kemas kini kunci kenalan"
           }
         },
         "nl": {
@@ -7631,6 +7913,12 @@
             "value": "테스트 계속"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teruskan ujian"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -7789,6 +8077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 작업 전에 out을 수집자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin out kepada Pengumpul sebelum operasi seterusnya. Pact tidak dapat mengesahkan penghantaran atau menarik balik salinan."
           }
         },
         "nl": {
@@ -7951,6 +8245,12 @@
             "value": "out을 수집자에게 복사하세요. 완성된 이벤트를 기다리세요. 받은 이벤트를 이 기기의 in에 넣으세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin out kepada Pengumpul. Tunggu peristiwa lengkap. Letakkannya dalam in peranti ini."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -8109,6 +8409,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 작업 전에 out을 열람자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin out kepada Pembaca sebelum operasi seterusnya. Pact tidak dapat mengesahkan penghantaran atau menarik balik salinan."
           }
         },
         "nl": {
@@ -8271,6 +8577,12 @@
             "value": "다음 작업 전에 out을 중계자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin out kepada Geganti sebelum operasi seterusnya. Pact tidak dapat mengesahkan penghantaran atau menarik balik salinan."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -8429,6 +8741,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 작업 전에 out을 투표자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin out kepada Pengundi sebelum operasi seterusnya. Pact tidak dapat mengesahkan penghantaran atau menarik balik salinan."
           }
         },
         "nl": {
@@ -8591,6 +8909,12 @@
             "value": "out을 상대 기기의 in에 복사하세요. 상대의 응답은 이 기기의 in에 넣으세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin out kepada in peranti yang satu lagi. Letakkan balasannya dalam in peranti ini."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -8749,6 +9073,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out을 상대 기기의 in에 복사하세요. 이 기기는 도착 여부를 알 수 없어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin out kepada in peranti yang satu lagi. Peranti ini tidak dapat memastikan sama ada ia tiba."
           }
         },
         "nl": {
@@ -8911,6 +9241,12 @@
             "value": "out의 챌린지를 상대의 in에 복사하세요. 상대의 증명은 이 기기의 in에 넣으세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin cabaran daripada out kepada in mereka. Letakkan bukti mereka dalam in peranti ini."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -9069,6 +9405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out의 키 제안을 상대의 in에 복사하세요. 상대의 챌린지는 이 기기의 in에 넣으세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin cadangan kunci daripada out kepada in mereka. Letakkan cabaran mereka dalam in peranti ini."
           }
         },
         "nl": {
@@ -9231,6 +9573,12 @@
             "value": "out의 증명을 상대의 in에 복사하세요. 상대에게 확인을 요청하세요. Pact는 전달을 확인할 수 없어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin bukti daripada out kepada in mereka. Minta mereka menentusahkannya. Pact tidak dapat mengesahkan penghantaran."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -9389,6 +9737,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "필요한 파일을 USB로 이 기기에 복사한 후 다시 시도하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin fail yang diperlukan ke peranti ini melalui USB, kemudian cuba lagi."
           }
         },
         "nl": {
@@ -9551,6 +9905,12 @@
             "value": "out에서 내 카드 파일을 상대 기기 세 대 모두에 복사하세요. 상대 파일을 한 번에 하나씩 이 기기의 in에 넣으세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin kad anda daripada out kepada ketiga-tiga pihak lain. Letakkan fail satu pihak lain pada satu masa dalam in peranti ini."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -9709,6 +10069,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out에서 내 소개 파일을 상대 기기 세 대 모두에 복사하세요. 상대 파일을 한 번에 하나씩 이 기기의 in에 넣으세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin perkenalan anda daripada out kepada ketiga-tiga pihak lain. Letakkan fail satu pihak lain pada satu masa dalam in peranti ini."
           }
         },
         "nl": {
@@ -9871,6 +10237,12 @@
             "value": "D1은 Carol, D2와 각각 별도의 연결을 설정해요. D2는 추가된 연결로 테스트 연락 확인을 할 수 있어요. 관리 권한은 받지 않아요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 menyediakan pautan berasingan dengan Carol dan D2. D2 boleh menggunakan pautan yang diterima untuk semakan kenalan ujian. Ia tidak mendapat kebenaran pengurusan."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -10029,6 +10401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1이 내 기기와 확인된 키를 D2에 소개해요. 그런 다음 D2와 이 기기가 각자의 키를 직접 확인해야 해요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 akan memperkenalkan peranti anda dan kuncinya yang ditentusahkan kepada D2. D2 dan peranti ini kemudiannya mesti mengesahkan kunci masing-masing secara terus."
           }
         },
         "nl": {
@@ -10191,6 +10569,12 @@
             "value": "D1 · 기존 기기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Peranti sedia ada"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -10349,6 +10733,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2가 보낸 요청이에요. 이 테스트 연락 확인을 받았음을 확인해 달라고 해요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 meminta anda mengesahkan penerimaan semakan kenalan ujian ini. Ini tidak memberikan kebenaran untuk sebarang bayaran."
           }
         },
         "nl": {
@@ -10511,6 +10901,12 @@
             "value": "D2는 직접 키를 확인한 후 선택한 연락처와 테스트 연락 확인을 주고받을 수 있어요. D2는 관리 권한을 받지 않아요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 boleh bertukar semakan kenalan ujian dengan kenalan yang dipilih selepas pengesahan kunci terus. D2 tidak mendapat kuasa pengurusan."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -10669,6 +11065,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · 새 기기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Peranti baharu"
           }
         },
         "nl": {
@@ -10831,6 +11233,12 @@
             "value": "기한: %@"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarikh akhir %@"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -10989,6 +11397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 연락 확인 거절"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolak semakan kenalan ujian"
           }
         },
         "nl": {
@@ -11151,6 +11565,12 @@
             "value": "개발용 테스트예요. 직접 만나 기기를 비교하세요. 이 테스트로는 송금을 승인할 수 없어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ujian pembangunan. Bandingkan peranti secara bersemuka. Ujian ini tidak dapat meluluskan bayaran."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -11309,6 +11729,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 연락 확인용 직접 경로 확인됨"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laluan terus disahkan untuk semakan kenalan ujian"
           }
         },
         "nl": {
@@ -11471,6 +11897,12 @@
             "value": "기기 추가 작업 버리기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buang kemasukan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -11629,6 +12061,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 기기에 저장된 기기 추가 작업을 버릴까요?"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buang kemasukan yang disimpan pada peranti ini?"
           }
         },
         "nl": {
@@ -11791,6 +12229,12 @@
             "value": "중복 이벤트예요. 로컬 정책은 다시 바뀌지 않았어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peristiwa pendua. Dasar setempat tidak berubah sekali lagi."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -11949,6 +12393,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 종료"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamatkan ujian"
           }
         },
         "nl": {
@@ -12111,6 +12561,12 @@
             "value": "테스트를 종료할까요?"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamatkan ujian?"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -12269,6 +12725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 간 X-Wing 챌린지와 수신 확인 직접 교환"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukar cabaran dan akuan X-Wing terus"
           }
         },
         "nl": {
@@ -12431,6 +12893,12 @@
             "value": "USB로 파일 교환"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukar fail melalui USB"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -12589,6 +13057,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비공개 연결 설정 패킷 교환"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukar paket persediaan pautan peribadi"
           }
         },
         "nl": {
@@ -12751,6 +13225,12 @@
             "value": "표시된 상대 기기와 공개 카드 교환"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukar kad awam dengan pihak lain yang ditunjukkan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -12909,6 +13389,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "USB로 소개 파일을 교환하세요. 각 기기에서 out을 상대 기기의 in에 복사하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukar perkenalan melalui USB. Pada setiap peranti, salin out kepada in peranti yang satu lagi."
           }
         },
         "nl": {
@@ -13071,6 +13557,12 @@
             "value": "USB로 페어링 제안 파일을 교환하세요. 각 기기에서 out을 상대 기기의 in에 복사하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukar tawaran gandingan melalui USB. Pada setiap peranti, salin out kepada in peranti yang satu lagi."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -13229,6 +13721,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중계자용 내보내기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport untuk Geganti"
           }
         },
         "nl": {
@@ -13391,6 +13889,12 @@
             "value": "투표자용 내보내기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport untuk Pengundi"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -13549,6 +14053,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장된 패킷 다시 내보내기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport semula paket yang disimpan"
           }
         },
         "nl": {
@@ -13711,6 +14221,12 @@
             "value": "저장된 응답 다시 내보내기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport semula balasan yang disimpan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -13869,6 +14385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "받는 쪽마다 따로 내보내세요. 다음 내보내기는 out을 덮어써요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport secara berasingan bagi setiap penerima. Eksport seterusnya menggantikan out."
           }
         },
         "nl": {
@@ -14031,6 +14553,12 @@
             "value": "Google 목록 가져와 Android 키 확인"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dapatkan senarai Google dan periksa kunci Android"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -14189,6 +14717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "열람자에게 전달"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Majukan kepada Pembaca"
           }
         },
         "nl": {
@@ -14351,6 +14885,12 @@
             "value": "열람자에게 전달할 수 없어요. 신원 범위와 중계자의 공통 서클이 필요해요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tindakan memajukan kepada Pembaca disekat. Ia memerlukan skop identiti dan lingkaran bersama di Geganti."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -14509,6 +15049,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "그룹 %lld/%lld, %@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kumpulan %lld daripada %lld, %@"
           }
         },
         "nl": {
@@ -14671,6 +15217,12 @@
             "value": "카드 코드 전체를 상대와 비교함"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya telah membandingkan kod kad penuh dengan pihak lain"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -14829,6 +15381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정 코드 전체를 상대와 비교함"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya telah membandingkan kod persediaan penuh dengan pihak lain"
           }
         },
         "nl": {
@@ -14991,6 +15549,12 @@
             "value": "증명 복사 완료"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya telah menyalin bukti"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -15149,6 +15713,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "전달된 이벤트가 도착하면 이 기기의 in에 넣으세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika peristiwa yang dimajukan tiba, letakkannya dalam in peranti ini."
           }
         },
         "nl": {
@@ -15311,6 +15881,12 @@
             "value": "상대 테스터가 Android 확인 키를 등록했다면, 직접 관리하는 신뢰할 수 있는 호스트에서 APK 서명자를 제공하세요. 해지 목록을 가져오면 이 기기의 네트워크 주소가 Google에 전달돼요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika penguji yang lain mendaftarkan kunci pengesahan Android, berikan penandatangan APK daripada hos dipercayai anda sendiri. Mendapatkan senarai penarikan balik berkongsi alamat rangkaian peranti ini dengan Google."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -15469,6 +16045,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 만나 네 기기의 역할, 범위, 서클을 모두 확인하세요. 네 화면의 카드 코드 전체를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secara bersemuka, semak keempat-empat peranan, skop dan lingkaran. Bandingkan keseluruhan kod kad pada keempat-empat skrin. Tamatkan ujian jika ada yang berbeza."
           }
         },
         "nl": {
@@ -15631,6 +16213,12 @@
             "value": "직접 만나 네 기기의 역할, 범위, 서클을 모두 확인하세요. 네 화면의 소개 코드 전체를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secara bersemuka, semak keempat-empat peranan, skop dan lingkaran. Bandingkan keseluruhan kod perkenalan pada keempat-empat skrin. Tamatkan ujian jika ada yang berbeza."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -15789,6 +16377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 추가 작업 유지"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kekalkan kemasukan"
           }
         },
         "nl": {
@@ -15951,6 +16545,12 @@
             "value": "테스트 앱을 열어 두세요. 시작하면 이전 테스트 키와 경로가 교체돼요. 서명에는 인증이 두 번 필요할 수 있어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biarkan aplikasi ujian terbuka. Memulakan ujian akan menggantikan kunci dan laluan ujian yang lama. Proses menandatangani mungkin memerlukan dua kebenaran."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -16109,6 +16709,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 기기에서 기기 추가 잠금"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci kemasukan pada peranti ini"
           }
         },
         "nl": {
@@ -16271,6 +16877,12 @@
             "value": "아니요"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -16429,6 +17041,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "신뢰 화면 증명이 없어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada bukti paparan dipercayai."
           }
         },
         "nl": {
@@ -16591,6 +17209,12 @@
             "value": "한 기기가 테스트 연락 확인을 요청해요. 다른 기기가 암호화된 요청을 읽어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu peranti meminta semakan kenalan ujian. Peranti yang satu lagi membaca permintaan yang disulitkan."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -16749,6 +17373,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 정책 변경 1건이에요. 수집자와 투표자는 같은 테스트 신원에 속해요. 버전 2는 전체 신원에서 투표자의 테스트 승인 권한을 제거해요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu perubahan dasar ujian. Pengumpul dan Pengundi tergolong dalam identiti ujian yang sama. Versi 2 mengalih keluar kebenaran kelulusan ujian daripada Pengundi untuk seluruh identiti."
           }
         },
         "nl": {
@@ -16911,6 +17541,12 @@
             "value": "테스트 정책 변경 1건이에요. 수집자와 투표자는 같은 테스트 신원에 속해요. 버전 2는 중계자와의 관계에서만 투표자의 테스트 승인 권한을 제거해요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu perubahan dasar ujian. Pengumpul dan Pengundi tergolong dalam identiti ujian yang sama. Versi 2 mengalih keluar kebenaran kelulusan ujian daripada Pengundi hanya untuk hubungan dengan Geganti."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -17071,6 +17707,12 @@
             "value": "한 표로는 정책을 바꿀 수 없어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu undi tidak dapat mengubah dasar."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -17226,6 +17868,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "ms": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -17391,6 +18039,12 @@
             "value": "Pact Test"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -17549,6 +18203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "화면을 녹화, 미러링 또는 공유하는 동안 Pact는 내용을 숨겨요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact menyembunyikan kandungannya semasa skrin dirakam, dicerminkan atau dikongsi."
           }
         },
         "nl": {
@@ -17711,6 +18371,12 @@
             "value": "Pact가 교환을 거부했어요. 모든 참여자와 새 테스트를 시작하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact menolak pertukaran ini. Mulakan ujian baharu dengan semua peserta."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -17869,6 +18535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact가 이 작업을 거부했어요. 재개하기 전에 기기, 역할, 입력 파일을 확인하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact menolak operasi ini. Semak peranti, peranan dan fail input sebelum anda menyambung semula."
           }
         },
         "nl": {
@@ -18031,6 +18703,12 @@
             "value": "페어링한 기기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peranti yang digandingkan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -18189,6 +18867,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장할 패킷 준비 중…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyediakan paket yang disimpan…"
           }
         },
         "nl": {
@@ -18351,6 +19035,12 @@
             "value": "수집자의 완성된 이벤트를 이 기기의 in에 넣으세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letakkan peristiwa lengkap Pengumpul dalam in peranti ini."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -18509,6 +19199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "투표자의 암호화된 표를 이 기기의 in에 넣으세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letakkan undi Pengundi yang disulitkan dalam in peranti ini."
           }
         },
         "nl": {
@@ -18671,6 +19367,12 @@
             "value": "업데이트 전에 내보낸 응답을 이 기기의 in에 넣으세요. 원래 기한이 그대로 적용돼요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letakkan balasan yang dieksport sebelum kemas kini dalam in peranti ini. Tarikh akhir asal masih terpakai."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -18829,6 +19531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "정족수"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuorum"
           }
         },
         "nl": {
@@ -18991,6 +19699,12 @@
             "value": "상대 파일 3개 중 %lld개 읽음"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld daripada 3 fail pihak lain telah dibaca"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -19149,6 +19863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 카드 읽기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca kad seterusnya"
           }
         },
         "nl": {
@@ -19311,6 +20031,12 @@
             "value": "다음 소개 읽기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca perkenalan seterusnya"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -19469,6 +20195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 암호화된 설정 읽기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca persediaan pihak lain yang disulitkan"
           }
         },
         "nl": {
@@ -19631,6 +20363,12 @@
             "value": "상대의 공개 카드 읽기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca kad awam pihak lain"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -19789,6 +20527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중개자가 이 기기 앞으로 보낸 소개 읽기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca perkenalan yang dialamatkan daripada perantara"
           }
         },
         "nl": {
@@ -19951,6 +20695,12 @@
             "value": "연락처가 직접 보낸 응답 읽기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca balasan terus daripada kenalan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -20109,6 +20859,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처의 서명된 동의 읽기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca persetujuan kenalan yang ditandatangani"
           }
         },
         "nl": {
@@ -20271,6 +21027,12 @@
             "value": "새 기기가 이 연락처에 보내는 제안 읽기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca tawaran peranti baharu untuk kenalan ini"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -20429,6 +21191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "선택한 연락처를 중개자에게서 받아 읽기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca kenalan yang dipilih daripada perantara"
           }
         },
         "nl": {
@@ -20591,6 +21359,12 @@
             "value": "새 경로의 서명된 응답 읽기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca balasan yang ditandatangani pada laluan baharu"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -20749,6 +21523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 소개 읽기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca perkenalan mereka"
           }
         },
         "nl": {
@@ -20911,6 +21691,12 @@
             "value": "상대의 제안 읽기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca tawaran mereka"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -21069,6 +21855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 요청 읽기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca permintaan mereka"
           }
         },
         "nl": {
@@ -21231,6 +22023,12 @@
             "value": "열람자"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembaca"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -21389,6 +22187,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "코드 읽는 중"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membaca kod"
           }
         },
         "nl": {
@@ -21551,6 +22355,12 @@
             "value": "새 기기의 키 소유 증명 받기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima bukti pemilikan daripada peranti baharu"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -21709,6 +22519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중개자가 서명한 기기 추가 승인 받기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima kemasukan peranti yang ditandatangani daripada perantara"
           }
         },
         "nl": {
@@ -21871,6 +22687,12 @@
             "value": "받는 쪽은 서명된 표를 보관하고 보여 줄 수 있어요. Pact는 사본을 회수할 수 없어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penerima boleh menyimpan dan menunjukkan undi yang ditandatangani. Pact tidak dapat menarik balik salinan."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -22029,6 +22851,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장된 응답을 이 입력 파일에 다시 발급"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keluarkan semula balasan yang disimpan untuk fail input ini"
           }
         },
         "nl": {
@@ -22191,6 +23019,12 @@
             "value": "중계자와의 관계"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungan dengan Geganti"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -22349,6 +23183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중계자"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geganti"
           }
         },
         "nl": {
@@ -22511,6 +23351,12 @@
             "value": "중계자에 공통 서클 있음"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geganti mempunyai lingkaran bersama"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -22669,6 +23515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 전송하기 전에 기기 추가 보관함을 다시 열어 저장된 단계를 확인하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka semula peti besi kemasukan untuk menyemak langkah yang disimpan sebelum pemindahan seterusnya."
           }
         },
         "nl": {
@@ -22831,6 +23683,12 @@
             "value": "저장된 테스트 연락 확인 다시 보내기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hantar semula semakan kenalan ujian yang disimpan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -22989,6 +23847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "보관함에서 재개"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sambung semula daripada peti besi"
           }
         },
         "nl": {
@@ -23151,6 +24015,12 @@
             "value": "교체 후 제안에 서명"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantikan kunci dan tandatangani cadangan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -23309,6 +24179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "범위"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skop"
           }
         },
         "nl": {
@@ -23471,6 +24347,12 @@
             "value": "두 번째 기기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peranti kedua"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -23629,6 +24511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 X-Wing 챌린지 보내기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hantar cabaran X-Wing terus"
           }
         },
         "nl": {
@@ -23791,6 +24679,12 @@
             "value": "현재 코드 표시"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunjukkan kod semasa"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -23949,6 +24843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2에 보낼 거절 응답에 서명"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani penolakan untuk D2"
           }
         },
         "nl": {
@@ -24111,6 +25011,12 @@
             "value": "Carol에게 보낼 테스트 연락 확인에 서명"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani semakan kenalan ujian untuk Carol"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -24269,6 +25175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ML-DSA-87로 이 Pact 테스트에 서명하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani ujian Pact ini dengan ML-DSA-87."
           }
         },
         "nl": {
@@ -24431,6 +25343,12 @@
             "value": "P-256으로 이 Pact 테스트에 서명하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani ujian Pact ini dengan P-256."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -24589,6 +25507,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ML-DSA-87 관리 키로 이 테스트에 서명하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani ujian ini dengan kunci pengurusan ML-DSA-87."
           }
         },
         "nl": {
@@ -24751,6 +25675,12 @@
             "value": "P-256 관리 키로 이 테스트에 서명하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani ujian ini dengan kunci pengurusan P-256."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -24909,6 +25839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 연락 확인의 승인에 서명함"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengesahan semakan kenalan ujian telah ditandatangani"
           }
         },
         "nl": {
@@ -25071,6 +26007,12 @@
             "value": "거절에 서명함"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penolakan telah ditandatangani"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -25229,6 +26171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 추가 시작: %@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulakan kemasukan sebagai %@"
           }
         },
         "nl": {
@@ -25391,6 +26339,12 @@
             "value": "페어링 시작"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulakan gandingan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -25549,6 +26503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "정족수 테스트 시작"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulakan ujian kuorum"
           }
         },
         "nl": {
@@ -25711,6 +26671,12 @@
             "value": "읽는 동안 그룹을 탭하면 강조 표시돼요. 일치 확인은 아니에요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketik kumpulan untuk menyerlahkannya semasa anda membaca. Ini tidak mengesahkan padanan."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -25869,6 +26835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ujian"
           }
         },
         "nl": {
@@ -26031,6 +27003,12 @@
             "value": "테스트 연락 확인\n보낸 기기(페어링됨): %@\n이 테스트 요청을 받았음을 확인하거나, 요청을 거절하세요. 어떤 송금도 승인되지 않아요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semakan kenalan ujian\nDaripada peranti yang digandingkan %@\nSahkan bahawa anda menerima permintaan ujian ini, atau tolak. Ini tidak memberikan kebenaran untuk sebarang bayaran."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -26189,6 +27167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항이 저장됐을 수 있어요. 이 세션은 끝났어요. 모든 기기에서 테스트를 종료하고 다시 페어링하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perubahan mungkin telah disimpan. Sesi ini tamat. Tamatkan ujian pada semua peranti dan bergandingan semula."
           }
         },
         "nl": {
@@ -26351,6 +27335,12 @@
             "value": "코드를 사용할 수 없어요. 이 테스트를 종료하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod tidak tersedia. Tamatkan ujian ini."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -26509,6 +27499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기한이 지났어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarikh akhir telah berlalu."
           }
         },
         "nl": {
@@ -26671,6 +27667,12 @@
             "value": "두 기기의 전체 코드가 일치함"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod penuh sepadan pada kedua-dua peranti"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -26829,6 +27831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "작업이 실패했어요. 새 테스트를 시작하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operasi gagal. Mulakan ujian baharu."
           }
         },
         "nl": {
@@ -26991,6 +27999,12 @@
             "value": "페어링한 기기가 테스트 연락 확인을 승인했어요"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peranti yang digandingkan mengesahkan semakan kenalan ujian"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -27149,6 +28163,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "페어링한 기기가 테스트 연락 확인을 거절했어요"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peranti yang digandingkan menolak semakan kenalan ujian"
           }
         },
         "nl": {
@@ -27311,6 +28331,12 @@
             "value": "요청한 사람은 내 승인을 다른 사람에게 보여 줄 수 있어요"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orang yang meminta boleh menunjukkan kelulusan anda kepada orang lain"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -27469,6 +28495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "응답이 5분 안에 도착했어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balasan tiba dalam masa lima minit."
           }
         },
         "nl": {
@@ -27883,6 +28915,18 @@
             }
           }
         },
+        "ms": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Permintaan tamat dalam %lld minit."
+                }
+              }
+            }
+          }
+        },
         "nl": {
           "variations": {
             "plural": {
@@ -28169,6 +29213,12 @@
             "value": "요청이 1분 후에 끝나요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan tamat dalam 1 minit."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -28327,6 +29377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "요청이 1분 안에 끝나요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan tamat dalam masa kurang daripada 1 minit."
           }
         },
         "nl": {
@@ -28489,6 +29545,12 @@
             "value": "요청 또는 세션이 더 이상 유효하지 않아요. 다른 테스트를 시작하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan atau sesi tidak lagi semasa. Mulakan ujian lain."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -28647,6 +29709,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Google에서 최신 해지 데이터를 가져올 수 없어 세션이 끝났어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ujian tidak dapat memperoleh data penarikan balik baharu daripada Google. Sesi telah tamat."
           }
         },
         "nl": {
@@ -28809,6 +29877,12 @@
             "value": "보호된 파일을 읽거나 쓸 수 없었어요. 파일을 확인하고 다시 시작하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ujian tidak dapat membaca atau menulis fail yang dilindungi. Periksa fail dan mula semula."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -28967,6 +30041,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "끝나지 않은 교환이 종료돼요. 그런 다음 테스트의 모든 참여자가 다시 시작해야 해요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pertukaran yang belum selesai ditamatkan. Semua orang dalam ujian mesti bermula semula selepas itu."
           }
         },
         "nl": {
@@ -29129,6 +30209,12 @@
             "value": "이 기기"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peranti ini"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -29287,6 +30373,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "로컬 복구와 반복 내보내기가 끝나요. 이미 다른 기기에 복사한 패킷은 그곳에 남아요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini menamatkan pemulihan setempat dan eksport berulang. Paket yang sudah disalin ke peranti lain kekal di sana."
           }
         },
         "nl": {
@@ -29449,6 +30541,12 @@
             "value": "out을 덮어써요. 이전 X-Wing 키는 최대 24시간 동안 받기만 할 수 있어요. 다시 시작하거나, 시계가 불확실하거나, 키를 한 번 더 교체하면 이 기간이 끝나요. 요청 기한은 그대로예요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini menggantikan out. Kunci X-Wing lama hanya boleh menerima sehingga 24 jam. Mulaan semula, jam yang tidak pasti atau penggantian lain menamatkan tempoh ini. Tarikh akhir permintaan kekal sama."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -29607,6 +30705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 단계는 더 이상 사용할 수 없어요. 대기 중인 기기 추가를 원래 기한 전에 재개하거나, 취소한 후 다시 시작하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langkah ini tidak lagi tersedia. Sambung semula kemasukan yang belum selesai sebelum tarikh akhir asalnya, atau batalkannya sebelum bermula semula."
           }
         },
         "nl": {
@@ -29769,6 +30873,12 @@
             "value": "앱을 다시 시작한 후 계속하려면 원래의 5분 안에 같은 부팅에서 이 기기를 잠금 해제하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk meneruskan selepas aplikasi dimulakan semula, buka kunci peranti ini dalam tempoh lima minit asal, tanpa memulakan semula peranti."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -29927,6 +31037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "오프라인 응답을 시험하려면 키를 교체하기 전에 상대가 내보낸 응답을 신뢰할 수 있는 호스트에 저장하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk menguji balasan luar talian, simpan balasan mereka yang dieksport pada hos dipercayai sebelum anda menggantikan kunci."
           }
         },
         "nl": {
@@ -30089,6 +31205,12 @@
             "value": "신뢰할 수 있는 USB 호스트로 테스트 파일을 전송하세요. 호스트에 사본이 남을 수 있어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan fail ujian melalui hos USB yang dipercayai. Hos boleh menyimpan salinan."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -30247,6 +31369,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "시험 완료"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percubaan selesai"
           }
         },
         "nl": {
@@ -30409,6 +31537,12 @@
             "value": "연락처 키를 업데이트했어요. Pact는 저장된 응답을 다시 내보내거나 이전 사본을 회수할 수 없어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci kenalan telah dikemas kini. Pact tidak dapat mengeksport semula balasan yang disimpan atau menarik balik salinan terdahulu."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -30567,6 +31701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처 키를 업데이트했어요. 이 요청은 종료됐어요. 두 기기에서 이 테스트를 종료하고 다시 페어링하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci kenalan telah dikemas kini. Permintaan ini ditutup. Tamatkan ujian ini pada kedua-dua peranti dan bergandingan semula."
           }
         },
         "nl": {
@@ -30729,6 +31869,12 @@
             "value": "기기 4대를 사용하세요. 각각 다른 역할을 지정하세요. 네 대 모두 같은 범위와 서클을 선택하세요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan empat peranti. Berikan setiap satu peranan yang berbeza. Pilih skop dan lingkaran yang sama pada keempat-empatnya."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -30887,6 +32033,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 결정의 보관함 확인 횟수: %lld. Pact는 명령을 확인하고, 파일을 준비하고, 내보내기를 확인해요. 두 서명 키도 인증해야 해요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semakan peti besi untuk keputusan ini: %lld. Pact menyemak arahan, menyediakan fail dan menyemak eksport. Anda juga membenarkan kedua-dua kunci tandatangan."
           }
         },
         "nl": {
@@ -31049,6 +32201,12 @@
             "value": "두 표를 확인하고 여기에 버전 2를 적용했어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kedua-dua undi telah ditentusahkan dan versi 2 digunakan di sini."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -31207,6 +32365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이벤트 확인 후 적용"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentusahkan dan gunakan peristiwa"
           }
         },
         "nl": {
@@ -31369,6 +32533,12 @@
             "value": "다른 사본 확인"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentusahkan salinan lain"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -31527,6 +32697,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "받은 패킷 확인"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentusahkan paket masuk"
           }
         },
         "nl": {
@@ -31689,6 +32865,12 @@
             "value": "증명 확인 후 연락처 키 업데이트"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentusahkan bukti dan kemas kini kunci kenalan"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -31847,6 +33029,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 응답 확인"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentusahkan balasan mereka"
           }
         },
         "nl": {
@@ -32009,6 +33197,12 @@
             "value": "투표 확인 후 이벤트 적용"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentusahkan undi dan gunakan peristiwa"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -32167,6 +33361,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중계자와의 관계에만 적용되는 버전 1에서 2로의 변경이에요. 투표자(%@)의 테스트 승인 권한을 제거해요. 두 관리 권한은 유지돼요. 수집자와 투표자가 모두 서명해야 해요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi 1 kepada 2 bagi hubungan dengan Geganti sahaja. Alih keluar kebenaran kelulusan ujian daripada Pengundi (%@). Kedua-dua kebenaran pengurusan kekal. Pengumpul dan Pengundi kedua-duanya mesti menandatangani. Ini tidak memberikan kebenaran untuk sebarang bayaran."
           }
         },
         "nl": {
@@ -32329,6 +33529,12 @@
             "value": "테스트 신원에 대한 버전 1에서 2로의 변경이에요. 투표자(%@)의 테스트 승인 권한을 제거해요. 두 관리 권한은 유지돼요. 수집자와 투표자가 모두 서명해야 해요. 어떤 송금도 승인되지 않아요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi 1 kepada 2 bagi identiti ujian. Alih keluar kebenaran kelulusan ujian daripada Pengundi (%@). Kedua-dua kebenaran pengurusan kekal. Pengumpul dan Pengundi kedua-duanya mesti menandatangani. Ini tidak memberikan kebenaran untuk sebarang bayaran."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -32487,6 +33693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 권한 제거에 투표"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undi untuk mengalih keluar kebenaran ujian"
           }
         },
         "nl": {
@@ -32649,6 +33861,12 @@
             "value": "투표자"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengundi"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -32807,6 +34025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "파일 대기 중"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu fail"
           }
         },
         "nl": {
@@ -32969,6 +34193,12 @@
             "value": "작업을 기다리는 중"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu operasi"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -33127,6 +34357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "승인하면 이 기기가 내 응답에 서명해요. 요청한 사람은 서명된 응답을 보관해요. 그 사람은 이를 다른 사람에게 보여 줄 수 있고, 그들은 이 기기가 서명했다는 것을 확인할 수 있어요. Pact는 서명된 응답을 회수할 수 없어요. 서명된 응답에 법적 효력이 있는지는 Pact가 판단하지 않아요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apabila anda meluluskan, peranti ini menandatangani jawapan anda. Orang yang meminta menyimpan jawapan yang ditandatangani. Mereka boleh menunjukkannya kepada orang lain, dan orang itu boleh menyemak bahawa peranti ini yang menandatanganinya. Pact tidak dapat menarik balik jawapan yang ditandatangani. Pact tidak memutuskan sama ada jawapan yang ditandatangani mempunyai kesan undang-undang."
           }
         },
         "nl": {
@@ -33289,6 +34525,12 @@
             "value": "전체 테스트 신원"
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seluruh identiti ujian"
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -33447,6 +34689,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "예"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya"
           }
         },
         "nl": {
@@ -33609,6 +34857,12 @@
             "value": "D2에 보낼 승인 응답에 서명했어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda telah menandatangani pengesahan untuk D2."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -33769,6 +35023,12 @@
             "value": "D2에 보낼 거절 응답에 서명했어요."
           }
         },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda telah menandatangani penolakan untuk D2."
+          }
+        },
         "nl": {
           "stringUnit": {
             "state": "translated",
@@ -33927,6 +35187,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kenalan"
           }
         },
         "nl": {
