@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.ffi.SavedContact
@@ -32,6 +33,7 @@ internal fun remoteMethod(method: String): String {
 
 /** [remoteMethod], with the channel names that the app translates. */
 @Composable
+@ReadOnlyComposable
 internal fun remoteMethodLabel(method: String): String =
     when (method) {
         "Other" -> stringResource(R.string.remote_other)
