@@ -641,22 +641,6 @@
         }
       }
     },
-    "Copy out to %@ before the next operation. Pact cannot confirm delivery or recall a copy.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "다음 작업 전에 out을 %@에 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте файл out до следующей операции. Получатель — %@. Pact не может подтвердить доставку или отозвать копию."
-          }
-        }
-      }
-    },
     "Copy out to Collector. Wait for the complete event. Put it in this device’s in.": {
       "localizations": {
         "ko": {
@@ -765,22 +749,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте нужный файл на это устройство по USB и повторите попытку."
-          }
-        }
-      }
-    },
-    "Copy your %@ from out to all three peers. Put one peer’s file at a time in this device’s in.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "out에서 내 %@ 파일을 상대 기기 세 대 모두에 복사하세요. 상대 파일을 한 번에 하나씩 이 기기의 in에 넣으세요."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте свой файл %@ (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
           }
         }
       }
@@ -1009,22 +977,6 @@
         }
       }
     },
-    "Exchange the %@ by USB. On each device, copy out to the other device’s in.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "USB로 %@ 파일을 교환하세요. 각 기기에서 out을 상대 기기의 in에 복사하세요."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь файлами %@ по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
-          }
-        }
-      }
-    },
     "Export for Relay": {
       "localizations": {
         "ko": {
@@ -1245,22 +1197,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Если другой участник зарегистрировал ключ подтверждения Android, укажите ключ подписи APK со своего доверенного компьютера. При загрузке списка отзыва Google получит сетевой адрес этого устройства."
-          }
-        }
-      }
-    },
-    "In person, check all four roles, scope and circle. Compare the entire %@ code on all four screens. End the test if anything differs.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "직접 만나 네 대의 역할, 범위, 서클을 모두 확인하세요. 네 화면의 %@ 코드 전체를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код %@ на четырёх экранах. При любом отличии завершите тест."
           }
         }
       }
@@ -1601,22 +1537,6 @@
         }
       }
     },
-    "Read next %@": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "다음 %@ 읽기"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитать следующий файл %@"
-          }
-        }
-      }
-    },
     "Read peer’s encrypted setup": {
       "localizations": {
         "ko": {
@@ -1942,7 +1862,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "D2에 대한 거절에 서명"
+            "value": "D2에 보낼 거절 응답에 서명"
           }
         },
         "ru": {
@@ -2291,16 +2211,64 @@
     },
     "The request ends in %lld minutes.": {
       "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The request ends in %lld minute."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The request ends in %lld minutes."
+                }
+              }
+            }
+          }
+        },
         "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "요청이 %lld분 후에 끝나요."
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "요청이 %lld분 후에 끝나요."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "До окончания срока действия запроса %lld мин."
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "До окончания срока действия запроса %lld минуты."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "До окончания срока действия запроса %lld минут."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "До окончания срока действия запроса %lld минута."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "До окончания срока действия запроса %lld минуты."
+                }
+              }
+            }
           }
         }
       }
@@ -2801,50 +2769,654 @@
         }
       }
     },
-    "card": {
+    "%@ (%@)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "카드"
+            "value": "%1$@ (%2$@)"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "карточки"
+            "value": "%1$@ (%2$@)"
           }
         }
       }
     },
-    "introduction": {
+    "%@. D2 bundle %@": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. D2 bundle %2$@"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "소개"
+            "value": "%1$@. D2 키 묶음 %2$@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "знакомства"
+            "value": "%1$@. Набор ключей D2 %2$@"
           }
         }
       }
     },
-    "pairing offer": {
+    "Admit this device for contact checks only": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "페어링 제안"
+            "value": "연락 확인 전용으로 이 기기 추가"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "предложения сопряжения"
+            "value": "Разрешите устройству только проверки контакта"
+          }
+        }
+      }
+    },
+    "Allow the broker to share this contact with the admitted device": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중개자가 이 연락처를 추가된 기기와 공유하도록 허용"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите посреднику передать этот контакт добавленному устройству"
+          }
+        }
+      }
+    },
+    "Carol confirmed the test contact check. Both signatures verified.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol의 기기가 테스트 연락 확인을 승인했어요. 두 서명 모두 확인됐어요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кэрол подтвердила тестовую проверку контакта. Обе подписи проверены."
+          }
+        }
+      }
+    },
+    "Carol declined the test contact check. Both signatures verified.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol의 기기가 테스트 연락 확인을 거절했어요. 두 서명 모두 확인됐어요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кэрол отклонила тестовую проверку контакта. Обе подписи проверены."
+          }
+        }
+      }
+    },
+    "Compare the full private link fingerprint": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비공개 연결의 전체 지문 비교"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверьте весь отпечаток частного канала"
+          }
+        }
+      }
+    },
+    "Compare the full public card fingerprint": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공개 카드의 전체 지문 비교"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверьте весь отпечаток открытой карточки"
+          }
+        }
+      }
+    },
+    "Copy out to Collector before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 작업 전에 out을 수집자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Сборщик. Pact не может подтвердить доставку или отозвать копию."
+          }
+        }
+      }
+    },
+    "Copy out to Reader before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 작업 전에 out을 열람자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Читатель. Pact не может подтвердить доставку или отозвать копию."
+          }
+        }
+      }
+    },
+    "Copy out to Relay before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 작업 전에 out을 중계자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Посредник. Pact не может подтвердить доставку или отозвать копию."
+          }
+        }
+      }
+    },
+    "Copy out to Voter before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 작업 전에 out을 투표자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Голосующий. Pact не может подтвердить доставку или отозвать копию."
+          }
+        }
+      }
+    },
+    "Copy your card from out to all three peers. Put one peer’s file at a time in this device’s in.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "out에서 내 카드 파일을 상대 기기 세 대 모두에 복사하세요. 상대 파일을 한 번에 하나씩 이 기기의 in에 넣으세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте свой файл карточки (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
+          }
+        }
+      }
+    },
+    "Copy your introduction from out to all three peers. Put one peer’s file at a time in this device’s in.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "out에서 내 소개 파일을 상대 기기 세 대 모두에 복사하세요. 상대 파일을 한 번에 하나씩 이 기기의 in에 넣으세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте свой файл знакомства (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
+          }
+        }
+      }
+    },
+    "D2 asks you to confirm receipt of this test contact check. No payment is authorized.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2가 보낸 요청이에요. 이 테스트 연락 확인을 받았음을 확인해 달라고 해요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 просит подтвердить получение тестового запроса проверки контакта. Этот тест не разрешает никаких платежей."
+          }
+        }
+      }
+    },
+    "Direct route confirmed for a test contact check": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "테스트 연락 확인용 직접 경로 확인됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямой маршрут подтверждён для тестовой проверки контакта"
+          }
+        }
+      }
+    },
+    "Exchange direct X-Wing challenges and acknowledgments": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 간 X-Wing 챌린지와 수신 확인 직접 교환"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь прямыми запросами X-Wing и подтверждениями"
+          }
+        }
+      }
+    },
+    "Exchange private link setup packets": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비공개 연결 설정 패킷 교환"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь пакетами настройки частного канала"
+          }
+        }
+      }
+    },
+    "Exchange public cards with the indicated peer": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표시된 상대 기기와 공개 카드 교환"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь открытыми карточками с указанным участником"
+          }
+        }
+      }
+    },
+    "Exchange the introduction by USB. On each device, copy out to the other device’s in.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USB로 소개 파일을 교환하세요. 각 기기에서 out을 상대 기기의 in에 복사하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь файлами знакомства по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
+          }
+        }
+      }
+    },
+    "Exchange the pairing offer by USB. On each device, copy out to the other device’s in.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USB로 페어링 제안 파일을 교환하세요. 각 기기에서 out을 상대 기기의 in에 복사하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь файлами предложения сопряжения по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
+          }
+        }
+      }
+    },
+    "In person, check all four roles, scope and circle. Compare the entire card code on all four screens. End the test if anything differs.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 만나 네 기기의 역할, 범위, 서클을 모두 확인하세요. 네 화면의 카드 코드 전체를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код карточки на четырёх экранах. При любом отличии завершите тест."
+          }
+        }
+      }
+    },
+    "In person, check all four roles, scope and circle. Compare the entire introduction code on all four screens. End the test if anything differs.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 만나 네 기기의 역할, 범위, 서클을 모두 확인하세요. 네 화면의 소개 코드 전체를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код знакомства на четырёх экранах. При любом отличии завершите тест."
+          }
+        }
+      }
+    },
+    "Read next card": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 카드 읽기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать следующий файл карточки"
+          }
+        }
+      }
+    },
+    "Read next introduction": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 소개 읽기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать следующий файл знакомства"
+          }
+        }
+      }
+    },
+    "Read the broker's addressed introduction": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중개자가 이 기기 앞으로 보낸 소개 읽기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте адресные данные знакомства от посредника"
+          }
+        }
+      }
+    },
+    "Read the contact's direct reply": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연락처가 직접 보낸 응답 읽기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте прямой ответ контакта"
+          }
+        }
+      }
+    },
+    "Read the contact's signed consent": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연락처의 서명된 동의 읽기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте подписанное согласие контакта"
+          }
+        }
+      }
+    },
+    "Read the new device's offer for this contact": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 기기가 이 연락처에 보내는 제안 읽기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте предложение нового устройства для этого контакта"
+          }
+        }
+      }
+    },
+    "Read the selected contact from the broker": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 연락처를 중개자에게서 받아 읽기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте данные выбранного контакта от посредника"
+          }
+        }
+      }
+    },
+    "Read the signed reply on the new route": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 경로의 서명된 응답 읽기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте подписанный ответ по новому маршруту"
+          }
+        }
+      }
+    },
+    "Receive the new device's proofs of possession": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 기기의 키 소유 증명 받기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получите доказательства владения ключами нового устройства"
+          }
+        }
+      }
+    },
+    "Receive the signed device admission from the broker": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중개자가 서명한 기기 추가 승인 받기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получите от посредника подписанное разрешение для устройства"
+          }
+        }
+      }
+    },
+    "Test contact check\nFrom paired device %@\nConfirm that you received this test request, or decline. No payment is authorized.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "테스트 연락 확인\n보낸 기기(페어링됨): %@\n이 테스트 요청을 받았음을 확인하거나, 요청을 거절하세요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тестовая проверка контакта\nОт сопряжённого устройства %@\nПодтвердите получение тестового запроса или отклоните его. Этот тест не разрешает никаких платежей."
+          }
+        }
+      }
+    },
+    "Trial completed": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시험 완료"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тест завершён"
+          }
+        }
+      }
+    },
+    "Version 1 to 2 for only the relationship with Relay. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중계자와의 관계에만 적용되는 버전 1에서 2로의 변경이에요. 투표자(%@)의 테스트 승인 권한을 제거해요. 두 관리 권한은 유지돼요. 수집자와 투표자가 모두 서명해야 해요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смена версии 1 на 2 для связи с Посредником. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
+          }
+        }
+      }
+    },
+    "Version 1 to 2 for the test identity. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "테스트 신원에 대한 버전 1에서 2로의 변경이에요. 투표자(%@)의 테스트 승인 권한을 제거해요. 두 관리 권한은 유지돼요. 수집자와 투표자가 모두 서명해야 해요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смена версии 1 на 2 для всей тестовой идентичности. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
+          }
+        }
+      }
+    },
+    "You signed a confirmation for D2.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2에 보낼 승인 응답에 서명했어요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы подписали подтверждение для D2."
+          }
+        }
+      }
+    },
+    "You signed a decline for D2.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2에 보낼 거절 응답에 서명했어요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы подписали отказ для D2."
+          }
+        }
+      }
+    },
+    "contact": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연락처"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "контакт"
           }
         }
       }

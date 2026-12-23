@@ -30,7 +30,6 @@ path = [
   "apps/ios/PactPackages.xcworkspace/contents.xcworkspacedata",
   "apps/ios/PactPackages.xcworkspace/xcshareddata/xcschemes/*.xcscheme",
   "apps/ios/*.xctestplan",
-  "apps/android/**/values-ko/*.xml",
   "apps/android/gradle/wrapper/gradle-wrapper.properties",
   "apps/android/gradle/verification-metadata.xml",
   "apps/android/gradle/verification-keyring.keys",
@@ -74,6 +73,12 @@ path = ["tools/compatibility/signature-backends/vectors/*.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "Google LLC"
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["apps/android/**/res/values-*/strings.xml", "apps/android/**/res/values-*/practice.xml"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The Pact contributors"
+SPDX-License-Identifier = "MPL-2.0"
 
 # These documents quote the text "SPDX-License-Identifier: MPL-2.0" as an
 [[annotations]]

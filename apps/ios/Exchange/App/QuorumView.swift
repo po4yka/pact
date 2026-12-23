@@ -64,15 +64,11 @@ struct QuorumView: View {
     private var content: some View {
         switch step {
         case .receive(let round, let count):
-            Text(
-                "Copy your \(round.name) from out to all three peers. Put one peer’s file at a time in this device’s in."
-            )
+            Text(round.copyToPeers)
             Text("Read \(count) of 3 peer files")
-            button("Read next \(round.name)", .receive(round, count))
+            button(round.readNext, .receive(round, count))
         case .compare(let round, let code):
-            Text(
-                "In person, check all four roles, scope and circle. Compare the entire \(round.name) code on all four screens. End the test if anything differs."
-            )
+            Text(round.compareCodes)
             Fingerprint(code: code)
             button("All four codes and settings match", .match(round))
         case .review(let text):
@@ -98,9 +94,7 @@ struct QuorumView: View {
             Text("Duplicate event. The local policy did not change again.")
             afterEvent
         case .exported(let destination):
-            Text(
-                "Copy out to \(destination.name) before the next operation. Pact cannot confirm delivery or recall a copy."
-            )
+            Text(destination.copyOutNotice)
             afterEvent
         }
     }

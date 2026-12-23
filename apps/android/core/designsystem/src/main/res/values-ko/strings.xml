@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
+    <string name="text_locale">ko</string>
     <string name="trust_state_verified">직접 만나 확인됨</string>
     <string name="trust_state_unverified">확인 안 됨</string>
     <string name="trust_state_change_pending">변경 제안됨</string>
