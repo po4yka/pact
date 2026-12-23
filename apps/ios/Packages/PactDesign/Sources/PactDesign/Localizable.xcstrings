@@ -29,6 +29,12 @@
             "value" : "Changement proposé"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan diusulkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -104,6 +110,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parties du code lues : %lld sur %lld"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagian kode terbaca: %lld dari %lld"
           }
         },
         "it" : {
@@ -184,6 +196,12 @@
             "value" : "Données de clé peut-être périmées"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data kunci mungkin sudah usang"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -260,6 +278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelles clés en attente de vérification"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci baru menunggu verifikasi"
           }
         },
         "it" : {
@@ -340,6 +364,12 @@
             "value" : "Non vérifié"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum diverifikasi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -415,6 +445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact masque son contenu lorsque l’écran est enregistré, dupliqué ou partagé."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyembunyikan isinya selama layar direkam, dicerminkan, atau dibagikan."
           }
         },
         "it" : {
@@ -495,6 +531,12 @@
             "value" : "Suspendu sur cet appareil"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijeda di perangkat ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -570,6 +612,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lecture du code"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membaca kode"
           }
         },
         "it" : {
@@ -650,6 +698,12 @@
             "value" : "Révoqué"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicabut"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -726,6 +780,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifié en personne"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diverifikasi tatap muka"
           }
         },
         "it" : {

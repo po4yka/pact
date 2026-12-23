@@ -28,6 +28,12 @@
             "value" : "Fermer"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutup"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -103,6 +109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Action annulée"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tindakan dibatalkan"
           }
         },
         "it" : {
@@ -182,6 +194,12 @@
             "value" : "Anna et Boris se sont rencontrés pour appairer leurs téléphones. Les bords d’un accord coupé en deux s’emboîtent. Les deux codes doivent correspondre sur les deux téléphones. Si un caractère diffère, arrêtez."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna dan Boris bertemu untuk memasangkan ponsel mereka. Tepi perjanjian yang terbelah saling pas. Kedua kode harus cocok di kedua ponsel. Jika ada satu karakter berbeda, berhenti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -257,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna envoie une demande chiffrée au téléphone appairé de Boris. La demande indique le bénéficiaire, le montant et l’échéance de la réponse."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna mengirim permintaan terenkripsi ke ponsel yang dipasangkannya dengan Boris. Permintaan itu menyebut penerima, jumlah, dan tenggat balasan."
           }
         },
         "it" : {
@@ -336,6 +360,12 @@
             "value" : "Lors de la dernière vérification, Pact avait conservé la version %@ de la clé de destinataire."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pada pemeriksaan terakhir, Pact menyimpan versi kunci penerima %@."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retour"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kembali"
           }
         },
         "it" : {
@@ -490,6 +526,12 @@
             "value" : "Les deux téléphones affichent le même code d’exemple. 2, 4, 7."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kedua ponsel menampilkan kode contoh yang sama. 2, 4, 7."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -565,6 +607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Octets réservés aux demandes ouvertes"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte yang dipertahankan untuk permintaan terbuka"
           }
         },
         "it" : {
@@ -644,6 +692,12 @@
             "value" : "Annulée"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibatalkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -719,6 +773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le nettoyage conserve l’historique des décisions et ne libère pas de place pour de nouveaux enregistrements."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembersihan mempertahankan riwayat keputusan dan tidak menyediakan ruang untuk catatan baru."
           }
         },
         "it" : {
@@ -798,6 +858,12 @@
             "value" : "L’échange est désactivé dans la version publiée. Les profils de protocole doivent encore être approuvés."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pertukaran dinonaktifkan dalam versi rilis. Profil protokol masih memerlukan persetujuan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -873,6 +939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment vérifier une demande d’argent ? Cet exemple n’appaire aucun téléphone et n’envoie aucune demande."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimana cara memeriksa permintaan uang? Contoh ini tidak memasangkan ponsel atau mengirim permintaan."
           }
         },
         "it" : {
@@ -952,6 +1024,12 @@
             "value" : "Dans cette version de test, vous pouvez configurer un coffre, appairer un contact et envoyer des demandes. Les exercices utilisent des données d’exemple. Ils n’appairent jamais de téléphones et n’envoient jamais de demandes."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam versi uji ini, Anda dapat menyiapkan brankas, melakukan pemasangan dengan kontak, dan mengirim permintaan. Latihan memakai data contoh. Latihan tidak pernah memasangkan ponsel atau mengirim permintaan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1027,6 +1105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version de clé %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi kunci %@"
           }
         },
         "it" : {
@@ -1106,6 +1190,12 @@
             "value" : "Pact chiffre les données enregistrées avec une nouvelle clé. Vos données restent. Vous ne pouvez pas revenir à l’ancienne clé."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact mengenkripsi data tersimpan dengan kunci baru. Data Anda tetap ada. Anda tidak dapat kembali ke kunci sebelumnya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrements"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catatan"
           }
         },
         "it" : {
@@ -1260,6 +1356,12 @@
             "value" : "Enregistrements réservés aux demandes ouvertes"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catatan yang dipertahankan untuk permintaan terbuka"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1335,6 +1437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renouveler la clé de chiffrement ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci enkripsi?"
           }
         },
         "it" : {
@@ -1414,6 +1522,12 @@
             "value" : "Stockage, octets"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyimpanan, byte"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1489,6 +1603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La réponse est non."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jawabannya tidak."
           }
         },
         "it" : {
@@ -1568,6 +1688,12 @@
             "value" : "Annuler"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1643,6 +1769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modification non confirmée"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan tidak terkonfirmasi"
           }
         },
         "it" : {
@@ -1722,6 +1854,12 @@
             "value" : "Changement de la clé de chiffrement"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengganti kunci enkripsi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1797,6 +1935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Changement de la clé de destinataire"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengganti kunci penerima"
           }
         },
         "it" : {
@@ -1876,6 +2020,12 @@
             "value" : "Vérifier de nouveau"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa lagi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1951,6 +2101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifier le stockage de la clé de destinataire"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa penyimpanan kunci penerima"
           }
         },
         "it" : {
@@ -2030,6 +2186,12 @@
             "value" : "Vérifiez la dernière modification"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa perubahan terakhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2105,6 +2267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifiez les conditions et l’échéance. L’approbation ne vaut que pour cette demande. Elle ne permet pas d’exclure une fraude."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa ketentuan dan tenggatnya. Persetujuan hanya berlaku untuk permintaan itu. Persetujuan tidak menyingkirkan kemungkinan penipuan."
           }
         },
         "it" : {
@@ -2184,6 +2352,12 @@
             "value" : "Vérifiez votre code dans Réglages. Pact a besoin d’un code pour protéger le coffre sur cet appareil."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa kode sandi Anda di Pengaturan. Pact memerlukan kode sandi untuk melindungi brankas di perangkat ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2259,6 +2433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérification du stockage de la clé de destinataire"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memeriksa penyimpanan kunci penerima"
           }
         },
         "it" : {
@@ -2338,6 +2518,12 @@
             "value" : "Vérification du coffre"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memeriksa brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2413,6 +2599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparez."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bandingkan."
           }
         },
         "it" : {
@@ -2492,6 +2684,12 @@
             "value" : "Poursuivre la configuration"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutkan penyiapan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2567,6 +2765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poursuivez la configuration sur cet appareil."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutkan penyiapan di perangkat ini."
           }
         },
         "it" : {
@@ -2646,6 +2850,12 @@
             "value" : "Poursuite de la configuration"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melanjutkan penyiapan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2721,6 +2931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Créer un coffre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buat brankas"
           }
         },
         "it" : {
@@ -2800,6 +3016,12 @@
             "value" : "Création du coffre"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuat brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2875,6 +3097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Décidez."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putuskan."
           }
         },
         "it" : {
@@ -2954,6 +3182,12 @@
             "value" : "L’authentification de l’appareil est temporairement indisponible. Vérifiez de nouveau plus tard."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autentikasi perangkat sementara tidak tersedia. Periksa lagi nanti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3029,6 +3263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prise en charge de l’appareil"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dukungan perangkat"
           }
         },
         "it" : {
@@ -3108,6 +3348,12 @@
             "value" : "Clé de chiffrement changée."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci enkripsi sudah diganti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3183,6 +3429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Des conditions exactes."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketentuan pasti."
           }
         },
         "it" : {
@@ -3262,6 +3514,12 @@
             "value" : "Exemple · %lld sur %lld"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contoh · %lld dari %lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3337,6 +3595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une voix familière."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suara yang dikenal."
           }
         },
         "it" : {
@@ -3416,6 +3680,12 @@
             "value" : "Famille"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keluarga"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3491,6 +3761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aller au coffre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ke brankas"
           }
         },
         "it" : {
@@ -3570,6 +3846,12 @@
             "value" : "Retour haptique"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umpan balik haptik"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3645,6 +3927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment fonctionne Pact"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara kerja Pact"
           }
         },
         "it" : {
@@ -3724,6 +4012,12 @@
             "value" : "Dans Réglages, ouvrez « Face ID et code », puis activez un code."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di Pengaturan, buka menu untuk Face ID dan kode sandi, lalu aktifkan kode sandi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3799,6 +4093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dans Réglages, ouvrez « Touch ID et code », puis activez un code."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di Pengaturan, buka menu untuk Touch ID dan kode sandi, lalu aktifkan kode sandi."
           }
         },
         "it" : {
@@ -3878,6 +4178,12 @@
             "value" : "Dans Réglages, activez un code pour l’appareil."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di Pengaturan, aktifkan kode sandi perangkat."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3953,6 +4259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dans cette version, vous pouvez configurer un coffre sur votre téléphone. Les exercices utilisent des données d’exemple. Ils n’appairent jamais de téléphones et n’envoient jamais de demandes."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam versi ini, Anda dapat menyiapkan brankas di ponsel. Latihan memakai data contoh. Latihan tidak pernah memasangkan ponsel atau mengirim permintaan."
           }
         },
         "it" : {
@@ -4032,6 +4344,12 @@
             "value" : "Clé pour les demandes reçues"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci untuk permintaan masuk"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4107,6 +4425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tout commence"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimulai"
           }
         },
         "it" : {
@@ -4186,6 +4510,12 @@
             "value" : "Verrouiller le coffre"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4261,6 +4591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verrouiller le coffre abandonne le nom non enregistré."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengunci brankas akan membuang nama yang belum disimpan."
           }
         },
         "it" : {
@@ -4340,6 +4676,12 @@
             "value" : "Rencontrez-vous."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temui."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4415,6 +4757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mon coffre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas saya"
           }
         },
         "it" : {
@@ -4494,6 +4842,12 @@
             "value" : "Scène suivante"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adegan berikutnya"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4569,6 +4923,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une demande."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satu permintaan."
           }
         },
         "it" : {
@@ -4648,6 +5008,12 @@
             "value" : "Ouvert sur cet appareil"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terbuka di perangkat ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4720,6 +5086,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -4802,6 +5174,12 @@
             "value" : "Pact ne peut pas accéder au coffre. Déverrouillez votre appareil et vérifiez de nouveau."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat mengakses brankas. Buka kunci perangkat Anda lalu periksa lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4877,6 +5255,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact ne peut pas lire ce format. Vérifiez de nouveau le coffre."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat membaca format ini. Periksa brankas lagi."
           }
         },
         "it" : {
@@ -4956,6 +5340,12 @@
             "value" : "Pact ne peut pas vérifier le coffre. Conservez les données et vérifiez de nouveau l’appareil."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat memverifikasi brankas. Biarkan datanya dan periksa perangkat lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5031,6 +5421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact vérifie de nouveau à votre retour."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memeriksa lagi saat Anda kembali."
           }
         },
         "it" : {
@@ -5110,6 +5506,12 @@
             "value" : "Pact n’a pas pu terminer l’opération. Réessayez."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menyelesaikan operasi. Coba lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5185,6 +5587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact stocke vos données chiffrées sur cet appareil."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyimpan data terenkripsi Anda di perangkat ini."
           }
         },
         "it" : {
@@ -5264,6 +5672,12 @@
             "value" : "Pause"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5339,6 +5753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personnel"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pribadi"
           }
         },
         "it" : {
@@ -5418,6 +5838,12 @@
             "value" : "Lecture"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5493,6 +5919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Préférences"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferensi"
           }
         },
         "it" : {
@@ -5572,6 +6004,12 @@
             "value" : "Lire une réponse d’exemple"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baca balasan contoh"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5647,6 +6085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une vraie demande ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permintaan asli?"
           }
         },
         "it" : {
@@ -5726,6 +6170,12 @@
             "value" : "Clé de destinataire changée."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penerima sudah diganti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5801,6 +6251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renouveler la clé de chiffrement"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci enkripsi"
           }
         },
         "it" : {
@@ -5880,6 +6336,12 @@
             "value" : "Renouveler la clé"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5955,6 +6417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renouveler la clé de destinataire"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci penerima"
           }
         },
         "it" : {
@@ -6034,6 +6502,12 @@
             "value" : "Renouveler la clé de destinataire ?"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci penerima?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6109,6 +6583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrer le nom"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan nama"
           }
         },
         "it" : {
@@ -6188,6 +6668,12 @@
             "value" : "Nom enregistré"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama tersimpan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6263,6 +6749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrement du nom"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyimpan nama"
           }
         },
         "it" : {
@@ -6342,6 +6834,12 @@
             "value" : "Voir un exemple"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat contoh"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6417,6 +6915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Définissez un code pour l’appareil"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasang kode sandi perangkat"
           }
         },
         "it" : {
@@ -6496,6 +7000,12 @@
             "value" : "La configuration est incomplète"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyiapan belum selesai"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6571,6 +7081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Authentification annulée"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proses masuk dibatalkan"
           }
         },
         "it" : {
@@ -6650,6 +7166,12 @@
             "value" : "Réponse signée."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balasan bertanda tangan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6725,6 +7247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une personne dont la voix ressemble à celle de Boris appelle Anna et lui demande de transférer de l’argent. Anna raccroche. Comment vérifier qui a fait la demande ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seseorang yang suaranya mirip Boris menelepon Anna dan meminta Anna mentransfer uang. Anna menutup telepon. Bagaimana cara Anna memeriksa siapa yang meminta?"
           }
         },
         "it" : {
@@ -6804,6 +7332,12 @@
             "value" : "Données stockées"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data tersimpan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6879,6 +7413,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La modification est peut-être enregistrée. Déverrouillez le coffre pour la vérifier. Pact ne répétera pas la modification."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan mungkin sudah tersimpan. Buka kunci brankas untuk memeriksanya. Pact tidak akan mengulang perubahan."
           }
         },
         "it" : {
@@ -6958,6 +7498,12 @@
             "value" : "La clé de chiffrement protège les données sur cet appareil. La changer conserve vos données enregistrées."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci enkripsi melindungi data di perangkat ini. Menggantinya tidak menghapus data tersimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7033,6 +7579,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le numéro augmente quand vous changez la clé."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angkanya bertambah saat Anda mengganti kunci."
           }
         },
         "it" : {
@@ -7112,6 +7664,12 @@
             "value" : "L’ancienne clé ne peut recevoir des demandes que pendant 24 heures au maximum. Un redémarrage, une horloge incertaine ou un autre renouvellement met fin immédiatement à cette période. Ensuite, Pact ne peut plus ouvrir les demandes destinées à l’ancienne clé."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci sebelumnya hanya dapat menerima permintaan hingga 24 jam. Mulai ulang, jam yang tidak pasti, atau penggantian lain langsung mengakhiri periode ini. Setelah itu, Pact tidak dapat membuka permintaan untuk kunci sebelumnya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7187,6 +7745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La clé de destinataire ouvre les demandes reçues. Une clé distincte protège les données stockées."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penerima membuka permintaan masuk. Kunci terpisah melindungi data tersimpan."
           }
         },
         "it" : {
@@ -7266,6 +7830,12 @@
             "value" : "Le nom enregistré a changé. Sélectionnez de nouveau un nom ou utilisez le nom enregistré."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama tersimpan berubah. Pilih nama lagi atau gunakan nama tersimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7341,6 +7911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le téléphone appairé de Boris a signé un refus pour cette demande. Anna n’envoie pas d’argent."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponsel yang dipasangkan Anna dengan Boris menandatangani penolakan untuk permintaan ini. Anna tidak mengirim uang."
           }
         },
         "it" : {
@@ -7420,6 +7996,12 @@
             "value" : "La clé de destinataire stockée correspond à ce coffre."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penerima tersimpan cocok dengan brankas ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7495,6 +8077,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le coffre a changé. Déverrouillez-le de nouveau."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas berubah. Buka kuncinya lagi."
           }
         },
         "it" : {
@@ -7574,6 +8162,12 @@
             "value" : "Le coffre est verrouillé. Vérifiez-le de nouveau pour le déverrouiller."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas terkunci. Periksa lagi untuk membuka kuncinya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7649,6 +8243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ces vérifications ne testent pas l’accès au coffre."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemeriksaan ini tidak menguji akses ke brankas."
           }
         },
         "it" : {
@@ -7728,6 +8328,12 @@
             "value" : "Cet appareil n’a pas de matériel protégé pour les clés. Le coffre conserve ses clés dans le trousseau système."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perangkat ini tidak memiliki perangkat keras terlindung untuk kunci. Brankas menyimpan kuncinya di keychain sistem."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7803,6 +8409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cet appareil dispose d’un matériel protégé pour les clés. Les clés de signature nécessitent une vérification distincte."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perangkat ini memiliki perangkat keras terlindung untuk kunci. Kunci penandatanganan memerlukan pemeriksaan terpisah."
           }
         },
         "it" : {
@@ -7882,6 +8494,12 @@
             "value" : "Ce nom vous aide à identifier le coffre sur cet appareil."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama ini membantu Anda mengenali brankas di perangkat ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7957,6 +8575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce réglage s’applique jusqu’au redémarrage de Pact."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengaturan ini berlaku sampai Anda memulai ulang Pact."
           }
         },
         "it" : {
@@ -8036,6 +8660,12 @@
             "value" : "Ce coffre utilise un ancien format. Mettez-le à niveau pour utiliser le journal. Après la mise à niveau, les anciennes versions de Pact ne peuvent plus l’ouvrir. La mise à niveau est irréversible."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas ini memakai format lama. Tingkatkan untuk memakai jurnal. Setelah peningkatan, versi Pact yang lama tidak dapat membukanya. Anda tidak dapat mengurungkan peningkatan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8111,6 +8741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce coffre utilise le format actuel. Le journal n’affiche que des enregistrements locaux. L’échange est désactivé dans la version publiée."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas ini memakai format saat ini. Jurnal hanya menampilkan catatan lokal. Pertukaran dinonaktifkan dalam versi rilis."
           }
         },
         "it" : {
@@ -8190,6 +8826,12 @@
             "value" : "Pour voir le format du coffre, déverrouillez-le et ouvrez le Journal local. La préparation du journal met à niveau un coffre d’un ancien format."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk melihat format brankas, buka kunci brankas dan buka Jurnal lokal. Menyiapkan jurnal akan meningkatkan brankas berformat lama."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8265,6 +8907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba lagi"
           }
         },
         "it" : {
@@ -8344,6 +8992,12 @@
             "value" : "Essayez"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8419,6 +9073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Essayer des codes d’exemple"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba kode contoh"
           }
         },
         "it" : {
@@ -8498,6 +9158,12 @@
             "value" : "Déverrouiller le coffre"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka kunci brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8573,6 +9239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déverrouillage du coffre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuka kunci brankas"
           }
         },
         "it" : {
@@ -8652,6 +9324,12 @@
             "value" : "Modification non enregistrée"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan belum disimpan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8727,6 +9405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisez l’authentification biométrique ou le code de l’appareil."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan autentikasi biometrik atau kode sandi perangkat Anda."
           }
         },
         "it" : {
@@ -8806,6 +9490,12 @@
             "value" : "Utiliser le nom enregistré"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan nama tersimpan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8881,6 +9571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisez le code de l’appareil."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan kode sandi perangkat Anda."
           }
         },
         "it" : {
@@ -8960,6 +9656,12 @@
             "value" : "Coffre"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9035,6 +9737,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coffre vérifié. Examinez les valeurs actuelles. Pact n’a pas répété la modification."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas diperiksa. Tinjau nilai saat ini. Pact tidak mengulang perubahan."
           }
         },
         "it" : {
@@ -9114,6 +9822,12 @@
             "value" : "Coffre verrouillé"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas terkunci"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9189,6 +9903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom du coffre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama brankas"
           }
         },
         "it" : {
@@ -9268,6 +9988,12 @@
             "value" : "Nom du coffre enregistré."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama brankas tersimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9343,6 +10069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coffre indisponible"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas tidak tersedia"
           }
         },
         "it" : {
@@ -9422,6 +10154,12 @@
             "value" : "Et si la réponse"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimana jika balasannya"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9497,6 +10235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Travail"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kerja"
           }
         },
         "it" : {
@@ -9576,6 +10320,12 @@
             "value" : "Votre coffre local"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas lokal Anda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9651,6 +10401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre coffre est verrouillé. Vous pouvez réessayer quand vous voudrez."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas Anda terkunci. Anda dapat mencoba lagi jika sudah siap."
           }
         },
         "it" : {
@@ -9730,6 +10486,12 @@
             "value" : "en personne."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dengan tatap muka."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9805,6 +10567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "est oui ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ya?"
           }
         },
         "it" : {
@@ -9884,6 +10652,12 @@
             "value" : "par vous-même."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sendiri."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9959,6 +10733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Journal local"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal lokal"
           }
         },
         "it" : {
@@ -10038,6 +10818,12 @@
             "value" : "Non préparé"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum disiapkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10113,6 +10899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Préparé"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah disiapkan"
           }
         },
         "it" : {
@@ -10192,6 +10984,12 @@
             "value" : "Journal local préparé."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal lokal sudah disiapkan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10267,6 +11065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun contact local."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada kontak lokal."
           }
         },
         "it" : {
@@ -10346,6 +11150,12 @@
             "value" : "Préparez un journal privé pour les restrictions de contact et l’historique des demandes sur cet appareil."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siapkan jurnal pribadi untuk pembatasan kontak dan riwayat permintaan di perangkat ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10421,6 +11231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Préparation du journal"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyiapkan jurnal"
           }
         },
         "it" : {
@@ -10500,6 +11316,12 @@
             "value" : "Préparer le journal"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siapkan jurnal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10575,6 +11397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La mise à niveau n’importe pas les données d’essai et n’active pas l’échange public."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peningkatan tidak mengimpor data uji coba atau mengaktifkan pertukaran publik."
           }
         },
         "it" : {
@@ -10654,6 +11482,12 @@
             "value" : "Mettre à niveau ce coffre ?"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tingkatkan brankas ini?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10729,6 +11563,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mettre à niveau le coffre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tingkatkan brankas"
           }
         },
         "it" : {
@@ -10808,6 +11648,12 @@
             "value" : "Les anciennes versions de Pact n’ouvriront plus ce coffre."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi Pact yang lama tidak akan dapat membuka brankas ini lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10883,6 +11729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demande reçue"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permintaan masuk"
           }
         },
         "it" : {
@@ -10962,6 +11814,12 @@
             "value" : "Demande envoyée"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permintaan keluar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11037,6 +11895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échéance"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenggat"
           }
         },
         "it" : {
@@ -11116,6 +11980,12 @@
             "value" : "Actif"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktif"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11191,6 +12061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suspendu"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditangguhkan"
           }
         },
         "it" : {
@@ -11270,6 +12146,12 @@
             "value" : "Révoqué"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicabut"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11345,6 +12227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En attente d’examen"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menunggu tinjauan"
           }
         },
         "it" : {
@@ -11424,6 +12312,12 @@
             "value" : "En attente d’une réponse"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menunggu balasan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11499,6 +12393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Approuvée"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disetujui"
           }
         },
         "it" : {
@@ -11578,6 +12478,12 @@
             "value" : "Refusée"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditolak"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11653,6 +12559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expirée"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kedaluwarsa"
           }
         },
         "it" : {
@@ -11732,6 +12644,12 @@
             "value" : "Invalidée par un changement de confiance"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak berlaku lagi karena perubahan kepercayaan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11807,6 +12725,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historique des accès"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riwayat akses"
           }
         },
         "it" : {
@@ -11886,6 +12810,12 @@
             "value" : "Un nouvel examen est nécessaire. Aucune réponse n’a été enregistrée."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjauan baru diperlukan. Belum ada jawaban yang disimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11961,6 +12891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attendez une réponse. Ne répétez pas la demande."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunggu jawaban. Jangan mengulang permintaan."
           }
         },
         "it" : {
@@ -12040,6 +12976,12 @@
             "value" : "Une réponse a été enregistrée. Ne signez pas de nouveau. La remise n’est pas disponible ici."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jawaban sudah disimpan. Jangan menandatangani lagi. Pengiriman tidak tersedia di sini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12115,6 +13057,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifiez le résultat enregistré."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa hasil yang tersimpan."
           }
         },
         "it" : {
@@ -12194,6 +13142,12 @@
             "value" : "Verrouillez et rouvrez le coffre pour vérifier l’état enregistré."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci dan buka kembali brankas untuk memeriksa status tersimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12269,6 +13223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Levez la restriction d’accès avant une nouvelle demande."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selesaikan pembatasan akses sebelum permintaan baru."
           }
         },
         "it" : {
@@ -12348,6 +13308,12 @@
             "value" : "Le journal est presque plein. Une nouvelle entrée risque de ne pas tenir."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal hampir penuh. Entri baru mungkin tidak muat."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12423,6 +13389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Octets pouvant être supprimés"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte yang dapat dihapus"
           }
         },
         "it" : {
@@ -12502,6 +13474,12 @@
             "value" : "Capacité du journal"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapasitas jurnal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12577,6 +13555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostics"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostik"
           }
         },
         "it" : {
@@ -12656,6 +13640,12 @@
             "value" : "Vérifications de l’appareil"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemeriksaan perangkat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12731,6 +13721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partager le rapport de build"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagikan laporan build"
           }
         },
         "it" : {
@@ -12810,6 +13806,12 @@
             "value" : "Pact n’a pas pu lire la version du cœur."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat membaca versi inti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12885,6 +13887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rapport de build"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laporan build"
           }
         },
         "it" : {
@@ -12964,6 +13972,12 @@
             "value" : "Seul le texte de cette section est partagé. Les vérifications de l’appareil restent sur ce téléphone."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya teks di bagian ini yang dibagikan. Pemeriksaan perangkat tetap berada di ponsel ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13039,6 +14053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer les données des demandes et des réponses ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus data permintaan dan balasan?"
           }
         },
         "it" : {
@@ -13118,6 +14138,12 @@
             "value" : "Supprimer les données des entrées closes"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus data entri yang ditutup"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13193,6 +14219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données de demandes et de réponses supprimées."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data permintaan dan balasan dihapus."
           }
         },
         "it" : {
@@ -13272,6 +14304,12 @@
             "value" : "Jours après l’échéance avant le nettoyage automatique"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jumlah hari setelah tenggat sebelum pembersihan otomatis"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13347,6 +14385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cette action supprime définitivement les données des demandes et des réponses des entrées closes, même récentes. Les opérations en attente et les réponses encore disponibles pour la remise sont conservées."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ini menghapus permanen data permintaan dan balasan untuk entri yang ditutup, termasuk yang baru. Operasi tertunda dan balasan yang masih tersedia untuk dikirim tetap disimpan."
           }
         },
         "it" : {
@@ -13426,6 +14470,12 @@
             "value" : "Un nom local ne vérifie pas ce contact."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama lokal tidak memverifikasi kontak ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13501,6 +14551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un redémarrage ou un changement d’horloge peut fermer la fenêtre de temps plus tôt. Rouvrez le coffre pour vérifier l’état actuel."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulai ulang atau perubahan jam dapat menutup jendela waktu lebih awal. Buka kembali brankas untuk memeriksa status saat ini."
           }
         },
         "it" : {

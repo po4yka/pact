@@ -142,5 +142,18 @@
     "(?:100\\s*[%％]|百分之?百|完全|絕對|徹底|(?<!無法)(?<!不能)(?<!為了)(?<!不)保證)\\s*(?:是|的)?安全",
     "軍[用規事方](?:等?級|加密)",
     "(?:轉帳|匯款)(?:是|很|非常|十分)?安全(?!提示|須知|碼|性|設定)|可以?(?:安全|安心|放心)地?(?:轉帳|匯款)"
+  ],
+  "id": [
+    "\\b(?:anti[-\\s]?bobol|(?:tak|tidak)\\s*ter(?:bobol|retas|tembus|pecahkan))",
+    "\\banti[-\\s]?(?:retas|hack|peretas)|\\b(?:kebal|tahan)[-\\s]+(?:(?:terhadap|dari)\\s+)?(?:retas|peretas|peretasan|bobol|pembobolan)",
+    "\\b(?:tahan|aman|kebal)[-\\s]+(?:(?:terhadap|dari)\\s+)?(?:(?:serangan|komputer|ancaman)\\s+){0,2}kuantum\\b|\\banti[-\\s]?kuantum",
+    "\\b(?:penipuan|pembobolan|peretasan|serangan|pemalsuan)\\s+(?:(?:itu|jadi|menjadi|adalah)\\s+)?(?:(?:tidak|tak)\\s+mungkin\\b(?!\\s+(?:untuk\\s+)?di(?:cegah|deteksi|hilangkan|kesampingkan))|mustahil\\b(?!\\s+(?:untuk\\s+)?di(?:cegah|deteksi|hilangkan|kesampingkan))|(?:tidak|tak)\\s+(?:akan|bisa|dapat)\\s+terjadi\\b)",
+    "\\b(?:mustahil|(?:tidak|tak)\\s+mungkin)\\s+(?:(?:terjadi|ada)\\s+)?(?:penipuan|pembobolan|peretasan|serangan|pemalsuan)\\b(?!\\s+(?:untuk\\s+)?di(?:cegah|deteksi|hilangkan|kesampingkan))",
+    "(?<!tidak )(?<!belum )(?<!bukan )\\b(?:100\\s*%|seratus\\s+persen|sepenuhnya|benar[-\\s]benar|sempurna|mutlak|pasti|dijamin|terjamin)\\s+aman\\b",
+    "(?<!tidak )(?<!belum )(?<!bukan )\\baman\\s+(?:100\\s*%|seratus\\s+persen|sepenuhnya|sempurna|secara\\s+mutlak|total)",
+    "\\bkeamanan\\s+(?:mutlak|total|sempurna|terjamin|100\\s*%)",
+    "\\b(?:(?:ber|se)?(?:kelas|tingkat|standar|level)|setara|enkripsi)\\s+militer\\b",
+    "\\b(?:transfer(?:nya)?|pengiriman\\s+uang)\\s+(?:(?:uang|dana|Anda)\\s+){0,2}(?:(?:ini|itu|tersebut)\\s+)?(?:(?:sudah|pasti)\\s+)?aman\\b",
+    "\\b(?:tidak|tak)\\s+(?:akan\\s+)?(?:bisa|dapat|mungkin)\\s+(?:di(?:retas|hack|bobol|jebol|tembus|pecahkan|palsukan))\\b|\\bmustahil\\s+(?:untuk\\s+)?di(?:retas|hack|bobol|jebol|tembus|pecahkan|palsukan|tipu)\\b"
   ]
 }

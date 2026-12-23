@@ -31,6 +31,7 @@ android {
                 "zh-rCN",
                 "zh-rTW",
                 "b+es+419",
+                "in",
             )
     }
     packaging.jniLibs.excludes += "**/libpact_ffi.so"

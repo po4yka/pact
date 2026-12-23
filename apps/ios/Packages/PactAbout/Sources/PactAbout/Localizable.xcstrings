@@ -28,6 +28,12 @@
             "value" : "%@, non utilisé ici, %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Tidak dipakai di sini, %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -103,6 +109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, utilisé ici, %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Dipakai di sini, %@"
           }
         },
         "it" : {
@@ -182,6 +194,12 @@
             "value" : "Une preuve n’est pas valide. Pact a rejeté l’opération."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada bukti yang tidak valid. Pact menolak operasi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -257,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À propos de Pact"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentang Pact"
           }
         },
         "it" : {
@@ -336,6 +360,12 @@
             "value" : "Ramener les moitiés"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satukan kedua belahan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidat"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandidat"
           }
         },
         "it" : {
@@ -490,6 +526,12 @@
             "value" : "Profils cryptographiques"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil kriptografi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -565,6 +607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signatures numériques"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanda tangan digital"
           }
         },
         "it" : {
@@ -644,6 +692,12 @@
             "value" : "Chiffrement des capsules"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enkripsi kapsul"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -719,6 +773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moitiés séparées"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belahan terpisah"
           }
         },
         "it" : {
@@ -798,6 +858,12 @@
             "value" : "Moitiés alignées"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belahan sejajar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -873,6 +939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidat mis en œuvre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandidat yang diimplementasikan"
           }
         },
         "it" : {
@@ -952,6 +1024,12 @@
             "value" : "Chargement"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memuat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1027,6 +1105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Écarter les moitiés"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pisahkan kedua belahan"
           }
         },
         "it" : {
@@ -1106,6 +1190,12 @@
             "value" : "Écarte les moitiés puis les ramène."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memisahkan lalu menyatukan lagi kedua belahan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non utilisé dans cette version"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak dipakai dalam versi ini"
           }
         },
         "it" : {
@@ -1260,6 +1356,12 @@
             "value" : "Pact ne peut pas afficher ces données"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menampilkan data ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1335,6 +1437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact n’a pas pu confirmer le résultat. Rouvrez les données pour voir l’état actuel."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat mengonfirmasi hasil. Buka lagi data untuk melihat status saat ini."
           }
         },
         "it" : {
@@ -1414,6 +1522,12 @@
             "value" : "Pact n’a pas pu lire ou écrire ses données."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat membaca atau menulis datanya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1489,6 +1603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact a rencontré une erreur interne. L’opération n’a pas de résultat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terjadi kesalahan internal pada Pact. Operasi tidak memiliki hasil."
           }
         },
         "it" : {
@@ -1568,6 +1688,12 @@
             "value" : "Pact est verrouillé."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact terkunci."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1645,6 +1771,12 @@
             "value" : "Pact utilise ce candidat pour chiffrer les données locales du coffre. Son format est en cours d’examen."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memakai kandidat ini untuk mengenkripsi data brankas lokal. Formatnya sedang ditinjau."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1717,6 +1849,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil"
@@ -1799,6 +1937,12 @@
             "value" : "Sélectionnez un profil"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih profil"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1874,6 +2018,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Affiche le profil"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menampilkan profil"
           }
         },
         "it" : {
@@ -1953,6 +2103,12 @@
             "value" : "Sceau Pact en deux moitiés"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segel Pact terbelah"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2028,6 +2184,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "État"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
           }
         },
         "it" : {
@@ -2107,6 +2269,12 @@
             "value" : "Touchez le sceau ou faites-le glisser sur le côté."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk segel atau seret ke samping."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2182,6 +2350,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touchez pour ramener les moitiés."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk untuk menyatukan kedua belahan."
           }
         },
         "it" : {
@@ -2261,6 +2435,12 @@
             "value" : "Touchez pour écarter les moitiés."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk untuk memisahkan kedua belahan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2336,6 +2516,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détails techniques"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detail teknis"
           }
         },
         "it" : {
@@ -2415,6 +2601,12 @@
             "value" : "La découpe et le sceau montrent comment les deux moitiés d’un accord s’assemblent. Dans Pact, vous et votre contact comparez des codes."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potongan dan segel menunjukkan cara dua belahan sebuah perjanjian saling pas. Di Pact, Anda dan kontak Anda membandingkan kode."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2490,6 +2682,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le format des données est incorrect. Pact les a rejetées."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format data salah. Pact menolaknya."
           }
         },
         "it" : {
@@ -2569,6 +2767,12 @@
             "value" : "Les données ne sont pas actuelles. Pact a rejeté l’opération."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data tidak terkini. Pact menolak operasi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2644,6 +2848,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’opération a été annulée."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operasi dibatalkan."
           }
         },
         "it" : {
@@ -2723,6 +2933,12 @@
             "value" : "Ces formats de profil sont en cours d’examen."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format profil ini sedang ditinjau."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2798,6 +3014,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cet appareil ou cette version de Pact ne dispose pas de la capacité nécessaire."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perangkat ini atau versi Pact ini tidak memiliki kemampuan yang diperlukan."
           }
         },
         "it" : {
@@ -2877,6 +3099,12 @@
             "value" : "Ce profil est en cours d’examen. Cette version de Pact ne l’utilise pas."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil ini sedang ditinjau. Versi Pact ini tidak memakainya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2952,6 +3180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cette version de Pact ne connaît pas ce profil."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi Pact ini tidak mengenal profil ini."
           }
         },
         "it" : {
@@ -3031,6 +3265,12 @@
             "value" : "Réessayer"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba lagi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3106,6 +3346,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil inconnu"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil tidak dikenal"
           }
         },
         "it" : {
@@ -3185,6 +3431,12 @@
             "value" : "Utilisé dans cette version"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dipakai dalam versi ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3260,6 +3512,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chiffrement du coffre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enkripsi brankas"
           }
         },
         "it" : {
@@ -3339,6 +3597,12 @@
             "value" : "Version du cœur Rust"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi inti Rust"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3414,6 +3678,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version du cœur Rust, %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi inti Rust, %@"
           }
         },
         "it" : {

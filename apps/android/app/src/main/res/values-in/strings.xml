@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Otorisasi akses brankas</string>
+    <string name="vault_prompt_subtitle">Gunakan biometrik atau kredensial perangkat Anda untuk operasi kunci ini.</string>
+    <string name="tab_vault">Brankas</string>
+    <string name="shortcut_open">Buka Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Kunci brankas</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Kunci brankas</string>
+    <string name="preview_payment">Pratinjau permintaan pembayaran</string>
+    <string name="contacts_prompt_title">Buka kontak tersimpan</string>
+    <string name="tab_examples">Contoh</string>
+    <string name="tab_codes">Kode</string>
+    <string name="tab_settings">Pengaturan</string>
+    <string name="practice_contacts">Buka kontak</string>
+    <string name="practice_requests">Buka permintaan</string>
+    <string name="settings_practice">Latihan</string>
+    <string name="settings_help">Bantuan</string>
+    <string name="practice_finish">Selesaikan latihan</string>
+    <string name="practice_codes">Bandingkan kode contoh</string>
+    <string name="practice_replies">Baca balasan contoh</string>
+    <string name="system_settings">Setelan sistem untuk Pact</string>
+    <string name="about_pact">Tentang Pact</string>
+    <string name="mode_trial">Mode uji coba. Buka Kontak untuk memulai pemasangan atau melanjutkan pertukaran uji.</string>
+    <string name="mode_local">Mode lokal. Coba balasan contoh. Anda dapat mempratinjau draf, tetapi tidak dapat mengirimnya.</string>
+    <string name="import_lock">Pasang kunci layar, lalu buka lagi item yang dibagikan.</string>
+    <string name="import_unavailable">Pact tidak dapat membuka item ini. Hentikan perekaman layar jika aktif, lalu buka item ini lagi.</string>
+    <string name="import_retry">Buka lagi</string>
+    <string name="import_close">Tutup</string>
+</resources>
