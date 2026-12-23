@@ -74,15 +74,16 @@ private const val CONTROL_SCALE = 0.97f
 private const val CONTROL_GROWTH = 0.03f
 private const val MUTED_WORD_ALPHA = 0.58f
 
+/** Only the draw phase reads [visibility], so a moving control does not compose for each frame. */
 internal fun Modifier.controlMotion(
-    amount: Float,
+    ready: Boolean,
     offset: Float,
-    active: Boolean = true,
+    visibility: () -> Float,
 ): Modifier {
     val available =
-        if (active && amount > CONTROL_THRESHOLD) this
-        else semantics(mergeDescendants = true) {}.clearAndSetSemantics {}
+        if (ready) this else semantics(mergeDescendants = true) {}.clearAndSetSemantics {}
     return available.graphicsLayer {
+        val amount = visibility()
         alpha = amount
         translationY = (1f - amount) * offset.dp.toPx()
         scaleX = CONTROL_SCALE + CONTROL_GROWTH * amount

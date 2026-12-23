@@ -38,7 +38,7 @@ fn the_request_decoder_gives_the_outcome_of_each_vector() {
     assert_eq!(rows.len(), 40);
     for [name, outcome, bytes] in rows {
         let bytes = hex(bytes);
-        let decoded = SignedRequest::decode(&bytes);
+        let decoded = SignedRequest::decode(&bytes, crate::signed::LABEL);
         match outcome {
             "ok" => assert_eq!(decoded.unwrap().to_be_signed().unwrap(), bytes, "{name}"),
             "malformed" => assert_eq!(decoded, Err(ErrorCategory::MalformedInput), "{name}"),

@@ -43,7 +43,7 @@
     <string name="replace_title">替换丢失的手机</string>
     <string name="replace_source">创建此归档的手机</string>
     <string name="replace_new">新设备 ID</string>
-    <string name="replace_old">此归档不含设备名片。请每位联系人屏蔽你的旧手机，并重新当面配对。</string>
+    <string name="replace_old">请与每位联系人重新当面配对。如果这些记录来自你丢失的手机，还请每位联系人屏蔽该手机。</string>
     <string name="replace_guide">如果你打印过紧急副本，请在“联系人”中扫描所有页面并比对设备 ID。否则请检查单独保存的 .pact 撤销文件。如果两者都没有，请每位联系人屏蔽丢失的手机。</string>
     <string name="replace_pick">检查旧撤销文件</string>
     <string name="replace_mismatch">Pact 无法验证此文件属于创建该归档的手机。</string>
@@ -327,4 +327,5 @@
     <string name="confirm_check_file">检查文件</string>
     <string name="confirm_accept_file">接受文件</string>
     <string name="pact_working">Pact 正在处理。保持应用打开。</string>
+    <string name="archive_updated">如果某次更新移除了你的联系人，请打开“管理设备和恢复”，然后打开“恢复出的数据”，查看其中的名称和旧决定。请与每位你没有屏蔽的联系人重新配对。</string>
 </resources>

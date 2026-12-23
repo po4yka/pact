@@ -149,7 +149,7 @@ pub fn trial_radio_service(key: String) -> Result<String> {
     guard(move || {
         let key = portable::parse(key)?;
         let digest = Sha256::new()
-            .chain_update(b"Pact/BLE/Service/1")
+            .chain_update(b"Pact/Trial/BLE/Service/1")
             .chain_update(key.expose_secret())
             .finalize();
         let mut uuid = String::with_capacity(36);

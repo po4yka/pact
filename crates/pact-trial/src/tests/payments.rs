@@ -77,7 +77,7 @@ fn other_request(sender: &TrialExchange, wrong_payer: bool) -> Vec<u8> {
                 };
                 intent.payer = pair.peer.member;
             }
-            let message = signed.to_be_signed()?;
+            let message = signed.trial_to_be_signed()?;
             let step = TrialStep {
                 position: 1,
                 total: 1,

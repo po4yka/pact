@@ -112,7 +112,7 @@ fn other_signed_content_is_not_a_public_revocation() {
 fn invitation_selects_a_distinct_service_before_connecting() {
     use crate::trial_radio_service;
     let first = trial_radio_service("0".repeat(64)).unwrap();
-    assert_eq!(first, "56b96890-9485-8f12-a428-52631f1ba475");
+    assert_eq!(first, "3bbdcc09-d8e4-804e-9d35-7d5f68f5d507");
     assert_ne!(first, trial_radio_service("1".repeat(64)).unwrap());
     assert!(trial_radio_service("a".repeat(65)).is_err());
 }

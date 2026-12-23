@@ -4583,35 +4583,6 @@
         }
       }
     },
-    "This archive has no device card. Ask each contact to block your old phone and pair again in person." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This archive has no device card. Ask each contact to block your old phone and pair again in person."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questo archivio non ha una scheda dispositivo. Chiedi a ogni contatto di bloccare il tuo vecchio telefono e rifai l’abbinamento di persona."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В этом архиве нет карточки устройства. Попросите каждого контакта заблокировать старый телефон и выполните сопряжение заново при личной встрече."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此归档不含设备名片。请每位联系人屏蔽你的旧手机，并重新当面配对。"
-          }
-        }
-      }
-    },
     "Select the .pact revocation file you saved separately for the old phone. If you lost it, ask each contact to block that phone." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19400,6 +19371,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你确认恢复密钥之前 Pact 已锁定。如果你没有保存密钥，任何人都无法打开已保存的归档。请创建新的归档。"
+          }
+        }
+      }
+    },
+    "Pair again in person with each contact. If these records come from a phone that you lost, also ask each contact to block that phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pair again in person with each contact. If these records come from a phone that you lost, also ask each contact to block that phone."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rifai l’abbinamento di persona con ogni contatto. Se questi record provengono da un telefono che hai perso, chiedi anche a ogni contatto di bloccare quel telefono."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снова выполните сопряжение с каждым контактом при личной встрече. Если эти записи с потерянного телефона, также попросите каждого контакта заблокировать тот телефон."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请与每位联系人重新当面配对。如果这些记录来自你丢失的手机，还请每位联系人屏蔽该手机。"
+          }
+        }
+      }
+    },
+    "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se un aggiornamento ha rimosso i tuoi contatti, apri “Archivio cifrato” per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если после обновления контакты исчезли, откройте раздел «Зашифрованный архив»: там сохранились их имена и прежние решения. Снова выполните сопряжение с каждым контактом, которого вы не блокировали."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果某次更新移除了你的联系人，请打开“加密归档”，查看其中的名称和旧决定。请与每位你没有屏蔽的联系人重新配对。"
           }
         }
       }

@@ -247,6 +247,42 @@ impl Records {
         Ok(())
     }
 
+    /// Adds a journal whose contacts are no longer active. The guide for a lost
+    /// phone needs signatures with the current labels, so no source card stays.
+    pub(super) fn retire(&mut self, journal: &Journal) -> Result<()> {
+        let haptics = self.haptics;
+        for pin in &journal.pins {
+            if let Some(contact) = self.contacts.get_mut(pin.device.as_bytes()) {
+                Card::read(&pin.peer)?
+                    .name
+                    .as_str()
+                    .clone_into(&mut contact.device_name);
+            }
+        }
+        self.include(journal, false)?;
+        self.haptics = haptics;
+        self.source = None;
+        Ok(())
+    }
+
+    /// Encodes the records and drops the oldest decisions that do not fit.
+    pub(super) fn fit(&mut self, limit: usize) -> Result<Zeroizing<Vec<u8>>> {
+        if self.haptics.is_none() && self.contacts.is_empty() && self.rows.is_empty() {
+            return Ok(Zeroizing::default());
+        }
+        loop {
+            match self.encode() {
+                Ok(bytes) if bytes.len() <= limit => return Ok(bytes),
+                Ok(_) | Err(Unavailable) if !self.rows.is_empty() => {
+                    let excess = self.rows.len().div_ceil(16);
+                    self.rows.drain(..excess);
+                }
+                Ok(_) => return Err(Unavailable),
+                Err(error) => return Err(error),
+            }
+        }
+    }
+
     pub(super) fn display(self) -> Result<TrialRecovery> {
         let mut history = Vec::with_capacity(self.rows.len());
         for (_, _, mut entry) in self.rows.into_iter().rev() {
