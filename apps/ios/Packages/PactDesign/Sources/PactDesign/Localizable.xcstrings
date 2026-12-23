@@ -11,6 +11,12 @@
             "value" : "Change proposed"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica proposta"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32,6 +38,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code parts read: %lld of %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parti del codice lette: %lld di %lld"
           }
         },
         "pt-BR" : {
@@ -58,6 +70,12 @@
             "value" : "Key data may be out of date"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati delle chiavi potrebbero non essere aggiornati"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -80,6 +98,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New keys waiting for verification"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuove chiavi in attesa di verifica"
           }
         },
         "pt-BR" : {
@@ -106,6 +130,12 @@
             "value" : "Not verified"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non verificato"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -127,6 +157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact hides its content while the screen is recorded, mirrored, or shared."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nasconde il suo contenuto mentre lo schermo viene registrato, duplicato o condiviso."
           }
         },
         "pt-BR" : {
@@ -153,6 +189,12 @@
             "value" : "Paused on this device"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In pausa su questo dispositivo"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -174,6 +216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reading code"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura del codice"
           }
         },
         "pt-BR" : {
@@ -200,6 +248,12 @@
             "value" : "Revoked"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revocato"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -222,6 +276,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verified in person"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificato di persona"
           }
         },
         "pt-BR" : {
