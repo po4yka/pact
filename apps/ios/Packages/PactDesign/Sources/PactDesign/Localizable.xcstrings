@@ -65,6 +65,12 @@
             "value" : "Wijziging voorgesteld"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proponowana zmiana"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -158,6 +164,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gelezen codedelen: %lld van %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytane części kodu: %lld z %lld"
           }
         },
         "pt-BR" : {
@@ -256,6 +268,12 @@
             "value" : "Sleutelgegevens mogelijk verouderd"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane kluczy mogą być nieaktualne"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -350,6 +368,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nieuwe sleutels wachten op verificatie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe klucze czekają na weryfikację"
           }
         },
         "pt-BR" : {
@@ -448,6 +472,12 @@
             "value" : "Niet geverifieerd"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niezweryfikowany"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -541,6 +571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact verbergt de inhoud terwijl het scherm wordt opgenomen, gespiegeld of gedeeld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ukrywa swoją zawartość, gdy ekran jest nagrywany, klonowany lub udostępniany."
           }
         },
         "pt-BR" : {
@@ -639,6 +675,12 @@
             "value" : "Gepauzeerd op dit apparaat"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstrzymany na tym urządzeniu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -732,6 +774,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code wordt gelezen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytywanie kodu"
           }
         },
         "pt-BR" : {
@@ -830,6 +878,12 @@
             "value" : "Ingetrokken"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaufanie cofnięte"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -924,6 +978,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Persoonlijk geverifieerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweryfikowany osobiście"
           }
         },
         "pt-BR" : {

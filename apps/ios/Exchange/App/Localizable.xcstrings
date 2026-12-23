@@ -63,6 +63,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -157,6 +163,12 @@
             "value": "%1$@. D2-bundel %2$@"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Pakiet D2 %2$@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -243,6 +255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Een gemeenschappelijke kring betekent dat Relais de testidentiteit en Lezer in dezelfde kring heeft."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wspólny krąg oznacza, że Przekaźnik ma tożsamość testową i urządzenie Czytelnik w tym samym kręgu."
           }
         },
         "pt-BR": {
@@ -333,6 +351,12 @@
             "value": "Een geverifieerd sleutelvoorstel blokkeert verdere exports van dit antwoord. Pact kan eerdere kopieën niet terughalen."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikowana propozycja klucza blokuje dalsze eksporty tej odpowiedzi. Pact nie może wycofać wcześniejszych kopii."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -419,6 +443,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Een geverifieerd sleutelvoorstel sluit dit verzoek. Daarna kun je geen antwoord meer ondertekenen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikowana propozycja klucza zamyka tę prośbę. Potem nie można podpisać odpowiedzi."
           }
         },
         "pt-BR": {
@@ -509,6 +539,12 @@
             "value": "D2 toelaten voor testcontactcontroles"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopuść D2 do testowych sprawdzeń kontaktu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -595,6 +631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dit apparaat alleen voor contactcontroles toelaten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopuść to urządzenie tylko do sprawdzeń kontaktu"
           }
         },
         "pt-BR": {
@@ -685,6 +727,12 @@
             "value": "Exporteer na het hervatten het opgeslagen pakket. Kopieer out naar het bestand in van de beoogde ontvanger. Een lokale export geeft geen ontvangstbewijs."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po wznowieniu wyeksportuj zapisany pakiet. Skopiuj zawartość out do folderu in właściwej drugiej strony. Lokalny eksport nie daje potwierdzenia odbioru."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -771,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alle vier de codes en instellingen komen overeen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie cztery kody i ustawienia są zgodne"
           }
         },
         "pt-BR": {
@@ -861,6 +915,12 @@
             "value": "D1 toestaan mijn contactgegevens met D2 te delen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwól, aby D1 udostępnił urządzeniu D2 dane mojego kontaktu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -947,6 +1007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De bemiddelaar toestaan dit contact met het toegelaten apparaat te delen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwól, aby pośrednik udostępnił ten kontakt dopuszczonemu urządzeniu"
           }
         },
         "pt-BR": {
@@ -1037,6 +1103,12 @@
             "value": "Bewijs van vertrouwde weergave van Android geverifieerd."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dowód zaufanego wyświetlacza Androida został zweryfikowany."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1123,6 +1195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Om een contactcontrole vragen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poproś o sprawdzenie kontaktu"
           }
         },
         "pt-BR": {
@@ -1213,6 +1291,12 @@
             "value": "Autorisatie %lld van %lld · %@"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoryzacja %lld z %lld · %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1299,6 +1383,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De autorisatie is gestopt. Ontgrendel de kluis om een opgeslagen toelating te hervatten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoryzacja została przerwana. Odblokuj sejf, aby wznowić zapisane dopuszczanie."
           }
         },
         "pt-BR": {
@@ -1389,6 +1479,12 @@
             "value": "De tijdslimiet voor autorisatie is verstreken. Controleer de opgeslagen status voordat je het opnieuw probeert."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upłynął czas autoryzacji. Sprawdź zapisany stan, zanim spróbujesz ponownie."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1475,6 +1571,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De autorisatie is geannuleerd. De test is beëindigd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoryzację anulowano. Test się zakończył."
           }
         },
         "pt-BR": {
@@ -1565,6 +1667,12 @@
             "value": "Autoriseer een sleutelbewerking van de Pact-test."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoryzuj operację na testowym kluczu Pact."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1651,6 +1759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autoriseer de bewerking van de Stage B-kluis."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoryzuj operację na sejfie etapu B."
           }
         },
         "pt-BR": {
@@ -1741,6 +1855,12 @@
             "value": "Beide handtekeningen kwamen overeen met de sleutels van deze sessie."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oba podpisy pasują do kluczy z tej sesji."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1827,6 +1947,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Annuleren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj"
           }
         },
         "pt-BR": {
@@ -1917,6 +2043,12 @@
             "value": "Toelating op dit apparaat annuleren"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj dopuszczanie na tym urządzeniu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2003,6 +2135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol heeft de testcontactcontrole bevestigd. Beide handtekeningen zijn geverifieerd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol potwierdza testowe sprawdzenie kontaktu. Oba podpisy zweryfikowano."
           }
         },
         "pt-BR": {
@@ -2093,6 +2231,12 @@
             "value": "Carol heeft de testcontactcontrole geweigerd. Beide handtekeningen zijn geverifieerd."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol odrzuca testowe sprawdzenie kontaktu. Oba podpisy zweryfikowano."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2179,6 +2323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · Contact"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Kontakt"
           }
         },
         "pt-BR": {
@@ -2269,6 +2419,12 @@
             "value": "Challenge controleren en bewijs ondertekenen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź wyzwanie i podpisz dowód"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2355,6 +2511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voorstel controleren en challenge ondertekenen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź propozycję i podpisz wyzwanie"
           }
         },
         "pt-BR": {
@@ -2445,6 +2607,12 @@
             "value": "Controleer het apparaat en het bereik. Beide stemmen zijn nodig. Beëindig de test als je het er niet mee eens bent."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź urządzenie i zakres. Potrzebne są oba głosy. Zakończ test, jeśli się nie zgadzasz."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2531,6 +2699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Controleer de toegangscode van het apparaat en de ondersteuning van de Secure Enclave voor P-256 en ML-DSA-87."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź kod urządzenia oraz obsługę P-256 i ML-DSA-87 przez Secure Enclave."
           }
         },
         "pt-BR": {
@@ -2621,6 +2795,12 @@
             "value": "Controleer de toegangscode van het apparaat en de ondersteuning van de Secure Enclave voor P-256 en ML-DSA-87. De test is beëindigd."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź kod urządzenia oraz obsługę P-256 i ML-DSA-87 przez Secure Enclave. Test się zakończył."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2707,6 +2887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De opdracht wordt gecontroleerd in de kluis…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie polecenia w sejfie…"
           }
         },
         "pt-BR": {
@@ -2797,6 +2983,12 @@
             "value": "De export wordt gecontroleerd vóór de lokale overdracht…"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie eksportu przed lokalnym przekazaniem…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2883,6 +3075,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelezen codedelen: %lld van %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytane części kodu: %lld z %lld"
           }
         },
         "pt-BR": {
@@ -2973,6 +3171,12 @@
             "value": "Codes verschillen. Test beëindigen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kody się różnią. Zakończ test"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3059,6 +3263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verzamelaar"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolektor"
           }
         },
         "pt-BR": {
@@ -3149,6 +3359,12 @@
             "value": "Gemeenschappelijke kring bij Relais"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wspólny krąg u urządzenia Przekaźnik"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3235,6 +3451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vergelijk persoonlijk elk teken op beide schermen. Annuleer de toelating als iets verschilt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównajcie osobiście każdy znak na obu ekranach. Anuluj dopuszczanie, jeśli cokolwiek się różni."
           }
         },
         "pt-BR": {
@@ -3325,6 +3547,12 @@
             "value": "Vergelijk persoonlijk elk teken op beide schermen. Beëindig de test als iets verschilt."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównajcie osobiście każdy znak na obu ekranach. Zakończ test, jeśli cokolwiek się różni."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3411,6 +3639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De volledige vingerafdruk van de privélink vergelijken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównajcie pełny odcisk prywatnego połączenia"
           }
         },
         "pt-BR": {
@@ -3501,6 +3735,12 @@
             "value": "De volledige vingerafdruk van de openbare kaart vergelijken"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównajcie pełny odcisk karty publicznej"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3587,6 +3827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vergelijk persoonlijk twee codes, eerst voor het aanbod en daarna voor de introductie."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównajcie osobiście dwa kody: najpierw dla oferty, potem dla przedstawienia."
           }
         },
         "pt-BR": {
@@ -3677,6 +3923,12 @@
             "value": "Vergelijking 1 van 2 · Openbare gegevens"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównanie 1 z 2 · Dane publiczne"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3763,6 +4015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vergelijking 2 van 2 · Versleutelde gegevens"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównanie 2 z 2 · Dane zaszyfrowane"
           }
         },
         "pt-BR": {
@@ -3853,6 +4111,12 @@
             "value": "Testcontactcontrole bevestigen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potwierdź testowe sprawdzenie kontaktu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3939,6 +4203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tegenstrijdige gebeurtenissen. Verdere bewerkingen zijn geblokkeerd. Beëindig de test op alle apparaten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprzeczne zdarzenia. Dalsze operacje są zablokowane. Zakończ test na wszystkich urządzeniach."
           }
         },
         "pt-BR": {
@@ -4029,6 +4299,12 @@
             "value": "Contactcontrole"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzenie kontaktu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4115,6 +4391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sleutelupdate van contact"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizacja klucza kontaktu"
           }
         },
         "pt-BR": {
@@ -4205,6 +4487,12 @@
             "value": "Doorgaan met de test"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontynuuj test"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4291,6 +4579,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieer out naar Verzamelaar vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed następną operacją skopiuj zawartość out na urządzenie Kolektor. Pact nie może potwierdzić dostarczenia ani wycofać kopii."
           }
         },
         "pt-BR": {
@@ -4381,6 +4675,12 @@
             "value": "Kopieer out naar Verzamelaar. Wacht op de volledige gebeurtenis. Zet die op dit apparaat in het bestand in."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj zawartość out na urządzenie Kolektor. Poczekaj na kompletne zdarzenie. Umieść je w folderze in tego urządzenia."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4467,6 +4767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieer out naar Lezer vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed następną operacją skopiuj zawartość out na urządzenie Czytelnik. Pact nie może potwierdzić dostarczenia ani wycofać kopii."
           }
         },
         "pt-BR": {
@@ -4557,6 +4863,12 @@
             "value": "Kopieer out naar Relais vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed następną operacją skopiuj zawartość out na urządzenie Przekaźnik. Pact nie może potwierdzić dostarczenia ani wycofać kopii."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4643,6 +4955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieer out naar Stemmer vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed następną operacją skopiuj zawartość out na urządzenie Głosujący. Pact nie może potwierdzić dostarczenia ani wycofać kopii."
           }
         },
         "pt-BR": {
@@ -4733,6 +5051,12 @@
             "value": "Kopieer out naar het bestand in van het andere apparaat. Zet het antwoord ervan in het bestand in van dit apparaat."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj zawartość out do folderu in drugiego urządzenia. Umieść jego odpowiedź w folderze in tego urządzenia."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4819,6 +5143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieer out naar het bestand in van het andere apparaat. Dit apparaat kan niet weten of het is aangekomen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj zawartość out do folderu in drugiego urządzenia. To urządzenie nie może stwierdzić, czy dotarła."
           }
         },
         "pt-BR": {
@@ -4909,6 +5239,12 @@
             "value": "Kopieer de challenge van out naar het bestand in van de ander. Zet het bewijs van de ander in het bestand in van dit apparaat."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj wyzwanie z folderu out do folderu in drugiej strony. Umieść jej dowód w folderze in tego urządzenia."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4995,6 +5331,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieer het sleutelvoorstel van out naar het bestand in van de ander. Zet de challenge van de ander in het bestand in van dit apparaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj propozycję klucza z folderu out do folderu in drugiej strony. Umieść jej wyzwanie w folderze in tego urządzenia."
           }
         },
         "pt-BR": {
@@ -5085,6 +5427,12 @@
             "value": "Kopieer het bewijs van out naar het bestand in van de ander. Vraag de ander het te verifiëren. Pact kan de aflevering niet bevestigen."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj dowód z folderu out do folderu in drugiej strony. Poproś o jego weryfikację. Pact nie może potwierdzić dostarczenia."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5171,6 +5519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieer het vereiste bestand via USB naar dit apparaat en probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj wymagany plik na to urządzenie przez USB, a potem spróbuj ponownie."
           }
         },
         "pt-BR": {
@@ -5261,6 +5615,12 @@
             "value": "Kopieer je kaart van out naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj swoją kartę z folderu out na wszystkie trzy pozostałe urządzenia. W folderze in tego urządzenia umieszczaj po jednym pliku naraz."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5347,6 +5707,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieer je introductie van out naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj swoje przedstawienie z folderu out na wszystkie trzy pozostałe urządzenia. W folderze in tego urządzenia umieszczaj po jednym pliku naraz."
           }
         },
         "pt-BR": {
@@ -5437,6 +5803,12 @@
             "value": "D1 stelt aparte links in met Carol en D2. D2 kan de toegelaten link gebruiken voor een testcontactcontrole. D2 krijgt geen beheerbevoegdheid."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 konfiguruje osobne połączenia z kontaktem Carol i urządzeniem D2. D2 może używać dopuszczonego połączenia do testowego sprawdzenia kontaktu. Nie otrzymuje uprawnień zarządzania."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5523,6 +5895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 introduceert jouw apparaat en de geverifieerde sleutels ervan bij D2. D2 en dit apparaat moeten daarna hun eigen sleutels rechtstreeks bevestigen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 przedstawi urządzeniu D2 Twoje urządzenie i jego zweryfikowane klucze. Następnie D2 i to urządzenie muszą bezpośrednio potwierdzić własne klucze."
           }
         },
         "pt-BR": {
@@ -5613,6 +5991,12 @@
             "value": "D1 · Bestaand apparaat"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Obecne urządzenie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5699,6 +6083,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 vraagt je de ontvangst van deze testcontactcontrole te bevestigen. Er wordt geen betaling geautoriseerd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 prosi Cię o potwierdzenie odbioru tego testowego sprawdzenia kontaktu. Żadna płatność nie zostaje autoryzowana."
           }
         },
         "pt-BR": {
@@ -5789,6 +6179,12 @@
             "value": "D2 kan na rechtstreekse sleutelbevestiging testcontactcontroles uitwisselen met het gekozen contact. D2 krijgt geen beheerbevoegdheid."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po bezpośrednim potwierdzeniu klucza D2 może wymieniać testowe sprawdzenia kontaktu z wybranym kontaktem. D2 nie otrzymuje uprawnień zarządzania."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5875,6 +6271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · Nieuw apparaat"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Nowe urządzenie"
           }
         },
         "pt-BR": {
@@ -5965,6 +6367,12 @@
             "value": "Deadline %@"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termin %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6051,6 +6459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Testcontactcontrole weigeren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odrzuć testowe sprawdzenie kontaktu"
           }
         },
         "pt-BR": {
@@ -6141,6 +6555,12 @@
             "value": "Ontwikkeltest. Vergelijk de apparaten persoonlijk. Deze test kan geen betaling goedkeuren."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test rozwojowy. Porównajcie urządzenia osobiście. Ten test nie może zatwierdzić płatności."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6227,6 +6647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechtstreekse route bevestigd voor een testcontactcontrole"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezpośrednia trasa potwierdzona dla testowego sprawdzenia kontaktu"
           }
         },
         "pt-BR": {
@@ -6317,6 +6743,12 @@
             "value": "Toelating verwerpen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń zapisane dopuszczanie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6403,6 +6835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De opgeslagen toelating van dit apparaat verwerpen?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunąć dopuszczanie zapisane na tym urządzeniu?"
           }
         },
         "pt-BR": {
@@ -6493,6 +6931,12 @@
             "value": "Dubbele gebeurtenis. Het lokale beleid is niet opnieuw gewijzigd."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powtórzone zdarzenie. Lokalne zasady nie zmieniły się ponownie."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6579,6 +7023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test beëindigen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakończ test"
           }
         },
         "pt-BR": {
@@ -6669,6 +7119,12 @@
             "value": "De test beëindigen?"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakończyć test?"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6755,6 +7211,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechtstreekse X-Wing-challenges en bevestigingen uitwisselen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymieńcie się bezpośrednimi wyzwaniami X-Wing i potwierdzeniami"
           }
         },
         "pt-BR": {
@@ -6845,6 +7307,12 @@
             "value": "Bestanden uitwisselen via USB"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymieńcie pliki przez USB"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6931,6 +7399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Configuratiepakketten voor de privélink uitwisselen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymieńcie się pakietami konfiguracji prywatnego połączenia"
           }
         },
         "pt-BR": {
@@ -7021,6 +7495,12 @@
             "value": "Openbare kaarten uitwisselen met het aangegeven apparaat"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymień się kartami publicznymi ze wskazaną drugą stroną"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7107,6 +7587,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wissel de introductie uit via USB. Kopieer op elk apparaat out naar het bestand in van het andere apparaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymieńcie się przedstawieniami przez USB. Na każdym urządzeniu skopiujcie zawartość out do folderu in drugiego urządzenia."
           }
         },
         "pt-BR": {
@@ -7197,6 +7683,12 @@
             "value": "Wissel het koppelaanbod uit via USB. Kopieer op elk apparaat out naar het bestand in van het andere apparaat."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymieńcie się ofertami parowania przez USB. Na każdym urządzeniu skopiujcie zawartość out do folderu in drugiego urządzenia."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7283,6 +7775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voor Relais exporteren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj dla urządzenia Przekaźnik"
           }
         },
         "pt-BR": {
@@ -7373,6 +7871,12 @@
             "value": "Voor Stemmer exporteren"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj dla urządzenia Głosujący"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7459,6 +7963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opgeslagen pakket opnieuw exporteren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportuj zapisany pakiet ponownie"
           }
         },
         "pt-BR": {
@@ -7549,6 +8059,12 @@
             "value": "Opgeslagen antwoord opnieuw exporteren"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportuj ponownie zapisaną odpowiedź"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7635,6 +8151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporteer apart voor elke ontvanger. De volgende export vervangt out."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj osobno dla każdego odbiorcy. Następny eksport zastępuje zawartość out."
           }
         },
         "pt-BR": {
@@ -7725,6 +8247,12 @@
             "value": "Lijst van Google ophalen en Android-sleutel controleren"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobierz listę Google i sprawdź klucz Androida"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7811,6 +8339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Doorsturen naar Lezer"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekaż do urządzenia Czytelnik"
           }
         },
         "pt-BR": {
@@ -7901,6 +8435,12 @@
             "value": "Doorsturen naar Lezer is geblokkeerd. Daarvoor zijn identiteitsbereik en een gemeenschappelijke kring bij Relais nodig."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekazanie do urządzenia Czytelnik jest zablokowane. Wymaga zakresu tożsamości i wspólnego kręgu u urządzenia Przekaźnik."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7987,6 +8527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Groep %lld van %lld, %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupa %lld z %lld, %@"
           }
         },
         "pt-BR": {
@@ -8077,6 +8623,12 @@
             "value": "Ik heb de volledige kaartcode samen met de ander vergeleken"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potwierdzam porównanie pełnego kodu karty z drugą stroną"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8163,6 +8715,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ik heb de volledige configuratiecode samen met de ander vergeleken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potwierdzam porównanie pełnego kodu konfiguracji z drugą stroną"
           }
         },
         "pt-BR": {
@@ -8253,6 +8811,12 @@
             "value": "Ik heb het bewijs gekopieerd"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potwierdzam skopiowanie dowodu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8339,6 +8903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Komt er een doorgestuurde gebeurtenis binnen, zet die dan op dit apparaat in het bestand in."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli dotrze przekazane zdarzenie, umieść je w folderze in tego urządzenia."
           }
         },
         "pt-BR": {
@@ -8429,6 +8999,12 @@
             "value": "Heeft de andere tester een Android-bevestigingssleutel geregistreerd, lever dan de APK-ondertekenaar aan vanaf je eigen vertrouwde host. De intrekkingslijst ophalen deelt het netwerkadres van dit apparaat met Google."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli druga osoba testująca zarejestrowała klucz potwierdzeń Androida, podaj certyfikat podpisu APK z własnego zaufanego hosta. Pobranie listy unieważnień ujawnia firmie Google adres sieciowy tego urządzenia."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8515,6 +9091,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Controleer persoonlijk alle vier de rollen, het bereik en de kring. Vergelijk de hele kaartcode op alle vier de schermen. Beëindig de test als iets verschilt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdźcie osobiście wszystkie cztery role, zakres i krąg. Porównajcie cały kod karty na wszystkich czterech ekranach. Zakończ test, jeśli cokolwiek się różni."
           }
         },
         "pt-BR": {
@@ -8605,6 +9187,12 @@
             "value": "Controleer persoonlijk alle vier de rollen, het bereik en de kring. Vergelijk de hele introductiecode op alle vier de schermen. Beëindig de test als iets verschilt."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdźcie osobiście wszystkie cztery role, zakres i krąg. Porównajcie cały kod przedstawienia na wszystkich czterech ekranach. Zakończ test, jeśli cokolwiek się różni."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8691,6 +9279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toelating behouden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zachowaj dopuszczanie"
           }
         },
         "pt-BR": {
@@ -8781,6 +9375,12 @@
             "value": "Houd de testapps open. Starten vervangt de vorige testsleutel en routes. Ondertekenen kan twee autorisaties vereisen."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trzymaj aplikacje testowe otwarte. Rozpoczęcie zastępuje poprzedni klucz testowy i trasy. Podpisywanie może wymagać dwóch autoryzacji."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8867,6 +9467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toelating op dit apparaat vergrendelen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokuj dopuszczanie na tym urządzeniu"
           }
         },
         "pt-BR": {
@@ -8957,6 +9563,12 @@
             "value": "Nee"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9043,6 +9655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen bewijs van vertrouwde weergave."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak dowodu zaufanego wyświetlacza."
           }
         },
         "pt-BR": {
@@ -9133,6 +9751,12 @@
             "value": "Het ene apparaat vraagt om een testcontactcontrole. Het andere leest het versleutelde verzoek."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedno urządzenie prosi o testowe sprawdzenie kontaktu. Drugie odczytuje zaszyfrowaną prośbę."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9219,6 +9843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eén testbeleidswijziging. Verzamelaar en Stemmer horen bij dezelfde testidentiteit. Versie 2 verwijdert de testgoedkeuringsbevoegdheid van Stemmer voor de hele identiteit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedna testowa zmiana zasad. Kolektor i Głosujący należą do tej samej tożsamości testowej. Wersja 2 odbiera urządzeniu Głosujący testowe uprawnienie do zatwierdzania dla całej tożsamości."
           }
         },
         "pt-BR": {
@@ -9309,6 +9939,12 @@
             "value": "Eén testbeleidswijziging. Verzamelaar en Stemmer horen bij dezelfde testidentiteit. Versie 2 verwijdert de testgoedkeuringsbevoegdheid van Stemmer alleen voor de relatie met Relais."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedna testowa zmiana zasad. Kolektor i Głosujący należą do tej samej tożsamości testowej. Wersja 2 odbiera urządzeniu Głosujący testowe uprawnienie do zatwierdzania tylko dla relacji z urządzeniem Przekaźnik."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9397,6 +10033,12 @@
             "value": "Eén stem kan het beleid niet wijzigen."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden głos nie może zmienić zasad."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9480,6 +10122,12 @@
           }
         },
         "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -9573,6 +10221,12 @@
             "value": "Pact Test"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9659,6 +10313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact verbergt de inhoud terwijl het scherm wordt opgenomen, gespiegeld of gedeeld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact ukrywa swoją zawartość, gdy ekran jest nagrywany, klonowany lub udostępniany."
           }
         },
         "pt-BR": {
@@ -9749,6 +10409,12 @@
             "value": "Pact heeft de uitwisseling afgewezen. Start een nieuwe test met alle deelnemers."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact odrzucił tę wymianę. Rozpocznijcie nowy test ze wszystkimi uczestnikami."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9835,6 +10501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact heeft deze bewerking afgewezen. Controleer het apparaat, de rol en het invoerbestand voordat je hervat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact odrzucił tę operację. Przed wznowieniem sprawdź urządzenie, rolę i plik wejściowy."
           }
         },
         "pt-BR": {
@@ -9925,6 +10597,12 @@
             "value": "Gekoppeld apparaat"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparowane urządzenie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10011,6 +10689,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het opgeslagen pakket wordt klaargemaakt…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przygotowywanie zapisanego pakietu…"
           }
         },
         "pt-BR": {
@@ -10101,6 +10785,12 @@
             "value": "Zet op dit apparaat de volledige gebeurtenis van Verzamelaar in het bestand in."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umieść kompletne zdarzenie z urządzenia Kolektor w folderze in tego urządzenia."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10187,6 +10877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zet op dit apparaat de versleutelde stem van Stemmer in het bestand in."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umieść zaszyfrowany głos z urządzenia Głosujący w folderze in tego urządzenia."
           }
         },
         "pt-BR": {
@@ -10277,6 +10973,12 @@
             "value": "Zet op dit apparaat het antwoord dat vóór de update is geëxporteerd in het bestand in. De oorspronkelijke deadline geldt nog."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umieść odpowiedź wyeksportowaną przed aktualizacją w folderze in tego urządzenia. Pierwotny termin nadal obowiązuje."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10363,6 +11065,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quorum"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kworum"
           }
         },
         "pt-BR": {
@@ -10453,6 +11161,12 @@
             "value": "%lld van 3 bestanden van anderen gelezen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytano %lld z 3 plików z pozostałych urządzeń"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10539,6 +11253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volgende kaart lezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj następną kartę"
           }
         },
         "pt-BR": {
@@ -10629,6 +11349,12 @@
             "value": "Volgende introductie lezen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj następne przedstawienie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10715,6 +11441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De versleutelde configuratie van de ander lezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj zaszyfrowaną konfigurację drugiej strony"
           }
         },
         "pt-BR": {
@@ -10805,6 +11537,12 @@
             "value": "De openbare kaart van de ander lezen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj kartę publiczną drugiej strony"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10891,6 +11629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De geadresseerde introductie van de bemiddelaar lezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj zaadresowane przedstawienie od pośrednika"
           }
         },
         "pt-BR": {
@@ -10981,6 +11725,12 @@
             "value": "Het rechtstreekse antwoord van het contact lezen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj bezpośrednią odpowiedź kontaktu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11067,6 +11817,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De ondertekende toestemming van het contact lezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj podpisaną zgodę kontaktu"
           }
         },
         "pt-BR": {
@@ -11157,6 +11913,12 @@
             "value": "Het aanbod van het nieuwe apparaat voor dit contact lezen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj ofertę nowego urządzenia dla tego kontaktu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11243,6 +12005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het gekozen contact van de bemiddelaar lezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj wybrany kontakt od pośrednika"
           }
         },
         "pt-BR": {
@@ -11333,6 +12101,12 @@
             "value": "Het ondertekende antwoord op de nieuwe route lezen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj podpisaną odpowiedź na nowej trasie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11419,6 +12193,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De introductie van de ander lezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj przedstawienie drugiej strony"
           }
         },
         "pt-BR": {
@@ -11509,6 +12289,12 @@
             "value": "Het aanbod van de ander lezen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj ofertę drugiej strony"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11595,6 +12381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het verzoek van de ander lezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytaj prośbę drugiej strony"
           }
         },
         "pt-BR": {
@@ -11685,6 +12477,12 @@
             "value": "Lezer"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czytelnik"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11771,6 +12569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Code wordt gelezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytywanie kodu"
           }
         },
         "pt-BR": {
@@ -11861,6 +12665,12 @@
             "value": "De bezitsbewijzen van het nieuwe apparaat ontvangen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbierz dowody posiadania kluczy od nowego urządzenia"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11947,6 +12757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De ondertekende apparaattoelating van de bemiddelaar ontvangen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbierz podpisane dopuszczenie urządzenia od pośrednika"
           }
         },
         "pt-BR": {
@@ -12037,6 +12853,12 @@
             "value": "Ontvangers kunnen de ondertekende stemmen bewaren en tonen. Pact kan een kopie niet terughalen."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbiorcy mogą zachować i pokazywać podpisane głosy. Pact nie może wycofać kopii."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12123,6 +12945,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het opgeslagen antwoord op dit invoerbestand opnieuw uitgeven"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wystaw ponownie zapisaną odpowiedź na ten plik wejściowy"
           }
         },
         "pt-BR": {
@@ -12213,6 +13041,12 @@
             "value": "Relatie met Relais"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relacja z urządzeniem Przekaźnik"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12299,6 +13133,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relais"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekaźnik"
           }
         },
         "pt-BR": {
@@ -12389,6 +13229,12 @@
             "value": "Relais heeft een gemeenschappelijke kring"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekaźnik ma wspólny krąg"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12475,6 +13321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open de toelatingskluis opnieuw om de opgeslagen stap te controleren vóór een volgende overdracht."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed kolejnym przesłaniem otwórz ponownie sejf dopuszczania, aby sprawdzić zapisany krok."
           }
         },
         "pt-BR": {
@@ -12565,6 +13417,12 @@
             "value": "De opgeslagen testcontactcontrole opnieuw sturen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij ponownie zapisane testowe sprawdzenie kontaktu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12651,6 +13509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hervatten vanuit de kluis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wznów z sejfu"
           }
         },
         "pt-BR": {
@@ -12741,6 +13605,12 @@
             "value": "Roteren en voorstel ondertekenen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymień klucz i podpisz propozycję"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12827,6 +13697,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bereik"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakres"
           }
         },
         "pt-BR": {
@@ -12917,6 +13793,12 @@
             "value": "Tweede apparaat"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drugie urządzenie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13003,6 +13885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechtstreekse X-Wing-challenge sturen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij bezpośrednie wyzwanie X-Wing"
           }
         },
         "pt-BR": {
@@ -13093,6 +13981,12 @@
             "value": "De huidige code tonen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż bieżący kod"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13179,6 +14073,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Een weigering voor D2 ondertekenen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisz odrzucenie dla D2"
           }
         },
         "pt-BR": {
@@ -13269,6 +14169,12 @@
             "value": "Een testcontactcontrole voor Carol ondertekenen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisz testowe sprawdzenie kontaktu dla kontaktu Carol"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13355,6 +14261,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Onderteken deze Pact-test met ML-DSA-87."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisz ten test Pact kluczem ML-DSA-87."
           }
         },
         "pt-BR": {
@@ -13445,6 +14357,12 @@
             "value": "Onderteken deze Pact-test met P-256."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisz ten test Pact kluczem P-256."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13531,6 +14449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Onderteken deze test met de ML-DSA-87-beheersleutel."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisz ten test kluczem zarządzania ML-DSA-87."
           }
         },
         "pt-BR": {
@@ -13621,6 +14545,12 @@
             "value": "Onderteken deze test met de P-256-beheersleutel."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisz ten test kluczem zarządzania P-256."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13707,6 +14637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Een bevestiging van de testcontactcontrole ondertekend"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potwierdzenie testowego sprawdzenia kontaktu podpisane"
           }
         },
         "pt-BR": {
@@ -13797,6 +14733,12 @@
             "value": "Een weigering ondertekend"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odrzucenie podpisane"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13883,6 +14825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toelating starten als %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozpocznij dopuszczanie jako %@"
           }
         },
         "pt-BR": {
@@ -13973,6 +14921,12 @@
             "value": "Koppelen starten"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozpocznij parowanie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14059,6 +15013,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quorumtest starten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozpocznij test kworum"
           }
         },
         "pt-BR": {
@@ -14149,6 +15109,12 @@
             "value": "Tik op een groep om die te markeren tijdens het lezen. Dit bevestigt geen overeenkomst."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dotknij grupy, aby ją wyróżnić podczas czytania. To nie potwierdza zgodności."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14232,6 +15198,12 @@
           }
         },
         "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Test"
@@ -14325,6 +15297,12 @@
             "value": "Testcontactcontrole\\nVan gekoppeld apparaat %@\\nBevestig dat je dit testverzoek hebt ontvangen, of weiger. Er wordt geen betaling geautoriseerd."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testowe sprawdzenie kontaktu\nOd sparowanego urządzenia %@\nPotwierdź odbiór tej prośby testowej albo ją odrzuć. Żadna płatność nie zostaje autoryzowana."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14411,6 +15389,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De wijziging is mogelijk opgeslagen. Deze sessie is beëindigd. Beëindig de test op alle apparaten en koppel opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmiana może być zapisana. Ta sesja się zakończyła. Zakończ test na wszystkich urządzeniach i sparujcie je ponownie."
           }
         },
         "pt-BR": {
@@ -14501,6 +15485,12 @@
             "value": "De code is niet beschikbaar. Beëindig deze test."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod jest niedostępny. Zakończ ten test."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14587,6 +15577,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De deadline is verstreken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termin minął."
           }
         },
         "pt-BR": {
@@ -14677,6 +15673,12 @@
             "value": "De volledige code komt overeen op beide apparaten"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pełny kod jest zgodny na obu urządzeniach"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14763,6 +15765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De bewerking is mislukt. Start een nieuwe test."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operacja się nie powiodła. Rozpocznij nowy test."
           }
         },
         "pt-BR": {
@@ -14853,6 +15861,12 @@
             "value": "Het gekoppelde apparaat heeft de testcontactcontrole bevestigd"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparowane urządzenie potwierdziło testowe sprawdzenie kontaktu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14939,6 +15953,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het gekoppelde apparaat heeft de testcontactcontrole geweigerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparowane urządzenie odrzuciło testowe sprawdzenie kontaktu"
           }
         },
         "pt-BR": {
@@ -15029,6 +16049,12 @@
             "value": "De vraagsteller kan je goedkeuring aan anderen tonen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osoba, która prosi, może pokazać Twoje zatwierdzenie innym"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15115,6 +16141,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het antwoord kwam binnen vijf minuten aan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpowiedź dotarła w ciągu pięciu minut."
           }
         },
         "pt-BR": {
@@ -15331,6 +16363,36 @@
             }
           }
         },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prośba wygasa za %lld minutę."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prośba wygasa za %lld minuty."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prośba wygasa za %lld minut."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prośba wygasa za %lld minuty."
+                }
+              }
+            }
+          }
+        },
         "pt-BR": {
           "variations": {
             "plural": {
@@ -15485,6 +16547,12 @@
             "value": "Het verzoek eindigt over 1 minuut."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prośba wygasa za 1 minutę."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15571,6 +16639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het verzoek eindigt over minder dan 1 minuut."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prośba wygasa za mniej niż minutę."
           }
         },
         "pt-BR": {
@@ -15661,6 +16735,12 @@
             "value": "Dit verzoek of deze sessie is niet meer actueel. Start een andere test."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prośba lub sesja nie jest już aktualna. Rozpocznij kolejny test."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15747,6 +16827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De test kon geen actuele intrekkingsgegevens van Google ophalen. De sessie is beëindigd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test nie mógł pobrać aktualnych danych o unieważnieniach z Google. Sesja się zakończyła."
           }
         },
         "pt-BR": {
@@ -15837,6 +16923,12 @@
             "value": "De test kon een beveiligd bestand niet lezen of schrijven. Controleer de bestanden en begin opnieuw."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test nie mógł odczytać ani zapisać chronionego pliku. Sprawdź pliki i zacznij od nowa."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15923,6 +17015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De onvoltooide uitwisseling eindigt. Iedereen in de test moet dan opnieuw beginnen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niedokończona wymiana się kończy. Wszyscy uczestnicy testu muszą zacząć od nowa."
           }
         },
         "pt-BR": {
@@ -16013,6 +17111,12 @@
             "value": "Dit apparaat"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To urządzenie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16099,6 +17203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dit beëindigt lokaal herstel en herhaalde exports. Pakketten die al naar andere apparaten zijn gekopieerd, blijven daar."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To kończy lokalne odzyskiwanie i powtórne eksporty. Pakiety już skopiowane na inne urządzenia tam zostają."
           }
         },
         "pt-BR": {
@@ -16189,6 +17299,12 @@
             "value": "Dit vervangt out. De vorige X-Wing-sleutel kan nog maximaal 24 uur ontvangen. Een herstart, een onzekere klok of een nieuwe rotatie beëindigt deze periode. De deadline van het verzoek blijft gelijk."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To zastępuje zawartość out. Poprzedni klucz X-Wing może tylko odbierać przez maksymalnie 24 godziny. Ponowne uruchomienie, niepewny zegar lub kolejna wymiana klucza kończą ten okres. Termin prośby się nie zmienia."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16275,6 +17391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deze stap is niet meer beschikbaar. Hervat een openstaande toelating vóór de oorspronkelijke deadline, of annuleer die voordat je opnieuw begint."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten krok nie jest już dostępny. Wznów oczekujące dopuszczanie przed pierwotnym terminem albo anuluj je przed ponownym rozpoczęciem."
           }
         },
         "pt-BR": {
@@ -16365,6 +17487,12 @@
             "value": "Ontgrendel dit apparaat in dezelfde opstartsessie binnen de oorspronkelijke vijf minuten om na een herstart verder te gaan."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aby kontynuować po ponownym uruchomieniu aplikacji, odblokuj to urządzenie w tym samym uruchomieniu systemu w ciągu pierwotnych pięciu minut."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16451,6 +17579,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wil je een offline antwoord testen, bewaar dan het geëxporteerde antwoord van de ander op de vertrouwde host voordat je roteert."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aby przetestować odpowiedź offline, przed wymianą klucza zapisz wyeksportowaną odpowiedź drugiej strony na zaufanym hoście."
           }
         },
         "pt-BR": {
@@ -16541,6 +17675,12 @@
             "value": "Zet testbestanden over via een vertrouwde USB-host. De host kan kopieën bewaren."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenoś pliki testowe przez zaufanego hosta USB. Host może przechowywać kopie."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16627,6 +17767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Proef voltooid"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próba zakończona"
           }
         },
         "pt-BR": {
@@ -16717,6 +17863,12 @@
             "value": "De sleutel van het contact is bijgewerkt. Pact kan het opgeslagen antwoord niet opnieuw exporteren en een eerdere kopie niet terughalen."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucz kontaktu zaktualizowany. Pact nie może ponownie wyeksportować zapisanej odpowiedzi ani wycofać wcześniejszej kopii."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16803,6 +17955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De sleutel van het contact is bijgewerkt. Dit verzoek is gesloten. Beëindig deze test op beide apparaten en koppel opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucz kontaktu zaktualizowany. Ta prośba jest zamknięta. Zakończ ten test na obu urządzeniach i sparuj je ponownie."
           }
         },
         "pt-BR": {
@@ -16893,6 +18051,12 @@
             "value": "Gebruik vier apparaten. Geef elk een andere rol. Kies op alle vier hetzelfde bereik en dezelfde kring."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj czterech urządzeń. Każdemu przydziel inną rolę. Na wszystkich czterech wybierz ten sam zakres i krąg."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16979,6 +18143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kluiscontroles voor deze beslissing: %lld. Pact controleert de opdracht, maakt het bestand klaar en controleert de export. Je autoriseert ook beide ondertekeningssleutels."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrole sejfu dla tej decyzji: %lld. Pact sprawdza polecenie, przygotowuje plik i sprawdza eksport. Autoryzujesz też oba klucze podpisu."
           }
         },
         "pt-BR": {
@@ -17069,6 +18239,12 @@
             "value": "Beide stemmen geverifieerd en versie 2 hier toegepast."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikowano oba głosy i zastosowano tutaj wersję 2."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -17155,6 +18331,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gebeurtenis verifiëren en toepassen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikuj i zastosuj zdarzenie"
           }
         },
         "pt-BR": {
@@ -17245,6 +18427,12 @@
             "value": "Nog een kopie verifiëren"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikuj kolejną kopię"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -17331,6 +18519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Binnenkomend pakket verifiëren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikuj przychodzący pakiet"
           }
         },
         "pt-BR": {
@@ -17421,6 +18615,12 @@
             "value": "Bewijs verifiëren en sleutel van contact bijwerken"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikuj dowód i zaktualizuj klucz kontaktu"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -17507,6 +18707,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het antwoord van de ander verifiëren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikuj odpowiedź drugiej strony"
           }
         },
         "pt-BR": {
@@ -17597,6 +18803,12 @@
             "value": "Stem verifiëren en gebeurtenis toepassen"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikuj głos i zastosuj zdarzenie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -17683,6 +18895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versie 1 naar 2 voor alleen de relatie met Relais. De testgoedkeuringsbevoegdheid van Stemmer (%@) wordt verwijderd. Beide beheerbevoegdheden blijven. Verzamelaar en Stemmer moeten allebei ondertekenen. Er wordt geen betaling geautoriseerd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmiana wersji 1 na 2 tylko dla relacji z urządzeniem Przekaźnik. Usuwa testowe uprawnienie do zatwierdzania urządzeniu Głosujący (%@). Oba uprawnienia zarządzania pozostają. Kolektor i Głosujący muszą złożyć podpisy. Żadna płatność nie zostaje autoryzowana."
           }
         },
         "pt-BR": {
@@ -17773,6 +18991,12 @@
             "value": "Versie 1 naar 2 voor de testidentiteit. De testgoedkeuringsbevoegdheid van Stemmer (%@) wordt verwijderd. Beide beheerbevoegdheden blijven. Verzamelaar en Stemmer moeten allebei ondertekenen. Er wordt geen betaling geautoriseerd."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmiana wersji 1 na 2 dla tożsamości testowej. Usuwa testowe uprawnienie do zatwierdzania urządzeniu Głosujący (%@). Oba uprawnienia zarządzania pozostają. Kolektor i Głosujący muszą złożyć podpisy. Żadna płatność nie zostaje autoryzowana."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -17859,6 +19083,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stemmen om de testbevoegdheid te verwijderen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Głosuj za usunięciem uprawnienia testowego"
           }
         },
         "pt-BR": {
@@ -17949,6 +19179,12 @@
             "value": "Stemmer"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Głosujący"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -18035,6 +19271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wachten op een bestand"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oczekiwanie na plik"
           }
         },
         "pt-BR": {
@@ -18125,6 +19367,12 @@
             "value": "Wachten op de bewerking"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oczekiwanie na operację"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -18211,6 +19459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Als je goedkeurt, ondertekent dit apparaat je antwoord. De vraagsteller bewaart het ondertekende antwoord. Die persoon kan het aan anderen tonen, en zij kunnen controleren dat dit apparaat het heeft ondertekend. Pact kan een ondertekend antwoord niet terugnemen. Pact bepaalt niet of een ondertekend antwoord rechtsgevolg heeft."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy zatwierdzasz, to urządzenie podpisuje Twoją odpowiedź. Osoba, która prosi, zachowuje podpisaną odpowiedź. Może ją pokazać innym osobom, a one mogą sprawdzić, że to urządzenie ją podpisało. Pact nie może wycofać podpisanej odpowiedzi. Pact nie rozstrzyga, czy podpisana odpowiedź ma skutek prawny."
           }
         },
         "pt-BR": {
@@ -18301,6 +19555,12 @@
             "value": "Hele testidentiteit"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cała tożsamość testowa"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -18387,6 +19647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ja"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tak"
           }
         },
         "pt-BR": {
@@ -18477,6 +19743,12 @@
             "value": "Je hebt een bevestiging voor D2 ondertekend."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potwierdzenie dla D2 ma Twój podpis."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -18565,6 +19837,12 @@
             "value": "Je hebt een weigering voor D2 ondertekend."
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odrzucenie dla D2 ma Twój podpis."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -18651,6 +19929,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "contact"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kontakt"
           }
         },
         "pt-BR": {

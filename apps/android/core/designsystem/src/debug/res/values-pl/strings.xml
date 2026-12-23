@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">Klucze zweryfikowano osobiście</string>
+    <string name="preview_fact_device">Odpowiedź pochodzi z dozwolonego urządzenia kontaktu Boris</string>
+    <string name="preview_fact_request">Prośba z tymi danymi płatności jest potwierdzona</string>
+    <string name="preview_fact_fresh">To odpowiedź na Twoją aktualną prośbę</string>
+    <string name="preview_fact_check">Potrzebne jest nowe sprawdzenie</string>
+    <string name="preview_fact_check_detail">Pact nie mógł pobrać aktualnych danych kluczy tego kontaktu.</string>
+
+    <string name="preview_section_terms">Warunki</string>
+    <string name="preview_section_result">Wynik</string>
+    <string name="preview_term_amount">Kwota</string>
+    <string name="preview_term_payee">Odbiorca</string>
+    <string name="preview_term_account">Konto</string>
+    <string name="preview_term_purpose">Tytuł</string>
+    <string name="preview_term_answer_by">Odpowiedz do</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Czynsz za grudzień, mieszkanie na drugim piętrze</string>
+    <string name="preview_value_answer_by">2 grudnia 2026, 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Pixel kontaktu Boris</string>
+</resources>

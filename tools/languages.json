@@ -182,5 +182,32 @@
     "\\b(?:de\\s+)?(?:overdracht|overschrijving|overboeking)\\s+is\\s+veilig\\b",
     "\\b(?:kan|kunnen)\\s+(?:niet|nooit)\\s+(?:worden\\s+)?(?:gehackt|gekraakt|gebroken|vervalst)\\b",
     "\\b(?:niet|nooit)\\s+(?:gehackt|gekraakt|gebroken|vervalst)\\s+(?:kan|kunnen)\\s+worden\\b"
+  ],
+  "pl": [
+    "\\bniełamliw\\w*",
+    "\\bnie(?:z?hakowaln|łamaln|fałszowaln|podrabialn)\\w*",
+    "\\bniezłomn\\w*\\s+(?:szyfr|zabezpiecz|ochron)\\w*",
+    "\\bnie(?:możliw\\w*|\\s+do)\\s+(?:do\\s+)?(?:z|s|po|prze)?(?:łama|hakow|hackow|drobi|drabia|fałszow|włama)\\w*",
+    "\\b(?:złamani|zhakowani|zhackowani|podrobieni|sfałszowani)\\w*\\s+(?:(?:nie\\s+)?jest\\s+)?(?:niemożliw|wykluczon)\\w*",
+    "\\bnie\\s+(?:można|da\\s+się|sposób)\\s+(?:\\w+\\s+){0,2}?(?:z|s|po|w|prze)?(?:hakować|hackować|łamać|podrobić|podrabiać|fałszować|włamać)\\b",
+    "\\bnie\\s+(?:może|mogą|zostanie|zostaną)\\s+(?:(?:nigdy|zostać|być)\\s+){0,3}(?:z|s|po|prze)?(?:hakowan|hackowan|łaman|drobion|fałszowan)\\w*",
+    "\\bkwantowo[-\\s]?(?:bezpieczn|odporn)\\w*",
+    "\\b(?:bezpieczn|odporn)\\w*\\s+kwantowo\\b",
+    "\\bkwantoodporn\\w*",
+    "\\bodporn\\w*\\s+na\\s+(?:atak\\w*\\s+)?(?:komputer\\w*\\s+)?kwant\\w*",
+    "\\b(?:oszustwo|włamanie|atak|fałszerstwo|podrobienie)\\s+(?:(?:jest|są|będzie)\\s+)?(?:niemożliw|wykluczon)\\w*",
+    "\\b(?:oszustw|włamani|atak|fałszerstw|podrobieni)\\w*\\s+nie\\s+(?:jest|są)\\s+możliw\\w*",
+    "\\bniemożliw\\w*\\s+(?:(?:jest|są)\\s+)?(?:oszustw|atak|fałszerstw)\\w*",
+    "(?<!\\bnie )\\bwyklucza\\s+(?:\\w+\\s+)?(?:oszustw|włamani|fałszerstw)\\w*",
+    "(?:\\b100\\s*%|\\bstuprocentowo|\\bw\\s+stu\\s+procentach|\\bw\\s+100\\s+procentach|(?<!nie jest )\\bw\\s+pełni|\\bcałkowicie|\\bcałkiem|\\bzupełnie|\\babsolutnie|\\bdoskonale|\\bidealnie|\\btotalnie|\\bkompletnie|\\bperfekcyjnie|\\bgwarantowanie)\\s+(?:w\\s+pełni\\s+)?(?:bezpieczn|zabezpieczon|chronion)\\w*",
+    "(?<!nie daje )\\b(?:pełn|całkowit|absolutn|gwarantowan|stuprocentow)\\w*\\s+bezpieczeństw\\w*",
+    "\\b(?:gwarantuj\\w*|gwarancj\\w*)\\s+bezpieczeństw\\w*",
+    "\\bbezpieczeństwo\\s+(?:jest\\s+)?gwarantowane\\b",
+    "\\bgwarantowan\\w*\\s+bezpieczn\\w*",
+    "\\bbezpieczn\\w*\\s+(?:w\\s+100\\s*%|w\\s+stu\\s+procentach|w\\s+pełni\\b)",
+    "\\b(?:wojskow|militarn)\\w*\\s+(?:poziom|klas|standard|jakoś|szyfrowan|ochron|zabezpiecze)\\w*",
+    "\\b(?:poziom|klas|standard|jakoś|szyfrowani|ochron|zabezpieczeni)\\w*\\s+(?:wojskow|militarn)\\w*",
+    "\\b(?:przelew|transfer|płatnoś|transakcj|przesłani|przesyłani)\\w*\\s+(?:(?:jest|są|będzie|będą)\\s+)?(?:w\\s+pełni\\s+)?bezpieczn(?:y|a|e|i)\\b",
+    "\\bbezpieczn(?:y|a|e)\\s+(?:przelew|transfer|płatność|transakcja)\\b"
   ]
 }

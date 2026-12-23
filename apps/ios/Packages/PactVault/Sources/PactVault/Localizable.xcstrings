@@ -64,6 +64,12 @@
             "value" : "Sluiten"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamknij"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -157,6 +163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actie geannuleerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Działanie anulowane"
           }
         },
         "pt-BR" : {
@@ -254,6 +266,12 @@
             "value" : "Anna en Boris ontmoetten elkaar om hun telefoons te koppelen. De randen van een in tweeën gedeelde afspraak passen in elkaar. Beide codes moeten op beide telefoons overeenkomen. Verschilt er één teken, stop dan."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna i Boris spotkali się, aby sparować swoje telefony. Krawędzie rozdzielonej umowy pasują do siebie. Oba kody muszą się zgadzać na obu telefonach. Jeśli różni się choć jeden znak, przerwij."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -347,6 +365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna stuurt een versleuteld verzoek naar de telefoon die ze aan Boris heeft gekoppeld. Het noemt de ontvanger, het bedrag en de deadline voor een antwoord."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna wysyła zaszyfrowaną prośbę na telefon powiązany z Borisem. Prośba wskazuje odbiorcę, kwotę i termin odpowiedzi."
           }
         },
         "pt-BR" : {
@@ -444,6 +468,12 @@
             "value" : "Bij de laatste controle bewaarde Pact versie %@ van de ontvangersleutel nog."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przy ostatnim sprawdzeniu Pact zachował wersję %@ klucza odbiorcy."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -537,6 +567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terug"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstecz"
           }
         },
         "pt-BR" : {
@@ -634,6 +670,12 @@
             "value" : "Beide telefoons tonen dezelfde voorbeeldcode. 2, 4, 7."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oba telefony pokazują ten sam przykładowy kod. 2, 4, 7."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -727,6 +769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes gereserveerd voor openstaande verzoeken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajty zarezerwowane na otwarte prośby"
           }
         },
         "pt-BR" : {
@@ -824,6 +872,12 @@
             "value" : "Geannuleerd"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anulowane"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -917,6 +971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opschonen behoudt de geschiedenis van beslissingen en maakt geen ruimte voor nieuwe records."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czyszczenie zachowuje historię decyzji i nie zwalnia miejsca na nowe wpisy."
           }
         },
         "pt-BR" : {
@@ -1014,6 +1074,12 @@
             "value" : "Uitwisselen staat uit in de releaseversie. De protocolprofielen moeten nog worden goedgekeurd."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymiana jest wyłączona w wersji produkcyjnej. Profile protokołu nadal wymagają zatwierdzenia."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1107,6 +1173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hoe kun je een verzoek om geld controleren? Dit voorbeeld koppelt geen telefoons en stuurt geen verzoeken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak można sprawdzić prośbę o pieniądze? Ten przykład nie paruje telefonów ani nie wysyła próśb."
           }
         },
         "pt-BR" : {
@@ -1204,6 +1276,12 @@
             "value" : "In deze testversie kun je een kluis instellen, koppelen met een contact en verzoeken sturen. De oefeningen gebruiken voorbeeldgegevens. Ze koppelen nooit telefoons en sturen nooit verzoeken."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W tej wersji testowej możesz skonfigurować sejf, sparować się z kontaktem i wysyłać prośby. Ćwiczenia używają przykładowych danych. Nigdy nie parują telefonów ani nie wysyłają próśb."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1297,6 +1375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleutelversie %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja klucza %@"
           }
         },
         "pt-BR" : {
@@ -1394,6 +1478,12 @@
             "value" : "Pact versleutelt de opgeslagen gegevens met een nieuwe sleutel. Je gegevens blijven. Je kunt niet terug naar de vorige sleutel."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact szyfruje zapisane dane nowym kluczem. Twoje dane zostają. Nie można wrócić do poprzedniego klucza."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1487,6 +1577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Records"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisy"
           }
         },
         "pt-BR" : {
@@ -1584,6 +1680,12 @@
             "value" : "Records gereserveerd voor openstaande verzoeken"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisy zarezerwowane na otwarte prośby"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1677,6 +1779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De versleutelingssleutel roteren?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymienić klucz szyfrowania?"
           }
         },
         "pt-BR" : {
@@ -1774,6 +1882,12 @@
             "value" : "Opslag, bytes"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pamięć, bajty"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1867,6 +1981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Het antwoord is nee."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedź brzmi: nie."
           }
         },
         "pt-BR" : {
@@ -1964,6 +2084,12 @@
             "value" : "Annuleren"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anuluj"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2057,6 +2183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wijziging niet bevestigd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmiana niepotwierdzona"
           }
         },
         "pt-BR" : {
@@ -2154,6 +2286,12 @@
             "value" : "Versleutelingssleutel wordt gewijzigd"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmienianie klucza szyfrowania"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2247,6 +2385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ontvangersleutel wordt gewijzigd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmienianie klucza odbiorcy"
           }
         },
         "pt-BR" : {
@@ -2344,6 +2488,12 @@
             "value" : "Opnieuw controleren"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź ponownie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2437,6 +2587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opslag van de ontvangersleutel controleren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź przechowywanie klucza odbiorcy"
           }
         },
         "pt-BR" : {
@@ -2534,6 +2690,12 @@
             "value" : "De laatste wijziging controleren"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź ostatnią zmianę"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2627,6 +2789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Controleer de voorwaarden en de deadline. Goedkeuring geldt alleen voor dat verzoek. Fraude kan er niet mee worden uitgesloten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź warunki i termin. Zatwierdzenie dotyczy tylko tej prośby. Nie wyklucza oszustwa."
           }
         },
         "pt-BR" : {
@@ -2724,6 +2892,12 @@
             "value" : "Controleer je toegangscode in Instellingen. Pact heeft een toegangscode nodig om de kluis op dit apparaat te beschermen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź kod urządzenia w Ustawieniach. Pact potrzebuje kodu, aby chronić sejf na tym urządzeniu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2817,6 +2991,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opslag van de ontvangersleutel wordt gecontroleerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdzanie przechowywania klucza odbiorcy"
           }
         },
         "pt-BR" : {
@@ -2914,6 +3094,12 @@
             "value" : "Kluis wordt gecontroleerd"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdzanie sejfu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3007,6 +3193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vergelijk."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porównanie."
           }
         },
         "pt-BR" : {
@@ -3104,6 +3296,12 @@
             "value" : "Doorgaan met instellen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuuj konfigurację"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3197,6 +3395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ga verder met instellen op dit apparaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuuj konfigurację na tym urządzeniu."
           }
         },
         "pt-BR" : {
@@ -3294,6 +3498,12 @@
             "value" : "Instellen wordt hervat"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuowanie konfiguracji"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3387,6 +3597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kluis maken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utwórz sejf"
           }
         },
         "pt-BR" : {
@@ -3484,6 +3700,12 @@
             "value" : "Kluis wordt gemaakt"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tworzenie sejfu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3577,6 +3799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beslis."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decyzja."
           }
         },
         "pt-BR" : {
@@ -3674,6 +3902,12 @@
             "value" : "Authenticatie op dit apparaat is tijdelijk niet beschikbaar. Controleer het later opnieuw."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uwierzytelnianie urządzenia jest chwilowo niedostępne. Sprawdź ponownie później."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3767,6 +4001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ondersteuning van het apparaat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zgodność urządzenia"
           }
         },
         "pt-BR" : {
@@ -3864,6 +4104,12 @@
             "value" : "Versleutelingssleutel gewijzigd."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucz szyfrowania zmieniony."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3957,6 +4203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exacte voorwaarden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokładne warunki."
           }
         },
         "pt-BR" : {
@@ -4054,6 +4306,12 @@
             "value" : "Voorbeeld · %lld van %lld"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przykład · %lld z %lld"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4147,6 +4405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bekende stem."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znajomy głos."
           }
         },
         "pt-BR" : {
@@ -4244,6 +4508,12 @@
             "value" : "Gezin"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rodzina"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4337,6 +4607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naar de kluis"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejdź do sejfu"
           }
         },
         "pt-BR" : {
@@ -4434,6 +4710,12 @@
             "value" : "Haptische feedback"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wibracje"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4527,6 +4809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hoe Pact werkt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak działa Pact"
           }
         },
         "pt-BR" : {
@@ -4624,6 +4912,12 @@
             "value" : "Open in Instellingen “Face ID en toegangscode” en zet een toegangscode aan."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W Ustawieniach otwórz „Face ID i kod” i włącz kod."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4717,6 +5011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open in Instellingen “Touch ID en toegangscode” en zet een toegangscode aan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W Ustawieniach otwórz „Touch ID i kod” i włącz kod."
           }
         },
         "pt-BR" : {
@@ -4814,6 +5114,12 @@
             "value" : "Zet in Instellingen een toegangscode voor het apparaat aan."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W Ustawieniach włącz kod urządzenia."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4907,6 +5213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In deze versie kun je een kluis op je telefoon instellen. De oefeningen gebruiken voorbeeldgegevens. Ze koppelen nooit telefoons en sturen nooit verzoeken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W tej wersji możesz skonfigurować sejf na telefonie. Ćwiczenia używają przykładowych danych. Nigdy nie parują telefonów ani nie wysyłają próśb."
           }
         },
         "pt-BR" : {
@@ -5004,6 +5316,12 @@
             "value" : "Sleutel voor binnenkomende verzoeken"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucz dla przychodzących próśb"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5097,6 +5415,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Het begint"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Początek"
           }
         },
         "pt-BR" : {
@@ -5194,6 +5518,12 @@
             "value" : "Kluis vergrendelen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokuj sejf"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5287,6 +5617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Als je de kluis vergrendelt, wordt de niet-opgeslagen naam verworpen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokowanie sejfu odrzuca niezapisaną nazwę."
           }
         },
         "pt-BR" : {
@@ -5384,6 +5720,12 @@
             "value" : "Ontmoet elkaar."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spotkanie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5477,6 +5819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mijn kluis"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mój sejf"
           }
         },
         "pt-BR" : {
@@ -5574,6 +5922,12 @@
             "value" : "Volgende scène"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Następna scena"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5667,6 +6021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eén verzoek."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedna prośba."
           }
         },
         "pt-BR" : {
@@ -5764,6 +6124,12 @@
             "value" : "Open op dit apparaat"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz na tym urządzeniu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5854,6 +6220,12 @@
           }
         },
         "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -5954,6 +6326,12 @@
             "value" : "Pact heeft geen toegang tot de kluis. Ontgrendel je apparaat en controleer opnieuw."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie ma dostępu do sejfu. Odblokuj urządzenie i sprawdź ponownie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6047,6 +6425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact kan deze indeling niet lezen. Controleer de kluis opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie może odczytać tego formatu. Sprawdź sejf ponownie."
           }
         },
         "pt-BR" : {
@@ -6144,6 +6528,12 @@
             "value" : "Pact kan de kluis niet verifiëren. Bewaar de gegevens en controleer het apparaat opnieuw."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie może zweryfikować sejfu. Zachowaj dane i sprawdź urządzenie ponownie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6237,6 +6627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact controleert opnieuw als je terugkomt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact sprawdzi ponownie po Twoim powrocie."
           }
         },
         "pt-BR" : {
@@ -6334,6 +6730,12 @@
             "value" : "Pact kon de bewerking niet voltooien. Probeer het opnieuw."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie mógł wykonać operacji. Spróbuj ponownie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6427,6 +6829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact bewaart je versleutelde gegevens op dit apparaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact przechowuje Twoje zaszyfrowane dane na tym urządzeniu."
           }
         },
         "pt-BR" : {
@@ -6524,6 +6932,12 @@
             "value" : "Pauzeren"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauza"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6617,6 +7031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Persoonlijk"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osobisty"
           }
         },
         "pt-BR" : {
@@ -6714,6 +7134,12 @@
             "value" : "Afspelen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odtwórz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6807,6 +7233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voorkeuren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferencje"
           }
         },
         "pt-BR" : {
@@ -6904,6 +7336,12 @@
             "value" : "Een voorbeeldantwoord lezen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytaj przykładową odpowiedź"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6997,6 +7435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Echt verzoek?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prawdziwa prośba?"
           }
         },
         "pt-BR" : {
@@ -7094,6 +7538,12 @@
             "value" : "Ontvangersleutel gewijzigd."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucz odbiorcy zmieniony."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7187,6 +7637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versleutelingssleutel roteren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymień klucz szyfrowania"
           }
         },
         "pt-BR" : {
@@ -7284,6 +7740,12 @@
             "value" : "Sleutel roteren"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymień klucz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7377,6 +7839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ontvangersleutel roteren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymień klucz odbiorcy"
           }
         },
         "pt-BR" : {
@@ -7474,6 +7942,12 @@
             "value" : "De ontvangersleutel roteren?"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymienić klucz odbiorcy?"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7567,6 +8041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naam opslaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisz nazwę"
           }
         },
         "pt-BR" : {
@@ -7664,6 +8144,12 @@
             "value" : "Opgeslagen naam"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisana nazwa"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7757,6 +8243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naam wordt opgeslagen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisywanie nazwy"
           }
         },
         "pt-BR" : {
@@ -7854,6 +8346,12 @@
             "value" : "Een voorbeeld bekijken"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz przykład"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7947,6 +8445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stel een toegangscode in"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustaw kod urządzenia"
           }
         },
         "pt-BR" : {
@@ -8044,6 +8548,12 @@
             "value" : "Het instellen is niet voltooid"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfiguracja niedokończona"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8137,6 +8647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aanmelden geannuleerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logowanie anulowane"
           }
         },
         "pt-BR" : {
@@ -8234,6 +8750,12 @@
             "value" : "Ondertekend antwoord."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpisana odpowiedź."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8327,6 +8849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iemand die klinkt als Boris belt Anna en vraagt haar geld over te maken. Ze hangt op. Hoe kan ze controleren wie het verzoek heeft gedaan?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ktoś o głosie podobnym do głosu Borisa dzwoni do Anny i prosi o przelew. Anna się rozłącza. Jak sprawdzić, kto stoi za prośbą?"
           }
         },
         "pt-BR" : {
@@ -8424,6 +8952,12 @@
             "value" : "Opgeslagen gegevens"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisane dane"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8517,6 +9051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De wijziging is mogelijk opgeslagen. Ontgrendel de kluis om dat te controleren. Pact herhaalt de wijziging niet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmiana może być zapisana. Odblokuj sejf, aby to sprawdzić. Pact nie powtórzy zmiany."
           }
         },
         "pt-BR" : {
@@ -8614,6 +9154,12 @@
             "value" : "De versleutelingssleutel beschermt gegevens op dit apparaat. Als je hem wijzigt, blijven je opgeslagen gegevens."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucz szyfrowania chroni dane na tym urządzeniu. Jego zmiana zachowuje zapisane dane."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8707,6 +9253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Het nummer wordt hoger als je de sleutel wijzigt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liczba rośnie przy każdej zmianie klucza."
           }
         },
         "pt-BR" : {
@@ -8804,6 +9356,12 @@
             "value" : "De vorige sleutel kan nog maximaal 24 uur alleen verzoeken ontvangen. Een herstart, een onzekere klok of een nieuwe rotatie beëindigt deze periode direct. Daarna kan Pact geen verzoeken voor de vorige sleutel openen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poprzedni klucz może tylko odbierać prośby przez maksymalnie 24 godziny. Ponowne uruchomienie, niepewny zegar lub kolejna wymiana klucza od razu kończą ten okres. Potem Pact nie może otwierać próśb dla poprzedniego klucza."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8897,6 +9455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De ontvangersleutel opent binnenkomende verzoeken. Een aparte sleutel beschermt opgeslagen gegevens."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucz odbiorcy otwiera przychodzące prośby. Zapisane dane chroni osobny klucz."
           }
         },
         "pt-BR" : {
@@ -8994,6 +9558,12 @@
             "value" : "De opgeslagen naam is veranderd. Kies opnieuw een naam of gebruik de opgeslagen naam."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisana nazwa się zmieniła. Wybierz nazwę ponownie lub użyj zapisanej."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9087,6 +9657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De telefoon die Anna aan Boris heeft gekoppeld, heeft een weigering voor dit verzoek ondertekend. Anna maakt geen geld over."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon, który Anna powiązała z Borisem, podpisał odmowę dla tej prośby. Anna nie wysyła pieniędzy."
           }
         },
         "pt-BR" : {
@@ -9184,6 +9760,12 @@
             "value" : "De opgeslagen ontvangersleutel hoort bij deze kluis."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisany klucz odbiorcy pasuje do tego sejfu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9277,6 +9859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De kluis is veranderd. Ontgrendel hem opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejf się zmienił. Odblokuj go ponownie."
           }
         },
         "pt-BR" : {
@@ -9374,6 +9962,12 @@
             "value" : "De kluis is vergrendeld. Controleer hem opnieuw om te ontgrendelen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejf jest zablokowany. Sprawdź go ponownie, aby go odblokować."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9467,6 +10061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deze controles testen de toegang tot de kluis niet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te kontrole nie sprawdzają dostępu do sejfu."
           }
         },
         "pt-BR" : {
@@ -9564,6 +10164,12 @@
             "value" : "Dit apparaat heeft geen beveiligde hardware voor sleutels. De kluis bewaart zijn sleutels in de sleutelhanger van het systeem."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To urządzenie nie ma chronionego sprzętu do przechowywania kluczy. Sejf przechowuje swoje klucze w systemowym pęku kluczy."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9657,6 +10263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dit apparaat heeft beveiligde hardware voor sleutels. Ondertekeningssleutels vereisen een aparte controle."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To urządzenie ma chroniony sprzęt do przechowywania kluczy. Klucze podpisu wymagają osobnego sprawdzenia."
           }
         },
         "pt-BR" : {
@@ -9754,6 +10366,12 @@
             "value" : "Deze naam helpt je de kluis op dit apparaat te herkennen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta nazwa pomaga Ci rozpoznać sejf na tym urządzeniu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9847,6 +10465,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deze instelling geldt tot je Pact opnieuw start."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To ustawienie obowiązuje do ponownego uruchomienia Pact."
           }
         },
         "pt-BR" : {
@@ -9944,6 +10568,12 @@
             "value" : "Deze kluis gebruikt een eerdere indeling. Upgrade hem om het journaal te gebruiken. Na de upgrade kunnen oudere versies van Pact hem niet openen. Je kunt de upgrade niet ongedaan maken."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten sejf używa starszego formatu. Zaktualizuj go, aby korzystać z dziennika. Po aktualizacji starsze wersje Pact nie mogą go otworzyć. Aktualizacji nie można cofnąć."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10037,6 +10667,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deze kluis gebruikt de huidige indeling. Het journaal toont alleen lokale records. Uitwisselen staat uit in de releaseversie."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten sejf używa obecnego formatu. Dziennik pokazuje tylko wpisy lokalne. Wymiana jest wyłączona w wersji produkcyjnej."
           }
         },
         "pt-BR" : {
@@ -10134,6 +10770,12 @@
             "value" : "Ontgrendel de kluis en open Lokaal journaal om de indeling van de kluis te zien. Als je het journaal voorbereidt, krijgt een kluis met een eerdere indeling een upgrade."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby zobaczyć format sejfu, odblokuj sejf i otwórz Dziennik lokalny. Przygotowanie dziennika aktualizuje sejf w starszym formacie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10227,6 +10869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opnieuw proberen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spróbuj ponownie"
           }
         },
         "pt-BR" : {
@@ -10324,6 +10972,12 @@
             "value" : "Probeer het"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wypróbuj"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10417,6 +11071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voorbeeldcodes proberen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wypróbuj przykładowe kody"
           }
         },
         "pt-BR" : {
@@ -10514,6 +11174,12 @@
             "value" : "Kluis ontgrendelen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odblokuj sejf"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10607,6 +11273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kluis wordt ontgrendeld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odblokowywanie sejfu"
           }
         },
         "pt-BR" : {
@@ -10704,6 +11376,12 @@
             "value" : "Niet-opgeslagen wijziging"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niezapisana zmiana"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10797,6 +11475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gebruik biometrische verificatie of de toegangscode van je apparaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj uwierzytelniania biometrycznego lub kodu urządzenia."
           }
         },
         "pt-BR" : {
@@ -10894,6 +11578,12 @@
             "value" : "Opgeslagen naam gebruiken"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj zapisanej nazwy"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10987,6 +11677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gebruik de toegangscode van je apparaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj kodu urządzenia."
           }
         },
         "pt-BR" : {
@@ -11084,6 +11780,12 @@
             "value" : "Kluis"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejf"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11177,6 +11879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kluis gecontroleerd. Bekijk de huidige waarden. Pact heeft de wijziging niet herhaald."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejf sprawdzony. Przejrzyj obecne wartości. Pact nie powtórzył zmiany."
           }
         },
         "pt-BR" : {
@@ -11274,6 +11982,12 @@
             "value" : "Kluis vergrendeld"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejf zablokowany"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11367,6 +12081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kluisnaam"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nazwa sejfu"
           }
         },
         "pt-BR" : {
@@ -11464,6 +12184,12 @@
             "value" : "Kluisnaam opgeslagen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nazwa sejfu zapisana."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11557,6 +12283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kluis niet beschikbaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejf niedostępny"
           }
         },
         "pt-BR" : {
@@ -11654,6 +12386,12 @@
             "value" : "En als het antwoord"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A jeśli odpowiedź"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11747,6 +12485,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Werk"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Praca"
           }
         },
         "pt-BR" : {
@@ -11844,6 +12588,12 @@
             "value" : "Je lokale kluis"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój lokalny sejf"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11937,6 +12687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Je kluis is vergrendeld. Je kunt het opnieuw proberen als je klaar bent."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój sejf jest zablokowany. Możesz spróbować ponownie w dowolnym momencie."
           }
         },
         "pt-BR" : {
@@ -12034,6 +12790,12 @@
             "value" : "persoonlijk."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "to spotkanie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12127,6 +12889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ja is?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "brzmi: tak?"
           }
         },
         "pt-BR" : {
@@ -12224,6 +12992,12 @@
             "value" : "zelf."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samodzielnie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12317,6 +13091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lokaal journaal"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dziennik lokalny"
           }
         },
         "pt-BR" : {
@@ -12414,6 +13194,12 @@
             "value" : "Niet voorbereid"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieprzygotowany"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12507,6 +13293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voorbereid"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przygotowany"
           }
         },
         "pt-BR" : {
@@ -12604,6 +13396,12 @@
             "value" : "Lokaal journaal voorbereid."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dziennik lokalny przygotowany."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12697,6 +13495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geen lokale contacten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak lokalnych kontaktów."
           }
         },
         "pt-BR" : {
@@ -12794,6 +13598,12 @@
             "value" : "Bereid op dit apparaat een privéjournaal voor contactbeperkingen en verzoekgeschiedenis voor."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przygotuj na tym urządzeniu prywatny dziennik ograniczeń kontaktów i historii próśb."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12887,6 +13697,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Journaal wordt voorbereid"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przygotowywanie dziennika"
           }
         },
         "pt-BR" : {
@@ -12984,6 +13800,12 @@
             "value" : "Journaal voorbereiden"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przygotuj dziennik"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13077,6 +13899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De upgrade importeert geen proefgegevens en zet openbare uitwisseling niet aan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizacja nie importuje danych próbnych ani nie włącza publicznej wymiany."
           }
         },
         "pt-BR" : {
@@ -13174,6 +14002,12 @@
             "value" : "Deze kluis upgraden?"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaktualizować ten sejf?"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13267,6 +14101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kluis upgraden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaktualizuj sejf"
           }
         },
         "pt-BR" : {
@@ -13364,6 +14204,12 @@
             "value" : "Oudere versies van Pact kunnen deze kluis daarna niet meer openen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starsze wersje Pact nie otworzą już tego sejfu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13457,6 +14303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ontvangen verzoek"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otrzymana prośba"
           }
         },
         "pt-BR" : {
@@ -13554,6 +14406,12 @@
             "value" : "Verstuurd verzoek"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysłana prośba"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13647,6 +14505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deadline"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termin"
           }
         },
         "pt-BR" : {
@@ -13744,6 +14608,12 @@
             "value" : "Actief"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktywny"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13837,6 +14707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opgeschort"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstrzymany"
           }
         },
         "pt-BR" : {
@@ -13934,6 +14810,12 @@
             "value" : "Ingetrokken"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaufanie cofnięte"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14027,6 +14909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wacht op controle"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oczekuje na przejrzenie"
           }
         },
         "pt-BR" : {
@@ -14124,6 +15012,12 @@
             "value" : "Wacht op antwoord"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oczekuje na odpowiedź"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14217,6 +15111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Goedgekeurd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatwierdzone"
           }
         },
         "pt-BR" : {
@@ -14314,6 +15214,12 @@
             "value" : "Geweigerd"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odrzucone"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14407,6 +15313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verlopen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wygasłe"
           }
         },
         "pt-BR" : {
@@ -14504,6 +15416,12 @@
             "value" : "Ongeldig geworden door een vertrouwenswijziging"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unieważnione przez zmianę zaufania"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14597,6 +15515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toegangsgeschiedenis"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historia dostępu"
           }
         },
         "pt-BR" : {
@@ -14694,6 +15618,12 @@
             "value" : "Een nieuwe controle is vereist. Er is geen antwoord opgeslagen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymagane jest nowe przejrzenie. Żadna odpowiedź nie została zapisana."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14787,6 +15717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wacht op een antwoord. Herhaal het verzoek niet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poczekaj na odpowiedź. Nie powtarzaj prośby."
           }
         },
         "pt-BR" : {
@@ -14884,6 +15820,12 @@
             "value" : "Er is een antwoord opgeslagen. Onderteken niet opnieuw. Aflevering is hier niet beschikbaar."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedź została zapisana. Nie podpisuj ponownie. Dostarczenie jest tu niedostępne."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14977,6 +15919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Controleer het opgeslagen resultaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź zapisany wynik."
           }
         },
         "pt-BR" : {
@@ -15074,6 +16022,12 @@
             "value" : "Vergrendel de kluis en open hem opnieuw om de opgeslagen status te controleren."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokuj sejf i otwórz go ponownie, aby sprawdzić zapisany stan."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15167,6 +16121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los de toegangsbeperking op vóór een nieuw verzoek."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przed nową prośbą usuń ograniczenie dostępu."
           }
         },
         "pt-BR" : {
@@ -15264,6 +16224,12 @@
             "value" : "Het journaal is bijna vol. Een nieuwe vermelding past mogelijk niet."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dziennik jest prawie pełny. Nowy wpis może się nie zmieścić."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15357,6 +16323,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes die kunnen worden verwijderd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajty kwalifikujące się do usunięcia"
           }
         },
         "pt-BR" : {
@@ -15454,6 +16426,12 @@
             "value" : "Capaciteit van het journaal"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pojemność dziennika"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15547,6 +16525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostiek"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostyka"
           }
         },
         "pt-BR" : {
@@ -15644,6 +16628,12 @@
             "value" : "Apparaatcontroles"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrole urządzenia"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15737,6 +16727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buildrapport delen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępnij raport o kompilacji"
           }
         },
         "pt-BR" : {
@@ -15834,6 +16830,12 @@
             "value" : "Pact kon de kernversie niet lezen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie mógł odczytać wersji rdzenia."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15927,6 +16929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buildrapport"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raport o kompilacji"
           }
         },
         "pt-BR" : {
@@ -16024,6 +17032,12 @@
             "value" : "Alleen de tekst in dit gedeelte wordt gedeeld. Apparaatcontroles blijven op deze telefoon."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępniany jest tylko tekst z tej sekcji. Kontrole urządzenia zostają na tym telefonie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16117,6 +17131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verzoek- en antwoordgegevens verwijderen?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usunąć dane próśb i odpowiedzi?"
           }
         },
         "pt-BR" : {
@@ -16214,6 +17234,12 @@
             "value" : "Gegevens van gesloten vermeldingen verwijderen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń dane zamkniętych wpisów"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16307,6 +17333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verzoek- en antwoordgegevens verwijderd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane próśb i odpowiedzi usunięte."
           }
         },
         "pt-BR" : {
@@ -16404,6 +17436,12 @@
             "value" : "Dagen na de deadline tot automatisch opschonen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dni po terminie do automatycznego czyszczenia"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16497,6 +17535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dit verwijdert permanent de verzoek- en antwoordgegevens van gesloten vermeldingen, ook recente. Openstaande bewerkingen en antwoorden die nog kunnen worden afgeleverd, blijven bewaard."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To trwale usuwa dane próśb i odpowiedzi z zamkniętych wpisów, także niedawnych. Oczekujące operacje i odpowiedzi nadal dostępne do dostarczenia zostają."
           }
         },
         "pt-BR" : {
@@ -16594,6 +17638,12 @@
             "value" : "Een lokale naam verifieert dit contact niet."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nazwa lokalna nie weryfikuje tego kontaktu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16687,6 +17737,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Een herstart of een wijziging van de klok kan het tijdvenster eerder sluiten. Open de kluis opnieuw om de huidige status te controleren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponowne uruchomienie lub zmiana zegara mogą wcześniej zamknąć okno czasowe. Otwórz sejf ponownie, aby sprawdzić obecny stan."
           }
         },
         "pt-BR" : {

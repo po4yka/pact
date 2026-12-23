@@ -64,6 +64,12 @@
             "value" : "%@, Hier niet gebruikt, %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Nieużywany tutaj, %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -157,6 +163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, Hier gebruikt, %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Używany tutaj, %@"
           }
         },
         "pt-BR" : {
@@ -254,6 +266,12 @@
             "value" : "Een bewijs is niet geldig. Pact heeft de bewerking afgewezen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dowód jest nieprawidłowy. Pact odrzucił operację."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -347,6 +365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Over Pact"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aplikacji Pact"
           }
         },
         "pt-BR" : {
@@ -444,6 +468,12 @@
             "value" : "De helften terugbrengen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Złącz połówki z powrotem"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -537,6 +567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kandidaat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kandydat"
           }
         },
         "pt-BR" : {
@@ -634,6 +670,12 @@
             "value" : "Cryptografische profielen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile kryptograficzne"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -727,6 +769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digitale handtekeningen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpisy cyfrowe"
           }
         },
         "pt-BR" : {
@@ -824,6 +872,12 @@
             "value" : "Versleuteling van capsules"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szyfrowanie kapsuł"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -917,6 +971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Helften los"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połówki rozdzielone"
           }
         },
         "pt-BR" : {
@@ -1014,6 +1074,12 @@
             "value" : "Helften uitgelijnd"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połówki wyrównane"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1107,6 +1173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geïmplementeerde kandidaat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaimplementowany kandydat"
           }
         },
         "pt-BR" : {
@@ -1204,6 +1276,12 @@
             "value" : "Laden"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wczytywanie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1297,6 +1375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De helften uit elkaar schuiven"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozsuń połówki"
           }
         },
         "pt-BR" : {
@@ -1394,6 +1478,12 @@
             "value" : "Schuift de helften uit elkaar en terug."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozsuwa połówki i zsuwa je z powrotem."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1487,6 +1577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Niet gebruikt in deze versie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieużywany w tej wersji"
           }
         },
         "pt-BR" : {
@@ -1584,6 +1680,12 @@
             "value" : "Pact kan deze gegevens niet tonen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie może pokazać tych danych"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1677,6 +1779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact kon het resultaat niet bevestigen. Open de gegevens opnieuw om de huidige status te zien."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie mógł potwierdzić wyniku. Otwórz dane ponownie, aby zobaczyć aktualny stan."
           }
         },
         "pt-BR" : {
@@ -1774,6 +1882,12 @@
             "value" : "Pact kon de gegevens niet lezen of schrijven."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie mógł odczytać ani zapisać swoich danych."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1867,6 +1981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bij Pact is een interne fout opgetreden. De bewerking heeft geen resultaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wystąpił błąd wewnętrzny Pact. Operacja nie ma wyniku."
           }
         },
         "pt-BR" : {
@@ -1964,6 +2084,12 @@
             "value" : "Pact is vergrendeld."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact jest zablokowany."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2057,6 +2183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact gebruikt deze kandidaat om lokale kluisgegevens te versleutelen. De indeling wordt beoordeeld."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact używa tego kandydata do szyfrowania lokalnych danych sejfu. Jego format jest w trakcie przeglądu."
           }
         },
         "pt-BR" : {
@@ -2154,6 +2286,12 @@
             "value" : "Profiel"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2247,6 +2385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kies een profiel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz profil"
           }
         },
         "pt-BR" : {
@@ -2344,6 +2488,12 @@
             "value" : "Toont het profiel"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuje profil"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2439,6 +2589,12 @@
             "value" : "Gespleten Pact-zegel"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozdzielona pieczęć Pact"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2529,6 +2685,12 @@
           }
         },
         "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Status"
@@ -2629,6 +2791,12 @@
             "value" : "Tik op het zegel of sleep het opzij."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij pieczęci lub przeciągnij ją w bok."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2722,6 +2890,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tik om de helften terug te brengen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij, aby złączyć połówki."
           }
         },
         "pt-BR" : {
@@ -2819,6 +2993,12 @@
             "value" : "Tik om de helften uit elkaar te schuiven."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij, aby rozsunąć połówki."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2912,6 +3092,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Technische details"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szczegóły techniczne"
           }
         },
         "pt-BR" : {
@@ -3009,6 +3195,12 @@
             "value" : "De snede en het zegel laten zien hoe de twee helften van een afspraak samenkomen. In Pact vergelijken jij en je contact codes."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cięcie i pieczęć pokazują, jak pasują do siebie dwie połowy umowy. W Pact Ty i Twój kontakt porównujecie kody."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3102,6 +3294,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De gegevens hebben een onjuiste indeling. Pact heeft ze afgewezen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane mają nieprawidłowy format. Pact je odrzucił."
           }
         },
         "pt-BR" : {
@@ -3199,6 +3397,12 @@
             "value" : "De gegevens zijn niet actueel. Pact heeft de bewerking afgewezen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane nie są aktualne. Pact odrzucił operację."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3292,6 +3496,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De bewerking is geannuleerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operację anulowano."
           }
         },
         "pt-BR" : {
@@ -3389,6 +3599,12 @@
             "value" : "Deze profielindelingen worden beoordeeld."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te formaty profili są w trakcie przeglądu."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3482,6 +3698,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dit apparaat of deze versie van Pact heeft de benodigde mogelijkheid niet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To urządzenie lub ta wersja Pact nie ma wymaganej funkcji."
           }
         },
         "pt-BR" : {
@@ -3579,6 +3801,12 @@
             "value" : "Dit profiel wordt beoordeeld. Deze versie van Pact gebruikt het niet."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten profil jest w trakcie przeglądu. Ta wersja Pact go nie używa."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3672,6 +3900,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deze versie van Pact kent dit profiel niet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta wersja Pact nie zna tego profilu."
           }
         },
         "pt-BR" : {
@@ -3769,6 +4003,12 @@
             "value" : "Opnieuw proberen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spróbuj ponownie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3862,6 +4102,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Onbekend profiel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieznany profil"
           }
         },
         "pt-BR" : {
@@ -3959,6 +4205,12 @@
             "value" : "Gebruikt in deze versie"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Używany w tej wersji"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4052,6 +4304,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versleuteling van de kluis"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szyfrowanie sejfu"
           }
         },
         "pt-BR" : {
@@ -4149,6 +4407,12 @@
             "value" : "Versie van de Rust-kern"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja rdzenia Rust"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4242,6 +4506,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versie van de Rust-kern, %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja rdzenia Rust, %@"
           }
         },
         "pt-BR" : {

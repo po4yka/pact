@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">O aplikacji Pact</string>
+    <string name="about_core_version_label">Wersja rdzenia Rust</string>
+    <string name="about_profiles_title">Profile kryptograficzne</string>
+    <string name="about_profiles_note">Te formaty profili są w trakcie przeglądu.</string>
+    <string name="about_loading">Wczytywanie</string>
+    <string name="about_retry">Spróbuj ponownie</string>
+
+    <string name="about_technical">Szczegóły techniczne</string>
+    <string name="profile_used">Używany w tej wersji</string>
+    <string name="profile_unused">Nieużywany w tej wersji</string>
+    <string name="profile_select">Wybierz profil</string>
+    <string name="profile_back">Wróć do profili</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">Ta wersja Pact nie zna tego profilu.</string>
+
+    <string name="profile_purpose_signature">Podpisy cyfrowe</string>
+    <string name="profile_purpose_capsule_encryption">Szyfrowanie kapsuł</string>
+    <string name="profile_purpose_local_storage_encryption">Szyfrowanie sejfu</string>
+
+    <string name="profile_status_implemented_candidate">Zaimplementowany kandydat</string>
+    <string name="profile_status_implemented_candidate_description">Pact używa tego kandydata do szyfrowania lokalnych danych sejfu. Jego format jest w trakcie przeglądu.</string>
+    <string name="profile_status_candidate">Kandydat</string>
+    <string name="profile_status_candidate_description">Ten profil jest w trakcie przeglądu. Ta wersja Pact go nie używa.</string>
+
+    <string name="error_unsupported_capability">To urządzenie lub ta wersja Pact nie ma wymaganej funkcji.</string>
+    <string name="error_locked">Pact jest zablokowany.</string>
+    <string name="error_cancelled">Operację anulowano.</string>
+    <string name="error_invalid_evidence">Dowód jest nieprawidłowy. Pact odrzucił operację.</string>
+    <string name="error_stale_state">Dane nie są aktualne. Pact odrzucił operację.</string>
+    <string name="error_storage_failure">Pact nie mógł odczytać ani zapisać swoich danych.</string>
+    <string name="error_malformed_input">Dane mają nieprawidłowy format. Pact je odrzucił.</string>
+    <string name="error_internal_failure">Wystąpił błąd wewnętrzny Pact. Operacja nie ma wyniku.</string>
+    <string name="error_outcome_unknown">Pact nie mógł potwierdzić wyniku. Otwórz dane ponownie, aby zobaczyć aktualny stan.</string>
+    <string name="about_token_label">Rozdzielona pieczęć Pact</string>
+    <string name="about_token_open">Rozdziel połówki</string>
+    <string name="about_token_close">Złącz połówki</string>
+    <string name="about_token_apart">Rozdzielone</string>
+    <string name="about_token_aligned">Wyrównane</string>
+    <string name="about_token_story">Cięcie i pieczęć pokazują, jak pasują do siebie dwie połowy umowy. W Pact Ty i Twój kontakt porównujecie kody.</string>
+    <string name="about_token_hint">Dotknij pieczęci lub przeciągnij ją w bok.</string>
+    <string name="about_token_tap">Dotknij pieczęci, aby rozdzielić lub wyrównać połówki.</string>
+    <string name="diagnostics">Diagnostyka</string>
+    <string name="diagnostics_policy">Wymiana jest wyłączona w wersji produkcyjnej. Profile protokołu nadal wymagają zatwierdzenia.</string>
+    <string name="diagnostics_format">Odblokuj sejf i otwórz Dziennik lokalny, aby zobaczyć obecny format. Zaktualizuj sejf w starszym formacie, aby korzystać z dziennika.</string>
+    <string name="diagnostics_report">Raport o kompilacji</string>
+    <string name="diagnostics_privacy">Udostępniany jest tylko ten raport. Kontrole urządzenia zostają na tym telefonie.</string>
+    <string name="diagnostics_share">Udostępnij raport o kompilacji</string>
+    <string name="diagnostics_close">Zamknij</string>
+    <string name="diagnostics_unavailable">Pact nie mógł odczytać wersji rdzenia.</string>
+    <string name="diagnostics_share_failed">Pact nie mógł otworzyć menu udostępniania.</string>
+</resources>

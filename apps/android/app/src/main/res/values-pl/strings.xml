@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Zezwól na dostęp do sejfu</string>
+    <string name="vault_prompt_subtitle">Do tej operacji na kluczu użyj biometrii lub blokady ekranu urządzenia.</string>
+    <string name="tab_vault">Sejf</string>
+    <string name="shortcut_open">Otwórz Pact</string>
+    <string name="shortcut_lock_short">Zablokuj sejf</string>
+    <string name="shortcut_lock_long">Zablokuj ten sejf</string>
+    <string name="preview_payment">Wyświetl podgląd prośby o płatność</string>
+    <string name="contacts_prompt_title">Otwórz zapisane kontakty</string>
+    <string name="tab_examples">Przykłady</string>
+    <string name="tab_codes">Kody</string>
+    <string name="tab_settings">Ustawienia</string>
+    <string name="practice_contacts">Otwórz kontakty</string>
+    <string name="practice_requests">Otwórz prośby</string>
+    <string name="settings_practice">Ćwiczenia</string>
+    <string name="settings_help">Pomoc</string>
+    <string name="practice_finish">Zakończ ćwiczenie</string>
+    <string name="practice_codes">Porównaj przykładowe kody</string>
+    <string name="practice_replies">Odczytaj przykładową odpowiedź</string>
+    <string name="system_settings">Ustawienia systemowe aplikacji Pact</string>
+    <string name="about_pact">O aplikacji Pact</string>
+    <string name="mode_trial">Tryb próbny. Otwórz Kontakty, aby sparować urządzenie lub wznowić testową wymianę.</string>
+    <string name="mode_local">Tryb lokalny. Wypróbuj przykładową odpowiedź. Możesz przeglądać wersje robocze, ale nie możesz ich wysyłać.</string>
+    <string name="import_lock">Ustaw blokadę ekranu, a potem ponownie otwórz udostępniony element.</string>
+    <string name="import_unavailable">Pact nie mógł otworzyć tego elementu. Wyłącz nagrywanie ekranu, jeśli jest aktywne, a potem otwórz element ponownie.</string>
+    <string name="import_retry">Otwórz ponownie</string>
+    <string name="import_close">Zamknij</string>
+</resources>
