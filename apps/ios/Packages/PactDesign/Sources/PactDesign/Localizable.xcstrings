@@ -35,6 +35,12 @@
             "value" : "बदलाव प्रस्तावित"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan diusulkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -116,6 +122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कोड के पढ़े गए हिस्से: %2$lld में से %1$lld"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagian kode terbaca: %lld dari %lld"
           }
         },
         "it" : {
@@ -202,6 +214,12 @@
             "value" : "कुंजी डेटा पुराना हो सकता है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data kunci mungkin sudah usang"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -284,6 +302,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "नई कुंजियों का सत्यापन बाकी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci baru menunggu verifikasi"
           }
         },
         "it" : {
@@ -370,6 +394,12 @@
             "value" : "सत्यापित नहीं"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum diverifikasi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -451,6 +481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्क्रीन रिकॉर्ड, मिरर या शेयर होते समय Pact अपनी सामग्री छिपाता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyembunyikan isinya selama layar direkam, dicerminkan, atau dibagikan."
           }
         },
         "it" : {
@@ -537,6 +573,12 @@
             "value" : "इस डिवाइस पर रोका गया"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijeda di perangkat ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -618,6 +660,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कोड पढ़ा जा रहा है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membaca kode"
           }
         },
         "it" : {
@@ -704,6 +752,12 @@
             "value" : "भरोसा रद्द"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicabut"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -786,6 +840,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आमने-सामने सत्यापित"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diverifikasi tatap muka"
           }
         },
         "it" : {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Permintaan baru</string>
+    <string name="camera_unavailable">Saat ini Pact tidak dapat membaca kode dengan kamera. Tutup layar ini lalu coba lagi, atau gunakan file jika layar ini menyediakannya.</string>
+    <string name="welcome_practice_text">Dalam versi uji ini, Anda dapat menyiapkan brankas, melakukan pemasangan dengan kontak, dan mengirim permintaan. Latihan memakai data contoh. Latihan tidak pernah memasangkan ponsel atau mengirim permintaan.</string>
+</resources>

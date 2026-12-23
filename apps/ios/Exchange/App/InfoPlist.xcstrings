@@ -33,6 +33,12 @@
             "value": "Pact Test"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -113,6 +119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test इस डिवाइस पर टेस्ट संदेश पर हस्ताक्षर करने के लिए Face ID या आपके पासकोड का इस्तेमाल करता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test memakai Face ID atau kode sandi Anda untuk menandatangani pesan uji di perangkat ini."
           }
         },
         "it": {

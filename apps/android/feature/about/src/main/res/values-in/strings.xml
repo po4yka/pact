@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Tentang Pact</string>
+    <string name="about_core_version_label">Versi inti Rust</string>
+    <string name="about_profiles_title">Profil kriptografi</string>
+    <string name="about_profiles_note">Format profil ini sedang ditinjau.</string>
+    <string name="about_loading">Memuat</string>
+    <string name="about_retry">Coba lagi</string>
+
+    <string name="about_technical">Detail teknis</string>
+    <string name="profile_used">Dipakai dalam versi ini</string>
+    <string name="profile_unused">Tidak dipakai dalam versi ini</string>
+    <string name="profile_select">Pilih profil</string>
+    <string name="profile_back">Kembali ke profil</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">Versi Pact ini tidak mengenal profil ini.</string>
+
+    <string name="profile_purpose_signature">Tanda tangan digital</string>
+    <string name="profile_purpose_capsule_encryption">Enkripsi kapsul</string>
+    <string name="profile_purpose_local_storage_encryption">Enkripsi brankas</string>
+
+    <string name="profile_status_implemented_candidate">Kandidat yang diimplementasikan</string>
+    <string name="profile_status_implemented_candidate_description">Pact memakai kandidat ini untuk mengenkripsi data brankas lokal. Formatnya sedang ditinjau.</string>
+    <string name="profile_status_candidate">Kandidat</string>
+    <string name="profile_status_candidate_description">Profil ini sedang ditinjau. Versi Pact ini tidak memakainya.</string>
+
+    <string name="error_unsupported_capability">Perangkat ini atau versi Pact ini tidak memiliki kemampuan yang diperlukan.</string>
+    <string name="error_locked">Pact terkunci.</string>
+    <string name="error_cancelled">Operasi dibatalkan.</string>
+    <string name="error_invalid_evidence">Ada bukti yang tidak valid. Pact menolak operasi.</string>
+    <string name="error_stale_state">Data tidak terkini. Pact menolak operasi.</string>
+    <string name="error_storage_failure">Pact tidak dapat membaca atau menulis datanya.</string>
+    <string name="error_malformed_input">Format data salah. Pact menolaknya.</string>
+    <string name="error_internal_failure">Terjadi kesalahan internal pada Pact. Operasi tidak memiliki hasil.</string>
+    <string name="error_outcome_unknown">Pact tidak dapat mengonfirmasi hasil. Buka lagi data untuk melihat status saat ini.</string>
+    <string name="about_token_label">Segel Pact terbelah</string>
+    <string name="about_token_open">Pisahkan kedua belahan</string>
+    <string name="about_token_close">Satukan kedua belahan</string>
+    <string name="about_token_apart">Terpisah</string>
+    <string name="about_token_aligned">Sejajar</string>
+    <string name="about_token_story">Potongan dan segel menunjukkan cara dua belahan sebuah perjanjian saling pas. Di Pact, Anda dan kontak Anda membandingkan kode.</string>
+    <string name="about_token_hint">Ketuk segel atau seret ke samping.</string>
+    <string name="about_token_tap">Ketuk segel untuk memisahkan atau menyejajarkan kedua belahan.</string>
+    <string name="diagnostics">Diagnostik</string>
+    <string name="diagnostics_policy">Pertukaran dinonaktifkan dalam versi rilis. Profil protokol masih memerlukan persetujuan.</string>
+    <string name="diagnostics_format">Buka kunci brankas dan buka Jurnal lokal untuk melihat format saat ini. Tingkatkan brankas dengan format lama untuk memakai jurnal.</string>
+    <string name="diagnostics_report">Laporan build</string>
+    <string name="diagnostics_privacy">Hanya laporan ini yang dibagikan. Pemeriksaan perangkat tetap berada di ponsel ini.</string>
+    <string name="diagnostics_share">Bagikan laporan build</string>
+    <string name="diagnostics_close">Tutup</string>
+    <string name="diagnostics_unavailable">Pact tidak dapat membaca versi inti.</string>
+    <string name="diagnostics_share_failed">Pact tidak dapat membuka menu berbagi.</string>
+</resources>

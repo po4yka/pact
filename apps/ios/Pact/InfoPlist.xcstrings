@@ -34,6 +34,12 @@
             "value" : "Pact पेयरिंग, आस-पास ट्रांसफ़र, अनुरोध, जवाब और इमरजेंसी कॉपी के लिए QR कोड स्कैन करता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memindai kode QR untuk pemasangan, transfer jarak dekat, permintaan, balasan, dan salinan darurat."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -117,6 +123,12 @@
             "value" : "Pact इस डिवाइस पर अपना डेटा खोलने के लिए Face ID या आपका पासकोड इस्तेमाल करता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memakai Face ID atau kode sandi Anda untuk membuka datanya di perangkat ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -198,6 +210,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact दोनों ऐप खुले रहने पर आस-पास के फ़ोन के बीच फ़ाइल ट्रांसफ़र करने के लिए Bluetooth इस्तेमाल करता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memakai Bluetooth untuk mentransfer file antara ponsel yang berdekatan selama kedua aplikasi terbuka."
           }
         },
         "it" : {

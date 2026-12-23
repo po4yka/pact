@@ -34,6 +34,12 @@
             "value" : "${applicationName} में अनुरोध तैयार करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siapkan permintaan di ${applicationName}"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -115,6 +121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName} लॉक करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci ${applicationName}"
           }
         },
         "it" : {
@@ -200,6 +212,12 @@
             "value" : "${applicationName} में वॉल्ट लॉक करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci brankas di ${applicationName}"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -281,6 +299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${applicationName} खोलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka ${applicationName}"
           }
         },
         "it" : {

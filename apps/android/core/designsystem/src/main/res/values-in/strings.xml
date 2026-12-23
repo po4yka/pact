@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">id</string>
+    <string name="trust_state_verified">Diverifikasi tatap muka</string>
+    <string name="trust_state_unverified">Belum diverifikasi</string>
+    <string name="trust_state_change_pending">Perubahan diusulkan</string>
+    <string name="trust_state_stale">Data kunci mungkin sudah usang</string>
+    <string name="trust_state_suspended">Dijeda di perangkat ini</string>
+    <string name="trust_state_revoked">Dicabut</string>
+    <string name="trust_state_recovery_pending">Kunci baru menunggu verifikasi</string>
+    <string name="scan_progress">Bagian kode terbaca: %1$s dari %2$s</string>
+    <string name="scan_reading">Membaca kode</string>
+</resources>

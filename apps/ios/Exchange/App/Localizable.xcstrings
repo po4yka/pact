@@ -33,6 +33,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -115,6 +121,12 @@
             "value": "%1$@. D2 बंडल %2$@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Bundel D2 %2$@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -189,6 +201,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "साझा सर्कल का मतलब है कि रिले ने टेस्ट पहचान और रीडर को एक ही सर्कल में रखा है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lingkaran bersama berarti Relai memiliki identitas uji dan Pembaca dalam lingkaran yang sama."
           }
         },
         "it": {
@@ -267,6 +285,12 @@
             "value": "सत्यापित कुंजी प्रस्ताव के बाद इस जवाब को और एक्सपोर्ट नहीं किया जा सकता। Pact पहले की कॉपी वापस नहीं ले सकता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usulan kunci yang terverifikasi memblokir ekspor selanjutnya atas balasan ini. Pact tidak dapat menarik kembali salinan lama."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -341,6 +365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सत्यापित कुंजी प्रस्ताव इस अनुरोध को बंद कर देता है। इसके बाद जवाब पर हस्ताक्षर नहीं हो सकते।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usulan kunci yang terverifikasi menutup permintaan ini. Setelah itu Anda tidak dapat menandatangani jawaban."
           }
         },
         "it": {
@@ -419,6 +449,12 @@
             "value": "D2 को टेस्ट संपर्क जाँच के लिए शामिल करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima D2 untuk pemeriksaan kontak uji"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -493,6 +529,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस डिवाइस को सिर्फ़ संपर्क जाँच के लिए शामिल करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima perangkat ini hanya untuk pemeriksaan kontak"
           }
         },
         "it": {
@@ -571,6 +613,12 @@
             "value": "फिर शुरू करने के बाद सेव किया गया पैकेट एक्सपोर्ट करें। out को उस डिवाइस पर in नाम से कॉपी करें जिसके लिए वह है। लोकल एक्सपोर्ट से कोई रसीद नहीं मिलती।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setelah melanjutkan, ekspor paket tersimpan. Salin file “out” ke file “in” di perangkat rekan yang dituju. Ekspor lokal tidak memberi tanda terima."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -645,6 +693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "चारों कोड और सेटिंग एक जैसे हैं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keempat kode dan pengaturan cocok"
           }
         },
         "it": {
@@ -723,6 +777,12 @@
             "value": "D1 को मेरा संपर्क विवरण D2 से शेयर करने दें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan D1 membagikan detail kontak saya kepada D2"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -797,6 +857,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ब्रोकर को यह संपर्क शामिल किए गए डिवाइस से शेयर करने दें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan perantara membagikan kontak ini kepada perangkat yang diterima"
           }
         },
         "it": {
@@ -875,6 +941,12 @@
             "value": "Android ट्रस्टेड डिस्प्ले का प्रमाण सत्यापित हुआ।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bukti tampilan tepercaya Android terverifikasi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -949,6 +1021,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "संपर्क जाँच माँगें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minta pemeriksaan kontak"
           }
         },
         "it": {
@@ -1027,6 +1105,12 @@
             "value": "%2$lld में से ऑथराइज़ेशन %1$lld · %3$@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otorisasi %lld dari %lld · %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1101,6 +1185,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ऑथराइज़ेशन रुक गया। सेव किया गया एडमिशन फिर शुरू करने के लिए वॉल्ट अनलॉक करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otorisasi berhenti. Buka kunci brankas untuk melanjutkan penerimaan tersimpan."
           }
         },
         "it": {
@@ -1179,6 +1269,12 @@
             "value": "ऑथराइज़ेशन का समय खत्म हो गया। फिर कोशिश करने से पहले सेव की गई स्थिति जाँचें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu otorisasi habis. Periksa status tersimpan sebelum mencoba lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1253,6 +1349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ऑथराइज़ेशन रद्द किया गया। टेस्ट खत्म हो गया।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otorisasi dibatalkan. Uji berakhir."
           }
         },
         "it": {
@@ -1331,6 +1433,12 @@
             "value": "Pact टेस्ट कुंजी की कार्रवाई को अधिकृत करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otorisasi operasi kunci uji Pact."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1405,6 +1513,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stage B वॉल्ट की कार्रवाई को अधिकृत करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otorisasi operasi brankas Stage B."
           }
         },
         "it": {
@@ -1483,6 +1597,12 @@
             "value": "दोनों हस्ताक्षर इस सेशन की कुंजियों से मेल खाए।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kedua tanda tangan cocok dengan kunci dari sesi ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1557,6 +1677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रद्द करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batal"
           }
         },
         "it": {
@@ -1635,6 +1761,12 @@
             "value": "इस डिवाइस पर एडमिशन रद्द करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batalkan penerimaan di perangkat ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1709,6 +1841,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol ने टेस्ट संपर्क जाँच की पुष्टि की। दोनों हस्ताक्षर सत्यापित हुए।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol mengonfirmasi pemeriksaan kontak uji. Kedua tanda tangan terverifikasi."
           }
         },
         "it": {
@@ -1787,6 +1925,12 @@
             "value": "Carol ने टेस्ट संपर्क जाँच अस्वीकार की। दोनों हस्ताक्षर सत्यापित हुए।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol menolak pemeriksaan kontak uji. Kedua tanda tangan terverifikasi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1861,6 +2005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · संपर्क"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Kontak"
           }
         },
         "it": {
@@ -1939,6 +2089,12 @@
             "value": "चुनौती जाँचें और प्रमाण पर हस्ताक्षर करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa tantangan dan tandatangani bukti"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2013,6 +2169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "प्रस्ताव जाँचें और चुनौती पर हस्ताक्षर करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa usulan dan tandatangani tantangan"
           }
         },
         "it": {
@@ -2091,6 +2253,12 @@
             "value": "डिवाइस और स्कोप जाँचें। दोनों वोट ज़रूरी हैं। असहमत होने पर टेस्ट खत्म करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa perangkat dan cakupan. Kedua suara diperlukan. Akhiri uji jika Anda tidak setuju."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2165,6 +2333,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डिवाइस पासकोड और P-256 व ML-DSA-87 के लिए Secure Enclave सपोर्ट जाँचें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa kode sandi perangkat dan dukungan Secure Enclave untuk P-256 dan ML-DSA-87."
           }
         },
         "it": {
@@ -2243,6 +2417,12 @@
             "value": "डिवाइस पासकोड और P-256 व ML-DSA-87 के लिए Secure Enclave सपोर्ट जाँचें। टेस्ट खत्म हो गया।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa kode sandi perangkat dan dukungan Secure Enclave untuk P-256 dan ML-DSA-87. Uji berakhir."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2317,6 +2497,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "वॉल्ट में कमांड जाँची जा रही है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memeriksa perintah di brankas…"
           }
         },
         "it": {
@@ -2395,6 +2581,12 @@
             "value": "लोकल हैंडऑफ़ से पहले एक्सपोर्ट जाँचा जा रहा है…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memeriksa ekspor sebelum serah terima lokal…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2469,6 +2661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कोड के पढ़े गए हिस्से: %2$lld में से %1$lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagian kode terbaca: %lld dari %lld"
           }
         },
         "it": {
@@ -2547,6 +2745,12 @@
             "value": "कोड अलग हैं। टेस्ट खत्म करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kode berbeda. Akhiri uji"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2621,6 +2825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कलेक्टर"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengumpul"
           }
         },
         "it": {
@@ -2699,6 +2909,12 @@
             "value": "रिले पर साझा सर्कल"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lingkaran bersama di Relai"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2773,6 +2989,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आमने-सामने दोनों स्क्रीन पर हर कैरेक्टर का मिलान करें। कुछ भी अलग हो तो एडमिशन रद्द करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan setiap karakter di kedua layar secara tatap muka. Batalkan penerimaan jika ada yang berbeda."
           }
         },
         "it": {
@@ -2851,6 +3073,12 @@
             "value": "आमने-सामने दोनों स्क्रीन पर हर कैरेक्टर का मिलान करें। कुछ भी अलग हो तो टेस्ट खत्म करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan setiap karakter di kedua layar secara tatap muka. Akhiri uji jika ada yang berbeda."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2925,6 +3153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "निजी लिंक के पूरे फ़िंगरप्रिंट का मिलान करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan seluruh sidik jari tautan privat"
           }
         },
         "it": {
@@ -3003,6 +3237,12 @@
             "value": "सार्वजनिक कार्ड के पूरे फ़िंगरप्रिंट का मिलान करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan seluruh sidik jari kartu publik"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3077,6 +3317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "दो कोड का आमने-सामने मिलान करें, पहले ऑफ़र के लिए, फिर परिचय के लिए।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandingkan dua kode secara tatap muka, pertama untuk tawaran lalu untuk perkenalan."
           }
         },
         "it": {
@@ -3155,6 +3401,12 @@
             "value": "मिलान 2 में से 1 · सार्वजनिक डेटा"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perbandingan 1 dari 2 · Data publik"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3229,6 +3481,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मिलान 2 में से 2 · एन्क्रिप्ट किया गया डेटा"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perbandingan 2 dari 2 · Data terenkripsi"
           }
         },
         "it": {
@@ -3307,6 +3565,12 @@
             "value": "टेस्ट संपर्क जाँच की पुष्टि करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konfirmasi pemeriksaan kontak uji"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3381,6 +3645,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इवेंट आपस में मेल नहीं खाते। आगे की कार्रवाइयाँ रोक दी गई हैं। सभी डिवाइस पर टेस्ट खत्म करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peristiwa bertentangan. Operasi selanjutnya diblokir. Akhiri uji di semua perangkat."
           }
         },
         "it": {
@@ -3459,6 +3729,12 @@
             "value": "संपर्क जाँच"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemeriksaan kontak"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3533,6 +3809,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "संपर्क की कुंजी का अपडेट"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembaruan kunci kontak"
           }
         },
         "it": {
@@ -3611,6 +3893,12 @@
             "value": "टेस्ट जारी रखें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanjutkan uji"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3685,6 +3973,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अगली कार्रवाई से पहले out को कलेक्टर पर कॉपी करें। Pact डिलीवरी की पुष्टि नहीं कर सकता और कॉपी वापस नहीं ले सकता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin file “out” ke Pengumpul sebelum operasi berikutnya. Pact tidak dapat mengonfirmasi pengiriman atau menarik kembali salinan."
           }
         },
         "it": {
@@ -3763,6 +4057,12 @@
             "value": "out को कलेक्टर पर कॉपी करें। पूरे इवेंट का इंतज़ार करें। उसे इस डिवाइस पर in नाम से रखें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin file “out” ke Pengumpul. Tunggu peristiwa lengkap. Simpan sebagai file “in” di perangkat ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3837,6 +4137,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अगली कार्रवाई से पहले out को रीडर पर कॉपी करें। Pact डिलीवरी की पुष्टि नहीं कर सकता और कॉपी वापस नहीं ले सकता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin file “out” ke Pembaca sebelum operasi berikutnya. Pact tidak dapat mengonfirmasi pengiriman atau menarik kembali salinan."
           }
         },
         "it": {
@@ -3915,6 +4221,12 @@
             "value": "अगली कार्रवाई से पहले out को रिले पर कॉपी करें। Pact डिलीवरी की पुष्टि नहीं कर सकता और कॉपी वापस नहीं ले सकता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin file “out” ke Relai sebelum operasi berikutnya. Pact tidak dapat mengonfirmasi pengiriman atau menarik kembali salinan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3989,6 +4301,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अगली कार्रवाई से पहले out को वोटर पर कॉपी करें। Pact डिलीवरी की पुष्टि नहीं कर सकता और कॉपी वापस नहीं ले सकता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin file “out” ke Pemilih sebelum operasi berikutnya. Pact tidak dapat mengonfirmasi pengiriman atau menarik kembali salinan."
           }
         },
         "it": {
@@ -4067,6 +4385,12 @@
             "value": "out को दूसरे डिवाइस पर in नाम से कॉपी करें। उसका जवाब इस डिवाइस पर in नाम से रखें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin file “out” ke file “in” di perangkat yang satunya. Simpan balasannya sebagai file “in” di perangkat ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4141,6 +4465,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out को दूसरे डिवाइस पर in नाम से कॉपी करें। यह डिवाइस नहीं जान सकता कि वह पहुँचा या नहीं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin file “out” ke file “in” di perangkat yang satunya. Perangkat ini tidak dapat mengetahui apakah file sudah sampai."
           }
         },
         "it": {
@@ -4219,6 +4549,12 @@
             "value": "चुनौती को out से उनके डिवाइस पर in नाम से कॉपी करें। उनका प्रमाण इस डिवाइस पर in नाम से रखें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin tantangan dari file “out” ke file “in” di perangkat rekan. Simpan bukti dari rekan sebagai file “in” di perangkat ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4293,6 +4629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कुंजी प्रस्ताव को out से उनके डिवाइस पर in नाम से कॉपी करें। उनकी चुनौती इस डिवाइस पर in नाम से रखें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin usulan kunci dari file “out” ke file “in” di perangkat rekan. Simpan tantangan dari rekan sebagai file “in” di perangkat ini."
           }
         },
         "it": {
@@ -4371,6 +4713,12 @@
             "value": "प्रमाण को out से उनके डिवाइस पर in नाम से कॉपी करें। उनसे इसे सत्यापित करने के लिए कहें। Pact डिलीवरी की पुष्टि नहीं कर सकता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin bukti dari file “out” ke file “in” di perangkat rekan. Minta rekan memverifikasinya. Pact tidak dapat mengonfirmasi pengiriman."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4445,6 +4793,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ज़रूरी फ़ाइल USB से इस डिवाइस पर कॉपी करें, फिर कोशिश करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin file yang diperlukan ke perangkat ini lewat USB, lalu coba lagi."
           }
         },
         "it": {
@@ -4523,6 +4877,12 @@
             "value": "अपना कार्ड out से तीनों सामने वाले डिवाइस पर कॉपी करें। इस डिवाइस पर in नाम से एक बार में एक डिवाइस की फ़ाइल रखें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin kartu Anda dari file “out” ke ketiga rekan. Simpan file rekan satu per satu sebagai file “in” di perangkat ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4597,6 +4957,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपना परिचय out से तीनों सामने वाले डिवाइस पर कॉपी करें। इस डिवाइस पर in नाम से एक बार में एक डिवाइस की फ़ाइल रखें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin perkenalan Anda dari file “out” ke ketiga rekan. Simpan file rekan satu per satu sebagai file “in” di perangkat ini."
           }
         },
         "it": {
@@ -4675,6 +5041,12 @@
             "value": "D1, Carol और D2 के साथ अलग-अलग लिंक सेट करता है। D2 शामिल किए गए लिंक से टेस्ट संपर्क जाँच कर सकता है। उसे प्रबंधन की कोई अनुमति नहीं मिलती।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 menyiapkan tautan terpisah dengan Carol dan D2. D2 dapat memakai tautan yang telah disetujui untuk pemeriksaan kontak uji. D2 tidak mendapat izin pengelolaan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4749,6 +5121,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 आपके डिवाइस और उसकी सत्यापित कुंजियों का D2 से परिचय कराएगा। इसके बाद D2 और इस डिवाइस को अपनी कुंजियों की पुष्टि सीधे करनी होगी।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 akan memperkenalkan perangkat Anda dan kunci terverifikasinya kepada D2. D2 dan perangkat ini lalu harus mengonfirmasi kunci mereka sendiri secara langsung."
           }
         },
         "it": {
@@ -4827,6 +5205,12 @@
             "value": "D1 · मौजूदा डिवाइस"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Perangkat yang sudah ada"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4901,6 +5285,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 आपसे इस टेस्ट संपर्क जाँच के मिलने की पुष्टि माँगता है। कोई भुगतान अधिकृत नहीं होता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 meminta Anda mengonfirmasi bahwa Anda menerima pemeriksaan kontak uji ini. Tidak ada pembayaran yang diotorisasi."
           }
         },
         "it": {
@@ -4979,6 +5369,12 @@
             "value": "सीधी कुंजी पुष्टि के बाद D2 चुने हुए संपर्क के साथ टेस्ट संपर्क जाँच एक्सचेंज कर सकता है। D2 को प्रबंधन का कोई अधिकार नहीं मिलता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 dapat bertukar pemeriksaan kontak uji dengan kontak yang dipilih setelah konfirmasi kunci langsung. D2 tidak mendapat wewenang pengelolaan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5053,6 +5449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · नया डिवाइस"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Perangkat baru"
           }
         },
         "it": {
@@ -5131,6 +5533,12 @@
             "value": "समय-सीमा %@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tenggat %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5205,6 +5613,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "टेस्ट संपर्क जाँच अस्वीकार करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolak pemeriksaan kontak uji"
           }
         },
         "it": {
@@ -5283,6 +5697,12 @@
             "value": "डेवलपमेंट टेस्ट। डिवाइस का आमने-सामने मिलान करें। यह टेस्ट किसी भुगतान को मंज़ूरी नहीं दे सकता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uji pengembangan. Bandingkan perangkat secara tatap muka. Uji ini tidak dapat menyetujui pembayaran."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5357,6 +5777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "टेस्ट संपर्क जाँच के लिए सीधे रूट की पुष्टि हुई"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rute langsung dikonfirmasi untuk pemeriksaan kontak uji"
           }
         },
         "it": {
@@ -5435,6 +5861,12 @@
             "value": "एडमिशन हटाएँ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buang penerimaan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5509,6 +5941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस डिवाइस का सेव किया गया एडमिशन हटाएँ?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buang penerimaan tersimpan di perangkat ini?"
           }
         },
         "it": {
@@ -5587,6 +6025,12 @@
             "value": "इवेंट दोबारा आया। लोकल नीति फिर नहीं बदली।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peristiwa duplikat. Kebijakan lokal tidak berubah lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5661,6 +6105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "टेस्ट खत्म करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akhiri uji"
           }
         },
         "it": {
@@ -5739,6 +6189,12 @@
             "value": "टेस्ट खत्म करें?"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akhiri uji?"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5813,6 +6269,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सीधी X-Wing चुनौतियाँ और पावतियाँ एक्सचेंज करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukarkan tantangan X-Wing langsung dan tanda terima"
           }
         },
         "it": {
@@ -5891,6 +6353,12 @@
             "value": "USB से फ़ाइलें एक-दूसरे को दें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukarkan file lewat USB"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5965,6 +6433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "निजी लिंक के सेटअप पैकेट एक्सचेंज करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukarkan paket penyiapan tautan privat"
           }
         },
         "it": {
@@ -6043,6 +6517,12 @@
             "value": "बताए गए सामने वाले डिवाइस के साथ सार्वजनिक कार्ड एक्सचेंज करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukarkan kartu publik dengan rekan yang ditunjukkan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6117,6 +6597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "परिचय USB से एक्सचेंज करें। हर डिवाइस के out को दूसरे डिवाइस पर in नाम से कॉपी करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukarkan perkenalan lewat USB. Di tiap perangkat, salin file “out” ke file “in” di perangkat yang satunya."
           }
         },
         "it": {
@@ -6195,6 +6681,12 @@
             "value": "पेयरिंग ऑफ़र USB से एक्सचेंज करें। हर डिवाइस के out को दूसरे डिवाइस पर in नाम से कॉपी करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukarkan tawaran pemasangan lewat USB. Di tiap perangkat, salin file “out” ke file “in” di perangkat yang satunya."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6269,6 +6761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रिले के लिए एक्सपोर्ट करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor untuk Relai"
           }
         },
         "it": {
@@ -6347,6 +6845,12 @@
             "value": "वोटर के लिए एक्सपोर्ट करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor untuk Pemilih"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6421,6 +6925,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सेव किया गया पैकेट फिर एक्सपोर्ट करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor lagi paket tersimpan"
           }
         },
         "it": {
@@ -6499,6 +7009,12 @@
             "value": "सेव किया गया जवाब फिर एक्सपोर्ट करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor lagi balasan tersimpan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6573,6 +7089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "हर प्राप्तकर्ता के लिए अलग एक्सपोर्ट करें। अगला एक्सपोर्ट out को बदल देता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor terpisah untuk tiap penerima. Ekspor berikutnya mengganti file “out”."
           }
         },
         "it": {
@@ -6651,6 +7173,12 @@
             "value": "Google की सूची लाएँ और Android कुंजी जाँचें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambil daftar Google dan periksa kunci Android"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6725,6 +7253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रीडर को फ़ॉरवर्ड करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teruskan ke Pembaca"
           }
         },
         "it": {
@@ -6803,6 +7337,12 @@
             "value": "रीडर को फ़ॉरवर्ड करना रोका गया है। इसके लिए पहचान का स्कोप और रिले पर साझा सर्कल चाहिए।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penerusan ke Pembaca diblokir. Penerusan memerlukan cakupan identitas dan lingkaran bersama di Relai."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6877,6 +7417,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$lld में से ग्रुप %1$lld, %3$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelompok %lld dari %lld, %@"
           }
         },
         "it": {
@@ -6955,6 +7501,12 @@
             "value": "मैंने सामने वाले डिवाइस के साथ कार्ड के पूरे कोड का मिलान किया"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya sudah membandingkan seluruh kode kartu dengan rekan saya"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7029,6 +7581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मैंने सामने वाले डिवाइस के साथ सेटअप के पूरे कोड का मिलान किया"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya sudah membandingkan seluruh kode penyiapan dengan rekan saya"
           }
         },
         "it": {
@@ -7107,6 +7665,12 @@
             "value": "मैंने प्रमाण कॉपी कर दिया है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya sudah menyalin bukti"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7181,6 +7745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "फ़ॉरवर्ड किया गया इवेंट आए तो उसे इस डिवाइस पर in नाम से रखें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika peristiwa yang diteruskan tiba, simpan sebagai file “in” di perangkat ini."
           }
         },
         "it": {
@@ -7259,6 +7829,12 @@
             "value": "अगर दूसरे टेस्टर ने Android पुष्टि कुंजी रजिस्टर की है, तो अपने भरोसेमंद होस्ट से APK साइनर दें। रिवोकेशन सूची लाने से इस डिवाइस का नेटवर्क पता Google को पता चलता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika penguji lain mendaftarkan kunci konfirmasi Android, berikan penanda tangan APK dari host tepercaya Anda sendiri. Mengambil daftar pencabutan akan membagikan alamat jaringan perangkat ini kepada Google."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7333,6 +7909,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आमने-सामने चारों भूमिकाएँ, स्कोप और सर्कल जाँचें। चारों स्क्रीन पर कार्ड के पूरे कोड का मिलान करें। कुछ भी अलग हो तो टेस्ट खत्म करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secara tatap muka, periksa keempat peran, cakupan, dan lingkaran. Bandingkan seluruh kode kartu di keempat layar. Akhiri uji jika ada yang berbeda."
           }
         },
         "it": {
@@ -7411,6 +7993,12 @@
             "value": "आमने-सामने चारों भूमिकाएँ, स्कोप और सर्कल जाँचें। चारों स्क्रीन पर परिचय के पूरे कोड का मिलान करें। कुछ भी अलग हो तो टेस्ट खत्म करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secara tatap muka, periksa keempat peran, cakupan, dan lingkaran. Bandingkan seluruh kode perkenalan di keempat layar. Akhiri uji jika ada yang berbeda."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7485,6 +8073,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "एडमिशन रखें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pertahankan penerimaan"
           }
         },
         "it": {
@@ -7563,6 +8157,12 @@
             "value": "टेस्ट ऐप खुले रखें। शुरू करने पर पिछली टेस्ट कुंजी और रूट बदल जाते हैं। हस्ताक्षर के लिए दो बार अधिकृत करना पड़ सकता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biarkan aplikasi uji tetap terbuka. Memulai akan mengganti kunci dan rute uji sebelumnya. Penandatanganan dapat memerlukan dua otorisasi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7637,6 +8237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस डिवाइस पर एडमिशन लॉक करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci penerimaan di perangkat ini"
           }
         },
         "it": {
@@ -7715,6 +8321,12 @@
             "value": "नहीं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7789,6 +8401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ट्रस्टेड डिस्प्ले का कोई प्रमाण नहीं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada bukti tampilan tepercaya."
           }
         },
         "it": {
@@ -7867,6 +8485,12 @@
             "value": "एक डिवाइस टेस्ट संपर्क जाँच माँगता है। दूसरा एन्क्रिप्ट किया गया अनुरोध पढ़ता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu perangkat meminta pemeriksaan kontak uji. Perangkat lain membaca permintaan terenkripsi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7941,6 +8565,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "एक टेस्ट नीति बदलाव। कलेक्टर और वोटर एक ही टेस्ट पहचान के हैं। वर्ज़न 2 पूरी पहचान के लिए वोटर से टेस्ट मंज़ूरी की अनुमति हटाता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu perubahan kebijakan uji. Pengumpul dan Pemilih termasuk identitas uji yang sama. Versi 2 menghapus izin persetujuan uji dari Pemilih untuk seluruh identitas."
           }
         },
         "it": {
@@ -8019,6 +8649,12 @@
             "value": "एक टेस्ट नीति बदलाव। कलेक्टर और वोटर एक ही टेस्ट पहचान के हैं। वर्ज़न 2 सिर्फ़ रिले के साथ वाले संबंध के लिए वोटर से टेस्ट मंज़ूरी की अनुमति हटाता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu perubahan kebijakan uji. Pengumpul dan Pemilih termasuk identitas uji yang sama. Versi 2 menghapus izin persetujuan uji dari Pemilih hanya untuk hubungan dengan Relai."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8095,6 +8731,12 @@
             "value": "एक वोट से नीति नहीं बदल सकती।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu suara tidak dapat mengubah kebijakan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8166,6 +8808,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -8247,6 +8895,12 @@
             "value": "Pact Test"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8321,6 +8975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्क्रीन रिकॉर्ड, मिरर या शेयर होते समय Pact अपनी सामग्री छिपाता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact menyembunyikan isinya selama layar direkam, dicerminkan, atau dibagikan."
           }
         },
         "it": {
@@ -8399,6 +9059,12 @@
             "value": "Pact ने एक्सचेंज अस्वीकार किया। सभी प्रतिभागियों के साथ नया टेस्ट शुरू करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact menolak pertukaran. Mulai uji baru dengan semua peserta."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8473,6 +9139,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact ने यह कार्रवाई अस्वीकार की। फिर शुरू करने से पहले डिवाइस, भूमिका और इनपुट फ़ाइल जाँचें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact menolak operasi ini. Periksa perangkat, peran, dan file masukan sebelum melanjutkan."
           }
         },
         "it": {
@@ -8551,6 +9223,12 @@
             "value": "पेयर किया गया डिवाइस"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat yang dipasangkan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8625,6 +9303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सेव किया गया पैकेट तैयार हो रहा है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyiapkan paket tersimpan…"
           }
         },
         "it": {
@@ -8703,6 +9387,12 @@
             "value": "कलेक्टर का पूरा इवेंट इस डिवाइस पर in नाम से रखें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan peristiwa lengkap dari Pengumpul sebagai file “in” di perangkat ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8777,6 +9467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "वोटर का एन्क्रिप्ट किया गया वोट इस डिवाइस पर in नाम से रखें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan suara terenkripsi dari Pemilih sebagai file “in” di perangkat ini."
           }
         },
         "it": {
@@ -8855,6 +9551,12 @@
             "value": "अपडेट से पहले एक्सपोर्ट किया गया जवाब इस डिवाइस पर in नाम से रखें। मूल समय-सीमा अब भी लागू है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan balasan yang diekspor sebelum pembaruan sebagai file “in” di perangkat ini. Tenggat awal tetap berlaku."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8929,6 +9631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कोरम"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuorum"
           }
         },
         "it": {
@@ -9007,6 +9715,12 @@
             "value": "सामने वाले डिवाइस की पढ़ी गई फ़ाइलें: 3 में से %lld"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dari 3 file rekan sudah dibaca"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9081,6 +9795,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अगला कार्ड पढ़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca kartu berikutnya"
           }
         },
         "it": {
@@ -9159,6 +9879,12 @@
             "value": "अगला परिचय पढ़ें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca perkenalan berikutnya"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9233,6 +9959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सामने वाले डिवाइस का एन्क्रिप्ट किया गया सेटअप पढ़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca penyiapan terenkripsi dari rekan"
           }
         },
         "it": {
@@ -9311,6 +10043,12 @@
             "value": "सामने वाले डिवाइस का सार्वजनिक कार्ड पढ़ें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca kartu publik rekan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9385,6 +10123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ब्रोकर का भेजा हुआ परिचय पढ़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca perkenalan dari perantara yang ditujukan kepada Anda"
           }
         },
         "it": {
@@ -9463,6 +10207,12 @@
             "value": "संपर्क का सीधा जवाब पढ़ें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca balasan langsung dari kontak"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9537,6 +10287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "संपर्क की साइन की गई सहमति पढ़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca persetujuan bertanda tangan dari kontak"
           }
         },
         "it": {
@@ -9615,6 +10371,12 @@
             "value": "इस संपर्क के लिए नए डिवाइस का ऑफ़र पढ़ें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca tawaran perangkat baru untuk kontak ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9689,6 +10451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ब्रोकर से चुना हुआ संपर्क पढ़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca kontak yang dipilih dari perantara"
           }
         },
         "it": {
@@ -9767,6 +10535,12 @@
             "value": "नए रूट पर साइन किया गया जवाब पढ़ें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca balasan bertanda tangan pada rute baru"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9841,6 +10615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "उनका परिचय पढ़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca perkenalannya"
           }
         },
         "it": {
@@ -9919,6 +10699,12 @@
             "value": "उनका ऑफ़र पढ़ें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca tawarannya"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9993,6 +10779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "उनका अनुरोध पढ़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca permintaannya"
           }
         },
         "it": {
@@ -10071,6 +10863,12 @@
             "value": "रीडर"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembaca"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10145,6 +10943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कोड पढ़ा जा रहा है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membaca kode"
           }
         },
         "it": {
@@ -10223,6 +11027,12 @@
             "value": "नए डिवाइस के पज़ेशन प्रमाण प्राप्त करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima bukti kepemilikan dari perangkat baru"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10297,6 +11107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ब्रोकर से साइन किया गया डिवाइस एडमिशन प्राप्त करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima pernyataan penerimaan perangkat yang ditandatangani perantara"
           }
         },
         "it": {
@@ -10375,6 +11191,12 @@
             "value": "प्राप्तकर्ता साइन किए गए वोट रख और दिखा सकते हैं। Pact कॉपी वापस नहीं ले सकता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penerima dapat menyimpan dan menunjukkan suara bertanda tangan. Pact tidak dapat menarik kembali salinan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10449,6 +11271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सेव किया गया जवाब इस इनपुट फ़ाइल के लिए फिर जारी करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terbitkan lagi balasan tersimpan untuk file masukan ini"
           }
         },
         "it": {
@@ -10527,6 +11355,12 @@
             "value": "रिले के साथ संबंध"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungan dengan Relai"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10601,6 +11435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रिले"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relai"
           }
         },
         "it": {
@@ -10679,6 +11519,12 @@
             "value": "रिले का साझा सर्कल है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relai memiliki lingkaran bersama"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10753,6 +11599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अगले ट्रांसफ़र से पहले सेव किया गया चरण जाँचने के लिए एडमिशन वॉल्ट दोबारा खोलें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka lagi brankas penerimaan untuk memeriksa langkah tersimpan sebelum transfer berikutnya."
           }
         },
         "it": {
@@ -10831,6 +11683,12 @@
             "value": "सेव की गई टेस्ट संपर्क जाँच फिर भेजें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirim ulang pemeriksaan kontak uji tersimpan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10905,6 +11763,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "वॉल्ट से फिर शुरू करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanjutkan dari brankas"
           }
         },
         "it": {
@@ -10983,6 +11847,12 @@
             "value": "कुंजी बदलें और प्रस्ताव पर हस्ताक्षर करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganti kunci dan tandatangani usulan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11057,6 +11927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्कोप"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cakupan"
           }
         },
         "it": {
@@ -11135,6 +12011,12 @@
             "value": "दूसरा डिवाइस"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat kedua"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11209,6 +12091,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सीधी X-Wing चुनौती भेजें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirim tantangan X-Wing langsung"
           }
         },
         "it": {
@@ -11287,6 +12175,12 @@
             "value": "मौजूदा कोड दिखाएँ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan kode saat ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11361,6 +12255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 के लिए अस्वीकृति पर हस्ताक्षर करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani penolakan untuk D2"
           }
         },
         "it": {
@@ -11439,6 +12339,12 @@
             "value": "Carol के लिए टेस्ट संपर्क जाँच पर हस्ताक्षर करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani pemeriksaan kontak uji untuk Carol"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11513,6 +12419,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस Pact टेस्ट पर ML-DSA-87 से हस्ताक्षर करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani uji Pact ini dengan ML-DSA-87."
           }
         },
         "it": {
@@ -11591,6 +12503,12 @@
             "value": "इस Pact टेस्ट पर P-256 से हस्ताक्षर करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani uji Pact ini dengan P-256."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11665,6 +12583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस टेस्ट पर ML-DSA-87 प्रबंधन कुंजी से हस्ताक्षर करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani uji ini dengan kunci pengelolaan ML-DSA-87."
           }
         },
         "it": {
@@ -11743,6 +12667,12 @@
             "value": "इस टेस्ट पर P-256 प्रबंधन कुंजी से हस्ताक्षर करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani uji ini dengan kunci pengelolaan P-256."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11817,6 +12747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "टेस्ट संपर्क जाँच की पुष्टि पर हस्ताक्षर हुए"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menandatangani konfirmasi pemeriksaan kontak uji"
           }
         },
         "it": {
@@ -11895,6 +12831,12 @@
             "value": "अस्वीकृति पर हस्ताक्षर हुए"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menandatangani penolakan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11969,6 +12911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ के रूप में एडमिशन शुरू करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai penerimaan sebagai %@"
           }
         },
         "it": {
@@ -12047,6 +12995,12 @@
             "value": "पेयरिंग शुरू करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai pemasangan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -12121,6 +13075,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कोरम टेस्ट शुरू करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai uji kuorum"
           }
         },
         "it": {
@@ -12199,6 +13159,12 @@
             "value": "पढ़ते समय किसी ग्रुप को हाइलाइट करने के लिए उस पर टैप करें। इससे मिलान की पुष्टि नहीं होती।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketuk sebuah kelompok untuk menyorotnya saat Anda membaca. Ini tidak mengonfirmasi kecocokan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -12273,6 +13239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "टेस्ट"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uji"
           }
         },
         "it": {
@@ -12351,6 +13323,12 @@
             "value": "टेस्ट संपर्क जाँच\nपेयर किए गए डिवाइस %@ से\nपुष्टि करें कि आपको यह टेस्ट अनुरोध मिला है, या अस्वीकार करें। कोई भुगतान अधिकृत नहीं होता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemeriksaan kontak uji\nDari perangkat yang dipasangkan %@\nKonfirmasikan bahwa Anda menerima permintaan uji ini, atau tolak. Tidak ada pembayaran yang diotorisasi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -12425,6 +13403,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "हो सकता है कि बदलाव सेव हो गया हो। यह सेशन खत्म हो गया। सभी डिवाइस पर टेस्ट खत्म करें और फिर पेयर करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perubahan mungkin sudah tersimpan. Sesi ini berakhir. Akhiri uji di semua perangkat lalu pasangkan lagi."
           }
         },
         "it": {
@@ -12503,6 +13487,12 @@
             "value": "कोड उपलब्ध नहीं है। यह टेस्ट खत्म करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kode tidak tersedia. Akhiri uji ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -12577,6 +13567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "समय-सीमा बीत चुकी है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tenggat sudah lewat."
           }
         },
         "it": {
@@ -12655,6 +13651,12 @@
             "value": "पूरा कोड दोनों डिवाइस पर एक जैसा है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seluruh kode cocok di kedua perangkat"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -12729,6 +13731,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कार्रवाई फ़ेल हुई। नया टेस्ट शुरू करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operasi gagal. Mulai uji baru."
           }
         },
         "it": {
@@ -12807,6 +13815,12 @@
             "value": "पेयर किए गए डिवाइस ने टेस्ट संपर्क जाँच की पुष्टि की"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat yang dipasangkan mengonfirmasi pemeriksaan kontak uji"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -12881,6 +13895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "पेयर किए गए डिवाइस ने टेस्ट संपर्क जाँच अस्वीकार की"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat yang dipasangkan menolak pemeriksaan kontak uji"
           }
         },
         "it": {
@@ -12959,6 +13979,12 @@
             "value": "अनुरोध करने वाला व्यक्ति आपकी मंज़ूरी दूसरों को दिखा सकता है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pihak yang meminta dapat menunjukkan persetujuan Anda kepada orang lain"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -13033,6 +14059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "जवाब पाँच मिनट के अंदर आ गया।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balasan tiba dalam lima menit."
           }
         },
         "it": {
@@ -13184,6 +14216,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "अनुरोध %lld मिनट में खत्म होगा।"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Permintaan berakhir dalam %lld menit."
                 }
               }
             }
@@ -13361,6 +14405,12 @@
             "value": "अनुरोध 1 मिनट में खत्म होगा।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan berakhir dalam 1 menit."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -13435,6 +14485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अनुरोध 1 मिनट से कम में खत्म होगा।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan berakhir dalam kurang dari 1 menit."
           }
         },
         "it": {
@@ -13513,6 +14569,12 @@
             "value": "अनुरोध या सेशन अब चालू नहीं है। दूसरा टेस्ट शुरू करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan atau sesi ini tidak berlaku lagi. Mulai uji lain."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -13587,6 +14649,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "टेस्ट को Google से ताज़ा रिवोकेशन डेटा नहीं मिल सका। सेशन खत्म हो गया।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uji tidak dapat memperoleh data pencabutan terbaru dari Google. Sesi berakhir."
           }
         },
         "it": {
@@ -13665,6 +14733,12 @@
             "value": "टेस्ट सुरक्षित फ़ाइल पढ़ या लिख नहीं सका। फ़ाइलें जाँचें और फिर से शुरू करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uji tidak dapat membaca atau menulis file terlindung. Periksa file lalu mulai lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -13739,6 +14813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अधूरा एक्सचेंज खत्म होता है। इसके बाद टेस्ट में शामिल सभी को फिर से शुरू करना होगा।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pertukaran yang belum selesai akan berakhir. Semua peserta uji lalu harus memulai lagi."
           }
         },
         "it": {
@@ -13817,6 +14897,12 @@
             "value": "यह डिवाइस"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -13891,6 +14977,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इससे लोकल रिकवरी और दोबारा एक्सपोर्ट खत्म होते हैं। दूसरे डिवाइस पर पहले कॉपी हुए पैकेट वहीं रहते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini mengakhiri pemulihan lokal dan ekspor ulang. Paket yang sudah disalin ke perangkat lain tetap ada di sana."
           }
         },
         "it": {
@@ -13969,6 +15061,12 @@
             "value": "इससे out बदल जाता है। पिछली X-Wing कुंजी से ज़्यादा से ज़्यादा 24 घंटे तक ही प्राप्त किया जा सकता है। रीस्टार्ट, अनिश्चित घड़ी या अगला कुंजी बदलाव इस अवधि को खत्म कर देता है। अनुरोध की समय-सीमा वही रहती है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini mengganti file “out”. Kunci X-Wing sebelumnya hanya dapat menerima hingga 24 jam. Mulai ulang, jam yang tidak pasti, atau penggantian lain mengakhiri periode ini. Tenggat permintaan tetap sama."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14043,6 +15141,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "यह चरण अब उपलब्ध नहीं है। अधूरे एडमिशन को उसकी मूल समय-सीमा से पहले फिर शुरू करें, या नए सिरे से शुरू करने से पहले उसे रद्द करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langkah ini tidak tersedia lagi. Lanjutkan penerimaan yang tertunda sebelum tenggat awalnya, atau batalkan sebelum memulai lagi."
           }
         },
         "it": {
@@ -14121,6 +15225,12 @@
             "value": "रीस्टार्ट के बाद जारी रखने के लिए इस डिवाइस को उसी बूट में मूल पाँच मिनट के अंदर अनलॉक करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk melanjutkan setelah mulai ulang, buka kunci perangkat ini pada boot yang sama dalam lima menit semula."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14195,6 +15305,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ऑफ़लाइन जवाब को टेस्ट करने के लिए कुंजी बदलने से पहले उनका एक्सपोर्ट किया गया जवाब भरोसेमंद होस्ट पर सेव करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk menguji balasan offline, simpan balasan yang diekspor rekan di host tepercaya sebelum Anda mengganti kunci."
           }
         },
         "it": {
@@ -14273,6 +15389,12 @@
             "value": "भरोसेमंद USB होस्ट से टेस्ट फ़ाइलें ट्रांसफ़र करें। होस्ट कॉपी रख सकता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer file uji lewat host USB tepercaya. Host dapat menyimpan salinan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14347,6 +15469,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ट्रायल पूरा हुआ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uji coba selesai"
           }
         },
         "it": {
@@ -14425,6 +15553,12 @@
             "value": "संपर्क की कुंजी अपडेट हुई। Pact सेव किया गया जवाब फिर एक्सपोर्ट नहीं कर सकता और पहले की कॉपी वापस नहीं ले सकता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci kontak diperbarui. Pact tidak dapat mengekspor lagi balasan tersimpan atau menarik kembali salinan lama."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14499,6 +15633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "संपर्क की कुंजी अपडेट हुई। यह अनुरोध बंद है। दोनों डिवाइस पर यह टेस्ट खत्म करें और फिर पेयर करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci kontak diperbarui. Permintaan ini ditutup. Akhiri uji ini di kedua perangkat lalu pasangkan lagi."
           }
         },
         "it": {
@@ -14577,6 +15717,12 @@
             "value": "चार डिवाइस इस्तेमाल करें। हर एक को अलग भूमिका दें। चारों पर एक ही स्कोप और सर्कल चुनें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan empat perangkat. Beri tiap perangkat peran berbeda. Pilih cakupan dan lingkaran yang sama di keempatnya."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14651,6 +15797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस फ़ैसले के लिए वॉल्ट जाँच: %lld। Pact कमांड जाँचता है, फ़ाइल तैयार करता है और एक्सपोर्ट जाँचता है। इसके अलावा आपको दोनों हस्ताक्षर कुंजियों को अधिकृत करना होता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemeriksaan brankas untuk keputusan ini: %lld. Pact memeriksa perintah, menyiapkan file, dan memeriksa ekspor. Anda juga mengotorisasi kedua kunci penandatanganan."
           }
         },
         "it": {
@@ -14729,6 +15881,12 @@
             "value": "दोनों वोट सत्यापित हुए और यहाँ वर्ज़न 2 लागू हुआ।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kedua suara terverifikasi dan versi 2 diterapkan di sini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14803,6 +15961,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इवेंट सत्यापित करें और लागू करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifikasi dan terapkan peristiwa"
           }
         },
         "it": {
@@ -14881,6 +16045,12 @@
             "value": "दूसरी कॉपी सत्यापित करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifikasi salinan lain"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14955,6 +16125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आया हुआ पैकेट सत्यापित करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifikasi paket masuk"
           }
         },
         "it": {
@@ -15033,6 +16209,12 @@
             "value": "प्रमाण सत्यापित करें और संपर्क की कुंजी अपडेट करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifikasi bukti dan perbarui kunci kontak"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15107,6 +16289,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "उनका जवाब सत्यापित करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifikasi balasannya"
           }
         },
         "it": {
@@ -15185,6 +16373,12 @@
             "value": "वोट सत्यापित करें और इवेंट लागू करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifikasi suara dan terapkan peristiwa"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15259,6 +16453,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सिर्फ़ रिले के साथ वाले संबंध के लिए वर्ज़न 1 से 2। वोटर (%@) से टेस्ट मंज़ूरी की अनुमति हटाएँ। प्रबंधन की दोनों अनुमतियाँ बनी रहती हैं। कलेक्टर और वोटर दोनों को हस्ताक्षर करना होगा। कोई भुगतान अधिकृत नहीं होता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi 1 ke 2 hanya untuk hubungan dengan Relai. Hapus izin persetujuan uji dari Pemilih (%@). Kedua izin pengelolaan tetap ada. Pengumpul dan Pemilih harus sama-sama menandatangani. Tidak ada pembayaran yang diotorisasi."
           }
         },
         "it": {
@@ -15337,6 +16537,12 @@
             "value": "टेस्ट पहचान के लिए वर्ज़न 1 से 2। वोटर (%@) से टेस्ट मंज़ूरी की अनुमति हटाएँ। प्रबंधन की दोनों अनुमतियाँ बनी रहती हैं। कलेक्टर और वोटर दोनों को हस्ताक्षर करना होगा। कोई भुगतान अधिकृत नहीं होता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi 1 ke 2 untuk identitas uji. Hapus izin persetujuan uji dari Pemilih (%@). Kedua izin pengelolaan tetap ada. Pengumpul dan Pemilih harus sama-sama menandatangani. Tidak ada pembayaran yang diotorisasi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15411,6 +16617,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "टेस्ट अनुमति हटाने के लिए वोट करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beri suara untuk menghapus izin uji"
           }
         },
         "it": {
@@ -15489,6 +16701,12 @@
             "value": "वोटर"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemilih"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15563,6 +16781,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "फ़ाइल का इंतज़ार"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu file"
           }
         },
         "it": {
@@ -15641,6 +16865,12 @@
             "value": "कार्रवाई का इंतज़ार"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu operasi"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15715,6 +16945,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपके मंज़ूरी देने पर यह डिवाइस आपके जवाब पर हस्ताक्षर करता है। साइन किया गया जवाब अनुरोध करने वाले के पास रहता है। यह जवाब दूसरे लोगों को दिखाया जा सकता है और वे जाँच सकते हैं कि इस पर इसी डिवाइस ने हस्ताक्षर किए। Pact साइन किया गया जवाब वापस नहीं ले सकता। Pact यह तय नहीं करता कि साइन किए गए जवाब का कोई कानूनी असर है या नहीं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat Anda menyetujui, perangkat ini menandatangani jawaban Anda. Pihak yang meminta menyimpan jawaban bertanda tangan itu. Pihak itu dapat menunjukkannya kepada orang lain, dan mereka dapat memeriksa bahwa perangkat ini yang menandatanganinya. Pact tidak dapat menarik kembali jawaban yang sudah ditandatangani. Pact tidak menentukan apakah jawaban bertanda tangan memiliki akibat hukum."
           }
         },
         "it": {
@@ -15793,6 +17029,12 @@
             "value": "पूरी टेस्ट पहचान"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seluruh identitas uji"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15867,6 +17109,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "हाँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya"
           }
         },
         "it": {
@@ -15945,6 +17193,12 @@
             "value": "आपने D2 के लिए पुष्टि पर हस्ताक्षर किए।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menandatangani konfirmasi untuk D2."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -16021,6 +17275,12 @@
             "value": "आपने D2 के लिए अस्वीकृति पर हस्ताक्षर किए।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menandatangani penolakan untuk D2."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -16095,6 +17355,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "संपर्क"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kontak"
           }
         },
         "it": {

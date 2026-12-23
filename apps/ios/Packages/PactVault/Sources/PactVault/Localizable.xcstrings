@@ -34,6 +34,12 @@
             "value" : "बंद करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutup"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -115,6 +121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कार्रवाई रद्द हुई"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tindakan dibatalkan"
           }
         },
         "it" : {
@@ -200,6 +212,12 @@
             "value" : "एना और बोरिस अपने फ़ोन पेयर करने के लिए मिले थे। बँटे हुए समझौते के किनारे आपस में जुड़ते हैं। दोनों कोड दोनों फ़ोन पर मेल खाने चाहिए। एक कैरेक्टर भी अलग हो तो रुकें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna dan Boris bertemu untuk memasangkan ponsel mereka. Tepi perjanjian yang terbelah saling pas. Kedua kode harus cocok di kedua ponsel. Jika ada satu karakter berbeda, berhenti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -281,6 +299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "एना उस फ़ोन पर एन्क्रिप्ट किया गया अनुरोध भेजती है जिसे उसने बोरिस के साथ पेयर किया था। इसमें पाने वाले का नाम, रकम और जवाब की समय-सीमा होती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna mengirim permintaan terenkripsi ke ponsel yang dipasangkannya dengan Boris. Permintaan itu menyebut penerima, jumlah, dan tenggat balasan."
           }
         },
         "it" : {
@@ -366,6 +390,12 @@
             "value" : "पिछली जाँच के समय Pact के पास प्राप्तकर्ता कुंजी का वर्ज़न %@ रखा हुआ था।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pada pemeriksaan terakhir, Pact menyimpan versi kunci penerima %@."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -447,6 +477,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वापस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kembali"
           }
         },
         "it" : {
@@ -532,6 +568,12 @@
             "value" : "दोनों फ़ोन एक ही सैंपल कोड दिखाते हैं। 2, 4, 7."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kedua ponsel menampilkan kode contoh yang sama. 2, 4, 7."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -613,6 +655,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "खुले अनुरोधों के लिए रखे गए बाइट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte yang dipertahankan untuk permintaan terbuka"
           }
         },
         "it" : {
@@ -698,6 +746,12 @@
             "value" : "रद्द हुआ"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibatalkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -779,6 +833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सफ़ाई से फ़ैसलों का इतिहास बना रहता है और नए रिकॉर्ड के लिए जगह नहीं बनती।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembersihan mempertahankan riwayat keputusan dan tidak menyediakan ruang untuk catatan baru."
           }
         },
         "it" : {
@@ -864,6 +924,12 @@
             "value" : "रिलीज़ वर्ज़न में एक्सचेंज बंद है। प्रोटोकॉल प्रोफ़ाइल को अभी मंज़ूरी मिलनी बाकी है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pertukaran dinonaktifkan dalam versi rilis. Profil protokol masih memerlukan persetujuan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -945,6 +1011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पैसे के अनुरोध को कैसे जाँचें? यह उदाहरण फ़ोन लिंक नहीं करता और अनुरोध नहीं भेजता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimana cara memeriksa permintaan uang? Contoh ini tidak memasangkan ponsel atau mengirim permintaan."
           }
         },
         "it" : {
@@ -1030,6 +1102,12 @@
             "value" : "इस टेस्ट वर्ज़न में वॉल्ट सेट अप किया जा सकता है, किसी संपर्क के साथ पेयर किया जा सकता है और अनुरोध भेजे जा सकते हैं। अभ्यास में सैंपल डेटा होता है। अभ्यास कभी फ़ोन लिंक नहीं करते और अनुरोध नहीं भेजते।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam versi uji ini, Anda dapat menyiapkan brankas, melakukan pemasangan dengan kontak, dan mengirim permintaan. Latihan memakai data contoh. Latihan tidak pernah memasangkan ponsel atau mengirim permintaan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1111,6 +1189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कुंजी वर्ज़न %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi kunci %@"
           }
         },
         "it" : {
@@ -1196,6 +1280,12 @@
             "value" : "Pact सेव किए गए डेटा को नई कुंजी से एन्क्रिप्ट करता है। आपका डेटा बना रहता है। पिछली कुंजी पर वापस नहीं जाया जा सकता।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact mengenkripsi data tersimpan dengan kunci baru. Data Anda tetap ada. Anda tidak dapat kembali ke kunci sebelumnya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1277,6 +1367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "रिकॉर्ड"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catatan"
           }
         },
         "it" : {
@@ -1362,6 +1458,12 @@
             "value" : "खुले अनुरोधों के लिए रखे गए रिकॉर्ड"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catatan yang dipertahankan untuk permintaan terbuka"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1443,6 +1545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "एन्क्रिप्शन कुंजी बदलें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci enkripsi?"
           }
         },
         "it" : {
@@ -1528,6 +1636,12 @@
             "value" : "स्टोरेज, बाइट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyimpanan, byte"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1609,6 +1723,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "जवाब है, नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jawabannya tidak."
           }
         },
         "it" : {
@@ -1694,6 +1814,12 @@
             "value" : "रद्द करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1775,6 +1901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बदलाव की पुष्टि नहीं हुई"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan tidak terkonfirmasi"
           }
         },
         "it" : {
@@ -1860,6 +1992,12 @@
             "value" : "एन्क्रिप्शन कुंजी बदली जा रही है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengganti kunci enkripsi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1941,6 +2079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्राप्तकर्ता कुंजी बदली जा रही है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengganti kunci penerima"
           }
         },
         "it" : {
@@ -2026,6 +2170,12 @@
             "value" : "फिर जाँचें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa lagi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2107,6 +2257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्राप्तकर्ता कुंजी का स्टोरेज जाँचें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa penyimpanan kunci penerima"
           }
         },
         "it" : {
@@ -2192,6 +2348,12 @@
             "value" : "पिछला बदलाव जाँचें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa perubahan terakhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2273,6 +2435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "शर्तें और समय-सीमा जाँचें। मंज़ूरी सिर्फ़ उसी अनुरोध पर लागू होती है। इससे धोखाधड़ी की संभावना खत्म नहीं होती।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa ketentuan dan tenggatnya. Persetujuan hanya berlaku untuk permintaan itu. Persetujuan tidak menyingkirkan kemungkinan penipuan."
           }
         },
         "it" : {
@@ -2358,6 +2526,12 @@
             "value" : "सेटिंग में अपना पासकोड जाँचें। इस डिवाइस पर वॉल्ट को सुरक्षित रखने के लिए Pact को पासकोड चाहिए।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa kode sandi Anda di Pengaturan. Pact memerlukan kode sandi untuk melindungi brankas di perangkat ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2439,6 +2613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्राप्तकर्ता कुंजी का स्टोरेज जाँचा जा रहा है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memeriksa penyimpanan kunci penerima"
           }
         },
         "it" : {
@@ -2524,6 +2704,12 @@
             "value" : "वॉल्ट जाँचा जा रहा है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memeriksa brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2605,6 +2791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मिलान करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bandingkan."
           }
         },
         "it" : {
@@ -2690,6 +2882,12 @@
             "value" : "सेटअप जारी रखें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutkan penyiapan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2771,6 +2969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इस डिवाइस पर सेटअप जारी रखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutkan penyiapan di perangkat ini."
           }
         },
         "it" : {
@@ -2856,6 +3060,12 @@
             "value" : "सेटअप जारी है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melanjutkan penyiapan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2937,6 +3147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट बनाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buat brankas"
           }
         },
         "it" : {
@@ -3022,6 +3238,12 @@
             "value" : "वॉल्ट बन रहा है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuat brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3103,6 +3325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़ैसला करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putuskan."
           }
         },
         "it" : {
@@ -3188,6 +3416,12 @@
             "value" : "डिवाइस ऑथेंटिकेशन थोड़ी देर के लिए उपलब्ध नहीं है। बाद में फिर जाँचें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autentikasi perangkat sementara tidak tersedia. Periksa lagi nanti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3269,6 +3503,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "डिवाइस सपोर्ट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dukungan perangkat"
           }
         },
         "it" : {
@@ -3354,6 +3594,12 @@
             "value" : "एन्क्रिप्शन कुंजी बदल गई।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci enkripsi sudah diganti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3435,6 +3681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सटीक शर्तें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketentuan pasti."
           }
         },
         "it" : {
@@ -3520,6 +3772,12 @@
             "value" : "उदाहरण · %2$lld में से %1$lld"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contoh · %lld dari %lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3601,6 +3859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "जानी-पहचानी आवाज़।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suara yang dikenal."
           }
         },
         "it" : {
@@ -3686,6 +3950,12 @@
             "value" : "परिवार"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keluarga"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3767,6 +4037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट पर जाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ke brankas"
           }
         },
         "it" : {
@@ -3852,6 +4128,12 @@
             "value" : "हैप्टिक फ़ीडबैक"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umpan balik haptik"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3933,6 +4215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact कैसे काम करता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara kerja Pact"
           }
         },
         "it" : {
@@ -4018,6 +4306,12 @@
             "value" : "सेटिंग में Face ID & Passcode खोलें और पासकोड चालू करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di Pengaturan, buka menu untuk Face ID dan kode sandi, lalu aktifkan kode sandi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4099,6 +4393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सेटिंग में Touch ID & Passcode खोलें और पासकोड चालू करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di Pengaturan, buka menu untuk Touch ID dan kode sandi, lalu aktifkan kode sandi."
           }
         },
         "it" : {
@@ -4184,6 +4484,12 @@
             "value" : "सेटिंग में डिवाइस पासकोड चालू करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di Pengaturan, aktifkan kode sandi perangkat."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4265,6 +4571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इस वर्ज़न में अपने फ़ोन पर वॉल्ट सेट अप किया जा सकता है। अभ्यास में सैंपल डेटा होता है। अभ्यास कभी फ़ोन लिंक नहीं करते और अनुरोध नहीं भेजते।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam versi ini, Anda dapat menyiapkan brankas di ponsel. Latihan memakai data contoh. Latihan tidak pernah memasangkan ponsel atau mengirim permintaan."
           }
         },
         "it" : {
@@ -4350,6 +4662,12 @@
             "value" : "आने वाले अनुरोधों की कुंजी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci untuk permintaan masuk"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4431,6 +4749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "शुरुआत होती है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimulai"
           }
         },
         "it" : {
@@ -4516,6 +4840,12 @@
             "value" : "वॉल्ट लॉक करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4597,6 +4927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट लॉक करने पर सेव न किया गया नाम हट जाता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengunci brankas akan membuang nama yang belum disimpan."
           }
         },
         "it" : {
@@ -4682,6 +5018,12 @@
             "value" : "मिलें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temui."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4763,6 +5105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मेरा वॉल्ट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas saya"
           }
         },
         "it" : {
@@ -4848,6 +5196,12 @@
             "value" : "अगला दृश्य"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adegan berikutnya"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4929,6 +5283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "एक अनुरोध।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satu permintaan."
           }
         },
         "it" : {
@@ -5014,6 +5374,12 @@
             "value" : "इस डिवाइस पर खोलें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terbuka di perangkat ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5092,6 +5458,12 @@
           }
         },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -5180,6 +5552,12 @@
             "value" : "Pact वॉल्ट तक नहीं पहुँच सकता। डिवाइस अनलॉक करें और फिर जाँचें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat mengakses brankas. Buka kunci perangkat Anda lalu periksa lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5261,6 +5639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact यह फ़ॉर्मैट नहीं पढ़ सकता। वॉल्ट फिर जाँचें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat membaca format ini. Periksa brankas lagi."
           }
         },
         "it" : {
@@ -5346,6 +5730,12 @@
             "value" : "Pact वॉल्ट सत्यापित नहीं कर सकता। डेटा रखें और डिवाइस फिर जाँचें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat memverifikasi brankas. Biarkan datanya dan periksa perangkat lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5427,6 +5817,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वापस आने पर Pact फिर जाँचता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memeriksa lagi saat Anda kembali."
           }
         },
         "it" : {
@@ -5512,6 +5908,12 @@
             "value" : "Pact कार्रवाई पूरी नहीं कर सका। फिर कोशिश करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menyelesaikan operasi. Coba lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5593,6 +5995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact आपका एन्क्रिप्टेड डेटा इसी डिवाइस पर रखता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyimpan data terenkripsi Anda di perangkat ini."
           }
         },
         "it" : {
@@ -5678,6 +6086,12 @@
             "value" : "रोकें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5759,6 +6173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "निजी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pribadi"
           }
         },
         "it" : {
@@ -5844,6 +6264,12 @@
             "value" : "चलाएँ"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5925,6 +6351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्राथमिकताएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferensi"
           }
         },
         "it" : {
@@ -6010,6 +6442,12 @@
             "value" : "सैंपल जवाब पढ़ें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baca balasan contoh"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6091,6 +6529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "असली अनुरोध?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permintaan asli?"
           }
         },
         "it" : {
@@ -6176,6 +6620,12 @@
             "value" : "प्राप्तकर्ता कुंजी बदल गई।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penerima sudah diganti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6257,6 +6707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "एन्क्रिप्शन कुंजी बदलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci enkripsi"
           }
         },
         "it" : {
@@ -6342,6 +6798,12 @@
             "value" : "कुंजी बदलें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6423,6 +6885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्राप्तकर्ता कुंजी बदलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci penerima"
           }
         },
         "it" : {
@@ -6508,6 +6976,12 @@
             "value" : "प्राप्तकर्ता कुंजी बदलें?"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci penerima?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6589,6 +7063,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "नाम सेव करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan nama"
           }
         },
         "it" : {
@@ -6674,6 +7154,12 @@
             "value" : "सेव किया गया नाम"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama tersimpan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6755,6 +7241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "नाम सेव हो रहा है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyimpan nama"
           }
         },
         "it" : {
@@ -6840,6 +7332,12 @@
             "value" : "एक उदाहरण देखें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat contoh"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6921,6 +7419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "डिवाइस पासकोड सेट करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasang kode sandi perangkat"
           }
         },
         "it" : {
@@ -7006,6 +7510,12 @@
             "value" : "सेटअप अधूरा है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyiapan belum selesai"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7087,6 +7597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "साइन-इन रद्द हुआ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proses masuk dibatalkan"
           }
         },
         "it" : {
@@ -7172,6 +7688,12 @@
             "value" : "साइन किया गया जवाब।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balasan bertanda tangan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7253,6 +7775,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बोरिस जैसी आवाज़ वाला कोई एना को फ़ोन करके पैसे ट्रांसफ़र करने के लिए कहता है। वह फ़ोन रख देती है। अनुरोध किसने किया, यह वह कैसे जाँचे?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seseorang yang suaranya mirip Boris menelepon Anna dan meminta Anna mentransfer uang. Anna menutup telepon. Bagaimana cara Anna memeriksa siapa yang meminta?"
           }
         },
         "it" : {
@@ -7338,6 +7866,12 @@
             "value" : "स्टोर किया गया डेटा"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data tersimpan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7419,6 +7953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हो सकता है कि बदलाव सेव हो गया हो। जाँचने के लिए वॉल्ट अनलॉक करें। Pact बदलाव को दोहराएगा नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan mungkin sudah tersimpan. Buka kunci brankas untuk memeriksanya. Pact tidak akan mengulang perubahan."
           }
         },
         "it" : {
@@ -7504,6 +8044,12 @@
             "value" : "एन्क्रिप्शन कुंजी इस डिवाइस पर डेटा को सुरक्षित रखती है। इसे बदलने पर आपका सेव डेटा बना रहता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci enkripsi melindungi data di perangkat ini. Menggantinya tidak menghapus data tersimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7585,6 +8131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कुंजी बदलने पर संख्या बढ़ती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angkanya bertambah saat Anda mengganti kunci."
           }
         },
         "it" : {
@@ -7670,6 +8222,12 @@
             "value" : "पिछली कुंजी से ज़्यादा से ज़्यादा 24 घंटे तक ही अनुरोध प्राप्त किए जा सकते हैं। रीस्टार्ट, अनिश्चित घड़ी या अगला कुंजी बदलाव यह अवधि तुरंत खत्म कर देता है। इसके बाद Pact पिछली कुंजी के अनुरोध नहीं खोल सकता।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci sebelumnya hanya dapat menerima permintaan hingga 24 jam. Mulai ulang, jam yang tidak pasti, atau penggantian lain langsung mengakhiri periode ini. Setelah itu, Pact tidak dapat membuka permintaan untuk kunci sebelumnya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7751,6 +8309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्राप्तकर्ता कुंजी आने वाले अनुरोध खोलती है। स्टोर किए गए डेटा को एक अलग कुंजी सुरक्षित रखती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penerima membuka permintaan masuk. Kunci terpisah melindungi data tersimpan."
           }
         },
         "it" : {
@@ -7836,6 +8400,12 @@
             "value" : "सेव किया गया नाम बदल गया। नाम फिर चुनें या सेव किया गया नाम इस्तेमाल करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama tersimpan berubah. Pilih nama lagi atau gunakan nama tersimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7917,6 +8487,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बोरिस के साथ पेयर किए गए फ़ोन ने इस अनुरोध के इनकार पर हस्ताक्षर किए। एना पैसे नहीं भेजती।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponsel yang dipasangkan Anna dengan Boris menandatangani penolakan untuk permintaan ini. Anna tidak mengirim uang."
           }
         },
         "it" : {
@@ -8002,6 +8578,12 @@
             "value" : "स्टोर की गई प्राप्तकर्ता कुंजी इस वॉल्ट से मेल खाती है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci penerima tersimpan cocok dengan brankas ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8083,6 +8665,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट बदल गया है। उसे फिर अनलॉक करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas berubah. Buka kuncinya lagi."
           }
         },
         "it" : {
@@ -8168,6 +8756,12 @@
             "value" : "वॉल्ट लॉक है। अनलॉक करने के लिए फिर जाँचें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas terkunci. Periksa lagi untuk membuka kuncinya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8249,6 +8843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ये जाँच वॉल्ट के ऐक्सेस को टेस्ट नहीं करतीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemeriksaan ini tidak menguji akses ke brankas."
           }
         },
         "it" : {
@@ -8334,6 +8934,12 @@
             "value" : "इस डिवाइस में कुंजियों के लिए सुरक्षित हार्डवेयर नहीं है। वॉल्ट अपनी कुंजियाँ सिस्टम कीचेन में रखता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perangkat ini tidak memiliki perangkat keras terlindung untuk kunci. Brankas menyimpan kuncinya di keychain sistem."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8415,6 +9021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इस डिवाइस में कुंजियों के लिए सुरक्षित हार्डवेयर है। हस्ताक्षर कुंजियों की अलग जाँच ज़रूरी है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perangkat ini memiliki perangkat keras terlindung untuk kunci. Kunci penandatanganan memerlukan pemeriksaan terpisah."
           }
         },
         "it" : {
@@ -8500,6 +9112,12 @@
             "value" : "इस नाम से आपको इस डिवाइस का वॉल्ट पहचानने में मदद मिलती है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama ini membantu Anda mengenali brankas di perangkat ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8581,6 +9199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यह सेटिंग Pact रीस्टार्ट होने तक लागू रहती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengaturan ini berlaku sampai Anda memulai ulang Pact."
           }
         },
         "it" : {
@@ -8666,6 +9290,12 @@
             "value" : "यह वॉल्ट पुराने फ़ॉर्मैट में है। जर्नल इस्तेमाल करने के लिए इसे अपग्रेड करें। अपग्रेड के बाद Pact के पुराने वर्ज़न इसे नहीं खोल सकते। अपग्रेड को पलटा नहीं जा सकता।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas ini memakai format lama. Tingkatkan untuk memakai jurnal. Setelah peningkatan, versi Pact yang lama tidak dapat membukanya. Anda tidak dapat mengurungkan peningkatan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8747,6 +9377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यह वॉल्ट मौजूदा फ़ॉर्मैट में है। जर्नल सिर्फ़ लोकल रिकॉर्ड दिखाता है। रिलीज़ वर्ज़न में एक्सचेंज बंद है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas ini memakai format saat ini. Jurnal hanya menampilkan catatan lokal. Pertukaran dinonaktifkan dalam versi rilis."
           }
         },
         "it" : {
@@ -8832,6 +9468,12 @@
             "value" : "वॉल्ट का फ़ॉर्मैट देखने के लिए वॉल्ट अनलॉक करें और लोकल जर्नल खोलें। जर्नल तैयार करने से पुराने फ़ॉर्मैट वाला वॉल्ट अपग्रेड होता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk melihat format brankas, buka kunci brankas dan buka Jurnal lokal. Menyiapkan jurnal akan meningkatkan brankas berformat lama."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8913,6 +9555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फिर कोशिश करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba lagi"
           }
         },
         "it" : {
@@ -8998,6 +9646,12 @@
             "value" : "खुद"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9079,6 +9733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सैंपल कोड आज़माएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba kode contoh"
           }
         },
         "it" : {
@@ -9164,6 +9824,12 @@
             "value" : "वॉल्ट अनलॉक करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka kunci brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9245,6 +9911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट अनलॉक हो रहा है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuka kunci brankas"
           }
         },
         "it" : {
@@ -9330,6 +10002,12 @@
             "value" : "सेव न किया गया बदलाव"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan belum disimpan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9411,6 +10089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बायोमेट्रिक ऑथेंटिकेशन या डिवाइस पासकोड इस्तेमाल करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan autentikasi biometrik atau kode sandi perangkat Anda."
           }
         },
         "it" : {
@@ -9496,6 +10180,12 @@
             "value" : "सेव किया गया नाम इस्तेमाल करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan nama tersimpan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9577,6 +10267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अपना डिवाइस पासकोड इस्तेमाल करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan kode sandi perangkat Anda."
           }
         },
         "it" : {
@@ -9662,6 +10358,12 @@
             "value" : "वॉल्ट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9743,6 +10445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट की जाँच हो गई। मौजूदा मान देखें। Pact ने बदलाव नहीं दोहराया।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas diperiksa. Tinjau nilai saat ini. Pact tidak mengulang perubahan."
           }
         },
         "it" : {
@@ -9828,6 +10536,12 @@
             "value" : "वॉल्ट लॉक है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas terkunci"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9909,6 +10623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट का नाम"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama brankas"
           }
         },
         "it" : {
@@ -9994,6 +10714,12 @@
             "value" : "वॉल्ट का नाम सेव हो गया।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama brankas tersimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10075,6 +10801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट उपलब्ध नहीं है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas tidak tersedia"
           }
         },
         "it" : {
@@ -10160,6 +10892,12 @@
             "value" : "अगर जवाब"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimana jika balasannya"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10241,6 +10979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "काम"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kerja"
           }
         },
         "it" : {
@@ -10326,6 +11070,12 @@
             "value" : "आपका लोकल वॉल्ट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas lokal Anda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10407,6 +11157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपका वॉल्ट लॉक है। तैयार होने पर फिर कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brankas Anda terkunci. Anda dapat mencoba lagi jika sudah siap."
           }
         },
         "it" : {
@@ -10492,6 +11248,12 @@
             "value" : "आमने-सामने।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dengan tatap muka."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10573,6 +11335,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हाँ हो तो?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ya?"
           }
         },
         "it" : {
@@ -10658,6 +11426,12 @@
             "value" : "आज़माएँ।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sendiri."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10739,6 +11513,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लोकल जर्नल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal lokal"
           }
         },
         "it" : {
@@ -10824,6 +11604,12 @@
             "value" : "तैयार नहीं"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum disiapkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10905,6 +11691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "तैयार"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah disiapkan"
           }
         },
         "it" : {
@@ -10990,6 +11782,12 @@
             "value" : "लोकल जर्नल तैयार हो गया।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal lokal sudah disiapkan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11071,6 +11869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कोई लोकल संपर्क नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada kontak lokal."
           }
         },
         "it" : {
@@ -11156,6 +11960,12 @@
             "value" : "इस डिवाइस पर संपर्क पाबंदियों और अनुरोध इतिहास के लिए निजी जर्नल तैयार करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siapkan jurnal pribadi untuk pembatasan kontak dan riwayat permintaan di perangkat ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11237,6 +12047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "जर्नल तैयार हो रहा है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyiapkan jurnal"
           }
         },
         "it" : {
@@ -11322,6 +12138,12 @@
             "value" : "जर्नल तैयार करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siapkan jurnal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11403,6 +12225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अपग्रेड ट्रायल डेटा इंपोर्ट नहीं करता और सार्वजनिक एक्सचेंज चालू नहीं करता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peningkatan tidak mengimpor data uji coba atau mengaktifkan pertukaran publik."
           }
         },
         "it" : {
@@ -11488,6 +12316,12 @@
             "value" : "इस वॉल्ट को अपग्रेड करें?"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tingkatkan brankas ini?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11569,6 +12403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट अपग्रेड करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tingkatkan brankas"
           }
         },
         "it" : {
@@ -11654,6 +12494,12 @@
             "value" : "Pact के पुराने वर्ज़न यह वॉल्ट नहीं खोल पाएँगे।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi Pact yang lama tidak akan dapat membuka brankas ini lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11735,6 +12581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मिला हुआ अनुरोध"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permintaan masuk"
           }
         },
         "it" : {
@@ -11820,6 +12672,12 @@
             "value" : "भेजा गया अनुरोध"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permintaan keluar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11901,6 +12759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "समय-सीमा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenggat"
           }
         },
         "it" : {
@@ -11986,6 +12850,12 @@
             "value" : "चालू"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktif"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12067,6 +12937,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "रोका गया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditangguhkan"
           }
         },
         "it" : {
@@ -12152,6 +13028,12 @@
             "value" : "भरोसा रद्द"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicabut"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12233,6 +13115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "समीक्षा बाकी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menunggu tinjauan"
           }
         },
         "it" : {
@@ -12318,6 +13206,12 @@
             "value" : "जवाब बाकी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menunggu balasan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12399,6 +13293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मंज़ूर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disetujui"
           }
         },
         "it" : {
@@ -12484,6 +13384,12 @@
             "value" : "अस्वीकार हुआ"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditolak"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12565,6 +13471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "एक्सपायर हुआ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kedaluwarsa"
           }
         },
         "it" : {
@@ -12650,6 +13562,12 @@
             "value" : "भरोसे के बदलाव से अमान्य हुआ"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak berlaku lagi karena perubahan kepercayaan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12731,6 +13649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ऐक्सेस का इतिहास"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riwayat akses"
           }
         },
         "it" : {
@@ -12816,6 +13740,12 @@
             "value" : "नई समीक्षा ज़रूरी है। कोई जवाब सेव नहीं हुआ।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjauan baru diperlukan. Belum ada jawaban yang disimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12897,6 +13827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "जवाब का इंतज़ार करें। अनुरोध न दोहराएँ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunggu jawaban. Jangan mengulang permintaan."
           }
         },
         "it" : {
@@ -12982,6 +13918,12 @@
             "value" : "एक जवाब सेव हो गया था। दोबारा हस्ताक्षर न करें। यहाँ डिलीवरी उपलब्ध नहीं है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jawaban sudah disimpan. Jangan menandatangani lagi. Pengiriman tidak tersedia di sini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13063,6 +14005,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सेव किया गया नतीजा जाँचें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa hasil yang tersimpan."
           }
         },
         "it" : {
@@ -13148,6 +14096,12 @@
             "value" : "सेव की गई स्थिति जाँचने के लिए वॉल्ट लॉक करके दोबारा खोलें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci dan buka kembali brankas untuk memeriksa status tersimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13229,6 +14183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "नए अनुरोध से पहले ऐक्सेस की पाबंदी हल करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selesaikan pembatasan akses sebelum permintaan baru."
           }
         },
         "it" : {
@@ -13314,6 +14274,12 @@
             "value" : "जर्नल लगभग भर गया है। हो सकता है कि नई प्रविष्टि न समाए।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurnal hampir penuh. Entri baru mungkin tidak muat."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13395,6 +14361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हटाने योग्य बाइट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte yang dapat dihapus"
           }
         },
         "it" : {
@@ -13480,6 +14452,12 @@
             "value" : "जर्नल की क्षमता"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapasitas jurnal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13561,6 +14539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "डायग्नोस्टिक"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostik"
           }
         },
         "it" : {
@@ -13646,6 +14630,12 @@
             "value" : "डिवाइस जाँच"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemeriksaan perangkat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13727,6 +14717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बिल्ड रिपोर्ट शेयर करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagikan laporan build"
           }
         },
         "it" : {
@@ -13812,6 +14808,12 @@
             "value" : "Pact कोर वर्ज़न नहीं पढ़ सका।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat membaca versi inti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13893,6 +14895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बिल्ड रिपोर्ट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laporan build"
           }
         },
         "it" : {
@@ -13978,6 +14986,12 @@
             "value" : "सिर्फ़ इस सेक्शन का टेक्स्ट शेयर होता है। डिवाइस जाँच इसी फ़ोन पर रहती है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya teks di bagian ini yang dibagikan. Pemeriksaan perangkat tetap berada di ponsel ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14059,6 +15073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अनुरोध और जवाब का डेटा मिटाएँ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus data permintaan dan balasan?"
           }
         },
         "it" : {
@@ -14144,6 +15164,12 @@
             "value" : "बंद प्रविष्टियों का डेटा मिटाएँ"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus data entri yang ditutup"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14225,6 +15251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अनुरोध और जवाब का डेटा मिट गया।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data permintaan dan balasan dihapus."
           }
         },
         "it" : {
@@ -14310,6 +15342,12 @@
             "value" : "समय-सीमा के कितने दिन बाद अपने-आप सफ़ाई होगी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jumlah hari setelah tenggat sebelum pembersihan otomatis"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14391,6 +15429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इससे बंद प्रविष्टियों का, हाल वालों का भी, अनुरोध और जवाब का डेटा हमेशा के लिए मिट जाता है। लंबित कार्रवाइयाँ और डिलीवरी के लिए उपलब्ध जवाब रखे जाते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ini menghapus permanen data permintaan dan balasan untuk entri yang ditutup, termasuk yang baru. Operasi tertunda dan balasan yang masih tersedia untuk dikirim tetap disimpan."
           }
         },
         "it" : {
@@ -14476,6 +15520,12 @@
             "value" : "लोकल नाम इस संपर्क को सत्यापित नहीं करता।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama lokal tidak memverifikasi kontak ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14557,6 +15607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "रीस्टार्ट या घड़ी का बदलाव समय-अवधि को पहले बंद कर सकता है। मौजूदा स्थिति जाँचने के लिए वॉल्ट दोबारा खोलें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulai ulang atau perubahan jam dapat menutup jendela waktu lebih awal. Buka kembali brankas untuk memeriksa status saat ini."
           }
         },
         "it" : {
