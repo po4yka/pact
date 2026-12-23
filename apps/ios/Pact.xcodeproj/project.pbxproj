@@ -210,6 +210,7 @@
 				en,
 				it,
 				ru,
+				"es-419",
 				ja,
 				Base,
 			);

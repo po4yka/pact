@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">Las claves se verificaron en persona</string>
+    <string name="preview_fact_device">La respuesta es del dispositivo permitido de Boris</string>
+    <string name="preview_fact_request">La solicitud con estos datos de pago está confirmada</string>
+    <string name="preview_fact_fresh">La respuesta es a tu solicitud actual</string>
+    <string name="preview_fact_check">Se necesita una comprobación nueva</string>
+    <string name="preview_fact_check_detail">Pact no pudo obtener los datos de claves actuales de este contacto.</string>
+
+    <string name="preview_section_terms">Condiciones</string>
+    <string name="preview_section_result">Resultado</string>
+    <string name="preview_term_amount">Monto</string>
+    <string name="preview_term_payee">Beneficiario</string>
+    <string name="preview_term_account">Cuenta</string>
+    <string name="preview_term_purpose">Motivo</string>
+    <string name="preview_term_answer_by">Responder antes de</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Alquiler de diciembre, departamento del segundo piso</string>
+    <string name="preview_value_answer_by">2 de diciembre de 2026, 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Pixel de Boris</string>
+</resources>
