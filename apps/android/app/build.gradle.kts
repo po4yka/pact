@@ -31,6 +31,7 @@ android {
                 "it",
                 "ja",
                 "ko",
+                "ms",
                 "nl",
                 "pl",
                 "pt-rBR",

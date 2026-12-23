@@ -65,6 +65,12 @@
             "value" : "변경 제안됨"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan dicadangkan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -188,6 +194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "읽은 코드 조각: %2$lld개 중 %1$lld개"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bahagian kod dibaca: %lld daripada %lld"
           }
         },
         "nl" : {
@@ -316,6 +328,12 @@
             "value" : "키 데이터가 오래됐을 수 있음"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data kunci mungkin sudah lapuk"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -440,6 +458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새 키 확인 대기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci baharu menunggu penentusahan"
           }
         },
         "nl" : {
@@ -568,6 +592,12 @@
             "value" : "확인 안 됨"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum ditentusahkan"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -691,6 +721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "화면을 녹화, 미러링 또는 공유하는 동안 Pact는 내용을 숨겨요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyembunyikan kandungannya semasa skrin dirakam, dicerminkan atau dikongsi."
           }
         },
         "nl" : {
@@ -819,6 +855,12 @@
             "value" : "이 기기에서 일시 중지됨"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijeda pada peranti ini"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -942,6 +984,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "코드 읽는 중"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membaca kod"
           }
         },
         "nl" : {
@@ -1070,6 +1118,12 @@
             "value" : "철회됨"
           }
         },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kepercayaan ditarik balik"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1194,6 +1248,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "직접 만나 확인됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditentusahkan secara bersemuka"
           }
         },
         "nl" : {
