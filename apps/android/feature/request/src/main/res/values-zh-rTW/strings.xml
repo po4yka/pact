@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="review_title">檢視請求</string>
+    <string name="review_title" tools:ignore="DuplicateStrings">檢視請求</string>
     <string name="review_close">關閉請求</string>
     <string name="review_question_contact_check">上述裝置請求聯絡人查核。你要回覆嗎？</string>
     <string name="review_question_claim">是你請求這筆付款的嗎？</string>
@@ -27,7 +27,7 @@
     <string name="prompts_two">你的裝置會要求你確認 2 次。</string>
     <string name="decision_approve_contact_check">回覆聯絡人查核</string>
     <string name="decision_approve_claim">確認是我請求 %1$s</string>
-    <string name="decision_decline">拒絕請求</string>
+    <string name="decision_decline" tools:ignore="DuplicateStrings">拒絕請求</string>
 
     <string name="confirm_title">確認你的核准</string>
     <string name="confirm_contact_check">你即將回覆聯絡人查核。</string>
@@ -35,7 +35,7 @@
     <string name="confirm_cancel">取消</string>
 
     <string name="prompt_approve">核准請求</string>
-    <string name="prompt_decline">拒絕請求</string>
+    <string name="prompt_decline" tools:ignore="DuplicateStrings">拒絕請求</string>
     <string name="prompt_step">步驟 %1$s/%2$s</string>
     <string name="progress_waiting">正在等待裝置授權</string>
 
@@ -64,7 +64,7 @@
     <string name="signed_approved">你核准了此請求</string>
     <string name="signed_declined">你拒絕了此請求</string>
     <string name="signed_send">回覆已簽署。請傳送給請求者。</string>
-    <string name="signed_send_answer">傳送回覆</string>
+    <string name="signed_send_answer" tools:ignore="DuplicateStrings">傳送回覆</string>
     <string name="signed_done">完成</string>
     <string name="back_to_requests">返回請求</string>
 
@@ -98,7 +98,7 @@
     <string name="inbox_title">請求</string>
     <string name="inbox_no_contact">當面與聯絡人配對，即可傳送和接收請求。</string>
     <string name="inbox_empty">沒有請求。</string>
-    <string name="inbox_contact_label">配對的裝置</string>
+    <string name="inbox_contact_label" tools:ignore="DuplicateStrings">配對的裝置</string>
     <string name="deferred_check">傳送 24 小時聯絡人查核</string>
     <string name="deferred_reply">允許 24 小時內回覆</string>
     <string name="deferred_limit">請求最多開放 24 小時，而非 5 分鐘。重新啟動後，時間查核取決於裝置時鐘。</string>
@@ -108,7 +108,7 @@
     <string name="inbox_outgoing">給 %1$s 的聯絡人查核</string>
     <string name="inbox_outgoing_waiting">正在等待回覆</string>
     <string name="inbox_answer">你給 %1$s 的回覆</string>
-    <string name="inbox_review_request">檢視請求</string>
+    <string name="inbox_review_request" tools:ignore="DuplicateStrings">檢視請求</string>
     <string name="inbox_resend_request">再次傳送請求</string>
     <string name="inbox_resend_answer">再次傳送回覆</string>
     <string name="inbox_end_session">結束工作階段</string>
@@ -120,7 +120,7 @@
     <string name="inbox_request_failed">Pact 無法建立請求。與 %1$s 的工作階段已結束。</string>
 
     <string name="send_title_request">傳送請求</string>
-    <string name="send_title_answer">傳送回覆</string>
+    <string name="send_title_answer" tools:ignore="DuplicateStrings">傳送回覆</string>
     <string name="send_short_line">另一個 App 看得到誰會收到你的 Pact 資料。</string>
     <string name="send_candidate_line">試用格式。僅使用測試資料。</string>
     <string name="send_action">分享文字</string>
@@ -172,7 +172,7 @@
     <string name="payment_check">檢視詳細資料</string>
     <string name="payment_edit">編輯詳細資料</string>
     <string name="book_title">聯絡人</string>
-    <string name="book_devices">配對的裝置</string>
+    <string name="book_devices" tools:ignore="DuplicateStrings">配對的裝置</string>
     <string name="book_continue">選取的裝置 · %1$s</string>
     <string name="book_locked">聯絡人和請求已鎖定。請確認身分以開啟。</string>
     <string name="book_select">選取配對的裝置以傳送和接收請求。</string>
