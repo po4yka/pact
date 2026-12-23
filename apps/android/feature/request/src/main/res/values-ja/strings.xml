@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="review_title">リクエストを確認</string>
+    <string name="review_title" tools:ignore="DuplicateStrings">リクエストを確認</string>
     <string name="review_close">リクエストを閉じる</string>
     <string name="review_question_contact_check">上の端末が連絡先確認を求めています。回答しますか。</string>
     <string name="review_question_claim">この支払いを依頼しましたか。</string>
@@ -27,7 +27,7 @@
     <string name="prompts_two">端末で2回の確認が求められます。</string>
     <string name="decision_approve_contact_check">連絡先確認に回答</string>
     <string name="decision_approve_claim">%1$s を依頼したことを確認</string>
-    <string name="decision_decline">リクエストを拒否</string>
+    <string name="decision_decline" tools:ignore="DuplicateStrings">リクエストを拒否</string>
 
     <string name="confirm_title">承認内容の確認</string>
     <string name="confirm_contact_check">連絡先確認に回答しようとしています。</string>
@@ -35,7 +35,7 @@
     <string name="confirm_cancel">キャンセル</string>
 
     <string name="prompt_approve">リクエストを承認</string>
-    <string name="prompt_decline">リクエストを拒否</string>
+    <string name="prompt_decline" tools:ignore="DuplicateStrings">リクエストを拒否</string>
     <string name="prompt_step">手順 %1$s／%2$s</string>
     <string name="progress_waiting">端末の認可を待っています</string>
 
@@ -64,7 +64,7 @@
     <string name="signed_approved">このリクエストを承認しました</string>
     <string name="signed_declined">このリクエストを拒否しました</string>
     <string name="signed_send">回答に署名しました。依頼者に送ってください。</string>
-    <string name="signed_send_answer">回答を送信</string>
+    <string name="signed_send_answer" tools:ignore="DuplicateStrings">回答を送信</string>
     <string name="signed_done">完了</string>
     <string name="back_to_requests">リクエスト一覧に戻る</string>
 
@@ -98,7 +98,7 @@
     <string name="inbox_title">リクエスト</string>
     <string name="inbox_no_contact">リクエストを送受信するには、連絡先と対面でペアリングしてください。</string>
     <string name="inbox_empty">リクエストはありません。</string>
-    <string name="inbox_contact_label">ペアリングした端末</string>
+    <string name="inbox_contact_label" tools:ignore="DuplicateStrings">ペアリングした端末</string>
     <string name="deferred_check">24時間有効の連絡先確認を送信</string>
     <string name="deferred_reply">回答期限を24時間にする</string>
     <string name="deferred_limit">リクエストは5分ではなく最長24時間有効です。再起動後は、時刻の確認が端末の時計に依存します。</string>
@@ -108,7 +108,7 @@
     <string name="inbox_outgoing">%1$s への連絡先確認</string>
     <string name="inbox_outgoing_waiting">回答を待っています</string>
     <string name="inbox_answer">%1$s への回答</string>
-    <string name="inbox_review_request">リクエストを確認</string>
+    <string name="inbox_review_request" tools:ignore="DuplicateStrings">リクエストを確認</string>
     <string name="inbox_resend_request">リクエストを再送</string>
     <string name="inbox_resend_answer">回答を再送</string>
     <string name="inbox_end_session">セッションを終了</string>
@@ -120,7 +120,7 @@
     <string name="inbox_request_failed">Pactはリクエストを作成できませんでした。%1$s とのセッションは終了しました。</string>
 
     <string name="send_title_request">リクエストを送信</string>
-    <string name="send_title_answer">回答を送信</string>
+    <string name="send_title_answer" tools:ignore="DuplicateStrings">回答を送信</string>
     <string name="send_short_line">共有に使うアプリには、Pactのデータを誰が受け取るかがわかります。</string>
     <string name="send_candidate_line">試用形式です。テストデータだけを使ってください。</string>
     <string name="send_action">テキストを共有</string>
@@ -172,7 +172,7 @@
     <string name="payment_check">内容を確認</string>
     <string name="payment_edit">内容を編集</string>
     <string name="book_title">連絡先</string>
-    <string name="book_devices">ペアリングした端末</string>
+    <string name="book_devices" tools:ignore="DuplicateStrings">ペアリングした端末</string>
     <string name="book_continue">選択中の端末・%1$s</string>
     <string name="book_locked">連絡先とリクエストはロックされています。開くには本人確認をしてください。</string>
     <string name="book_select">リクエストを送受信するには、ペアリングした端末を選択してください。</string>
