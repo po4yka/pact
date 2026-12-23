@@ -40,6 +40,12 @@
             "value" : "हर जोड़े का मिलान करें। कोई डिवाइस लिंक नहीं है।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasonlítsa össze a párokat. Nincsenek összekapcsolt eszközök."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -163,6 +169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "निशान सिर्फ़ आपकी जगह याद रखने में मदद करते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A jelölések csak abban segítenek, hogy tudja, hol tart."
           }
         },
         "id" : {
@@ -290,6 +302,12 @@
             "value" : "संपर्क खोलें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Névjegyek megnyitása"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -413,6 +431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अनुरोध खोलें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kérések megnyitása"
           }
         },
         "id" : {
@@ -540,6 +564,12 @@
             "value" : "फिर कोशिश करें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Újrapróbálás"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -663,6 +693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यह डिवाइस कोड स्कैनिंग को सपोर्ट नहीं करता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez az eszköz nem támogatja a kódok beolvasását."
           }
         },
         "id" : {
@@ -790,6 +826,12 @@
             "value" : "कोड स्कैनर उपलब्ध नहीं है"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kódolvasó nem érhető el"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -913,6 +955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्क्रीन लॉक सेट करें, फिर शेयर किया गया आइटम दोबारा खोलें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Állítson be képernyőzárat, majd nyissa meg újra a megosztott elemet."
           }
         },
         "id" : {
@@ -1040,6 +1088,12 @@
             "value" : "Pact यह आइटम नहीं खोल सका। स्क्रीन रिकॉर्डिंग चालू हो तो बंद करें, फिर आइटम दोबारा खोलें।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact nem tudta megnyitni ezt az elemet. Ha képernyőrögzítés fut, állítsa le, majd nyissa meg újra az elemet."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1163,6 +1217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "दोबारा खोलें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megnyitás újra"
           }
         },
         "id" : {
@@ -1290,6 +1350,12 @@
             "value" : "बंद करें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezárás"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1413,6 +1479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यह सेटिंग Pact रीस्टार्ट होने तक लागू रहती है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a beállítás a Pact újraindításáig érvényes."
           }
         },
         "id" : {
@@ -1540,6 +1612,12 @@
             "value" : "सेटिंग"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beállítások"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1663,6 +1741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अभ्यास खत्म करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyakorlás befejezése"
           }
         },
         "id" : {
@@ -1790,6 +1874,12 @@
             "value" : "सैंपल कोड का मिलान करें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mintakódok összehasonlítása"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1913,6 +2003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सैंपल जवाब पढ़ें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mintaválasz elolvasása"
           }
         },
         "id" : {
@@ -2040,6 +2136,12 @@
             "value" : "हैप्टिक फ़ीडबैक"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezgő visszajelzés"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2163,6 +2265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact के लिए सिस्टम सेटिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact rendszerbeállításai"
           }
         },
         "id" : {
@@ -2290,6 +2398,12 @@
             "value" : "Pact के बारे में"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pactról"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2413,6 +2527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ट्रायल मोड। पेयर करने या टेस्ट एक्सचेंज फिर शुरू करने के लिए संपर्क खोलें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próbamód. Nyissa meg a Névjegyek lapot a párosításhoz vagy egy tesztcsere folytatásához."
           }
         },
         "id" : {
@@ -2540,6 +2660,12 @@
             "value" : "लोकल मोड। सैंपल जवाब आज़माएँ। ड्राफ़्ट का प्रीव्यू देखा जा सकता है, लेकिन उन्हें भेजा नहीं जा सकता।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helyi mód. Próbáljon ki egy mintaválaszt. A vázlatok megtekinthetők, de nem küldhetők el."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2663,6 +2789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हो गया"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kész"
           }
         },
         "id" : {
@@ -2790,6 +2922,12 @@
             "value" : "अनुरोध तैयार करें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kérés előkészítése"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2913,6 +3051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "संपर्क चुनने के लिए Pact में अनुरोध खोलें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Névjegy választásához nyissa meg a Pact Kérések lapját."
           }
         },
         "id" : {
@@ -3040,6 +3184,12 @@
             "value" : "देर से आया जवाब इस अनुरोध की पुष्टि नहीं कर सकता। ज़रूरत हो तो नई जाँच शुरू करें।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egy elkésett válasz nem erősítheti meg ezt a kérést. Szükség esetén indítson új ellenőrzést."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3163,6 +3313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "एक हस्ताक्षर अपेक्षित कुंजी से मेल नहीं खाता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az egyik aláírás nem egyezik a várt kulccsal."
           }
         },
         "id" : {
@@ -3290,6 +3446,12 @@
             "value" : "Pact के बारे में"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az alkalmazásról"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3413,6 +3575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सभी पंक्तियाँ मेल खाती हैं"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minden sor egyezik"
           }
         },
         "id" : {
@@ -3540,6 +3708,12 @@
             "value" : "सभी पंक्तियाँ मेल खाती हैं। असली जाँच में यह पुष्टि भी ज़रूरी है कि आपके साथ कौन है।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minden sor egyezik. Valódi ellenőrzéskor arról is meg kell győződnie, ki van Önnel."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3663,6 +3837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्पष्टीकरण देखें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nézze meg a magyarázatot"
           }
         },
         "id" : {
@@ -3790,6 +3970,12 @@
             "value" : "फिर कोशिश करने से पहले सेव की गई स्थिति जाँचें। रुकावट से यह साबित नहीं होता कि भेजना फ़ेल हुआ।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Újabb próbálkozás előtt ellenőrizze a mentett állapotot. A megszakadás nem bizonyítja, hogy a küldés sikertelen volt."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3913,6 +4099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हर जोड़े का मिलान करें। निशान सिर्फ़ आपकी जगह याद रखने में मदद करते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasonlítsa össze a párokat. A jelölések csak abban segítenek, hogy tudja, hol tart."
           }
         },
         "id" : {
@@ -4040,6 +4232,12 @@
             "value" : "दो कोड का मिलान करें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Két kód összehasonlítása"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4163,6 +4361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "संपर्क"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Névjegyek"
           }
         },
         "id" : {
@@ -4290,6 +4494,12 @@
             "value" : "सही"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helyes"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4413,6 +4623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सही जवाब: %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helyes válasz: %@"
           }
         },
         "id" : {
@@ -4540,6 +4756,12 @@
             "value" : "समय-सीमा बीत गई"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A határidő lejárt"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4663,6 +4885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%2$lld में से उदाहरण %1$lld"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld. példa"
           }
         },
         "id" : {
@@ -4790,6 +5018,12 @@
             "value" : "वॉल्ट लॉक करें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Széf zárolása"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4913,6 +5147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact का वॉल्ट लॉक करता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zárolja a Pact széfjét."
           }
         },
         "id" : {
@@ -5040,6 +5280,12 @@
             "value" : "नए कोड"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Új kódok"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5163,6 +5409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अगला उदाहरण"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Következő példa"
           }
         },
         "id" : {
@@ -5290,6 +5542,12 @@
             "value" : "Pact खोलें"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact megnyitása"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5413,6 +5671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact खोलता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megnyitja a Pactot."
           }
         },
         "id" : {
@@ -5540,6 +5804,12 @@
             "value" : "नतीजा पता नहीं"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az eredmény ismeretlen"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5663,6 +5933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अभ्यास"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyakorlás"
           }
         },
         "id" : {
@@ -5790,6 +6066,12 @@
             "value" : "सिर्फ़ अभ्यास। इस अभ्यास में कोई अनुरोध नहीं भेजा जाता।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csak gyakorlás. Ez a feladat nem küld kéréseket."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5913,6 +6195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "जवाब पढ़ें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válasz elolvasása"
           }
         },
         "id" : {
@@ -6040,6 +6328,12 @@
             "value" : "जवाब सत्यापित नहीं हो सका"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A választ nem sikerült ellenőrizni"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6163,6 +6457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अनुरोध मंज़ूर हुआ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kérés jóváhagyva"
           }
         },
         "id" : {
@@ -6290,6 +6590,12 @@
             "value" : "अनुरोध अस्वीकार हुआ"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kérés elutasítva"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6413,6 +6719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अनुरोध"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kérések"
           }
         },
         "id" : {
@@ -6540,6 +6852,12 @@
             "value" : "पंक्ति %lld"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. sor"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6663,6 +6981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फिर से शुरू करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Újrakezdés"
           }
         },
         "id" : {
@@ -6790,6 +7114,12 @@
             "value" : "जवाब भेजने का नतीजा सत्यापित होने से पहले ऐप बंद हो गया।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az alkalmazás bezárult, mielőtt ellenőrizni tudta volna a válaszküldés eredményét."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6913,6 +7243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पंक्ति %lld में कोड अलग हैं। मिलान रोक दें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kódok eltérnek ebben a sorban: %lld. Hagyja abba az összehasonlítást."
           }
         },
         "id" : {
@@ -7040,6 +7376,12 @@
             "value" : "जवाब आने से पहले समय-सीमा बीत गई।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A határidő a válasz megérkezése előtt lejárt."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7163,6 +7505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "डिवाइस ने इस अनुरोध को मंज़ूरी दी। इससे यह साबित नहीं होता कि कोई भुगतान हुआ।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az eszköz jóváhagyta ezt a kérést. Ez nem bizonyítja, hogy fizetés történt."
           }
         },
         "id" : {
@@ -7290,6 +7638,12 @@
             "value" : "डिवाइस ने इनकार पर हस्ताक्षर किए। दोनों हस्ताक्षर मान्य हैं।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az eszköz elutasítást írt alá. Mindkét aláírás érvényes."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7413,6 +7767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "डिवाइस ने मंज़ूरी पर हस्ताक्षर किए। दोनों हस्ताक्षर और समय-सीमा की जाँच पास हुई।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az eszköz jóváhagyást írt alá. Mindkét aláírás és a határidő ellenőrzése rendben."
           }
         },
         "id" : {
@@ -7540,6 +7900,12 @@
             "value" : "हस्ताक्षर दिखाते हैं कि किन डिवाइस कुंजियों ने जवाब पर हस्ताक्षर किए। डिवाइस ने अनुरोध अस्वीकार किया।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az aláírások megmutatják, melyik eszközkulcsok írták alá a választ. Az eszköz elutasította a kérést."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7663,6 +8029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट लॉक है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A széf zárolva van."
           }
         },
         "id" : {
@@ -7790,6 +8162,12 @@
             "value" : "इस डिवाइस पर सुरक्षित Pact डेटा अनलॉक करें।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A védett Pact-adatok feloldása ezen az eszközön."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7913,6 +8291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉल्ट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Széf"
           }
         },
         "id" : {
@@ -8040,6 +8424,12 @@
             "value" : "इससे क्या नतीजा निकाला जा सकता है?"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milyen következtetést vonhat le?"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8163,6 +8553,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आमने-सामने होने पर हर फ़ोन एक कॉलम दिखाता है। एक ही नंबर वाली पंक्तियों का मिलान करें। एक भी कैरेक्टर अलग हो तो रुक जाएँ।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Személyes találkozáskor mindkét telefon egy-egy oszlopot mutat. Hasonlítsák össze az azonos számú sorokat. Álljanak meg, ha akár egyetlen karakter is eltér."
           }
         },
         "id" : {
@@ -8290,6 +8686,12 @@
             "value" : "इस जवाब पर भरोसा नहीं किया जा सकता। आमने-सामने मिलकर कुंजियाँ जाँचें।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erre a válaszra nem támaszkodhat. Személyesen, közösen ellenőrizzék a kulcsokat."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8413,6 +8815,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपका जवाब: %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az Ön válasza: %@"
           }
         },
         "id" : {
@@ -8540,6 +8948,12 @@
             "value" : "नया Pact अनुरोध"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Új Pact-kérés"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8663,6 +9077,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "डायग्नोस्टिक"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnosztika"
           }
         },
         "id" : {
@@ -8790,6 +9210,12 @@
             "value" : "निशान लगी पंक्तियाँ: %2$lld में से %1$lld"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megjelölt sorok: %lld/%lld"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8913,6 +9339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कोड अलग हैं"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kódok különböznek"
           }
         },
         "id" : {
@@ -9040,6 +9472,12 @@
             "value" : "कौन सी पंक्ति अलग है?"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melyik sor tér el?"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9163,6 +9601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "उदाहरण"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Példák"
           }
         },
         "id" : {
@@ -9290,6 +9734,12 @@
             "value" : "कोड"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kódok"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9413,6 +9863,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सैंपल जवाब"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mintaválasz"
           }
         },
         "id" : {
@@ -9540,6 +9996,12 @@
             "value" : "सिर्फ़ अभ्यास। कोई डिवाइस लिंक नहीं है।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csak gyakorlás. Nincsenek összekapcsolt eszközök."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9663,6 +10125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सैंपल कोड"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mintakódok"
           }
         },
         "id" : {

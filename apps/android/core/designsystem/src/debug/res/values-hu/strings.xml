@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">A kulcsok ellenőrzése személyesen megtörtént</string>
+    <string name="preview_fact_device">A válasz Boris engedélyezett eszközéről érkezett</string>
+    <string name="preview_fact_request">A kérés ezekkel a fizetési adatokkal meg van erősítve</string>
+    <string name="preview_fact_fresh">A válasz az Ön jelenlegi kérésére vonatkozik</string>
+    <string name="preview_fact_check">Friss ellenőrzés szükséges</string>
+    <string name="preview_fact_check_detail">A Pact nem tudta lekérni ennek a névjegynek az aktuális kulcsadatait.</string>
+
+    <string name="preview_section_terms">Feltételek</string>
+    <string name="preview_section_result">Eredmény</string>
+    <string name="preview_term_amount">Összeg</string>
+    <string name="preview_term_payee">Kedvezményezett</string>
+    <string name="preview_term_account">Számlaszám</string>
+    <string name="preview_term_purpose">Közlemény</string>
+    <string name="preview_term_answer_by">Válaszadási határidő</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Decemberi bérleti díj, a második emeleti lakás</string>
+    <string name="preview_value_answer_by">2026. december 2., 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Boris Pixelje</string>
+</resources>

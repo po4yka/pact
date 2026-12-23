@@ -40,6 +40,12 @@
             "value" : "%@, यहाँ इस्तेमाल नहीं होता, %@"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, itt nem használt, %@"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -163,6 +169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, यहाँ इस्तेमाल होता है, %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, itt használt, %@"
           }
         },
         "id" : {
@@ -290,6 +302,12 @@
             "value" : "एक प्रमाण मान्य नहीं है। Pact ने कार्रवाई अस्वीकार की।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egy bizonyíték érvénytelen. A Pact elutasította a műveletet."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -413,6 +431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact के बारे में"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pactról"
           }
         },
         "id" : {
@@ -540,6 +564,12 @@
             "value" : "हिस्से वापस लाएँ"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pecsétfelek összeillesztése"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -663,6 +693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कैंडिडेट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jelölt"
           }
         },
         "id" : {
@@ -790,6 +826,12 @@
             "value" : "क्रिप्टोग्राफ़िक प्रोफ़ाइल"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kriptográfiai profilok"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -913,6 +955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "डिजिटल हस्ताक्षर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitális aláírások"
           }
         },
         "id" : {
@@ -1040,6 +1088,12 @@
             "value" : "कैप्सूल का एन्क्रिप्शन"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapszulák titkosítása"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1163,6 +1217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हिस्से अलग हैं"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pecsétfelek szétválasztva"
           }
         },
         "id" : {
@@ -1290,6 +1350,12 @@
             "value" : "हिस्से मिले हुए हैं"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pecsétfelek összeillesztve"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1413,6 +1479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लागू किया गया कैंडिडेट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megvalósított jelölt"
           }
         },
         "id" : {
@@ -1540,6 +1612,12 @@
             "value" : "लोड हो रहा है"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betöltés"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1663,6 +1741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हिस्से अलग करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pecsétfelek széthúzása"
           }
         },
         "id" : {
@@ -1790,6 +1874,12 @@
             "value" : "हिस्सों को अलग करके वापस लाता है।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Széthúzza, majd újra összeilleszti a pecsétfeleket."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1913,6 +2003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इस वर्ज़न में इस्तेमाल नहीं होता"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a verzió nem használja"
           }
         },
         "id" : {
@@ -2040,6 +2136,12 @@
             "value" : "Pact यह डेटा नहीं दिखा सकता"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact nem tudja megjeleníteni ezeket az adatokat"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2163,6 +2265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact नतीजे की पुष्टि नहीं कर सका। मौजूदा स्थिति देखने के लिए डेटा फिर खोलें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact nem tudta megerősíteni az eredményt. Nyissa meg újra az adatokat az aktuális állapot megtekintéséhez."
           }
         },
         "id" : {
@@ -2290,6 +2398,12 @@
             "value" : "Pact अपना डेटा पढ़ या लिख नहीं सका।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact nem tudta olvasni vagy írni az adatait."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2413,6 +2527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact में अंदरूनी गड़बड़ी हुई। कार्रवाई का कोई नतीजा नहीं है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pactban belső hiba történt. A műveletnek nincs eredménye."
           }
         },
         "id" : {
@@ -2540,6 +2660,12 @@
             "value" : "Pact लॉक है।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact zárolva van."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2663,6 +2789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact लोकल वॉल्ट डेटा को एन्क्रिप्ट करने के लिए इस कैंडिडेट का इस्तेमाल करता है। इसके फ़ॉर्मैट की समीक्षा चल रही है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact ezt a jelöltet használja a helyi széfadatok titkosítására. A formátuma felülvizsgálat alatt áll."
           }
         },
         "id" : {
@@ -2790,6 +2922,12 @@
             "value" : "प्रोफ़ाइल"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2913,6 +3051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्रोफ़ाइल चुनें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válasszon profilt"
           }
         },
         "id" : {
@@ -3040,6 +3184,12 @@
             "value" : "प्रोफ़ाइल दिखाता है"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megjeleníti a profilt"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3163,6 +3313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "दो हिस्सों वाली Pact सील"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kettéosztott Pact-pecsét"
           }
         },
         "id" : {
@@ -3290,6 +3446,12 @@
             "value" : "स्थिति"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Állapot"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3413,6 +3575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सील पर टैप करें या उसे बगल की ओर खींचें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppintson a pecsétre, vagy húzza oldalra."
           }
         },
         "id" : {
@@ -3540,6 +3708,12 @@
             "value" : "हिस्से वापस लाने के लिए टैप करें।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppintson a pecsétfelek összeillesztéséhez."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3663,6 +3837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हिस्से अलग करने के लिए टैप करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppintson a pecsétfelek széthúzásához."
           }
         },
         "id" : {
@@ -3790,6 +3970,12 @@
             "value" : "तकनीकी विवरण"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Műszaki részletek"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3913,6 +4099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कट और सील दिखाते हैं कि किसी समझौते के दो हिस्से कैसे साथ जुड़ते हैं। Pact में कोड का मिलान आपको और आपके संपर्क को करना होता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A vágás és a pecsét azt mutatja, hogyan illeszkedik össze egy megállapodás két fele. A Pactban Ön és a névjegye kódokat hasonlítanak össze."
           }
         },
         "id" : {
@@ -4040,6 +4232,12 @@
             "value" : "डेटा का फ़ॉर्मैट गलत है। Pact ने उसे अस्वीकार किया।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az adatok formátuma hibás. A Pact elutasította őket."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4163,6 +4361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "डेटा अप-टू-डेट नहीं है। Pact ने कार्रवाई अस्वीकार की।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az adatok nem aktuálisak. A Pact elutasította a műveletet."
           }
         },
         "id" : {
@@ -4290,6 +4494,12 @@
             "value" : "कार्रवाई रद्द की गई।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A művelet megszakítva."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4413,6 +4623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इन प्रोफ़ाइल फ़ॉर्मैट की समीक्षा चल रही है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ezek a profilformátumok felülvizsgálat alatt állnak."
           }
         },
         "id" : {
@@ -4540,6 +4756,12 @@
             "value" : "इस डिवाइस या Pact के इस वर्ज़न में ज़रूरी क्षमता नहीं है।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez az eszköz vagy a Pact ezen verziója nem rendelkezik a szükséges képességgel."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4663,6 +4885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इस प्रोफ़ाइल की समीक्षा चल रही है। Pact का यह वर्ज़न इसका इस्तेमाल नहीं करता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a profil felülvizsgálat alatt áll. A Pact ezen verziója nem használja."
           }
         },
         "id" : {
@@ -4790,6 +5018,12 @@
             "value" : "Pact का यह वर्ज़न इस प्रोफ़ाइल को नहीं जानता।"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact ezen verziója nem ismeri ezt a profilt."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4913,6 +5147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फिर कोशिश करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Újrapróbálás"
           }
         },
         "id" : {
@@ -5040,6 +5280,12 @@
             "value" : "अज्ञात प्रोफ़ाइल"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ismeretlen profil"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5163,6 +5409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इस वर्ज़न में इस्तेमाल होता है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a verzió használja"
           }
         },
         "id" : {
@@ -5290,6 +5542,12 @@
             "value" : "वॉल्ट एन्क्रिप्शन"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Széftitkosítás"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5415,6 +5673,12 @@
             "value" : "Rust कोर का वर्ज़न"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Rust mag verziója"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5538,6 +5802,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rust कोर का वर्ज़न, %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Rust mag verziója: %@"
           }
         },
         "id" : {

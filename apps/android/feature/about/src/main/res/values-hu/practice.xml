@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Gyakorlás</string>
+    <string name="request_lesson">Válasz elolvasása</string>
+    <string name="request_notice">Csak gyakorlás. Ez a feladat nem küld kéréseket.</string>
+    <string name="request_question">Milyen következtetést vonhat le?</string>
+    <string name="contact_lesson">Két kód összehasonlítása</string>
+    <string name="contact_notice">Mintakódok. Nincsenek összekapcsolt eszközök.</string>
+    <string name="contact_instruction">Hasonlítsa össze a párokat. A jelölések csak abban segítenek, hogy tudja, hol tart.</string>
+    <string name="contact_same">Minden sor egyezik</string>
+    <string name="contact_explain">Személyes találkozáskor mindkét telefon egy-egy oszlopot mutat. Hasonlítsák össze az azonos számú sorokat. Álljanak meg, ha akár egyetlen karakter is eltér.</string>
+    <string name="contact_equal">Minden sor egyezik. Valódi ellenőrzéskor arról is meg kell győződnie, ki van Önnel.</string>
+    <string name="contact_difference">A kódok eltérnek ebben a sorban: %1$s. Hagyja abba az összehasonlítást.</string>
+    <string name="contact_row">%1$s. sor</string>
+    <string name="contact_retry">Új kódok</string>
+    <string name="lesson_correct">Helyes</string>
+    <string name="lesson_review">Nézze meg a magyarázatot</string>
+    <string name="lesson_next">Következő példa</string>
+    <string name="lesson_reset">Újrakezdés</string>
+    <string name="lesson_count">%1$s/%2$s. példa</string>
+    <string name="request_decline">Az eszköz elutasítást írt alá. Mindkét aláírás érvényes.</string>
+    <string name="request_decline_why">Az aláírások megmutatják, melyik eszközkulcsok írták alá a választ. Az eszköz elutasította a kérést.</string>
+    <string name="request_expired">A határidő a válasz megérkezése előtt lejárt.</string>
+    <string name="request_expired_why">Egy elkésett válasz nem erősítheti meg ezt a kérést. Szükség esetén indítson új ellenőrzést.</string>
+    <string name="request_invalid">Az egyik aláírás nem egyezik a várt kulccsal.</string>
+    <string name="request_invalid_why">Erre a válaszra nem támaszkodhat. Személyesen, közösen ellenőrizzék a kulcsokat.</string>
+    <string name="request_unknown">Az alkalmazás bezárult, mielőtt ellenőrizni tudta volna a válaszküldés eredményét.</string>
+    <string name="request_unknown_why">Újabb próbálkozás előtt ellenőrizze a mentett állapotot. A megszakadás nem bizonyítja, hogy a küldés sikertelen volt.</string>
+    <string name="request_approve">Az eszköz jóváhagyást írt alá. Mindkét aláírás és a határidő ellenőrzése rendben.</string>
+    <string name="request_approve_why">Az eszköz jóváhagyta ezt a kérést. Ez nem bizonyítja, hogy fizetés történt.</string>
+    <string name="approved">Kérés jóváhagyva</string>
+    <string name="declined">Kérés elutasítva</string>
+    <string name="invalid">A választ nem sikerült ellenőrizni</string>
+    <string name="expired">A határidő lejárt</string>
+    <string name="unknown">Az eredmény ismeretlen</string>
+    <string name="requests_title">Mintaválasz</string>
+    <string name="contacts_title">Mintakódok</string>
+    <string name="lesson_your_answer">Az Ön válasza: %1$s</string>
+    <string name="lesson_correct_answer">Helyes válasz: %1$s</string>
+    <string name="contact_marked">Megjelölt sorok: %1$s/%2$s</string>
+    <string name="contact_different">A kódok különböznek</string>
+    <string name="contact_which">Melyik sor tér el?</string>
+    <string name="contact_back">Vissza a kódokhoz</string>
+</resources>
