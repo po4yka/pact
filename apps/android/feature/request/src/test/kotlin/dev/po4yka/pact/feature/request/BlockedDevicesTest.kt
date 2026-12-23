@@ -25,7 +25,9 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class BlockedDevicesTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule(order = 0) val hideOverlayWindows = GrantHideOverlayWindowsRule()
+
+    @get:Rule(order = 1) val compose = createComposeRule()
 
     private fun device(id: Byte, name: String, removal: DeviceRemoval) =
         SavedDevice(byteArrayOf(id), name, "ID $id", blocked = true, removal)
