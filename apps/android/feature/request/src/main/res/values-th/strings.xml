@@ -116,6 +116,7 @@
     <string name="inbox_end_session_text">Pact จะลืมอุปกรณ์ที่จับคู่และคำขอที่เปิดอยู่ หากต้องการดำเนินการต่อ ให้จับคู่อีกครั้ง</string>
     <string name="book_close_session">Pact ปิดเซสชันผู้ติดต่อและคำขอ ข้อมูลที่บันทึกไว้ยังอยู่บนอุปกรณ์นี้ ห้องนิรภัยมีการล็อกแยกต่างหาก</string>
     <string name="inbox_paste_nothing">คลิปบอร์ดไม่มีคำขอหรือคำตอบของ Pact หากเป็นรหัสเพิกถอน ให้เปิด “ผู้ติดต่อ” แล้วแตะ “ตรวจสอบรหัสเพิกถอน”</string>
+    <string name="inbox_expired">คำขอหรือคำตอบนี้ใช้ไม่ได้แล้ว หากยังต้องการ ให้เริ่มคำขอใหม่หรือขอให้อีกฝ่ายส่งคำขอใหม่</string>
     <string name="inbox_paste_rejected">Pact เปิดข้อความนี้ไม่ได้ เซสชันกับ %1$s สิ้นสุดแล้ว</string>
     <string name="inbox_request_failed">Pact สร้างคำขอไม่ได้ เซสชันกับ %1$s สิ้นสุดแล้ว</string>
 
@@ -198,6 +199,7 @@
     <string name="arrival_check">ตรวจสอบข้อความ</string>
     <string name="arrival_unknown_title">ไม่พบผู้ติดต่อที่ตรงกัน</string>
     <string name="arrival_unknown">ข้อความนี้ไม่ตรงกับผู้ติดต่อใดในโทรศัพท์เครื่องนี้ อาจเป็นข้อความเก่าหรือเป็นข้อความสำหรับโทรศัพท์เครื่องอื่น ขอให้ผู้ส่งส่งข้อความใหม่จาก Pact</string>
+    <string name="arrival_close">ปิด</string>
     <string name="book_request_failed">Pact สร้างคำขอไม่ได้ ตรวจสอบอุปกรณ์ที่เลือกและคำขอปัจจุบันของอุปกรณ์นั้น</string>
     <string name="book_failed">Pact ยืนยันการเปลี่ยนแปลงไม่ได้ เปิดผู้ติดต่อที่บันทึกไว้เพื่อตรวจสอบสถานะปัจจุบัน</string>
     <string name="book_revoked">Pact บล็อกอุปกรณ์บนโทรศัพท์เครื่องนี้แล้ว</string>

@@ -117,6 +117,7 @@
     <string name="inbox_end_session_text">Pact unohtaa pariliitetyn laitteen ja avoimet pyynnöt. Jos haluat jatkaa, muodosta pari uudelleen.</string>
     <string name="book_close_session">Pact sulkee yhteyshenkilöiden ja pyyntöjen istunnon. Tallennetut tiedot pysyvät tällä laitteella. Holvilla on oma lukituksensa.</string>
     <string name="inbox_paste_nothing">Leikepöydällä ei ole Pact-pyyntöä eikä -vastausta. Jos se on mitätöintikoodi, avaa Yhteystiedot ja napauta ”Tarkista mitätöintikoodi”.</string>
+    <string name="inbox_expired">Pyyntö tai vastaus ei ole enää saatavilla. Jos tarvitset sitä yhä, aloita uusi pyyntö tai pyydä sellaista.</string>
     <string name="inbox_paste_rejected">Pact ei voinut avata tätä viestiä. Istunto laitteen %1$s kanssa päättyi.</string>
     <string name="inbox_request_failed">Pact ei voinut tehdä pyyntöä. Istunto laitteen %1$s kanssa päättyi.</string>
 
@@ -199,6 +200,7 @@
     <string name="arrival_check">Tarkista viesti</string>
     <string name="arrival_unknown_title">Vastaavaa yhteyshenkilöä ei ole</string>
     <string name="arrival_unknown">Tämä viesti ei vastaa mitään tämän puhelimen yhteyshenkilöä. Se voi olla vanha tai tarkoitettu toiselle puhelimelle. Pyydä lähettäjältä uusi viesti Pactista.</string>
+    <string name="arrival_close">Sulje</string>
     <string name="book_request_failed">Pact ei voinut luoda pyyntöä. Tarkista valittu laite ja sen nykyiset pyynnöt.</string>
     <string name="book_failed">Pact ei voinut vahvistaa muutosta. Avaa tallennetut yhteyshenkilöt ja tarkista nykyinen tila.</string>
     <string name="book_revoked">Pact esti laitteen tässä puhelimessa.</string>

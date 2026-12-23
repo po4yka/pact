@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -11,7 +12,12 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.SavedContact
+import java.time.Clock
+import java.time.ZoneOffset
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -65,6 +71,32 @@ class SendScreenTest {
         compose.onNodeWithText("Share text").assertIsDisplayed()
         compose.onRoot().captureRoboImage("$SHOTS/send_recipient.png")
         assertEquals(0, sent)
+    }
+
+    @Test
+    fun theSendScreenStatesTheTimeLimit() {
+        compose.setContent {
+            CompositionLocalProvider(LocalReviewClock provides Clock.fixed(NOW, ZoneOffset.UTC)) {
+                Themed {
+                    SendScreen(
+                        SendKind.Request,
+                        { false },
+                        { sent++ },
+                        {},
+                        deadline = SentDeadline(Freshness.Interactive, NOW.plusSeconds(270)),
+                    )
+                }
+            }
+        }
+        compose.onNodeWithText("The request ends in 4 minutes").assertIsDisplayed()
+    }
+
+    @Test
+    fun anUnknownSenderDialogClosesWithoutTheNameOfARequest() {
+        val model = InboxModel(Directory(), CoroutineScope(Dispatchers.Unconfined))
+        compose.setContent { Themed { ArrivalDialog(Arrival(byteArrayOf(1), null), model) } }
+        compose.onNodeWithText("Close").assertIsDisplayed()
+        compose.onNodeWithText("Close the request").assertDoesNotExist()
     }
 
     @Test

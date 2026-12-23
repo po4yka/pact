@@ -119,6 +119,7 @@
     <string name="inbox_end_session_text">Pact забудет сопряжённое устройство и открытые запросы. Чтобы продолжить, выполните сопряжение снова.</string>
     <string name="book_close_session">Pact закроет сеанс контактов и запросов. Сохранённые данные останутся на устройстве. Хранилище блокируется отдельно.</string>
     <string name="inbox_paste_nothing">В буфере обмена нет запроса или ответа Pact. Если это код отзыва, откройте контакты и нажмите «Проверить код отзыва».</string>
+    <string name="inbox_expired">Запрос или ответ больше недоступен. Если он всё ещё нужен, создайте новый запрос или попросите прислать новый.</string>
     <string name="inbox_paste_rejected">Pact не удалось открыть это сообщение. Сеанс с контактом «%1$s» завершён.</string>
     <string name="inbox_request_failed">Pact не удалось создать запрос. Сеанс с контактом «%1$s» завершён.</string>
 
@@ -201,6 +202,7 @@
     <string name="arrival_check">Проверить сообщение</string>
     <string name="arrival_unknown_title">Контакт не найден</string>
     <string name="arrival_unknown">Сообщение не подходит ни к одному контакту на этом телефоне. Возможно, оно устарело или предназначено для другого телефона. Попросите отправителя прислать новое сообщение из Pact.</string>
+    <string name="arrival_close">Закрыть</string>
     <string name="book_request_failed">Pact не удалось создать запрос. Проверьте выбранное устройство и его текущие запросы.</string>
     <string name="book_failed">Pact не смог подтвердить изменение. Откройте сохранённые контакты и проверьте их состояние.</string>
     <string name="book_revoked">Pact заблокировал устройство на этом телефоне.</string>

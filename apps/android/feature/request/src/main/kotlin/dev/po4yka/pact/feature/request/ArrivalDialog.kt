@@ -55,7 +55,7 @@ internal fun ArrivalDialog(arrival: Arrival, model: InboxModel) {
         confirmButton = {
             ProtectWindow()
             if (contact == null) {
-                TextButton(dismiss) { Text(stringResource(R.string.review_close)) }
+                TextButton(dismiss) { Text(stringResource(R.string.arrival_close)) }
             } else {
                 TextButton({ model.closeArrival(arrival, check = true) }) {
                     Text(stringResource(R.string.arrival_check))

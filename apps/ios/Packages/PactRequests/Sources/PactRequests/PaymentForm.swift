@@ -196,7 +196,11 @@ struct PaymentForm: View {
                             isOn: $editor.deferred
                         )
                         .accessibilityIdentifier("payment.deferred")
-                        if editor.deferred { Text(replyWindowWarning) }
+                        Text(
+                            editor.deferred
+                                ? replyWindowWarning
+                                : requestsText("Live request, open for up to 5 minutes")
+                        )
                     }
                 #endif
                 PromptCountLine(prompts: 2)

@@ -118,6 +118,7 @@
     <string name="inbox_end_session_text">Pact olvida el dispositivo emparejado y las solicitudes abiertas. Para continuar, vuelve a emparejar.</string>
     <string name="book_close_session">Pact cierra la sesión de contactos y solicitudes. Los datos guardados permanecen en este dispositivo. La bóveda tiene su propio bloqueo.</string>
     <string name="inbox_paste_nothing">El portapapeles no tiene una solicitud ni una respuesta de Pact. Si es un código de revocación, abre Contactos y toca “Comprobar un código de revocación”.</string>
+    <string name="inbox_expired">La solicitud o la respuesta ya no está disponible. Si todavía la necesitas, crea una solicitud nueva o pide una.</string>
     <string name="inbox_paste_rejected">Pact no pudo abrir este mensaje. La sesión con %1$s terminó.</string>
     <string name="inbox_request_failed">Pact no pudo crear la solicitud. La sesión con %1$s terminó.</string>
 
@@ -200,6 +201,7 @@
     <string name="arrival_check">Comprobar mensaje</string>
     <string name="arrival_unknown_title">Ningún contacto coincide</string>
     <string name="arrival_unknown">Este mensaje no coincide con ningún contacto de este teléfono. Puede ser antiguo o para otro teléfono. Pide al remitente un mensaje nuevo desde Pact.</string>
+    <string name="arrival_close">Cerrar</string>
     <string name="book_request_failed">Pact no pudo crear la solicitud. Comprueba el dispositivo seleccionado y sus solicitudes actuales.</string>
     <string name="book_failed">Pact no pudo confirmar el cambio. Abre los contactos guardados para revisar el estado actual.</string>
     <string name="book_revoked">Pact bloqueó el dispositivo en este teléfono.</string>

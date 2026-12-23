@@ -118,6 +118,7 @@
     <string name="inbox_end_session_text">O Pact esquece o dispositivo emparelhado e as solicitações abertas. Para continuar, emparelhe de novo.</string>
     <string name="book_close_session">O Pact encerra a sessão de contatos e solicitações. Os dados salvos permanecem neste dispositivo. O cofre tem a própria tranca.</string>
     <string name="inbox_paste_nothing">A área de transferência não tem nenhuma solicitação nem resposta do Pact. Se for um código de revogação, abra Contatos e toque em “Conferir um código de revogação”.</string>
+    <string name="inbox_expired">A solicitação ou a resposta não está mais disponível. Se ainda precisar, inicie uma nova solicitação ou peça uma.</string>
     <string name="inbox_paste_rejected">O Pact não conseguiu abrir esta mensagem. A sessão com %1$s terminou.</string>
     <string name="inbox_request_failed">O Pact não conseguiu criar a solicitação. A sessão com %1$s terminou.</string>
 
@@ -200,6 +201,7 @@
     <string name="arrival_check">Conferir mensagem</string>
     <string name="arrival_unknown_title">Nenhum contato corresponde</string>
     <string name="arrival_unknown">Esta mensagem não corresponde a nenhum contato neste celular. Ela pode ser antiga ou ser para outro celular. Peça ao remetente uma nova mensagem do Pact.</string>
+    <string name="arrival_close">Fechar</string>
     <string name="book_request_failed">O Pact não conseguiu criar a solicitação. Confira o dispositivo selecionado e as solicitações atuais dele.</string>
     <string name="book_failed">O Pact não conseguiu confirmar a alteração. Abra os contatos salvos para conferir o estado atual.</string>
     <string name="book_revoked">O Pact bloqueou o dispositivo neste celular.</string>

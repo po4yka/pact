@@ -130103,6 +130103,197 @@
           }
         }
       }
+    },
+    "To use this copy, open Pact → %@ → %@ → %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاستخدام هذه النسخة، افتح Pact ← %1$@ ← %2$@ ← %3$@."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chcete-li tuto kopii použít, otevřete Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis du vil bruge denne kopi, skal du åbne Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um diese Kopie zu verwenden, öffnen Sie Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Για να χρησιμοποιήσετε αυτό το αντίγραφο, ανοίξτε: Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To use this copy, open Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para usar esta copia, abre Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos haluat käyttää tätä kopiota, avaa Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour utiliser cette copie, ouvrez Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כדי להשתמש בעותק הזה, יש לפתוח את Pact ← %1$@ ← %2$@ ← %3$@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस कॉपी का इस्तेमाल करने के लिए खोलें: Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A példány használatához nyissa meg: Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk menggunakan salinan ini, buka Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per usare questa copia, apri Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このコピーを使うには、Pact →「%1$@」→「%2$@」→「%3$@」の順に開いてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ ასლის გამოსაყენებლად გახსენით: Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 사본을 사용하려면 Pact → %1$@ → %2$@ → %3$@ 순서로 여세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk menggunakan salinan ini, buka Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For å bruke denne kopien åpner du Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Pact → %1$@ → %2$@ → %3$@ om deze kopie te gebruiken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby użyć tej kopii, otwórz Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para usar esta cópia, abra Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pentru a folosi această copie, deschide Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы использовать эту копию, откройте Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om du vill använda den här kopian öppnar du Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากต้องการใช้สำเนานี้ ให้เปิด Pact → %1$@ → %2$@ → %3$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kopyayı kullanmak için şunu açın: Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб скористатися цією копією, відкрийте Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để dùng bản sao này, hãy mở Pact → %1$@ → %2$@ → %3$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要使用此副本，请依次打开 Pact →“%1$@”→“%2$@”→“%3$@”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若要使用此副本，請依序開啟 Pact →「%1$@」→「%2$@」→「%3$@」。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

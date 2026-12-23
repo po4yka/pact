@@ -117,6 +117,7 @@
     <string name="inbox_end_session_text">Pact forgets the paired device and the open requests. To continue, pair again.</string>
     <string name="book_close_session">Pact closes the contacts and requests session. Saved data stays on this device. The vault has its own lock.</string>
     <string name="inbox_paste_nothing">The clipboard has no Pact request or answer. If it is a revocation code, open Contacts and tap “Check a revocation code”.</string>
+    <string name="inbox_expired">The request or answer is no longer available. If you still need it, start a new request or ask for one.</string>
     <string name="inbox_paste_rejected">Pact could not open this message. The session with %1$s ended.</string>
     <string name="inbox_request_failed">Pact could not make the request. The session with %1$s ended.</string>
 
@@ -199,6 +200,7 @@
     <string name="arrival_check">Check message</string>
     <string name="arrival_unknown_title">No matching contact</string>
     <string name="arrival_unknown">This message does not match a contact on this phone. It can be old, or it can be for another phone. Ask the sender for a new message from Pact.</string>
+    <string name="arrival_close">Close</string>
     <string name="book_request_failed">Pact could not create the request. Check the selected device and its current requests.</string>
     <string name="book_failed">Pact could not confirm the change. Open saved contacts to check the current state.</string>
     <string name="book_revoked">Pact blocked the device on this phone.</string>

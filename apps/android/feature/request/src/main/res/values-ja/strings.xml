@@ -116,6 +116,7 @@
     <string name="inbox_end_session_text">Pactは、ペアリングした端末と未完了のリクエストを消去します。続けるには、もう一度ペアリングしてください。</string>
     <string name="book_close_session">Pactは連絡先とリクエストのセッションを閉じます。保存したデータはこの端末に残ります。保管庫には別のロックがあります。</string>
     <string name="inbox_paste_nothing">クリップボードにPactのリクエストや回答はありません。取り消しコードの場合は、「連絡先」を開いて「取り消しコードを確認」をタップしてください。</string>
+    <string name="inbox_expired">このリクエストまたは回答は利用できなくなりました。まだ必要な場合は、新しいリクエストを始めるか、相手に依頼してください。</string>
     <string name="inbox_paste_rejected">Pactはこのメッセージを開けませんでした。%1$s とのセッションは終了しました。</string>
     <string name="inbox_request_failed">Pactはリクエストを作成できませんでした。%1$s とのセッションは終了しました。</string>
 
@@ -198,6 +199,7 @@
     <string name="arrival_check">メッセージを確認</string>
     <string name="arrival_unknown_title">一致する連絡先がありません</string>
     <string name="arrival_unknown">このメッセージは、この端末のどの連絡先とも一致しません。古いメッセージか、別の端末宛ての可能性があります。Pactから新しいメッセージを送るよう、送信者に依頼してください。</string>
+    <string name="arrival_close">閉じる</string>
     <string name="book_request_failed">Pactはリクエストを作成できませんでした。選択した端末と、その現在のリクエストを確認してください。</string>
     <string name="book_failed">Pactは変更を確認できませんでした。保存した連絡先を開いて、現在の状態を確認してください。</string>
     <string name="book_revoked">Pactはこの端末で相手の端末をブロックしました。</string>

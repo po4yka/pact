@@ -117,6 +117,7 @@
     <string name="inbox_end_session_text">Pact vergisst das gekoppelte Gerät und die offenen Anfragen. Um fortzufahren, koppeln Sie erneut.</string>
     <string name="book_close_session">Pact schließt die Sitzung für Kontakte und Anfragen. Gespeicherte Daten bleiben auf diesem Gerät. Der Tresor hat eine eigene Sperre.</string>
     <string name="inbox_paste_nothing">Die Zwischenablage enthält keine Pact-Anfrage oder -Antwort. Wenn es ein Widerrufscode ist, öffnen Sie Kontakte und tippen Sie auf „Widerrufscode prüfen“.</string>
+    <string name="inbox_expired">Die Anfrage oder Antwort ist nicht mehr verfügbar. Wenn Sie sie noch brauchen, starten Sie eine neue Anfrage oder bitten Sie um eine.</string>
     <string name="inbox_paste_rejected">Pact konnte diese Nachricht nicht öffnen. Die Sitzung mit %1$s wurde beendet.</string>
     <string name="inbox_request_failed">Pact konnte die Anfrage nicht erstellen. Die Sitzung mit %1$s wurde beendet.</string>
 
@@ -199,6 +200,7 @@
     <string name="arrival_check">Nachricht prüfen</string>
     <string name="arrival_unknown_title">Kein passender Kontakt</string>
     <string name="arrival_unknown">Diese Nachricht passt zu keinem Kontakt auf diesem Telefon. Sie ist möglicherweise alt oder für ein anderes Telefon bestimmt. Bitten Sie den Absender um eine neue Nachricht aus Pact.</string>
+    <string name="arrival_close">Schließen</string>
     <string name="book_request_failed">Pact konnte die Anfrage nicht erstellen. Prüfen Sie das ausgewählte Gerät und dessen offene Anfragen.</string>
     <string name="book_failed">Pact konnte die Änderung nicht bestätigen. Öffnen Sie die gespeicherten Kontakte, um den aktuellen Stand zu prüfen.</string>
     <string name="book_revoked">Pact hat das Gerät auf diesem Telefon blockiert.</string>

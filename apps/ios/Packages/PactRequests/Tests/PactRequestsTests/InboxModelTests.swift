@@ -155,6 +155,7 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(model.route == .send(.request))
         #expect(model.outgoing)
         #expect(model.textToSend(.request) == "pact1:AQE")
+        #expect(model.outgoingDeadline?.freshness == .interactive)
         model.back()
         model.send(.request)
         #expect(model.route == .send(.request))
@@ -289,7 +290,10 @@ nonisolated final class FakeRequestSession: RequestSession {
     @Test func aSignedAnswerStaysForTheSendUntilTheNextReview() async {
         let model = await ready()
         await model.paste("pact1:AQID")
+        let expiresAt = model.incoming?.expiresAt
         await model.flow?.decline()
+        #expect(expiresAt != nil)
+        #expect(model.answerDeadline?.expiresAt == expiresAt)
         #expect(model.flow?.state == .committed(.decline))
         #expect(model.answer)
         #expect(model.incoming == nil)

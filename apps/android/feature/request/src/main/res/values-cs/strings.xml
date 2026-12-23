@@ -119,6 +119,7 @@
     <string name="inbox_end_session_text">Pact zapomene spárované zařízení a otevřené žádosti. Chcete-li pokračovat, spárujte se znovu.</string>
     <string name="book_close_session">Pact zavře relaci kontaktů a žádostí. Uložená data zůstanou v tomto zařízení. Trezor má vlastní zámek.</string>
     <string name="inbox_paste_nothing">Ve schránce není žádná žádost ani odpověď z aplikace Pact. Pokud jde o kód odvolání, otevřete Kontakty a klepněte na „Ověřit kód odvolání“.</string>
+    <string name="inbox_expired">Žádost nebo odpověď už není k dispozici. Pokud ji stále potřebujete, vytvořte novou žádost nebo o ni požádejte.</string>
     <string name="inbox_paste_rejected">Pact nemohl tuto zprávu otevřít. Relace se zařízením %1$s skončila.</string>
     <string name="inbox_request_failed">Pact nemohl žádost vytvořit. Relace se zařízením %1$s skončila.</string>
 
@@ -201,6 +202,7 @@
     <string name="arrival_check">Zkontrolovat zprávu</string>
     <string name="arrival_unknown_title">Žádný odpovídající kontakt</string>
     <string name="arrival_unknown">Tato zpráva neodpovídá žádnému kontaktu na tomto telefonu. Může být stará nebo může být určena pro jiný telefon. Požádejte odesílatele o novou zprávu z aplikace Pact.</string>
+    <string name="arrival_close">Zavřít</string>
     <string name="book_request_failed">Pact nemohl žádost vytvořit. Zkontrolujte vybrané zařízení a jeho aktuální žádosti.</string>
     <string name="book_failed">Pact nemohl změnu potvrdit. Otevřete uložené kontakty a zkontrolujte aktuální stav.</string>
     <string name="book_revoked">Pact zařízení na tomto telefonu zablokoval.</string>

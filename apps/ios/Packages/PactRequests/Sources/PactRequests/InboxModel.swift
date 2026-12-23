@@ -26,6 +26,8 @@ public final class InboxModel {
     private(set) var outgoingTerms: ApprovalTerms?
     /// `nil` when nobody waits, or when the journal does not tell which window the request has.
     private(set) var outgoingDeadline: SentDeadline?
+    /// The deadline of the request that the answer of this process is for.
+    private(set) var answerDeadline: SentDeadline?
     /// True when the answer of this device is ready to send again.
     public private(set) var answer = false
     /// The message above the rows.
@@ -360,6 +362,7 @@ extension InboxModel {
             onDecisionSaved?()
         #endif
         answerCapsule = capsule
+        answerDeadline = incoming.map(SentDeadline.init)
         discardIncoming()
         answer = true
     }
@@ -390,6 +393,7 @@ extension InboxModel {
         outgoing = false
         outgoingTerms = nil
         outgoingDeadline = nil
+        answerDeadline = nil
         answer = false
     }
 

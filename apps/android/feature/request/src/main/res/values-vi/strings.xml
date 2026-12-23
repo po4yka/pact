@@ -110,6 +110,7 @@
     <string name="inbox_end_session_text">Pact sẽ quên thiết bị đã ghép đôi và các yêu cầu đang mở. Để tiếp tục, hãy ghép đôi lại.</string>
     <string name="book_close_session">Pact đóng phiên liên hệ và yêu cầu. Dữ liệu đã lưu vẫn ở trên thiết bị này. Két được khóa và mở khóa độc lập.</string>
     <string name="inbox_paste_nothing">Bảng nhớ tạm không có yêu cầu hay câu trả lời Pact. Nếu đó là mã thu hồi, hãy mở Liên hệ và chạm “Kiểm tra mã thu hồi”.</string>
+    <string name="inbox_expired">Yêu cầu hoặc câu trả lời không còn nữa. Nếu bạn vẫn cần, hãy tạo yêu cầu mới hoặc đề nghị bên kia tạo yêu cầu.</string>
     <string name="inbox_paste_rejected">Pact không mở được tin nhắn này. Phiên với %1$s đã kết thúc.</string>
     <string name="inbox_request_failed">Pact không tạo được yêu cầu. Phiên với %1$s đã kết thúc.</string>
     <string name="send_title_request">Gửi yêu cầu</string>
@@ -191,6 +192,7 @@
     <string name="arrival_check">Kiểm tra tin nhắn</string>
     <string name="arrival_unknown_title">Không có liên hệ phù hợp</string>
     <string name="arrival_unknown">Tin nhắn này không khớp với liên hệ nào trên điện thoại này. Tin nhắn có thể đã cũ hoặc dành cho điện thoại khác. Hãy đề nghị người gửi gửi tin nhắn mới từ Pact.</string>
+    <string name="arrival_close">Đóng</string>
     <string name="book_request_failed">Pact không tạo được yêu cầu. Kiểm tra thiết bị đã chọn và các yêu cầu hiện tại của nó.</string>
     <string name="book_failed">Pact không xác nhận được thay đổi. Mở liên hệ đã lưu để kiểm tra trạng thái hiện tại.</string>
     <string name="book_revoked">Pact đã chặn thiết bị trên điện thoại này.</string>
