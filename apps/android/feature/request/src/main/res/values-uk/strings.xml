@@ -245,8 +245,8 @@
     <string name="consent_no_change">Перевірте обидва ідентифікатори з власником пристрою. Згода не додає й не відкликає пристрій.</string>
     <string name="consent_choose">Вибрати іншу дію</string>
     <string name="consent_error">Перевірте ім’я та місце, виберіть дату й час. Приберіть пробіли на початку та в кінці.</string>
-    <string name="consent_collect_question">Чи згодні ви, щоб цю дитину забрали в указаному місці й у вказаний час?</string>
-    <string name="consent_keys_question">Чи згодні ви передати ключі цій людині в указаному місці й у вказаний час?</string>
+    <string name="consent_collect_question">Чи згодні ви з тим, щоб той, хто просить, забрав цю дитину в указаному місці й у вказаний час?</string>
+    <string name="consent_keys_question">Чи згодні ви з тим, щоб той, хто просить, передав ключі цій людині в указаному місці й у вказаний час?</string>
     <string name="consent_admit_question">Чи згодні ви додати цей пристрій і його ключі?</string>
     <string name="consent_revoke_question">Чи згодні ви відкликати цей пристрій і його ключі?</string>
     <string name="consent_collect_approve">Схвалити забирання дитини</string>

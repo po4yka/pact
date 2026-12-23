@@ -242,8 +242,8 @@
     <string name="consent_no_change">ตรวจสอบตัวระบุทั้งสองกับเจ้าของอุปกรณ์ ความยินยอมไม่ได้เพิ่มหรือเพิกถอนอุปกรณ์</string>
     <string name="consent_choose">เลือกการดำเนินการอื่น</string>
     <string name="consent_error">ตรวจสอบชื่อและสถานที่ แล้วเลือกวันและเวลา ลบช่องว่างที่ต้นและท้าย</string>
-    <string name="consent_collect_question">คุณยินยอมให้มีการรับเด็กคนนี้ตามสถานที่และเวลาที่ระบุหรือไม่</string>
-    <string name="consent_keys_question">คุณยินยอมให้ส่งมอบกุญแจแก่คนนี้ตามสถานที่และเวลาที่ระบุหรือไม่</string>
+    <string name="consent_collect_question">คุณยินยอมให้ผู้ขอเป็นผู้มารับเด็กคนนี้ ณ สถานที่และเวลาที่ระบุไว้หรือไม่</string>
+    <string name="consent_keys_question">คุณยินยอมให้ผู้ขอเป็นผู้ส่งมอบกุญแจแก่บุคคลนี้ ณ สถานที่และเวลาที่ระบุไว้หรือไม่</string>
     <string name="consent_admit_question">คุณยินยอมให้เพิ่มอุปกรณ์นี้และคีย์ของอุปกรณ์หรือไม่</string>
     <string name="consent_revoke_question">คุณยินยอมให้เพิกถอนอุปกรณ์นี้และคีย์ของอุปกรณ์หรือไม่</string>
     <string name="consent_collect_approve">อนุมัติการรับเด็ก</string>

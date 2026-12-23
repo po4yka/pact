@@ -242,8 +242,8 @@
     <string name="consent_no_change">請與裝置擁有者核對兩項識別碼。同意並不會新增或撤銷裝置。</string>
     <string name="consent_choose">選擇其他行動</string>
     <string name="consent_error">檢查姓名和地點，並選擇日期和時間。請移除開頭和結尾的空格。</string>
-    <string name="consent_collect_question">你同意在指定的地點和時間接走這個小孩嗎？</string>
-    <string name="consent_keys_question">你同意在指定的地點和時間將鑰匙交給這個人嗎？</string>
+    <string name="consent_collect_question">你同意請求者在指定的地點和時間接走這個小孩嗎？</string>
+    <string name="consent_keys_question">你同意請求者在指定的地點和時間將鑰匙交給這個人嗎？</string>
     <string name="consent_admit_question">你同意新增此裝置及其金鑰嗎？</string>
     <string name="consent_revoke_question">你同意撤銷此裝置及其金鑰嗎？</string>
     <string name="consent_collect_approve">核准接</string>

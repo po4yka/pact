@@ -243,8 +243,8 @@
     <string name="consent_no_change">Prüfen Sie beide Kennungen mit der Person, der das Gerät gehört. Die Zustimmung fügt kein Gerät hinzu und widerruft keines.</string>
     <string name="consent_choose">Andere Aktion wählen</string>
     <string name="consent_error">Prüfen Sie Name und Ort und wählen Sie Datum und Uhrzeit. Entfernen Sie Leerzeichen am Anfang und Ende.</string>
-    <string name="consent_collect_question">Stimmen Sie zu, dass dieses Kind am angegebenen Ort zur angegebenen Zeit abgeholt wird?</string>
-    <string name="consent_keys_question">Stimmen Sie zu, dass die Schlüssel am angegebenen Ort zur angegebenen Zeit an diese Person übergeben werden?</string>
+    <string name="consent_collect_question">Stimmen Sie zu, dass die anfragende Person dieses Kind am angegebenen Ort zur angegebenen Zeit abholt?</string>
+    <string name="consent_keys_question">Stimmen Sie zu, dass die anfragende Person die Schlüssel am angegebenen Ort zur angegebenen Zeit an diese Person übergibt?</string>
     <string name="consent_admit_question">Stimmen Sie zu, dass dieses Gerät und seine Schlüssel hinzugefügt werden?</string>
     <string name="consent_revoke_question">Stimmen Sie zu, dass dieses Gerät und seine Schlüssel widerrufen werden?</string>
     <string name="consent_collect_approve">Abholung genehmigen</string>

@@ -243,8 +243,8 @@
     <string name="consent_no_change">Check both identifiers with the device owner. Consent does not add or revoke a device.</string>
     <string name="consent_choose">Choose another action</string>
     <string name="consent_error">Check the name and place, and choose a date and time. Remove spaces at the start and end.</string>
-    <string name="consent_collect_question">Do you agree to this child being picked up at the specified place and time?</string>
-    <string name="consent_keys_question">Do you agree to hand over the keys to this person at the specified place and time?</string>
+    <string name="consent_collect_question">Do you agree to the requester picking up this child at the specified place and time?</string>
+    <string name="consent_keys_question">Do you agree to the requester handing over the keys to this person at the specified place and time?</string>
     <string name="consent_admit_question">Do you agree to add this device and its keys?</string>
     <string name="consent_revoke_question">Do you agree to revoke this device and its keys?</string>
     <string name="consent_collect_approve">Approve the pickup</string>

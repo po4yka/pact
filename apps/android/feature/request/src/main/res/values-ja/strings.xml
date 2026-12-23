@@ -242,8 +242,8 @@
     <string name="consent_no_change">端末の所有者と両方の識別子を確認してください。同意しても、端末の追加や取り消しは行われません。</string>
     <string name="consent_choose">別の操作を選択</string>
     <string name="consent_error">名前と場所を確認し、日時を選択してください。先頭と末尾のスペースは削除してください。</string>
-    <string name="consent_collect_question">指定の場所と時刻でのこの子どものお迎えに同意しますか。</string>
-    <string name="consent_keys_question">指定の場所と時刻に、この人に鍵を引き渡すことに同意しますか。</string>
+    <string name="consent_collect_question">指定の時刻に指定の場所へ、依頼者がこの子どもを迎えに行くことに同意しますか。</string>
+    <string name="consent_keys_question">指定の時刻に指定の場所で、依頼者がこの人に鍵を引き渡すことに同意しますか。</string>
     <string name="consent_admit_question">この端末とその鍵の追加に同意しますか。</string>
     <string name="consent_revoke_question">この端末とその鍵の取り消しに同意しますか。</string>
     <string name="consent_collect_approve">お迎えを承認</string>

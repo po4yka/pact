@@ -236,8 +236,8 @@
     <string name="consent_no_change">डिवाइस के मालिक के साथ दोनों पहचानकर्ता जाँचें। सहमति से न कोई डिवाइस जुड़ता है, न किसी डिवाइस का भरोसा रद्द होता है।</string>
     <string name="consent_choose">दूसरी कार्रवाई चुनें</string>
     <string name="consent_error">नाम और जगह जाँचें, और तारीख व समय चुनें। शुरू और आखिर के स्पेस हटाएँ।</string>
-    <string name="consent_collect_question">क्या आप सहमत हैं कि बताई गई जगह और समय पर इस बच्चे को ले जाया जाए?</string>
-    <string name="consent_keys_question">क्या आप सहमत हैं कि बताई गई जगह और समय पर इस व्यक्ति को चाबियाँ सौंपी जाएँ?</string>
+    <string name="consent_collect_question">क्या आप सहमत हैं कि अनुरोध करने वाला व्यक्ति इस बच्चे को बताई गई जगह से बताए गए समय पर ले जाए?</string>
+    <string name="consent_keys_question">क्या आप सहमत हैं कि अनुरोध करने वाला व्यक्ति इस व्यक्ति को बताई गई जगह पर बताए गए समय पर चाबियाँ सौंपे?</string>
     <string name="consent_admit_question">क्या आप इस डिवाइस और इसकी कुंजियों को जोड़ने के लिए सहमत हैं?</string>
     <string name="consent_revoke_question">क्या आप इस डिवाइस और इसकी कुंजियों का भरोसा रद्द करने के लिए सहमत हैं?</string>
     <string name="consent_collect_approve">बच्चे को लेने की मंज़ूरी दें</string>
