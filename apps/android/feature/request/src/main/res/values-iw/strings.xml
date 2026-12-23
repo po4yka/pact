@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="review_title">עיון בבקשה</string>
+    <string name="review_title" tools:ignore="DuplicateStrings">עיון בבקשה</string>
     <string name="review_close">סגירת הבקשה</string>
     <string name="review_question_contact_check">המכשיר שלמעלה מבקש בדיקת איש קשר. האם להשיב?</string>
     <string name="review_question_claim">האם ביקשת את התשלום הזה?</string>
@@ -28,8 +28,8 @@
     <string name="transfer_short">המכשיר \u2068%1$s\u2069 יכול להראות לאחרים את האישור החתום שלך.</string>
     <string name="prompts_two">המכשיר שלך מבקש ממך לאשר פעמיים.</string>
     <string name="decision_approve_contact_check">מענה לבדיקת איש הקשר</string>
-    <string name="decision_approve_claim">אישור שביקשתי \u2068%1$s\u2069</string>
-    <string name="decision_decline">דחיית הבקשה</string>
+    <string name="decision_approve_claim" tools:ignore="DuplicateStrings">אישור שביקשתי \u2068%1$s\u2069</string>
+    <string name="decision_decline" tools:ignore="DuplicateStrings">דחיית הבקשה</string>
 
     <string name="confirm_title">וידוא האישור שלך</string>
     <string name="confirm_contact_check">פעולה זו תשיב לבדיקת איש הקשר.</string>
@@ -37,7 +37,7 @@
     <string name="confirm_cancel">ביטול</string>
 
     <string name="prompt_approve">אישור הבקשה</string>
-    <string name="prompt_decline">דחיית הבקשה</string>
+    <string name="prompt_decline" tools:ignore="DuplicateStrings">דחיית הבקשה</string>
     <string name="prompt_step">שלב \u2068%1$s\u2069 מתוך \u2068%2$s\u2069</string>
     <string name="progress_waiting">בהמתנה לאימות במכשיר</string>
 
@@ -108,11 +108,11 @@
     <string name="inbox_action_paste">הדבקה מתוך הודעה</string>
     <string name="inbox_incoming">בדיקת איש קשר מאת \u2068%1$s\u2069</string>
     <string name="inbox_outgoing">בדיקת איש קשר עבור \u2068%1$s\u2069</string>
-    <string name="inbox_outgoing_waiting">בהמתנה לתשובה</string>
+    <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">בהמתנה לתשובה</string>
     <string name="inbox_answer">התשובה שלך למכשיר \u2068%1$s\u2069</string>
     <string name="inbox_resend_request">שליחה חוזרת של הבקשה</string>
     <string name="inbox_resend_answer">שליחה חוזרת של התשובה</string>
-    <string name="inbox_review_request">עיון בבקשה</string>
+    <string name="inbox_review_request" tools:ignore="DuplicateStrings">עיון בבקשה</string>
     <string name="inbox_end_session">סיום ההפעלה</string>
     <string name="inbox_end_session_title">לסיים את ההפעלה?</string>
     <string name="inbox_end_session_text">\u200FPact שוכח את המכשיר המצומד ואת הבקשות הפתוחות. כדי להמשיך, יש לבצע צימוד מחדש.</string>
@@ -215,7 +215,7 @@
     <string name="history_status">%1$s · %2$s</string>
     <string name="history_payment">שאלת תשלום</string>
     <string name="history_check">בדיקת איש קשר</string>
-    <string name="history_pending">בהמתנה לתשובה</string>
+    <string name="history_pending" tools:ignore="DuplicateStrings">בהמתנה לתשובה</string>
     <string name="history_reviewing">בהמתנה להחלטה שלך</string>
     <string name="history_approved">אושר</string>
     <string name="history_declined">נדחה</string>
@@ -327,7 +327,7 @@
     <string name="loss_open">פתיחת אנשי הקשר</string>
     <string name="loss_locked">יש לבטל בנפרד את נעילת אנשי הקשר. לארכיונים יש לפתוח ״ניהול מכשירים ושחזור״. נעילת הכספת אינה מבטלת את האמון בטלפון.</string>
     <string name="confirm_question">האם ביקשת את ההעברה הזו?</string>
-    <string name="confirm_requested">אישור שביקשתי \u2068%1$s\u2069</string>
+    <string name="confirm_requested" tools:ignore="DuplicateStrings">אישור שביקשתי \u2068%1$s\u2069</string>
     <string name="book_open_requests">פתיחת הבקשות</string>
     <string name="device_name">שם הטלפון הזה</string>
     <string name="device_name_hint">יש להזין שם שאנשי הקשר שלך יזהו, לדוגמה ״Anna’s Pixel״. אי אפשר לשנות אותו מאוחר יותר.</string>
