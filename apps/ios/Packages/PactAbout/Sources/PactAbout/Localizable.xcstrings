@@ -57,6 +57,12 @@
             "state" : "translated",
             "value" : "%@, профиль не используется, %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, Burada kullanılmıyor, %2$@"
+          }
         }
       }
     },
@@ -115,6 +121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, профиль используется, %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, Burada kullanılıyor, %2$@"
           }
         }
       }
@@ -175,6 +187,12 @@
             "state" : "translated",
             "value" : "Доказательство недействительно. Pact отклонил операцию."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir kanıt geçerli değil. Pact işlemi kabul etmedi."
+          }
         }
       }
     },
@@ -233,6 +251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "О Pact"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact hakkında"
           }
         }
       }
@@ -293,6 +317,12 @@
             "state" : "translated",
             "value" : "Вернуть половинки"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yarıları geri birleştir"
+          }
         }
       }
     },
@@ -351,6 +381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Кандидат"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aday"
           }
         }
       }
@@ -411,6 +447,12 @@
             "state" : "translated",
             "value" : "Криптографические профили"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kriptografik profiller"
+          }
         }
       }
     },
@@ -469,6 +511,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цифровые подписи"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijital imzalar"
           }
         }
       }
@@ -529,6 +577,12 @@
             "state" : "translated",
             "value" : "Шифрование капсул"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapsüllerin şifrelenmesi"
+          }
         }
       }
     },
@@ -587,6 +641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Половинки раздвинуты"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yarılar ayrı"
           }
         }
       }
@@ -647,6 +707,12 @@
             "state" : "translated",
             "value" : "Половинки совмещены"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yarılar hizalı"
+          }
         }
       }
     },
@@ -705,6 +771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используемый кандидат"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulanmış aday"
           }
         }
       }
@@ -765,6 +837,12 @@
             "state" : "translated",
             "value" : "Загрузка"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükleniyor"
+          }
         }
       }
     },
@@ -823,6 +901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Раздвинуть половинки"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yarıları ayır"
           }
         }
       }
@@ -883,6 +967,12 @@
             "state" : "translated",
             "value" : "Раздвигает половинки и возвращает их на место."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yarıları ayırır ve geri birleştirir."
+          }
         }
       }
     },
@@ -941,6 +1031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В этой версии не используется"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sürümde kullanılmıyor"
           }
         }
       }
@@ -1001,6 +1097,12 @@
             "state" : "translated",
             "value" : "Pact не может показать данные"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bu veriyi gösteremiyor"
+          }
         }
       }
     },
@@ -1059,6 +1161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact не удалось подтвердить результат. Снова откройте данные и проверьте их состояние."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact sonucu teyit edemedi. Güncel durumu görmek için veriyi yeniden açın."
           }
         }
       }
@@ -1119,6 +1227,12 @@
             "state" : "translated",
             "value" : "Pact не удалось прочитать или записать данные."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verisini okuyamadı veya yazamadı."
+          }
         }
       }
     },
@@ -1177,6 +1291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Внутренняя ошибка Pact. Операция не дала результата."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact’te bir iç hata oluştu. İşlemin bir sonucu yok."
           }
         }
       }
@@ -1237,6 +1357,12 @@
             "state" : "translated",
             "value" : "Pact заблокирован."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kilitli."
+          }
         }
       }
     },
@@ -1295,6 +1421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact шифрует данные хранилища на устройстве с помощью этого профиля-кандидата. Его формат проходит проверку."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact, yerel kasa verisini şifrelemek için bu adayı kullanır. Biçimi inceleniyor."
           }
         }
       }
@@ -1355,6 +1487,12 @@
             "state" : "translated",
             "value" : "Профиль"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
         }
       }
     },
@@ -1413,6 +1551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выберите профиль"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir profil seçin"
           }
         }
       }
@@ -1473,6 +1617,12 @@
             "state" : "translated",
             "value" : "Открывает профиль"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profili gösterir"
+          }
         }
       }
     },
@@ -1531,6 +1681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разделённая печать Pact"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İkiye bölünmüş Pact mührü"
           }
         }
       }
@@ -1591,6 +1747,12 @@
             "state" : "translated",
             "value" : "Статус"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durum"
+          }
         }
       }
     },
@@ -1649,6 +1811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коснитесь печати или потяните её в сторону."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mühre dokunun veya mührü yana sürükleyin."
           }
         }
       }
@@ -1709,6 +1877,12 @@
             "state" : "translated",
             "value" : "Коснитесь печати, чтобы вернуть половинки."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yarıları geri birleştirmek için dokunun."
+          }
         }
       }
     },
@@ -1767,6 +1941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коснитесь печати, чтобы раздвинуть половинки."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yarıları ayırmak için dokunun."
           }
         }
       }
@@ -1827,6 +2007,12 @@
             "state" : "translated",
             "value" : "Технические сведения"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teknik ayrıntılar"
+          }
         }
       }
     },
@@ -1885,6 +2071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "По срезу и печати можно сверить две части договора. В Pact вы с контактом сверяете коды."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kesik ve mühür, bir anlaşmanın iki yarısının nasıl birbirine oturduğunu gösterir. Pact’te siz ve eşleştiğiniz kişi kodları karşılaştırırsınız."
           }
         }
       }
@@ -1945,6 +2137,12 @@
             "state" : "translated",
             "value" : "Неверный формат данных. Pact их отклонил."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verinin biçimi hatalı. Pact veriyi kabul etmedi."
+          }
         }
       }
     },
@@ -2003,6 +2201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Данные устарели. Pact отклонил операцию."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veri güncel değil. Pact işlemi kabul etmedi."
           }
         }
       }
@@ -2063,6 +2267,12 @@
             "state" : "translated",
             "value" : "Операция отменена."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İşlem iptal edildi."
+          }
         }
       }
     },
@@ -2121,6 +2331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Форматы этих профилей проходят проверку."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu profil biçimleri inceleniyor."
           }
         }
       }
@@ -2181,6 +2397,12 @@
             "state" : "translated",
             "value" : "Устройство или эта версия Pact не поддерживает нужную функцию."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihaz veya Pact’in bu sürümü gerekli özelliğe sahip değil."
+          }
         }
       }
     },
@@ -2239,6 +2461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Профиль проходит проверку. Эта версия Pact его не использует."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu profil inceleniyor. Pact’in bu sürümü onu kullanmıyor."
           }
         }
       }
@@ -2299,6 +2527,12 @@
             "state" : "translated",
             "value" : "Эта версия Pact не распознаёт профиль."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact’in bu sürümü bu profili tanımıyor."
+          }
         }
       }
     },
@@ -2357,6 +2591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Повторить"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden dene"
           }
         }
       }
@@ -2417,6 +2657,12 @@
             "state" : "translated",
             "value" : "Неизвестный профиль"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilinmeyen profil"
+          }
         }
       }
     },
@@ -2475,6 +2721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используется в этой версии"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sürümde kullanılıyor"
           }
         }
       }
@@ -2535,6 +2787,12 @@
             "state" : "translated",
             "value" : "Шифрование хранилища"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasa şifrelemesi"
+          }
         }
       }
     },
@@ -2594,6 +2852,12 @@
             "state" : "translated",
             "value" : "Версия ядра Rust"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust çekirdeğinin sürümü"
+          }
         }
       }
     },
@@ -2652,6 +2916,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версия ядра Rust, %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust çekirdeğinin sürümü: %@"
           }
         }
       }

@@ -56,6 +56,12 @@
             "state": "translated",
             "value": "Тест Pact"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
         }
       }
     },
@@ -113,6 +119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тест Pact использует Face ID или код-пароль для подписи тестового сообщения на этом устройстве."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test, bu cihazda bir test mesajını imzalamak için Face ID’nizi veya parolanızı kullanır."
           }
         }
       }

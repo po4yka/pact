@@ -58,6 +58,12 @@
             "state" : "translated",
             "value" : "Предложено изменение"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değişiklik önerildi"
+          }
         }
       }
     },
@@ -116,6 +122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Считано частей кода: %1$lld из %2$lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okunan kod parçaları: %1$lld/%2$lld"
           }
         }
       }
@@ -177,6 +189,12 @@
             "state" : "translated",
             "value" : "Данные ключей могли устареть"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtar verisi güncel olmayabilir"
+          }
         }
       }
     },
@@ -236,6 +254,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новые ключи ждут проверки"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni anahtarlar doğrulama bekliyor"
           }
         }
       }
@@ -297,6 +321,12 @@
             "state" : "translated",
             "value" : "Не проверено"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrulanmadı"
+          }
         }
       }
     },
@@ -355,6 +385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact скрывает содержимое во время записи, дублирования или трансляции экрана."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekran kaydedilirken, yansıtılırken veya paylaşılırken Pact içeriğini gizler."
           }
         }
       }
@@ -416,6 +452,12 @@
             "state" : "translated",
             "value" : "Приостановлено на этом устройстве"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihazda duraklatıldı"
+          }
         }
       }
     },
@@ -474,6 +516,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Считывание кода"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod okunuyor"
           }
         }
       }
@@ -535,6 +583,12 @@
             "state" : "translated",
             "value" : "Доверие отозвано"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güven geri alındı"
+          }
         }
       }
     },
@@ -594,6 +648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сверено при личной встрече"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüz yüze doğrulandı"
           }
         }
       }

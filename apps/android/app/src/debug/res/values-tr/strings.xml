@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Yeni istek</string>
+    <string name="camera_unavailable">Pact şu anda kamerayla kod okuyamıyor. Bu ekranı kapatıp yeniden deneyin veya bu ekranda dosya seçeneği varsa dosya kullanın.</string>
+    <string name="welcome_practice_text">Bu test sürümünde bir kasa kurabilir, bir kişiyle eşleşebilir ve istek gönderebilirsiniz. Alıştırmalar örnek veri kullanır. Alıştırmalar hiçbir zaman telefonları bağlamaz veya istek göndermez.</string>
+</resources>
