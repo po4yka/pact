@@ -26,6 +26,7 @@ android {
                 "en",
                 "it",
                 "ru",
+                "b+es+419",
             )
     }
 

@@ -16,6 +16,12 @@
             "value" : "Close"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43,6 +49,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Action canceled"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acción cancelada"
           }
         },
         "it" : {
@@ -74,6 +86,12 @@
             "value" : "Anna and Boris met to link their phones. The edges of a split agreement fit together. Both codes must match on both phones. If one character differs, stop."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna y Boris se reunieron para emparejar sus teléfonos. Los bordes de un acuerdo dividido encajan. Ambos códigos deben coincidir en los dos teléfonos. Si un carácter es distinto, deténganse."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -101,6 +119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna sends an encrypted request to the phone she linked with Boris. It names the recipient, the amount and the deadline for a reply."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna envía una solicitud cifrada al teléfono que asoció con Boris. Indica el destinatario, el monto y la fecha límite para responder."
           }
         },
         "it" : {
@@ -132,6 +156,12 @@
             "value" : "At the last check, Pact retained recipient key version %@."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la última comprobación, Pact conservaba la versión %@ de la clave de recepción."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -159,6 +189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
           }
         },
         "it" : {
@@ -190,6 +226,12 @@
             "value" : "Both phones show the same sample code. 2, 4, 7."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambos teléfonos muestran el mismo código de ejemplo. 2, 4, 7."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -217,6 +259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes kept for open requests"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytes conservados para solicitudes abiertas"
           }
         },
         "it" : {
@@ -248,6 +296,12 @@
             "value" : "Canceled"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelada"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -275,6 +329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cleanup keeps the history of decisions and does not make room for new records."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La limpieza conserva el historial de decisiones y no libera espacio para registros nuevos."
           }
         },
         "it" : {
@@ -306,6 +366,12 @@
             "value" : "Exchange is off in the release version. The protocol profiles still need approval."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El intercambio está desactivado en la versión de lanzamiento. Los perfiles de protocolo todavía necesitan aprobación."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -333,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "How can you check a request for money? This example does not link phones or send requests."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cómo puedes comprobar una solicitud de dinero? Este ejemplo no empareja teléfonos ni envía solicitudes."
           }
         },
         "it" : {
@@ -364,6 +436,12 @@
             "value" : "In this test version, you can set up a vault, pair with a contact and send requests. The exercises use sample data. They never link phones or send requests."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En esta versión de prueba, puedes configurar una bóveda, emparejar con un contacto y enviar solicitudes. Los ejercicios usan datos de ejemplo. Nunca emparejan teléfonos ni envían solicitudes."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -391,6 +469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Key version %@"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión de la clave %@"
           }
         },
         "it" : {
@@ -422,6 +506,12 @@
             "value" : "Pact encrypts the saved data with a new key. Your data stays. You cannot return to the previous key."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cifra los datos guardados con una clave nueva. Tus datos se conservan. No puedes volver a la clave anterior."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -449,6 +539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Records"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros"
           }
         },
         "it" : {
@@ -480,6 +576,12 @@
             "value" : "Records kept for open requests"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros conservados para solicitudes abiertas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -507,6 +609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotate the encryption key?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Rotar la clave de cifrado?"
           }
         },
         "it" : {
@@ -538,6 +646,12 @@
             "value" : "Storage, bytes"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almacenamiento, bytes"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -565,6 +679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The answer is no."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La respuesta es no."
           }
         },
         "it" : {
@@ -596,6 +716,12 @@
             "value" : "Cancel"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -623,6 +749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change not confirmed"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambio sin confirmar"
           }
         },
         "it" : {
@@ -654,6 +786,12 @@
             "value" : "Changing the encryption key"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiando la clave de cifrado"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -681,6 +819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Changing the recipient key"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiando la clave de recepción"
           }
         },
         "it" : {
@@ -712,6 +856,12 @@
             "value" : "Check again"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobar de nuevo"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -739,6 +889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check recipient key storage"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobar el almacenamiento de la clave de recepción"
           }
         },
         "it" : {
@@ -770,6 +926,12 @@
             "value" : "Check the last change"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobar el último cambio"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -797,6 +959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check the terms and the deadline. Approval applies only to that request. It cannot rule out fraud."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa las condiciones y la fecha límite. La aprobación se aplica solo a esa solicitud. No puede descartar un fraude."
           }
         },
         "it" : {
@@ -828,6 +996,12 @@
             "value" : "Check your passcode in Settings. Pact needs a passcode to protect the vault on this device."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa tu código en Configuración. Pact necesita un código para proteger la bóveda en este dispositivo."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -855,6 +1029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Checking recipient key storage"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando el almacenamiento de la clave de recepción"
           }
         },
         "it" : {
@@ -886,6 +1066,12 @@
             "value" : "Checking vault"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando la bóveda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -913,6 +1099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compare."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compara."
           }
         },
         "it" : {
@@ -944,6 +1136,12 @@
             "value" : "Continue setup"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar la configuración"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -971,6 +1169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue setup on this device."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continúa la configuración en este dispositivo."
           }
         },
         "it" : {
@@ -1002,6 +1206,12 @@
             "value" : "Continuing setup"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuando la configuración"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1029,6 +1239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create vault"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear la bóveda"
           }
         },
         "it" : {
@@ -1060,6 +1276,12 @@
             "value" : "Creating vault"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creando la bóveda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1084,6 +1306,12 @@
           }
         },
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decide."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Decide."
@@ -1118,6 +1346,12 @@
             "value" : "Device authentication is temporarily unavailable. Check again later."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La autenticación del dispositivo no está disponible por ahora. Comprueba de nuevo más tarde."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1145,6 +1379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Device support"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compatibilidad del dispositivo"
           }
         },
         "it" : {
@@ -1176,6 +1416,12 @@
             "value" : "Encryption key changed."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cambió la clave de cifrado."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1203,6 +1449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exact terms."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condiciones exactas."
           }
         },
         "it" : {
@@ -1234,6 +1486,12 @@
             "value" : "Example · %lld of %lld"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejemplo · %lld de %lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1261,6 +1519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Familiar voice."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voz conocida."
           }
         },
         "it" : {
@@ -1292,6 +1556,12 @@
             "value" : "Family"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Familia"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1319,6 +1589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Go to vault"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir a la bóveda"
           }
         },
         "it" : {
@@ -1350,6 +1626,12 @@
             "value" : "Haptic feedback"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respuesta háptica"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1377,6 +1659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "How Pact works"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo funciona Pact"
           }
         },
         "it" : {
@@ -1408,6 +1696,12 @@
             "value" : "In Settings, open Face ID & Passcode and turn on a passcode."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Configuración, abre Face ID y código y activa un código."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1435,6 +1729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Settings, open Touch ID & Passcode and turn on a passcode."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Configuración, abre Touch ID y código y activa un código."
           }
         },
         "it" : {
@@ -1466,6 +1766,12 @@
             "value" : "In Settings, turn on a device passcode."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Configuración, activa un código para el dispositivo."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1493,6 +1799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In this version, you can set up a vault on your phone. The exercises use sample data. They never link phones or send requests."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En esta versión, puedes configurar una bóveda en tu teléfono. Los ejercicios usan datos de ejemplo. Nunca emparejan teléfonos ni envían solicitudes."
           }
         },
         "it" : {
@@ -1524,6 +1836,12 @@
             "value" : "Key for incoming requests"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave para solicitudes recibidas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1551,6 +1869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "It starts"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo empieza"
           }
         },
         "it" : {
@@ -1582,6 +1906,12 @@
             "value" : "Lock vault"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear la bóveda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1609,6 +1939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Locking the vault discards the unsaved name."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear la bóveda descarta el nombre sin guardar."
           }
         },
         "it" : {
@@ -1640,6 +1976,12 @@
             "value" : "Meet."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reúnete."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1667,6 +2009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "My vault"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi bóveda"
           }
         },
         "it" : {
@@ -1698,6 +2046,12 @@
             "value" : "Next scene"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente escena"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1725,6 +2079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "One request."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una solicitud."
           }
         },
         "it" : {
@@ -1756,6 +2116,12 @@
             "value" : "Open on this device"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir en este dispositivo"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1780,6 +2146,12 @@
           }
         },
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -1814,6 +2186,12 @@
             "value" : "Pact cannot access the vault. Unlock your device and check again."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no puede acceder a la bóveda. Desbloquea tu dispositivo y comprueba de nuevo."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1841,6 +2219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact cannot read this format. Check the vault again."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no puede leer este formato. Comprueba la bóveda de nuevo."
           }
         },
         "it" : {
@@ -1872,6 +2256,12 @@
             "value" : "Pact cannot verify the vault. Keep the data and check the device again."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no puede verificar la bóveda. Conserva los datos y comprueba el dispositivo de nuevo."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1899,6 +2289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact checks again when you return."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact vuelve a comprobar cuando regresas."
           }
         },
         "it" : {
@@ -1930,6 +2326,12 @@
             "value" : "Pact could not complete the operation. Try again."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no pudo completar la operación. Intenta de nuevo."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1957,6 +2359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact stores your encrypted data on this device."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact guarda tus datos cifrados en este dispositivo."
           }
         },
         "it" : {
@@ -1988,6 +2396,12 @@
             "value" : "Pause"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2012,6 +2426,12 @@
           }
         },
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personal"
@@ -2046,6 +2466,12 @@
             "value" : "Play"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2073,6 +2499,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preferences"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferencias"
           }
         },
         "it" : {
@@ -2104,6 +2536,12 @@
             "value" : "Read a sample reply"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer una respuesta de ejemplo"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2131,6 +2569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Real request?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Solicitud real?"
           }
         },
         "it" : {
@@ -2162,6 +2606,12 @@
             "value" : "Recipient key changed."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cambió la clave de recepción."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2189,6 +2639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotate encryption key"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotar la clave de cifrado"
           }
         },
         "it" : {
@@ -2220,6 +2676,12 @@
             "value" : "Rotate key"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotar la clave"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2247,6 +2709,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotate recipient key"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotar la clave de recepción"
           }
         },
         "it" : {
@@ -2278,6 +2746,12 @@
             "value" : "Rotate the recipient key?"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Rotar la clave de recepción?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2305,6 +2779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save name"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar el nombre"
           }
         },
         "it" : {
@@ -2336,6 +2816,12 @@
             "value" : "Saved name"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre guardado"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2363,6 +2849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saving name"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardando el nombre"
           }
         },
         "it" : {
@@ -2394,6 +2886,12 @@
             "value" : "See an example"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver un ejemplo"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2421,6 +2919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Set a device passcode"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura un código para el dispositivo"
           }
         },
         "it" : {
@@ -2452,6 +2956,12 @@
             "value" : "Setup is incomplete"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La configuración está incompleta"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2479,6 +2989,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sign-in canceled"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio de sesión cancelado"
           }
         },
         "it" : {
@@ -2510,6 +3026,12 @@
             "value" : "Signed reply."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respuesta firmada."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2537,6 +3059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Someone who sounds like Boris calls Anna and asks her to transfer money. She hangs up. How can she check who made the request?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguien que suena como Boris llama a Anna y le pide que transfiera dinero. Ella cuelga. ¿Cómo puede comprobar quién hizo la solicitud?"
           }
         },
         "it" : {
@@ -2568,6 +3096,12 @@
             "value" : "Stored data"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos guardados"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2595,6 +3129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The change may be saved. Unlock the vault to check it. Pact will not repeat the change."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es posible que el cambio se haya guardado. Desbloquea la bóveda para comprobarlo. Pact no repetirá el cambio."
           }
         },
         "it" : {
@@ -2626,6 +3166,12 @@
             "value" : "The encryption key protects data on this device. Changing it keeps your saved data."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clave de cifrado protege los datos de este dispositivo. Cambiarla conserva tus datos guardados."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2653,6 +3199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The number increases when you change the key."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El número aumenta cuando cambias la clave."
           }
         },
         "it" : {
@@ -2684,6 +3236,12 @@
             "value" : "The previous key can only receive requests for up to 24 hours. A restart, an uncertain clock or another rotation ends this period immediately. After that, Pact cannot open requests for the previous key."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clave anterior solo puede recibir solicitudes durante un máximo de 24 horas. Un reinicio, un reloj incierto u otra rotación terminan este periodo de inmediato. Después, Pact no puede abrir solicitudes para la clave anterior."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2711,6 +3269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The recipient key opens incoming requests. A separate key protects stored data."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clave de recepción abre las solicitudes recibidas. Otra clave protege los datos guardados."
           }
         },
         "it" : {
@@ -2742,6 +3306,12 @@
             "value" : "The saved name changed. Select a name again or use the saved name."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nombre guardado cambió. Selecciona un nombre de nuevo o usa el nombre guardado."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2769,6 +3339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The phone Anna linked to Boris signed a refusal for this request. Anna sends no money."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El teléfono que Anna asoció con Boris firmó un rechazo para esta solicitud. Anna no envía dinero."
           }
         },
         "it" : {
@@ -2800,6 +3376,12 @@
             "value" : "The stored recipient key matches this vault."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clave de recepción guardada corresponde a esta bóveda."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2827,6 +3409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The vault changed. Unlock it again."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La bóveda cambió. Desbloquéala de nuevo."
           }
         },
         "it" : {
@@ -2858,6 +3446,12 @@
             "value" : "The vault is locked. Check it again to unlock it."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La bóveda está bloqueada. Compruébala de nuevo para desbloquearla."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2885,6 +3479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "These checks do not test access to the vault."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas comprobaciones no prueban el acceso a la bóveda."
           }
         },
         "it" : {
@@ -2916,6 +3516,12 @@
             "value" : "This device has no protected hardware for keys. The vault keeps its keys in the system keychain."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo no tiene hardware protegido para claves. La bóveda guarda sus claves en el llavero del sistema."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2943,6 +3549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This device has protected hardware for keys. Signing keys need a separate check."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo tiene hardware protegido para claves. Las claves de firma necesitan una comprobación aparte."
           }
         },
         "it" : {
@@ -2974,6 +3586,12 @@
             "value" : "This name helps you identify the vault on this device."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este nombre te ayuda a identificar la bóveda en este dispositivo."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3001,6 +3619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This setting applies until you restart Pact."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este ajuste se aplica hasta que reinicies Pact."
           }
         },
         "it" : {
@@ -3032,6 +3656,12 @@
             "value" : "This vault uses an earlier format. Upgrade it to use the journal. After the upgrade, older versions of Pact cannot open it. You cannot undo the upgrade."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta bóveda usa un formato anterior. Actualízala para usar el registro. Después de la actualización, las versiones anteriores de Pact no pueden abrirla. La actualización no se puede deshacer."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3059,6 +3689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This vault uses the current format. The journal shows only local records. Exchange is off in the release version."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta bóveda usa el formato actual. El registro muestra solo registros locales. El intercambio está desactivado en la versión de lanzamiento."
           }
         },
         "it" : {
@@ -3090,6 +3726,12 @@
             "value" : "To see the vault format, unlock the vault and open Local journal. Preparing the journal upgrades a vault in an earlier format."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para ver el formato de la bóveda, desbloquea la bóveda y abre Registro local. Preparar el registro actualiza una bóveda en formato anterior."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3117,6 +3759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try again"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intentar de nuevo"
           }
         },
         "it" : {
@@ -3148,6 +3796,12 @@
             "value" : "Try it"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pruébalo"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3175,6 +3829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try sample codes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probar códigos de ejemplo"
           }
         },
         "it" : {
@@ -3206,6 +3866,12 @@
             "value" : "Unlock vault"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear la bóveda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3233,6 +3899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unlocking vault"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloqueando la bóveda"
           }
         },
         "it" : {
@@ -3264,6 +3936,12 @@
             "value" : "Unsaved change"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambio sin guardar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3291,6 +3969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use biometric authentication or your device passcode."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la autenticación biométrica o el código de tu dispositivo."
           }
         },
         "it" : {
@@ -3322,6 +4006,12 @@
             "value" : "Use saved name"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar el nombre guardado"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3349,6 +4039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use your device passcode."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa el código de tu dispositivo."
           }
         },
         "it" : {
@@ -3380,6 +4076,12 @@
             "value" : "Vault"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bóveda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3407,6 +4109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vault checked. Review the current values. Pact did not repeat the change."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se comprobó la bóveda. Revisa los valores actuales. Pact no repitió el cambio."
           }
         },
         "it" : {
@@ -3438,6 +4146,12 @@
             "value" : "Vault locked"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bóveda bloqueada"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3465,6 +4179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vault name"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre de la bóveda"
           }
         },
         "it" : {
@@ -3496,6 +4216,12 @@
             "value" : "Vault name saved."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardó el nombre de la bóveda."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3523,6 +4249,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vault unavailable"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bóveda no disponible"
           }
         },
         "it" : {
@@ -3554,6 +4286,12 @@
             "value" : "What if the reply"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Y si la respuesta"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3581,6 +4319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Work"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabajo"
           }
         },
         "it" : {
@@ -3612,6 +4356,12 @@
             "value" : "Your local vault"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu bóveda local"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3639,6 +4389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your vault is locked. You can try again when you are ready."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu bóveda está bloqueada. Puedes intentar de nuevo cuando quieras."
           }
         },
         "it" : {
@@ -3670,6 +4426,12 @@
             "value" : "in person."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "en persona."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3697,6 +4459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "is yes?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "es que sí?"
           }
         },
         "it" : {
@@ -3728,6 +4496,12 @@
             "value" : "yourself."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "por tu cuenta."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3755,6 +4529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Local journal"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro local"
           }
         },
         "it" : {
@@ -3786,6 +4566,12 @@
             "value" : "Not prepared"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin preparar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3813,6 +4599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prepared"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparado"
           }
         },
         "it" : {
@@ -3844,6 +4636,12 @@
             "value" : "Local journal prepared."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro local preparado."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3871,6 +4669,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No local contacts."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay contactos locales."
           }
         },
         "it" : {
@@ -3902,6 +4706,12 @@
             "value" : "Prepare a private journal for contact restrictions and request history on this device."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepara un registro privado de restricciones de contactos e historial de solicitudes en este dispositivo."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3929,6 +4739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparing journal"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando el registro"
           }
         },
         "it" : {
@@ -3960,6 +4776,12 @@
             "value" : "Prepare journal"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparar el registro"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3987,6 +4809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The upgrade does not import trial data or enable public exchange."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La actualización no importa datos de prueba ni activa el intercambio público."
           }
         },
         "it" : {
@@ -4018,6 +4846,12 @@
             "value" : "Upgrade this vault?"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Actualizar esta bóveda?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4045,6 +4879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upgrade vault"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizar la bóveda"
           }
         },
         "it" : {
@@ -4076,6 +4916,12 @@
             "value" : "Older versions of Pact will no longer open this vault."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las versiones anteriores de Pact ya no abrirán esta bóveda."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4103,6 +4949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Received request"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solicitud recibida"
           }
         },
         "it" : {
@@ -4134,6 +4986,12 @@
             "value" : "Sent request"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solicitud enviada"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4161,6 +5019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deadline"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha límite"
           }
         },
         "it" : {
@@ -4192,6 +5056,12 @@
             "value" : "Active"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activo"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4219,6 +5089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suspended"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pausa"
           }
         },
         "it" : {
@@ -4250,6 +5126,12 @@
             "value" : "Revoked"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confianza revocada"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4277,6 +5159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Awaiting review"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendiente de revisión"
           }
         },
         "it" : {
@@ -4308,6 +5196,12 @@
             "value" : "Awaiting reply"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendiente de respuesta"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4335,6 +5229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Approved"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprobada"
           }
         },
         "it" : {
@@ -4366,6 +5266,12 @@
             "value" : "Declined"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechazada"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4393,6 +5299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expired"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vencida"
           }
         },
         "it" : {
@@ -4424,6 +5336,12 @@
             "value" : "Invalidated by a trust change"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalidada por un cambio de confianza"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4451,6 +5369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Access history"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial de acceso"
           }
         },
         "it" : {
@@ -4482,6 +5406,12 @@
             "value" : "A new review is required. No answer has been saved."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se requiere una revisión nueva. No se guardó ninguna respuesta."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4509,6 +5439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wait for an answer. Do not repeat the request."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espera una respuesta. No repitas la solicitud."
           }
         },
         "it" : {
@@ -4540,6 +5476,12 @@
             "value" : "An answer was saved. Do not sign again. Delivery is unavailable here."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardó una respuesta. No firmes de nuevo. Aquí no se puede entregar."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4567,6 +5509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check the saved result."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa el resultado guardado."
           }
         },
         "it" : {
@@ -4598,6 +5546,12 @@
             "value" : "Lock and reopen the vault to check the saved state."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquea y vuelve a abrir la bóveda para revisar el estado guardado."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4625,6 +5579,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resolve the access restriction before a new request."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resuelve la restricción de acceso antes de una solicitud nueva."
           }
         },
         "it" : {
@@ -4656,6 +5616,12 @@
             "value" : "The journal is almost full. A new entry may not fit."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El registro está casi lleno. Es posible que una entrada nueva no quepa."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4683,6 +5649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes eligible for removal"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytes que se pueden eliminar"
           }
         },
         "it" : {
@@ -4714,6 +5686,12 @@
             "value" : "Journal capacity"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacidad del registro"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4741,6 +5719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostics"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnóstico"
           }
         },
         "it" : {
@@ -4772,6 +5756,12 @@
             "value" : "Device checks"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobaciones del dispositivo"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4799,6 +5789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share build report"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir el informe de compilación"
           }
         },
         "it" : {
@@ -4830,6 +5826,12 @@
             "value" : "Pact could not read the core version."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no pudo leer la versión del núcleo."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4857,6 +5859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Build report"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe de compilación"
           }
         },
         "it" : {
@@ -4888,6 +5896,12 @@
             "value" : "Only the text in this section is shared. Device checks stay on this phone."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se comparte el texto de esta sección. Las comprobaciones del dispositivo permanecen en este teléfono."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4915,6 +5929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete request and reply data?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar los datos de solicitudes y respuestas?"
           }
         },
         "it" : {
@@ -4946,6 +5966,12 @@
             "value" : "Delete data of closed entries"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar datos de entradas cerradas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4973,6 +5999,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Request and reply data deleted."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminaron los datos de solicitudes y respuestas."
           }
         },
         "it" : {
@@ -5004,6 +6036,12 @@
             "value" : "Days after deadline before automatic cleanup"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Días después de la fecha límite antes de la limpieza automática"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5031,6 +6069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This permanently removes request and reply data for closed entries, even recent ones. Pending operations and replies still available for delivery are kept."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto elimina de forma permanente los datos de solicitudes y respuestas de entradas cerradas, incluso las recientes. Se conservan las operaciones pendientes y las respuestas que todavía se pueden entregar."
           }
         },
         "it" : {
@@ -5062,6 +6106,12 @@
             "value" : "A local name does not verify this contact."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un nombre local no verifica este contacto."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5089,6 +6139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A restart or a clock change can close the time window early. Reopen the vault to check the current state."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un reinicio o un cambio de reloj pueden cerrar antes el plazo. Vuelve a abrir la bóveda para revisar el estado actual."
           }
         },
         "it" : {

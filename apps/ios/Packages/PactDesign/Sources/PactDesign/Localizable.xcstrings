@@ -17,6 +17,12 @@
             "value" : "Change proposed"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambio propuesto"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44,6 +50,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code parts read: %lld of %lld"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partes del código leídas: %lld de %lld"
           }
         },
         "it" : {
@@ -76,6 +88,12 @@
             "value" : "Key data may be out of date"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos de claves pueden estar desactualizados"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -104,6 +122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New keys waiting for verification"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claves nuevas en espera de verificación"
           }
         },
         "it" : {
@@ -136,6 +160,12 @@
             "value" : "Not verified"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin verificar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -163,6 +193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact hides its content while the screen is recorded, mirrored, or shared."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact oculta su contenido mientras se graba, se duplica o se comparte la pantalla."
           }
         },
         "it" : {
@@ -195,6 +231,12 @@
             "value" : "Paused on this device"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pausa en este dispositivo"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -222,6 +264,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reading code"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo el código"
           }
         },
         "it" : {
@@ -254,6 +302,12 @@
             "value" : "Revoked"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confianza revocada"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -282,6 +336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verified in person"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificado en persona"
           }
         },
         "it" : {

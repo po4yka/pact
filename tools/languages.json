@@ -32,6 +32,21 @@
     "\\bnon\\s+(?:si\\s+può|è\\s+possibile)\\s+(?:violare|hackerare|falsificare|contraffare)\\b",
     "\\bnon\\s+(?:può|possono)\\s+essere\\s+(?:violat|hackerat|falsificat|contraffatt)[aeio]\\b"
   ],
+  "es-419": [
+    "\\b(?:inquebrantable|irrompible|inhackeable|impenetrable)s?\\b",
+    "\\ba\\s+prueba\\s+de\\s+(?:la\\s+)?(?:(?:computadoras|computación|ataques)\\s+)?cuántic",
+    "\\bcuánticamente\\s+segur[oa]",
+    "\\bsegur[oa]s?\\s+(?:contra|ante|frente\\s+a)\\s+(?:l[ao]s?\\s+)?(?:computadoras|computación|ataques)\\s+cuántic",
+    "\\b(?:el\\s+fraude|una?\\s+intrusión|un\\s+ataque|la\\s+falsificación|los\\s+(?:fraudes|ataques)|las\\s+(?:intrusiones|falsificaciones))\\s+(?:es|son)\\s+imposibles?\\b",
+    "\\b(?:100\\s*%|completamente|totalmente|perfectamente|absolutamente)\\s+segur[oa]s?\\b",
+    "\\bsegur[oa]s?\\s+al\\s+100\\s*%",
+    "\\bseguridad\\s+(?:absoluta|total|garantizada)\\b",
+    "\\b(?:grado|nivel)\\s+militar\\b",
+    "\\bla\\s+transferencia\\s+es\\s+segura\\b",
+    "\\bimposible\\s+(?:de\\s+)?(?:hackear|romper|falsificar)\\b",
+    "\\bno\\s+se\\s+pueden?\\s+(?:hackear|romper|falsificar)\\b",
+    "\\bno\\s+pueden?\\s+(?:ser\\s+(?:hackead|rot|falsificad)[oa]s?|(?:hackear|romper|falsificar)se)\\b"
+  ],
   "de": [
     "\\bunknackbar",
     "\\bunhackbar",

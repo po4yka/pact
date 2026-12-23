@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Nueva solicitud</string>
+    <string name="camera_unavailable">Pact no puede leer códigos con la cámara ahora. Cierra esta pantalla e intenta de nuevo, o usa un archivo si esta pantalla lo ofrece.</string>
+    <string name="welcome_practice_text">En esta versión de prueba, puedes configurar una bóveda, emparejar con un contacto y enviar solicitudes. Los ejercicios usan datos de ejemplo. Nunca emparejan teléfonos ni envían solicitudes.</string>
+</resources>
