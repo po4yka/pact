@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Про Pact</string>
+    <string name="about_core_version_label">Версія ядра Rust</string>
+    <string name="about_profiles_title">Криптографічні профілі</string>
+    <string name="about_profiles_note">Формати цих профілів проходять перевірку.</string>
+    <string name="about_loading">Завантаження</string>
+    <string name="about_retry">Спробувати ще раз</string>
+
+    <string name="about_technical">Технічні відомості</string>
+    <string name="profile_used">Використовується в цій версії</string>
+    <string name="profile_unused">Не використовується в цій версії</string>
+    <string name="profile_select">Виберіть профіль</string>
+    <string name="profile_back">Назад до профілів</string>
+    <string name="profile_title">Профіль</string>
+    <string name="profile_status_label">Стан</string>
+    <string name="profile_unknown">Ця версія Pact не знає цього профілю.</string>
+
+    <string name="profile_purpose_signature">Цифрові підписи</string>
+    <string name="profile_purpose_capsule_encryption">Шифрування капсул</string>
+    <string name="profile_purpose_local_storage_encryption">Шифрування сховища</string>
+
+    <string name="profile_status_implemented_candidate">Реалізований кандидат</string>
+    <string name="profile_status_implemented_candidate_description">Pact використовує цього кандидата для шифрування локальних даних сховища. Його формат проходить перевірку.</string>
+    <string name="profile_status_candidate">Кандидат</string>
+    <string name="profile_status_candidate_description">Цей профіль проходить перевірку. Ця версія Pact його не використовує.</string>
+
+    <string name="error_unsupported_capability">Цей пристрій або ця версія Pact не має потрібної можливості.</string>
+    <string name="error_locked">Pact замкнено.</string>
+    <string name="error_cancelled">Операцію скасовано.</string>
+    <string name="error_invalid_evidence">Доказ недійсний. Pact відхилив операцію.</string>
+    <string name="error_stale_state">Дані неактуальні. Pact відхилив операцію.</string>
+    <string name="error_storage_failure">Pact не вдалося прочитати або записати свої дані.</string>
+    <string name="error_malformed_input">Дані мають неправильний формат. Pact їх відхилив.</string>
+    <string name="error_internal_failure">У Pact сталася внутрішня помилка. Операція не має результату.</string>
+    <string name="error_outcome_unknown">Pact не вдалося підтвердити результат. Відкрийте дані ще раз, щоб побачити поточний стан.</string>
+    <string name="about_token_label">Розділена печатка Pact</string>
+    <string name="about_token_open">Роз’єднати половини</string>
+    <string name="about_token_close">З’єднати половини</string>
+    <string name="about_token_apart">Роз’єднано</string>
+    <string name="about_token_aligned">Суміщено</string>
+    <string name="about_token_story">Розріз і печатка показують, як дві половини угоди підходять одна до одної. У Pact ви з контактом порівнюєте коди.</string>
+    <string name="about_token_hint">Торкніться печатки або перетягніть її вбік.</string>
+    <string name="about_token_tap">Торкніться печатки, щоб роз’єднати чи сумістити половини.</string>
+    <string name="diagnostics">Діагностика</string>
+    <string name="diagnostics_policy">У релізній версії обмін вимкнено. Профілі протоколу ще потребують затвердження.</string>
+    <string name="diagnostics_format">Відімкніть сховище й відкрийте «Локальний журнал», щоб побачити поточний формат. Щоб користуватися журналом, оновіть сховище з попереднім форматом.</string>
+    <string name="diagnostics_report">Звіт про збірку</string>
+    <string name="diagnostics_privacy">Ви ділитеся лише цим звітом. Перевірки пристрою залишаються на цьому телефоні.</string>
+    <string name="diagnostics_share">Поділитися звітом про збірку</string>
+    <string name="diagnostics_close">Закрити</string>
+    <string name="diagnostics_unavailable">Pact не вдалося прочитати версію ядра.</string>
+    <string name="diagnostics_share_failed">Pact не вдалося відкрити меню «Поділитися».</string>
+</resources>

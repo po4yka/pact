@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Дозвольте доступ до сховища</string>
+    <string name="vault_prompt_subtitle">Для цієї операції з ключем скористайтеся біометрією або обліковими даними пристрою.</string>
+    <string name="tab_vault">Сховище</string>
+    <string name="shortcut_open">Відкрити Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Замкнути сховище</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Замкнути сховище</string>
+    <string name="preview_payment">Переглянути запит на платіж</string>
+    <string name="contacts_prompt_title">Відкрити збережені контакти</string>
+    <string name="tab_examples">Приклади</string>
+    <string name="tab_codes">Коди</string>
+    <string name="tab_settings">Налаштування</string>
+    <string name="practice_contacts">Відкрити контакти</string>
+    <string name="practice_requests">Відкрити запити</string>
+    <string name="settings_practice">Вправи</string>
+    <string name="settings_help">Довідка</string>
+    <string name="practice_finish">Завершити вправи</string>
+    <string name="practice_codes">Порівняти зразкові коди</string>
+    <string name="practice_replies">Прочитати зразкову відповідь</string>
+    <string name="system_settings">Системні налаштування Pact</string>
+    <string name="about_pact">Про Pact</string>
+    <string name="mode_trial">Пробний режим. Відкрийте «Контакти», щоб створити пару або відновити тестовий обмін.</string>
+    <string name="mode_local">Локальний режим. Спробуйте зразкову відповідь. Чернетки можна переглядати, але не надсилати.</string>
+    <string name="import_lock">Налаштуйте блокування екрана, а потім відкрийте надісланий елемент ще раз.</string>
+    <string name="import_unavailable">Pact не вдалося відкрити цей елемент. Якщо триває запис екрана, зупиніть його, а потім відкрийте елемент ще раз.</string>
+    <string name="import_retry">Відкрити ще раз</string>
+    <string name="import_close">Закрити</string>
+</resources>
