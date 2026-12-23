@@ -69,6 +69,12 @@
             "state" : "translated",
             "value" : "比对每一组。不会配对任何设备。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比對每一組。沒有連結任何裝置。"
+          }
         }
       }
     },
@@ -139,6 +145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "标记只用于帮助你记住位置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標記只用來幫你記住位置。"
           }
         }
       }
@@ -211,6 +223,12 @@
             "state" : "translated",
             "value" : "打开联系人"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟聯絡人"
+          }
         }
       }
     },
@@ -281,6 +299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "进行中的请求"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟請求"
           }
         }
       }
@@ -353,6 +377,12 @@
             "state" : "translated",
             "value" : "重试"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試一次"
+          }
         }
       }
     },
@@ -423,6 +453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这台设备不支持扫描代码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置不支援掃描代碼。"
           }
         }
       }
@@ -495,6 +531,12 @@
             "state" : "translated",
             "value" : "代码扫描器不可用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法使用代碼掃描器"
+          }
         }
       }
     },
@@ -565,6 +607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设置屏幕锁定，然后再次打开分享的项目。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請設定螢幕鎖定，然後再次開啟分享的項目。"
           }
         }
       }
@@ -637,6 +685,12 @@
             "state" : "translated",
             "value" : "Pact 无法打开此项目。如果正在录屏，请先停止，然后再次打开该项目。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法開啟此項目。如果正在錄製螢幕，請停止錄製，然後再次開啟此項目。"
+          }
         }
       }
     },
@@ -707,6 +761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再次打开"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次開啟"
           }
         }
       }
@@ -779,6 +839,12 @@
             "state" : "translated",
             "value" : "关闭"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
+          }
         }
       }
     },
@@ -849,6 +915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此设置在你重启 Pact 之前有效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此設定持續到你重新啟動 Pact。"
           }
         }
       }
@@ -921,6 +993,12 @@
             "state" : "translated",
             "value" : "设置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
         }
       }
     },
@@ -991,6 +1069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "结束练习"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束練習"
           }
         }
       }
@@ -1063,6 +1147,12 @@
             "state" : "translated",
             "value" : "比对示例代码"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比對範例代碼"
+          }
         }
       }
     },
@@ -1133,6 +1223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "阅读示例回复"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閱讀範例回覆"
           }
         }
       }
@@ -1205,6 +1301,12 @@
             "state" : "translated",
             "value" : "触感反馈"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "觸覺回饋"
+          }
         }
       }
     },
@@ -1275,6 +1377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 的系统设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 的系統設定"
           }
         }
       }
@@ -1347,6 +1455,12 @@
             "state" : "translated",
             "value" : "关于 Pact"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於 Pact"
+          }
         }
       }
     },
@@ -1417,6 +1531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "试用模式。打开“联系人”以配对或继续测试交换。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "試用模式。開啟「聯絡人」，即可配對或繼續測試交換。"
           }
         }
       }
@@ -1489,6 +1609,12 @@
             "state" : "translated",
             "value" : "本地模式。试用示例回复。你可以预览草稿，但无法发送。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本機模式。可以試用範例回覆。你可以預覽草稿，但無法傳送。"
+          }
         }
       }
     },
@@ -1556,6 +1682,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
@@ -1631,6 +1763,12 @@
             "state" : "translated",
             "value" : "准备请求"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備請求"
+          }
         }
       }
     },
@@ -1701,6 +1839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 Pact 中打开“请求”以选择联系人。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Pact 中開啟「請求」以選擇聯絡人。"
           }
         }
       }
@@ -1773,6 +1917,12 @@
             "state" : "translated",
             "value" : "迟到的回复无法确认此请求。如有需要，发起新的核查。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "逾期的回覆無法確認此請求。如有需要，請開始新的查核。"
+          }
         }
       }
     },
@@ -1843,6 +1993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "某个签名与预期密钥不匹配。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有一個簽章與預期的金鑰不符。"
           }
         }
       }
@@ -1915,6 +2071,12 @@
             "state" : "translated",
             "value" : "关于"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於"
+          }
         }
       }
     },
@@ -1985,6 +2147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "所有行一致"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有列都相符"
           }
         }
       }
@@ -2057,6 +2225,12 @@
             "state" : "translated",
             "value" : "所有行一致。真实核查还要求你确认与你在一起的是谁。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有列都相符。實際查核時，你還必須確認身邊的人是誰。"
+          }
         }
       }
     },
@@ -2127,6 +2301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "查看解释"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看說明"
           }
         }
       }
@@ -2199,6 +2379,12 @@
             "state" : "translated",
             "value" : "重试前先检查已保存的状态。中断并不能证明发送失败。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試一次之前，請先檢查已儲存的狀態。中斷並不代表傳送失敗。"
+          }
         }
       }
     },
@@ -2269,6 +2455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "比对每一组。标记只用于帮助你记住位置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比對每一組。標記只用來幫你記住位置。"
           }
         }
       }
@@ -2341,6 +2533,12 @@
             "state" : "translated",
             "value" : "比对两个代码"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比對兩組代碼"
+          }
         }
       }
     },
@@ -2411,6 +2609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "联系人"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聯絡人"
           }
         }
       }
@@ -2483,6 +2687,12 @@
             "state" : "translated",
             "value" : "正确"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正確"
+          }
         }
       }
     },
@@ -2553,6 +2763,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正确答案：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正確答案：%@"
           }
         }
       }
@@ -2625,6 +2841,12 @@
             "state" : "translated",
             "value" : "已超过截止时间"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "期限已過"
+          }
         }
       }
     },
@@ -2695,6 +2917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "示例 %lld/%lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範例 %lld/%lld"
           }
         }
       }
@@ -2767,6 +2995,12 @@
             "state" : "translated",
             "value" : "锁定保险库"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖定保險庫"
+          }
         }
       }
     },
@@ -2837,6 +3071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "锁定 Pact 的保险库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖定 Pact 的保險庫。"
           }
         }
       }
@@ -2909,6 +3149,12 @@
             "state" : "translated",
             "value" : "新代码"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新代碼"
+          }
         }
       }
     },
@@ -2979,6 +3225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下一个示例"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一個範例"
           }
         }
       }
@@ -3051,6 +3303,12 @@
             "state" : "translated",
             "value" : "打开 Pact"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟 Pact"
+          }
         }
       }
     },
@@ -3121,6 +3379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开 Pact。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟 Pact。"
           }
         }
       }
@@ -3193,6 +3457,12 @@
             "state" : "translated",
             "value" : "结果未知"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果不明"
+          }
         }
       }
     },
@@ -3263,6 +3533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "练习"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習"
           }
         }
       }
@@ -3335,6 +3611,12 @@
             "state" : "translated",
             "value" : "仅供练习。本练习不发送任何请求。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅供練習。此練習不會傳送任何請求。"
+          }
         }
       }
     },
@@ -3405,6 +3687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "阅读回复"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閱讀回覆"
           }
         }
       }
@@ -3477,6 +3765,12 @@
             "state" : "translated",
             "value" : "无法验证回复"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法驗證回覆"
+          }
         }
       }
     },
@@ -3547,6 +3841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请求已批准"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請求已核准"
           }
         }
       }
@@ -3619,6 +3919,12 @@
             "state" : "translated",
             "value" : "请求已拒绝"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請求已拒絕"
+          }
         }
       }
     },
@@ -3689,6 +3995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请求"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請求"
           }
         }
       }
@@ -3761,6 +4073,12 @@
             "state" : "translated",
             "value" : "第 %lld 行"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 列"
+          }
         }
       }
     },
@@ -3831,6 +4149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新开始"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新開始"
           }
         }
       }
@@ -3903,6 +4227,12 @@
             "state" : "translated",
             "value" : "应用在能够验证回复发送结果之前已关闭。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 在能夠驗證回覆傳送結果之前就關閉了。"
+          }
         }
       }
     },
@@ -3973,6 +4303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "第 %lld 行的代码不同。请停止比对。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 列的代碼不同。停止比對。"
           }
         }
       }
@@ -4045,6 +4381,12 @@
             "state" : "translated",
             "value" : "回复送达前已超过截止时间。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回覆送達前期限已過。"
+          }
         }
       }
     },
@@ -4115,6 +4457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "该设备批准了此请求。这不能证明付款已经发生。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該裝置核准了此請求。這不代表已經付款。"
           }
         }
       }
@@ -4187,6 +4535,12 @@
             "state" : "translated",
             "value" : "该设备签名表示拒绝。两个签名均有效。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置簽署了拒絕。兩組簽章皆有效。"
+          }
         }
       }
     },
@@ -4257,6 +4611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "该设备签名表示批准。两个签名和截止时间检查均通过。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置簽署了核准。兩組簽章和期限檢查皆通過。"
           }
         }
       }
@@ -4329,6 +4689,12 @@
             "state" : "translated",
             "value" : "签名显示哪些设备密钥对回复签了名。该设备拒绝了请求。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簽章可顯示是哪些裝置金鑰簽署了回覆。該裝置拒絕了請求。"
+          }
         }
       }
     },
@@ -4399,6 +4765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保险库已锁定。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫已鎖定。"
           }
         }
       }
@@ -4471,6 +4843,12 @@
             "state" : "translated",
             "value" : "解锁这台设备上受保护的 Pact 数据。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖此裝置上受保護的 Pact 資料。"
+          }
         }
       }
     },
@@ -4541,6 +4919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保险库"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫"
           }
         }
       }
@@ -4613,6 +4997,12 @@
             "state" : "translated",
             "value" : "你能得出什么结论？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你能得出什麼結論？"
+          }
         }
       }
     },
@@ -4683,6 +5073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当面进行时，每部手机显示一列。比对编号相同的行。只要有任何字符不同就停止。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當面操作時，每支手機顯示一欄。比對編號相同的列。只要有任何字元不同就停止。"
           }
         }
       }
@@ -4755,6 +5151,12 @@
             "state" : "translated",
             "value" : "不能依赖此回复。请当面一起检查密钥。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你不能依賴此回覆。請一起當面檢查金鑰。"
+          }
         }
       }
     },
@@ -4825,6 +5227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的答案：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的回答：%@"
           }
         }
       }
@@ -4897,6 +5305,12 @@
             "state" : "translated",
             "value" : "新的 Pact 请求"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新的 Pact 請求"
+          }
         }
       }
     },
@@ -4967,6 +5381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "诊断"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "診斷"
           }
         }
       }
@@ -5039,6 +5459,12 @@
             "state" : "translated",
             "value" : "已标记行数：%lld/%lld"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已標記列數：%lld/%lld"
+          }
         }
       }
     },
@@ -5109,6 +5535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "代码不同"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代碼不同"
           }
         }
       }
@@ -5181,6 +5613,12 @@
             "state" : "translated",
             "value" : "哪一行不同？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "哪一列不同？"
+          }
         }
       }
     },
@@ -5251,6 +5689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "示例"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範例"
           }
         }
       }
@@ -5323,6 +5767,12 @@
             "state" : "translated",
             "value" : "代码"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代碼"
+          }
         }
       }
     },
@@ -5393,6 +5843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "示例回复"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範例回覆"
           }
         }
       }
@@ -5465,6 +5921,12 @@
             "state" : "translated",
             "value" : "仅供练习。不会配对任何设备。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅供練習。沒有連結任何裝置。"
+          }
         }
       }
     },
@@ -5535,6 +5997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "示例代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範例代碼"
           }
         }
       }

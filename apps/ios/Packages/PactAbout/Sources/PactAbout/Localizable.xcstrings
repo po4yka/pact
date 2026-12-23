@@ -69,6 +69,12 @@
             "state" : "translated",
             "value" : "%@，此处未使用，%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，此版本未使用，%@"
+          }
         }
       }
     },
@@ -139,6 +145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@，此处使用，%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，此版本使用，%@"
           }
         }
       }
@@ -211,6 +223,12 @@
             "state" : "translated",
             "value" : "某项证明无效。Pact 未接受此操作。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "證明無效。Pact 拒絕了此作業。"
+          }
         }
       }
     },
@@ -281,6 +299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关于 Pact"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於 Pact"
           }
         }
       }
@@ -353,6 +377,12 @@
             "state" : "translated",
             "value" : "把两半合回去"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將兩半合回"
+          }
         }
       }
     },
@@ -423,6 +453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "候选"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "候選"
           }
         }
       }
@@ -495,6 +531,12 @@
             "state" : "translated",
             "value" : "密码学配置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼學設定檔"
+          }
         }
       }
     },
@@ -565,6 +607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "数字签名"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "數位簽章"
           }
         }
       }
@@ -637,6 +685,12 @@
             "state" : "translated",
             "value" : "消息封装加密"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "封裝容器加密"
+          }
         }
       }
     },
@@ -707,6 +761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "两半已分开"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩半已分開"
           }
         }
       }
@@ -779,6 +839,12 @@
             "state" : "translated",
             "value" : "两半已对齐"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩半已對齊"
+          }
         }
       }
     },
@@ -849,6 +915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已实现的候选方案"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已實作的候選方案"
           }
         }
       }
@@ -921,6 +993,12 @@
             "state" : "translated",
             "value" : "正在载入"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "載入中"
+          }
         }
       }
     },
@@ -991,6 +1069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "把两半分开"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將兩半分開"
           }
         }
       }
@@ -1063,6 +1147,12 @@
             "state" : "translated",
             "value" : "把两半分开再合回。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將兩半分開再合回。"
+          }
         }
       }
     },
@@ -1130,6 +1220,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本未使用"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "此版本未使用"
@@ -1205,6 +1301,12 @@
             "state" : "translated",
             "value" : "Pact 无法显示此数据"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法顯示此資料"
+          }
         }
       }
     },
@@ -1275,6 +1377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 无法确认结果。重新打开数据以查看当前状态。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法確認結果。請再次開啟資料以查看目前狀態。"
           }
         }
       }
@@ -1347,6 +1455,12 @@
             "state" : "translated",
             "value" : "Pact 无法读取或写入其数据。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法讀取或寫入其資料。"
+          }
         }
       }
     },
@@ -1417,6 +1531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 发生内部错误。该操作没有结果。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 發生內部錯誤。此作業沒有結果。"
           }
         }
       }
@@ -1489,6 +1609,12 @@
             "state" : "translated",
             "value" : "Pact 已锁定。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 已鎖定。"
+          }
         }
       }
     },
@@ -1559,6 +1685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 使用此候选方案加密本地保险库数据。其格式正在审查中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 使用此候選方案加密本機保險庫資料。其格式正在審查中。"
           }
         }
       }
@@ -1631,6 +1763,12 @@
             "state" : "translated",
             "value" : "配置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定檔"
+          }
         }
       }
     },
@@ -1701,6 +1839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择一个配置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取設定檔"
           }
         }
       }
@@ -1773,6 +1917,12 @@
             "state" : "translated",
             "value" : "显示该配置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示設定檔"
+          }
         }
       }
     },
@@ -1843,6 +1993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分开的 Pact 印章"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分開的 Pact 印章"
           }
         }
       }
@@ -1915,6 +2071,12 @@
             "state" : "translated",
             "value" : "状态"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狀態"
+          }
         }
       }
     },
@@ -1985,6 +2147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按印章或向侧面拖动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下印章或將其往旁邊拖曳。"
           }
         }
       }
@@ -2057,6 +2225,12 @@
             "state" : "translated",
             "value" : "点按以把两半合回。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下即可將兩半合回。"
+          }
         }
       }
     },
@@ -2127,6 +2301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按以把两半分开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下即可將兩半分開。"
           }
         }
       }
@@ -2199,6 +2379,12 @@
             "state" : "translated",
             "value" : "技术详情"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "技術詳細資料"
+          }
         }
       }
     },
@@ -2269,6 +2455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切口和印章表示协议的两半如何拼合。在 Pact 中，你和联系人比对代码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切口和印章顯示一份協議的兩半如何相合。在 Pact 中，你和聯絡人比對代碼。"
           }
         }
       }
@@ -2341,6 +2533,12 @@
             "state" : "translated",
             "value" : "数据格式不正确。Pact 未接受该数据。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資料格式不正確。Pact 已拒絕。"
+          }
         }
       }
     },
@@ -2411,6 +2609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "数据并非最新。Pact 未接受此操作。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資料不是最新的。Pact 拒絕了此作業。"
           }
         }
       }
@@ -2483,6 +2687,12 @@
             "state" : "translated",
             "value" : "操作已取消。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作業已取消。"
+          }
         }
       }
     },
@@ -2553,6 +2763,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这些配置格式正在审查中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這些設定檔格式正在審查中。"
           }
         }
       }
@@ -2625,6 +2841,12 @@
             "state" : "translated",
             "value" : "这台设备或此版本的 Pact 不具备所需功能。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置或此版本的 Pact 沒有所需的功能。"
+          }
         }
       }
     },
@@ -2695,6 +2917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此配置正在审查中。此版本的 Pact 不使用它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此設定檔正在審查中。此版本的 Pact 不使用它。"
           }
         }
       }
@@ -2767,6 +2995,12 @@
             "state" : "translated",
             "value" : "此版本的 Pact 无法识别此配置。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本的 Pact 不認得此設定檔。"
+          }
         }
       }
     },
@@ -2837,6 +3071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重试"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試一次"
           }
         }
       }
@@ -2909,6 +3149,12 @@
             "state" : "translated",
             "value" : "未知配置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知的設定檔"
+          }
         }
       }
     },
@@ -2979,6 +3225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此版本已使用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本使用"
           }
         }
       }
@@ -3051,6 +3303,12 @@
             "state" : "translated",
             "value" : "保险库加密"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫加密"
+          }
         }
       }
     },
@@ -3118,6 +3376,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust 核心版本"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rust 核心版本"
@@ -3192,6 +3456,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rust 核心版本：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust 核心版本，%@"
           }
         }
       }

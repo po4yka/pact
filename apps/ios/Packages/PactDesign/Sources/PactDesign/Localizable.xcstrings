@@ -70,6 +70,12 @@
             "state" : "translated",
             "value" : "已提出更改"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有提議的變更"
+          }
         }
       }
     },
@@ -140,6 +146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已读取码段：%lld/%lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已讀取代碼分段：%lld/%lld"
           }
         }
       }
@@ -213,6 +225,12 @@
             "state" : "translated",
             "value" : "密钥数据可能已过时"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "金鑰資料可能已過時"
+          }
         }
       }
     },
@@ -284,6 +302,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新密钥等待验证"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新金鑰等待驗證"
           }
         }
       }
@@ -357,6 +381,12 @@
             "state" : "translated",
             "value" : "未验证"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未驗證"
+          }
         }
       }
     },
@@ -427,6 +457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "屏幕被录制、镜像或共享时，Pact 会隐藏其内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螢幕被錄製、鏡像輸出或分享時，Pact 會隱藏內容。"
           }
         }
       }
@@ -500,6 +536,12 @@
             "state" : "translated",
             "value" : "在此设备上已暂停"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此裝置上已暫停"
+          }
         }
       }
     },
@@ -570,6 +612,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "读取代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在讀取代碼"
           }
         }
       }
@@ -643,6 +691,12 @@
             "state" : "translated",
             "value" : "已撤销"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已撤銷"
+          }
         }
       }
     },
@@ -714,6 +768,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已当面验证"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已當面驗證"
           }
         }
       }

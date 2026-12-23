@@ -69,6 +69,12 @@
             "state" : "translated",
             "value" : "关闭"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
+          }
         }
       }
     },
@@ -139,6 +145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "操作已取消"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已取消操作"
           }
         }
       }
@@ -211,6 +223,12 @@
             "state" : "translated",
             "value" : "Anna 和 Boris 见面，将他们的手机配对。一份协议切成两半，切口能够吻合。两个代码必须在两部手机上一致。只要有一个字符不同，就停止。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna 和 Boris 見面，將彼此的手機配對。分開的協議兩半邊緣相合。兩支手機上的兩組代碼都必須相符。只要有一個字元不同，就停止。"
+          }
         }
       }
     },
@@ -281,6 +299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna 向 Boris 那部已与她配对的手机发送加密请求。其中写明收款方、金额和回复截止时间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna 向先前配對的 Boris 的手機傳送加密請求，其中列明收款人、金額和回覆期限。"
           }
         }
       }
@@ -353,6 +377,12 @@
             "state" : "translated",
             "value" : "上次检查时，Pact 保留的接收方密钥版本为 %@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次檢查時，Pact 保留的接收者金鑰版本為 %@。"
+          }
         }
       }
     },
@@ -420,6 +450,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "返回"
@@ -495,6 +531,12 @@
             "state" : "translated",
             "value" : "两部手机显示相同的示例代码。2、4、7。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩支手機顯示相同的範例代碼。2、4、7。"
+          }
         }
       }
     },
@@ -566,6 +608,12 @@
             "state" : "translated",
             "value" : "为进行中请求保留的字节数"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留給未結束請求的位元組數"
+          }
         }
       }
     },
@@ -633,6 +681,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已取消"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "已取消"
@@ -708,6 +762,12 @@
             "state" : "translated",
             "value" : "清理会保留决定历史，但不会为新记录腾出空间。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理會保留決定紀錄，且不會騰出新紀錄的空間。"
+          }
         }
       }
     },
@@ -778,6 +838,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正式发布版本中交换功能已关闭。协议配置仍需批准。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "發行版本中已停用交換功能。通訊協定設定檔仍需核准。"
           }
         }
       }
@@ -850,6 +916,12 @@
             "state" : "translated",
             "value" : "如何核查一项要钱的请求？此示例不会配对手机，也不会发送请求。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如何查核向你要錢的請求？此範例不會連結手機或傳送請求。"
+          }
         }
       }
     },
@@ -920,6 +992,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在此测试版本中，你可以设置保险库、与联系人配对并发送请求。练习使用示例数据，绝不会配对手机或发送请求。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此測試版本中，你可以建立保險庫、與聯絡人配對並傳送請求。練習使用範例資料，絕不會連結手機或傳送請求。"
           }
         }
       }
@@ -992,6 +1070,12 @@
             "state" : "translated",
             "value" : "密钥版本 %@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "金鑰版本 %@"
+          }
         }
       }
     },
@@ -1062,6 +1146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 用新密钥加密已保存的数据。你的数据会保留。无法返回之前的密钥。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 會用新金鑰加密已儲存的資料。你的資料保留。你無法回到先前的金鑰。"
           }
         }
       }
@@ -1134,6 +1224,12 @@
             "state" : "translated",
             "value" : "记录"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紀錄"
+          }
         }
       }
     },
@@ -1204,6 +1300,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "为进行中请求保留的记录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留給未結束請求的紀錄"
           }
         }
       }
@@ -1276,6 +1378,12 @@
             "state" : "translated",
             "value" : "要轮换加密密钥吗？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要輪替加密金鑰嗎？"
+          }
         }
       }
     },
@@ -1346,6 +1454,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "存储（字节）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存空間（位元組）"
           }
         }
       }
@@ -1418,6 +1532,12 @@
             "state" : "translated",
             "value" : "答复是“不同意”。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回答是不同意。"
+          }
         }
       }
     },
@@ -1485,6 +1605,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
@@ -1560,6 +1686,12 @@
             "state" : "translated",
             "value" : "更改未确认"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "變更未確認"
+          }
         }
       }
     },
@@ -1630,6 +1762,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在更换加密密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在變更加密金鑰"
           }
         }
       }
@@ -1702,6 +1840,12 @@
             "state" : "translated",
             "value" : "正在更换接收方密钥"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在變更接收者金鑰"
+          }
         }
       }
     },
@@ -1772,6 +1916,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再次检查"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次檢查"
           }
         }
       }
@@ -1844,6 +1994,12 @@
             "state" : "translated",
             "value" : "检查接收方密钥存储"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查接收者金鑰儲存"
+          }
         }
       }
     },
@@ -1914,6 +2070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检查上次更改"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看上次的變更"
           }
         }
       }
@@ -1986,6 +2148,12 @@
             "state" : "translated",
             "value" : "检查条款和截止时间。批准仅适用于该请求。它无法排除欺诈。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看條件和期限。核准只適用於該請求。它無法排除詐騙。"
+          }
         }
       }
     },
@@ -2056,6 +2224,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在“设置”中检查密码。Pact 需要设备密码来保护这台设备上的保险库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「設定」中檢查密碼。Pact 需要裝置密碼才能保護此裝置上的保險庫。"
           }
         }
       }
@@ -2128,6 +2302,12 @@
             "state" : "translated",
             "value" : "正在检查接收方密钥存储"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在檢查接收者金鑰儲存"
+          }
         }
       }
     },
@@ -2198,6 +2378,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在检查保险库"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在檢查保險庫"
           }
         }
       }
@@ -2270,6 +2456,12 @@
             "state" : "translated",
             "value" : "比对。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比對。"
+          }
         }
       }
     },
@@ -2340,6 +2532,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "继续设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續設定"
           }
         }
       }
@@ -2412,6 +2610,12 @@
             "state" : "translated",
             "value" : "在此设备上继续设置。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此裝置上繼續設定。"
+          }
         }
       }
     },
@@ -2482,6 +2686,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在继续设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在繼續設定"
           }
         }
       }
@@ -2554,6 +2764,12 @@
             "state" : "translated",
             "value" : "创建保险库"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建立保險庫"
+          }
         }
       }
     },
@@ -2624,6 +2840,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在创建保险库"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在建立保險庫"
           }
         }
       }
@@ -2696,6 +2918,12 @@
             "state" : "translated",
             "value" : "决定。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決定。"
+          }
         }
       }
     },
@@ -2766,6 +2994,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设备认证暂时不可用。请稍后再检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置驗證暫時無法使用。請稍後再檢查。"
           }
         }
       }
@@ -2838,6 +3072,12 @@
             "state" : "translated",
             "value" : "设备支持"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置支援"
+          }
         }
       }
     },
@@ -2908,6 +3148,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "加密密钥已更换。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密金鑰已變更。"
           }
         }
       }
@@ -2980,6 +3226,12 @@
             "state" : "translated",
             "value" : "准确的条款。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明確條件。"
+          }
         }
       }
     },
@@ -3050,6 +3302,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "示例 · %lld/%lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範例 · %lld/%lld"
           }
         }
       }
@@ -3122,6 +3380,12 @@
             "state" : "translated",
             "value" : "熟悉的声音。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "熟悉的聲音。"
+          }
         }
       }
     },
@@ -3189,6 +3453,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "家庭"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "家庭"
@@ -3264,6 +3534,12 @@
             "state" : "translated",
             "value" : "前往保险库"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前往保險庫"
+          }
         }
       }
     },
@@ -3334,6 +3610,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "触感反馈"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "觸覺回饋"
           }
         }
       }
@@ -3406,6 +3688,12 @@
             "state" : "translated",
             "value" : "Pact 如何运作"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 的運作方式"
+          }
         }
       }
     },
@@ -3476,6 +3764,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在“设置”中打开“面容 ID 与密码”并开启密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「設定」中開啟「Face ID 與密碼」，並啟用密碼。"
           }
         }
       }
@@ -3548,6 +3842,12 @@
             "state" : "translated",
             "value" : "在“设置”中打开“触控 ID 与密码”并开启密码。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「設定」中開啟「Touch ID 與密碼」，並啟用密碼。"
+          }
         }
       }
     },
@@ -3618,6 +3918,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在“设置”中开启设备密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「設定」中啟用裝置密碼。"
           }
         }
       }
@@ -3690,6 +3996,12 @@
             "state" : "translated",
             "value" : "在此版本中，你可以在手机上设置保险库。练习使用示例数据，绝不会配对手机或发送请求。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此版本中，你可以在手機上建立保險庫。練習使用範例資料，絕不會連結手機或傳送請求。"
+          }
         }
       }
     },
@@ -3760,6 +4072,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "用于收到请求的密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接收請求的金鑰"
           }
         }
       }
@@ -3832,6 +4150,12 @@
             "state" : "translated",
             "value" : "一切始于"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切從"
+          }
         }
       }
     },
@@ -3902,6 +4226,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "锁定保险库"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖定保險庫"
           }
         }
       }
@@ -3974,6 +4304,12 @@
             "state" : "translated",
             "value" : "锁定保险库会丢弃未保存的名称。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖定保險庫會捨棄未儲存的名稱。"
+          }
         }
       }
     },
@@ -4044,6 +4380,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "见面。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見面。"
           }
         }
       }
@@ -4116,6 +4458,12 @@
             "state" : "translated",
             "value" : "我的保险库"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的保險庫"
+          }
         }
       }
     },
@@ -4183,6 +4531,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一幕"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "下一幕"
@@ -4258,6 +4612,12 @@
             "state" : "translated",
             "value" : "一个请求。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一個請求。"
+          }
         }
       }
     },
@@ -4329,6 +4689,12 @@
             "state" : "translated",
             "value" : "在此设备上打开"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此裝置上開啟"
+          }
         }
       }
     },
@@ -4396,6 +4762,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -4471,6 +4843,12 @@
             "state" : "translated",
             "value" : "Pact 无法访问保险库。解锁设备后再次检查。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法存取保險庫。請解鎖裝置後再次檢查。"
+          }
         }
       }
     },
@@ -4541,6 +4919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 无法读取此格式。请再次检查保险库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法讀取此格式。請重新檢查保險庫。"
           }
         }
       }
@@ -4613,6 +4997,12 @@
             "state" : "translated",
             "value" : "Pact 无法验证保险库。请保留数据并再次检查设备。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法驗證保險庫。請保留資料並再次檢查裝置。"
+          }
         }
       }
     },
@@ -4683,6 +5073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你返回时 Pact 会再次检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你返回後 Pact 會重新檢查。"
           }
         }
       }
@@ -4755,6 +5151,12 @@
             "state" : "translated",
             "value" : "Pact 无法完成操作。请重试。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法完成作業。請再試一次。"
+          }
         }
       }
     },
@@ -4825,6 +5227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 将你的加密数据存储在这台设备上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 將你的加密資料儲存在此裝置上。"
           }
         }
       }
@@ -4897,6 +5305,12 @@
             "state" : "translated",
             "value" : "暂停"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停"
+          }
         }
       }
     },
@@ -4968,6 +5382,12 @@
             "state" : "translated",
             "value" : "个人"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人"
+          }
         }
       }
     },
@@ -5035,6 +5455,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "播放"
@@ -5110,6 +5536,12 @@
             "state" : "translated",
             "value" : "偏好设置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偏好設定"
+          }
         }
       }
     },
@@ -5180,6 +5612,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "阅读示例回复"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閱讀範例回覆"
           }
         }
       }
@@ -5252,6 +5690,12 @@
             "state" : "translated",
             "value" : "请求是真的吗？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請求是真的嗎？"
+          }
         }
       }
     },
@@ -5322,6 +5766,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "接收方密钥已更换。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接收者金鑰已變更。"
           }
         }
       }
@@ -5394,6 +5844,12 @@
             "state" : "translated",
             "value" : "轮换加密密钥"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輪替加密金鑰"
+          }
         }
       }
     },
@@ -5464,6 +5920,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "轮换密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輪替金鑰"
           }
         }
       }
@@ -5536,6 +5998,12 @@
             "state" : "translated",
             "value" : "轮换接收方密钥"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輪替接收者金鑰"
+          }
         }
       }
     },
@@ -5606,6 +6074,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要轮换接收方密钥吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要輪替接收者金鑰嗎？"
           }
         }
       }
@@ -5678,6 +6152,12 @@
             "state" : "translated",
             "value" : "保存名称"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存名稱"
+          }
         }
       }
     },
@@ -5748,6 +6228,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已保存的名称"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存的名稱"
           }
         }
       }
@@ -5820,6 +6306,12 @@
             "state" : "translated",
             "value" : "正在保存名称"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在儲存名稱"
+          }
         }
       }
     },
@@ -5890,6 +6382,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "查看示例"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看範例"
           }
         }
       }
@@ -5962,6 +6460,12 @@
             "state" : "translated",
             "value" : "设置设备密码"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定裝置密碼"
+          }
         }
       }
     },
@@ -6032,6 +6536,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设置尚未完成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定尚未完成"
           }
         }
       }
@@ -6104,6 +6614,12 @@
             "state" : "translated",
             "value" : "登录已取消"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已取消登入"
+          }
         }
       }
     },
@@ -6174,6 +6690,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已签名的回复。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已簽署的回覆。"
           }
         }
       }
@@ -6246,6 +6768,12 @@
             "state" : "translated",
             "value" : "一个声音像 Boris 的人打电话给 Anna，请她转账。她挂断了电话。她如何核查是谁提出了请求？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有個聲音像 Boris 的人打電話給 Anna，請 Anna 轉帳。Anna 掛斷電話。要如何查核是誰提出請求？"
+          }
         }
       }
     },
@@ -6316,6 +6844,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已存储的数据"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存的資料"
           }
         }
       }
@@ -6388,6 +6922,12 @@
             "state" : "translated",
             "value" : "更改可能已保存。解锁保险库进行检查。Pact 不会重复该更改。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "變更可能已儲存。請解鎖保險庫查看。Pact 不會重複執行變更。"
+          }
         }
       }
     },
@@ -6458,6 +6998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "加密密钥保护这台设备上的数据。更换它会保留已保存的数据。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密金鑰保護此裝置上的資料。變更它會保留已儲存的資料。"
           }
         }
       }
@@ -6530,6 +7076,12 @@
             "state" : "translated",
             "value" : "更换密钥时该数字会增加。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "變更金鑰時，此數字會增加。"
+          }
         }
       }
     },
@@ -6600,6 +7152,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "之前的密钥最多只能再接收请求 24 小时。重启、时钟不确定或再次轮换会立即结束该期限。之后，Pact 无法打开发往之前密钥的请求。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先前的金鑰最多只能再接收請求 24 小時。重新啟動、無法確定時鐘時間或再次輪替會立即結束此期間。之後 Pact 無法開啟給先前金鑰的請求。"
           }
         }
       }
@@ -6672,6 +7230,12 @@
             "state" : "translated",
             "value" : "接收方密钥用于打开收到的请求。另一个单独的密钥保护已存储的数据。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接收者金鑰用於開啟收到的請求。儲存的資料由另一把金鑰保護。"
+          }
         }
       }
     },
@@ -6742,6 +7306,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已保存的名称已更改。重新选择名称，或使用已保存的名称。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存的名稱有變更。請重新選取名稱，或使用已儲存的名稱。"
           }
         }
       }
@@ -6814,6 +7384,12 @@
             "state" : "translated",
             "value" : "Boris 那部已与 Anna 配对的手机签名拒绝了此请求。Anna 不会转账。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先前與 Anna 配對的 Boris 的手機簽署了對此請求的拒絕。Anna 沒有匯款。"
+          }
         }
       }
     },
@@ -6884,6 +7460,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已存储的接收方密钥与此保险库匹配。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存的接收者金鑰與此保險庫相符。"
           }
         }
       }
@@ -6956,6 +7538,12 @@
             "state" : "translated",
             "value" : "保险库已更改。请重新解锁。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫有變更。請重新解鎖。"
+          }
         }
       }
     },
@@ -7026,6 +7614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保险库已锁定。再次检查以解锁。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫已鎖定。重新檢查即可解鎖。"
           }
         }
       }
@@ -7098,6 +7692,12 @@
             "state" : "translated",
             "value" : "这些检查不测试对保险库的访问。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這些檢查不會測試能否存取保險庫。"
+          }
         }
       }
     },
@@ -7168,6 +7768,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这台设备没有用于密钥的受保护硬件。保险库将密钥保存在系统钥匙串中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置沒有保護金鑰的硬體。保險庫將金鑰保存在系統鑰匙圈中。"
           }
         }
       }
@@ -7240,6 +7846,12 @@
             "state" : "translated",
             "value" : "这台设备具有用于密钥的受保护硬件。签名密钥需要单独检查。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置具有保護金鑰的硬體。簽署金鑰需要另外檢查。"
+          }
         }
       }
     },
@@ -7310,6 +7922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此名称帮助你在这台设备上辨认保险库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此名稱幫助你辨識此裝置上的保險庫。"
           }
         }
       }
@@ -7382,6 +8000,12 @@
             "state" : "translated",
             "value" : "此设置在你重启 Pact 之前有效。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此設定持續到你重新啟動 Pact。"
+          }
         }
       }
     },
@@ -7452,6 +8076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此保险库使用较早的格式。升级后才能使用日志。升级后，旧版本的 Pact 无法打开它。升级无法撤销。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此保險庫使用舊格式。請升級以使用日誌。升級後，舊版 Pact 無法開啟它。升級無法復原。"
           }
         }
       }
@@ -7524,6 +8154,12 @@
             "state" : "translated",
             "value" : "此保险库使用当前格式。日志仅显示本地记录。正式发布版本中交换功能已关闭。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此保險庫使用目前的格式。日誌只顯示本機紀錄。發行版本中已停用交換功能。"
+          }
         }
       }
     },
@@ -7594,6 +8230,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要查看保险库格式，请解锁保险库并打开“本地日志”。准备日志会升级较早格式的保险库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若要查看保險庫格式，請解鎖保險庫並開啟「本機日誌」。準備日誌時會升級舊格式的保險庫。"
           }
         }
       }
@@ -7666,6 +8308,12 @@
             "state" : "translated",
             "value" : "重试"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試一次"
+          }
         }
       }
     },
@@ -7736,6 +8384,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请亲自"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "親自"
           }
         }
       }
@@ -7808,6 +8462,12 @@
             "state" : "translated",
             "value" : "试用示例代码"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "試用範例代碼"
+          }
         }
       }
     },
@@ -7878,6 +8538,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "解锁保险库"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖保險庫"
           }
         }
       }
@@ -7950,6 +8616,12 @@
             "state" : "translated",
             "value" : "正在解锁保险库"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在解鎖保險庫"
+          }
         }
       }
     },
@@ -8020,6 +8692,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未保存的更改"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未儲存的變更"
           }
         }
       }
@@ -8092,6 +8770,12 @@
             "state" : "translated",
             "value" : "使用生物识别认证或设备密码。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用生物辨識驗證或裝置密碼。"
+          }
         }
       }
     },
@@ -8162,6 +8846,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用已保存的名称"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用已儲存的名稱"
           }
         }
       }
@@ -8234,6 +8924,12 @@
             "state" : "translated",
             "value" : "使用设备密码。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用裝置密碼。"
+          }
         }
       }
     },
@@ -8304,6 +9000,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保险库"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫"
           }
         }
       }
@@ -8376,6 +9078,12 @@
             "state" : "translated",
             "value" : "保险库已检查。请审核当前值。Pact 没有重复该更改。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫已檢查。請檢視目前的值。Pact 並未重複執行變更。"
+          }
         }
       }
     },
@@ -8446,6 +9154,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保险库已锁定"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫已鎖定"
           }
         }
       }
@@ -8518,6 +9232,12 @@
             "state" : "translated",
             "value" : "保险库名称"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫名稱"
+          }
         }
       }
     },
@@ -8588,6 +9308,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保险库名称已保存。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫名稱已儲存。"
           }
         }
       }
@@ -8660,6 +9386,12 @@
             "state" : "translated",
             "value" : "保险库不可用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法使用保險庫"
+          }
         }
       }
     },
@@ -8731,6 +9463,12 @@
             "state" : "translated",
             "value" : "如果回复是"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果回覆是"
+          }
         }
       }
     },
@@ -8798,6 +9536,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工作"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "工作"
@@ -8873,6 +9617,12 @@
             "state" : "translated",
             "value" : "你的本地保险库"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的本機保險庫"
+          }
         }
       }
     },
@@ -8943,6 +9693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的保险库已锁定。准备好后可以重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的保險庫已鎖定。準備好後可以再試一次。"
           }
         }
       }
@@ -9015,6 +9771,12 @@
             "state" : "translated",
             "value" : "当面会面。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當面開始。"
+          }
         }
       }
     },
@@ -9085,6 +9847,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“同意”呢？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同意呢？"
           }
         }
       }
@@ -9157,6 +9925,12 @@
             "state" : "translated",
             "value" : "试一试。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "試試看。"
+          }
         }
       }
     },
@@ -9227,6 +10001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "本地日志"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本機日誌"
           }
         }
       }
@@ -9299,6 +10079,12 @@
             "state" : "translated",
             "value" : "未准备"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未準備"
+          }
         }
       }
     },
@@ -9369,6 +10155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已准备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已準備"
           }
         }
       }
@@ -9441,6 +10233,12 @@
             "state" : "translated",
             "value" : "本地日志已准备好。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本機日誌已準備好。"
+          }
         }
       }
     },
@@ -9511,6 +10309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有本地联系人。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有本機聯絡人。"
           }
         }
       }
@@ -9583,6 +10387,12 @@
             "state" : "translated",
             "value" : "在这台设备上为联系人限制和请求历史记录准备一个私密日志。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此裝置上準備私人日誌，用於聯絡人限制和請求紀錄。"
+          }
         }
       }
     },
@@ -9653,6 +10463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在准备日志"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在準備日誌"
           }
         }
       }
@@ -9725,6 +10541,12 @@
             "state" : "translated",
             "value" : "准备日志"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備日誌"
+          }
         }
       }
     },
@@ -9795,6 +10617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "升级不会导入试用数据，也不会启用公开交换。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升級不會匯入試用資料，也不會啟用公開交換。"
           }
         }
       }
@@ -9867,6 +10695,12 @@
             "state" : "translated",
             "value" : "要升级此保险库吗？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要升級此保險庫嗎？"
+          }
         }
       }
     },
@@ -9937,6 +10771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "升级保险库"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升級保險庫"
           }
         }
       }
@@ -10009,6 +10849,12 @@
             "state" : "translated",
             "value" : "旧版本的 Pact 将无法再打开此保险库。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "舊版 Pact 將無法再開啟此保險庫。"
+          }
         }
       }
     },
@@ -10079,6 +10925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "收到的请求"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收到的請求"
           }
         }
       }
@@ -10151,6 +11003,12 @@
             "state" : "translated",
             "value" : "发出的请求"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已傳送的請求"
+          }
         }
       }
     },
@@ -10222,6 +11080,12 @@
             "state" : "translated",
             "value" : "截止时间"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "期限"
+          }
         }
       }
     },
@@ -10289,6 +11153,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有效"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "有效"
@@ -10364,6 +11234,12 @@
             "state" : "translated",
             "value" : "已暂停"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已暫停"
+          }
         }
       }
     },
@@ -10434,6 +11310,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已撤销"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已撤銷"
           }
         }
       }
@@ -10506,6 +11388,12 @@
             "state" : "translated",
             "value" : "等待审核"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待檢視"
+          }
         }
       }
     },
@@ -10576,6 +11464,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "等待回复"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待回覆"
           }
         }
       }
@@ -10648,6 +11542,12 @@
             "state" : "translated",
             "value" : "已批准"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已核准"
+          }
         }
       }
     },
@@ -10718,6 +11618,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已拒绝"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已拒絕"
           }
         }
       }
@@ -10790,6 +11696,12 @@
             "state" : "translated",
             "value" : "已过期"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已過期"
+          }
         }
       }
     },
@@ -10860,6 +11772,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "因信任变更而失效"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "因信任變更而失效"
           }
         }
       }
@@ -10932,6 +11850,12 @@
             "state" : "translated",
             "value" : "访问权限历史记录"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存取紀錄"
+          }
         }
       }
     },
@@ -11002,6 +11926,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "需要重新审核。没有保存任何答复。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要重新檢視。尚未儲存任何回覆。"
           }
         }
       }
@@ -11074,6 +12004,12 @@
             "state" : "translated",
             "value" : "请等待答复。不要重复发送请求。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待回覆。請勿重複傳送請求。"
+          }
         }
       }
     },
@@ -11144,6 +12080,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已保存一个答复。不要再次签名。此处无法递送。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回覆已儲存。請勿再次簽署。此處無法傳遞。"
           }
         }
       }
@@ -11216,6 +12158,12 @@
             "state" : "translated",
             "value" : "检查已保存的结果。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看已儲存的結果。"
+          }
         }
       }
     },
@@ -11286,6 +12234,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "锁定并重新打开保险库以检查已保存的状态。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖定保險庫後重新開啟，以查看已儲存的狀態。"
           }
         }
       }
@@ -11358,6 +12312,12 @@
             "state" : "translated",
             "value" : "发起新请求之前，先解决访问限制。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提出新請求前，請先解除存取限制。"
+          }
         }
       }
     },
@@ -11428,6 +12388,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "日志几乎已满。新条目可能放不下。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日誌即將滿了。新項目可能放不下。"
           }
         }
       }
@@ -11500,6 +12466,12 @@
             "state" : "translated",
             "value" : "可清除的字节数"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可移除的位元組數"
+          }
         }
       }
     },
@@ -11570,6 +12542,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "日志容量"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日誌容量"
           }
         }
       }
@@ -11642,6 +12620,12 @@
             "state" : "translated",
             "value" : "诊断"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "診斷"
+          }
         }
       }
     },
@@ -11712,6 +12696,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设备检查"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置檢查"
           }
         }
       }
@@ -11784,6 +12774,12 @@
             "state" : "translated",
             "value" : "分享构建报告"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享組建報告"
+          }
         }
       }
     },
@@ -11854,6 +12850,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 无法读取核心版本。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法讀取核心版本。"
           }
         }
       }
@@ -11926,6 +12928,12 @@
             "state" : "translated",
             "value" : "构建报告"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組建報告"
+          }
         }
       }
     },
@@ -11996,6 +13004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仅分享本部分中的文本。设备检查保留在这部手机上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只分享此區段中的文字。裝置檢查結果保留在此手機上。"
           }
         }
       }
@@ -12068,6 +13082,12 @@
             "state" : "translated",
             "value" : "要删除请求和回复数据吗？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要刪除請求和回覆資料嗎？"
+          }
         }
       }
     },
@@ -12138,6 +13158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "删除已关闭条目的数据"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除已結束項目的資料"
           }
         }
       }
@@ -12210,6 +13236,12 @@
             "state" : "translated",
             "value" : "请求和回复数据已删除。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已刪除請求和回覆資料。"
+          }
         }
       }
     },
@@ -12280,6 +13312,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "截止时间过后自动清理的天数"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "期限後自動清理的天數"
           }
         }
       }
@@ -12352,6 +13390,12 @@
             "state" : "translated",
             "value" : "这会永久移除已关闭条目的请求和回复数据，即使是最近的条目。待处理的操作和仍可递送的回复会保留。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這會永久移除已結束項目的請求和回覆資料，包括近期項目。待處理的作業和仍可傳遞的回覆會保留。"
+          }
         }
       }
     },
@@ -12423,6 +13467,12 @@
             "state" : "translated",
             "value" : "本地名称不会验证此联系人。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本機名稱不代表此聯絡人已驗證。"
+          }
         }
       }
     },
@@ -12493,6 +13543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重启或时钟更改可能会提前关闭时间窗口。重新打开保险库以检查当前状态。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新啟動或時鐘變更可能提前關閉時間範圍。請重新開啟保險庫以查看目前狀態。"
           }
         }
       }

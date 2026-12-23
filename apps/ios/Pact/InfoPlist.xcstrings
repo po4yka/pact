@@ -69,6 +69,12 @@
             "state" : "translated",
             "value" : "Pact 扫描二维码，用于配对、近距离传输、请求、回复和紧急副本。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 掃描 QR 碼，用於配對、鄰近傳輸、請求、回覆和緊急副本。"
+          }
         }
       }
     },
@@ -140,6 +146,12 @@
             "state" : "translated",
             "value" : "Pact 使用面容 ID 或你的密码在这台设备上打开其数据。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 使用 Face ID 或你的密碼開啟此裝置上的資料。"
+          }
         }
       }
     },
@@ -210,6 +222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当两个应用都打开时，Pact 使用蓝牙在附近的手机之间传输文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩個 App 開啟時，Pact 使用藍牙在鄰近手機之間傳輸檔案。"
           }
         }
       }

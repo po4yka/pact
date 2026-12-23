@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="trust_state_verified">已當面驗證</string>
+    <string name="trust_state_unverified">未驗證</string>
+    <string name="trust_state_change_pending">有提議的變更</string>
+    <string name="trust_state_stale">金鑰資料可能已過時</string>
+    <string name="trust_state_suspended">在此裝置上已暫停</string>
+    <string name="trust_state_revoked">已撤銷</string>
+    <string name="trust_state_recovery_pending">新金鑰等待驗證</string>
+    <string name="scan_progress">已讀取代碼分段：%1$s/%2$s</string>
+    <string name="scan_reading">正在讀取代碼</string>
+    <string name="text_locale">zh-Hant</string>
+</resources>
