@@ -64,7 +64,8 @@ class NavigationRtlTest {
         compose.setContent {
             PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} }
         }
-        compose.onNode(hasText("الطلبات") and hasClickAction()).assertIsDisplayed()
+        val requests = if (TRIAL_AVAILABLE) "الطلبات" else "الأمثلة"
+        compose.onNode(hasText(requests) and hasClickAction()).assertIsDisplayed()
         compose.onRoot().assertAccessible()
     }
 
