@@ -40,6 +40,12 @@
             "value" : "各ペアを照合してください。端末はペアリングされません。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "각 쌍을 비교하세요. 페어링되는 기기는 없어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -85,6 +91,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "印は読んでいる位置を覚えるためだけのものです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "표시는 읽던 위치를 기억하는 데만 써요."
           }
         },
         "ru" : {
@@ -134,6 +146,12 @@
             "value" : "連絡先を開く"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연락처 열기"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -179,6 +197,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "リクエストを開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청 열기"
           }
         },
         "ru" : {
@@ -228,6 +252,12 @@
             "value" : "もう一度試す"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 시도"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -273,6 +303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この端末はコードのスキャンに対応していません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기는 코드 스캔을 지원하지 않아요."
           }
         },
         "ru" : {
@@ -322,6 +358,12 @@
             "value" : "コードスキャナーを利用できません"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코드 스캐너 사용 불가"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -367,6 +409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "画面ロックを設定してから、共有された項目をもう一度開いてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화면 잠금을 설정한 후 공유 항목을 다시 여세요."
           }
         },
         "ru" : {
@@ -416,6 +464,12 @@
             "value" : "Pactはこの項目を開けませんでした。画面収録中の場合は停止してから、項目をもう一度開いてください。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 이 항목을 열 수 없었어요. 화면 녹화 중이면 중지한 후 항목을 다시 여세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -461,6 +515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "もう一度開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 열기"
           }
         },
         "ru" : {
@@ -510,6 +570,12 @@
             "value" : "閉じる"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "닫기"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -555,6 +621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この設定はPactを再起動するまで適用されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 설정은 Pact를 다시 시작할 때까지 적용돼요."
           }
         },
         "ru" : {
@@ -604,6 +676,12 @@
             "value" : "設定"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -649,6 +727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "練習を終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연습 종료"
           }
         },
         "ru" : {
@@ -698,6 +782,12 @@
             "value" : "サンプルコードを照合"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 코드 비교"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -743,6 +833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サンプルの回答を読む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 응답 읽기"
           }
         },
         "ru" : {
@@ -792,6 +888,12 @@
             "value" : "触覚フィードバック"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "햅틱 피드백"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -837,6 +939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactのシステム設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact의 시스템 설정"
           }
         },
         "ru" : {
@@ -886,6 +994,12 @@
             "value" : "Pactについて"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 정보"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -931,6 +1045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "トライアルモードです。ペアリングするかテストのやり取りを再開するには、「連絡先」を開いてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시험 모드예요. 페어링하거나 테스트 교환을 재개하려면 ‘연락처’를 여세요."
           }
         },
         "ru" : {
@@ -980,6 +1100,12 @@
             "value" : "ローカルモードです。サンプルの回答を試せます。下書きはプレビューできますが、送信はできません。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 모드예요. 예시 응답을 사용해 보세요. 초안은 미리 볼 수 있지만 보낼 수는 없어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1025,6 +1151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
           }
         },
         "ru" : {
@@ -1074,6 +1206,12 @@
             "value" : "リクエストを準備"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청 준비"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1119,6 +1257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "連絡先を選ぶには、Pactで「リクエスト」を開いてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact에서 ‘요청’을 열어 연락처를 선택하세요."
           }
         },
         "ru" : {
@@ -1168,6 +1312,12 @@
             "value" : "遅れた回答では、このリクエストを確認できません。必要に応じて新しい確認を始めてください。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "늦게 온 응답으로는 이 요청을 확인할 수 없어요. 필요하면 새로 확인을 시작하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1213,6 +1363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "署名が想定された鍵と一致しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명이 예상한 키와 일치하지 않아요."
           }
         },
         "ru" : {
@@ -1262,6 +1418,12 @@
             "value" : "情報"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정보"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1307,6 +1469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "すべての行が一致"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 줄이 일치함"
           }
         },
         "ru" : {
@@ -1356,6 +1524,12 @@
             "value" : "すべての行が一致しています。実際の確認では、一緒にいる相手が誰かも確認する必要があります。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 줄이 일치해요. 실제 확인에서는 함께 있는 사람이 누구인지도 확인해야 해요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1401,6 +1575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "解説を確認してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설명 확인"
           }
         },
         "ru" : {
@@ -1450,6 +1630,12 @@
             "value" : "もう一度試す前に、保存された状態を確認してください。中断されたことは、送信に失敗した証明ではありません。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 시도하기 전에 저장된 상태를 확인하세요. 중단됐다는 사실이 전송 실패의 증거는 아니에요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1495,6 +1681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "各ペアを照合してください。印は読んでいる位置を覚えるためだけのものです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "각 쌍을 비교하세요. 표시는 읽던 위치를 기억하는 데만 써요."
           }
         },
         "ru" : {
@@ -1544,6 +1736,12 @@
             "value" : "2つのコードを照合"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 코드 비교"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1589,6 +1787,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "連絡先"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연락처"
           }
         },
         "ru" : {
@@ -1638,6 +1842,12 @@
             "value" : "正解"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정답"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1683,6 +1893,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正しい回答：%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정답: %@"
           }
         },
         "ru" : {
@@ -1732,6 +1948,12 @@
             "value" : "期限切れ"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기한 만료"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1777,6 +1999,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "例 %lld／%lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 %lld/%lld"
           }
         },
         "ru" : {
@@ -1826,6 +2054,12 @@
             "value" : "保管庫をロック"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 잠금"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1871,6 +2105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactの保管庫をロックします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact의 보관함을 잠가요."
           }
         },
         "ru" : {
@@ -1920,6 +2160,12 @@
             "value" : "新しいコード"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 코드"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1965,6 +2211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "次の例"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 예시"
           }
         },
         "ru" : {
@@ -2014,6 +2266,12 @@
             "value" : "Pactを開く"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 열기"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2059,6 +2317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pactを開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact를 열어요."
           }
         },
         "ru" : {
@@ -2108,6 +2372,12 @@
             "value" : "結果不明"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과 알 수 없음"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2153,6 +2423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "練習"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연습"
           }
         },
         "ru" : {
@@ -2202,6 +2478,12 @@
             "value" : "練習専用です。この練習ではリクエストを送信しません。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연습 전용이에요. 이 연습에서는 요청을 보내지 않아요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2247,6 +2529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "回答を読む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "응답 읽기"
           }
         },
         "ru" : {
@@ -2296,6 +2584,12 @@
             "value" : "回答を検証できませんでした"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "응답 확인 실패"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2341,6 +2635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "リクエスト承認済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청 승인됨"
           }
         },
         "ru" : {
@@ -2390,6 +2690,12 @@
             "value" : "リクエスト拒否済み"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청 거절됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2435,6 +2741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "リクエスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청"
           }
         },
         "ru" : {
@@ -2484,6 +2796,12 @@
             "value" : "%lld行目"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번 줄"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2529,6 +2847,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最初からやり直す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 시작"
           }
         },
         "ru" : {
@@ -2578,6 +2902,12 @@
             "value" : "回答の送信結果を検証する前に、アプリが終了しました。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 응답 전송 결과를 확인하기 전에 종료됐어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2623,6 +2953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld行目のコードが異なります。照合を中止してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번 줄의 코드가 달라요. 비교를 중지하세요."
           }
         },
         "ru" : {
@@ -2672,6 +3008,12 @@
             "value" : "回答が届く前に期限が過ぎました。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "응답이 도착하기 전에 기한이 지났어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2717,6 +3059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "端末はこのリクエストを承認しました。支払いが行われた証明ではありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기가 이 요청을 승인했어요. 이것이 송금이 이루어졌다는 증거는 아니에요."
           }
         },
         "ru" : {
@@ -2766,6 +3114,12 @@
             "value" : "端末は拒否に署名しました。両方の署名は有効です。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기가 거절에 서명했어요. 두 서명 모두 유효해요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2811,6 +3165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "端末は承認に署名しました。両方の署名と期限の確認は成功しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기가 승인에 서명했어요. 두 서명과 기한이 모두 확인을 통과했어요."
           }
         },
         "ru" : {
@@ -2860,6 +3220,12 @@
             "value" : "署名から、どの端末の鍵が回答に署名したかがわかります。端末はリクエストを拒否しました。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명은 어느 기기 키가 응답에 서명했는지 보여 줘요. 그 기기가 요청을 거절했어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2905,6 +3271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫はロックされています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함이 잠겼어요."
           }
         },
         "ru" : {
@@ -2954,6 +3326,12 @@
             "value" : "この端末の保護されたPactデータのロックを解除します。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기의 보호된 Pact 데이터를 잠금 해제하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2999,6 +3377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保管庫"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함"
           }
         },
         "ru" : {
@@ -3048,6 +3432,12 @@
             "value" : "何がわかりますか。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어떤 결론을 내릴 수 있나요?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3093,6 +3483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "対面では、それぞれの端末に1列ずつ表示されます。同じ番号の行を照合してください。1文字でも違えば中止してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 만나면 각 휴대전화에 열이 하나씩 표시돼요. 번호가 같은 줄을 비교하세요. 글자가 하나라도 다르면 중지하세요."
           }
         },
         "ru" : {
@@ -3142,6 +3538,12 @@
             "value" : "この回答は信頼できません。対面で一緒に鍵を確認してください。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 응답은 신뢰할 수 없어요. 직접 만나 함께 키를 확인하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3187,6 +3589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "あなたの回答：%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 답: %@"
           }
         },
         "ru" : {
@@ -3236,6 +3644,12 @@
             "value" : "Pactの新しいリクエスト"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 Pact 요청"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3281,6 +3695,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "診断"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진단"
           }
         },
         "ru" : {
@@ -3330,6 +3750,12 @@
             "value" : "印を付けた行：%lld／%lld"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "표시한 줄: %lld/%lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3375,6 +3801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "コードが異なります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코드가 다름"
           }
         },
         "ru" : {
@@ -3424,6 +3856,12 @@
             "value" : "どの行が違いますか。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어느 줄이 다른가요?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3469,6 +3907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "例"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시"
           }
         },
         "ru" : {
@@ -3518,6 +3962,12 @@
             "value" : "コード"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코드"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3563,6 +4013,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サンプルの回答"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 응답"
           }
         },
         "ru" : {
@@ -3612,6 +4068,12 @@
             "value" : "練習専用です。端末はペアリングされません。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연습 전용이에요. 페어링되는 기기는 없어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3657,6 +4119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サンプルコード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 코드"
           }
         },
         "ru" : {
