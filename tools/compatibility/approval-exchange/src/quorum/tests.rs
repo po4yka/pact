@@ -39,12 +39,9 @@ fn setup(scope: QuorumScope, circle: bool) -> [Device; 4] {
         }
     }
     for d in &devices {
-        assert!(
-            d.session
-                .quorum_confirm()
-                .unwrap()
-                .contains("Remove test approval")
-        );
+        let review = d.session.quorum_confirm().unwrap();
+        assert_eq!(review.scope, scope);
+        assert!(!review.voter.is_empty());
     }
     devices
 }

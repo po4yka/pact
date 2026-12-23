@@ -177,8 +177,7 @@ nonisolated final class Session: Sendable {
         let core = try Exchange(
             native: signer,
             directory: files.journal.path,
-            vault: vault.trialController,
-            language: Bundle.main.preferredLocalizations.first == "ru" ? .russian : .english
+            vault: vault.trialController
         )
         let active = state.withLock { current in
             if current.closed { return false }
@@ -280,7 +279,7 @@ nonisolated final class Session: Sendable {
             return .receive(.introduction, 0)
         case .match(.introduction):
             try files.removeOutput()
-            return .review(try core.quorumConfirm())
+            return .review(try core.quorumConfirm().terms)
         case .vote:
             try files.removeOutput()
             if let packet = try core.quorumVote() {
@@ -335,7 +334,11 @@ nonisolated final class Session: Sendable {
             try publish(packet, kind: .message)
             return .waiting(expiry, updated: false)
         case .review:
-            let text = try core.review(capsule: files.read(.packet))
+            let source = try core.review(capsule: files.read(.packet))
+            let text = String(
+                localized:
+                    "Test contact check\nFrom paired device \(source)\nConfirm that you received this test request, or decline. No payment is authorized."
+            )
             return .review(text, try core.deadlineSeconds())
         case .reply(let yes):
             try publish(core.reply(approve: yes), kind: .message)
