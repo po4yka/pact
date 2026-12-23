@@ -82,6 +82,12 @@
             "value" : "O Pact escaneia QR Codes para emparelhamento, transferências por proximidade, solicitações, respostas e cópias de emergência."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact scanează coduri QR pentru asociere, transferuri în apropiere, cereri, răspunsuri și copii de urgență."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -207,6 +213,12 @@
             "value" : "O Pact usa o Face ID ou o seu código para abrir os próprios dados neste dispositivo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact folosește Face ID sau codul tău de acces pentru a-și deschide datele pe acest dispozitiv."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -330,6 +342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Pact usa o Bluetooth para transferir um arquivo entre celulares próximos enquanto os dois apps estão abertos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact folosește Bluetooth pentru a transfera un fișier între telefoane apropiate, cât timp ambele aplicații sunt deschise."
           }
         },
         "ru" : {

@@ -81,6 +81,12 @@
             "value": "Pact Test"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -203,6 +209,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O Pact Test usa o Face ID ou o seu código para assinar uma mensagem de teste neste dispositivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test folosește Face ID sau codul tău de acces pentru a semna un mesaj de test pe acest dispozitiv."
           }
         },
         "ru": {

@@ -82,6 +82,12 @@
             "value" : "Preparar uma solicitação no ${applicationName}"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregătește o cerere în ${applicationName}"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -205,6 +211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trancar o ${applicationName}"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încuie ${applicationName}"
           }
         },
         "ru" : {
@@ -332,6 +344,12 @@
             "value" : "Trancar o cofre no ${applicationName}"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încuie seiful în ${applicationName}"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -455,6 +473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir o ${applicationName}"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide ${applicationName}"
           }
         },
         "ru" : {

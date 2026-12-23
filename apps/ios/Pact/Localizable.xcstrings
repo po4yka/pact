@@ -82,6 +82,12 @@
             "value" : "Compare cada par. Nenhum dispositivo é emparelhado."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compară fiecare pereche. Niciun dispozitiv nu este asociat."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -205,6 +211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As marcas servem apenas para você não se perder."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcajele te ajută doar să nu pierzi locul."
           }
         },
         "ru" : {
@@ -332,6 +344,12 @@
             "value" : "Abrir contatos"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide contactele"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -455,6 +473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitações abertas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide cererile"
           }
         },
         "ru" : {
@@ -582,6 +606,12 @@
             "value" : "Tentar de novo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încearcă din nou"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -705,6 +735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este dispositivo não permite escanear códigos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest dispozitiv nu poate scana coduri."
           }
         },
         "ru" : {
@@ -832,6 +868,12 @@
             "value" : "Leitor de códigos indisponível"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scaner de coduri indisponibil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -955,6 +997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Defina um bloqueio de tela e abra de novo o item compartilhado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setează o blocare a ecranului, apoi deschide din nou elementul partajat."
           }
         },
         "ru" : {
@@ -1082,6 +1130,12 @@
             "value" : "O Pact não conseguiu abrir este item. Interrompa a gravação de tela, se estiver ativa, e abra o item de novo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu a putut deschide acest element. Oprește înregistrarea ecranului, dacă este activă, apoi deschide din nou elementul."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1205,6 +1259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir de novo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide din nou"
           }
         },
         "ru" : {
@@ -1332,6 +1392,12 @@
             "value" : "Fechar"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Închide"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1455,6 +1521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este ajuste vale até você reiniciar o Pact."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Această setare se aplică până la repornirea Pact."
           }
         },
         "ru" : {
@@ -1582,6 +1654,12 @@
             "value" : "Ajustes"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setări"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1705,6 +1783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Concluir prática"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încheie exersarea"
           }
         },
         "ru" : {
@@ -1832,6 +1916,12 @@
             "value" : "Comparar códigos de exemplo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compară coduri de exemplu"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1955,6 +2045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ler uma resposta de exemplo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citește un răspuns de exemplu"
           }
         },
         "ru" : {
@@ -2082,6 +2178,12 @@
             "value" : "Resposta tátil"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback haptic"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2205,6 +2307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes do sistema para o Pact"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setările de sistem pentru Pact"
           }
         },
         "ru" : {
@@ -2332,6 +2440,12 @@
             "value" : "Sobre o Pact"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despre Pact"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2455,6 +2569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modo de teste. Abra Contatos para emparelhar ou retomar uma troca de teste."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mod de probă. Deschide Contacte pentru a face o asociere sau pentru a relua un schimb de test."
           }
         },
         "ru" : {
@@ -2582,6 +2702,12 @@
             "value" : "Modo local. Teste uma resposta de exemplo. Você pode pré-visualizar rascunhos, mas não pode enviá-los."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mod local. Încearcă un răspuns de exemplu. Poți previzualiza ciorne, dar nu le poți trimite."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2705,6 +2831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Concluir"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gata"
           }
         },
         "ru" : {
@@ -2832,6 +2964,12 @@
             "value" : "Preparar solicitação"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregătește cererea"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2955,6 +3093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abra Solicitações no Pact para escolher um contato."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide Cereri în Pact pentru a alege un contact."
           }
         },
         "ru" : {
@@ -3082,6 +3226,12 @@
             "value" : "Uma resposta atrasada não pode confirmar esta solicitação. Inicie uma nova verificação, se necessário."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un răspuns întârziat nu poate confirma această cerere. Începe o verificare nouă, dacă este nevoie."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3205,6 +3355,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma assinatura não corresponde à chave esperada."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O semnătură nu corespunde cheii așteptate."
           }
         },
         "ru" : {
@@ -3332,6 +3488,12 @@
             "value" : "Sobre"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3455,6 +3617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todas as linhas coincidem"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toate rândurile se potrivesc"
           }
         },
         "ru" : {
@@ -3582,6 +3750,12 @@
             "value" : "Todas as linhas coincidem. Uma verificação real também exige que você confirme quem está com você."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toate rândurile se potrivesc. O verificare reală cere și să confirmi cine este lângă tine."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3705,6 +3879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conferir a explicação"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică explicația"
           }
         },
         "ru" : {
@@ -3832,6 +4012,12 @@
             "value" : "Confira o estado salvo antes de tentar de novo. Uma interrupção não prova que o envio falhou."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică starea salvată înainte de a încerca din nou. O întrerupere nu dovedește că trimiterea a eșuat."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3955,6 +4141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compare cada par. As marcas servem apenas para você não se perder."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compară fiecare pereche. Marcajele te ajută doar să nu pierzi locul."
           }
         },
         "ru" : {
@@ -4082,6 +4274,12 @@
             "value" : "Comparar dois códigos"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compară două coduri"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4205,6 +4403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contatos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacte"
           }
         },
         "ru" : {
@@ -4332,6 +4536,12 @@
             "value" : "Correto"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corect"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4455,6 +4665,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resposta correta: %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Răspunsul corect: %@"
           }
         },
         "ru" : {
@@ -4582,6 +4798,12 @@
             "value" : "Prazo vencido"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termen depășit"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4705,6 +4927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exemplo %lld de %lld"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemplul %lld din %lld"
           }
         },
         "ru" : {
@@ -4832,6 +5060,12 @@
             "value" : "Trancar cofre"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încuie seiful"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4955,6 +5189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tranca o cofre do Pact."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încuie seiful Pact."
           }
         },
         "ru" : {
@@ -5082,6 +5322,12 @@
             "value" : "Novos códigos"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coduri noi"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5205,6 +5451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Próximo exemplo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemplul următor"
           }
         },
         "ru" : {
@@ -5332,6 +5584,12 @@
             "value" : "Abrir o Pact"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide Pact"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5455,6 +5713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre o Pact."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide Pact."
           }
         },
         "ru" : {
@@ -5582,6 +5846,12 @@
             "value" : "Resultado desconhecido"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezultat necunoscut"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5705,6 +5975,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prática"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exersare"
           }
         },
         "ru" : {
@@ -5832,6 +6108,12 @@
             "value" : "Somente prática. Este exercício não envia solicitações."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doar exersare. Acest exercițiu nu trimite cereri."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5955,6 +6237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ler uma resposta"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citește un răspuns"
           }
         },
         "ru" : {
@@ -6082,6 +6370,12 @@
             "value" : "Não foi possível verificar a resposta"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Răspunsul nu a putut fi verificat"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6205,6 +6499,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitação aprovada"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerere aprobată"
           }
         },
         "ru" : {
@@ -6332,6 +6632,12 @@
             "value" : "Solicitação recusada"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerere refuzată"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6455,6 +6761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitações"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cereri"
           }
         },
         "ru" : {
@@ -6582,6 +6894,12 @@
             "value" : "Linha %lld"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rândul %lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6705,6 +7023,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Começar de novo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ia-o de la început"
           }
         },
         "ru" : {
@@ -6832,6 +7156,12 @@
             "value" : "O app fechou antes de conseguir verificar o resultado do envio de uma resposta."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicația s-a închis înainte să poată verifica rezultatul trimiterii unui răspuns."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6955,6 +7285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os códigos diferem na linha %lld. Pare a comparação."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codurile diferă în rândul %lld. Opriți comparația."
           }
         },
         "ru" : {
@@ -7082,6 +7418,12 @@
             "value" : "O prazo passou antes de a resposta chegar."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termenul a trecut înainte de sosirea răspunsului."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7205,6 +7547,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O dispositivo aprovou esta solicitação. Isso não prova que um pagamento aconteceu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispozitivul a aprobat această cerere. Acest lucru nu dovedește că a avut loc o plată."
           }
         },
         "ru" : {
@@ -7332,6 +7680,12 @@
             "value" : "O dispositivo assinou uma recusa. As duas assinaturas são válidas."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispozitivul a semnat un refuz. Ambele semnături sunt valide."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7455,6 +7809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O dispositivo assinou uma aprovação. As duas assinaturas e o prazo passaram na verificação."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispozitivul a semnat o aprobare. Ambele semnături sunt valide, iar răspunsul a sosit înainte de termen."
           }
         },
         "ru" : {
@@ -7582,6 +7942,12 @@
             "value" : "As assinaturas mostram quais chaves de dispositivo assinaram a resposta. O dispositivo recusou a solicitação."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semnăturile arată ce chei de dispozitiv au semnat răspunsul. Dispozitivul a refuzat cererea."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7705,6 +8071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O cofre está trancado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seiful este încuiat."
           }
         },
         "ru" : {
@@ -7832,6 +8204,12 @@
             "value" : "Destranque os dados protegidos do Pact neste dispositivo."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descuie datele Pact protejate de pe acest dispozitiv."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7955,6 +8333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cofre"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seif"
           }
         },
         "ru" : {
@@ -8082,6 +8466,12 @@
             "value" : "O que você pode concluir?"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce poți concluziona?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8205,6 +8595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presencialmente, cada celular mostra uma coluna. Compare as linhas com o mesmo número. Pare se algum caractere for diferente."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În persoană, fiecare telefon arată o coloană. Comparați rândurile cu același număr. Opriți-vă dacă vreun caracter diferă."
           }
         },
         "ru" : {
@@ -8332,6 +8728,12 @@
             "value" : "Você não pode confiar nesta resposta. Confiram as chaves em conjunto, presencialmente."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu te poți baza pe acest răspuns. Verificați cheile împreună, în persoană."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8455,6 +8857,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sua resposta: %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Răspunsul tău: %@"
           }
         },
         "ru" : {
@@ -8582,6 +8990,12 @@
             "value" : "Nova solicitação do Pact"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerere Pact nouă"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8705,6 +9119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnóstico"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnosticare"
           }
         },
         "ru" : {
@@ -8832,6 +9252,12 @@
             "value" : "Linhas marcadas: %lld de %lld"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rânduri marcate: %lld din %lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8955,6 +9381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os códigos são diferentes"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codurile sunt diferite"
           }
         },
         "ru" : {
@@ -9082,6 +9514,12 @@
             "value" : "Qual linha difere?"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care rând diferă?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9205,6 +9643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exemplos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemple"
           }
         },
         "ru" : {
@@ -9332,6 +9776,12 @@
             "value" : "Códigos"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coduri"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9455,6 +9905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resposta de exemplo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Răspuns de exemplu"
           }
         },
         "ru" : {
@@ -9582,6 +10038,12 @@
             "value" : "Somente prática. Nenhum dispositivo é emparelhado."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doar exersare. Niciun dispozitiv nu este asociat."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9705,6 +10167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Códigos de exemplo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coduri de exemplu"
           }
         },
         "ru" : {
