@@ -34,6 +34,12 @@
             "value" : "%@, non utilisé ici, %@"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏⁨%1$@⁩, לא בשימוש כאן, ⁨%2$@⁩"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -157,6 +163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, utilisé ici, %@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏⁨%1$@⁩, בשימוש כאן, ⁨%2$@⁩"
           }
         },
         "hi" : {
@@ -284,6 +296,12 @@
             "value" : "Une preuve n’est pas valide. Pact a rejeté l’opération."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוכחה אינה תקינה. Pact דחה את הפעולה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -407,6 +425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À propos de Pact"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אודות Pact"
           }
         },
         "hi" : {
@@ -534,6 +558,12 @@
             "value" : "Ramener les moitiés"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החזרת החצאים"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -657,6 +687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidat"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מועמד"
           }
         },
         "hi" : {
@@ -784,6 +820,12 @@
             "value" : "Profils cryptographiques"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרופילים קריפטוגרפיים"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -907,6 +949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signatures numériques"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חתימות דיגיטליות"
           }
         },
         "hi" : {
@@ -1034,6 +1082,12 @@
             "value" : "Chiffrement des capsules"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הצפנת קפסולות"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1157,6 +1211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moitiés séparées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החצאים מופרדים"
           }
         },
         "hi" : {
@@ -1284,6 +1344,12 @@
             "value" : "Moitiés alignées"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החצאים מיושרים"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1407,6 +1473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidat mis en œuvre"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מועמד שיושם"
           }
         },
         "hi" : {
@@ -1534,6 +1606,12 @@
             "value" : "Chargement"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בטעינה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1657,6 +1735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Écarter les moitiés"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הרחקת החצאים זה מזה"
           }
         },
         "hi" : {
@@ -1784,6 +1868,12 @@
             "value" : "Écarte les moitiés puis les ramène."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מרחיק את החצאים ומחזיר אותם."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1907,6 +1997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non utilisé dans cette version"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא בשימוש בגרסה הזו"
           }
         },
         "hi" : {
@@ -2034,6 +2130,12 @@
             "value" : "Pact ne peut pas afficher ces données"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא יכול להציג את הנתונים האלה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2157,6 +2259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact n’a pas pu confirmer le résultat. Rouvrez les données pour voir l’état actuel."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא הצליח לאשר את התוצאה. יש לפתוח שוב את הנתונים כדי לראות את המצב הנוכחי."
           }
         },
         "hi" : {
@@ -2284,6 +2392,12 @@
             "value" : "Pact n’a pas pu lire ou écrire ses données."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא הצליח לקרוא או לכתוב את הנתונים שלו."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2407,6 +2521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact a rencontré une erreur interne. L’opération n’a pas de résultat."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אירעה ב-Pact שגיאה פנימית. לפעולה אין תוצאה."
           }
         },
         "hi" : {
@@ -2534,6 +2654,12 @@
             "value" : "Pact est verrouillé."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact נעול."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2657,6 +2783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact utilise ce candidat pour chiffrer les données locales du coffre. Son format est en cours d’examen."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact משתמש במועמד הזה כדי להצפין את נתוני הכספת המקומיים. המבנה שלו נמצא בבחינה."
           }
         },
         "hi" : {
@@ -2784,6 +2916,12 @@
             "value" : "Profil"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרופיל"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2907,6 +3045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sélectionnez un profil"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחירת פרופיל"
           }
         },
         "hi" : {
@@ -3034,6 +3178,12 @@
             "value" : "Affiche le profil"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מציג את הפרופיל"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3157,6 +3307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sceau Pact en deux moitiés"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חותם Pact מפוצל"
           }
         },
         "hi" : {
@@ -3284,6 +3440,12 @@
             "value" : "État"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מצב"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3407,6 +3569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touchez le sceau ou faites-le glisser sur le côté."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשר להקיש על החותם או לגרור אותו הצידה."
           }
         },
         "hi" : {
@@ -3534,6 +3702,12 @@
             "value" : "Touchez pour ramener les moitiés."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להקיש כדי להחזיר את החצאים."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3657,6 +3831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touchez pour écarter les moitiés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להקיש כדי להפריד את החצאים."
           }
         },
         "hi" : {
@@ -3784,6 +3964,12 @@
             "value" : "Détails techniques"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרטים טכניים"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3907,6 +4093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La découpe et le sceau montrent comment les deux moitiés d’un accord s’assemblent. Dans Pact, vous et votre contact comparez des codes."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החיתוך והחותם מראים איך שני חצאים של הסכם מתאימים זה לזה. ב-Pact, משווים קודים עם איש הקשר."
           }
         },
         "hi" : {
@@ -4034,6 +4226,12 @@
             "value" : "Le format des données est incorrect. Pact les a rejetées."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הנתונים במבנה שגוי. Pact דחה אותם."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4157,6 +4355,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les données ne sont pas actuelles. Pact a rejeté l’opération."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הנתונים אינם עדכניים. Pact דחה את הפעולה."
           }
         },
         "hi" : {
@@ -4284,6 +4488,12 @@
             "value" : "L’opération a été annulée."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפעולה בוטלה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4407,6 +4617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ces formats de profil sont en cours d’examen."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מבני הפרופילים האלה נמצאים בבחינה."
           }
         },
         "hi" : {
@@ -4534,6 +4750,12 @@
             "value" : "Cet appareil ou cette version de Pact ne dispose pas de la capacité nécessaire."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למכשיר הזה או לגרסה הזו של Pact אין את היכולת הנדרשת."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4657,6 +4879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce profil est en cours d’examen. Cette version de Pact ne l’utilise pas."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפרופיל הזה נמצא בבחינה. הגרסה הזו של Pact לא משתמשת בו."
           }
         },
         "hi" : {
@@ -4784,6 +5012,12 @@
             "value" : "Cette version de Pact ne connaît pas ce profil."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגרסה הזו של Pact לא מכירה את הפרופיל הזה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4907,6 +5141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניסיון חוזר"
           }
         },
         "hi" : {
@@ -5034,6 +5274,12 @@
             "value" : "Profil inconnu"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרופיל לא ידוע"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5157,6 +5403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisé dans cette version"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בשימוש בגרסה הזו"
           }
         },
         "hi" : {
@@ -5284,6 +5536,12 @@
             "value" : "Chiffrement du coffre"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הצפנת הכספת"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5409,6 +5667,12 @@
             "value" : "Version du cœur Rust"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גרסת הליבה של Rust"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5532,6 +5796,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version du cœur Rust, %@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גרסת הליבה של Rust, ⁨%@⁩"
           }
         },
         "hi" : {
