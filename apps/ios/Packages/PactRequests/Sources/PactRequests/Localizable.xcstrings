@@ -6622,7 +6622,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invia la richiesta"
+            "value" : "Invio della richiesta"
           }
         },
         "ru" : {
@@ -6760,7 +6760,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invia la risposta"
+            "value" : "Invio della risposta"
           }
         },
         "ru" : {
