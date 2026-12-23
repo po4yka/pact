@@ -47,6 +47,12 @@
             "value" : "변경 제안됨"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proponowana zmiana"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -122,6 +128,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "읽은 코드 조각: %2$lld개 중 %1$lld개"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytane części kodu: %lld z %lld"
           }
         },
         "pt-BR" : {
@@ -202,6 +214,12 @@
             "value" : "키 데이터가 오래됐을 수 있음"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane kluczy mogą być nieaktualne"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -278,6 +296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새 키 확인 대기"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe klucze czekają na weryfikację"
           }
         },
         "pt-BR" : {
@@ -358,6 +382,12 @@
             "value" : "확인 안 됨"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niezweryfikowany"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -433,6 +463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "화면을 녹화, 미러링 또는 공유하는 동안 Pact는 내용을 숨겨요."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ukrywa swoją zawartość, gdy ekran jest nagrywany, klonowany lub udostępniany."
           }
         },
         "pt-BR" : {
@@ -513,6 +549,12 @@
             "value" : "이 기기에서 일시 중지됨"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstrzymany na tym urządzeniu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -588,6 +630,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "코드 읽는 중"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytywanie kodu"
           }
         },
         "pt-BR" : {
@@ -668,6 +716,12 @@
             "value" : "철회됨"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaufanie cofnięte"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -744,6 +798,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "직접 만나 확인됨"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweryfikowany osobiście"
           }
         },
         "pt-BR" : {

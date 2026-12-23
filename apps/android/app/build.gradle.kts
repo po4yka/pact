@@ -28,6 +28,7 @@ android {
                 "it",
                 "ja",
                 "ko",
+                "pl",
                 "pt-rBR",
                 "ru",
                 "tr",

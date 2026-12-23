@@ -45,6 +45,12 @@
             "value": "Pact Test"
           }
         },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -119,6 +125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test는 이 기기에서 테스트 메시지에 서명할 때 Face ID 또는 암호를 사용해요."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test używa Face ID lub kodu urządzenia, aby podpisać testową wiadomość na tym urządzeniu."
           }
         },
         "pt-BR": {
