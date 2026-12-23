@@ -66,7 +66,7 @@
     <string name="signed_approved">Você aprovou esta solicitação</string>
     <string name="signed_declined">Você recusou esta solicitação</string>
     <string name="signed_send">Resposta assinada. Envie para quem solicitou.</string>
-    <string name="signed_send_answer">Enviar a resposta</string>
+    <string name="signed_send_answer" tools:ignore="DuplicateStrings">Enviar a resposta</string>
     <string name="signed_done">Concluir</string>
     <string name="back_to_requests">Voltar para as solicitações</string>
 
@@ -122,7 +122,7 @@
     <string name="inbox_request_failed">O Pact não conseguiu criar a solicitação. A sessão com %1$s terminou.</string>
 
     <string name="send_title_request">Enviar a solicitação</string>
-    <string name="send_title_answer">Envio da resposta</string>
+    <string name="send_title_answer" tools:ignore="DuplicateStrings">Enviar a resposta</string>
     <string name="send_short_line">O outro app vê quem recebe seus dados do Pact.</string>
     <string name="send_candidate_line">Formato de teste. Use somente dados de teste.</string>
     <string name="send_action">Compartilhar texto</string>
