@@ -196,7 +196,7 @@
     <string name="arrival_title">ต้องการตรวจสอบข้อความนี้หรือไม่</string>
     <string name="arrival_body">ข้อความนี้ระบุการจับคู่ของคุณกับผู้ติดต่อรายนี้ Pact ยังไม่ได้ตรวจสอบผู้ส่ง การตรวจสอบนี้ไม่ได้ลงนามคำตอบ</string>
     <string name="arrival_check">ตรวจสอบข้อความ</string>
-    <string name="arrival_unknown_title">ไม่มีผู้ติดต่อที่ตรงกัน</string>
+    <string name="arrival_unknown_title">ไม่พบผู้ติดต่อที่ตรงกัน</string>
     <string name="arrival_unknown">ข้อความนี้ไม่ตรงกับผู้ติดต่อใดในโทรศัพท์เครื่องนี้ อาจเป็นข้อความเก่าหรือเป็นข้อความสำหรับโทรศัพท์เครื่องอื่น ขอให้ผู้ส่งส่งข้อความใหม่จาก Pact</string>
     <string name="book_request_failed">Pact สร้างคำขอไม่ได้ ตรวจสอบอุปกรณ์ที่เลือกและคำขอปัจจุบันของอุปกรณ์นั้น</string>
     <string name="book_failed">Pact ยืนยันการเปลี่ยนแปลงไม่ได้ เปิดผู้ติดต่อที่บันทึกไว้เพื่อตรวจสอบสถานะปัจจุบัน</string>
