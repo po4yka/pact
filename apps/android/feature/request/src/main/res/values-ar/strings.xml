@@ -241,7 +241,7 @@
     <string name="consent_choose">اختيار إجراء آخر</string>
     <string name="consent_error">يجب فحص الاسم والمكان، واختيار تاريخ ووقت، وإزالة المسافات في البداية والنهاية.</string>
     <string name="consent_collect_question">هل تتم الموافقة على اصطحاب هذا الطفل في المكان والوقت المحددين؟</string>
-    <string name="consent_keys_question">هل تتم الموافقة على تسليم المفاتيح إلى هذا الشخص في المكان والوقت المحددين؟</string>
+    <string name="consent_keys_question">هل تتم الموافقة على أن يسلّم صاحب الطلب المفاتيح إلى هذا الشخص في المكان والوقت المحددين؟</string>
     <string name="consent_admit_question">هل تتم الموافقة على إضافة هذا الجهاز ومفاتيحه؟</string>
     <string name="consent_revoke_question">هل تتم الموافقة على إلغاء الثقة بهذا الجهاز ومفاتيحه؟</string>
     <string name="consent_collect_approve">الموافقة على الاصطحاب</string>

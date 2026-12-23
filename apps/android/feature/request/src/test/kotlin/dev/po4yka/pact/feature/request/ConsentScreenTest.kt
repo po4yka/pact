@@ -187,6 +187,7 @@ class ConsentScreenTest {
         }
         compose.onNode(isDialog()).assertAccessible(exemptDisabledText = true)
         listOf(
+                "Do you agree to the requester handing over the keys to this person at the specified place and time?",
                 "Hand over keys",
                 terms.subject,
                 terms.place,

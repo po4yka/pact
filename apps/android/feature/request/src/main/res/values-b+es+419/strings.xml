@@ -245,7 +245,7 @@
     <string name="consent_choose">Elegir otra acción</string>
     <string name="consent_error">Comprueba el nombre y el lugar, y elige fecha y hora. Quita los espacios al principio y al final.</string>
     <string name="consent_collect_question">¿Aceptas que recojan a este menor en el lugar y la hora indicados?</string>
-    <string name="consent_keys_question">¿Aceptas que se entreguen las llaves a esta persona en el lugar y la hora indicados?</string>
+    <string name="consent_keys_question">¿Aceptas que la persona que hizo la solicitud entregue las llaves a esta persona en el lugar y a la hora indicados?</string>
     <string name="consent_admit_question">¿Aceptas agregar este dispositivo y sus claves?</string>
     <string name="consent_revoke_question">¿Aceptas revocar este dispositivo y sus claves?</string>
     <string name="consent_collect_approve">Aprobar la recogida</string>

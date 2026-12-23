@@ -245,7 +245,7 @@
     <string name="consent_choose">Choisir une autre action</string>
     <string name="consent_error">Vérifiez le nom et le lieu, et choisissez une date et une heure. Supprimez les espaces au début et à la fin.</string>
     <string name="consent_collect_question">Acceptez-vous que l’on vienne chercher cet enfant au lieu et à l’heure indiqués ?</string>
-    <string name="consent_keys_question">Acceptez-vous de remettre les clés à cette personne au lieu et à l’heure indiqués ?</string>
+    <string name="consent_keys_question">Acceptez-vous que la personne qui fait la demande remette les clés à cette personne au lieu et à l’heure indiqués ?</string>
     <string name="consent_admit_question">Acceptez-vous d’ajouter cet appareil et ses clés ?</string>
     <string name="consent_revoke_question">Acceptez-vous de révoquer cet appareil et ses clés ?</string>
     <string name="consent_collect_approve">Approuver la prise en charge de l’enfant</string>

@@ -243,7 +243,7 @@
     <string name="consent_choose">Pilih tindakan lain</string>
     <string name="consent_error">Periksa nama dan tempat, lalu pilih tanggal dan waktu. Hapus spasi di awal dan akhir.</string>
     <string name="consent_collect_question">Apakah Anda setuju anak ini dijemput di tempat dan waktu yang ditentukan?</string>
-    <string name="consent_keys_question">Apakah Anda setuju kunci diserahkan kepada orang ini di tempat dan waktu yang ditentukan?</string>
+    <string name="consent_keys_question">Apakah Anda setuju jika peminta menyerahkan kunci kepada orang ini di tempat dan pada waktu yang ditentukan?</string>
     <string name="consent_admit_question">Apakah Anda setuju menambahkan perangkat ini beserta kuncinya?</string>
     <string name="consent_revoke_question">Apakah Anda setuju mencabut perangkat ini beserta kuncinya?</string>
     <string name="consent_collect_approve">Setujui penjemputan</string>

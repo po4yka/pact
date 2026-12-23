@@ -244,7 +244,7 @@
     <string name="consent_choose">Een andere actie kiezen</string>
     <string name="consent_error">Controleer de naam en de plaats en kies een datum en tijd. Verwijder spaties aan het begin en einde.</string>
     <string name="consent_collect_question">Ga je ermee akkoord dat dit kind op de genoemde plaats en tijd wordt opgehaald?</string>
-    <string name="consent_keys_question">Ga je ermee akkoord dat de sleutels op de genoemde plaats en tijd aan deze persoon worden overhandigd?</string>
+    <string name="consent_keys_question">Ga je ermee akkoord dat de aanvrager de sleutels op de genoemde plaats en tijd aan deze persoon overhandigt?</string>
     <string name="consent_admit_question">Ga je ermee akkoord dat dit apparaat en de bijbehorende sleutels worden toegevoegd?</string>
     <string name="consent_revoke_question">Ga je ermee akkoord dat dit apparaat en de bijbehorende sleutels worden ingetrokken?</string>
     <string name="consent_collect_approve">Het ophalen goedkeuren</string>
