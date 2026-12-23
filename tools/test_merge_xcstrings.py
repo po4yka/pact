@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Tests of tools/merge_xcstrings.py on a real git conflict."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+TOOL = Path(__file__).resolve().parent / "merge_xcstrings.py"
+
+
+def catalog(separator: str, **languages: str) -> str:
+    units = {tag: {"stringUnit": {"state": "translated", "value": value}} for tag, value in sorted(languages.items())}
+    data = {"sourceLanguage": "en", "strings": {"Yes": {"localizations": units}}}
+    return json.dumps(data, indent=2, ensure_ascii=False, separators=(",", separator)) + "\n"
+
+
+class MergeXcstringsTest(unittest.TestCase):
+    def conflict(self, ours: str, theirs: str, separator: str = " : ") -> tuple[int, str]:
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "Localizable.xcstrings"
+
+            def git(*arguments: str) -> None:
+                identity = ["-c", "user.name=t", "-c", "user.email=t@t.invalid", "-c", "commit.gpgsign=false"]
+                subprocess.run(["git", *identity, *arguments], cwd=folder, capture_output=True, check=False)
+
+            def commit(text: str) -> None:
+                file.write_text(text, encoding="utf-8")
+                git("add", ".")
+                git("commit", "-m", "m")
+
+            git("init", "-b", "main")
+            commit(catalog(separator, ru="Да"))
+            git("checkout", "-b", "other")
+            commit(theirs)
+            git("checkout", "main")
+            commit(ours)
+            git("merge", "other")
+            status = subprocess.run([sys.executable, str(TOOL)], cwd=folder, capture_output=True, check=False)
+            return status.returncode, file.read_text(encoding="utf-8")
+
+    def test_two_languages_join_in_the_style_of_the_file(self) -> None:
+        for separator in (" : ", ": "):
+            code, text = self.conflict(
+                catalog(separator, ja="はい", ru="Да"), catalog(separator, ko="네", ru="Да"), separator
+            )
+            self.assertEqual((code, text), (0, catalog(separator, ja="はい", ko="네", ru="Да")))
+
+    def test_two_texts_of_one_language_stay_in_conflict(self) -> None:
+        code, text = self.conflict(catalog(" : ", fr="Oui", ru="Да"), catalog(" : ", fr="Si", ru="Да"))
+        self.assertEqual(code, 1)
+        self.assertIn("<<<<<<<", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

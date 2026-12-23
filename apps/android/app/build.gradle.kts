@@ -18,7 +18,15 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    androidResources { localeFilters += listOf("en", "ru") }
+    androidResources {
+        // The system lists these languages in the per-app language settings.
+        generateLocaleConfig = true
+        localeFilters +=
+            listOf(
+                "en",
+                "ru",
+            )
+    }
 
     buildTypes {
         create("benchmark") {

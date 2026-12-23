@@ -2,30 +2,39 @@
 
 package dev.po4yka.pact.core.designsystem
 
+import android.icu.util.ULocale
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import java.text.Bidi
 import java.util.Locale
 
-/** The languages of the application texts (docs/DESIGN.md §6.1). */
-private val TEXT_LANGUAGES = arrayOf("en", "ru")
-
 /**
  * The locale of the application texts. A device can use a language that the application does not
- * have. The texts are then in English, and the numbers and the dates in them must be too.
+ * have. The texts are then in English, and the numbers and the dates in them must be too. The
+ * resources name the language that Android selected, so the code has no list of languages
+ * (docs/DESIGN.md §6.1).
  */
 @Composable
 @ReadOnlyComposable
-public fun textLocale(): Locale =
-    LocalConfiguration.current.locales.getFirstMatch(TEXT_LANGUAGES)?.takeIf {
-        it.language in TEXT_LANGUAGES
-    } ?: Locale.ENGLISH
+public fun textLocale(): Locale {
+    val text = Locale.forLanguageTag(stringResource(R.string.text_locale))
+    val device = LocalConfiguration.current.locales
+    // A device locale with the same language and script adds its region formats.
+    return (0 until device.size()).map(device::get).firstOrNull {
+        it.language == text.language && (text.script.isEmpty() || script(it) == text.script)
+    } ?: text
+}
+
+private fun script(locale: Locale): String =
+    ULocale.addLikelySubtags(ULocale.forLocale(locale)).script
 
 /**
  * Isolates a name that has right-to-left letters, so that it does not change the order of the text
@@ -41,7 +50,9 @@ public fun isolated(name: String): String =
  */
 internal fun pactTypography(layoutDirection: LayoutDirection): Typography {
     val align = if (layoutDirection == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left
-    fun TextStyle.directed() = copy(textDirection = TextDirection.ContentOrLtr, textAlign = align)
+    val lines = LineBreak.Simple.copy(wordBreak = LineBreak.WordBreak.Phrase)
+    fun TextStyle.directed() =
+        copy(textDirection = TextDirection.ContentOrLtr, textAlign = align, lineBreak = lines)
     return with(Typography()) {
         copy(
             displayLarge = displayLarge.directed(),

@@ -367,11 +367,23 @@ These rules were decided on the delegation of the owner, from research. The owne
 
 Languages:
 
-- The first version has English and Russian text. English is the development language of the two applications.
+- The keys of [languages.json](../tools/languages.json) are the languages of the applications: at this time English and Russian. English is the development language of the two applications.
 - A new language comes only as a complete translation of each text, reviewed against [§6](#6-writing) and the Claims rules of [INVARIANTS.md](INVARIANTS.md#claims). A partial translation is not permitted, because the text that Pact supplies on one screen MUST NOT mix two languages. A system component, for example a system authorization prompt or the share sheet, shows its own text in the language of the system.
-- The main applications include English and Russian. Use String Catalogs in each iOS bundle and resource files for both languages on Android. Translate labels, accessibility hints, and prompt reasons. Keep identifiers and the critical values from Rust unchanged.
+- The main and the Exchange applications include each of these languages. Use String Catalogs in each iOS bundle and one resource folder for each language on Android. The system lists the languages in its per-app language settings: from the localizations of the bundle on iOS, and from the generated locale configuration on Android. Translate labels, accessibility hints, and prompt reasons. Keep identifiers and the critical values from Rust unchanged.
 - A layout SHOULD use the leading and trailing edges, not left and right, so that a right-to-left language needs no layout change.
 - On a device in a right-to-left language without a translation, the layout mirrors and the text stays in English. The text gives its own direction, not the layout, so that the parts of a critical value and the punctuation of a sentence keep their order. Numbers and dates use the language of the text. A name with right-to-left letters is in a bidirectional isolate when other text is on the same line.
+
+The text that a system confirmation prompt signs stays in English ([confirmation.rs](../crates/pact-protocol/src/confirmation.rs)), because the signature covers it.
+
+Add a language. One pull request adds the complete translation and these lines, with `fr` as the example:
+
+1. [languages.json](../tools/languages.json): `"fr": [...]`, with the banned claim words of the language as Python regular expressions. Give the equivalents of the English patterns. `\b` finds no word boundary inside Japanese or Chinese text.
+2. `apps/android/app/build.gradle.kts` and `apps/android/exchange/build.gradle.kts`, in `localeFilters`: `"fr",`. Use the resource qualifier: `b+es+419`, `pt-rBR`, `b+zh+Hans`, `b+zh+Hant`.
+3. `apps/ios/Pact.xcodeproj/project.pbxproj` and `apps/ios/Exchange/Exchange.xcodeproj/project.pbxproj`, in `knownRegions`: `fr,` before `Base`. Quote a tag with a hyphen: `"zh-Hans",`.
+4. Android: a `values-<qualifier>` folder beside each `values` folder that has texts. The `text_locale` string of `:core:designsystem` holds the tag of the language, for example `fr` or `zh-Hans`. A plural has each category that CLDR requires for the language.
+5. iOS: the language in each entry of each `.xcstrings` file, in the state `translated`.
+
+`python3 -m unittest discover -s tools` fails while a part is missing. When a merge of `main` stops on string catalogs, run `python3 tools/merge_xcstrings.py`. In the lists of lines 1 to 3, keep the lines of both sides.
 
 Amounts ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)):
 
@@ -388,7 +400,7 @@ Amounts ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)):
 
 Dates and times:
 
-- A date uses the formatter of the platform with the language of the application (English or Russian in the first version) and the region, the time zone, and the hour setting of the device. Thus an English screen does not show a month name of another language. The month is a word, never a number only: the medium or the long date style of CLDR. A numeric date such as `03/12/26` has a different order of the day and the month in different locales.
+- A date uses the formatter of the platform with the language of the application and the region, the time zone, and the hour setting of the device. Thus an English screen does not show a month name of another language. The month is a word, never a number only: the medium or the long date style of CLDR. A numeric date such as `03/12/26` has a different order of the day and the month in different locales.
 - A time uses the 12-hour or the 24-hour setting of the device.
 - The deadline of the deferred profile shows the date when the deadline is not today, for example "Answer by 4 Dec 2026, 14:05" ([§3.3](#33-operation-states)).
 - The remaining time of the interactive profile is in whole minutes, for example "The request ends in 4 minutes". It changes once in each minute. Under one minute, the text is "The request ends in less than 1 minute". Pact shows no countdown in seconds ([§6](#6-writing), item 4).
@@ -541,7 +553,7 @@ The named sections state the rules.
 | Trust state labels and symbols | The labels and the symbols of the table; the labels are string resources | Owner, from research | [§3.2](#32-trust-states) |
 | Neutral status role | A fourth role `neutral` in gray; `Unverified` and `Suspended` use it | Owner, from research | [§2.1](#21-color), [§3.2](#32-trust-states) |
 | Transferability explanation | The full text before the first approval, then one short line | Owner, from research | [§5.2.1](#521-transferability-explanation); [ARCHITECTURE.md §16.4](ARCHITECTURE.md#164-history-and-transferability-of-proofs) |
-| Localization | English and Russian in the first version, no partial translation (owner); the Rust core formats the critical values by the rules version of the intent; dates with the month as a word (delegated) | Owner and delegated | [§6.1](#61-languages-and-formats); [CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money) |
+| Localization | The languages of `tools/languages.json`, no partial translation (owner); the Rust core formats the critical values by the rules version of the intent; dates with the month as a word (delegated) | Owner and delegated | [§6.1](#61-languages-and-formats); [CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money) |
 | Two system prompts | The count from Rust, a step text before and between the prompts, no terms in a prompt, and a failure that sends nothing | Delegated | [§5.2.3](#523-system-authorization-prompts) |
 | Candidate rules approved without a change | No feed, no score, and no reminder; at most one primary action on each screen; status colors only in a status view; no animation that suggests success; no words of urgency; groups of four for an account number or an IBAN; the ISO 4217 currency code; the local name of a contact; one action on the lock screen; the same screens and text on the two platforms; a back gesture ends the review; no sensitive data in an iOS alert, dialog, popover, or menu; decision buttons in the content with the same width; review bars that do not minimize or collapse; `ContentUnavailableView` and monochrome toolbar symbols; no FAB on a review or a result screen; the Android type roles; the component mapping | Owner | [§1](#1-principles), [§2](#2-visual-language), [§4](#4-components), [§5.1](#51-lock-and-start), [§6](#6-writing), [§9](#9-platforms) |
 | Haptics | System notification feedback patterns by status role: `success` only for a `Completed` result, `warning` for `Uncertain`, `Expired`, and `Cancelled`, `error` for a rejection and an error; no custom pattern | Owner | [§2.5](#25-motion-and-haptics) |

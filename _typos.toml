@@ -13,6 +13,10 @@ extend-exclude = [
   # License texts are copied without change.
   "LICENSE",
   "LICENSES/",
+  # Translated words are not English. The English texts stay checked: the
+  # Android `values` folders, and the Swift literals that are the catalog keys.
+  "apps/android/**/res/values-*/*.xml",
+  "*.xcstrings",
   # The pinned ISO 4217 table is data: its currency codes are not words.
   "crates/pact-protocol/src/money/iso4217.rs",
 ]

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
+    <string name="text_locale">en</string>
     <string name="trust_state_verified">Verified in person</string>
     <string name="trust_state_unverified">Not verified</string>
     <string name="trust_state_change_pending">Change proposed</string>

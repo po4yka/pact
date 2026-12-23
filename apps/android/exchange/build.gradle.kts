@@ -15,7 +15,15 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters.retainAll(setOf("arm64-v8a")) }
     }
-    androidResources { localeFilters += listOf("en", "ru") }
+    androidResources {
+        // The system lists these languages in the per-app language settings.
+        generateLocaleConfig = true
+        localeFilters +=
+            listOf(
+                "en",
+                "ru",
+            )
+    }
     packaging.jniLibs.excludes += "**/libpact_ffi.so"
 }
 
