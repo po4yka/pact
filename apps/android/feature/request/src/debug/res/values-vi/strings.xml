@@ -264,7 +264,7 @@
     <string name="policy_rollback">Có thể đã bị quay về bản cũ. Dừng lại và xác minh lịch sử với chủ sở hữu.</string>
     <string name="policy_blocked">Liên kết bị chặn hoặc thu hồi</string>
     <string name="policy_event">Phiên bản %1$s · %2$s</string>
-    <string name="policy_help">Với phiên bản 2, hãy đóng màn hình này, mở “Liên kết thiết bị của tôi” và chạm “Mở liên kết đã ký”. Kiểm tra các thay đổi sau này tại đây. Xin chủ sở hữu mọi phiên bản còn thiếu.</string>
+    <string name="policy_help">Với phiên bản 2, hãy đóng màn hình này, mở “Liên kết thiết bị của tôi” và chạm “Mở liên kết đã ký”. Kiểm tra các thay đổi sau này tại đây. Đề nghị chủ sở hữu gửi mọi phiên bản còn thiếu.</string>
     <string name="policy_import">Kiểm tra bản cập nhật tin cậy</string>
     <string name="policy_this">Đây là điện thoại đã liên kết. Hạn chế áp dụng cho mọi liên hệ của nó.</string>
     <string name="policy_send">Lưu hoặc chia sẻ phiên bản này</string>

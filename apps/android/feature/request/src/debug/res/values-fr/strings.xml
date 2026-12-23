@@ -242,7 +242,7 @@
     <string name="qr_send_help">Montrez ce code uniquement au contact sélectionné. Laissez-le affiché jusqu’à ce que l’autre téléphone ait lu toutes les parties.</string>
     <string name="paper_print">Enregistrer les codes QR d’urgence en PDF</string>
     <string name="paper_title">Pact  /  Révocation d’urgence</string>
-    <string name="paper_steps">Contacts → Gérer les appareils et la récupération → Scanner la copie d’urgence. Pages groupées, privées.</string>
+    <string name="paper_steps">Contacts → Gérer les appareils et la récupération → Scanner la copie d’urgence. Gardez les pages ensemble, en privé.</string>
     <string name="paper_warning">Toute personne qui possède ces pages peut envoyer une révocation signée de ce téléphone. Enregistrez le PDF hors ligne, imprimez-le sur une imprimante de confiance et scannez toutes les pages pour vérifier la copie. Conservez-la séparément de l’archive et de la clé de récupération.</string>
     <string name="paper_saved">Imprimez toutes les pages. Dans Contacts, ouvrez « Gérer les appareils et la récupération », touchez « Scanner la copie d’urgence » et vérifiez l’identifiant d’appareil. Supprimez les fichiers temporaires après l’impression.</string>
     <string name="paper_failed">Impossible de créer la copie d’urgence. Vérifiez l’espace de stockage disponible et exportez de nouveau la révocation.</string>
@@ -282,7 +282,7 @@
     <string name="generation_emergency">Changement de clé en urgence</string>
     <string name="generation_pending">%1$s · Confirmation requise</string>
     <string name="generation_stop">Arrêter d’utiliser toutes les clés précédentes et annuler les échanges en attente maintenant ? Vous devez confirmer la nouvelle clé avec chaque contact. Cette action est irréversible.</string>
-    <string name="generation_plan">Suspendre les nouvelles demandes pour tous les contacts ? Vous devez confirmer la nouvelle clé avec chacun. Un autre changement ou une clé antérieure créée pour un seul contact peut arrêter immédiatement les anciennes clés. Terminez d’abord les demandes ouvertes et obtenez toutes les preuves en attente des autres téléphones.</string>
+    <string name="generation_plan">Suspendre les nouvelles demandes pour tous les contacts ? Vous devez confirmer la nouvelle clé avec chacun. Un autre changement ou une clé antérieure créée pour un seul contact peut désactiver immédiatement les anciennes clés. Terminez d’abord les demandes ouvertes et obtenez toutes les preuves en attente des autres téléphones.</string>
     <string name="badge_help">Pour cette session déverrouillée, laisser le lanceur afficher le nombre de demandes en attente lors des nouvelles alertes. Certains lanceurs affichent un point. Le nombre peut devenir obsolète. Le verrouillage l’efface.</string>
     <string name="badge_channel">Demandes Pact en attente</string>
     <string name="badge_on">Activer le compteur pour cette session</string>

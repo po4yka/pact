@@ -242,7 +242,7 @@
     <string name="qr_send_help">Arată acest cod doar contactului selectat. Ține-l deschis până când celălalt telefon a citit toate părțile.</string>
     <string name="paper_print">Salvează codurile QR de urgență ca PDF</string>
     <string name="paper_title">Pact  /  Revocare de urgență</string>
-    <string name="paper_steps">Contacte → Gestionează dispozitivele și recuperarea → Scanează copia de urgență. Pagini împreună, private.</string>
+    <string name="paper_steps">Contacte → Gestionează dispozitivele și recuperarea → Scanează copia de urgență. Ține paginile împreună, în privat.</string>
     <string name="paper_warning">Oricine are aceste pagini poate trimite o revocare semnată a acestui telefon. Salvează PDF-ul offline, tipărește-l pe o imprimantă de încredere și scanează toate paginile pentru a verifica exemplarul. Păstrează-l separat de arhivă și de cheia de recuperare.</string>
     <string name="paper_saved">Tipărește toate paginile. În Contacte, deschide „Gestionează dispozitivele și recuperarea”, atinge „Scanează copia de urgență” și verifică ID-ul dispozitivului. Șterge fișierele temporare după tipărire.</string>
     <string name="paper_failed">Copia de urgență nu a putut fi creată. Verifică spațiul de stocare disponibil și exportă din nou revocarea.</string>

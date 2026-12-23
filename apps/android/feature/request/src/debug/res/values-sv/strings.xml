@@ -242,7 +242,7 @@
     <string name="qr_send_help">Visa koden endast för den valda kontakten. Låt den vara öppen tills den andra telefonen har läst alla delar.</string>
     <string name="paper_print">Spara nödkopia som PDF</string>
     <string name="paper_title">Pact  /  Återkallelse i nödfall</string>
-    <string name="paper_steps">Kontakter → Hantera enheter och återställning → Skanna nödkopia. Förvara privat ihop.</string>
+    <string name="paper_steps">Kontakter → Hantera enheter och återställning → Skanna nödkopia. Håll ihop och privat.</string>
     <string name="paper_warning">Den som har sidorna kan skicka en signerad återkallelse av telefonen. Spara PDF-filen offline, skriv ut den på en betrodd skrivare och skanna alla sidor för att kontrollera kopian. Förvara den skild från arkivet och återställningsnyckeln.</string>
     <string name="paper_saved">Skriv ut alla sidor. Öppna ”Hantera enheter och återställning” i Kontakter, tryck på ”Skanna nödkopia” och kontrollera enhets-ID:t. Radera tillfälliga filer efter utskriften.</string>
     <string name="paper_failed">Nödkopian kunde inte skapas. Kontrollera lagringsutrymmet och exportera återkallelsen igen.</string>

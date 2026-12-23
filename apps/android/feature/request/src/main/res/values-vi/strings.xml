@@ -197,7 +197,7 @@
     <string name="book_removed">Pact đã xóa thiết bị khỏi điện thoại này.</string>
     <string name="blocked_title">Thiết bị đã chặn</string>
     <string name="blocked_remove">Xóa khỏi điện thoại này</string>
-    <string name="blocked_remove_body">Xóa %1$s (%2$s) cùng các yêu cầu, lịch sử và tên cục bộ của thiết bị này khỏi điện thoại này? Liên hệ đó không nhận được thông báo. Để dùng lại thiết bị, hãy chặn điện thoại này trên thiết bị kia và xóa nó khỏi Thiết bị đã chặn ở đó, rồi ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Các bản ghi trong các tệp lưu trữ mã hóa và trong “Dữ liệu đã khôi phục” vẫn còn.</string>
+    <string name="blocked_remove_body">Xóa %1$s (%2$s) cùng các yêu cầu, lịch sử và tên trên máy của thiết bị này khỏi điện thoại này? Liên hệ đó không nhận được thông báo. Để dùng lại thiết bị, hãy chặn điện thoại này trên thiết bị kia và xóa nó khỏi Thiết bị đã chặn ở đó, rồi ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Các bản ghi trong các tệp lưu trữ mã hóa và trong “Dữ liệu đã khôi phục” vẫn còn.</string>
     <string name="blocked_linked">Pact giữ thiết bị này vì một liên kết giữa hai điện thoại cần đến nó.</string>
     <string name="blocked_retired">Pact giữ thiết bị này vì nó đã bị chặn trong một phiên bản trước của ứng dụng.</string>
     <string name="blocked_signed">Pact giữ thiết bị này vì thiết bị này đã có bản thu hồi có chữ ký.</string>
@@ -216,7 +216,7 @@
     <string name="history_check">Kiểm tra liên hệ</string>
     <string name="history_pending">Đang chờ phản hồi</string>
     <string name="history_reviewing">Đang chờ bạn quyết định</string>
-    <string name="history_approved">Đã xác nhận</string>
+    <string name="history_approved">Đã chấp thuận</string>
     <string name="history_declined">Đã từ chối</string>
     <string name="history_cancelled">Đã hủy</string>
     <string name="history_expired">Đã hết hạn</string>

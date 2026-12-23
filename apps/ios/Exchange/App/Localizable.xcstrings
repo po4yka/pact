@@ -1366,7 +1366,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folytatás után exportálja a mentett csomagot. Másolja a „out” fájlt a kívánt félnek „in” fájlként. A helyi export nem igazolja az átvételt."
+            "value": "Folytatás után exportálja a mentett csomagot. Másolja az „out” fájlt a kívánt félnek „in” fájlként. A helyi export nem igazolja az átvételt."
           }
         },
         "id": {
@@ -8910,7 +8910,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Másolja a próbakérdést a „out” fájlból a másik félnek „in” fájlként. Az ő bizonyítékát tegye erre az eszközre „in” fájlként."
+            "value": "Másolja a próbakérdést az „out” fájlból a másik félnek „in” fájlként. Az ő bizonyítékát tegye erre az eszközre „in” fájlként."
           }
         },
         "id": {
@@ -9094,7 +9094,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Másolja a kulcsajánlatot a „out” fájlból a másik félnek „in” fájlként. Az ő próbakérdését tegye erre az eszközre „in” fájlként."
+            "value": "Másolja a kulcsajánlatot az „out” fájlból a másik félnek „in” fájlként. Az ő próbakérdését tegye erre az eszközre „in” fájlként."
           }
         },
         "id": {
@@ -9278,7 +9278,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Másolja a bizonyítékot a „out” fájlból a másik félnek „in” fájlként. Kérje meg, hogy ellenőrizze. A Pact nem tudja igazolni a kézbesítést."
+            "value": "Másolja a bizonyítékot az „out” fájlból a másik félnek „in” fájlként. Kérje meg, hogy ellenőrizze. A Pact nem tudja igazolni a kézbesítést."
           }
         },
         "id": {
@@ -9646,7 +9646,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A következő művelet előtt másolja a „out” fájlt a Gyűjtőhöz. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni."
+            "value": "A következő művelet előtt másolja az „out” fájlt a Gyűjtőhöz. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni."
           }
         },
         "id": {
@@ -9830,7 +9830,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Másolja a „out” fájlt a Gyűjtőhöz. Várja meg a teljes eseményt. Tegye erre az eszközre „in” fájlként."
+            "value": "Másolja az „out” fájlt a Gyűjtőhöz. Várja meg a teljes eseményt. Tegye erre az eszközre „in” fájlként."
           }
         },
         "id": {
@@ -10014,7 +10014,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A következő művelet előtt másolja a „out” fájlt az Olvasóhoz. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni."
+            "value": "A következő művelet előtt másolja az „out” fájlt az Olvasóhoz. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni."
           }
         },
         "id": {
@@ -10198,7 +10198,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A következő művelet előtt másolja a „out” fájlt a Továbbítóhoz. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni."
+            "value": "A következő művelet előtt másolja az „out” fájlt a Továbbítóhoz. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni."
           }
         },
         "id": {
@@ -10382,7 +10382,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A következő művelet előtt másolja a „out” fájlt a Szavazóhoz. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni."
+            "value": "A következő művelet előtt másolja az „out” fájlt a Szavazóhoz. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni."
           }
         },
         "id": {
@@ -10566,7 +10566,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Másolja a „out” fájlt a másik eszközre „in” fájlként. A válaszát tegye erre az eszközre „in” fájlként."
+            "value": "Másolja az „out” fájlt a másik eszközre „in” fájlként. A válaszát tegye erre az eszközre „in” fájlként."
           }
         },
         "id": {
@@ -10750,7 +10750,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Másolja a „out” fájlt a másik eszközre „in” fájlként. Ez az eszköz nem tudja megállapítani, hogy megérkezett-e."
+            "value": "Másolja az „out” fájlt a másik eszközre „in” fájlként. Ez az eszköz nem tudja megállapítani, hogy megérkezett-e."
           }
         },
         "id": {
@@ -10934,7 +10934,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Másolja a kártyáját a „out” fájlból mindhárom másik félhez. Egyszerre csak egy kapott fájlt tegyen erre az eszközre „in” fájlként."
+            "value": "Másolja a kártyáját az „out” fájlból mindhárom másik félhez. Egyszerre csak egy kapott fájlt tegyen erre az eszközre „in” fájlként."
           }
         },
         "id": {
@@ -11118,7 +11118,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Másolja a bemutatását a „out” fájlból mindhárom másik félhez. Egyszerre csak egy kapott fájlt tegyen erre az eszközre „in” fájlként."
+            "value": "Másolja a bemutatását az „out” fájlból mindhárom másik félhez. Egyszerre csak egy kapott fájlt tegyen erre az eszközre „in” fájlként."
           }
         },
         "id": {
@@ -14798,7 +14798,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cseréljék ki a bemutatást USB-n. Mindkét eszközön másolják a „out” fájlt a másik eszközre „in” fájlként."
+            "value": "Cseréljék ki a bemutatást USB-n. Mindkét eszközön másolják az „out” fájlt a másik eszközre „in” fájlként."
           }
         },
         "id": {
@@ -14982,7 +14982,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cseréljék ki a párosítási ajánlatot USB-n. Mindkét eszközön másolják a „out” fájlt a másik eszközre „in” fájlként."
+            "value": "Cseréljék ki a párosítási ajánlatot USB-n. Mindkét eszközön másolják az „out” fájlt a másik eszközre „in” fájlként."
           }
         },
         "id": {
@@ -15902,7 +15902,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minden címzettnek külön exportáljon. A következő export felülírja a „out” fájlt."
+            "value": "Minden címzettnek külön exportáljon. A következő export felülírja az „out” fájlt."
           }
         },
         "id": {
@@ -26556,7 +26556,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renouveler et signer l’offre de clé"
+            "value": "Renouveler la clé et signer l’offre de clé"
           }
         },
         "he": {
@@ -26640,7 +26640,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rotește și semnează oferta de cheie"
+            "value": "Rotește cheia și semnează oferta de cheie"
           }
         },
         "ru": {
@@ -33808,7 +33808,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ez felülírja a „out” fájlt. Az előző X-Wing kulcs legfeljebb 24 órán át csak üzeneteket tud fogadni. Újraindítás, bizonytalan óraidő vagy újabb csere ezt az időszakot lezárja. A kérés határideje nem változik."
+            "value": "Ez felülírja az „out” fájlt. Az előző X-Wing kulcs legfeljebb 24 órán át csak üzeneteket tud fogadni. Újraindítás, bizonytalan óraidő vagy újabb csere ezt az időszakot lezárja. A kérés határideje nem változik."
           }
         },
         "id": {

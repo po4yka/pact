@@ -16481,7 +16481,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arrêter les clés précédentes maintenant"
+            "value" : "Désactiver les clés précédentes maintenant"
           }
         },
         "he" : {
@@ -17245,7 +17245,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminez d’abord les changements de clé reçus. Les demandes sont suspendues jusqu’à l’échange des clés avec chaque contact. Un autre changement ou une clé antérieure créée pour un seul contact peut arrêter immédiatement les anciennes clés."
+            "value" : "Terminez d’abord les changements de clé reçus. Les demandes sont suspendues jusqu’à l’échange des clés avec chaque contact. Un autre changement ou une clé antérieure créée pour un seul contact peut désactiver immédiatement les anciennes clés."
           }
         },
         "he" : {
@@ -17687,7 +17687,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Send det gjeldende tilbudet om enhetsnøkkel til den valgte telefonen. Lever det siste beviset for å fullføre."
+            "value" : "Send enhetens gjeldende nøkkeltilbud til den valgte telefonen. Lever det siste beviset for å fullføre."
           }
         },
         "nl" : {
@@ -30430,7 +30430,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש לבחור את הקובץ של ביטול האמון בפורמט ‎.pact ששמרת בנפרד עבור הטלפון הישן. אם במקום זאת הדפסת עותק חירום, יש לסגור את המסך הזה, להקיש על ״סריקת עותק חירום״ תחת ״מכשיר שאבד״, לשמור את קובץ Pact ולבחור אותו כאן. אם אין לך אף אחד מהם, יש לבקש מכל איש קשר לחסום את הטלפון הזה."
+            "value" : "יש לבחור את הקובץ של ביטול האמון בפורמט ‎.pact ששמרת בנפרד עבור הטלפון הישן. אם במקום זאת הדפסת עותק חירום, יש לסגור את המסך הזה, להקיש על ״סריקת עותק חירום״ תחת ״מכשיר שאבד״, לשמור את קובץ Pact ולבחור אותו כאן. אם אין לך אף אחד מהם, יש לבקש מכל איש קשר לחסום את אותו טלפון."
           }
         },
         "hi" : {
@@ -30812,7 +30812,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Pact לא הצליח לאמת את הקובץ הזה עבור הטלפון שיצר את הארכיון. יש לבחור את הקובץ של ביטול האמון בפורמט ‎.pact של הטלפון הזה. אם אין לך אותו, יש לבקש מכל איש קשר לחסום את הטלפון הזה."
+            "value" : "‏Pact לא הצליח לאמת את הקובץ הזה עבור הטלפון שיצר את הארכיון. יש לבחור את הקובץ של ביטול האמון בפורמט ‎.pact של אותו טלפון. אם אין לך אותו, יש לבקש מכל איש קשר לחסום את אותו טלפון."
           }
         },
         "hi" : {
@@ -52869,7 +52869,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nog geen antwoord. Als je het krijgt, plak het of open het bestand ervan in Verzoeken."
+            "value" : "Nog geen antwoord. Als je het krijgt, plak het dan of open het bestand ervan in Verzoeken."
           }
         },
         "pl" : {
@@ -60431,7 +60431,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este teléfono guardó el contacto. Espera a que el otro teléfono también te agregue y toca Listo. Si el emparejamiento se detiene en el otro teléfono, este no podrá abrir tus solicitudes. Toca Listo, bloquea este contacto, toca “Quitar de este teléfono” en “Dispositivos bloqueados” y vuelvan a emparejar."
+            "value" : "Este teléfono guardó el contacto. Espera a que el otro teléfono también te agregue y toca Listo. Si el emparejamiento se detiene en el otro teléfono, ese no podrá abrir tus solicitudes. Toca Listo, bloquea este contacto, toca “Quitar de este teléfono” en “Dispositivos bloqueados” y vuelvan a emparejar."
           }
         },
         "fi" : {
@@ -60843,7 +60843,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A kódok eltérnek. Ezen a telefonon semmi nem került mentésre. A másik telefonon is állítsák le. Kezdjék újra, amikor együtt vannak, és a kódot közvetlenül a másik telefonról olvassa be."
+            "value" : "A kódok eltérnek. Ezen a telefonon semmi nem került mentésre. A másik telefonon is állítsák le a párosítást. Kezdjék újra, amikor együtt vannak, és a kódot közvetlenül a másik telefonról olvassák be."
           }
         },
         "id" : {
@@ -61034,7 +61034,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ez a kód nem használható. Ezen a telefonon semmi nem került mentésre. Kezdjék újra mindkét telefonon, és olvassa be a másik telefonon lévő kódot."
+            "value" : "Ez a kód nem használható. Ezen a telefonon semmi nem került mentésre. Kezdjék újra mindkét telefonon, és olvassák be a másik telefonon lévő kódot."
           }
         },
         "id" : {
@@ -61088,7 +61088,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tego kodu nie można użyć. Nic nie zostało zapisane na tym telefonie. Zacznijcie od nowa na obu telefonach i zeskanuj kod na drugim telefonie."
+            "value" : "Tego kodu nie można użyć. Nic nie zostało zapisane na tym telefonie. Zacznijcie od nowa na obu telefonach i zeskanujcie kod na drugim telefonie."
           }
         },
         "pt-BR" : {
@@ -62968,7 +62968,7 @@
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "გადახდის მოთხოვნა კონტაქტისგან: %@"
+            "value" : "გადახდის მოთხოვნა, გამგზავნი: %@"
           }
         },
         "ko" : {
@@ -68573,7 +68573,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İstek veya yanıt artık kullanılamıyor. Hâlâ ihtiyacınız varsa yeni bir istek başlatın veya bir istek isteyin."
+            "value" : "İstek veya yanıt artık kullanılamıyor. Hâlâ ihtiyacınız varsa yeni bir istek başlatın veya karşı taraftan yeni bir istek göndermesini isteyin."
           }
         },
         "uk" : {
@@ -101813,7 +101813,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Локальна назва"
+            "value" : "Локальне ім’я"
           }
         },
         "vi" : {
@@ -103150,7 +103150,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Змінити локальну назву"
+            "value" : "Змінити локальне ім’я"
           }
         },
         "vi" : {
@@ -103723,7 +103723,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Прибрати локальну назву"
+            "value" : "Прибрати локальне ім’я"
           }
         },
         "vi" : {
@@ -103914,7 +103914,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зберегти локальну назву"
+            "value" : "Зберегти локальне ім’я"
           }
         },
         "vi" : {
@@ -124094,7 +124094,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "먼저 “암호화한 아카이브 저장”을 탭하세요. 그런 다음 이 키를 적어 두고 파일과 따로 보관하세요. Pact는 키를 다시 보여 줄 수 없어요. 키를 저장하기 전에 Pact가 잠기면 새 아카이브를 만드세요."
+            "value" : "먼저 “암호화한 아카이브 저장”을 탭하세요. 그런 다음 이 키를 적어 두고 파일과 따로 보관하세요. Pact는 키를 다시 보여 줄 수 없어요. 키를 따로 보관하기 전에 Pact가 잠기면 새 아카이브를 만드세요."
           }
         },
         "ms" : {
@@ -124154,7 +124154,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Önce “Şifreli arşivi kaydet” düğmesine dokunun. Ardından Bu anahtarı bir yere yazın ve dosyadan ayrı saklayın. Pact onu yeniden gösteremez. Anahtarı saklamadan Pact kilitlenirse yeni bir arşiv oluşturun."
+            "value" : "Önce “Şifreli arşivi kaydet” düğmesine dokunun. Ardından bu anahtarı bir yere yazın ve dosyadan ayrı saklayın. Pact onu yeniden gösteremez. Anahtarı saklamadan Pact kilitlenirse yeni bir arşiv oluşturun."
           }
         },
         "uk" : {
@@ -129215,7 +129215,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact इस फ़ोन से नीचे वाला डिवाइस, उसके अनुरोध, इतिहास और स्थानीय नाम मिटा देगा। संपर्क को कोई संदेश नहीं मिलता। डिवाइस को फिर इस्तेमाल करने के लिए, दूसरे डिवाइस पर इस फ़ोन को ब्लॉक करें और वहाँ “ब्लॉक किए गए डिवाइस” से इसे हटाएँ, फिर दोबारा पेयर करें। अगर दूसरा डिवाइस इस फ़ोन को नहीं हटा सकता, तो आप फिर पेयर नहीं कर सकते। “एन्क्रिप्टेड आर्काइव” के रिकॉर्ड बने रहते हैं।"
+            "value" : "Pact इस फ़ोन से नीचे वाला डिवाइस, उसके अनुरोध, इतिहास और लोकल नाम मिटा देगा। संपर्क को कोई संदेश नहीं मिलता। डिवाइस को फिर इस्तेमाल करने के लिए, दूसरे डिवाइस पर इस फ़ोन को ब्लॉक करें और वहाँ “ब्लॉक किए गए डिवाइस” से इसे हटाएँ, फिर दोबारा पेयर करें। अगर दूसरा डिवाइस इस फ़ोन को नहीं हटा सकता, तो आप फिर पेयर नहीं कर सकते। “एन्क्रिप्टेड आर्काइव” के रिकॉर्ड बने रहते हैं।"
           }
         },
         "hu" : {
@@ -129323,7 +129323,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact xóa thiết bị dưới đây cùng các yêu cầu, lịch sử và tên cục bộ của nó khỏi điện thoại này. Liên hệ đó không nhận được thông báo. Để dùng lại thiết bị, hãy chặn điện thoại này trên thiết bị kia và xóa nó khỏi Thiết bị đã chặn ở đó, rồi ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Các bản ghi trong Bản lưu trữ mã hóa vẫn còn."
+            "value" : "Pact xóa thiết bị dưới đây cùng các yêu cầu, lịch sử và tên trên máy của nó khỏi điện thoại này. Liên hệ đó không nhận được thông báo. Để dùng lại thiết bị, hãy chặn điện thoại này trên thiết bị kia và xóa nó khỏi Thiết bị đã chặn ở đó, rồi ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Các bản ghi trong Bản lưu trữ mã hóa vẫn còn."
           }
         },
         "zh-Hans" : {

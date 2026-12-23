@@ -107,7 +107,7 @@
     <string name="inbox_action_paste">Uit een bericht plakken</string>
     <string name="inbox_incoming">Contactcontrole van %1$s</string>
     <string name="inbox_outgoing">Contactcontrole voor %1$s</string>
-    <string name="inbox_outgoing_waiting">Nog geen antwoord. Als je het krijgt, plak het of open het bestand ervan in Verzoeken.</string>
+    <string name="inbox_outgoing_waiting">Nog geen antwoord. Als je het krijgt, plak het dan of open het bestand ervan in Verzoeken.</string>
     <string name="inbox_answer">Je antwoord aan %1$s</string>
     <string name="inbox_resend_request">Dit verzoek sturen</string>
     <string name="inbox_resend_answer">Dit antwoord sturen</string>

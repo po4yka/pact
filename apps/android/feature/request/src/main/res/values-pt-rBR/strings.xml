@@ -230,7 +230,7 @@
     <string name="history_revoked">Dispositivo revogado</string>
     <string name="history_peer_revoked">Solicitação encerrada porque o dispositivo do contato foi revogado</string>
     <string name="history_invalid">Nenhuma decisão verificada</string>
-    <string name="inbox_payment_from">Pedido de pagamento de %1$s</string>
+    <string name="inbox_payment_from">Pedido de pagamento recebido de %1$s</string>
     <string name="inbox_request_to">Solicitação para %1$s</string>
     <string name="book_rotation_pending">Troca de chave não concluída. Em Contatos, abra Gerenciar dispositivos e recuperação → Trocar chave de recebimento.</string>
     <string name="book_not_sendable">Esta mensagem expirou ou mudou. Confira o contato antes de enviar de novo.</string>

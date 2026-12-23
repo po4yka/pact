@@ -221,7 +221,7 @@
     <string name="history_check">Semakan kenalan</string>
     <string name="history_pending">Menunggu balasan</string>
     <string name="history_reviewing">Menunggu keputusan anda</string>
-    <string name="history_approved">Disahkan</string>
+    <string name="history_approved">Diluluskan</string>
     <string name="history_declined">Ditolak</string>
     <string name="history_cancelled">Dibatalkan</string>
     <string name="history_expired">Tamat tempoh</string>

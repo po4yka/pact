@@ -159,8 +159,8 @@
     <string name="pairing_waiting_title">Várakozás a befejezésre</string>
     <string name="pairing_waiting_text">Ez a telefon mentette a névjegyet. Várja meg, amíg a másik telefon is felveszi Önt, majd koppintson a Kész gombra. Ha a párosítás a másik telefonon leáll, az nem tudja megnyitni az Ön kéréseit. Koppintson a Kész gombra, tiltsa le ezt a névjegyet, a „Letiltott eszközök” részben koppintson az „Eltávolítás erről a telefonról” gombra, majd párosítson újra.</string>
     <string name="pairing_stopped_title">A párosítás leállt</string>
-    <string name="pairing_stopped_mismatch">A kódok eltérnek. Ezen a telefonon semmi nem került mentésre. A másik telefonon is állítsák le. Kezdjék újra, amikor együtt vannak, és a kódot közvetlenül a másik telefonról olvassa be.</string>
-    <string name="pairing_stopped_code">Ez a kód nem használható. Ezen a telefonon semmi nem került mentésre. Kezdjék újra mindkét telefonon, és olvassa be a másik telefonon lévő kódot.</string>
+    <string name="pairing_stopped_mismatch">A kódok eltérnek. Ezen a telefonon semmi nem került mentésre. A másik telefonon is állítsák le a párosítást. Kezdjék újra, amikor együtt vannak, és a kódot közvetlenül a másik telefonról olvassák be.</string>
+    <string name="pairing_stopped_code">Ez a kód nem használható. Ezen a telefonon semmi nem került mentésre. Kezdjék újra mindkét telefonon, és olvassák be a másik telefonon lévő kódot.</string>
     <string name="pairing_stopped_failure">A Pact nem tudta befejezni a párosítást. Ezen a telefonon semmi nem került mentésre. Kezdjék újra mindkét telefonon.</string>
     <string name="pairing_stopped_again">Újrakezdés</string>
     <string name="prompt_request">A kérés aláírása</string>

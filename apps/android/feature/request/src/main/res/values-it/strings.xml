@@ -230,7 +230,7 @@
     <string name="history_revoked">Dispositivo revocato</string>
     <string name="history_peer_revoked">Richiesta chiusa perché il dispositivo del contatto è stato revocato</string>
     <string name="history_invalid">Nessuna decisione verificata</string>
-    <string name="inbox_payment_from">Richiesta di pagamento di %1$s</string>
+    <string name="inbox_payment_from">Richiesta di pagamento da %1$s</string>
     <string name="inbox_request_to">Richiesta per %1$s</string>
     <string name="book_rotation_pending">Cambio di chiave non completato. In Contatti, apri Gestisci dispositivi e recupero → Cambia chiave di ricezione.</string>
     <string name="book_not_sendable">Questo messaggio è scaduto o è cambiato. Controlla il contatto prima di inviare di nuovo.</string>

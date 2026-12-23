@@ -162,7 +162,7 @@
     <string name="pairing_waiting_text">Ten telefon zapisał kontakt. Poczekaj, aż drugi telefon również Cię doda, a potem dotknij „Gotowe”. Jeśli parowanie przerwie się na drugim telefonie, nie będzie on mógł otwierać Twoich próśb. Dotknij „Gotowe”, zablokuj ten kontakt, dotknij „Usuń z tego telefonu” na ekranie „Zablokowane urządzenia”, a potem sparujcie się ponownie.</string>
     <string name="pairing_stopped_title">Parowanie zatrzymane</string>
     <string name="pairing_stopped_mismatch">Kody są różne. Nic nie zostało zapisane na tym telefonie. Przerwijcie też na drugim telefonie. Zacznijcie od nowa, gdy będziecie razem, i zeskanujcie kod bezpośrednio z drugiego telefonu.</string>
-    <string name="pairing_stopped_code">Tego kodu nie można użyć. Nic nie zostało zapisane na tym telefonie. Zacznijcie od nowa na obu telefonach i zeskanuj kod na drugim telefonie.</string>
+    <string name="pairing_stopped_code">Tego kodu nie można użyć. Nic nie zostało zapisane na tym telefonie. Zacznijcie od nowa na obu telefonach i zeskanujcie kod na drugim telefonie.</string>
     <string name="pairing_stopped_failure">Pact nie mógł dokończyć parowania. Nic nie zostało zapisane na tym telefonie. Zacznijcie od nowa na obu telefonach.</string>
     <string name="pairing_stopped_again">Zacznij od nowa</string>
     <string name="prompt_request">Podpisz prośbę</string>

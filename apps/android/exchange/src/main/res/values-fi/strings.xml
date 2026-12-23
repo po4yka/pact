@@ -91,7 +91,7 @@
     <string name="propose_vote">Äänestä testioikeuden poistamisesta</string>
     <string name="confirm_vote">Tarkista laite ja laajuus. Molemmat äänet vaaditaan. Tämä ääni vaatii kaksi valtuutusta. Lopeta testi, jos olet eri mieltä.</string>
     <string name="collect_vote">Vain sinun äänesi on valmis. Käytäntö ei ole muuttunut. Tallenna Äänestäjän salattu ääni tälle laitteelle ”in”-tiedostoksi.</string>
-    <string name="vote_ready">Kopioi salattu äänesi, tiedosto ”out”, Kerääjälle. Yksi ääni ei voi muuttaa käytäntöä. Odota Kerääjältä valmista tapahtumaa.</string>
+    <string name="vote_ready">Kopioi salattu äänesi tiedostosta ”out” Kerääjälle. Yksi ääni ei voi muuttaa käytäntöä. Odota Kerääjältä valmista tapahtumaa.</string>
     <string name="from_collector">Tallenna Kerääjän valmis tapahtuma tälle laitteelle ”in”-tiedostoksi.</string>
     <string name="from_relay">Tallenna Välittäjän edelleen lähettämä tapahtuma tälle laitteelle ”in”-tiedostoksi.</string>
     <string name="no_circle_at_relay">Välittäjällä ei ole yhteistä piiriä, eikä se voi välittää tapahtumaa sinulle. Lukija voi silti varmentaa saapuvan identiteettitapahtuman.</string>

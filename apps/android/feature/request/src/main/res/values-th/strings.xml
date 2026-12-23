@@ -221,7 +221,7 @@
     <string name="history_check">การตรวจสอบผู้ติดต่อ</string>
     <string name="history_pending">รอคำตอบ</string>
     <string name="history_reviewing">รอการตัดสินใจของคุณ</string>
-    <string name="history_approved">ยืนยันแล้ว</string>
+    <string name="history_approved">อนุมัติแล้ว</string>
     <string name="history_declined">ปฏิเสธแล้ว</string>
     <string name="history_cancelled">ยกเลิกแล้ว</string>
     <string name="history_expired">หมดอายุแล้ว</string>

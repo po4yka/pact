@@ -83,7 +83,7 @@
     <string name="quorum_disclosure">A továbbítással az Olvasó megismeri a tesztidentitást és annak szabályváltozását. Az indítás lecseréli a korábbi tesztkulcsot és kapcsolatokat. Hagyja nyitva ezt a képernyőt.</string>
     <string name="start_quorum">Kvórumteszt indítása</string>
     <string name="quorum_settings">Ez az eszköz: %1$s\nHatókör: %2$s\n%3$s</string>
-    <string name="share_roster">A folytatás előtt másolja a „out” fájlt mindhárom másik félhez. Egyszerre egy kapott fájlt tegyen erre az eszközre „in” fájlként. Beolvasva: %1$s/3.</string>
+    <string name="share_roster">A folytatás előtt másolja az „out” fájlt mindhárom másik félhez. Egyszerre egy kapott fájlt tegyen erre az eszközre „in” fájlként. Beolvasva: %1$s/3.</string>
     <string name="read_card">Következő kártya beolvasása</string>
     <string name="next_intro">Következő bemutatás beolvasása</string>
     <string name="quorum_compare">%1$s/2. ellenőrzés. Személyesen hasonlítsák össze a teljes kódot mind a négy képernyőn. Ellenőrizzenek minden szerepet, hatókört és kört. Ha bármi eltér, fejezzék be a tesztet.</string>
@@ -91,7 +91,7 @@
     <string name="propose_vote">Szavazás a tesztjogosultság elvételéről</string>
     <string name="confirm_vote">Ellenőrizze az eszközt és a hatókört. Mindkét szavazat szükséges. Ehhez a szavazathoz két engedélyezés kell. Ha nem ért egyet, fejezze be a tesztet.</string>
     <string name="collect_vote">Még csak az Ön szavazata kész. A szabály nem változott. Tegye a Szavazó titkosított szavazatát erre az eszközre „in” fájlként.</string>
-    <string name="vote_ready">Másolja a titkosított szavazatát a „out” fájlból a Gyűjtőhöz. Egyetlen szavazat nem módosíthatja a szabályt. Várja meg a teljes eseményt a Gyűjtőtől.</string>
+    <string name="vote_ready">Másolja a titkosított szavazatát az „out” fájlból a Gyűjtőhöz. Egyetlen szavazat nem módosíthatja a szabályt. Várja meg a teljes eseményt a Gyűjtőtől.</string>
     <string name="from_collector">Tegye a Gyűjtőtől kapott teljes eseményt erre az eszközre „in” fájlként.</string>
     <string name="from_relay">Tegye a Továbbítótól továbbított eseményt erre az eszközre „in” fájlként.</string>
     <string name="no_circle_at_relay">A Továbbítónál nincs közös kör, ezért nem tud Önnek továbbítani. Az Olvasó ettől még ellenőrizhet egy bejövő identitáseseményt.</string>
@@ -100,8 +100,8 @@
     <string name="event_applied">Mindkét szavazat ellenőrizve, a 2. verzió itt alkalmazva.</string>
     <string name="event_duplicate">Ismétlődő esemény. A helyi szabály nem változott újra.</string>
     <string name="event_conflict">Ellentmondó események. A további műveletek le vannak tiltva. Fejezzék be a tesztet mind a négy eszközön.</string>
-    <string name="copy_event">A következő művelet előtt másolja a „out” fájlt ide: %1$s. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni.</string>
-    <string name="separate_exports">Minden címzettnek külön exportáljon. A következő export felülírja a „out” fájlt.</string>
+    <string name="copy_event">A következő művelet előtt másolja az „out” fájlt ide: %1$s. A Pact nem tudja igazolni a kézbesítést, és a példányt nem tudja visszahívni.</string>
+    <string name="separate_exports">Minden címzettnek külön exportáljon. A következő export felülírja az „out” fájlt.</string>
     <string name="to_voter">Exportálás a Szavazónak</string>
     <string name="to_relay">Exportálás a Továbbítónak</string>
     <string name="to_reader">Továbbítás az Olvasónak</string>

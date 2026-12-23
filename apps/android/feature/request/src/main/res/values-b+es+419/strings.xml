@@ -158,7 +158,7 @@
     <string name="pairing_confirm_text">Vas a agregar el dispositivo “%1$s” como contacto. Pueden enviarse comprobaciones de contacto, solicitudes de pago y propuestas de acciones. Cada respuesta necesita una confirmación en el teléfono que responde. Agrégalo solo si comparaste ambos códigos con esta persona frente a ti.</string>
     <string name="pairing_confirm_add">Agregar contacto</string>
     <string name="pairing_waiting_title">Esperando que se complete</string>
-    <string name="pairing_waiting_text">Este teléfono guardó el contacto. Espera a que el otro teléfono también te agregue y toca Listo. Si el emparejamiento se detiene en el otro teléfono, este no podrá abrir tus solicitudes. Toca Listo, bloquea este contacto, toca “Quitar de este teléfono” en “Dispositivos bloqueados” y vuelvan a emparejar.</string>
+    <string name="pairing_waiting_text">Este teléfono guardó el contacto. Espera a que el otro teléfono también te agregue y toca Listo. Si el emparejamiento se detiene en el otro teléfono, ese no podrá abrir tus solicitudes. Toca Listo, bloquea este contacto, toca “Quitar de este teléfono” en “Dispositivos bloqueados” y vuelvan a emparejar.</string>
     <string name="pairing_stopped_title">El emparejamiento se detuvo</string>
     <string name="pairing_stopped_mismatch">Los códigos son distintos. No se guardó nada en este teléfono. Deténganse también en el otro teléfono. Comiencen de nuevo cuando se reúnan en persona y escaneen el código directamente del otro teléfono.</string>
     <string name="pairing_stopped_code">Este código no se puede usar. No se guardó nada en este teléfono. Comiencen de nuevo en ambos teléfonos y escanea el código del otro teléfono.</string>
