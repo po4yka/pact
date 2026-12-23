@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Kasa erişimine izin verin</string>
     <string name="vault_prompt_subtitle">Bu anahtar işlemi için biyometrik bilginizi veya cihaz kimlik doğrulamanızı kullanın.</string>
     <string name="tab_vault">Kasa</string>
     <string name="shortcut_open">Pact’i aç</string>
-    <string name="shortcut_lock_short">Kasayı kilitle</string>
-    <string name="shortcut_lock_long">Kasayı kilitle</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Kasayı kilitle</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Kasayı kilitle</string>
     <string name="preview_payment">Ödeme isteğini önizle</string>
     <string name="contacts_prompt_title">Kayıtlı kişileri aç</string>
     <string name="tab_examples">Örnekler</string>

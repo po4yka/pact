@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="review_title">İsteği incele</string>
+    <string name="review_title" tools:ignore="DuplicateStrings">İsteği incele</string>
     <string name="review_close">İsteği kapat</string>
     <string name="review_question_contact_check">Yukarıdaki cihaz bir kişi kontrolü istiyor. Yanıtlamak istiyor musunuz?</string>
     <string name="review_question_claim">Bu ödemeyi siz mi istediniz?</string>
@@ -107,11 +107,11 @@
     <string name="inbox_action_paste">Mesajdan yapıştır</string>
     <string name="inbox_incoming">Gelen kişi kontrolü: %1$s</string>
     <string name="inbox_outgoing">Giden kişi kontrolü: %1$s</string>
-    <string name="inbox_outgoing_waiting">Yanıt bekleniyor</string>
+    <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">Yanıt bekleniyor</string>
     <string name="inbox_answer">Yanıtınızın alıcısı: %1$s</string>
     <string name="inbox_resend_request">İsteği yeniden gönder</string>
     <string name="inbox_resend_answer">Yanıtı yeniden gönder</string>
-    <string name="inbox_review_request">İsteği incele</string>
+    <string name="inbox_review_request" tools:ignore="DuplicateStrings">İsteği incele</string>
     <string name="inbox_end_session">Oturumu bitir</string>
     <string name="inbox_end_session_title">Oturum bitirilsin mi?</string>
     <string name="inbox_end_session_text">Pact eşleştirilen cihazı ve açık istekleri unutur. Devam etmek için yeniden eşleşin.</string>
@@ -207,7 +207,7 @@
     <string name="history_status">%1$s · %2$s</string>
     <string name="history_payment">Ödeme sorusu</string>
     <string name="history_check">Kişi kontrolü</string>
-    <string name="history_pending">Yanıt bekleniyor</string>
+    <string name="history_pending" tools:ignore="DuplicateStrings">Yanıt bekleniyor</string>
     <string name="history_reviewing">Kararınız bekleniyor</string>
     <string name="history_approved">Teyit edildi</string>
     <string name="history_declined">Reddedildi</string>
