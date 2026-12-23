@@ -10,6 +10,8 @@ import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -20,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -100,7 +103,7 @@ private fun ManagementTools(
     radio: RadioUi,
     haptics: TransferHaptics,
 ) {
-    var managing by remember { mutableStateOf(false) }
+    var managing by retain { mutableStateOf(false) }
     TransferButton(
         if (managing) R.string.device_hide else R.string.device_manage,
     ) {
@@ -124,7 +127,9 @@ internal fun TransferNotice(message: Int?, dismiss: () -> Unit) {
     if (message != null)
         AlertDialog(
             onDismissRequest = dismiss,
-            text = { Text(stringResource(message)) },
+            text = {
+                Text(stringResource(message), Modifier.verticalScroll(rememberScrollState()))
+            },
             confirmButton = {
                 ProtectWindow()
                 TransferButton(R.string.transfer_close, dismiss)
@@ -137,7 +142,9 @@ internal fun TransferConfirm(action: Int, body: String, accept: () -> Unit, canc
     AlertDialog(
         onDismissRequest = cancel,
         title = { Text(stringResource(action)) },
-        text = { Text(body, Modifier.sensitiveData()) },
+        text = {
+            Text(body, Modifier.verticalScroll(rememberScrollState()).sensitiveData())
+        },
         confirmButton = {
             ProtectWindow()
             TransferButton(action, accept)
