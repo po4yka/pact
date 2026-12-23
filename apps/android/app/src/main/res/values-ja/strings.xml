@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">保管庫へのアクセスを認可</string>
+    <string name="vault_prompt_subtitle">この鍵操作には、生体認証または端末の認証情報を使ってください。</string>
+    <string name="tab_vault">保管庫</string>
+    <string name="shortcut_open">Pactを開く</string>
+    <string name="shortcut_lock_short">保管庫をロック</string>
+    <string name="shortcut_lock_long">保管庫をロックする</string>
+    <string name="preview_payment">支払いリクエストをプレビュー</string>
+    <string name="contacts_prompt_title">保存した連絡先を開く</string>
+    <string name="tab_examples">例</string>
+    <string name="tab_codes">コード</string>
+    <string name="tab_settings">設定</string>
+    <string name="practice_contacts">連絡先を開く</string>
+    <string name="practice_requests">リクエストを開く</string>
+    <string name="settings_practice">練習</string>
+    <string name="settings_help">ヘルプ</string>
+    <string name="practice_finish">練習を終了</string>
+    <string name="practice_codes">サンプルコードを照合</string>
+    <string name="practice_replies">サンプルの回答を読む</string>
+    <string name="system_settings">Pactのシステム設定</string>
+    <string name="about_pact">Pactについて</string>
+    <string name="mode_trial">トライアルモードです。ペアリングするかテストのやり取りを再開するには、「連絡先」を開いてください。</string>
+    <string name="mode_local">ローカルモードです。サンプルの回答を試せます。下書きはプレビューできますが、送信はできません。</string>
+    <string name="import_lock">画面ロックを設定してから、共有された項目をもう一度開いてください。</string>
+    <string name="import_unavailable">Pactはこの項目を開けませんでした。画面収録中の場合は停止してから、項目をもう一度開いてください。</string>
+    <string name="import_retry">もう一度開く</string>
+    <string name="import_close">閉じる</string>
+</resources>

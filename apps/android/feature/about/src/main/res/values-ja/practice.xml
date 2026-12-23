@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">練習</string>
+    <string name="request_lesson">回答を読む</string>
+    <string name="request_notice">練習専用です。この練習ではリクエストを送信しません。</string>
+    <string name="request_question">何がわかりますか。</string>
+    <string name="contact_lesson">2つのコードを照合</string>
+    <string name="contact_notice">サンプルコードです。端末はペアリングされません。</string>
+    <string name="contact_instruction">各ペアを照合してください。印は読んでいる位置を覚えるためだけのものです。</string>
+    <string name="contact_same">すべての行が一致</string>
+    <string name="contact_explain">対面では、それぞれの端末に1列ずつ表示されます。同じ番号の行を照合してください。1文字でも違えば中止してください。</string>
+    <string name="contact_equal">すべての行が一致しています。実際の確認では、一緒にいる相手が誰かも確認する必要があります。</string>
+    <string name="contact_difference">%1$s行目のコードが異なります。照合を中止してください。</string>
+    <string name="contact_row">%1$s行目</string>
+    <string name="contact_retry">新しいコード</string>
+    <string name="lesson_correct">正解</string>
+    <string name="lesson_review">解説を確認してください</string>
+    <string name="lesson_next">次の例</string>
+    <string name="lesson_reset">最初からやり直す</string>
+    <string name="lesson_count">例 %1$s／%2$s</string>
+    <string name="request_decline">端末は拒否に署名しました。両方の署名は有効です。</string>
+    <string name="request_decline_why">署名から、どの端末の鍵が回答に署名したかがわかります。端末はリクエストを拒否しました。</string>
+    <string name="request_expired">回答が届く前に期限が過ぎました。</string>
+    <string name="request_expired_why">遅れた回答では、このリクエストを確認できません。必要に応じて新しい確認を始めてください。</string>
+    <string name="request_invalid">署名が想定された鍵と一致しません。</string>
+    <string name="request_invalid_why">この回答は信頼できません。対面で一緒に鍵を確認してください。</string>
+    <string name="request_unknown">回答の送信結果を検証する前に、アプリが終了しました。</string>
+    <string name="request_unknown_why">もう一度試す前に、保存された状態を確認してください。中断されたことは、送信に失敗した証明ではありません。</string>
+    <string name="request_approve">端末は承認に署名しました。両方の署名と期限の確認は成功しました。</string>
+    <string name="request_approve_why">端末はこのリクエストを承認しました。支払いが行われた証明ではありません。</string>
+    <string name="approved">リクエスト承認済み</string>
+    <string name="declined">リクエスト拒否済み</string>
+    <string name="invalid">回答を検証できませんでした</string>
+    <string name="expired">期限切れ</string>
+    <string name="unknown">結果不明</string>
+    <string name="requests_title">サンプルの回答</string>
+    <string name="contacts_title">サンプルコード</string>
+    <string name="lesson_your_answer">あなたの回答：%1$s</string>
+    <string name="lesson_correct_answer">正しい回答：%1$s</string>
+    <string name="contact_marked">印を付けた行：%1$s／%2$s</string>
+    <string name="contact_different">コードが異なります</string>
+    <string name="contact_which">どの行が違いますか。</string>
+    <string name="contact_back">コードに戻る</string>
+</resources>

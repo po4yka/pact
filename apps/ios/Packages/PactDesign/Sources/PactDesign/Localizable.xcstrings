@@ -35,6 +35,12 @@
             "value" : "Modifica proposta"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未検証"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -74,6 +80,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parti del codice lette: %lld di %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取ったコードの部分：%lld／%lld"
           }
         },
         "ru" : {
@@ -118,6 +130,12 @@
             "value" : "I dati delle chiavi potrebbero non essere aggiornati"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鍵データが古い可能性があります"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -158,6 +176,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nuove chiavi in attesa di verifica"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい鍵が確認待ちです"
           }
         },
         "ru" : {
@@ -202,6 +226,12 @@
             "value" : "Non verificato"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対面で検証済み"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -241,6 +271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact nasconde il suo contenuto mentre lo schermo viene registrato, duplicato o condiviso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面の収録、ミラーリング、共有の間、Pactは内容を非表示にします。"
           }
         },
         "ru" : {
@@ -285,6 +321,12 @@
             "value" : "In pausa su questo dispositivo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末で一時停止中"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -324,6 +366,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lettura del codice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードを読み取り中"
           }
         },
         "ru" : {
@@ -368,6 +416,12 @@
             "value" : "Revocato"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り消し済み"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -408,6 +462,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verificato di persona"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対面で確認済み"
           }
         },
         "ru" : {

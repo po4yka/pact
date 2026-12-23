@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">新しいリクエスト</string>
+    <string name="camera_unavailable">現在、Pactはカメラでコードを読み取れません。この画面を閉じてもう一度お試しください。この画面にファイルを使う方法がある場合は、ファイルも使えます。</string>
+    <string name="welcome_practice_text">このテスト版では、保管庫の作成、連絡先とのペアリング、リクエストの送信ができます。練習はサンプルデータを使います。端末のペアリングやリクエストの送信は行いません。</string>
+</resources>
