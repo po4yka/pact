@@ -34,7 +34,7 @@
     <string name="device_proof_ready">Bu kanıtı ana telefonunuza gönderin. Dosya iki cihazın da kimliğini gösterir.</string>
     <string name="device_admit">Ana telefon · Kanıtı aç</string>
     <string name="device_admit_confirm">Şu cihaza bir bağlantı imzalansın mı? Cihaz: %1$s. Yalnızca kendi telefonunuzu bağlayın. Sonrasında onu kısıtlayabilir veya güvenini geri alabilirsiniz. Her kişinin yine ayrıca eşleşmesi gerekir.</string>
-    <string name="device_event_ready">Bu imzalı dosyayı yeni telefona gönderin. Dosya iki telefonun da kimliğini gösterir. Her alıcı iki telefonla ayrı ayrı eşleşmelidir.</string>
+    <string name="device_event_ready">Bu imzalı dosyayı yeni telefona gönderin. Dosya iki telefonun da kimliğini gösterir. Her alıcı iki telefonun her biriyle eşleşmelidir.</string>
     <string name="device_accept">İmzalı bir bağlantı aç</string>
     <string name="device_accept_confirm">İki cihaz kimliğini de kontrol edin. Ana telefon, imzalı güncellemelerle ikinci telefonu kısıtlayabilir veya güvenini kalıcı olarak geri alabilir. Her kişinin bu güncellemeleri ayrıca doğrulaması gerekir. Bu bağlantı kaydedilsin mi?</string>
     <string name="device_accepted">İmzalı bağlantı doğrulandı ve kaydedildi.</string>
@@ -160,9 +160,9 @@
     <string name="remote_telegram">Telegram · Asıl gizli sohbeti aynı cihazda, yalnızca bu veri alışverişinden önce anahtar görselini bağımsız olarak doğruladıysanız kullanın. Yeni bir gizli sohbet veya bulut sohbeti kontroller için kullanılamaz.</string>
     <string name="remote_imessage">iMessage · Apple cihazlarında Mesajlar → ad → Kişiyi Doğrula yolunu açın. İki kişinin de Kişi Anahtarı Doğrulaması’nı açmış ve birbirini daha önce doğrulamış olması gerekir. Bir uyarı görürseniz veya SMS, MMS ya da RCS’ye geçilirse durun.</string>
     <string name="remote_offer">Daveti gönderin. Yanıtı burada açın. Bu cihaz henüz doğrulanmadı.</string>
-    <string name="remote_first">Kontrol 1/2. Her kişi kendi Pact kodunu gönderir. Kodlar farklıdır. Aldığınız mesajın tamamını yapıştırın.</string>
+    <string name="remote_first">İki kontrolün ilki. Her kişi kendi Pact kodunu gönderir. Kodlar farklıdır. Aldığınız mesajın tamamını yapıştırın.</string>
     <string name="remote_introduction">İlk dosya sohbetine dönün. Her kişi kendi tanıştırmasını göndermeli ve diğer dosyayı açmalı.</string>
-    <string name="remote_second">Kontrol 2/2. Yeni kodunuzu aynı doğrulanmış sohbette gönderin. Diğer kişiden gelen yeni kodu yapıştırın.</string>
+    <string name="remote_second">İki kontrolün ikincisi. Yeni kodunuzu aynı doğrulanmış sohbette gönderin. Diğer kişiden gelen yeni kodu yapıştırın.</string>
     <string name="remote_confirm">Cihazı ve tanığı inceleyin. Bitirmek için iki cihazın da imzalaması gerekir.</string>
     <string name="remote_receipt">Kişi beklemede. İmzalı teyitleri ilk dosya sohbetinde karşılıklı gönderin. İki kişinin de diğer teyidi açması gerekir.</string>
     <string name="remote_saved">Yalnızca kişi kontrolleri için bu cihaza kaydedildi. Diğer kişiye sizi de kaydedip kaydetmediğini sorun.</string>

@@ -83,7 +83,7 @@
     <string name="quorum_disclosure">İletim, Okuyucu’ya test kimliğini ve politika değişikliğini bildirir. Başlattığınızda önceki test anahtarı ve yolları değiştirilir. Bu ekranı açık tutun.</string>
     <string name="start_quorum">Yeterli çoğunluk testini başlat</string>
     <string name="quorum_settings">Bu cihaz: %1$s\nKapsam: %2$s\n%3$s</string>
-    <string name="share_roster">Devam etmeden önce “out” dosyasını üç karşı tarafa da kopyalayın. Karşı taraf dosyalarını bu cihazın “in” dosyasına teker teker yazın. Okunan: %1$s/3.</string>
+    <string name="share_roster">Devam etmeden önce “out” dosyasını üç karşı tarafa da kopyalayın. Karşı taraf dosyalarını bu cihazın “in” dosyasına her seferinde bir tane olacak şekilde yazın. Okunan: %1$s/3.</string>
     <string name="read_card">Sonraki kartı oku</string>
     <string name="next_intro">Sonraki tanıştırmayı oku</string>
     <string name="quorum_compare">Kontrol %1$s/2. Kodun tamamını dört ekranda yüz yüze karşılaştırın. Her rolü, kapsamı ve çevreyi kontrol edin. Herhangi bir fark varsa testi bitirin.</string>
@@ -146,8 +146,8 @@
     <string name="waiting_for_file">Dosya bekleniyor</string>
     <string name="show_current_code">Şu anki kodu göster</string>
     <string name="code_unavailable">Kod kullanılamıyor. Bu testi bitirin.</string>
-    <string name="first_code">Karşılaştırma 1/2 · Açık veri</string>
-    <string name="second_code">Karşılaştırma 2/2 · Şifreli veri</string>
+    <string name="first_code">İki karşılaştırmanın ilki · Açık veri</string>
+    <string name="second_code">İki karşılaştırmanın ikincisi · Şifreli veri</string>
     <string name="contact_approved">Eşleştirilen cihaz test kişi kontrolünü teyit etti</string>
     <string name="contact_declined">Eşleştirilen cihaz test kişi kontrolünü reddetti</string>
     <string name="paired_device">Eşleştirilen cihaz\n%1$s</string>

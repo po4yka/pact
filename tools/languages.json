@@ -18,6 +18,20 @@
     "\\b(?:полностью|абсолютно|совершенно|гарантированно|на\\s+100\\s*%)\\s+(?:безопасн|защищ[её]н|над[её]жн)",
     "\\bвоенного\\s+уровня\\b"
   ],
+  "it": [
+    "\\b(?:inviolabil|infrangibil|impenetrabil|invulnerabil)[ei]\\b",
+    "\\b(?:inattaccabil[ei]|indecifrabil[ei]|(?:non\\s+|in)hackerabil[ei]|a\\s+prova\\s+di\\s+hacker)\\b",
+    "\\b(?:a\\s+prova\\s+di|(?:sicur[aeio]|resistent[ei]|immun[ei]|protett[aeio])\\s+(?:contro(?:\\s+(?:il|i|gli))?|a|al|ai|agli|da|dal|dai|dagli))\\s+(?:attacc(?:o|hi)\\s+)?(?:(?:di|da|con)\\s+)?(?:computer\\s+)?(?:quantum|quantistic)",
+    "\\b(?:frod[ei]|truff[ae]|intrusion[ei]|attacc(?:o|hi)|falsificazion[ei]|contraffazion[ei])\\s+(?:(?:è|sono)\\s+)?impossibil[ei]\\b(?!\\s+da\\b)",
+    "\\bimpossibil[ei]\\s+(?:(?:da\\s+)?(?:violare|hackerare|falsificare|contraffare)|da\\s+decifrare)\\b",
+    "\\b(?:(?:al\\s+)?100\\s*%|completamente|totalmente|perfettamente|assolutamente)\\s+(?:sicur[aeio]|protett[aeio])(?!\\w)",
+    "\\bsicur[aeio]\\s+al\\s+100\\s*%",
+    "\\b(?:sicurezza\\s+garantita|garantit[aeio]\\s+sicur[aeio])\\b",
+    "\\b(?:(?:di|a)\\s+(?:livello|grado|tipo)|crittografia|cifratura)\\s+militare\\b",
+    "\\bil\\s+(?:trasferimento|pagamento|bonifico)\\s+è\\s+sicuro\\b",
+    "\\bnon\\s+(?:si\\s+può|è\\s+possibile)\\s+(?:violare|hackerare|falsificare|contraffare)\\b",
+    "\\bnon\\s+(?:può|possono)\\s+essere\\s+(?:violat|hackerat|falsificat|contraffatt)[aeio]\\b"
+  ],
   "tr": [
     "\\bkırıl(?:a?maz|ama(?:yan|yacak))",
     "\\bhack(?:[’']?len(?:e?mez|eme(?:yen|yecek))|\\s+edilem(?:ez|eyen))",
