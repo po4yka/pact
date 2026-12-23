@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
+# A line merge can attach a translation to the adjacent key without a conflict.
+# Git stops on each catalog that both sides changed: python3 tools/merge_xcstrings.py
+*.xcstrings -merge

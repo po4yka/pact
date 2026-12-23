@@ -37,8 +37,14 @@ class ClaimsTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(check_claims.findings("x", text), [])
 
+    def test_an_escape_does_not_hide_a_claim(self) -> None:
+        path = "apps/android/app/src/main/res/values-ru/strings.xml"
+        found = check_claims.findings(path, "<a>\n<b>Да\\nневзламываемый</b>")
+        self.assertEqual([line.split(": ")[0] for line in found], [f"{path}:2"])
+
     def test_scope(self) -> None:
         self.assertTrue(check_claims.is_user_facing("apps/android/app/src/main/res/values/strings.xml"))
+        self.assertTrue(check_claims.is_user_facing("apps/android/f/src/main/res/values-ru/practice.xml"))
         self.assertTrue(check_claims.is_user_facing("apps/ios/P/Localizable.xcstrings"))
         self.assertTrue(check_claims.is_user_facing("apps/ios/P/Labels.swift"))
         self.assertFalse(check_claims.is_user_facing("docs/ARCHITECTURE.md"))
