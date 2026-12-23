@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact-testivaihto</string>
     <string name="test_scope">Muodosta pari kasvotusten yhtä yhteyshenkilön testitarkistusta varten. Tämä istunto päättyy, kun poistut näkymästä.</string>
     <string name="transfer">Kopioi testipaketit luotetun USB-isännän avulla. Pact ei voi vahvistaa toimitusta eikä perua vietyjä kopioita.</string>
@@ -146,7 +146,7 @@
     <string name="waiting_for_file">Odotetaan tiedostoa</string>
     <string name="show_current_code">Näytä nykyinen koodi</string>
     <string name="code_unavailable">Koodi ei ole käytettävissä. Lopeta tämä testi.</string>
-    <string name="first_code">Vertailu 1 / 2 · Julkiset tiedot</string>
+    <string name="first_code" tools:ignore="TypographyFractions">Vertailu 1 / 2 · Julkiset tiedot</string>
     <string name="second_code">Vertailu 2 / 2 · Salatut tiedot</string>
     <string name="contact_approved">Pariliitetty laite vahvisti testitarkistuksen</string>
     <string name="contact_declined">Pariliitetty laite hylkäsi testitarkistuksen</string>
