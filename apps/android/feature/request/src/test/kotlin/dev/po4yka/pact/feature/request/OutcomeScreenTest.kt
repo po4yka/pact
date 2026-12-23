@@ -417,7 +417,9 @@ class ResultScreenTest {
         compose.onAllNodes(hasText("The key data is not current")).fetchSemanticsNodes().let {
             assertEquals(2, it.size)
         }
-        compose.onNodeWithText("The display proof could not be verified").assertIsDisplayed()
+        compose
+            .onNodeWithText("The proof of what was shown could not be verified")
+            .assertIsDisplayed()
     }
 
     @Test
@@ -433,13 +435,13 @@ class ResultScreenTest {
             ),
         )
         compose
-            .onAllNodes(hasText("The display proof could not be verified"))
+            .onAllNodes(hasText("The proof of what was shown could not be verified"))
             .onFirst()
             .assertIsDisplayed()
         assertEquals(
             0,
             compose
-                .onAllNodes(hasText("An additional display proof was verified"))
+                .onAllNodes(hasText("Pact verified an additional proof of what the device showed"))
                 .fetchSemanticsNodes()
                 .size,
         )
@@ -457,7 +459,7 @@ class ResultScreenTest {
             .assertIsDisplayed()
         compose
             .onNodeWithText(
-                "Ответ пришёл через 3 часа 5 минут после запроса. Свежесть зависит от часов этого устройства.",
+                "Время от запроса до ответа: 3 часа 5 минут. Актуальность зависит от часов этого устройства.",
                 substring = true,
             )
             .assertIsDisplayed()

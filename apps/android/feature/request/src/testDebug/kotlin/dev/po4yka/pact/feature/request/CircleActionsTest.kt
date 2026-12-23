@@ -55,7 +55,7 @@ class CircleActionsTest {
                 Column { MembershipRow(outside, { error("Outside circle") }) { changed = true } }
             }
         }
-        compose.onNodeWithText("Exchange updates with this phone").assertDoesNotExist()
+        compose.onNodeWithText("Exchange updates with the selected phone").assertDoesNotExist()
         compose.onNodeWithText("Add to circle").performClick()
         assertFalse(changed)
         compose.onNode(hasText("ID-3") and hasAnyAncestor(isDialog())).assertIsDisplayed()
@@ -74,7 +74,7 @@ class CircleActionsTest {
                 }
             }
         }
-        compose.onNodeWithText("Exchange updates with this phone").assertDoesNotExist()
+        compose.onNodeWithText("Exchange updates with the selected phone").assertDoesNotExist()
         compose.onNodeWithText("Add to circle").assertDoesNotExist()
         compose.onNodeWithText("Remove from circle").assertIsDisplayed()
         compose.onNodeWithText("Signed revocation available").assertIsDisplayed()
@@ -89,7 +89,7 @@ class CircleActionsTest {
                 CirclePreview(peer, report, { dismissed = true }) { error("No incoming evidence") }
             }
         }
-        compose.onNodeWithText("Verify and revoke").assertDoesNotExist()
+        compose.onNodeWithText("Verify and block").assertDoesNotExist()
         compose.onNodeWithText("This request proves nothing", substring = true).assertExists()
         compose.onNodeWithText("Close").performClick()
         assertTrue(dismissed)
@@ -106,7 +106,7 @@ class CircleActionsTest {
         compose.onNodeWithText("ID-2").assertExists()
         compose.onNodeWithText("Time reported by the sender", substring = true).assertExists()
         assertFalse(applied)
-        compose.onNodeWithText("Verify and revoke").performClick()
+        compose.onNodeWithText("Verify and block").performClick()
         assertTrue(applied)
     }
 }

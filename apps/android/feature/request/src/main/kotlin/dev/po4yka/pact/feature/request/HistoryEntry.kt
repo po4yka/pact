@@ -29,7 +29,9 @@ internal fun HistoryEntry(record: RequestRecord) {
                     record.deviceId,
                 ) +
                     record.remote
-                        ?.let { "\n" + stringResource(R.string.remote_status, remoteMethod(it)) }
+                        ?.let {
+                            "\n" + stringResource(R.string.remote_status, remoteMethodLabel(it))
+                        }
                         .orEmpty(),
                 Modifier.sensitiveData(),
             )

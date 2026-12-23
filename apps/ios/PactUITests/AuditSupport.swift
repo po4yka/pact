@@ -8,7 +8,7 @@ extension XCTestCase {
     func openVaultIfNeeded(_ app: XCUIApplication) {
         let skip = ["Go to vault", "К хранилищу"]
         let other = [
-            "How Pact works", "Как работает Pact", "Unlock vault", "Разблокировать",
+            "How Pact works", "Как работает Pact", "Unlock vault", "Разблокировать хранилище",
             "Continue setup", "Продолжить настройку",
         ]
         let entry = app.buttons.matching(NSPredicate(format: "label IN %@", skip + other))

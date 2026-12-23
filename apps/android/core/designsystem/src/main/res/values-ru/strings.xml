@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
-    <string name="trust_state_verified">Проверено при встрече</string>
+    <string name="trust_state_verified">Сверено при личной встрече</string>
     <string name="trust_state_unverified">Не проверено</string>
     <string name="trust_state_change_pending">Предложено изменение</string>
     <string name="trust_state_stale">Данные ключей могли устареть</string>

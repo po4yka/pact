@@ -208,7 +208,7 @@ extension VaultOperation {
         case .saveName: vaultText("Vault name saved.")
         case .rotateData: vaultText("Encryption key changed.")
         case .rotateRecipient: vaultText("Recipient key changed.")
-        case .cleanJournal: vaultText("Stored packets removed.")
+        case .cleanJournal: vaultText("Request and reply data deleted.")
         case .prepareJournal: vaultText("Local journal prepared.")
         case .verifyRecipient: vaultText("The stored recipient key matches this vault.")
         }

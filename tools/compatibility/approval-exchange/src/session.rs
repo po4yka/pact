@@ -220,7 +220,7 @@ impl Session {
                 "Test contact check\nFrom paired device {source}\nConfirm that you received this test request, or decline. No payment is authorized."
             ),
             crate::ExchangeLanguage::Russian => format!(
-                "Тестовая проверка контакта\nОт сопряжённого устройства {source}\nПодтвердите получение тестового запроса или отклоните его. Платежи не разрешаются."
+                "Тестовая проверка контакта\nОт сопряжённого устройства {source}\nПодтвердите получение тестового запроса или отклоните его. Этот тест не разрешает никаких платежей."
             ),
         })
     }

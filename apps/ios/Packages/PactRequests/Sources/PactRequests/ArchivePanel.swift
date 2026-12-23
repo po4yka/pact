@@ -171,7 +171,7 @@
                 if let checkedFile {
                     Text(
                         requestsText(
-                            "The file matches the old phone. Send it only to those contacts. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block."
+                            "The file matches the old phone. Send it only to the contacts of the old phone. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block."
                         )
                     )
                     Button(requestsText("Share the verified file")) {

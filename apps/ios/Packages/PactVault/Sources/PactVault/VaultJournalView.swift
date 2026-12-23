@@ -88,7 +88,7 @@ struct VaultJournalView: View {
     private func operation(_ record: VaultRecord) -> some View {
         DisclosureGroup {
             if let guidance = record.next.guidance { Text(guidance) }
-            if record.bodiesRemoved { Text(vaultText("Stored packets removed.")) }
+            if record.bodiesRemoved { Text(vaultText("Request and reply data deleted.")) }
             Text(record.incoming ? vaultText("Received request") : vaultText("Sent request"))
             LabeledContent {
                 Text(
@@ -174,9 +174,11 @@ private struct JournalUsage: View {
             count(vaultText("Days after deadline before automatic cleanup"), capacity.retentionDays)
             count(vaultText("Bytes eligible for removal"), capacity.removableBytes)
             if capacity.removableBytes > 0 {
-                Button(vaultText("Clean up closed entries")) { cleaning = true }
+                Button(vaultText("Delete data of closed entries")) { cleaning = true }
             }
-            if model.completed == .cleanJournal { Text(vaultText("Stored packets removed.")) }
+            if model.completed == .cleanJournal {
+                Text(vaultText("Request and reply data deleted."))
+            }
         } header: {
             Text(vaultText("Journal capacity"))
         } footer: {
@@ -186,9 +188,9 @@ private struct JournalUsage: View {
                 )
             )
         }
-        .alert(Text(vaultText("Remove stored packets?")), isPresented: $cleaning) {
+        .alert(Text(vaultText("Delete request and reply data?")), isPresented: $cleaning) {
             Button(vaultText("Cancel"), role: .cancel) {}
-            Button(vaultText("Clean up closed entries"), role: .destructive) {
+            Button(vaultText("Delete data of closed entries"), role: .destructive) {
                 guard phase == .active, model.status == status else { return }
                 model.start(.cleanJournal)
             }
