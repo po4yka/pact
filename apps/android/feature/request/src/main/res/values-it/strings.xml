@@ -121,8 +121,8 @@
     <string name="inbox_paste_rejected">Pact non è riuscito ad aprire questo messaggio. La sessione con %1$s è terminata.</string>
     <string name="inbox_request_failed">Pact non è riuscito a creare la richiesta. La sessione con %1$s è terminata.</string>
 
-    <string name="send_title_request">Invia la richiesta</string>
-    <string name="send_title_answer">Invia la risposta</string>
+    <string name="send_title_request">Invio della richiesta</string>
+    <string name="send_title_answer">Invio della risposta</string>
     <string name="send_short_line">L’altra app vede chi riceve i tuoi dati di Pact.</string>
     <string name="send_candidate_line">Formato di prova. Usa solo dati di test.</string>
     <string name="send_action">Condividi testo</string>
