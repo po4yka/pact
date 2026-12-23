@@ -171,7 +171,7 @@ nonisolated struct ExchangeTests {
         try contact.acceptKey(packet: proof)
     }
 
-    func create(in folder: URL, name: String, language: ExchangeLanguage = .english) throws
+    func create(in folder: URL, name: String) throws
         -> Exchange
     {
         let directory = folder.appending(path: name)
@@ -179,8 +179,7 @@ nonisolated struct ExchangeTests {
         return try Exchange(
             native: TestSigner(),
             directory: directory.path,
-            vault: trialVault(directory).trialController,
-            language: language
+            vault: trialVault(directory).trialController
         )
     }
 }

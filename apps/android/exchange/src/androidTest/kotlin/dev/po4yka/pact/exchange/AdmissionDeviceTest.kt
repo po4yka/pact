@@ -16,23 +16,23 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import uniffi.approval_exchange.AdmissionAction
 import uniffi.approval_exchange.AdmissionRole
+import uniffi.approval_exchange.AdmissionStep
 import uniffi.approval_exchange.Exchange
 import uniffi.approval_exchange.ExchangeException
-import uniffi.approval_exchange.ExchangeLanguage
 
 @RunWith(AndroidJUnit4::class)
 class AdmissionDeviceTest {
     @Test
     fun restartReissuesTheSavedOfferAndBothEndpointsCompleteTheDirectContactCheck() {
-        runTrial(AdmissionAction.VERIFY, "confirmed")
+        runTrial(AdmissionAction.VERIFY, AdmissionStep.DONE)
     }
 
     @Test
     fun signedDeclineIsVerifiedOnTheNewDevice() {
-        runTrial(AdmissionAction.DECLINE, "declined")
+        runTrial(AdmissionAction.DECLINE, AdmissionStep.DECLINED)
     }
 
-    private fun runTrial(decision: AdmissionAction, expected: String) {
+    private fun runTrial(decision: AdmissionAction, expected: AdmissionStep) {
         val context: Context = ApplicationProvider.getApplicationContext()
         val root = Files.createTempDirectory(context.noBackupFilesDir.toPath(), "admission-test")
         try {
@@ -78,7 +78,7 @@ class AdmissionDeviceTest {
                         )
                         carol.submit(decision)
                         d2.receive(carol.packet())
-                        assertTrue(d2.view.step.contains(expected))
+                        assertEquals(expected, d2.view.step)
                         assertFalse(d2.hasPacket)
                         assertTrue(d2.actions.none { it != AdmissionAction.RETRY })
                         d2.cancel()
@@ -141,7 +141,7 @@ private class AdmissionParticipant(root: Path, role: AdmissionRole) : AutoClosea
 
     private fun controller(signer: TestKeys): Exchange =
         testVault(vault, slots).use {
-            Exchange(signer, files.directory.toString(), it, ExchangeLanguage.ENGLISH)
+            Exchange(signer, files.directory.toString(), it)
         }
 
     private fun screen() =

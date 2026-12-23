@@ -107,7 +107,7 @@ internal class ExchangeSession(
             if (admission) files.clear() else clear()
             exchange =
                 native.vault().use {
-                    Exchange(native, files.directory.toString(), it, native.language)
+                    Exchange(native, files.directory.toString(), it)
                 }
         }
         val core = checkNotNull(exchange)
@@ -155,7 +155,8 @@ internal class ExchangeSession(
                     ScreenState(Stage.PAIRED)
                 }
                 Action.ASK -> send(core.request(), Stage.REQUEST)
-                Action.READ_REQUEST -> receive(Stage.REVIEW, core::review)
+                Action.READ_REQUEST ->
+                    receive(Stage.REVIEW) { native.text(R.string.request_review, core.review(it)) }
                 Action.APPROVE,
                 Action.DECLINE -> send(core.reply(action == Action.APPROVE), Stage.RESPONSE)
                 Action.RESEND -> {

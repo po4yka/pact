@@ -100,7 +100,7 @@ impl Flight<'_> {
         self.revalidate(s)?;
         self.commit(s, pins)?;
         self.revalidate(s)?;
-        s.view(self.exchange.language)
+        s.view()
     }
 
     pub(super) fn check_deadline(&mut self, s: &mut State) -> Result<()> {
@@ -174,7 +174,7 @@ mod tests {
         let mut state = State::new(Role::Contact, 1, vec![1]);
         for pending in [false, true] {
             if pending {
-                state.step = Step::Review;
+                state.step = AdmissionStep::Review;
                 state.request = vec![1];
             }
             let mut bytes = state.encode().unwrap();

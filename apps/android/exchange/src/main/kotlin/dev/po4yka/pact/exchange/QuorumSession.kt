@@ -86,7 +86,13 @@ internal class QuorumSession(
             QuorumAction.READ_INTRO -> roster(QuorumStep.SECOND_MATCH, core::quorumIntro)
             QuorumAction.CONFIRM -> {
                 files.discardOutgoing()
-                show(QuorumState(state.trial, QuorumStep.REVIEW), core.quorumConfirm())
+                val review = core.quorumConfirm()
+                val terms =
+                    when (review.scope) {
+                        QuorumScope.IDENTITY -> R.string.quorum_review_identity
+                        QuorumScope.RELATIONSHIP -> R.string.quorum_review_relationship
+                    }
+                show(QuorumState(state.trial, QuorumStep.REVIEW), native.text(terms, review.voter))
             }
             QuorumAction.VOTE -> {
                 files.discardOutgoing()
