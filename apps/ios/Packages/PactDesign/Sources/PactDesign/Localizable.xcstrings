@@ -11,6 +11,12 @@
             "value" : "Change proposed"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alteração proposta"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26,6 +32,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code parts read: %lld of %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partes do código lidas: %lld de %lld"
           }
         },
         "ru" : {
@@ -46,6 +58,12 @@
             "value" : "Key data may be out of date"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados das chaves podem estar desatualizados"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62,6 +80,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New keys waiting for verification"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novas chaves aguardando verificação"
           }
         },
         "ru" : {
@@ -82,6 +106,12 @@
             "value" : "Not verified"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem verificação"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -97,6 +127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact hides its content while the screen is recorded, mirrored, or shared."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact oculta o conteúdo enquanto a tela está sendo gravada, espelhada ou compartilhada."
           }
         },
         "ru" : {
@@ -117,6 +153,12 @@
             "value" : "Paused on this device"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em pausa neste dispositivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -132,6 +174,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reading code"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lendo código"
           }
         },
         "ru" : {
@@ -152,6 +200,12 @@
             "value" : "Revoked"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revogado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -168,6 +222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verified in person"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificado presencialmente"
           }
         },
         "ru" : {
