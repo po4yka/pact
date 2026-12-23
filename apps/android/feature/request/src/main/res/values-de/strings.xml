@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="review_title">Anfrage prüfen</string>
+    <string name="review_title">Prüfung der Anfrage</string>
     <string name="review_close">Anfrage schließen</string>
     <string name="review_question_contact_check">Das oben genannte Gerät bittet um eine Kontaktprüfung. Möchten Sie antworten?</string>
     <string name="review_question_claim">Haben Sie um diese Zahlung gebeten?</string>
@@ -65,7 +65,7 @@
     <string name="signed_approved">Sie haben diese Anfrage genehmigt</string>
     <string name="signed_declined">Sie haben diese Anfrage abgelehnt</string>
     <string name="signed_send">Antwort signiert. Senden Sie sie an die anfragende Person.</string>
-    <string name="signed_send_answer">Antwort senden</string>
+    <string name="signed_send_answer" tools:ignore="DuplicateStrings">Antwort senden</string>
     <string name="signed_done">Fertig</string>
     <string name="back_to_requests">Zurück zu den Anfragen</string>
 
@@ -121,13 +121,13 @@
     <string name="inbox_request_failed">Pact konnte die Anfrage nicht erstellen. Die Sitzung mit %1$s wurde beendet.</string>
 
     <string name="send_title_request">Anfrage senden</string>
-    <string name="send_title_answer">Antwort senden</string>
+    <string name="send_title_answer" tools:ignore="DuplicateStrings">Antwort senden</string>
     <string name="send_short_line">Die andere App sieht, wer Ihre Pact-Daten erhält.</string>
     <string name="send_candidate_line">Testformat. Verwenden Sie nur Testdaten.</string>
     <string name="send_action">Text teilen</string>
     <string name="send_explain_title">Vor dem Senden</string>
     <string name="send_explain_text">Die App, mit der Sie senden, kann sehen, dass Sie Pact-Daten senden und an wen. Die Nachricht kann sie nicht lesen. Das Unternehmen, das die App betreibt, kann diese Informationen speichern und an andere weitergeben.</string>
-    <string name="send_explain_continue">Weiter</string>
+    <string name="send_explain_continue">Fortfahren</string>
     <string name="requests_open_security_settings">Sicherheitseinstellungen öffnen</string>
     <string name="requests_set_lock_title">Displaysperre einrichten</string>
     <string name="requests_set_lock">Richten Sie in den Android-Einstellungen PIN, Muster oder Passwort ein. Pact prüft erneut, wenn Sie zurückkehren.</string>
