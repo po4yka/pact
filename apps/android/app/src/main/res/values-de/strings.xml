@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Tresorzugriff autorisieren</string>
+    <string name="vault_prompt_subtitle">Verwenden Sie für diesen Schlüsselvorgang Ihre Biometrie oder Gerätesperre.</string>
+    <string name="tab_vault">Tresor</string>
+    <string name="shortcut_open">Pact öffnen</string>
+    <string name="shortcut_lock_short">Tresor sperren</string>
+    <string name="shortcut_lock_long">Den Tresor sperren</string>
+    <string name="preview_payment">Vorschau einer Zahlungsanfrage</string>
+    <string name="contacts_prompt_title">Gespeicherte Kontakte öffnen</string>
+    <string name="tab_examples">Beispiele</string>
+    <string name="tab_codes">Codes</string>
+    <string name="tab_settings">Einstellungen</string>
+    <string name="practice_contacts">Kontakte öffnen</string>
+    <string name="practice_requests">Anfragen öffnen</string>
+    <string name="settings_practice">Übung</string>
+    <string name="settings_help">Hilfe</string>
+    <string name="practice_finish">Übung beenden</string>
+    <string name="practice_codes">Beispielcodes vergleichen</string>
+    <string name="practice_replies">Beispielantwort lesen</string>
+    <string name="system_settings">Systemeinstellungen für Pact</string>
+    <string name="about_pact">Über Pact</string>
+    <string name="mode_trial">Testmodus. Öffnen Sie Kontakte, um zu koppeln oder einen Testaustausch fortzusetzen.</string>
+    <string name="mode_local">Lokaler Modus. Probieren Sie eine Beispielantwort aus. Sie können Entwürfe ansehen, aber nicht senden.</string>
+    <string name="import_lock">Richten Sie eine Displaysperre ein und öffnen Sie dann das geteilte Element erneut.</string>
+    <string name="import_unavailable">Pact konnte dieses Element nicht öffnen. Beenden Sie eine laufende Bildschirmaufnahme und öffnen Sie das Element dann erneut.</string>
+    <string name="import_retry">Erneut öffnen</string>
+    <string name="import_close">Schließen</string>
+</resources>

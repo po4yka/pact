@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Über Pact</string>
+    <string name="about_core_version_label">Version des Rust-Kerns</string>
+    <string name="about_profiles_title">Kryptografische Profile</string>
+    <string name="about_profiles_note">Diese Profilformate werden derzeit geprüft.</string>
+    <string name="about_loading">Wird geladen</string>
+    <string name="about_retry">Erneut versuchen</string>
+
+    <string name="about_technical">Technische Details</string>
+    <string name="profile_used">In dieser Version verwendet</string>
+    <string name="profile_unused">In dieser Version nicht verwendet</string>
+    <string name="profile_select">Profil auswählen</string>
+    <string name="profile_back">Zurück zu den Profilen</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">Diese Version von Pact kennt dieses Profil nicht.</string>
+
+    <string name="profile_purpose_signature">Digitale Signaturen</string>
+    <string name="profile_purpose_capsule_encryption">Verschlüsselung von Kapseln</string>
+    <string name="profile_purpose_local_storage_encryption">Tresorverschlüsselung</string>
+
+    <string name="profile_status_implemented_candidate">Implementierter Kandidat</string>
+    <string name="profile_status_implemented_candidate_description">Pact verschlüsselt lokale Tresordaten mit diesem Kandidaten. Sein Format wird derzeit geprüft.</string>
+    <string name="profile_status_candidate">Kandidat</string>
+    <string name="profile_status_candidate_description">Dieses Profil wird derzeit geprüft. Diese Version von Pact verwendet es nicht.</string>
+
+    <string name="error_unsupported_capability">Diesem Gerät oder dieser Version von Pact fehlt die erforderliche Fähigkeit.</string>
+    <string name="error_locked">Pact ist gesperrt.</string>
+    <string name="error_cancelled">Der Vorgang wurde abgebrochen.</string>
+    <string name="error_invalid_evidence">Ein Nachweis ist ungültig. Pact hat den Vorgang zurückgewiesen.</string>
+    <string name="error_stale_state">Die Daten sind nicht aktuell. Pact hat den Vorgang zurückgewiesen.</string>
+    <string name="error_storage_failure">Pact konnte seine Daten nicht lesen oder schreiben.</string>
+    <string name="error_malformed_input">Die Daten haben ein falsches Format. Pact hat sie zurückgewiesen.</string>
+    <string name="error_internal_failure">In Pact ist ein interner Fehler aufgetreten. Der Vorgang hat kein Ergebnis.</string>
+    <string name="error_outcome_unknown">Pact konnte das Ergebnis nicht bestätigen. Öffnen Sie die Daten erneut, um den aktuellen Stand zu sehen.</string>
+    <string name="about_token_label">Geteiltes Pact-Siegel</string>
+    <string name="about_token_open">Hälften trennen</string>
+    <string name="about_token_close">Hälften zusammenführen</string>
+    <string name="about_token_apart">Getrennt</string>
+    <string name="about_token_aligned">Ausgerichtet</string>
+    <string name="about_token_story">Schnitt und Siegel zeigen, wie die zwei Hälften einer Vereinbarung zusammenpassen. In Pact vergleichen Sie und Ihr Kontakt Codes.</string>
+    <string name="about_token_hint">Tippen Sie auf das Siegel oder ziehen Sie es zur Seite.</string>
+    <string name="about_token_tap">Tippen Sie auf das Siegel, um die Hälften zu trennen oder auszurichten.</string>
+    <string name="diagnostics">Diagnose</string>
+    <string name="diagnostics_policy">Der Austausch ist in der Release-Version deaktiviert. Die Protokollprofile müssen noch freigegeben werden.</string>
+    <string name="diagnostics_format">Entsperren Sie den Tresor und öffnen Sie „Lokales Journal“, um das aktuelle Format zu sehen. Ein Tresor mit früherem Format muss aktualisiert werden, um das Journal zu nutzen.</string>
+    <string name="diagnostics_report">Build-Bericht</string>
+    <string name="diagnostics_privacy">Nur dieser Bericht wird geteilt. Geräteprüfungen bleiben auf diesem Telefon.</string>
+    <string name="diagnostics_share">Build-Bericht teilen</string>
+    <string name="diagnostics_close">Schließen</string>
+    <string name="diagnostics_unavailable">Pact konnte die Version des Kerns nicht lesen.</string>
+    <string name="diagnostics_share_failed">Pact konnte das Teilen-Menü nicht öffnen.</string>
+</resources>
