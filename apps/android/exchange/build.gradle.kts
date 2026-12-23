@@ -23,6 +23,7 @@ android {
                 "it",
                 "ru",
                 "tr",
+                "b+es+419",
             )
     }
     packaging.jniLibs.excludes += "**/libpact_ffi.so"
