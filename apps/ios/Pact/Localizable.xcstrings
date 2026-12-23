@@ -22,6 +22,12 @@
             "value" : "Compara cada par. No se empareja ningún dispositivo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparez chaque paire. Aucun appareil n’est appairé."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55,6 +61,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las marcas solo te ayudan a no perderte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les marques servent uniquement à vous repérer."
           }
         },
         "it" : {
@@ -92,6 +104,12 @@
             "value" : "Abrir contactos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les contacts"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -125,6 +143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir las solicitudes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les demandes"
           }
         },
         "it" : {
@@ -162,6 +186,12 @@
             "value" : "Intentar de nuevo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -195,6 +225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este dispositivo no permite escanear códigos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil ne permet pas de scanner des codes."
           }
         },
         "it" : {
@@ -232,6 +268,12 @@
             "value" : "Escáner de códigos no disponible"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner de codes indisponible"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -265,6 +307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configura un bloqueo de pantalla y abre de nuevo el elemento compartido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définissez un verrouillage d’écran, puis rouvrez l’élément partagé."
           }
         },
         "it" : {
@@ -302,6 +350,12 @@
             "value" : "Pact no pudo abrir este elemento. Detén la grabación de pantalla si está activa y abre el elemento de nuevo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact n’a pas pu ouvrir cet élément. Arrêtez l’enregistrement de l’écran s’il est actif, puis rouvrez l’élément."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -335,6 +389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rouvrir"
           }
         },
         "it" : {
@@ -372,6 +432,12 @@
             "value" : "Cerrar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -405,6 +471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este ajuste se aplica hasta que reinicies Pact."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce réglage s’applique jusqu’au redémarrage de Pact."
           }
         },
         "it" : {
@@ -442,6 +514,12 @@
             "value" : "Configuración"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -475,6 +553,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminar la práctica"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer l’exercice"
           }
         },
         "it" : {
@@ -512,6 +596,12 @@
             "value" : "Comparar códigos de ejemplo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer des codes d’exemple"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -545,6 +635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leer una respuesta de ejemplo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire une réponse d’exemple"
           }
         },
         "it" : {
@@ -582,6 +678,12 @@
             "value" : "Respuesta háptica"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour haptique"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -615,6 +717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configuración del sistema para Pact"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages système de Pact"
           }
         },
         "it" : {
@@ -652,6 +760,12 @@
             "value" : "Acerca de Pact"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de Pact"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -685,6 +799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modo de prueba. Abre Contactos para emparejar o reanudar un intercambio de prueba."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode d’essai. Ouvrez Contacts pour effectuer un appairage ou reprendre un échange de test."
           }
         },
         "it" : {
@@ -722,6 +842,12 @@
             "value" : "Modo local. Prueba una respuesta de ejemplo. Puedes ver borradores, pero no enviarlos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode local. Essayez une réponse d’exemple. Vous pouvez prévisualiser des brouillons, mais pas les envoyer."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -755,6 +881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         },
         "it" : {
@@ -792,6 +924,12 @@
             "value" : "Preparar la solicitud"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparer la demande"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -825,6 +963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre Solicitudes en Pact para elegir un contacto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Demandes dans Pact pour choisir un contact."
           }
         },
         "it" : {
@@ -862,6 +1006,12 @@
             "value" : "Una respuesta tardía no puede confirmar esta solicitud. Inicia una comprobación nueva si hace falta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une réponse tardive ne peut pas confirmer cette demande. Démarrez une nouvelle vérification si nécessaire."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -895,6 +1045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una firma no corresponde a la clave esperada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une signature ne correspond pas à la clé attendue."
           }
         },
         "it" : {
@@ -932,6 +1088,12 @@
             "value" : "Acerca de"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -965,6 +1127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todas las filas coinciden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les lignes correspondent"
           }
         },
         "it" : {
@@ -1002,6 +1170,12 @@
             "value" : "Todas las filas coinciden. En una comprobación real también debes confirmar quién está contigo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les lignes correspondent. Une vraie vérification exige aussi que vous confirmiez qui est avec vous."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1035,6 +1209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisa la explicación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir l’explication"
           }
         },
         "it" : {
@@ -1072,6 +1252,12 @@
             "value" : "Revisa el estado guardado antes de intentar de nuevo. Una interrupción no prueba que el envío haya fallado."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez l’état enregistré avant de réessayer. Une interruption ne prouve pas que l’envoi a échoué."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1105,6 +1291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compara cada par. Las marcas solo te ayudan a no perderte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparez chaque paire. Les marques servent uniquement à vous repérer."
           }
         },
         "it" : {
@@ -1142,6 +1334,12 @@
             "value" : "Comparar dos códigos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer deux codes"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1175,6 +1373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contactos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacts"
           }
         },
         "it" : {
@@ -1212,6 +1416,12 @@
             "value" : "Correcto"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1245,6 +1455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respuesta correcta: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonne réponse : %@"
           }
         },
         "it" : {
@@ -1282,6 +1498,12 @@
             "value" : "La fecha límite pasó"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échéance passée"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1315,6 +1537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ejemplo %lld de %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemple %lld sur %lld"
           }
         },
         "it" : {
@@ -1352,6 +1580,12 @@
             "value" : "Bloquear la bóveda"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouiller le coffre"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1385,6 +1619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bloquea la bóveda de Pact."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouille le coffre de Pact."
           }
         },
         "it" : {
@@ -1422,6 +1662,12 @@
             "value" : "Códigos nuevos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveaux codes"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1455,6 +1701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Siguiente ejemplo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemple suivant"
           }
         },
         "it" : {
@@ -1492,6 +1744,12 @@
             "value" : "Abrir Pact"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Pact"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1525,6 +1783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre Pact."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre Pact."
           }
         },
         "it" : {
@@ -1562,6 +1826,12 @@
             "value" : "Resultado desconocido"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résultat inconnu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1595,6 +1865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Práctica"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercices"
           }
         },
         "it" : {
@@ -1632,6 +1908,12 @@
             "value" : "Solo práctica. Este ejercicio no envía solicitudes."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercice uniquement. Cet exercice n’envoie aucune demande."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1665,6 +1947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leer una respuesta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire une réponse"
           }
         },
         "it" : {
@@ -1702,6 +1990,12 @@
             "value" : "No se pudo verificar la respuesta"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse n’a pas pu être vérifiée"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1735,6 +2029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitud aprobada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demande approuvée"
           }
         },
         "it" : {
@@ -1772,6 +2072,12 @@
             "value" : "Solicitud rechazada"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demande refusée"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1805,6 +2111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitudes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demandes"
           }
         },
         "it" : {
@@ -1842,6 +2154,12 @@
             "value" : "Fila %lld"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligne %lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1875,6 +2193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comenzar de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommencer"
           }
         },
         "it" : {
@@ -1912,6 +2236,12 @@
             "value" : "La app se cerró antes de poder verificar el resultado del envío de una respuesta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’application s’est fermée avant de pouvoir vérifier le résultat de l’envoi d’une réponse."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1945,6 +2275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los códigos son distintos en la fila %lld. Detén la comparación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les codes diffèrent à la ligne %lld. Arrêtez la comparaison."
           }
         },
         "it" : {
@@ -1982,6 +2318,12 @@
             "value" : "La fecha límite pasó antes de que llegara la respuesta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’échéance est passée avant l’arrivée de la réponse."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2015,6 +2357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dispositivo aprobó esta solicitud. Esto no prueba que se haya hecho un pago."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’appareil a approuvé cette demande. Cela ne prouve pas qu’un paiement a eu lieu."
           }
         },
         "it" : {
@@ -2052,6 +2400,12 @@
             "value" : "El dispositivo firmó un rechazo. Ambas firmas son válidas."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’appareil a signé un refus. Les deux signatures sont valides."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2085,6 +2439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dispositivo firmó una aprobación. Ambas firmas y la fecha límite pasaron la comprobación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’appareil a signé une approbation. Les deux signatures et l’échéance ont été vérifiées avec succès."
           }
         },
         "it" : {
@@ -2122,6 +2482,12 @@
             "value" : "Las firmas muestran qué claves del dispositivo firmaron la respuesta. El dispositivo rechazó la solicitud."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les signatures indiquent quelles clés d’appareil ont signé la réponse. L’appareil a refusé la demande."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2155,6 +2521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La bóveda está bloqueada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le coffre est verrouillé."
           }
         },
         "it" : {
@@ -2192,6 +2564,12 @@
             "value" : "Desbloquear los datos protegidos de Pact en este dispositivo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déverrouillez les données protégées de Pact sur cet appareil."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2225,6 +2603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bóveda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffre"
           }
         },
         "it" : {
@@ -2262,6 +2646,12 @@
             "value" : "¿Qué puedes concluir?"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que pouvez-vous conclure ?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2295,6 +2685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En persona, cada teléfono muestra una columna. Comparen las filas con el mismo número. Deténganse si algún carácter es distinto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En personne, chaque téléphone affiche une colonne. Comparez les lignes qui portent le même numéro. Arrêtez si un caractère diffère."
           }
         },
         "it" : {
@@ -2332,6 +2728,12 @@
             "value" : "No puedes confiar en esta respuesta. Comprueben las claves en persona."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous ne pouvez pas vous fier à cette réponse. Vérifiez les clés ensemble en personne."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2365,6 +2767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu respuesta: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre réponse : %@"
           }
         },
         "it" : {
@@ -2402,6 +2810,12 @@
             "value" : "Nueva solicitud de Pact"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle demande Pact"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2435,6 +2849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnóstico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostics"
           }
         },
         "it" : {
@@ -2472,6 +2892,12 @@
             "value" : "Filas marcadas: %lld de %lld"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lignes marquées : %lld sur %lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2505,6 +2931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los códigos son distintos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les codes sont différents"
           }
         },
         "it" : {
@@ -2542,6 +2974,12 @@
             "value" : "¿Qué fila es distinta?"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle ligne diffère ?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2575,6 +3013,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ejemplos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemples"
           }
         },
         "it" : {
@@ -2612,6 +3056,12 @@
             "value" : "Códigos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codes"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2645,6 +3095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respuesta de ejemplo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse d’exemple"
           }
         },
         "it" : {
@@ -2682,6 +3138,12 @@
             "value" : "Solo práctica. No se empareja ningún dispositivo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercice uniquement. Aucun appareil n’est appairé."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2715,6 +3177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Códigos de ejemplo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codes d’exemple"
           }
         },
         "it" : {

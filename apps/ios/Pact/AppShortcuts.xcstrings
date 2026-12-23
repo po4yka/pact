@@ -22,6 +22,12 @@
             "value" : "Preparar una solicitud en ${applicationName}"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparer une demande dans ${applicationName}"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55,6 +61,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bloquear ${applicationName}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouiller ${applicationName}"
           }
         },
         "it" : {
@@ -92,6 +104,12 @@
             "value" : "Bloquear la bóveda en ${applicationName}"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouiller le coffre dans ${applicationName}"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -125,6 +143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir ${applicationName}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir ${applicationName}"
           }
         },
         "it" : {

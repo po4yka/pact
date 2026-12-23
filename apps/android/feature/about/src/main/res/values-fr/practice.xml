@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Exercices</string>
+    <string name="request_lesson">Lire une réponse</string>
+    <string name="request_notice">Exercice uniquement. Cet exercice n’envoie aucune demande.</string>
+    <string name="request_question">Que pouvez-vous conclure ?</string>
+    <string name="contact_lesson">Comparer deux codes</string>
+    <string name="contact_notice">Codes d’exemple. Aucun appareil n’est appairé.</string>
+    <string name="contact_instruction">Comparez chaque paire. Les marques servent uniquement à vous repérer.</string>
+    <string name="contact_same">Toutes les lignes correspondent</string>
+    <string name="contact_explain">En personne, chaque téléphone affiche une colonne. Comparez les lignes qui portent le même numéro. Arrêtez si un caractère diffère.</string>
+    <string name="contact_equal">Toutes les lignes correspondent. Une vraie vérification exige aussi que vous confirmiez qui est avec vous.</string>
+    <string name="contact_difference">Les codes diffèrent à la ligne %1$s. Arrêtez la comparaison.</string>
+    <string name="contact_row">Ligne %1$s</string>
+    <string name="contact_retry">Nouveaux codes</string>
+    <string name="lesson_correct">Correct</string>
+    <string name="lesson_review">Voir l’explication</string>
+    <string name="lesson_next">Exemple suivant</string>
+    <string name="lesson_reset">Recommencer</string>
+    <string name="lesson_count">Exemple %1$s sur %2$s</string>
+    <string name="request_decline">L’appareil a signé un refus. Les deux signatures sont valides.</string>
+    <string name="request_decline_why">Les signatures indiquent quelles clés d’appareil ont signé la réponse. L’appareil a refusé la demande.</string>
+    <string name="request_expired">L’échéance est passée avant l’arrivée de la réponse.</string>
+    <string name="request_expired_why">Une réponse tardive ne peut pas confirmer cette demande. Démarrez une nouvelle vérification si nécessaire.</string>
+    <string name="request_invalid">Une signature ne correspond pas à la clé attendue.</string>
+    <string name="request_invalid_why">Vous ne pouvez pas vous fier à cette réponse. Vérifiez les clés ensemble en personne.</string>
+    <string name="request_unknown">L’application s’est fermée avant de pouvoir vérifier le résultat de l’envoi d’une réponse.</string>
+    <string name="request_unknown_why">Vérifiez l’état enregistré avant de réessayer. Une interruption ne prouve pas que l’envoi a échoué.</string>
+    <string name="request_approve">L’appareil a signé une approbation. Les deux signatures et l’échéance ont été vérifiées avec succès.</string>
+    <string name="request_approve_why">L’appareil a approuvé cette demande. Cela ne prouve pas qu’un paiement a eu lieu.</string>
+    <string name="approved">Demande approuvée</string>
+    <string name="declined">Demande refusée</string>
+    <string name="invalid">La réponse n’a pas pu être vérifiée</string>
+    <string name="expired">Échéance passée</string>
+    <string name="unknown">Résultat inconnu</string>
+    <string name="requests_title">Réponse d’exemple</string>
+    <string name="contacts_title">Codes d’exemple</string>
+    <string name="lesson_your_answer">Votre réponse : %1$s</string>
+    <string name="lesson_correct_answer">Bonne réponse : %1$s</string>
+    <string name="contact_marked">Lignes marquées : %1$s sur %2$s</string>
+    <string name="contact_different">Les codes sont différents</string>
+    <string name="contact_which">Quelle ligne diffère ?</string>
+    <string name="contact_back">Retour aux codes</string>
+</resources>

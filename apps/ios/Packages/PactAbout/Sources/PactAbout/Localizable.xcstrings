@@ -22,6 +22,12 @@
             "value" : "%@, No se usa aquí, %@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, non utilisé ici, %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55,6 +61,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, Se usa aquí, %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, utilisé ici, %@"
           }
         },
         "it" : {
@@ -92,6 +104,12 @@
             "value" : "Una prueba no es válida. Pact no aceptó la operación."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une preuve n’est pas valide. Pact a rejeté l’opération."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -125,6 +143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acerca de Pact"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de Pact"
           }
         },
         "it" : {
@@ -162,6 +186,12 @@
             "value" : "Juntar las mitades"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ramener les moitiés"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -195,6 +225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidato"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Candidat"
           }
         },
         "it" : {
@@ -232,6 +268,12 @@
             "value" : "Perfiles criptográficos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profils cryptographiques"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -265,6 +307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Firmas digitales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signatures numériques"
           }
         },
         "it" : {
@@ -302,6 +350,12 @@
             "value" : "Cifrado de cápsulas"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiffrement des capsules"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -335,6 +389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mitades separadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moitiés séparées"
           }
         },
         "it" : {
@@ -372,6 +432,12 @@
             "value" : "Mitades alineadas"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moitiés alignées"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -405,6 +471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidato implementado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Candidat mis en œuvre"
           }
         },
         "it" : {
@@ -442,6 +514,12 @@
             "value" : "Cargando"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -475,6 +553,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Separar las mitades"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écarter les moitiés"
           }
         },
         "it" : {
@@ -512,6 +596,12 @@
             "value" : "Separa las mitades y las vuelve a juntar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écarte les moitiés puis les ramène."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -545,6 +635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se usa en esta versión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non utilisé dans cette version"
           }
         },
         "it" : {
@@ -582,6 +678,12 @@
             "value" : "Pact no puede mostrar estos datos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne peut pas afficher ces données"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -615,6 +717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact no pudo confirmar el resultado. Abre los datos de nuevo para ver el estado actual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact n’a pas pu confirmer le résultat. Rouvrez les données pour voir l’état actuel."
           }
         },
         "it" : {
@@ -652,6 +760,12 @@
             "value" : "Pact no pudo leer o escribir sus datos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact n’a pas pu lire ou écrire ses données."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -685,6 +799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact tuvo un error interno. La operación no tiene resultado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact a rencontré une erreur interne. L’opération n’a pas de résultat."
           }
         },
         "it" : {
@@ -722,6 +842,12 @@
             "value" : "Pact está bloqueado."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact est verrouillé."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -755,6 +881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact usa este candidato para cifrar los datos de la bóveda local. Su formato está en revisión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact utilise ce candidat pour chiffrer les données locales du coffre. Son format est en cours d’examen."
           }
         },
         "it" : {
@@ -792,6 +924,12 @@
             "value" : "Perfil"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -825,6 +963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selecciona un perfil"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionnez un profil"
           }
         },
         "it" : {
@@ -862,6 +1006,12 @@
             "value" : "Muestra el perfil"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche le profil"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -895,6 +1045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sello dividido de Pact"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sceau Pact en deux moitiés"
           }
         },
         "it" : {
@@ -932,6 +1088,12 @@
             "value" : "Estado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -965,6 +1127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toca el sello o arrástralo hacia un lado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez le sceau ou faites-le glisser sur le côté."
           }
         },
         "it" : {
@@ -1002,6 +1170,12 @@
             "value" : "Toca para juntar las mitades."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez pour ramener les moitiés."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1035,6 +1209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toca para separar las mitades."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez pour écarter les moitiés."
           }
         },
         "it" : {
@@ -1072,6 +1252,12 @@
             "value" : "Detalles técnicos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détails techniques"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1105,6 +1291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El corte y el sello muestran cómo encajan las dos mitades de un acuerdo. En Pact, tú y tu contacto comparan códigos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La découpe et le sceau montrent comment les deux moitiés d’un accord s’assemblent. Dans Pact, vous et votre contact comparez des codes."
           }
         },
         "it" : {
@@ -1142,6 +1334,12 @@
             "value" : "Los datos tienen un formato incorrecto. Pact no los aceptó."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le format des données est incorrect. Pact les a rejetées."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1175,6 +1373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los datos no están actualizados. Pact no aceptó la operación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données ne sont pas actuelles. Pact a rejeté l’opération."
           }
         },
         "it" : {
@@ -1212,6 +1416,12 @@
             "value" : "La operación se canceló."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’opération a été annulée."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1245,6 +1455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estos formatos de perfil están en revisión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces formats de profil sont en cours d’examen."
           }
         },
         "it" : {
@@ -1282,6 +1498,12 @@
             "value" : "Este dispositivo o esta versión de Pact no tiene la capacidad necesaria."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil ou cette version de Pact ne dispose pas de la capacité nécessaire."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1315,6 +1537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este perfil está en revisión. Esta versión de Pact no lo usa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce profil est en cours d’examen. Cette version de Pact ne l’utilise pas."
           }
         },
         "it" : {
@@ -1352,6 +1580,12 @@
             "value" : "Esta versión de Pact no conoce este perfil."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette version de Pact ne connaît pas ce profil."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1385,6 +1619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intentar de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
           }
         },
         "it" : {
@@ -1422,6 +1662,12 @@
             "value" : "Perfil desconocido"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil inconnu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1455,6 +1701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se usa en esta versión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisé dans cette version"
           }
         },
         "it" : {
@@ -1492,6 +1744,12 @@
             "value" : "Cifrado de la bóveda"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiffrement du coffre"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1527,6 +1785,12 @@
             "value" : "Versión del núcleo de Rust"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version du cœur Rust"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1560,6 +1824,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versión del núcleo de Rust, %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version du cœur Rust, %@"
           }
         },
         "it" : {

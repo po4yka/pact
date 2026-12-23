@@ -23,6 +23,12 @@
             "value" : "Cambio propuesto"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changement proposé"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -56,6 +62,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partes del código leídas: %lld de %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parties du code lues : %lld sur %lld"
           }
         },
         "it" : {
@@ -94,6 +106,12 @@
             "value" : "Los datos de claves pueden estar desactualizados"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données de clé peut-être périmées"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -128,6 +146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claves nuevas en espera de verificación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelles clés en attente de vérification"
           }
         },
         "it" : {
@@ -166,6 +190,12 @@
             "value" : "Sin verificar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non vérifié"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -199,6 +229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact oculta su contenido mientras se graba, se duplica o se comparte la pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact masque son contenu lorsque l’écran est enregistré, dupliqué ou partagé."
           }
         },
         "it" : {
@@ -237,6 +273,12 @@
             "value" : "En pausa en este dispositivo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suspendu sur cet appareil"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -270,6 +312,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leyendo el código"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture du code"
           }
         },
         "it" : {
@@ -308,6 +356,12 @@
             "value" : "Confianza revocada"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révoqué"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -342,6 +396,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verificado en persona"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifié en personne"
           }
         },
         "it" : {

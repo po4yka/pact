@@ -21,6 +21,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -55,6 +61,12 @@
             "value": "%1$@. Paquete de claves de D2 %2$@"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Lot de clés D2 %2$@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -81,6 +93,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un círculo en común significa que el Intermediario tiene la identidad de prueba y el Lector en el mismo círculo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un cercle commun signifie que le Relais place l’identité de test et le Lecteur dans le même cercle."
           }
         },
         "it": {
@@ -111,6 +129,12 @@
             "value": "Una propuesta de clave verificada impide nuevas exportaciones de esta respuesta. Pact no puede retirar las copias anteriores."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une proposition de clé vérifiée bloque tout nouvel export de cette réponse. Pact ne peut pas rappeler les copies antérieures."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -137,6 +161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Una propuesta de clave verificada cierra esta solicitud. Después no puedes firmar una respuesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une proposition de clé vérifiée ferme cette demande. Vous ne pouvez plus signer de réponse ensuite."
           }
         },
         "it": {
@@ -167,6 +197,12 @@
             "value": "Admitir D2 para comprobaciones de contacto de prueba"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admettre D2 pour les vérifications de contact de test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -193,6 +229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Admite este dispositivo solo para comprobaciones de contacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admettez cet appareil uniquement pour les vérifications de contact"
           }
         },
         "it": {
@@ -223,6 +265,12 @@
             "value": "Después de reanudar, exporta el paquete guardado. Copia out al archivo in del destinatario previsto. Una exportación local no da acuse de recibo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après une reprise, exportez le paquet enregistré. Copiez le fichier « out » dans le fichier « in » du pair prévu. Un export local ne donne aucun accusé de réception."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -249,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los cuatro códigos y ajustes coinciden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les quatre codes et réglages correspondent"
           }
         },
         "it": {
@@ -279,6 +333,12 @@
             "value": "Permitir que D1 comparta mis datos de contacto con D2"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser D1 à partager mes données de contact avec D2"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -305,6 +365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Permite que el intermediario comparta este contacto con el dispositivo admitido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez l’intermédiaire à partager ce contact avec l’appareil admis"
           }
         },
         "it": {
@@ -335,6 +401,12 @@
             "value": "Prueba de pantalla de confianza de Android verificada."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preuve d’affichage de confiance Android vérifiée."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -361,6 +433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pedir una comprobación de contacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander une vérification de contact"
           }
         },
         "it": {
@@ -391,6 +469,12 @@
             "value": "Autorización %lld de %lld · %@"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisation %lld sur %lld · %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -417,6 +501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La autorización se detuvo. Desbloquea la bóveda para reanudar una admisión guardada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’autorisation s’est arrêtée. Déverrouillez le coffre pour reprendre une admission enregistrée."
           }
         },
         "it": {
@@ -447,6 +537,12 @@
             "value": "La autorización agotó el tiempo de espera. Revisa el estado guardado antes de intentar de nuevo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le délai d’autorisation a expiré. Vérifiez l’état enregistré avant de réessayer."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -473,6 +569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La autorización se canceló. La prueba terminó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’autorisation a été annulée. Le test est terminé."
           }
         },
         "it": {
@@ -503,6 +605,12 @@
             "value": "Autoriza una operación con una clave de prueba de Pact."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez une opération sur les clés de test Pact."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -529,6 +637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autoriza la operación de bóveda de la etapa B."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez l’opération sur le coffre de l’étape B."
           }
         },
         "it": {
@@ -559,6 +673,12 @@
             "value": "Ambas firmas coinciden con las claves de esta sesión."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les deux signatures correspondent aux clés de cette session."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -585,6 +705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
           }
         },
         "it": {
@@ -615,6 +741,12 @@
             "value": "Cancelar la admisión en este dispositivo"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler l’admission sur cet appareil"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -641,6 +773,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol confirmó la comprobación de contacto de prueba. Se verificaron ambas firmas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol a confirmé la vérification de contact de test. Les deux signatures ont été vérifiées."
           }
         },
         "it": {
@@ -671,6 +809,12 @@
             "value": "Carol rechazó la comprobación de contacto de prueba. Se verificaron ambas firmas."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol a refusé la vérification de contact de test. Les deux signatures ont été vérifiées."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -697,6 +841,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · Contacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Contact"
           }
         },
         "it": {
@@ -727,6 +877,12 @@
             "value": "Comprobar el desafío y firmar la prueba"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier le défi et signer la preuve"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -753,6 +909,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobar la propuesta y firmar el desafío"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier la proposition et signer un défi"
           }
         },
         "it": {
@@ -783,6 +945,12 @@
             "value": "Comprueba el dispositivo y el alcance. Se necesitan ambos votos. Termina la prueba si no estás de acuerdo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez l’appareil et la portée. Les deux votes sont nécessaires. Terminez le test si vous n’êtes pas d’accord."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -809,6 +977,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprueba el código del dispositivo y que Secure Enclave admita P-256 y ML-DSA-87."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez le code de l’appareil et la prise en charge de P-256 et ML-DSA-87 par Secure Enclave."
           }
         },
         "it": {
@@ -839,6 +1013,12 @@
             "value": "Comprueba el código del dispositivo y que Secure Enclave admita P-256 y ML-DSA-87. La prueba terminó."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez le code de l’appareil et la prise en charge de P-256 et ML-DSA-87 par Secure Enclave. Le test est terminé."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -865,6 +1045,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobando el comando en la bóveda…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de la commande dans le coffre…"
           }
         },
         "it": {
@@ -895,6 +1081,12 @@
             "value": "Comprobando la exportación antes de la entrega local…"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de l’export avant le transfert local…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -921,6 +1113,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Partes del código leídas: %lld de %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parties du code lues : %lld sur %lld"
           }
         },
         "it": {
@@ -951,6 +1149,12 @@
             "value": "Los códigos son distintos. Terminar la prueba"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les codes diffèrent. Terminer le test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -977,6 +1181,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recolector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collecteur"
           }
         },
         "it": {
@@ -1007,6 +1217,12 @@
             "value": "Círculo en común en el Intermediario"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cercle commun au Relais"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1033,6 +1249,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparen en persona cada carácter en ambas pantallas. Cancela la admisión si algo es distinto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparez en personne chaque caractère sur les deux écrans. Annulez l’admission si un élément diffère."
           }
         },
         "it": {
@@ -1063,6 +1285,12 @@
             "value": "Comparen en persona cada carácter en ambas pantallas. Termina la prueba si algo es distinto."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparez en personne chaque caractère sur les deux écrans. Terminez le test si un élément diffère."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1089,6 +1317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compara la huella digital completa del vínculo privado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparez l’empreinte complète de la liaison privée"
           }
         },
         "it": {
@@ -1119,6 +1353,12 @@
             "value": "Compara la huella digital completa de la tarjeta pública"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparez l’empreinte complète de la carte publique"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1145,6 +1385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparen dos códigos en persona: primero el de la oferta y luego el de la presentación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparez deux codes en personne, d’abord pour l’offre, puis pour la mise en relation."
           }
         },
         "it": {
@@ -1175,6 +1421,12 @@
             "value": "Comparación 1 de 2 · Datos públicos"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparaison 1 sur 2 · Données publiques"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1201,6 +1453,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparación 2 de 2 · Datos cifrados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparaison 2 sur 2 · Données chiffrées"
           }
         },
         "it": {
@@ -1231,6 +1489,12 @@
             "value": "Confirmar la comprobación de contacto de prueba"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmer la vérification de contact de test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1257,6 +1521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hay eventos en conflicto. Las operaciones siguientes están bloqueadas. Termina la prueba en todos los dispositivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Événements en conflit. Les opérations suivantes sont bloquées. Terminez le test sur tous les appareils."
           }
         },
         "it": {
@@ -1287,6 +1557,12 @@
             "value": "Comprobación de contacto"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de contact"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1313,6 +1589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualización de la clave del contacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise à jour des clés du contact"
           }
         },
         "it": {
@@ -1343,6 +1625,12 @@
             "value": "Continuar la prueba"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer le test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1369,6 +1657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia out al Recolector antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le fichier « out » vers le Collecteur avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
           }
         },
         "it": {
@@ -1399,6 +1693,12 @@
             "value": "Copia out al Recolector. Espera el evento completo. Ponlo en el archivo in de este dispositivo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le fichier « out » vers le Collecteur. Attendez l’événement complet. Copiez-le dans le fichier « in » de cet appareil."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1425,6 +1725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia out al Lector antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le fichier « out » vers le Lecteur avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
           }
         },
         "it": {
@@ -1455,6 +1761,12 @@
             "value": "Copia out al Intermediario antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le fichier « out » vers le Relais avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1481,6 +1793,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia out al Votante antes de la siguiente operación. Pact no puede confirmar la entrega ni retirar una copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le fichier « out » vers le Votant avant l’opération suivante. Pact ne peut pas confirmer la remise ni rappeler une copie."
           }
         },
         "it": {
@@ -1511,6 +1829,12 @@
             "value": "Copia out al archivo in del otro dispositivo. Pon su respuesta en el archivo in de este dispositivo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le fichier « out » dans le fichier « in » de l’autre appareil. Copiez sa réponse dans le fichier « in » de cet appareil."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1537,6 +1861,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia out al archivo in del otro dispositivo. Este dispositivo no puede saber si llegó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le fichier « out » dans le fichier « in » de l’autre appareil. Cet appareil ne peut pas savoir si la copie est arrivée."
           }
         },
         "it": {
@@ -1567,6 +1897,12 @@
             "value": "Copia el desafío de out al archivo in de la otra parte. Pon su prueba en el archivo in de este dispositivo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le défi du fichier « out » vers le fichier « in » du pair. Copiez sa preuve dans le fichier « in » de cet appareil."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1593,6 +1929,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia la propuesta de clave de out al archivo in de la otra parte. Pon su desafío en el archivo in de este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez la proposition de clé du fichier « out » vers le fichier « in » du pair. Copiez son défi dans le fichier « in » de cet appareil."
           }
         },
         "it": {
@@ -1623,6 +1965,12 @@
             "value": "Copia la prueba de out al archivo in de la otra parte. Pídele que la verifique. Pact no puede confirmar la entrega."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez la preuve du fichier « out » vers le fichier « in » du pair. Demandez au pair de la vérifier. Pact ne peut pas confirmer la remise."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1649,6 +1997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia el archivo necesario a este dispositivo por USB e intenta de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le fichier requis sur cet appareil par USB, puis réessayez."
           }
         },
         "it": {
@@ -1679,6 +2033,12 @@
             "value": "Copia tu tarjeta de out a los otros tres participantes. Pon el archivo de un participante a la vez en el archivo in de este dispositivo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez votre carte du fichier « out » vers les trois pairs. Copiez le fichier d’un pair à la fois dans le fichier « in » de cet appareil."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1705,6 +2065,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copia tu presentación de out a los otros tres participantes. Pon el archivo de un participante a la vez en el archivo in de este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez votre mise en relation du fichier « out » vers les trois pairs. Copiez le fichier d’un pair à la fois dans le fichier « in » de cet appareil."
           }
         },
         "it": {
@@ -1735,6 +2101,12 @@
             "value": "D1 configura vínculos separados con Carol y con D2. D2 puede usar el vínculo admitido para una comprobación de contacto de prueba. No recibe permisos de administración."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 établit des liaisons séparées avec Carol et D2. D2 peut utiliser la liaison admise pour une vérification de contact de test. D2 ne reçoit aucune autorisation de gestion."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1761,6 +2133,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 presentará tu dispositivo y sus claves verificadas a D2. Después, D2 y este dispositivo deben confirmar directamente sus propias claves."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 mettra votre appareil et ses clés vérifiées en relation avec D2. D2 et cet appareil devront ensuite confirmer directement leurs propres clés."
           }
         },
         "it": {
@@ -1791,6 +2169,12 @@
             "value": "D1 · Dispositivo existente"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Appareil existant"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1817,6 +2201,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 te pide confirmar que recibiste esta comprobación de contacto de prueba. No se autoriza ningún pago."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 vous demande de confirmer la réception de cette vérification de contact de test. Aucun paiement n’est autorisé."
           }
         },
         "it": {
@@ -1847,6 +2237,12 @@
             "value": "D2 puede intercambiar comprobaciones de contacto de prueba con el contacto seleccionado después de la confirmación directa de claves. D2 no recibe autoridad de administración."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 peut échanger des vérifications de contact de test avec le contact sélectionné après confirmation directe des clés. D2 ne reçoit aucun pouvoir de gestion."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1873,6 +2269,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · Dispositivo nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Nouvel appareil"
           }
         },
         "it": {
@@ -1903,6 +2305,12 @@
             "value": "Fecha límite %@"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échéance %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1929,6 +2337,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechazar la comprobación de contacto de prueba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuser la vérification de contact de test"
           }
         },
         "it": {
@@ -1959,6 +2373,12 @@
             "value": "Prueba de desarrollo. Comparen los dispositivos en persona. Esta prueba no puede aprobar un pago."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test de développement. Comparez les appareils en personne. Ce test ne peut pas approuver de paiement."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1985,6 +2405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ruta directa confirmada para una comprobación de contacto de prueba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route directe confirmée pour une vérification de contact de test"
           }
         },
         "it": {
@@ -2015,6 +2441,12 @@
             "value": "Descartar la admisión"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner l’admission"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2041,6 +2473,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Descartar la admisión guardada en este dispositivo?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner l’admission enregistrée de cet appareil ?"
           }
         },
         "it": {
@@ -2071,6 +2509,12 @@
             "value": "Evento duplicado. La política local no cambió de nuevo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Événement en double. La politique locale n’a pas changé de nouveau."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2097,6 +2541,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminar la prueba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminer le test"
           }
         },
         "it": {
@@ -2127,6 +2577,12 @@
             "value": "¿Terminar la prueba?"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminer le test ?"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2153,6 +2609,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intercambia desafíos X-Wing directos y acuses de recibo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échangez les défis X-Wing directs et les accusés de réception"
           }
         },
         "it": {
@@ -2183,6 +2645,12 @@
             "value": "Intercambiar archivos por USB"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échanger des fichiers par USB"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2209,6 +2677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intercambia paquetes de configuración del vínculo privado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échangez les paquets de configuration de la liaison privée"
           }
         },
         "it": {
@@ -2239,6 +2713,12 @@
             "value": "Intercambia tarjetas públicas con el participante indicado"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échangez les cartes publiques avec le pair indiqué"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2265,6 +2745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intercambia la presentación por USB. En cada dispositivo, copia out al archivo in del otro dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échangez les mises en relation par USB. Sur chaque appareil, copiez le fichier « out » dans le fichier « in » de l’autre appareil."
           }
         },
         "it": {
@@ -2295,6 +2781,12 @@
             "value": "Intercambia la oferta de emparejamiento por USB. En cada dispositivo, copia out al archivo in del otro dispositivo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échangez les offres d’appairage par USB. Sur chaque appareil, copiez le fichier « out » dans le fichier « in » de l’autre appareil."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2321,6 +2813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar para el Intermediario"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter pour le Relais"
           }
         },
         "it": {
@@ -2351,6 +2849,12 @@
             "value": "Exportar para el Votante"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter pour le Votant"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2377,6 +2881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar de nuevo el paquete guardado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter de nouveau le paquet enregistré"
           }
         },
         "it": {
@@ -2407,6 +2917,12 @@
             "value": "Exportar de nuevo la respuesta guardada"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter à nouveau la réponse enregistrée"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2433,6 +2949,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporta por separado para cada destinatario. La siguiente exportación reemplaza el archivo out."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportez séparément pour chaque destinataire. L’export suivant remplace le fichier « out »."
           }
         },
         "it": {
@@ -2463,6 +2985,12 @@
             "value": "Obtener la lista de Google y comprobar la clave de Android"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupérer la liste Google et vérifier la clé Android"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2489,6 +3017,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reenviar al Lector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transférer au Lecteur"
           }
         },
         "it": {
@@ -2519,6 +3053,12 @@
             "value": "El reenvío al Lector está bloqueado. Requiere alcance de identidad y un círculo en común en el Intermediario."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le transfert au Lecteur est bloqué. Il nécessite la portée de l’identité et un cercle commun au Relais."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2545,6 +3085,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grupo %lld de %lld, %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groupe %lld sur %lld, %@"
           }
         },
         "it": {
@@ -2575,6 +3121,12 @@
             "value": "Comparé el código completo de la tarjeta con la otra parte"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J’ai comparé le code complet de la carte avec mon pair"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2601,6 +3153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparé el código completo de configuración con la otra parte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J’ai comparé le code complet de configuration avec mon pair"
           }
         },
         "it": {
@@ -2631,6 +3189,12 @@
             "value": "Copié la prueba"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J’ai copié la preuve"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2657,6 +3221,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Si llega un evento reenviado, ponlo en el archivo in de este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si un événement transféré arrive, copiez-le dans le fichier « in » de cet appareil."
           }
         },
         "it": {
@@ -2687,6 +3257,12 @@
             "value": "Si la otra persona registró una clave de confirmación de Android, proporciona el firmante del APK desde tu propio host de confianza. Al obtener la lista de revocación, Google recibe la dirección de red de este dispositivo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si l’autre testeur a enregistré une clé de confirmation Android, indiquez le signataire de l’APK depuis votre propre hôte de confiance. La récupération de la liste de révocation communique à Google l’adresse réseau de cet appareil."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2713,6 +3289,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En persona, comprueben los cuatro roles, el alcance y el círculo. Comparen el código completo de la tarjeta en las cuatro pantallas. Termina la prueba si algo es distinto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En personne, vérifiez les quatre rôles, la portée et le cercle. Sur les quatre écrans, comparez le code entier des cartes. Terminez le test si un élément diffère."
           }
         },
         "it": {
@@ -2743,6 +3325,12 @@
             "value": "En persona, comprueben los cuatro roles, el alcance y el círculo. Comparen el código completo de la presentación en las cuatro pantallas. Termina la prueba si algo es distinto."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En personne, vérifiez les quatre rôles, la portée et le cercle. Sur les quatre écrans, comparez le code entier des mises en relation. Terminez le test si un élément diffère."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2769,6 +3357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conservar la admisión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conserver l’admission"
           }
         },
         "it": {
@@ -2799,6 +3393,12 @@
             "value": "Mantén abiertas las apps de prueba. Al comenzar, se reemplazan la clave y las rutas de la prueba anterior. Firmar puede requerir dos autorizaciones."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez les applications de test ouvertes. Le démarrage remplace la clé de test et les routes précédentes. La signature peut nécessiter deux autorisations."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2825,6 +3425,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bloquear la admisión en este dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrouiller l’admission sur cet appareil"
           }
         },
         "it": {
@@ -2855,6 +3461,12 @@
             "value": "No"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2881,6 +3493,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay prueba de pantalla de confianza."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune preuve d’affichage de confiance."
           }
         },
         "it": {
@@ -2911,6 +3529,12 @@
             "value": "Un dispositivo pide una comprobación de contacto de prueba. El otro lee la solicitud cifrada."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un appareil demande une vérification de contact de test. L’autre lit la demande chiffrée."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2937,6 +3561,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un cambio de política de prueba. El Recolector y el Votante pertenecen a la misma identidad de prueba. La versión 2 quita al Votante el permiso de aprobación de prueba para toda la identidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un changement de politique de test. Le Collecteur et le Votant appartiennent à la même identité de test. La version 2 retire au Votant l’autorisation d’approbation de test pour toute l’identité."
           }
         },
         "it": {
@@ -2967,6 +3597,12 @@
             "value": "Un cambio de política de prueba. El Recolector y el Votante pertenecen a la misma identidad de prueba. La versión 2 quita al Votante el permiso de aprobación de prueba solo para la relación con el Intermediario."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un changement de politique de test. Le Collecteur et le Votant appartiennent à la même identité de test. La version 2 retire au Votant l’autorisation d’approbation de test uniquement pour la relation avec le Relais."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2995,6 +3631,12 @@
             "value": "Un solo voto no puede cambiar la política."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul vote ne peut pas changer la politique."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3018,6 +3660,12 @@
           }
         },
         "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -3051,6 +3699,12 @@
             "value": "Pact Test"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3077,6 +3731,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact oculta su contenido mientras se graba, se duplica o se comparte la pantalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact masque son contenu lorsque l’écran est enregistré, dupliqué ou partagé."
           }
         },
         "it": {
@@ -3107,6 +3767,12 @@
             "value": "Pact no aceptó el intercambio. Inicia una prueba nueva con todos los participantes."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact a rejeté l’échange. Démarrez un nouveau test avec tous les participants."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3133,6 +3799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact no aceptó esta operación. Comprueba el dispositivo, el rol y el archivo de entrada antes de reanudar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact a rejeté cette opération. Vérifiez l’appareil, le rôle et le fichier d’entrée avant de reprendre."
           }
         },
         "it": {
@@ -3163,6 +3835,12 @@
             "value": "Dispositivo emparejado"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareil appairé"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3189,6 +3867,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preparando el paquete guardado…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation du paquet enregistré…"
           }
         },
         "it": {
@@ -3219,6 +3903,12 @@
             "value": "Pon el evento completo del Recolector en el archivo in de este dispositivo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez l’événement complet du Collecteur dans le fichier « in » de cet appareil."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3245,6 +3935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pon el voto cifrado del Votante en el archivo in de este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez le vote chiffré du Votant dans le fichier « in » de cet appareil."
           }
         },
         "it": {
@@ -3275,6 +3971,12 @@
             "value": "Pon en el archivo in de este dispositivo la respuesta que se exportó antes de la actualización. La fecha límite original sigue vigente."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez la réponse exportée avant la mise à jour dans le fichier « in » de cet appareil. L’échéance initiale reste applicable."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3301,6 +4003,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cuórum"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quorum"
           }
         },
         "it": {
@@ -3331,6 +4039,12 @@
             "value": "Archivos de participantes leídos: %lld de 3"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers de pairs lus : %lld sur 3"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3357,6 +4071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leer la siguiente tarjeta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire la carte suivante"
           }
         },
         "it": {
@@ -3387,6 +4107,12 @@
             "value": "Leer la siguiente presentación"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire la mise en relation suivante"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3413,6 +4139,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leer la configuración cifrada de la otra parte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire la configuration chiffrée du pair"
           }
         },
         "it": {
@@ -3443,6 +4175,12 @@
             "value": "Leer la tarjeta pública de la otra parte"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire la carte publique du pair"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3469,6 +4207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lee la presentación que el intermediario dirige a este dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez la mise en relation adressée par l’intermédiaire"
           }
         },
         "it": {
@@ -3499,6 +4243,12 @@
             "value": "Lee la respuesta directa del contacto"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez la réponse directe du contact"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3525,6 +4275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lee el consentimiento firmado del contacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez le consentement signé du contact"
           }
         },
         "it": {
@@ -3555,6 +4311,12 @@
             "value": "Lee la oferta del dispositivo nuevo para este contacto"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez l’offre du nouvel appareil pour ce contact"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3581,6 +4343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lee los datos del contacto seleccionado que envía el intermediario"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez le contact sélectionné transmis par l’intermédiaire"
           }
         },
         "it": {
@@ -3611,6 +4379,12 @@
             "value": "Lee la respuesta firmada en la ruta nueva"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez la réponse signée reçue par la nouvelle route"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3637,6 +4411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leer su presentación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire sa mise en relation"
           }
         },
         "it": {
@@ -3667,6 +4447,12 @@
             "value": "Leer su oferta"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire son offre"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3693,6 +4479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leer su solicitud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire sa demande"
           }
         },
         "it": {
@@ -3723,6 +4515,12 @@
             "value": "Lector"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecteur"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3749,6 +4547,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leyendo el código"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture du code"
           }
         },
         "it": {
@@ -3779,6 +4583,12 @@
             "value": "Recibe las pruebas de posesión de claves del dispositivo nuevo"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recevez du nouvel appareil ses preuves de possession des clés"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3805,6 +4615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recibe del intermediario la admisión firmada del dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recevez de l’intermédiaire l’admission d’appareil signée"
           }
         },
         "it": {
@@ -3835,6 +4651,12 @@
             "value": "Los destinatarios pueden conservar y mostrar los votos firmados. Pact no puede retirar una copia."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les destinataires peuvent conserver et montrer les votes signés. Pact ne peut pas rappeler une copie."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3861,6 +4683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volver a emitir la respuesta guardada para este archivo de entrada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réémettre la réponse enregistrée pour ce fichier d’entrée"
           }
         },
         "it": {
@@ -3891,6 +4719,12 @@
             "value": "Relación con el Intermediario"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relation avec le Relais"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3917,6 +4751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intermediario"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relais"
           }
         },
         "it": {
@@ -3947,6 +4787,12 @@
             "value": "El Intermediario tiene un círculo en común"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Relais a un cercle commun"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3973,6 +4819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vuelve a abrir la bóveda de admisión para revisar el paso guardado antes de otra transferencia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rouvrez le coffre d’admission pour vérifier l’étape enregistrée avant un autre transfert."
           }
         },
         "it": {
@@ -4003,6 +4855,12 @@
             "value": "Reenviar la comprobación de contacto de prueba guardada"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renvoyer la vérification de contact de test enregistrée"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4029,6 +4887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reanudar desde la bóveda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre depuis le coffre"
           }
         },
         "it": {
@@ -4059,6 +4923,12 @@
             "value": "Rotar y firmar la propuesta"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renouveler la clé et signer la proposition"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4085,6 +4955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alcance"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portée"
           }
         },
         "it": {
@@ -4115,6 +4991,12 @@
             "value": "Segundo dispositivo"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième appareil"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4141,6 +5023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviar un desafío X-Wing directo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer le défi X-Wing direct"
           }
         },
         "it": {
@@ -4171,6 +5059,12 @@
             "value": "Mostrar el código actual"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le code actuel"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4197,6 +5091,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Firmar un rechazo para D2"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signer un refus pour D2"
           }
         },
         "it": {
@@ -4227,6 +5127,12 @@
             "value": "Firmar una comprobación de contacto de prueba para Carol"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signer une vérification de contact de test pour Carol"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4253,6 +5159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Firma esta prueba de Pact con ML-DSA-87."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signez ce test Pact avec ML-DSA-87."
           }
         },
         "it": {
@@ -4283,6 +5195,12 @@
             "value": "Firma esta prueba de Pact con P-256."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signez ce test Pact avec P-256."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4309,6 +5227,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Firma esta prueba con la clave de administración ML-DSA-87."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signez ce test avec la clé de gestion ML-DSA-87."
           }
         },
         "it": {
@@ -4339,6 +5263,12 @@
             "value": "Firma esta prueba con la clave de administración P-256."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signez ce test avec la clé de gestion P-256."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4365,6 +5295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se firmó una confirmación de la comprobación de contacto de prueba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmation signée de la vérification de contact de test"
           }
         },
         "it": {
@@ -4395,6 +5331,12 @@
             "value": "Se firmó un rechazo"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refus signé"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4421,6 +5363,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar la admisión como %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer l’admission en tant que %@"
           }
         },
         "it": {
@@ -4451,6 +5399,12 @@
             "value": "Iniciar el emparejamiento"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer l’appairage"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4477,6 +5431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar la prueba de cuórum"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer le test de quorum"
           }
         },
         "it": {
@@ -4507,6 +5467,12 @@
             "value": "Toca un grupo para resaltarlo mientras lees. Esto no confirma que coincida."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez un groupe pour le mettre en évidence pendant la lecture. Cela ne confirme pas la correspondance."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4533,6 +5499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prueba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
           }
         },
         "it": {
@@ -4563,6 +5535,12 @@
             "value": "Comprobación de contacto de prueba\nDel dispositivo emparejado %@\nConfirma que recibiste esta solicitud de prueba o recházala. No se autoriza ningún pago."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de contact de test\nAppareil appairé expéditeur : %@\nConfirmez avoir reçu cette demande de test, ou refusez. Aucun paiement n’est autorisé."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4589,6 +5567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Es posible que el cambio se haya guardado. Esta sesión terminó. Termina la prueba en todos los dispositivos y vuelve a emparejarlos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La modification est peut-être enregistrée. Cette session est terminée. Terminez le test sur tous les appareils et refaites l’appairage."
           }
         },
         "it": {
@@ -4619,6 +5603,12 @@
             "value": "El código no está disponible. Termina esta prueba."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le code n’est pas disponible. Terminez ce test."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4645,6 +5635,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La fecha límite pasó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’échéance est passée."
           }
         },
         "it": {
@@ -4675,6 +5671,12 @@
             "value": "El código completo coincide en ambos dispositivos"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le code complet correspond sur les deux appareils"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4701,6 +5703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La operación falló. Inicia una prueba nueva."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’opération a échoué. Démarrez un nouveau test."
           }
         },
         "it": {
@@ -4731,6 +5739,12 @@
             "value": "El dispositivo emparejado confirmó la comprobación de contacto de prueba"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’appareil appairé a confirmé la vérification de contact de test"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4757,6 +5771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El dispositivo emparejado rechazó la comprobación de contacto de prueba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’appareil appairé a refusé la vérification de contact de test"
           }
         },
         "it": {
@@ -4787,6 +5807,12 @@
             "value": "La persona que hizo la solicitud puede mostrar tu aprobación a otras personas"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La personne qui a fait la demande peut montrer votre approbation à d’autres"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4813,6 +5839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La respuesta llegó en menos de cinco minutos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La réponse est arrivée dans les cinq minutes."
           }
         },
         "it": {
@@ -4891,6 +5923,30 @@
             }
           }
         },
+        "fr": {
+          "variations": {
+            "plural": {
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La demande prend fin dans %lld minutes."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La demande prend fin dans %lld minute."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La demande prend fin dans %lld minutes."
+                }
+              }
+            }
+          }
+        },
         "it": {
           "variations": {
             "plural": {
@@ -4961,6 +6017,12 @@
             "value": "La solicitud termina en 1 minuto."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La demande prend fin dans 1 minute."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4987,6 +6049,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La solicitud termina en menos de 1 minuto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La demande prend fin dans moins d’une minute."
           }
         },
         "it": {
@@ -5017,6 +6085,12 @@
             "value": "La solicitud o la sesión ya no está vigente. Inicia otra prueba."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La demande ou la session n’est plus actuelle. Démarrez un autre test."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5043,6 +6117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La prueba no pudo obtener datos de revocación recientes de Google. La sesión terminó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le test n’a pas pu obtenir de données de révocation récentes auprès de Google. La session est terminée."
           }
         },
         "it": {
@@ -5073,6 +6153,12 @@
             "value": "La prueba no pudo leer o escribir un archivo protegido. Revisa los archivos y comienza de nuevo."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le test n’a pas pu lire ou écrire un fichier protégé. Vérifiez les fichiers et recommencez."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5099,6 +6185,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El intercambio sin terminar finaliza. Después, todas las personas de la prueba deben comenzar de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’échange inachevé prend fin. Tous les participants au test doivent alors recommencer."
           }
         },
         "it": {
@@ -5129,6 +6221,12 @@
             "value": "Este dispositivo"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet appareil"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5155,6 +6253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esto termina la recuperación local y las exportaciones repetidas. Los paquetes que ya se copiaron a otros dispositivos permanecen allí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette action met fin à la récupération locale et aux exports répétés. Les paquets déjà copiés sur d’autres appareils y restent."
           }
         },
         "it": {
@@ -5185,6 +6289,12 @@
             "value": "Esto reemplaza el archivo out. La clave X-Wing anterior solo puede recibir durante un máximo de 24 horas. Un reinicio, un reloj incierto u otra rotación terminan este periodo. La fecha límite de la solicitud no cambia."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette action remplace le fichier « out ». L’ancienne clé X-Wing ne peut plus recevoir que pendant 24 heures au maximum. Un redémarrage, une horloge incertaine ou un autre renouvellement met fin à cette période. L’échéance de la demande reste la même."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5211,6 +6321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Este paso ya no está disponible. Reanuda una admisión pendiente antes de su fecha límite original o cancélala antes de comenzar de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette étape n’est plus disponible. Reprenez une admission en attente avant son échéance initiale, ou annulez-la avant de recommencer."
           }
         },
         "it": {
@@ -5241,6 +6357,12 @@
             "value": "Para continuar después de un reinicio de la app, desbloquea este dispositivo en el mismo arranque dentro de los cinco minutos originales."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour continuer après un redémarrage de l’application, déverrouillez cet appareil dans les cinq minutes initiales, sans le redémarrer."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5267,6 +6389,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Para probar una respuesta sin conexión, guarda su respuesta exportada en el host de confianza antes de rotar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour tester une réponse hors ligne, enregistrez la réponse exportée par le pair sur l’hôte de confiance avant le renouvellement."
           }
         },
         "it": {
@@ -5297,6 +6425,12 @@
             "value": "Transfiere los archivos de prueba con un host USB de confianza. El host puede conservar copias."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transférez les fichiers de test par un hôte USB de confiance. L’hôte peut en conserver des copies."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5323,6 +6457,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prueba completada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai terminé"
           }
         },
         "it": {
@@ -5353,6 +6493,12 @@
             "value": "Se actualizó la clave del contacto. Pact no puede exportar de nuevo la respuesta guardada ni retirar una copia anterior."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé du contact mise à jour. Pact ne peut pas exporter de nouveau la réponse enregistrée ni rappeler une copie antérieure."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5379,6 +6525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se actualizó la clave del contacto. Esta solicitud está cerrada. Termina esta prueba en ambos dispositivos y vuelve a emparejarlos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé du contact mise à jour. Cette demande est fermée. Terminez ce test sur les deux appareils et refaites l’appairage."
           }
         },
         "it": {
@@ -5409,6 +6561,12 @@
             "value": "Usa cuatro dispositivos. Asigna un rol distinto a cada uno. Elige el mismo alcance y círculo en los cuatro."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez quatre appareils. Donnez à chacun un rôle différent. Choisissez la même portée et le même cercle sur les quatre."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5435,6 +6593,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobaciones de la bóveda para esta decisión: %lld. Pact comprueba el comando, prepara el archivo y comprueba la exportación. Además, autorizas ambas claves de firma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifications du coffre pour cette décision : %lld. Pact vérifie la commande, prépare le fichier et vérifie l’export. Vous autorisez aussi les deux clés de signature."
           }
         },
         "it": {
@@ -5465,6 +6629,12 @@
             "value": "Se verificaron ambos votos y la versión 2 se aplicó aquí."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les deux votes ont été vérifiés et la version 2 appliquée ici."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5491,6 +6661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar y aplicar el evento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier et appliquer l’événement"
           }
         },
         "it": {
@@ -5521,6 +6697,12 @@
             "value": "Verificar otra copia"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier une autre copie"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5547,6 +6729,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar el paquete recibido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier le paquet entrant"
           }
         },
         "it": {
@@ -5577,6 +6765,12 @@
             "value": "Verificar la prueba y actualizar la clave del contacto"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier la preuve et mettre à jour la clé du contact"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5603,6 +6797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar su respuesta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier sa réponse"
           }
         },
         "it": {
@@ -5633,6 +6833,12 @@
             "value": "Verificar el voto y aplicar el evento"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier le vote et appliquer l’événement"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5659,6 +6865,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De la versión 1 a la 2 solo para la relación con el Intermediario. Quita al Votante (%@) el permiso de aprobación de prueba. Ambos permisos de administración se conservan. El Recolector y el Votante deben firmar. No se autoriza ningún pago."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la version 1 à la version 2 uniquement pour la relation avec le Relais. Retrait au Votant (%@) de l’autorisation d’approbation de test. Les deux autorisations de gestion restent. Le Collecteur et le Votant doivent tous les deux signer. Aucun paiement n’est autorisé."
           }
         },
         "it": {
@@ -5689,6 +6901,12 @@
             "value": "De la versión 1 a la 2 para la identidad de prueba. Quita al Votante (%@) el permiso de aprobación de prueba. Ambos permisos de administración se conservan. El Recolector y el Votante deben firmar. No se autoriza ningún pago."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la version 1 à la version 2 pour l’identité de test. Retrait au Votant (%@) de l’autorisation d’approbation de test. Les deux autorisations de gestion restent. Le Collecteur et le Votant doivent tous les deux signer. Aucun paiement n’est autorisé."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5715,6 +6933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votar para quitar el permiso de prueba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voter pour retirer l’autorisation de test"
           }
         },
         "it": {
@@ -5745,6 +6969,12 @@
             "value": "Votante"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votant"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5771,6 +7001,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esperando un archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente d’un fichier"
           }
         },
         "it": {
@@ -5801,6 +7037,12 @@
             "value": "Esperando la operación"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de l’opération"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5827,6 +7069,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cuando apruebas, este dispositivo firma tu respuesta. La persona que hizo la solicitud conserva la respuesta firmada. Puede mostrarla a otras personas, y ellas pueden comprobar que este dispositivo la firmó. Pact no puede retirar una respuesta firmada. Pact no decide si una respuesta firmada tiene efectos legales."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand vous approuvez, cet appareil signe votre réponse. La personne qui a fait la demande conserve la réponse signée. Elle peut la montrer à d’autres personnes, et celles-ci peuvent vérifier que cet appareil l’a signée. Pact ne peut pas retirer une réponse signée. Pact ne décide pas si une réponse signée a un effet juridique."
           }
         },
         "it": {
@@ -5857,6 +7105,12 @@
             "value": "Toda la identidad de prueba"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identité de test entière"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5883,6 +7137,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sí"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oui"
           }
         },
         "it": {
@@ -5913,6 +7173,12 @@
             "value": "Firmaste una confirmación para D2."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez signé une confirmation pour D2."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5941,6 +7207,12 @@
             "value": "Firmaste un rechazo para D2."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez signé un refus pour D2."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5967,6 +7239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "contacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contact"
           }
         },
         "it": {

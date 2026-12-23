@@ -21,6 +21,7 @@ android {
             listOf(
                 "de",
                 "en",
+                "fr",
                 "it",
                 "ru",
                 "b+es+419",

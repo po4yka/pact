@@ -60,5 +60,19 @@
     "\\b\\w*(?:überweisung|übertragung|transfer)\\s+ist\\s+sicher(?!\\w)",
     "\\b(?:kann|können)\\s+(?:nicht|nie(?:mals)?)\\s+(?:gehackt|geknackt|gebrochen|gefälscht)\\s+werden\\b",
     "\\b(?:nicht|nie(?:mals)?)\\s+(?:gehackt|geknackt|gebrochen|gefälscht)\\s+werden\\s+(?:kann|können)\\b"
+  ],
+  "fr": [
+    "\\b(?:inviolables?|incassables?|inpiratables?|impiratables?|infalsifiables?)\\b",
+    "\\bquantique[-\\s]+(?:sûr|sécurisé)",
+    "\\b(?:à\\s+l['’]épreuve|résistante?s?|immunisée?s?)\\s+(?:du|des|au|aux|de\\s+l['’]|d['’]|à\\s+l['’]|contre\\s+(?:le|les|l['’]))\\s*(?:\\w+\\s+){0,3}quantiques?\\b",
+    "\\b(?:fraudes?|piratages?|intrusions?|effractions?|attaques?|falsifications?|contrefaçons?)\\s+(?:(?:est|sont)\\s+)?impossibles?\\b",
+    "(?<!\\bpas\\s)\\b(?:100\\s*%|complètement|totalement|parfaitement|absolument|entièrement)\\s+(?:sûre?s?|sécurisée?s?|protégée?s?|sans\\s+(?:risque|danger))(?!\\w)",
+    "\\b(?:sécurité|sûreté)\\s+(?:garantie|absolue|totale|parfaite)\\b",
+    "\\bgarantie?s?\\s+(?:sûre?s?|sécurisée?s?|sans\\s+(?:risque|danger))\\b",
+    "\\b(?:qualité|niveau|grade)\\s+militaire\\b",
+    "\\ble\\s+(?:virement|transfert)\\s+est\\s+(?:sûr|sécurisé|sans\\s+(?:risque|danger))\\b",
+    "\\bne\\s+(?:peut|peuvent|pourra|pourront)\\s+(?:(?:pas|jamais|plus)\\s+)?être\\s+(?:(?:piraté|cassé|brisé|falsifié)e?s?|contrefaite?s?)\\b",
+    "(?<!\\bpas\\s)\\b(?:sûre?s?|sécurisée?s?|protégée?s?)\\s+à\\s+100\\s*%",
+    "\\bimpossibles?\\s+(?:à|de)\\s+(?:pirater|casser|falsifier|contrefaire)\\b"
   ]
 }
