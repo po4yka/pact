@@ -146,8 +146,8 @@
     <string name="waiting_for_file">Odotetaan tiedostoa</string>
     <string name="show_current_code">Näytä nykyinen koodi</string>
     <string name="code_unavailable">Koodi ei ole käytettävissä. Lopeta tämä testi.</string>
-    <string name="first_code">Vertailu 1 / 2 · Julkiset tiedot</string>
-    <string name="second_code">Vertailu 2 / 2 · Salatut tiedot</string>
+    <string name="first_code">Vertailu 1 kahdesta · Julkiset tiedot</string>
+    <string name="second_code">Vertailu 2 kahdesta · Salatut tiedot</string>
     <string name="contact_approved">Pariliitetty laite vahvisti testitarkistuksen</string>
     <string name="contact_declined">Pariliitetty laite hylkäsi testitarkistuksen</string>
     <string name="paired_device">Pariliitetty laite\n%1$s</string>
