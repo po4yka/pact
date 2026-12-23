@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Over Pact</string>
+    <string name="about_core_version_label">Versie van de Rust-kern</string>
+    <string name="about_profiles_title">Cryptografische profielen</string>
+    <string name="about_profiles_note">Deze profielindelingen worden beoordeeld.</string>
+    <string name="about_loading">Laden</string>
+    <string name="about_retry">Opnieuw proberen</string>
+
+    <string name="about_technical">Technische details</string>
+    <string name="profile_used">Gebruikt in deze versie</string>
+    <string name="profile_unused">Niet gebruikt in deze versie</string>
+    <string name="profile_select">Kies een profiel</string>
+    <string name="profile_back">Terug naar profielen</string>
+    <string name="profile_title">Profiel</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">Deze versie van Pact kent dit profiel niet.</string>
+
+    <string name="profile_purpose_signature">Digitale handtekeningen</string>
+    <string name="profile_purpose_capsule_encryption">Versleuteling van capsules</string>
+    <string name="profile_purpose_local_storage_encryption">Versleuteling van de kluis</string>
+
+    <string name="profile_status_implemented_candidate">Geïmplementeerde kandidaat</string>
+    <string name="profile_status_implemented_candidate_description">Pact gebruikt deze kandidaat om lokale kluisgegevens te versleutelen. De indeling wordt beoordeeld.</string>
+    <string name="profile_status_candidate">Kandidaat</string>
+    <string name="profile_status_candidate_description">Dit profiel wordt beoordeeld. Deze versie van Pact gebruikt het niet.</string>
+
+    <string name="error_unsupported_capability">Dit apparaat of deze versie van Pact heeft de benodigde mogelijkheid niet.</string>
+    <string name="error_locked">Pact is vergrendeld.</string>
+    <string name="error_cancelled">De bewerking is geannuleerd.</string>
+    <string name="error_invalid_evidence">Een bewijs is niet geldig. Pact heeft de bewerking afgewezen.</string>
+    <string name="error_stale_state">De gegevens zijn niet actueel. Pact heeft de bewerking afgewezen.</string>
+    <string name="error_storage_failure">Pact kon de gegevens niet lezen of schrijven.</string>
+    <string name="error_malformed_input">De gegevens hebben een onjuiste indeling. Pact heeft ze afgewezen.</string>
+    <string name="error_internal_failure">Bij Pact is een interne fout opgetreden. De bewerking heeft geen resultaat.</string>
+    <string name="error_outcome_unknown">Pact kon het resultaat niet bevestigen. Open de gegevens opnieuw om de huidige status te zien.</string>
+    <string name="about_token_label">Gespleten Pact-zegel</string>
+    <string name="about_token_open">De helften scheiden</string>
+    <string name="about_token_close">De helften samenbrengen</string>
+    <string name="about_token_apart">Los</string>
+    <string name="about_token_aligned">Uitgelijnd</string>
+    <string name="about_token_story">De snede en het zegel laten zien hoe de twee helften van een afspraak samenkomen. In Pact vergelijken jij en je contact codes.</string>
+    <string name="about_token_hint">Tik op het zegel of sleep het opzij.</string>
+    <string name="about_token_tap">Tik op het zegel om de helften te scheiden of uit te lijnen.</string>
+    <string name="diagnostics">Diagnostiek</string>
+    <string name="diagnostics_policy">Uitwisselen staat uit in de releaseversie. De protocolprofielen moeten nog worden goedgekeurd.</string>
+    <string name="diagnostics_format">Ontgrendel de kluis en open Lokaal journaal om de huidige indeling te zien. Upgrade een kluis met een eerdere indeling om het journaal te gebruiken.</string>
+    <string name="diagnostics_report">Buildrapport</string>
+    <string name="diagnostics_privacy">Alleen dit rapport wordt gedeeld. Apparaatcontroles blijven op deze telefoon.</string>
+    <string name="diagnostics_share">Buildrapport delen</string>
+    <string name="diagnostics_close">Sluiten</string>
+    <string name="diagnostics_unavailable">Pact kon de kernversie niet lezen.</string>
+    <string name="diagnostics_share_failed">Pact kon het deelmenu niet openen.</string>
+</resources>

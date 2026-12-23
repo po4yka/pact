@@ -57,6 +57,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -145,6 +151,12 @@
             "value": "%1$@. D2 키 묶음 %2$@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. D2-bundel %2$@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -225,6 +237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "공통 서클은 중계자가 테스트 신원과 열람자를 같은 서클에 둔 상태를 뜻해요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een gemeenschappelijke kring betekent dat Relais de testidentiteit en Lezer in dezelfde kring heeft."
           }
         },
         "pt-BR": {
@@ -309,6 +327,12 @@
             "value": "확인된 키 제안이 있으면 이 응답을 더 이상 내보낼 수 없어요. Pact는 이전 사본을 회수할 수 없어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een geverifieerd sleutelvoorstel blokkeert verdere exports van dit antwoord. Pact kan eerdere kopieën niet terughalen."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -389,6 +413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인된 키 제안이 있으면 이 요청이 종료돼요. 그 뒤에는 응답에 서명할 수 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een geverifieerd sleutelvoorstel sluit dit verzoek. Daarna kun je geen antwoord meer ondertekenen."
           }
         },
         "pt-BR": {
@@ -473,6 +503,12 @@
             "value": "테스트 연락 확인용으로 D2 추가"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 toelaten voor testcontactcontroles"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -553,6 +589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락 확인 전용으로 이 기기 추가"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit apparaat alleen voor contactcontroles toelaten"
           }
         },
         "pt-BR": {
@@ -637,6 +679,12 @@
             "value": "재개한 후 저장된 패킷을 내보내세요. out을 해당 상대 기기의 in에 복사하세요. 로컬 내보내기는 수신 확인을 주지 않아요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporteer na het hervatten het opgeslagen pakket. Kopieer out naar het bestand in van de beoogde ontvanger. Een lokale export geeft geen ontvangstbewijs."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -717,6 +765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "네 기기의 코드와 설정이 모두 일치함"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle vier de codes en instellingen komen overeen"
           }
         },
         "pt-BR": {
@@ -801,6 +855,12 @@
             "value": "D1이 내 연락처 정보를 D2와 공유하도록 허용"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 toestaan mijn contactgegevens met D2 te delen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -881,6 +941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중개자가 이 연락처를 추가된 기기와 공유하도록 허용"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De bemiddelaar toestaan dit contact met het toegelaten apparaat te delen"
           }
         },
         "pt-BR": {
@@ -965,6 +1031,12 @@
             "value": "Android 신뢰 화면 증명을 확인했어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewijs van vertrouwde weergave van Android geverifieerd."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1045,6 +1117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락 확인 요청"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om een contactcontrole vragen"
           }
         },
         "pt-BR": {
@@ -1129,6 +1207,12 @@
             "value": "인증 %lld/%lld · %@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisatie %lld van %lld · %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1209,6 +1293,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "인증이 중단됐어요. 저장된 기기 추가를 재개하려면 보관함을 잠금 해제하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De autorisatie is gestopt. Ontgrendel de kluis om een opgeslagen toelating te hervatten."
           }
         },
         "pt-BR": {
@@ -1293,6 +1383,12 @@
             "value": "인증 시간이 초과됐어요. 다시 시도하기 전에 저장된 상태를 확인하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De tijdslimiet voor autorisatie is verstreken. Controleer de opgeslagen status voordat je het opnieuw probeert."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1373,6 +1469,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "인증이 취소되어 테스트가 종료됐어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De autorisatie is geannuleerd. De test is beëindigd."
           }
         },
         "pt-BR": {
@@ -1457,6 +1559,12 @@
             "value": "Pact 테스트 키 작업을 인증하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriseer een sleutelbewerking van de Pact-test."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1537,6 +1645,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stage B 보관함 작업을 인증하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriseer de bewerking van de Stage B-kluis."
           }
         },
         "pt-BR": {
@@ -1621,6 +1735,12 @@
             "value": "두 서명 모두 이 세션의 키와 일치했어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beide handtekeningen kwamen overeen met de sleutels van deze sessie."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1701,6 +1821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleren"
           }
         },
         "pt-BR": {
@@ -1785,6 +1911,12 @@
             "value": "이 기기에서 기기 추가 취소"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toelating op dit apparaat annuleren"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1865,6 +1997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol의 기기가 테스트 연락 확인을 승인했어요. 두 서명 모두 확인됐어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol heeft de testcontactcontrole bevestigd. Beide handtekeningen zijn geverifieerd."
           }
         },
         "pt-BR": {
@@ -1949,6 +2087,12 @@
             "value": "Carol의 기기가 테스트 연락 확인을 거절했어요. 두 서명 모두 확인됐어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol heeft de testcontactcontrole geweigerd. Beide handtekeningen zijn geverifieerd."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2029,6 +2173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · 연락처"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Contact"
           }
         },
         "pt-BR": {
@@ -2113,6 +2263,12 @@
             "value": "챌린지 확인 후 증명에 서명"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Challenge controleren en bewijs ondertekenen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2193,6 +2349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "제안 확인 후 챌린지에 서명"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorstel controleren en challenge ondertekenen"
           }
         },
         "pt-BR": {
@@ -2277,6 +2439,12 @@
             "value": "기기와 범위를 확인하세요. 두 표가 모두 필요해요. 동의하지 않으면 테스트를 종료하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer het apparaat en het bereik. Beide stemmen zijn nodig. Beëindig de test als je het er niet mee eens bent."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2357,6 +2525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 암호와 Secure Enclave의 P-256, ML-DSA-87 지원을 확인하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer de toegangscode van het apparaat en de ondersteuning van de Secure Enclave voor P-256 en ML-DSA-87."
           }
         },
         "pt-BR": {
@@ -2441,6 +2615,12 @@
             "value": "기기 암호와 Secure Enclave의 P-256, ML-DSA-87 지원을 확인하세요. 테스트가 종료됐어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer de toegangscode van het apparaat en de ondersteuning van de Secure Enclave voor P-256 en ML-DSA-87. De test is beëindigd."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2521,6 +2701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "보관함에서 명령 확인 중…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De opdracht wordt gecontroleerd in de kluis…"
           }
         },
         "pt-BR": {
@@ -2605,6 +2791,12 @@
             "value": "로컬 전달 전에 내보내기 확인 중…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De export wordt gecontroleerd vóór de lokale overdracht…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2685,6 +2877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "읽은 코드 조각: %2$lld개 중 %1$lld개"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelezen codedelen: %lld van %lld"
           }
         },
         "pt-BR": {
@@ -2769,6 +2967,12 @@
             "value": "코드가 다름. 테스트 종료"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codes verschillen. Test beëindigen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2849,6 +3053,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수집자"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzamelaar"
           }
         },
         "pt-BR": {
@@ -2933,6 +3143,12 @@
             "value": "중계자에 공통 서클 있음"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemeenschappelijke kring bij Relais"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3013,6 +3229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 만나 두 화면의 모든 글자를 비교하세요. 하나라도 다르면 기기 추가를 취소하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergelijk persoonlijk elk teken op beide schermen. Annuleer de toelating als iets verschilt."
           }
         },
         "pt-BR": {
@@ -3097,6 +3319,12 @@
             "value": "직접 만나 두 화면의 모든 글자를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergelijk persoonlijk elk teken op beide schermen. Beëindig de test als iets verschilt."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3177,6 +3405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비공개 연결의 전체 지문 비교"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De volledige vingerafdruk van de privélink vergelijken"
           }
         },
         "pt-BR": {
@@ -3261,6 +3495,12 @@
             "value": "공개 카드의 전체 지문 비교"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De volledige vingerafdruk van de openbare kaart vergelijken"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3341,6 +3581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 만나 코드를 두 번 비교하세요. 먼저 제안, 그다음 소개의 코드예요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergelijk persoonlijk twee codes, eerst voor het aanbod en daarna voor de introductie."
           }
         },
         "pt-BR": {
@@ -3425,6 +3671,12 @@
             "value": "첫 번째 비교(총 2개) · 공개 데이터"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergelijking 1 van 2 · Openbare gegevens"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3505,6 +3757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 번째 비교(총 2개) · 암호화된 데이터"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergelijking 2 van 2 · Versleutelde gegevens"
           }
         },
         "pt-BR": {
@@ -3589,6 +3847,12 @@
             "value": "테스트 연락 확인 승인"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testcontactcontrole bevestigen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3669,6 +3933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "충돌하는 이벤트가 있어요. 이후 작업이 차단돼요. 모든 기기에서 테스트를 종료하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegenstrijdige gebeurtenissen. Verdere bewerkingen zijn geblokkeerd. Beëindig de test op alle apparaten."
           }
         },
         "pt-BR": {
@@ -3753,6 +4023,12 @@
             "value": "연락 확인"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contactcontrole"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3833,6 +4109,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처 키 업데이트"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleutelupdate van contact"
           }
         },
         "pt-BR": {
@@ -3917,6 +4199,12 @@
             "value": "테스트 계속"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorgaan met de test"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3997,6 +4285,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 작업 전에 out을 수집자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer out naar Verzamelaar vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
           }
         },
         "pt-BR": {
@@ -4081,6 +4375,12 @@
             "value": "out을 수집자에게 복사하세요. 완성된 이벤트를 기다리세요. 받은 이벤트를 이 기기의 in에 넣으세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer out naar Verzamelaar. Wacht op de volledige gebeurtenis. Zet die op dit apparaat in het bestand in."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4161,6 +4461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 작업 전에 out을 열람자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer out naar Lezer vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
           }
         },
         "pt-BR": {
@@ -4245,6 +4551,12 @@
             "value": "다음 작업 전에 out을 중계자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer out naar Relais vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4325,6 +4637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 작업 전에 out을 투표자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer out naar Stemmer vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
           }
         },
         "pt-BR": {
@@ -4409,6 +4727,12 @@
             "value": "out을 상대 기기의 in에 복사하세요. 상대의 응답은 이 기기의 in에 넣으세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer out naar het bestand in van het andere apparaat. Zet het antwoord ervan in het bestand in van dit apparaat."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4489,6 +4813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out을 상대 기기의 in에 복사하세요. 이 기기는 도착 여부를 알 수 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer out naar het bestand in van het andere apparaat. Dit apparaat kan niet weten of het is aangekomen."
           }
         },
         "pt-BR": {
@@ -4573,6 +4903,12 @@
             "value": "out의 챌린지를 상대의 in에 복사하세요. 상대의 증명은 이 기기의 in에 넣으세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer de challenge van out naar het bestand in van de ander. Zet het bewijs van de ander in het bestand in van dit apparaat."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4653,6 +4989,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out의 키 제안을 상대의 in에 복사하세요. 상대의 챌린지는 이 기기의 in에 넣으세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer het sleutelvoorstel van out naar het bestand in van de ander. Zet de challenge van de ander in het bestand in van dit apparaat."
           }
         },
         "pt-BR": {
@@ -4737,6 +5079,12 @@
             "value": "out의 증명을 상대의 in에 복사하세요. 상대에게 확인을 요청하세요. Pact는 전달을 확인할 수 없어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer het bewijs van out naar het bestand in van de ander. Vraag de ander het te verifiëren. Pact kan de aflevering niet bevestigen."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4817,6 +5165,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "필요한 파일을 USB로 이 기기에 복사한 후 다시 시도하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer het vereiste bestand via USB naar dit apparaat en probeer het opnieuw."
           }
         },
         "pt-BR": {
@@ -4901,6 +5255,12 @@
             "value": "out에서 내 카드 파일을 상대 기기 세 대 모두에 복사하세요. 상대 파일을 한 번에 하나씩 이 기기의 in에 넣으세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer je kaart van out naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4981,6 +5341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out에서 내 소개 파일을 상대 기기 세 대 모두에 복사하세요. 상대 파일을 한 번에 하나씩 이 기기의 in에 넣으세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer je introductie van out naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
           }
         },
         "pt-BR": {
@@ -5065,6 +5431,12 @@
             "value": "D1은 Carol, D2와 각각 별도의 연결을 설정해요. D2는 추가된 연결로 테스트 연락 확인을 할 수 있어요. 관리 권한은 받지 않아요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 stelt aparte links in met Carol en D2. D2 kan de toegelaten link gebruiken voor een testcontactcontrole. D2 krijgt geen beheerbevoegdheid."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5145,6 +5517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1이 내 기기와 확인된 키를 D2에 소개해요. 그런 다음 D2와 이 기기가 각자의 키를 직접 확인해야 해요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 introduceert jouw apparaat en de geverifieerde sleutels ervan bij D2. D2 en dit apparaat moeten daarna hun eigen sleutels rechtstreeks bevestigen."
           }
         },
         "pt-BR": {
@@ -5229,6 +5607,12 @@
             "value": "D1 · 기존 기기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Bestaand apparaat"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5309,6 +5693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2가 보낸 요청이에요. 이 테스트 연락 확인을 받았음을 확인해 달라고 해요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 vraagt je de ontvangst van deze testcontactcontrole te bevestigen. Er wordt geen betaling geautoriseerd."
           }
         },
         "pt-BR": {
@@ -5393,6 +5783,12 @@
             "value": "D2는 직접 키를 확인한 후 선택한 연락처와 테스트 연락 확인을 주고받을 수 있어요. D2는 관리 권한을 받지 않아요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 kan na rechtstreekse sleutelbevestiging testcontactcontroles uitwisselen met het gekozen contact. D2 krijgt geen beheerbevoegdheid."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5473,6 +5869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · 새 기기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Nieuw apparaat"
           }
         },
         "pt-BR": {
@@ -5557,6 +5959,12 @@
             "value": "기한: %@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deadline %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5637,6 +6045,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 연락 확인 거절"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testcontactcontrole weigeren"
           }
         },
         "pt-BR": {
@@ -5721,6 +6135,12 @@
             "value": "개발용 테스트예요. 직접 만나 기기를 비교하세요. 이 테스트로는 송금을 승인할 수 없어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontwikkeltest. Vergelijk de apparaten persoonlijk. Deze test kan geen betaling goedkeuren."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5801,6 +6221,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 연락 확인용 직접 경로 확인됨"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechtstreekse route bevestigd voor een testcontactcontrole"
           }
         },
         "pt-BR": {
@@ -5885,6 +6311,12 @@
             "value": "기기 추가 작업 버리기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toelating verwerpen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5965,6 +6397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 기기에 저장된 기기 추가 작업을 버릴까요?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De opgeslagen toelating van dit apparaat verwerpen?"
           }
         },
         "pt-BR": {
@@ -6049,6 +6487,12 @@
             "value": "중복 이벤트예요. 로컬 정책은 다시 바뀌지 않았어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dubbele gebeurtenis. Het lokale beleid is niet opnieuw gewijzigd."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6129,6 +6573,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 종료"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test beëindigen"
           }
         },
         "pt-BR": {
@@ -6213,6 +6663,12 @@
             "value": "테스트를 종료할까요?"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De test beëindigen?"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6293,6 +6749,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 간 X-Wing 챌린지와 수신 확인 직접 교환"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechtstreekse X-Wing-challenges en bevestigingen uitwisselen"
           }
         },
         "pt-BR": {
@@ -6377,6 +6839,12 @@
             "value": "USB로 파일 교환"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestanden uitwisselen via USB"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6457,6 +6925,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비공개 연결 설정 패킷 교환"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuratiepakketten voor de privélink uitwisselen"
           }
         },
         "pt-BR": {
@@ -6541,6 +7015,12 @@
             "value": "표시된 상대 기기와 공개 카드 교환"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Openbare kaarten uitwisselen met het aangegeven apparaat"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6621,6 +7101,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "USB로 소개 파일을 교환하세요. 각 기기에서 out을 상대 기기의 in에 복사하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wissel de introductie uit via USB. Kopieer op elk apparaat out naar het bestand in van het andere apparaat."
           }
         },
         "pt-BR": {
@@ -6705,6 +7191,12 @@
             "value": "USB로 페어링 제안 파일을 교환하세요. 각 기기에서 out을 상대 기기의 in에 복사하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wissel het koppelaanbod uit via USB. Kopieer op elk apparaat out naar het bestand in van het andere apparaat."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6785,6 +7277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중계자용 내보내기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor Relais exporteren"
           }
         },
         "pt-BR": {
@@ -6869,6 +7367,12 @@
             "value": "투표자용 내보내기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor Stemmer exporteren"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6949,6 +7453,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장된 패킷 다시 내보내기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen pakket opnieuw exporteren"
           }
         },
         "pt-BR": {
@@ -7033,6 +7543,12 @@
             "value": "저장된 응답 다시 내보내기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen antwoord opnieuw exporteren"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7113,6 +7629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "받는 쪽마다 따로 내보내세요. 다음 내보내기는 out을 덮어써요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporteer apart voor elke ontvanger. De volgende export vervangt out."
           }
         },
         "pt-BR": {
@@ -7197,6 +7719,12 @@
             "value": "Google 목록 가져와 Android 키 확인"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lijst van Google ophalen en Android-sleutel controleren"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7277,6 +7805,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "열람자에게 전달"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorsturen naar Lezer"
           }
         },
         "pt-BR": {
@@ -7361,6 +7895,12 @@
             "value": "열람자에게 전달할 수 없어요. 신원 범위와 중계자의 공통 서클이 필요해요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorsturen naar Lezer is geblokkeerd. Daarvoor zijn identiteitsbereik en een gemeenschappelijke kring bij Relais nodig."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7441,6 +7981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "그룹 %lld/%lld, %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groep %lld van %lld, %@"
           }
         },
         "pt-BR": {
@@ -7525,6 +8071,12 @@
             "value": "카드 코드 전체를 상대와 비교함"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik heb de volledige kaartcode samen met de ander vergeleken"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7605,6 +8157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정 코드 전체를 상대와 비교함"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik heb de volledige configuratiecode samen met de ander vergeleken"
           }
         },
         "pt-BR": {
@@ -7689,6 +8247,12 @@
             "value": "증명 복사 완료"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik heb het bewijs gekopieerd"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7769,6 +8333,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "전달된 이벤트가 도착하면 이 기기의 in에 넣으세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komt er een doorgestuurde gebeurtenis binnen, zet die dan op dit apparaat in het bestand in."
           }
         },
         "pt-BR": {
@@ -7853,6 +8423,12 @@
             "value": "상대 테스터가 Android 확인 키를 등록했다면, 직접 관리하는 신뢰할 수 있는 호스트에서 APK 서명자를 제공하세요. 해지 목록을 가져오면 이 기기의 네트워크 주소가 Google에 전달돼요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heeft de andere tester een Android-bevestigingssleutel geregistreerd, lever dan de APK-ondertekenaar aan vanaf je eigen vertrouwde host. De intrekkingslijst ophalen deelt het netwerkadres van dit apparaat met Google."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -7933,6 +8509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 만나 네 기기의 역할, 범위, 서클을 모두 확인하세요. 네 화면의 카드 코드 전체를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer persoonlijk alle vier de rollen, het bereik en de kring. Vergelijk de hele kaartcode op alle vier de schermen. Beëindig de test als iets verschilt."
           }
         },
         "pt-BR": {
@@ -8017,6 +8599,12 @@
             "value": "직접 만나 네 기기의 역할, 범위, 서클을 모두 확인하세요. 네 화면의 소개 코드 전체를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer persoonlijk alle vier de rollen, het bereik en de kring. Vergelijk de hele introductiecode op alle vier de schermen. Beëindig de test als iets verschilt."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8097,6 +8685,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 추가 작업 유지"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toelating behouden"
           }
         },
         "pt-BR": {
@@ -8181,6 +8775,12 @@
             "value": "테스트 앱을 열어 두세요. 시작하면 이전 테스트 키와 경로가 교체돼요. 서명에는 인증이 두 번 필요할 수 있어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Houd de testapps open. Starten vervangt de vorige testsleutel en routes. Ondertekenen kan twee autorisaties vereisen."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8261,6 +8861,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 기기에서 기기 추가 잠금"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toelating op dit apparaat vergrendelen"
           }
         },
         "pt-BR": {
@@ -8345,6 +8951,12 @@
             "value": "아니요"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nee"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8425,6 +9037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "신뢰 화면 증명이 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen bewijs van vertrouwde weergave."
           }
         },
         "pt-BR": {
@@ -8509,6 +9127,12 @@
             "value": "한 기기가 테스트 연락 확인을 요청해요. 다른 기기가 암호화된 요청을 읽어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het ene apparaat vraagt om een testcontactcontrole. Het andere leest het versleutelde verzoek."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8589,6 +9213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 정책 변경 1건이에요. 수집자와 투표자는 같은 테스트 신원에 속해요. 버전 2는 전체 신원에서 투표자의 테스트 승인 권한을 제거해요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén testbeleidswijziging. Verzamelaar en Stemmer horen bij dezelfde testidentiteit. Versie 2 verwijdert de testgoedkeuringsbevoegdheid van Stemmer voor de hele identiteit."
           }
         },
         "pt-BR": {
@@ -8673,6 +9303,12 @@
             "value": "테스트 정책 변경 1건이에요. 수집자와 투표자는 같은 테스트 신원에 속해요. 버전 2는 중계자와의 관계에서만 투표자의 테스트 승인 권한을 제거해요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén testbeleidswijziging. Verzamelaar en Stemmer horen bij dezelfde testidentiteit. Versie 2 verwijdert de testgoedkeuringsbevoegdheid van Stemmer alleen voor de relatie met Relais."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8755,6 +9391,12 @@
             "value": "한 표로는 정책을 바꿀 수 없어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén stem kan het beleid niet wijzigen."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8832,6 +9474,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -8919,6 +9567,12 @@
             "value": "Pact Test"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -8999,6 +9653,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "화면을 녹화, 미러링 또는 공유하는 동안 Pact는 내용을 숨겨요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact verbergt de inhoud terwijl het scherm wordt opgenomen, gespiegeld of gedeeld."
           }
         },
         "pt-BR": {
@@ -9083,6 +9743,12 @@
             "value": "Pact가 교환을 거부했어요. 모든 참여자와 새 테스트를 시작하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact heeft de uitwisseling afgewezen. Start een nieuwe test met alle deelnemers."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9163,6 +9829,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact가 이 작업을 거부했어요. 재개하기 전에 기기, 역할, 입력 파일을 확인하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact heeft deze bewerking afgewezen. Controleer het apparaat, de rol en het invoerbestand voordat je hervat."
           }
         },
         "pt-BR": {
@@ -9247,6 +9919,12 @@
             "value": "페어링한 기기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekoppeld apparaat"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9327,6 +10005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장할 패킷 준비 중…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het opgeslagen pakket wordt klaargemaakt…"
           }
         },
         "pt-BR": {
@@ -9411,6 +10095,12 @@
             "value": "수집자의 완성된 이벤트를 이 기기의 in에 넣으세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet op dit apparaat de volledige gebeurtenis van Verzamelaar in het bestand in."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9491,6 +10181,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "투표자의 암호화된 표를 이 기기의 in에 넣으세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet op dit apparaat de versleutelde stem van Stemmer in het bestand in."
           }
         },
         "pt-BR": {
@@ -9575,6 +10271,12 @@
             "value": "업데이트 전에 내보낸 응답을 이 기기의 in에 넣으세요. 원래 기한이 그대로 적용돼요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet op dit apparaat het antwoord dat vóór de update is geëxporteerd in het bestand in. De oorspronkelijke deadline geldt nog."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9655,6 +10357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "정족수"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quorum"
           }
         },
         "pt-BR": {
@@ -9739,6 +10447,12 @@
             "value": "상대 파일 3개 중 %lld개 읽음"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld van 3 bestanden van anderen gelezen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9819,6 +10533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 카드 읽기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende kaart lezen"
           }
         },
         "pt-BR": {
@@ -9903,6 +10623,12 @@
             "value": "다음 소개 읽기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende introductie lezen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -9983,6 +10709,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 암호화된 설정 읽기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De versleutelde configuratie van de ander lezen"
           }
         },
         "pt-BR": {
@@ -10067,6 +10799,12 @@
             "value": "상대의 공개 카드 읽기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De openbare kaart van de ander lezen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10147,6 +10885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중개자가 이 기기 앞으로 보낸 소개 읽기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De geadresseerde introductie van de bemiddelaar lezen"
           }
         },
         "pt-BR": {
@@ -10231,6 +10975,12 @@
             "value": "연락처가 직접 보낸 응답 읽기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het rechtstreekse antwoord van het contact lezen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10311,6 +11061,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처의 서명된 동의 읽기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De ondertekende toestemming van het contact lezen"
           }
         },
         "pt-BR": {
@@ -10395,6 +11151,12 @@
             "value": "새 기기가 이 연락처에 보내는 제안 읽기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het aanbod van het nieuwe apparaat voor dit contact lezen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10475,6 +11237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "선택한 연락처를 중개자에게서 받아 읽기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het gekozen contact van de bemiddelaar lezen"
           }
         },
         "pt-BR": {
@@ -10559,6 +11327,12 @@
             "value": "새 경로의 서명된 응답 읽기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het ondertekende antwoord op de nieuwe route lezen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10639,6 +11413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 소개 읽기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De introductie van de ander lezen"
           }
         },
         "pt-BR": {
@@ -10723,6 +11503,12 @@
             "value": "상대의 제안 읽기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het aanbod van de ander lezen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10803,6 +11589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 요청 읽기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het verzoek van de ander lezen"
           }
         },
         "pt-BR": {
@@ -10887,6 +11679,12 @@
             "value": "열람자"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lezer"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -10967,6 +11765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "코드 읽는 중"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code wordt gelezen"
           }
         },
         "pt-BR": {
@@ -11051,6 +11855,12 @@
             "value": "새 기기의 키 소유 증명 받기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De bezitsbewijzen van het nieuwe apparaat ontvangen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11131,6 +11941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중개자가 서명한 기기 추가 승인 받기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De ondertekende apparaattoelating van de bemiddelaar ontvangen"
           }
         },
         "pt-BR": {
@@ -11215,6 +12031,12 @@
             "value": "받는 쪽은 서명된 표를 보관하고 보여 줄 수 있어요. Pact는 사본을 회수할 수 없어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontvangers kunnen de ondertekende stemmen bewaren en tonen. Pact kan een kopie niet terughalen."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11295,6 +12117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장된 응답을 이 입력 파일에 다시 발급"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het opgeslagen antwoord op dit invoerbestand opnieuw uitgeven"
           }
         },
         "pt-BR": {
@@ -11379,6 +12207,12 @@
             "value": "중계자와의 관계"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relatie met Relais"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11459,6 +12293,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중계자"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relais"
           }
         },
         "pt-BR": {
@@ -11543,6 +12383,12 @@
             "value": "중계자에 공통 서클 있음"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relais heeft een gemeenschappelijke kring"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11623,6 +12469,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 전송하기 전에 기기 추가 보관함을 다시 열어 저장된 단계를 확인하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open de toelatingskluis opnieuw om de opgeslagen stap te controleren vóór een volgende overdracht."
           }
         },
         "pt-BR": {
@@ -11707,6 +12559,12 @@
             "value": "저장된 테스트 연락 확인 다시 보내기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De opgeslagen testcontactcontrole opnieuw sturen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11787,6 +12645,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "보관함에서 재개"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hervatten vanuit de kluis"
           }
         },
         "pt-BR": {
@@ -11871,6 +12735,12 @@
             "value": "교체 후 제안에 서명"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roteren en voorstel ondertekenen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -11951,6 +12821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "범위"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereik"
           }
         },
         "pt-BR": {
@@ -12035,6 +12911,12 @@
             "value": "두 번째 기기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tweede apparaat"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12115,6 +12997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 X-Wing 챌린지 보내기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechtstreekse X-Wing-challenge sturen"
           }
         },
         "pt-BR": {
@@ -12199,6 +13087,12 @@
             "value": "현재 코드 표시"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De huidige code tonen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12279,6 +13173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2에 보낼 거절 응답에 서명"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een weigering voor D2 ondertekenen"
           }
         },
         "pt-BR": {
@@ -12363,6 +13263,12 @@
             "value": "Carol에게 보낼 테스트 연락 확인에 서명"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een testcontactcontrole voor Carol ondertekenen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12443,6 +13349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ML-DSA-87로 이 Pact 테스트에 서명하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onderteken deze Pact-test met ML-DSA-87."
           }
         },
         "pt-BR": {
@@ -12527,6 +13439,12 @@
             "value": "P-256으로 이 Pact 테스트에 서명하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onderteken deze Pact-test met P-256."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12607,6 +13525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ML-DSA-87 관리 키로 이 테스트에 서명하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onderteken deze test met de ML-DSA-87-beheersleutel."
           }
         },
         "pt-BR": {
@@ -12691,6 +13615,12 @@
             "value": "P-256 관리 키로 이 테스트에 서명하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onderteken deze test met de P-256-beheersleutel."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12771,6 +13701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 연락 확인의 승인에 서명함"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een bevestiging van de testcontactcontrole ondertekend"
           }
         },
         "pt-BR": {
@@ -12855,6 +13791,12 @@
             "value": "거절에 서명함"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een weigering ondertekend"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -12935,6 +13877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 추가 시작: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toelating starten als %@"
           }
         },
         "pt-BR": {
@@ -13019,6 +13967,12 @@
             "value": "페어링 시작"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppelen starten"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13099,6 +14053,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "정족수 테스트 시작"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quorumtest starten"
           }
         },
         "pt-BR": {
@@ -13183,6 +14143,12 @@
             "value": "읽는 동안 그룹을 탭하면 강조 표시돼요. 일치 확인은 아니에요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op een groep om die te markeren tijdens het lezen. Dit bevestigt geen overeenkomst."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13263,6 +14229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
           }
         },
         "pt-BR": {
@@ -13347,6 +14319,12 @@
             "value": "테스트 연락 확인\n보낸 기기(페어링됨): %@\n이 테스트 요청을 받았음을 확인하거나, 요청을 거절하세요. 어떤 송금도 승인되지 않아요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testcontactcontrole\\nVan gekoppeld apparaat %@\\nBevestig dat je dit testverzoek hebt ontvangen, of weiger. Er wordt geen betaling geautoriseerd."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13427,6 +14405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항이 저장됐을 수 있어요. 이 세션은 끝났어요. 모든 기기에서 테스트를 종료하고 다시 페어링하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De wijziging is mogelijk opgeslagen. Deze sessie is beëindigd. Beëindig de test op alle apparaten en koppel opnieuw."
           }
         },
         "pt-BR": {
@@ -13511,6 +14495,12 @@
             "value": "코드를 사용할 수 없어요. 이 테스트를 종료하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De code is niet beschikbaar. Beëindig deze test."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13591,6 +14581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기한이 지났어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De deadline is verstreken."
           }
         },
         "pt-BR": {
@@ -13675,6 +14671,12 @@
             "value": "두 기기의 전체 코드가 일치함"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De volledige code komt overeen op beide apparaten"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13755,6 +14757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "작업이 실패했어요. 새 테스트를 시작하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De bewerking is mislukt. Start een nieuwe test."
           }
         },
         "pt-BR": {
@@ -13839,6 +14847,12 @@
             "value": "페어링한 기기가 테스트 연락 확인을 승인했어요"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het gekoppelde apparaat heeft de testcontactcontrole bevestigd"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -13919,6 +14933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "페어링한 기기가 테스트 연락 확인을 거절했어요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het gekoppelde apparaat heeft de testcontactcontrole geweigerd"
           }
         },
         "pt-BR": {
@@ -14003,6 +15023,12 @@
             "value": "요청한 사람은 내 승인을 다른 사람에게 보여 줄 수 있어요"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De vraagsteller kan je goedkeuring aan anderen tonen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14083,6 +15109,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "응답이 5분 안에 도착했어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het antwoord kwam binnen vijf minuten aan."
           }
         },
         "pt-BR": {
@@ -14281,6 +15313,24 @@
             }
           }
         },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Het verzoek eindigt over %lld minuut."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Het verzoek eindigt over %lld minuten."
+                }
+              }
+            }
+          }
+        },
         "pt-BR": {
           "variations": {
             "plural": {
@@ -14429,6 +15479,12 @@
             "value": "요청이 1분 후에 끝나요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het verzoek eindigt over 1 minuut."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14509,6 +15565,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "요청이 1분 안에 끝나요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het verzoek eindigt over minder dan 1 minuut."
           }
         },
         "pt-BR": {
@@ -14593,6 +15655,12 @@
             "value": "요청 또는 세션이 더 이상 유효하지 않아요. 다른 테스트를 시작하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit verzoek of deze sessie is niet meer actueel. Start een andere test."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14673,6 +15741,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Google에서 최신 해지 데이터를 가져올 수 없어 세션이 끝났어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De test kon geen actuele intrekkingsgegevens van Google ophalen. De sessie is beëindigd."
           }
         },
         "pt-BR": {
@@ -14757,6 +15831,12 @@
             "value": "보호된 파일을 읽거나 쓸 수 없었어요. 파일을 확인하고 다시 시작하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De test kon een beveiligd bestand niet lezen of schrijven. Controleer de bestanden en begin opnieuw."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -14837,6 +15917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "끝나지 않은 교환이 종료돼요. 그런 다음 테스트의 모든 참여자가 다시 시작해야 해요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De onvoltooide uitwisseling eindigt. Iedereen in de test moet dan opnieuw beginnen."
           }
         },
         "pt-BR": {
@@ -14921,6 +16007,12 @@
             "value": "이 기기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit apparaat"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15001,6 +16093,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "로컬 복구와 반복 내보내기가 끝나요. 이미 다른 기기에 복사한 패킷은 그곳에 남아요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit beëindigt lokaal herstel en herhaalde exports. Pakketten die al naar andere apparaten zijn gekopieerd, blijven daar."
           }
         },
         "pt-BR": {
@@ -15085,6 +16183,12 @@
             "value": "out을 덮어써요. 이전 X-Wing 키는 최대 24시간 동안 받기만 할 수 있어요. 다시 시작하거나, 시계가 불확실하거나, 키를 한 번 더 교체하면 이 기간이 끝나요. 요청 기한은 그대로예요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit vervangt out. De vorige X-Wing-sleutel kan nog maximaal 24 uur ontvangen. Een herstart, een onzekere klok of een nieuwe rotatie beëindigt deze periode. De deadline van het verzoek blijft gelijk."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15165,6 +16269,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 단계는 더 이상 사용할 수 없어요. 대기 중인 기기 추가를 원래 기한 전에 재개하거나, 취소한 후 다시 시작하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze stap is niet meer beschikbaar. Hervat een openstaande toelating vóór de oorspronkelijke deadline, of annuleer die voordat je opnieuw begint."
           }
         },
         "pt-BR": {
@@ -15249,6 +16359,12 @@
             "value": "앱을 다시 시작한 후 계속하려면 원래의 5분 안에 같은 부팅에서 이 기기를 잠금 해제하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontgrendel dit apparaat in dezelfde opstartsessie binnen de oorspronkelijke vijf minuten om na een herstart verder te gaan."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15329,6 +16445,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "오프라인 응답을 시험하려면 키를 교체하기 전에 상대가 내보낸 응답을 신뢰할 수 있는 호스트에 저장하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wil je een offline antwoord testen, bewaar dan het geëxporteerde antwoord van de ander op de vertrouwde host voordat je roteert."
           }
         },
         "pt-BR": {
@@ -15413,6 +16535,12 @@
             "value": "신뢰할 수 있는 USB 호스트로 테스트 파일을 전송하세요. 호스트에 사본이 남을 수 있어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet testbestanden over via een vertrouwde USB-host. De host kan kopieën bewaren."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15493,6 +16621,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "시험 완료"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proef voltooid"
           }
         },
         "pt-BR": {
@@ -15577,6 +16711,12 @@
             "value": "연락처 키를 업데이트했어요. Pact는 저장된 응답을 다시 내보내거나 이전 사본을 회수할 수 없어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De sleutel van het contact is bijgewerkt. Pact kan het opgeslagen antwoord niet opnieuw exporteren en een eerdere kopie niet terughalen."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15657,6 +16797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처 키를 업데이트했어요. 이 요청은 종료됐어요. 두 기기에서 이 테스트를 종료하고 다시 페어링하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De sleutel van het contact is bijgewerkt. Dit verzoek is gesloten. Beëindig deze test op beide apparaten en koppel opnieuw."
           }
         },
         "pt-BR": {
@@ -15741,6 +16887,12 @@
             "value": "기기 4대를 사용하세요. 각각 다른 역할을 지정하세요. 네 대 모두 같은 범위와 서클을 선택하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik vier apparaten. Geef elk een andere rol. Kies op alle vier hetzelfde bereik en dezelfde kring."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15821,6 +16973,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 결정의 보관함 확인 횟수: %lld. Pact는 명령을 확인하고, 파일을 준비하고, 내보내기를 확인해요. 두 서명 키도 인증해야 해요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kluiscontroles voor deze beslissing: %lld. Pact controleert de opdracht, maakt het bestand klaar en controleert de export. Je autoriseert ook beide ondertekeningssleutels."
           }
         },
         "pt-BR": {
@@ -15905,6 +17063,12 @@
             "value": "두 표를 확인하고 여기에 버전 2를 적용했어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beide stemmen geverifieerd en versie 2 hier toegepast."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -15985,6 +17149,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이벤트 확인 후 적용"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebeurtenis verifiëren en toepassen"
           }
         },
         "pt-BR": {
@@ -16069,6 +17239,12 @@
             "value": "다른 사본 확인"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog een kopie verifiëren"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16149,6 +17325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "받은 패킷 확인"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binnenkomend pakket verifiëren"
           }
         },
         "pt-BR": {
@@ -16233,6 +17415,12 @@
             "value": "증명 확인 후 연락처 키 업데이트"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewijs verifiëren en sleutel van contact bijwerken"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16313,6 +17501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 응답 확인"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het antwoord van de ander verifiëren"
           }
         },
         "pt-BR": {
@@ -16397,6 +17591,12 @@
             "value": "투표 확인 후 이벤트 적용"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stem verifiëren en gebeurtenis toepassen"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16477,6 +17677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중계자와의 관계에만 적용되는 버전 1에서 2로의 변경이에요. 투표자(%@)의 테스트 승인 권한을 제거해요. 두 관리 권한은 유지돼요. 수집자와 투표자가 모두 서명해야 해요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versie 1 naar 2 voor alleen de relatie met Relais. De testgoedkeuringsbevoegdheid van Stemmer (%@) wordt verwijderd. Beide beheerbevoegdheden blijven. Verzamelaar en Stemmer moeten allebei ondertekenen. Er wordt geen betaling geautoriseerd."
           }
         },
         "pt-BR": {
@@ -16561,6 +17767,12 @@
             "value": "테스트 신원에 대한 버전 1에서 2로의 변경이에요. 투표자(%@)의 테스트 승인 권한을 제거해요. 두 관리 권한은 유지돼요. 수집자와 투표자가 모두 서명해야 해요. 어떤 송금도 승인되지 않아요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versie 1 naar 2 voor de testidentiteit. De testgoedkeuringsbevoegdheid van Stemmer (%@) wordt verwijderd. Beide beheerbevoegdheden blijven. Verzamelaar en Stemmer moeten allebei ondertekenen. Er wordt geen betaling geautoriseerd."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16641,6 +17853,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 권한 제거에 투표"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stemmen om de testbevoegdheid te verwijderen"
           }
         },
         "pt-BR": {
@@ -16725,6 +17943,12 @@
             "value": "투표자"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stemmer"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16805,6 +18029,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "파일 대기 중"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachten op een bestand"
           }
         },
         "pt-BR": {
@@ -16889,6 +18119,12 @@
             "value": "작업을 기다리는 중"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachten op de bewerking"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -16969,6 +18205,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "승인하면 이 기기가 내 응답에 서명해요. 요청한 사람은 서명된 응답을 보관해요. 그 사람은 이를 다른 사람에게 보여 줄 수 있고, 그들은 이 기기가 서명했다는 것을 확인할 수 있어요. Pact는 서명된 응답을 회수할 수 없어요. 서명된 응답에 법적 효력이 있는지는 Pact가 판단하지 않아요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je goedkeurt, ondertekent dit apparaat je antwoord. De vraagsteller bewaart het ondertekende antwoord. Die persoon kan het aan anderen tonen, en zij kunnen controleren dat dit apparaat het heeft ondertekend. Pact kan een ondertekend antwoord niet terugnemen. Pact bepaalt niet of een ondertekend antwoord rechtsgevolg heeft."
           }
         },
         "pt-BR": {
@@ -17053,6 +18295,12 @@
             "value": "전체 테스트 신원"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hele testidentiteit"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -17133,6 +18381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "예"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja"
           }
         },
         "pt-BR": {
@@ -17217,6 +18471,12 @@
             "value": "D2에 보낼 승인 응답에 서명했어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt een bevestiging voor D2 ondertekend."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -17299,6 +18559,12 @@
             "value": "D2에 보낼 거절 응답에 서명했어요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt een weigering voor D2 ondertekend."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -17379,6 +18645,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contact"
           }
         },
         "pt-BR": {
