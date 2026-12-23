@@ -73,7 +73,7 @@ impl TrialPolicy {
     pub fn head(&self, applied: bool) -> Result<TrustStateHash> {
         let mut w = Writer::default();
         w.array(2)?;
-        w.text("Pact/TrustState/1")?;
+        w.text("Pact/Trial/TrustState/1")?;
         self.state(&mut w, applied)?;
         Ok(TrustStateHash::from_bytes(digest(&Zeroizing::new(
             w.finish(),

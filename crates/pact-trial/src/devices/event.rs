@@ -31,7 +31,7 @@ impl Prior {
         let policy = digest(&policy.finish());
         let mut w = Writer::default();
         w.array(2)?;
-        w.text("Pact/TrustState/1")?;
+        w.text("Pact/Trial/TrustState/1")?;
         w.array(4)?;
         w.uint(1)?;
         w.bytes(&policy)?;
@@ -69,7 +69,7 @@ impl Prior {
     fn endorsement(&self, broker: &Card, event: &[u8; 64]) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.array(11)?;
-        w.text("Pact/SignedObject/1")?;
+        w.text("Pact/Trial/SignedObject/1")?;
         for n in [1, 1, 4, 1] {
             w.uint(n)?;
         }
@@ -90,7 +90,7 @@ impl Prior {
 fn hash_body(body: &[u8]) -> Result<[u8; 64]> {
     let mut w = Writer::default();
     w.array(2)?;
-    w.text("Pact/TrustEvent/1")?;
+    w.text("Pact/Trial/TrustEvent/1")?;
     let mut item = w.finish();
     item.extend_from_slice(body);
     Ok(digest(&item))

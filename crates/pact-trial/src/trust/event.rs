@@ -44,7 +44,7 @@ impl Policy {
     ) -> Result<Hash> {
         let mut w = Writer::default();
         w.array(2)?;
-        w.text("Pact/TrustState/1")?;
+        w.text("Pact/Trial/TrustState/1")?;
         w.array(4)?;
         w.uint(version)?;
         w.bytes(&self.hash)?;
@@ -83,7 +83,7 @@ impl Body {
     fn encode(&self, p: &Policy) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.array(2)?;
-        w.text("Pact/TrustEvent/1")?;
+        w.text("Pact/Trial/TrustEvent/1")?;
         w.array(9)?;
         w.uint(if self.permission == Permission::Revoked {
             3
@@ -137,7 +137,7 @@ impl Body {
     fn endorsement(&self, p: &Policy) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.array(11)?;
-        w.text("Pact/SignedObject/1")?;
+        w.text("Pact/Trial/SignedObject/1")?;
         for n in [1, 1, 4, 1] {
             w.uint(n)?;
         }

@@ -5,7 +5,11 @@ package dev.po4yka.pact.feature.vault
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -15,7 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -48,32 +54,38 @@ internal fun JournalSettings(
     val contacts = status.journal
     val capacity = status.journalCapacity
     var selected by remember(status) { mutableStateOf<VaultContact?>(null) }
-    Column(
-        Modifier.padding(20.dp).sensitiveData(),
+    val contact = selected
+    val contactList = rememberLazyListState()
+    val expanded = remember(contact) { mutableStateSetOf<Int>() }
+    LazyColumn(
+        Modifier.sensitiveData(),
+        state = if (contact == null) contactList else key(contact) { rememberLazyListState() },
+        contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(stringResource(R.string.journal_local))
-        val contact = selected
+        item { Text(stringResource(R.string.journal_local)) }
         when {
             contacts == null -> {
-                Text(stringResource(R.string.journal_previous))
-                ConfirmChange(status, operation, true, actions.prepare)
+                item { Text(stringResource(R.string.journal_previous)) }
+                item { ConfirmChange(status, operation, true, actions.prepare) }
             }
-            capacity == null -> Text(stringResource(R.string.journal_unavailable))
+            capacity == null -> item { Text(stringResource(R.string.journal_unavailable)) }
             contact != null -> {
-                TextButton(onClick = { selected = null }) {
-                    Text(stringResource(R.string.journal_all))
+                item {
+                    TextButton(onClick = { selected = null }) {
+                        Text(stringResource(R.string.journal_all))
+                    }
                 }
-                ContactDetail(contact)
+                contactDetail(contact, expanded)
             }
             else -> {
-                Capacity(capacity)
+                item { Capacity(capacity) }
                 if (completed == VaultOperation.CLEAN_JOURNAL)
-                    Text(stringResource(R.string.journal_cleaned))
+                    item { Text(stringResource(R.string.journal_cleaned)) }
                 if (capacity.removableBytes > 0u)
-                    ConfirmChange(status, operation, false, actions.clean)
-                if (contacts.isEmpty()) Text(stringResource(R.string.journal_empty))
-                contacts.forEachIndexed { index, item ->
+                    item { ConfirmChange(status, operation, false, actions.clean) }
+                if (contacts.isEmpty()) item { Text(stringResource(R.string.journal_empty)) }
+                itemsIndexed(contacts) { index, item ->
                     TextButton(
                         onClick = { selected = item },
                         enabled = operation == null,
@@ -179,30 +191,35 @@ private fun ConfirmChange(
     )
 }
 
-@Composable
-private fun ContactDetail(contact: VaultContact) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+internal fun LazyListScope.contactDetail(contact: VaultContact, expanded: MutableSet<Int>) {
+    item {
         Text(
             contact.label,
             Modifier.semantics { heading() }.sensitiveData(),
             style = MaterialTheme.typography.titleMedium,
         )
+    }
+    item {
         Text(
             stringResource(R.string.journal_access, stringResource(contact.access.label())),
             Modifier.sensitiveData(),
         )
-        Text(stringResource(R.string.journal_history), Modifier.semantics { heading() })
-        contact.trustHistory.forEachIndexed { index, access ->
-            Text(
-                stringResource(R.string.journal_item, index + 1, stringResource(access.label())),
-                Modifier.sensitiveData(),
-            )
-        }
-        Text(stringResource(R.string.journal_operations), Modifier.semantics { heading() })
-        if (contact.operations.isEmpty()) Text(stringResource(R.string.journal_no_operations))
-        contact.operations.forEachIndexed { index, record ->
-            var expanded by remember(record) { mutableStateOf(false) }
-            TextButton(onClick = { expanded = !expanded }, modifier = Modifier.sensitiveData()) {
+    }
+    item { Text(stringResource(R.string.journal_history), Modifier.semantics { heading() }) }
+    itemsIndexed(contact.trustHistory) { index, access ->
+        Text(
+            stringResource(R.string.journal_item, index + 1, stringResource(access.label())),
+            Modifier.sensitiveData(),
+        )
+    }
+    item { Text(stringResource(R.string.journal_operations), Modifier.semantics { heading() }) }
+    if (contact.operations.isEmpty()) item { Text(stringResource(R.string.journal_no_operations)) }
+    itemsIndexed(contact.operations) { index, record ->
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            TextButton(
+                onClick = { if (!expanded.remove(index)) expanded.add(index) },
+                modifier = Modifier.sensitiveData(),
+            ) {
                 Text(
                     stringResource(
                         R.string.journal_item,
@@ -212,7 +229,7 @@ private fun ContactDetail(contact: VaultContact) {
                     Modifier.sensitiveData(),
                 )
             }
-            if (expanded) RecordDetail(record)
+            if (index in expanded) RecordDetail(record)
         }
     }
 }

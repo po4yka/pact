@@ -44,7 +44,7 @@
     <string name="replace_title">Remplacer un téléphone perdu</string>
     <string name="replace_source">Téléphone qui a créé cette archive</string>
     <string name="replace_new">Nouvel identifiant d’appareil</string>
-    <string name="replace_old">Cette archive ne contient pas de fiche d’appareil. Demandez à chaque contact de bloquer votre ancien téléphone et de refaire l’appairage en personne.</string>
+    <string name="replace_old">Refaites l’appairage en personne avec chaque contact. Si ces données viennent d’un téléphone que vous avez perdu, demandez aussi à chaque contact de bloquer ce téléphone.</string>
     <string name="replace_guide">Si vous avez imprimé une copie d’urgence, scannez toutes les pages dans Contacts et comparez l’identifiant d’appareil. Sinon, vérifiez le fichier de révocation .pact séparé. Si les deux manquent, demandez à chaque contact de bloquer le téléphone perdu.</string>
     <string name="replace_pick">Vérifier l’ancien fichier de révocation</string>
     <string name="replace_mismatch">Pact n’a pas pu vérifier ce fichier pour le téléphone qui a créé l’archive.</string>
@@ -89,6 +89,7 @@
     <string name="archive_digits">Caractères : %1$s sur 64. Utilisez 0–9 et a–f. Les espaces sont autorisés.</string>
     <string name="archive_records">Données récupérées</string>
     <string name="archive_history">Ces enregistrements historiques ne permettent ni de vérifier un appareil ni d’autoriser une demande. Refaites l’appairage en personne.</string>
+    <string name="archive_updated">Si une mise à jour a supprimé vos contacts, ouvrez « Gérer les appareils et la récupération », puis « Données récupérées », pour voir leurs noms et les anciennes décisions. Refaites l’appairage avec chaque contact que vous n’avez pas bloqué.</string>
     <string name="archive_empty">Aucune donnée récupérée sur ce téléphone.</string>
     <string name="archive_clear">Supprimer les données récupérées</string>
     <string name="archive_confirm_clear">Supprimer de ce téléphone tous les contacts, réglages et historiques récupérés ? Les appairages actuels et les archives externes restent intacts.</string>

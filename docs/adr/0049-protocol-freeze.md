@@ -22,6 +22,8 @@
 
 The comparison of the specification with the code found these conflicts.
 
+These findings describe the code before the label change of 23 December 2026.
+
 1. Three different contents use the label `Pact/TrustEvent/1`, and two different layouts use `Pact/TrustState/1`. The trial and the specification also put different content under `Pact/DeviceKeyBundle/1` ([details](../../protocol/schemas/trust.md#difference-from-the-current-code)).
 2. The trial makes `Pact-Sign-1` signatures under the production label `Pact/SignedObject/1`. Stage B does the same, and there the approval value 1 has a narrower meaning. The threat model names a mix of the test domain and the production domain as an attack ([§17.2](../ARCHITECTURE.md#172-protocol-attacks)).
 3. The [remote pairing](0046-remote-contacts.md) of the trial signs a separate statement with the approval keys and the management keys. The trial introduction, the trust circle and the witness of an invitation also use the management keys outside the signed object. A new label does not remove these uses. [CRYPTOGRAPHY.md §7.1](../CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object) permits these keys to sign only `ToBeSigned`.
@@ -30,7 +32,7 @@ The comparison of the specification with the code found these conflicts.
 6. No document defined the content of `request_policy_hash` or `permitted_responder_set_hash`.
 7. The owner had evaluated only `ml-dsa` 0.1.2, but the workspace uses 0.1.3 since 16 December 2026. Decision 4 approves 0.1.3.
 
-The decisions and the new registries give an answer to each problem. For problem 6, [additional decision 1](#additional-decisions) limits the responder set to one device. The application code did not change yet.
+The decisions and the new registries give an answer to each problem. For problem 6, [additional decision 1](#additional-decisions) limits the responder set to one device. For problem 2, the label change is done ([how to freeze](#how-to-freeze)).
 
 ## Decisions
 
@@ -72,14 +74,15 @@ The review of the accepted decisions found four more questions. The owner accept
 | --- | --- | --- |
 | Run [B1 to B4](../DEVICE-TEST-PLAN.md#stage-b) on an iPhone and an Android phone. Also do B5, which has no test application step yet: the context behavior of Keystore, the boot identifier, and two signatures of one message | Owner, with both phones. Engineering adds the step for B5 first | B5 needs the new test step. §18 requires the spike before the freeze |
 | Tamarin model of the [pairing registry](../../protocol/schemas/pairing.md) and the [admission registry](../../protocol/schemas/admission.md): agreement on the transcript, secrecy of the challenge, possession of each key, no reflection and no unknown key share | Engineering | The installed prover |
-| Implement the new registries in the release crates, with decoders and negative vectors | Engineering | The label change of decision 1 comes first |
+| Implement the new registries in the release crates, with decoders and negative vectors | Engineering | None. The label change of decision 1 is done |
 | Select a reviewer for the [analysis of the frozen profile](../ARCHITECTURE.md#177-external-review) | Owner | None. The review itself starts after the freeze |
 
 ## How to freeze
 
 1. Done on 22 December 2026: the owner answered the 14 decisions and the four additional decisions, and this file and [§19](../ARCHITECTURE.md#19-decisions-to-finalize-before-production) record the answers.
-2. Complete the conditions above. Change the registries when a phone or the model gives a different result.
-3. In one change, remove the word "candidate" from the registries and the profiles, and record the SHA-256 hash of each vector file here. Then the owner tags that commit.
-4. Send the tagged commit to the reviewer. The [profile registry](../../crates/pact-types/src/profile.rs) stays closed until the [release conditions](../RELEASE-READINESS.md) are met.
+2. Done on 23 December 2026: the trial and Stage B use only `Pact/Trial/…` labels for their own content. [ADR-043](0043-trial-data-recovery.md#upgrade-from-production-labels) gives the effect on stored data.
+3. Complete the conditions above. Change the registries when a phone or the model gives a different result.
+4. In one change, remove the word "candidate" from the registries and the profiles, and record the SHA-256 hash of each vector file here. Then the owner tags that commit.
+5. Send the tagged commit to the reviewer. The [profile registry](../../crates/pact-types/src/profile.rs) stays closed until the [release conditions](../RELEASE-READINESS.md) are met.
 
-After step 3, a change of a frozen byte is a new profile ([invariant 4](../INVARIANTS.md#invariants)).
+After step 4, a change of a frozen byte is a new profile ([invariant 4](../INVARIANTS.md#invariants)).

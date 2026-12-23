@@ -266,7 +266,7 @@ internal fun RemoteCheck(
     ConfirmChannel(verified) { verified = it }
     if (!first) {
         Text(stringResource(R.string.remote_peer), style = MaterialTheme.typography.titleMedium)
-        Text(peer)
+        Text(peer, Modifier.sensitiveData())
         Text(stringResource(R.string.remote_contact_check))
     }
     RemotePrimary(

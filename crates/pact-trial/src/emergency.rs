@@ -8,7 +8,7 @@ use crate::{
 };
 use pact_codec::{Reader, Writer};
 
-const DOMAIN: &str = "Pact/Emergency/1";
+const DOMAIN: &str = "Pact/Trial/Emergency/1";
 const LIMIT: usize = 16_384;
 
 /// The verified contents of one paper set. The holder still needs to

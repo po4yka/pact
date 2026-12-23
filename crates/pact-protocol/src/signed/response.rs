@@ -230,7 +230,7 @@ impl ReplyPins<'_> {
         let body = body(reply, self.policy, hash.as_ref())?;
         let mut w = Writer::default();
         w.array(super::FIELDS)?;
-        w.text(super::LABEL)?;
+        w.text(self.signer.label)?;
         w.uint(super::PROTOCOL_VERSION)?;
         w.uint(reply.signature_profile)?;
         w.uint(2)?;
