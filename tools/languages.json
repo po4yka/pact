@@ -1,0 +1,34 @@
+{
+  "en": [
+    "\\bunbreakable\\b",
+    "\\bunhackable\\b",
+    "\\bquantum[-\\s]+(?:proof|safe)\\b",
+    "\\b(?:fraud|a\\s+break-in|an\\s+attack|forgery)\\s+is\\s+impossible\\b",
+    "\\b(?:100\\s*%|completely|totally|perfectly|absolutely)\\s+(?:secure|safe)\\b",
+    "\\bguaranteed\\s+(?:secure|safe)\\b",
+    "\\bmilitary[-\\s]+grade\\b",
+    "\\bthe\\s+transfer\\s+is\\s+safe\\b",
+    "\\bcannot\\s+be\\s+(?:hacked|broken|forged)\\b"
+  ],
+  "ru": [
+    "\\bневзламываем",
+    "\\bневозможно\\s+(?:взломать|подделать)\\b",
+    "\\bквантово[-\\s]?(?:безопасн|устойчив|неуязвим)",
+    "\\b(?:мошенничество|взлом|атака|подделка)\\s+невозмож",
+    "\\b(?:полностью|абсолютно|совершенно|гарантированно|на\\s+100\\s*%)\\s+(?:безопасн|защищ[её]н|над[её]жн)",
+    "\\bвоенного\\s+уровня\\b"
+  ],
+  "tr": [
+    "\\bkırıl(?:a?maz|ama(?:yan|yacak))",
+    "\\bhack(?:[’']?len(?:e?mez|eme(?:yen|yecek))|\\s+edilem(?:ez|eyen))",
+    "\\b(?:kır(?:mak|ılması)|hackle(?:mek|nmesi)|taklit\\s+e(?:tmek|dilmesi)|sahtesini\\s+(?:yapmak|üretmek))\\s+(?:imk[aâ]nsız(?!\\s+değil)|olanaksız(?!\\s+değil)|mümkün\\s+değil)",
+    "\\bkuantum(?:a|\\s+bilgisayarlar(?:ın)?a)?(?:\\s+karşı)?[-\\s]*(?:güvenli(?![kğ])|geçirmez|dayanıklı)",
+    "\\b(?:dolandırıcılık|saldırı|sahtecilik|sahtek[aâ]rlık|izinsiz\\s+giriş)(?:\\s+yapmak)?\\s+(?:imk[aâ]nsız(?!\\s+değil)|olanaksız(?!\\s+değil)|mümkün\\s+değil)",
+    "(?:%\\s*100|\\b100\\s*%|\\byüzde\\s+yüz|\\b(?:tamamen|tümüyle|bütünüyle|kesinlikle|tam|kusursuz|mükemmel|mutlak(?:\\s+olarak)?))\\s+güven(?:li(?![kğ])|de(?!n|ki))(?!\\s+değil)",
+    "\\bgaranti(?:li)?\\s+(?:olarak\\s+)?güven(?:li(?![kğ])|de(?!n|ki))(?!\\s+değil)",
+    "\\bgüvenli(?:k|ğ\\w*)\\s+garanti(?:li(?!\\s+değil)|dir|\\s+altında(?!\\s+değil)|\\s+ed(?:er|iyor|il(?:ir|miş|di)))",
+    "\\basker[iî]\\s+(?:düzey|seviye|sınıf|standart|kalite)",
+    "\\b(?:transfer|aktarım)(?:l[ae]r)?(?:[iı]n[iı]z|[iı])?(?:\\s+işlemi)?\\s+güven(?:(?:li|de)dir\\b|(?:li|de)(?=\\s*(?:[.!,;:<\\\"”]|$)))",
+    "\\b(?:sahtesi\\s+(?:yapılamaz|üretilemez|oluşturulamaz)|taklit\\s+edilem(?:ez|eyen))"
+  ]
+}

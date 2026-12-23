@@ -59,10 +59,7 @@ fn one_admission_key_open_per_command_including_signature_checks() {
     let answer = step(&c, Action::Verify, &[]);
     let respond = count(&c) - before;
     let done = receive(&d, &answer);
-    assert_eq!(
-        done.step,
-        "Carol confirmed the test contact check. Both signatures verified."
-    );
+    assert_eq!(done.step, crate::AdmissionStep::Done);
     let steps = d.authorizations.lock().unwrap();
     let four = [1, 2, 3, 4].map(|i| crate::Authorization::new(i, 4));
     assert_eq!(steps.windows(4).filter(|s| *s == four).count(), 2);
