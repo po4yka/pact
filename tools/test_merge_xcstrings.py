@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Tests of tools/merge_xcstrings.py on a real git conflict."""
+"""Tests of tools/merge_xcstrings.py on a real rebase, in which main is "ours"."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ class MergeXcstringsTest(unittest.TestCase):
 
             def git(*arguments: str) -> None:
                 identity = ["-c", "user.name=t", "-c", "user.email=t@t.invalid", "-c", "commit.gpgsign=false"]
-                subprocess.run(["git", *identity, *arguments], cwd=folder, capture_output=True, check=False)
+                subprocess.run(["git", *identity, *arguments], cwd=folder, capture_output=True, check=arguments[0] != "rebase")
 
             def commit(text: str) -> None:
                 file.write_text(text, encoding="utf-8")
@@ -40,7 +40,7 @@ class MergeXcstringsTest(unittest.TestCase):
             commit(theirs)
             git("checkout", "main")
             commit(ours)
-            git("merge", "other")
+            git("rebase", "main", "other")
             status = subprocess.run([sys.executable, str(TOOL)], cwd=folder, capture_output=True, check=False)
             return status.returncode, file.read_text(encoding="utf-8")
 
@@ -61,6 +61,20 @@ class MergeXcstringsTest(unittest.TestCase):
         code, text = self.conflict(catalog(" : ", fr="Oui", ru="Да"), catalog(" : ", fr="Si", ru="Да"))
         self.assertEqual(code, 1)
         self.assertEqual(text, catalog(" : ", fr="Oui", ru="Да"))
+
+    def test_a_conflict_keeps_the_other_translations(self) -> None:
+        code, text = self.conflict(catalog(" : ", fr="Oui", ru="Да"), catalog(" : ", fr="Si", ko="네", ru="Да"))
+        self.assertEqual((code, text), (1, catalog(" : ", fr="Oui", ko="네", ru="Да")))
+
+    def test_a_translation_of_a_changed_english_text_needs_a_decision(self) -> None:
+        for ours, theirs in (({"en": "Yes!"}, {"fr": "Oui"}), ({"fr": "Oui"}, {"en": "Yes!"})):
+            code, text = self.conflict(catalog(" : ", ru="Да", **ours), catalog(" : ", ru="Да", **theirs))
+            self.assertEqual((code, text), (1, catalog(" : ", ru="Да", en="Yes!", fr="Oui")))
+
+    def test_a_duplicate_key_is_an_error(self) -> None:
+        duplicate = catalog(" : ", fr="Oui", ru="Да").replace('"Yes" :', '"Yes" : {}, "Yes" :')
+        code, _ = self.conflict(duplicate, catalog(" : ", ko="네", ru="Да"))
+        self.assertEqual(code, 1)
 
 
 if __name__ == "__main__":

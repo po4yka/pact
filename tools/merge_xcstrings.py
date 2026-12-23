@@ -10,8 +10,11 @@ catalog that both sides changed. Git reads that file from the checkout: use
 
 It merges the three versions of each file by key and by language, writes the
 file in its own JSON style, and stages it. Exit status: 0 on success, 1 when
-both sides changed the same text in different ways; then the file stays in
-conflict. Standard library only (Python 3.9 or later).
+a text needs a decision: both sides changed it in different ways, or one side
+translated an English text that the other side changed. Then the tool names each
+such text, writes all other translations, and does not stage the file. Correct
+the named texts in the file and stage it with `git add`; do not run the tool
+again for it. Standard library only (Python 3.9 or later).
 """
 
 from __future__ import annotations
@@ -33,32 +36,55 @@ def only_adds_languages(base: object, side: object) -> bool:
     return same and {**side, "localizations": before} == {**base, "localizations": before}
 
 
-def merge(base: object, ours: object, theirs: object, path: tuple[str, ...] = ()) -> object:
+def translates_a_changed_text(base: dict, ours: dict, theirs: dict) -> bool:
+    """Whether one side changed the English text and the other side translated the old one."""
+    return any(
+        changed.get("en") != base.get("en") and any(tag != "en" and unit != base.get(tag) for tag, unit in other.items())
+        for changed, other in ((ours, theirs), (theirs, ours))
+    )
+
+
+def merge(base: object, ours: object, theirs: object, conflicts: list[str], path: tuple[str, ...] = ()) -> object:
+    """Join both sides. At a conflict, keep `ours` and add the path to `conflicts`.
+
+    A text that one side removed and the other only translated is gone. One
+    language of one key is the unit: two versions of it are not mixed. The
+    languages are in the order of their tags, as Xcode writes them.
+    """
     if ours == theirs or theirs == base:
         return ours
     if ours == base:
         return theirs
-    # One side removed or replaced a text, and the other only translated it: the text is gone.
     if path[-2:-1] == ("strings",) and MISSING in (ours, theirs):
         if only_adds_languages(base, theirs if ours is MISSING else ours):
             print(f"merge_xcstrings: removed text, translation dropped: {path[-1]}", file=sys.stderr)
             return MISSING
-    # One language of one key is the unit of a translation: do not mix two versions of it.
     atomic = path[-2:-1] == ("localizations",)
     if not atomic and isinstance(ours, dict) and isinstance(theirs, dict):
         base = base if isinstance(base, dict) else {}
+        if path[-1:] == ("localizations",) and translates_a_changed_text(base, ours, theirs):
+            conflicts.append(" / ".join((*path, "en")))
         merged = {}
         for key in [*ours, *(key for key in theirs if key not in ours)]:
-            value = merge(*(side.get(key, MISSING) for side in (base, ours, theirs)), path=(*path, key))
+            value = merge(*(side.get(key, MISSING) for side in (base, ours, theirs)), conflicts, (*path, key))
             if value is not MISSING:
                 merged[key] = value
-        # Xcode writes the languages in the order of their tags.
         return dict(sorted(merged.items())) if path[-1:] == ("localizations",) else merged
-    raise ValueError(" / ".join(path))
+    conflicts.append(" / ".join(path))
+    return ours
 
 
-def merge_text(base: str, ours: str, theirs: str) -> str:
-    merged = merge(*(json.loads(text) if text else {} for text in (base, ours, theirs)))
+def unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    """Refuse a duplicate key, which json.loads drops without an error."""
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError(f"a duplicate key in {sorted(key for key, _ in pairs)[:3]}")
+    return result
+
+
+def merge_text(base: str, ours: str, theirs: str, conflicts: list[str]) -> str:
+    sides = (json.loads(text, object_pairs_hook=unique) if text else {} for text in (base, ours, theirs))
+    merged = merge(*sides, conflicts)
     separator = " : " if '" : ' in ours else ": "
     text = json.dumps(merged, indent=2, ensure_ascii=False, separators=(",", separator))
     return text + ("\n" if ours.endswith("\n") else "")
@@ -76,15 +102,21 @@ def main() -> int:
             continue
         stages = {line.split()[2] for line in git("-C", str(root), "ls-files", "-u", "--", name).splitlines()}
         base, ours, theirs = (git("-C", str(root), "show", f":{n}:{name}") if n in stages else "" for n in "123")
+        conflicts: list[str] = []
         try:
             if not ours or not theirs:
                 raise ValueError("one side deleted the file")
-            text = merge_text(base, ours, theirs)
+            text = merge_text(base, ours, theirs, conflicts)
         except ValueError as error:
-            print(f"merge_xcstrings: {name}: conflict at {error}", file=sys.stderr)
+            print(f"merge_xcstrings: {name}: {error}", file=sys.stderr)
             failed = True
             continue
         (root / name).write_text(text, encoding="utf-8")
+        if conflicts:
+            for conflict in conflicts:
+                print(f"merge_xcstrings: {name}: conflict at {conflict}", file=sys.stderr)
+            failed = True
+            continue
         git("-C", str(root), "add", "--", name)
         print(f"merged {name}")
     return 1 if failed else 0

@@ -20,14 +20,14 @@ import java.util.Locale
  * The locale of the application texts. A device can use a language that the application does not
  * have. The texts are then in English, and the numbers and the dates in them must be too. The
  * resources name the language that Android selected, so the code has no list of languages
- * (docs/DESIGN.md §6.1).
+ * (docs/DESIGN.md §6.1). A device locale with the same language and script adds the formats of its
+ * region.
  */
 @Composable
 @ReadOnlyComposable
 public fun textLocale(): Locale {
     val text = Locale.forLanguageTag(stringResource(R.string.text_locale))
     val device = LocalConfiguration.current.locales
-    // A device locale with the same language and script adds its region formats.
     return (0 until device.size()).map(device::get).firstOrNull {
         it.language == text.language && (text.script.isEmpty() || script(it) == text.script)
     } ?: text

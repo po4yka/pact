@@ -19,7 +19,6 @@ android {
     }
 
     androidResources {
-        // The system lists these languages in the per-app language settings.
         generateLocaleConfig = true
         localeFilters +=
             listOf(

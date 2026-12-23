@@ -377,13 +377,13 @@ The text that a system confirmation prompt signs stays in English ([confirmation
 
 Add a language. One pull request adds the complete translation and these lines, with `fr` as the example:
 
-1. [languages.json](../tools/languages.json): `"fr": [...]`, with the banned claim words of the language as Python regular expressions. Give the equivalents of the English patterns. `\b` finds no word boundary inside Japanese or Chinese text.
-2. `apps/android/app/build.gradle.kts` and `apps/android/exchange/build.gradle.kts`, in `localeFilters`: `"fr",`. Use the resource qualifier: `b+es+419`, `pt-rBR`, `b+zh+Hans`, `b+zh+Hant`.
+1. [languages.json](../tools/languages.json): `"fr": [...]`, with the banned claim words of the language as Python regular expressions. Give the equivalents of the English patterns. `\b` finds no word boundary inside Japanese or Chinese text, or before a Korean particle.
+2. `apps/android/app/build.gradle.kts` and `apps/android/exchange/build.gradle.kts`, in `localeFilters`: `"fr",`. Use the resource qualifier: `b+es+419`, `pt-rBR`, `zh-rCN` for `zh-Hans`, `zh-rTW` for `zh-Hant`. The Compose libraries have their Chinese texts in these regions, and a filter with a script drops them.
 3. `apps/ios/Pact.xcodeproj/project.pbxproj` and `apps/ios/Exchange/Exchange.xcodeproj/project.pbxproj`, in `knownRegions`: `fr,` before `Base`. Quote a tag with a hyphen: `"zh-Hans",`.
 4. Android: a `values-<qualifier>` folder beside each `values` folder that has texts. The `text_locale` string of `:core:designsystem` holds the tag of the language, for example `fr` or `zh-Hans`. A plural has each category that CLDR requires for the language.
 5. iOS: the language in each entry of each `.xcstrings` file, in the state `translated`.
 
-`python3 -m unittest discover -s tools` fails while a part is missing. To bring the branch up to date, use `git rebase origin/main`. When it stops on string catalogs, run `python3 tools/merge_xcstrings.py`, then `git rebase --continue`. In the lists of lines 1 to 3, keep the lines of both sides.
+`python3 -m unittest discover -s tools` fails while a part is missing. To bring the branch up to date, use `git rebase origin/main`. When it stops on string catalogs, run `python3 tools/merge_xcstrings.py`, then `git rebase --continue`. If the tool exits with 1, it names the texts that need a decision and does not stage their file: correct them in the file and stage it. In the lists of lines 2 and 3, keep the lines of both sides. In `languages.json`, keep both entries, close each list with `]`, and put a comma between the entries.
 
 Amounts ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)):
 

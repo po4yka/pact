@@ -1,5 +1,13 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Check that each language of tools/languages.json is complete in both mobile clients."""
+"""Check that each language of tools/languages.json is complete in both mobile clients.
+
+The keys of that file are the one list of the languages (docs/DESIGN.md §6.1).
+PLURALS has the CLDR cardinal categories. In the languages of ONE_IS_1, the
+category "one" is only the number 1, so a text can leave the number out.
+QUALIFIERS has the Android folders that differ from the tag: the Compose
+libraries have Chinese texts only with a region, and the resource filter drops
+them when it names a script.
+"""
 
 from __future__ import annotations
 
@@ -11,10 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = ROOT / "apps"
-# The keys are the one list of the application languages (docs/DESIGN.md §6.1).
 LANGUAGES = json.loads((ROOT / "tools/languages.json").read_text(encoding="utf-8"))
 TRANSLATIONS = [tag for tag in LANGUAGES if tag != "en"]
-# CLDR cardinal plural categories of each language.
 PLURALS = {
     "en": {"one", "other"},
     "de": {"one", "other"},
@@ -28,6 +34,8 @@ PLURALS = {
     "ko": {"other"},
     "zh": {"other"},
 }
+ONE_IS_1 = {"en", "de", "tr", "es", "it"}
+QUALIFIERS = {"zh-Hans": "zh-rCN", "zh-Hant": "zh-rTW"}
 TEXT_ELEMENTS = ("string", "plurals", "string-array")
 
 
@@ -44,6 +52,8 @@ def categories(tag: str) -> set[str]:
 
 def qualifier(tag: str) -> str:
     """The Android resource qualifier of a language tag."""
+    if tag in QUALIFIERS:
+        return QUALIFIERS[tag]
     language, _, rest = tag.partition("-")
     if not rest:
         return language
@@ -72,16 +82,19 @@ class MobileLocalizationTest(unittest.TestCase):
         self.assertLessEqual(categories(tag), items.keys(), "a plural category is missing")
         for quantity, text in items.items():
             self.assertTrue(text.strip(), quantity)
-            # A category such as "one" can leave the number out.
-            self.assertLessEqual(set(arguments(text)), set(arguments(source)), quantity)
-        self.assertEqual(arguments(source), arguments(items["other"]))
+            if quantity == "one" and tag.split("-")[0] in ONE_IS_1:
+                self.assertLessEqual(set(arguments(text)), set(arguments(source)), quantity)
+            else:
+                self.assertEqual(arguments(text), arguments(source), quantity)
 
     def test_android_resources_have_each_language(self) -> None:
-        folders = [
-            folder
-            for folder in (APPS / "android").rglob("res/values")
-            if not built(folder) and android_texts(folder)
-        ]
+        folders = sorted(
+            {
+                folder.parent / "values"
+                for folder in (APPS / "android").rglob("res/values*")
+                if not built(folder) and android_texts(folder)
+            }
+        )
         self.assertTrue(folders)
         expected = {f"values-{qualifier(tag)}" for tag in TRANSLATIONS}
         for folder in folders:
@@ -114,6 +127,7 @@ class MobileLocalizationTest(unittest.TestCase):
 
     def test_ios_catalogs_have_each_language(self) -> None:
         catalogs = [file for file in (APPS / "ios").rglob("*.xcstrings") if not built(file)]
+        self.assertFalse([folder for folder in (APPS / "ios").rglob("*.lproj") if not built(folder)])
         names = {file.name for file in catalogs}
         self.assertEqual(names, {"Localizable.xcstrings", "InfoPlist.xcstrings", "AppShortcuts.xcstrings"})
         for file in catalogs:
@@ -133,6 +147,8 @@ class MobileLocalizationTest(unittest.TestCase):
                 for tag in TRANSLATIONS:
                     with self.subTest(file=str(file.relative_to(APPS)), key=key, language=tag):
                         entry = locales[tag]
+                        if "variations" in english and len(categories(tag)) > 1:
+                            self.assertIn("variations", entry, "the text needs plural forms")
                         if "variations" in entry:
                             units = {name: case["stringUnit"] for name, case in entry["variations"]["plural"].items()}
                             self.check_plural(tag, source, {name: unit["value"] for name, unit in units.items()})
@@ -141,6 +157,22 @@ class MobileLocalizationTest(unittest.TestCase):
                             self.check_text(source, units[""]["value"])
                         for unit in units.values():
                             self.assertEqual(unit["state"], "translated")
+
+    def test_exchange_reviews_deny_a_payment(self) -> None:
+        """Rust gives no words for a review, so only the client texts carry this limit."""
+        denials = {"en": "No payment is authorized.", "ru": "Этот тест не разрешает никаких платежей."}
+        for tag, denial in denials.items():
+            folder = "values" if tag == "en" else f"values-{qualifier(tag)}"
+            texts = android_texts(APPS / "android/exchange/src/main/res" / folder)
+            for name in ("request_review", "quorum_review_identity", "quorum_review_relationship"):
+                self.assertTrue("".join(texts["string", name].itertext()).endswith(denial), (tag, name))
+        catalog = APPS / "ios/Exchange/App/Localizable.xcstrings"
+        messages = json.loads(catalog.read_text(encoding="utf-8"))["strings"]
+        for start in ("Test contact check\n", "Version 1 to 2 for the test", "Version 1 to 2 for only"):
+            (key,) = [key for key in messages if key.startswith(start)]
+            self.assertTrue(key.endswith(denials["en"]), key)
+            russian = messages[key]["localizations"]["ru"]["stringUnit"]["value"]
+            self.assertTrue(russian.endswith(denials["ru"]), key)
 
     def test_declared_languages_agree_with_the_resources(self) -> None:
         for module in ("app", "exchange"):

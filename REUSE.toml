@@ -74,10 +74,8 @@ precedence = "override"
 SPDX-FileCopyrightText = "Google LLC"
 SPDX-License-Identifier = "Apache-2.0"
 
-# reuse does not find the header of a file when byte 2048 is inside a character
-# of more than one byte, which happens in translated texts.
 [[annotations]]
-path = ["apps/android/**/res/values-*/*.xml"]
+path = ["apps/android/**/res/values-*/strings.xml", "apps/android/**/res/values-*/practice.xml"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 The Pact contributors"
 SPDX-License-Identifier = "MPL-2.0"
