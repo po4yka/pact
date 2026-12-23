@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: MPL-2.0
 """Resolve the conflicts of string catalogs that two branches changed.
 
-Run it during a merge or a rebase that stops on *.xcstrings files:
+.gitattributes turns the line merge off for *.xcstrings, so Git stops on each
+catalog that both sides changed. Git reads that file from the checkout: use
+`git rebase origin/main`, which checks out main first. Then run:
 
     python3 tools/merge_xcstrings.py
 

@@ -383,7 +383,7 @@ Add a language. One pull request adds the complete translation and these lines, 
 4. Android: a `values-<qualifier>` folder beside each `values` folder that has texts. The `text_locale` string of `:core:designsystem` holds the tag of the language, for example `fr` or `zh-Hans`. A plural has each category that CLDR requires for the language.
 5. iOS: the language in each entry of each `.xcstrings` file, in the state `translated`.
 
-`python3 -m unittest discover -s tools` fails while a part is missing. When a merge of `main` stops on string catalogs, run `python3 tools/merge_xcstrings.py`. In the lists of lines 1 to 3, keep the lines of both sides.
+`python3 -m unittest discover -s tools` fails while a part is missing. To bring the branch up to date, use `git rebase origin/main`. When it stops on string catalogs, run `python3 tools/merge_xcstrings.py`, then `git rebase --continue`. In the lists of lines 1 to 3, keep the lines of both sides.
 
 Amounts ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)):
 

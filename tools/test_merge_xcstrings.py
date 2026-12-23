@@ -34,6 +34,7 @@ class MergeXcstringsTest(unittest.TestCase):
                 git("commit", "-m", "m")
 
             git("init", "-b", "main")
+            (Path(folder) / ".gitattributes").write_text((TOOL.parents[1] / ".gitattributes").read_text())
             commit(catalog(separator, ru="Да"))
             git("checkout", "-b", "other")
             commit(theirs)
@@ -59,7 +60,7 @@ class MergeXcstringsTest(unittest.TestCase):
     def test_two_texts_of_one_language_stay_in_conflict(self) -> None:
         code, text = self.conflict(catalog(" : ", fr="Oui", ru="Да"), catalog(" : ", fr="Si", ru="Да"))
         self.assertEqual(code, 1)
-        self.assertIn("<<<<<<<", text)
+        self.assertEqual(text, catalog(" : ", fr="Oui", ru="Да"))
 
 
 if __name__ == "__main__":
