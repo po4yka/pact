@@ -40,7 +40,11 @@ pub enum AdmissionAction {
 #[derive(uniffi::Record)]
 pub struct AdmissionView {
     pub role: AdmissionRole,
-    pub step: String,
+    pub step: AdmissionStep,
+    /// The peer of a public card or private link step.
+    pub peer: Option<AdmissionRole>,
+    /// The bundle fingerprint of the new device, for an admission or consent decision.
+    pub candidate: Option<String>,
     pub fingerprint: Option<String>,
     pub actions: Vec<AdmissionAction>,
     pub has_packet: bool,
@@ -49,8 +53,8 @@ pub struct AdmissionView {
     pub deadline_seconds: Option<u64>,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum Step {
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum AdmissionStep {
     Card,
     First,
     Setup,
@@ -71,9 +75,9 @@ pub(super) enum Step {
     Done,
     Declined,
 }
-use Step::*;
+use AdmissionStep::*;
 
-impl Step {
+impl AdmissionStep {
     fn read(n: u64) -> Result<Self> {
         [
             Card,
@@ -118,7 +122,7 @@ pub(super) struct Delivery {
 pub(super) struct State {
     pub role: AdmissionRole,
     pub peer: AdmissionRole,
-    pub step: Step,
+    pub step: AdmissionStep,
     pub generation: u64,
     pub generations: [u64; 3],
     pub cards: [Vec<u8>; 3],
@@ -243,7 +247,7 @@ impl State {
         r.require(version)?;
         let role = AdmissionRole::read(r.uint()?)?;
         let peer = AdmissionRole::read(r.uint()?)?;
-        let step = Step::read(r.uint()?)?;
+        let step = AdmissionStep::read(r.uint()?)?;
         let generation = r.uint()?;
         r.array(3)?;
         let generations = [r.uint()?, r.uint()?, r.uint()?];

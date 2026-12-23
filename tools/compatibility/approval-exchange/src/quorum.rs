@@ -83,33 +83,27 @@ pub(crate) struct Trial {
     exports: std::collections::BTreeMap<QuorumRole, [u8; 64]>,
 }
 
+/// The facts of the fixed test change. The client owns the words.
+#[derive(uniffi::Record)]
+pub struct QuorumReview {
+    pub scope: QuorumScope,
+    pub voter: String,
+}
+
 impl Trial {
     fn pins(&self) -> Result<&TrialPolicy> {
         self.pins.as_ref().ok_or(Stale)
     }
 
-    fn confirm(&mut self, e: &Exchange) -> Result<String> {
+    fn confirm(&mut self, e: &Exchange) -> Result<QuorumReview> {
         if self.pins.is_some() {
             return Err(Stale);
         }
         let pins = self.roster.pin(e)?;
         self.pins = Some(pins);
-        let scope = match self.roster.scope {
-            QuorumScope::Identity => e
-                .language
-                .choose("the test identity", "всей тестовой идентичности"),
-            QuorumScope::Relationship => e
-                .language
-                .choose("only the relationship with Relay", "связи с Посредником"),
-        };
-        let voter = fingerprint(pins.devices[1].0.as_bytes());
-        Ok(match e.language {
-            crate::ExchangeLanguage::English => format!(
-                "Version 1 to 2 for {scope}. Remove test approval permission from Voter ({voter}). Both management permissions remain. Collector and Voter must both sign. No payment is authorized."
-            ),
-            crate::ExchangeLanguage::Russian => format!(
-                "Смена версии 1 на 2 для {scope}. Отозвать у Голосующего ({voter}) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
-            ),
+        Ok(QuorumReview {
+            scope: self.roster.scope,
+            voter: fingerprint(pins.devices[1].0.as_bytes()),
         })
     }
 
