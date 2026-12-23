@@ -15,7 +15,7 @@ crate-type = ["lib", "staticlib", "cdylib"]
 [dependencies]
 pact-codec = { path = "../../../crates/pact-codec" }
 pact-crypto = { path = "../../../crates/pact-crypto" }
-pact-protocol = { path = "../../../crates/pact-protocol" }
+pact-protocol = { path = "../../../crates/pact-protocol", features = ["trial"] }
 pact-types = { path = "../../../crates/pact-types" }
 uniffi = "=0.33.0"
 hpke = { version = "=0.15.3", default-features = false, features = ["getrandom", "aes", "alloc", "mlkem", "x25519", "hkdfsha2"] }

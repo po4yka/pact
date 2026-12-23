@@ -139,7 +139,7 @@
                             {
                                 Text(
                                     requestsText(
-                                        "This archive has no device card. Ask each contact to block your old phone and pair again in person."
+                                        "Pair again in person with each contact. If these records come from a phone that you lost, also ask each contact to block that phone."
                                     )
                                 )
                                 pairAgain

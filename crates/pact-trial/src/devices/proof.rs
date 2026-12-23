@@ -108,7 +108,7 @@ impl Setup {
     fn object(&self, statement: &[u8], nested: Option<&[u8]>) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.array(11)?;
-        w.text("Pact/SignedObject/1")?;
+        w.text("Pact/Trial/SignedObject/1")?;
         w.uint(1)?;
         w.uint(1)?;
         if nested.is_some() {

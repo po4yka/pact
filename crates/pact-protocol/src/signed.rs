@@ -23,6 +23,8 @@ mod freshness;
 pub mod response;
 
 const LABEL: &str = "Pact/SignedObject/1";
+#[cfg(feature = "trial")]
+const TRIAL_LABEL: &str = "Pact/Trial/SignedObject/1";
 const PROTOCOL_VERSION: u64 = 1;
 const MESSAGE_APPROVAL_REQUEST: u64 = 1;
 const KEY_USAGE_APPROVAL: u64 = 2;
@@ -61,6 +63,7 @@ pub struct PinnedSigningBundle {
     hash: KeyBundleHash,
     purpose: KeyPurpose,
     key: CompositeVerifyingKey,
+    label: &'static str,
 }
 
 impl PinnedSigningBundle {
@@ -78,6 +81,22 @@ impl PinnedSigningBundle {
             hash,
             purpose,
             key,
+            label: LABEL,
+        }
+    }
+
+    /// Pins a bundle that signs only trial objects. Release objects never verify with it.
+    #[cfg(feature = "trial")]
+    #[must_use]
+    pub const fn trial(
+        device: DeviceId,
+        hash: KeyBundleHash,
+        purpose: KeyPurpose,
+        key: CompositeVerifyingKey,
+    ) -> Self {
+        Self {
+            label: TRIAL_LABEL,
+            ..Self::new(device, hash, purpose, key)
         }
     }
 }
@@ -131,10 +150,24 @@ impl SignedRequest {
     /// [`ErrorCategory::MalformedInput`] if the object is larger than
     /// [`Self::MAX_LEN`].
     pub fn to_be_signed(&self) -> Result<Vec<u8>, ErrorCategory> {
+        self.labelled(LABEL)
+    }
+
+    /// Encodes the request under the trial label.
+    ///
+    /// # Errors
+    ///
+    /// The same as [`Self::to_be_signed`].
+    #[cfg(feature = "trial")]
+    pub fn trial_to_be_signed(&self) -> Result<Vec<u8>, ErrorCategory> {
+        self.labelled(TRIAL_LABEL)
+    }
+
+    fn labelled(&self, label: &str) -> Result<Vec<u8>, ErrorCategory> {
         let body = self.request.encode()?;
         let mut w = Writer::default();
         w.array(FIELDS)?;
-        w.text(LABEL)?;
+        w.text(label)?;
         w.uint(PROTOCOL_VERSION)?;
         w.uint(SIGNATURE_PROFILE)?;
         w.uint(MESSAGE_APPROVAL_REQUEST)?;
@@ -173,7 +206,7 @@ impl SignedRequest {
         mldsa87_signature: &[u8],
         bundle: &PinnedSigningBundle,
     ) -> Result<VerifiedRequest, ErrorCategory> {
-        let object = Self::decode(to_be_signed)?;
+        let object = Self::decode(to_be_signed, bundle.label)?;
         if bundle.purpose != KeyPurpose::ApprovalSigning
             || object.signing_bundle_hash != bundle.hash
             || object.request.initiator_device_id != bundle.device
@@ -199,17 +232,17 @@ impl SignedRequest {
     #[cfg(fuzzing)]
     #[doc(hidden)]
     pub fn decode_unverified(bytes: &[u8]) -> Result<Self, ErrorCategory> {
-        Self::decode(bytes)
+        Self::decode(bytes, LABEL)
     }
 
     /// Decodes the object without a signature check.
-    fn decode(bytes: &[u8]) -> Result<Self, ErrorCategory> {
+    fn decode(bytes: &[u8], label: &str) -> Result<Self, ErrorCategory> {
         if bytes.len() > Self::MAX_LEN {
             return Err(ErrorCategory::MalformedInput);
         }
         let mut r = Reader::new(bytes);
         r.array(FIELDS)?;
-        if r.text(LABEL.len())? != LABEL {
+        if r.text(label.len())? != label {
             return Err(ErrorCategory::MalformedInput);
         }
         r.require(PROTOCOL_VERSION)?;
@@ -242,7 +275,7 @@ impl SignedRequest {
             signing_bundle_hash,
             sender_trust_head,
         };
-        if object.to_be_signed()? != bytes {
+        if object.labelled(label)? != bytes {
             return Err(ErrorCategory::MalformedInput);
         }
         Ok(object)
