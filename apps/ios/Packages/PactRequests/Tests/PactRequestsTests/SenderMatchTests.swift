@@ -8,10 +8,24 @@
     @testable import PactCoreFFI
     @testable import PactRequests
 
+    /// A capsule with correct framing. The core rejects other bytes before it looks for the contact.
+    private func framedCapsule(route: UInt8) -> Data {
+        var bytes: [UInt8] = [0xA3, 0, 0xA4, 0, 1, 1, 2, 2, 0x58, 32]
+        bytes += [UInt8](repeating: 7, count: 32)
+        bytes += [3, 0x58, 32]
+        bytes += [UInt8](repeating: route, count: 32)
+        bytes += [1, 0x59, 0x04, 0x60]
+        bytes += [UInt8](repeating: 1, count: 1120)
+        bytes += [2, 0x50]
+        bytes += [UInt8](repeating: 2, count: 16)
+        return Data(bytes)
+    }
+
     /// The route of a capsule selects a contact, but only the user starts the check (ADR-051).
     @MainActor
     struct SenderMatchTests {
-        private let capsule = Data([1, 2, 3])
+        private let capsule = framedCapsule(route: 1)
+        private let second = framedCapsule(route: 2)
         private let session = FakeJournalSession(
             contacts: [savedContact(1), savedContact(2)],
             hasIdentity: true
@@ -76,7 +90,8 @@
             session.state.withLock { $0.contacts.removeAll { $0.id == Data([2]) } }
             await model.update(.remove(Data([2])))
             #expect(model.sender == nil)
-            #expect(model.pending == nil || model.senderNotice != nil)
+            #expect(model.pending?.packet == capsule)
+            #expect(model.senderNotice != nil)
             #expect(reviewed.isEmpty)
         }
 
@@ -95,12 +110,12 @@
             await model.findSender()
             session.state.withLock { $0.sender = Data([2]) }
             let inbox = try #require(model.inbox)
-            await model.paste(CapsuleText.encode(Data([4])), in: inbox)
+            await model.paste(CapsuleText.encode(second), in: inbox)
             #expect(model.fileWaiting)
             #expect(model.pending?.packet == capsule)
             model.pending = nil
-            await model.open(Data([4]), in: inbox)
-            #expect(model.pending?.packet == Data([4]))
+            await model.open(second, in: inbox)
+            #expect(model.pending?.packet == second)
             #expect(reviewed.isEmpty)
         }
 
@@ -145,6 +160,7 @@
             await model.update(.list)
             #expect(!model.receive(text: "hello"))
             #expect(model.receive(text: text))
+            #expect(model.pending?.packet == capsule)
             model.lock()
             #expect(model.pending == nil)
             #expect(!model.needsSender)
