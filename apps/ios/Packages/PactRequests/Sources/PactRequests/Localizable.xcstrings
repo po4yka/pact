@@ -1680,6 +1680,29 @@
         }
       }
     },
+    "Updates travel by file. Send them only to contacts who know both phones. Each recipient must first open version 2, the signed device link. An offline phone can miss later changes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates travel by file. Send them only to contacts who know both phones. Each recipient must first open version 2, the signed device link. An offline phone can miss later changes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli aggiornamenti viaggiano tramite file. Inviali solo ai contatti che conoscono entrambi i telefoni. Ogni destinatario deve prima aprire la versione 2, il collegamento firmato tra i dispositivi. Un telefono offline può non ricevere le modifiche successive."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновления передаются файлами. Отправляйте их только контактам, которые знают оба телефона. Сначала каждый получатель должен открыть версию 2 — подписанную привязку устройств. Телефон без связи может пропустить последующие изменения."
+          }
+        }
+      }
+    },
     "Trust history" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2113,6 +2136,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Требуется обмен ключами"
+          }
+        }
+      }
+    },
+    "Send the selected phone the current device key offer. Deliver the final proof to finish." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the selected phone the current device key offer. Deliver the final proof to finish."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia al telefono selezionato l’offerta della chiave attuale del dispositivo. Consegna la prova finale per completare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте на выбранный телефон предложение текущего ключа устройства. Для завершения передайте последнее доказательство."
           }
         }
       }
@@ -2738,6 +2784,29 @@
         }
       }
     },
+    "Exchange updates with the selected phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exchange updates with the selected phone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scambia aggiornamenti con il telefono selezionato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обменяться сведениями с выбранным телефоном"
+          }
+        }
+      }
+    },
     "Remove from circle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2826,6 +2895,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разрешить обмен сведениями об этом устройстве внутри круга? Участники могут узнать, кто с кем знаком. Отправку нужно подтверждать каждый раз."
+          }
+        }
+      }
+    },
+    "Open an update from the selected phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open an update from the selected phone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri un aggiornamento dal telefono selezionato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть сведения от выбранного телефона"
           }
         }
       }
@@ -3033,6 +3125,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Заблокировать второй телефон по его подписанному коду отзыва? Файл переслал первый телефон."
+          }
+        }
+      }
+    },
+    "Verify and block" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verify and block"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica e blocca"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить и заблокировать"
           }
         }
       }
@@ -3543,6 +3658,29 @@
         }
       }
     },
+    "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se un aggiornamento ha rimosso i tuoi contatti, apri “Archivio cifrato” per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если после обновления контакты исчезли, откройте раздел «Зашифрованный архив»: там сохранились их имена и прежние решения. Снова выполните сопряжение с каждым контактом, которого вы не блокировали."
+          }
+        }
+      }
+    },
     "Select the .pact revocation file you saved separately for the old phone. If you lost it, ask each contact to block that phone." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3631,6 +3769,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поделиться проверенным файлом"
+          }
+        }
+      }
+    },
+    "The file matches the old phone. Send it only to the contacts of the old phone. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file matches the old phone. Send it only to the contacts of the old phone. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file corrisponde al vecchio telefono. Invialo solo ai contatti del vecchio telefono. Chi lo riceve può identificare e bloccare quel telefono. I contatti offline devono ricevere e applicare il file. La condivisione non conferma un blocco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл соответствует старому телефону. Отправляйте его только своим прежним контактам. Получатель сможет определить и заблокировать этот телефон. Контакты без связи должны получить и применить файл. Отправка не подтверждает блокировку."
           }
         }
       }
@@ -11325,6 +11486,29 @@
         }
       }
     },
+    "The device above asks for a contact check. Do you want to answer?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device above asks for a contact check. Do you want to answer?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il dispositivo qui sopra chiede un controllo del contatto. Vuoi rispondere?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство отправителя просит проверить связь. Ответить?"
+          }
+        }
+      }
+    },
     "Did you ask for this payment?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11666,29 +11850,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открыть запросы"
-          }
-        }
-      }
-    },
-    "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se un aggiornamento ha rimosso i tuoi contatti, apri “Archivio cifrato” per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Если после обновления контакты исчезли, откройте раздел «Зашифрованный архив»: там сохранились их имена и прежние решения. Снова выполните сопряжение с каждым контактом, которого вы не блокировали."
           }
         }
       }
@@ -15254,167 +15415,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact заблокировался до того, как вы подтвердили сохранение ключа восстановления. Если вы не сохранили ключ, никто не откроет сохранённый архив. Создайте новый архив."
-          }
-        }
-      }
-    },
-    "Updates travel by file. Send them only to contacts who know both phones. Each recipient must first open version 2, the signed device link. An offline phone can miss later changes." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Updates travel by file. Send them only to contacts who know both phones. Each recipient must first open version 2, the signed device link. An offline phone can miss later changes."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gli aggiornamenti viaggiano tramite file. Inviali solo ai contatti che conoscono entrambi i telefoni. Ogni destinatario deve prima aprire la versione 2, il collegamento firmato tra i dispositivi. Un telefono offline può non ricevere le modifiche successive."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Обновления передаются файлами. Отправляйте их только контактам, которые знают оба телефона. Сначала каждый получатель должен открыть версию 2 — подписанную привязку устройств. Телефон без связи может пропустить последующие изменения."
-          }
-        }
-      }
-    },
-    "Send the selected phone the current device key offer. Deliver the final proof to finish." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send the selected phone the current device key offer. Deliver the final proof to finish."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invia al telefono selezionato l’offerta della chiave attuale del dispositivo. Consegna la prova finale per completare."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отправьте на выбранный телефон предложение текущего ключа устройства. Для завершения передайте последнее доказательство."
-          }
-        }
-      }
-    },
-    "Exchange updates with the selected phone" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exchange updates with the selected phone"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scambia aggiornamenti con il telefono selezionato"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Обменяться сведениями с выбранным телефоном"
-          }
-        }
-      }
-    },
-    "Open an update from the selected phone" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open an update from the selected phone"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri un aggiornamento dal telefono selezionato"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Открыть сведения от выбранного телефона"
-          }
-        }
-      }
-    },
-    "Verify and block" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verify and block"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verifica e blocca"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверить и заблокировать"
-          }
-        }
-      }
-    },
-    "The file matches the old phone. Send it only to the contacts of the old phone. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The file matches the old phone. Send it only to the contacts of the old phone. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il file corrisponde al vecchio telefono. Invialo solo ai contatti del vecchio telefono. Chi lo riceve può identificare e bloccare quel telefono. I contatti offline devono ricevere e applicare il file. La condivisione non conferma un blocco."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Файл соответствует старому телефону. Отправляйте его только своим прежним контактам. Получатель сможет определить и заблокировать этот телефон. Контакты без связи должны получить и применить файл. Отправка не подтверждает блокировку."
-          }
-        }
-      }
-    },
-    "The device above asks for a contact check. Do you want to answer?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The device above asks for a contact check. Do you want to answer?"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il dispositivo qui sopra chiede un controllo del contatto. Vuoi rispondere?"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Устройство отправителя просит проверить связь. Ответить?"
           }
         }
       }
