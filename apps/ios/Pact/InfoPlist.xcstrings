@@ -4,6 +4,12 @@
     "NSCameraUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact scannt QR-Codes für Kopplung, Übertragungen in der Nähe, Anfragen, Antworten und Notfallkopien."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21,6 +27,12 @@
     "NSFaceIDUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verwendet Face ID oder Ihren Code, um seine Daten auf diesem Gerät zu öffnen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38,6 +50,12 @@
     "NSBluetoothAlwaysUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verwendet Bluetooth, um eine Datei zwischen nahen Telefonen zu übertragen, während beide Apps geöffnet sind."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
