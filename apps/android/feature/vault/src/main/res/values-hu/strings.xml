@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Címzettkulcs cseréje…</string>
     <string name="vault_rotated_recipient">A címzettkulcs lecserélve.</string>
     <string name="vault_recipient_title">Lecseréli a címzettkulcsot?</string>
-    <string name="vault_intro">A Pact ezen verziója titkosított adatokat tárol ezen az eszközön.</string>
+    <string name="vault_intro">A Pact ezen verziója titkosított adatokat tárol ezen az eszközön. Ha eltávolítja a képernyőzárat, akár csak rövid időre is, a széf adatai és a mentett névjegyek elvesznek, és nem állíthatók helyre.</string>
     <string name="vault_checking">Széf ellenőrzése…</string>
     <string name="vault_retry">Ellenőrzés újra</string>
     <string name="vault_open_security_settings">Biztonsági beállítások megnyitása</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Címzettkulcs cseréjének megerősítése</string>
     <string name="vault_verify_seed">Címzettkulcs tárolásának ellenőrzése</string>
     <string name="vault_seed_checked">A tárolt címzettkulcs ehhez a széfhez tartozik.</string>
-    <string name="vault_unsupported">Az Android nem tudta biztosítani a szükséges kulcsvédelmet vagy hitelesítést. Az alábbiakban ellenőrizze az eszköz támogatását.</string>
+    <string name="vault_unsupported">Az Android nem tudta biztosítani a szükséges kulcsvédelmet vagy hitelesítést. Válassza alább az „Eszköz adatainak megjelenítése” lehetőséget.</string>
     <string name="vault_locked">A széf zárolva van. A feloldásához ellenőrizze újra.</string>
     <string name="vault_cancelled">A széf zárolva van. Újrapróbálhatja, amikor készen áll.</string>
     <string name="vault_invalid">A Pact nem tudja ellenőrizni a széfet. Őrizze meg az adatokat, és ellenőrizze újra az eszközt.</string>
     <string name="vault_stale">A széf megváltozott. Oldja fel újra.</string>
-    <string name="vault_storage">A Pact nem fér hozzá a széfhez. Ellenőrizze az eszköz beállításait, és próbálja újra.</string>
+    <string name="vault_storage">A Pact nem fér hozzá a széfhez. Oldja fel ezt az eszközt, és ellenőrizze újra. Ha a széf létrehozása után eltávolította a képernyőzárat, a széf adatai nem állíthatók helyre. Csak ebben az esetben, az újrakezdéshez törölje a Pact tárhelyét az Android beállításaiban. Ez a Pact összes adatát törli erről a telefonról.</string>
     <string name="vault_malformed">A Pact nem tudja olvasni ezt a formátumot. Ellenőrizze újra a széfet.</string>
     <string name="vault_internal">A Pact nem tudta befejezni a műveletet. Próbálja újra.</string>
     <string name="vault_outcome_unknown">Lehet, hogy a módosítás mentve van. Ellenőrizze és oldja fel a széfet az aktuális állapot megtekintéséhez. A Pact nem ismétli meg a módosítást.</string>
@@ -116,7 +116,7 @@
     <string name="support_hardware">Ez az eszköz védett hardvert jelez a kulcsokhoz.</string>
     <string name="support_no_hardware">Ez az eszköz nem jelez védett hardvert a kulcsokhoz.</string>
     <string name="support_strongbox">Ez az eszköz külön biztonsági chipet jelez a kulcsokhoz.</string>
-    <string name="support_no_strongbox">Ez az eszköz nem jelez külön biztonsági chipet. Ilyenkor a Pactnak védett hardverre van szüksége a fő processzorban.</string>
+    <string name="support_no_strongbox">Ez az eszköz nem jelez külön biztonsági chipet. Ilyenkor a Pactnak védett hardverre van szüksége a főprocesszorban.</string>
     <string name="support_mldsa">Ennek az eszköznek a védett hardvere támogatja a Pact aláírókulcsait.</string>
     <string name="support_no_mldsa">Ennek az eszköznek a védett hardvere nem támogatja a Pact aláírókulcsait. A széf a titkosítási kulcsát külön ellenőrzi.</string>
     <string name="support_confirmation">Az Android meg tud jeleníteni megerősítést egy védett rendszerképernyőn.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Automatikus törlés ennyi nappal a határidő után: %1$s. Törölhető bájtok: %2$s.</string>
     <string name="journal_near_limit">A napló majdnem megtelt. Lehet, hogy egy új kérés nem fér el.</string>
     <string name="journal_clean">Törlés áttekintése</string>
-    <string name="journal_remove_warning">Véglegesen törli az összes lezárt művelet kérés- és válaszadatait, a legutóbbiakét is? A még kézbesíthető válaszok megmaradnak. A bejegyzések és a döntések megmaradnak. A törlés nem szabadít fel helyet új bejegyzéseknek.</string>
+    <string name="journal_remove_warning">Véglegesen törli az összes lezárt művelet kérés- és válaszadatait, a legutóbbiakét is? A még kézbesíthető válaszok megmaradnak. A bejegyzések és a döntések megmaradnak. A törlés tárhelyet szabadíthat fel, de a bejegyzések számát nem csökkenti.</string>
     <string name="journal_cleaned">A törlés kész. Ellenőrizze a szabad kapacitást.</string>
     <string name="journal_removed">A kérés- és válaszadatok törölve.</string>
     <string name="journal_remove">Lezárt bejegyzések adatainak törlése</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Bizalmi változás miatt lezárva</string>
     <string name="journal_check">Döntés előtt áttekintés szükséges.</string>
     <string name="journal_wait">Várjon a válaszra.</string>
-    <string name="journal_retry">Van mentett válasz. A kézbesítéshez új ellenőrzés kell.</string>
+    <string name="journal_retry">A válasz mentve van. Ne írja alá újra. Erről a képernyőről nem küldheti el.</string>
     <string name="journal_inspect">Ellenőrizze a mentett eredményt.</string>
     <string name="journal_none">Nincs további teendő.</string>
     <string name="journal_reopen">A folytatás előtt zárolja, majd nyissa meg újra a széfet.</string>

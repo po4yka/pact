@@ -124,7 +124,7 @@
             ConfirmationSheet(
                 title: choice.permission.question,
                 message: requestsText(
-                    "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update only to contacts who know both phones."
+                    "This affects the linked phone and can close open requests. Revocation is permanent. Send the signed update only to contacts who know both phones."
                 ),
                 detail: choice.record.participants,
                 action: choice.permission.title,

@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Εξουσιοδότηση πρόσβασης στη θυρίδα</string>
-    <string name="vault_prompt_subtitle">Χρησιμοποιήστε τα βιομετρικά στοιχεία ή το διαπιστευτήριο της συσκευής για αυτή την ενέργεια με κλειδί.</string>
+    <string name="vault_prompt_subtitle">Χρησιμοποιήστε τα βιομετρικά στοιχεία ή το κλείδωμα οθόνης για να συνεχίσετε.</string>
     <string name="tab_vault">Θυρίδα</string>
     <string name="shortcut_open">Άνοιγμα Pact</string>
     <string name="shortcut_lock_short">Κλείδωμα</string>

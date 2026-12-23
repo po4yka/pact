@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Tresorzugriff autorisieren</string>
-    <string name="vault_prompt_subtitle">Verwenden Sie für diesen Schlüsselvorgang Ihre Biometrie oder Gerätesperre.</string>
+    <string name="vault_prompt_subtitle">Verwenden Sie Ihre Biometrie oder Displaysperre, um fortzufahren.</string>
     <string name="tab_vault">Tresor</string>
     <string name="shortcut_open">Pact öffnen</string>
     <string name="shortcut_lock_short">Tresor sperren</string>

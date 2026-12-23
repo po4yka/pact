@@ -150,7 +150,7 @@ extension VaultRecord.Next {
         case .review: vaultText("A new review is required. No answer has been saved.")
         case .waitForReply: vaultText("Wait for an answer. Do not repeat the request.")
         case .retryDelivery:
-            vaultText("An answer was saved. Do not sign again. Delivery is unavailable here.")
+            vaultText("An answer is saved. Do not sign again. You cannot send it from this screen.")
         case .inspect: vaultText("Check the saved result.")
         case .none: nil
         case .reopenVault: vaultText("Lock and reopen the vault to check the saved state.")
@@ -175,8 +175,8 @@ private struct JournalUsage: View {
             }
             count(vaultText("Records"), capacity.events, capacity.eventLimit)
             count(vaultText("Storage, bytes"), capacity.bytes, capacity.byteLimit)
-            count(vaultText("Records kept for open requests"), capacity.reservedEvents)
-            count(vaultText("Bytes kept for open requests"), capacity.reservedBytes)
+            count(vaultText("Records kept for replies and revocations"), capacity.reservedEvents)
+            count(vaultText("Bytes kept for replies and revocations"), capacity.reservedBytes)
             count(vaultText("Days after deadline before automatic cleanup"), capacity.retentionDays)
             count(vaultText("Bytes eligible for removal"), capacity.removableBytes)
             if capacity.removableBytes > 0 {
@@ -190,7 +190,7 @@ private struct JournalUsage: View {
         } footer: {
             Text(
                 vaultText(
-                    "Cleanup keeps the history of decisions and does not make room for new records."
+                    "Cleanup keeps the history of decisions. It can free storage, but it does not reduce the number of records."
                 )
             )
         }

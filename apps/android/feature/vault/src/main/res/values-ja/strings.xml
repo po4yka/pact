@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">受信鍵を変更中…</string>
     <string name="vault_rotated_recipient">受信鍵を変更しました。</string>
     <string name="vault_recipient_title">受信鍵を更新しますか。</string>
-    <string name="vault_intro">このバージョンのPactは、暗号化したデータをこの端末に保存します。</string>
+    <string name="vault_intro">このバージョンのPactは、暗号化したデータをこの端末に保存します。画面ロックを削除すると、短時間であっても、保管庫のデータと保存した連絡先は失われ、復元できません。</string>
     <string name="vault_checking">保管庫を確認中…</string>
     <string name="vault_retry">もう一度確認</string>
     <string name="vault_open_security_settings">セキュリティ設定を開く</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">受信鍵の更新を確定</string>
     <string name="vault_verify_seed">受信鍵の保存を確認</string>
     <string name="vault_seed_checked">保存された受信鍵は、この保管庫と一致します。</string>
-    <string name="vault_unsupported">Androidは、必要な鍵の保護または認証を提供できませんでした。下の端末の対応状況を確認してください。</string>
+    <string name="vault_unsupported">Androidは、必要な鍵の保護または認証を提供できませんでした。下の「端末の詳細を表示」を選択してください。</string>
     <string name="vault_locked">保管庫はロックされています。ロックを解除するには、もう一度確認してください。</string>
     <string name="vault_cancelled">保管庫はロックされています。準備ができたらもう一度お試しください。</string>
     <string name="vault_invalid">Pactは保管庫を検証できません。データを保持して、端末をもう一度確認してください。</string>
     <string name="vault_stale">保管庫が変更されました。もう一度ロックを解除してください。</string>
-    <string name="vault_storage">Pactは保管庫にアクセスできません。端末の設定を確認して、もう一度お試しください。</string>
+    <string name="vault_storage">Pactは保管庫にアクセスできません。この端末のロックを解除して、もう一度確認してください。保管庫の作成後に画面ロックを削除した場合、そのデータは復元できません。その場合に限り、最初からやり直すには、Androidの設定でPactのストレージを消去してください。この端末上のPactのデータがすべて削除されます。</string>
     <string name="vault_malformed">Pactはこの形式を読み取れません。保管庫をもう一度確認してください。</string>
     <string name="vault_internal">Pactは操作を完了できませんでした。もう一度お試しください。</string>
     <string name="vault_outcome_unknown">変更は保存された可能性があります。現在の状態を確認するには、保管庫を確認してロックを解除してください。Pactは変更を繰り返しません。</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">自動整理：期限の%1$s日後。整理できるバイト数：%2$s。</string>
     <string name="journal_near_limit">記録はほぼいっぱいです。新しいリクエストが入らない可能性があります。</string>
     <string name="journal_clean">整理を確認</string>
-    <string name="journal_remove_warning">最近のものを含め、終了したすべての操作のリクエストと回答のデータを完全に削除しますか。配信できる回答は保持されます。記録と判断は残ります。整理しても、新しい記録用の空きは増えません。</string>
+    <string name="journal_remove_warning">最近のものを含め、終了したすべての操作のリクエストと回答のデータを完全に削除しますか。配信できる回答は保持されます。記録と判断は残ります。整理すると保存容量が空くことがありますが、記録の件数は減りません。</string>
     <string name="journal_cleaned">整理が完了しました。空き容量を確認してください。</string>
     <string name="journal_removed">リクエストと回答のデータを削除しました。</string>
     <string name="journal_remove">終了した項目のデータを削除</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">信頼の変更により終了</string>
     <string name="journal_check">判断の前に確認が必要です。</string>
     <string name="journal_wait">回答をお待ちください。</string>
-    <string name="journal_retry">保存した回答があります。配信するには新しい確認が必要です。</string>
+    <string name="journal_retry">回答は保存されています。もう一度署名しないでください。この画面からは送信できません。</string>
     <string name="journal_inspect">保存した結果を確認してください。</string>
     <string name="journal_none">追加の操作はありません。</string>
     <string name="journal_reopen">続ける前に、保管庫をロックして開き直してください。</string>

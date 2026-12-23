@@ -706,7 +706,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solicitações abertas"
+            "value" : "Abrir solicitações"
           }
         },
         "ro" : {
@@ -754,7 +754,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "进行中的请求"
+            "value" : "打开请求"
           }
         },
         "zh-Hant" : {
@@ -3326,7 +3326,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setelan sistem untuk Pact"
+            "value" : "Pengaturan sistem untuk Pact"
           }
         },
         "it" : {
@@ -4460,7 +4460,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "संपर्क चुनने के लिए Pact में अनुरोध खोलें।"
+            "value" : "संपर्क चुनने के लिए Pact में “अनुरोध” खोलें।"
           }
         },
         "hu" : {
@@ -6806,7 +6806,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Juiste antwoord: %@"
+            "value" : "Het juiste antwoord: %@"
           }
         },
         "pl" : {
@@ -11641,7 +11641,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "签名显示哪些设备密钥对回复签了名。该设备拒绝了请求。"
+            "value" : "签名显示此回复是用哪些设备密钥签名的。该设备拒绝了请求。"
           }
         },
         "zh-Hant" : {
@@ -12339,7 +12339,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hva kan du konkludere?"
+            "value" : "Hva kan du konkludere med?"
           }
         },
         "nl" : {

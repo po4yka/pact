@@ -11,7 +11,7 @@
     <string name="transfer_error">Det gick inte att överföra eller verifiera uppgifterna. Kontrollera filen och försök igen.</string>
     <string name="transfer_saved">Filen sparades.</string>
     <string name="transfer_block">Kontrollera den signerade återkallelsen och visa den matchande sparade enheten?</string>
-    <string name="radio_denied">Tillåt behörigheten Enheter i närheten för att använda Bluetooth.</string>
+    <string name="radio_denied">För att använda Bluetooth, öppna Androids inställningar, sedan Appar, Pact, Behörigheter och tillåt Enheter i närheten.</string>
     <string name="radio_failed">Bluetooth-överföringen stoppades. Håll båda apparna öppna, kontrollera Bluetooth och behörigheterna och börja om.</string>
     <string name="radio_sent">Överföringen är slut. Det bekräftar inget beslut.</string>
     <string name="radio_receive">Ta emot via Bluetooth · Visa kod</string>
@@ -23,10 +23,10 @@
     <string name="radio_scan">Skanna den andra Android-telefonens Bluetooth-kod.</string>
     <string name="radio_wait">Håll båda apparna öppna.</string>
     <string name="device_links">Länka mina enheter</string>
-    <string name="device_steps">Parkoppla båda telefonerna på plats och jämför båda koderna. Skicka ett bevis från den nya telefonen. Signera länken på huvudtelefonen och skicka tillbaka den till den nya telefonen.</string>
+    <string name="device_steps">Parkoppla båda telefonerna på plats och jämför båda koderna. Skicka ett bevis från den nya telefonen. Signera länken på huvudtelefonen och skicka tillbaka den till den nya telefonen. Tryck sedan på ”Öppna en signerad länk” på den nya telefonen.</string>
     <string name="device_link">Huvudtelefon: %1$s · %2$s\nLänkad telefon: %3$s · %4$s</string>
     <string name="device_resend">Skicka den signerade länken igen</string>
-    <string name="device_select">Välj först din andra telefon i Kontakter.</string>
+    <string name="device_select">Tryck först på ”Öppna förfrågningar” på kortet för den telefon du behöver, i Kontakter. Gå sedan tillbaka till Kontakter och öppna den här sektionen igen.</string>
     <string name="device_proof">Ny telefon · Skapa bevis</string>
     <string name="device_proof_confirm">Bevisa för %1$s att du har kontroll över båda nyckelparen? Efter länkningen kan den huvudtelefonen begränsa eller återkalla telefonen du håller i. Fortsätt bara om du äger båda telefonerna. Räkna med två frågor för varje par.</string>
     <string name="device_proof_ready">Skicka beviset till din huvudtelefon. Filen identifierar båda enheterna.</string>
@@ -43,9 +43,9 @@
     <string name="replace_source">Telefonen som skapade arkivet</string>
     <string name="replace_new">Nytt enhets-ID</string>
     <string name="replace_old">Träffa varje kontakt och parkoppla på nytt. Om posterna kommer från en telefon som du har förlorat, be också varje kontakt att blockera den telefonen.</string>
-    <string name="replace_guide">Om du skrev ut en nödkopia, skanna alla sidor i Kontakter och jämför enhets-ID:t. Kontrollera annars den separata .pact-filen för återkallelse. Om båda saknas, be varje kontakt att blockera den förlorade telefonen.</string>
+    <string name="replace_guide">Om du skrev ut en nödkopia, öppna ”Hantera enheter och återställning” i Kontakter, tryck på ”Skanna nödkopia”, skanna alla sidor och jämför enhets-ID:t. Kontrollera annars den separata .pact-filen för återkallelse. Om båda saknas, be varje kontakt att blockera den förlorade telefonen.</string>
     <string name="replace_pick">Kontrollera den gamla återkallelsefilen</string>
-    <string name="replace_mismatch">Pact kunde inte verifiera filen för telefonen som skapade arkivet.</string>
+    <string name="replace_mismatch">Pact kunde inte verifiera filen för telefonen som skapade arkivet. Välj .pact-filen för återkallelse för den telefonen. Om du inte har den, be varje kontakt att blockera den telefonen.</string>
     <string name="replace_share">Dela den verifierade filen</string>
     <string name="replace_warning">Filen stämmer med den gamla telefonen. Skicka den endast till den telefonens kontakter. En mottagare kan identifiera och blockera telefonen. Kontakter som är offline måste få och tillämpa filen. Delning bekräftar ingen blockering.</string>
     <string name="replace_remaining">Kontakter att parkoppla på nytt</string>
@@ -73,7 +73,7 @@
     <string name="circle_ready">Skicka .pactdevice-filen endast till den valda mottagaren. Att spara eller dela den bekräftar ingen leverans.</string>
     <string name="circle_time">Tid enligt avsändaren: %1$s. Filen kan vara gammal.</string>
     <string name="circle_inquiry">Avsändaren ber om en signerad återkallelse. Förfrågan bevisar inget om telefonens aktuella status. För att svara, stäng vyn och vidarebefordra telefonens signerade återkallelse om du har den.</string>
-    <string name="circle_warning">Avsändaren vidarebefordrade en återkallelse som telefonen nedan har signerat. Om den tillämpas blockeras telefonen och Pact låses på den här enheten.</string>
+    <string name="circle_warning">Avsändaren vidarebefordrade en återkallelse som telefonen nedan har signerat. Om den tillämpas blockeras telefonen och Pact låses på den här enheten. Det kan inte ångras.</string>
     <string name="circle_apply">Verifiera och blockera</string>
     <string name="circle_failed">Uppdateringen kunde inte verifieras. Kontrollera filen, den valda telefonen och kretsen på båda enheterna.</string>
 
@@ -149,7 +149,7 @@
     <string name="rotation_failure">Nyckelbytet kunde inte slutföras. Kontrollera enheten och filen och öppna sedan det sparade steget igen.</string>
     <string name="rotation_deliver">Spara eller dela nyckelbytesfilen</string>
     <string name="remote_title">Lägg till en kontakt på distans</string>
-    <string name="remote_start">Endast kontaktkontroller är tillgängliga. Träffas personligen för betalningar. En inbjudan gäller i 24 timmar. Dela den privat. Den innehåller enhetens namn, ID och offentliga nycklar. Privata nycklar stannar här.</string>
+    <string name="remote_start">Endast kontaktkontroller är tillgängliga. Träffas personligen för betalningar. En inbjudan gäller i 24 timmar. Dela den privat. Den innehåller enhetens namn, ID och offentliga nycklar. Privata nycklar stannar här. Om du tar bort skärmlåset, även för en kort stund, går dina sparade kontakter och nycklar förlorade och kan inte återställas.</string>
     <string name="remote_create">Skapa inbjudan</string>
     <string name="remote_open">Öppna en .pactinvite-fil</string>
     <string name="remote_shared">Granska den mottagna filen</string>
@@ -159,7 +159,7 @@
     <string name="remote_telegram">Telegram · Använd den ursprungliga hemliga chatten på samma enhet endast om du verifierade nyckelbilden på ett oberoende sätt före det här utbytet. En ny hemlig chatt eller en molnchatt kan inte användas för kontroller.</string>
     <string name="remote_imessage">iMessage · Öppna Meddelanden → namnet → Verifiera kontakt på Apple-enheter. Båda måste ha aktiverat verifiering av kontaktnycklar och redan ha verifierat varandra. Avbryt vid en varning eller ett byte till SMS, MMS eller RCS.</string>
     <string name="remote_offer">Skicka inbjudan. Öppna svaret här. Enheten är inte verifierad ännu.</string>
-    <string name="remote_first">Kontroll 1 av 2. Var och en skickar sin egen Pact-kod. Koderna är olika. Klistra in hela meddelandet du fick.</string>
+    <string name="remote_first">Kontroll 1 av 2. Var och en av er skickar sin egen Pact-kod. Era två koder är olika, och det är väntat. Klistra in hela meddelandet du fick.</string>
     <string name="remote_introduction">Gå tillbaka till den ursprungliga filchatten. Båda måste skicka sin presentation och öppna den andra personens fil.</string>
     <string name="remote_second">Kontroll 2 av 2. Skicka din nya kod i samma verifierade chatt. Klistra in den nya koden från den andra personen.</string>
     <string name="remote_confirm">Granska enheten och vittnet. Båda enheterna måste signera för att slutföra.</string>
@@ -173,7 +173,7 @@
     <string name="remote_paste">Koden från den andra personen</string>
     <string name="remote_channel">Jag fick koden i en separat chatt som jag har verifierat tidigare</string>
     <string name="remote_check">Jämför hela koden</string>
-    <string name="remote_sign">Signera endast för kontaktkontroller</string>
+    <string name="remote_sign">Kontrollera och signera endast för kontaktkontroller</string>
     <string name="remote_witness">Be en gemensam kontakt</string>
     <string name="remote_help">Skicka förfrågan till någon som har kontrollerat båda enheterna vid ett personligt möte. Be personen att öppna den med ”Presentera två personer” och skicka den signerade filen till er båda.</string>
     <string name="remote_select">Välj ditt vittne och öppna vittnets signerade fil</string>
@@ -183,7 +183,7 @@
     <string name="remote_cancel_body">Avbryta på den här enheten? Inbjudan kan inte användas här igen. Filer som redan har delats kan inte återkallas.</string>
     <string name="remote_done">Stäng utbytet</string>
     <string name="remote_later">Fortsätt senare</string>
-    <string name="remote_failed">Steget kan inte verifieras. Kontrollera filen, koden och den valda kontakten. Om koderna skiljer sig åt, avbryt och kontakta personen på annat sätt.</string>
+    <string name="remote_failed">Steget kan inte verifieras. Kontrollera filen, steget och den valda kontakten. Om koden från den andra personen inte klarar kontrollen, avbryt och kontakta personen på annat sätt.</string>
     <string name="remote_short">Kontakt på distans</string>
     <string name="remote_resume">Fortsätt utbytet</string>
     <string name="remote_plan">Välj två olika kanaler eller be en gemensam kontakt. Pact kan inte verifiera chatten eller leveransen.</string>
@@ -242,9 +242,9 @@
     <string name="qr_send_help">Visa koden endast för den valda kontakten. Låt den vara öppen tills den andra telefonen har läst alla delar.</string>
     <string name="paper_print">Spara nödkopia som PDF</string>
     <string name="paper_title">Pact  /  Återkallelse i nödfall</string>
-    <string name="paper_steps">Kontakter → Skanna nödkopia. Förvara alla sidor tillsammans och privat.</string>
+    <string name="paper_steps">Kontakter → Hantera enheter och återställning → Skanna nödkopia. Håll ihop och privat.</string>
     <string name="paper_warning">Den som har sidorna kan skicka en signerad återkallelse av telefonen. Spara PDF-filen offline, skriv ut den på en betrodd skrivare och skanna alla sidor för att kontrollera kopian. Förvara den skild från arkivet och återställningsnyckeln.</string>
-    <string name="paper_saved">Skriv ut alla sidor. Välj Skanna nödkopia i Kontakter och kontrollera enhets-ID:t. Radera tillfälliga filer efter utskriften.</string>
+    <string name="paper_saved">Skriv ut alla sidor. Öppna ”Hantera enheter och återställning” i Kontakter, tryck på ”Skanna nödkopia” och kontrollera enhets-ID:t. Radera tillfälliga filer efter utskriften.</string>
     <string name="paper_failed">Nödkopian kunde inte skapas. Kontrollera lagringsutrymmet och exportera återkallelsen igen.</string>
     <string name="paper_help">Skanna alla koder på en utskriven kopia för att kontrollera den eller anmäla en förlorad telefon. Du väljer om återkallelsen ska delas.</string>
     <string name="paper_scan">Skanna nödkopia</string>
@@ -265,7 +265,7 @@
     <string name="policy_rollback">Möjlig återgång till äldre version. Avbryt och verifiera historiken med ägaren.</string>
     <string name="policy_blocked">Länken är blockerad eller återkallad</string>
     <string name="policy_event">Version %1$s · %2$s</string>
-    <string name="policy_help">För version 2, använd först ”Öppna en signerad länk”. Importera senare ändringar här. Be ägaren om versioner som saknas.</string>
+    <string name="policy_help">För version 2, stäng den här skärmen, öppna ”Länka mina enheter” och tryck på ”Öppna en signerad länk”. Kontrollera senare ändringar här. Be ägaren om versioner som saknas.</string>
     <string name="policy_import">Kontrollera en förtroendeuppdatering</string>
     <string name="policy_this">Det här är den länkade telefonen. Begränsningarna gäller alla dess kontakter.</string>
     <string name="policy_send">Spara eller dela den här versionen</string>
@@ -276,19 +276,19 @@
     <string name="policy_sign">Signera ändringen? Den avslutar berörda förfrågningar. Skicka den signerade filen till den länkade telefonen och till varje kontakt som känner till båda telefonerna.</string>
     <string name="policy_remove">Detta kan inte ångras. Det avslutar berörda förfrågningar. Signera bara om det här är telefonen som ska återkallas. Skicka filen till varje kontakt som känner till båda telefonerna.</string>
     <string name="generation_status">Enhetens mottagningsnyckel, version %1$s · Väntande kontakter: %2$s</string>
-    <string name="generation_overlap">Den tidigare nyckeln kan ta emot meddelanden som inte har gått ut i upp till 24 timmar. En omstart eller ett nytt nyckelbyte kan avsluta perioden tidigare.</string>
+    <string name="generation_overlap">Den tidigare nyckeln kan i upp till 24 timmar ta emot meddelanden som inte har gått ut. En omstart eller ett nytt nyckelbyte kan avsluta perioden tidigare.</string>
     <string name="generation_steps">För varje väntande kontakt, välj enheten, skicka erbjudandet, öppna utmaningen och skicka tillbaka beviset. Spara beviset tills kontakten bekräftar att det har kommit fram.</string>
     <string name="generation_start">Byt nyckel för alla kontakter</string>
     <string name="generation_emergency">Nyckelbyte i nödfall</string>
     <string name="generation_pending">%1$s · Behöver bekräftas</string>
-    <string name="generation_stop">Stoppa alla tidigare rutter och avbryta väntande utbyten nu? Du måste bekräfta den nya nyckeln med varje kontakt. Detta kan inte ångras.</string>
-    <string name="generation_plan">Pausa nya förfrågningar för alla kontakter? Du måste bekräfta den nya nyckeln med var och en. Ett tidigare byte eller separata nycklar kan stänga gamla rutter direkt. Slutför först öppna förfrågningar och hämta alla väntande bevis från andra telefoner.</string>
+    <string name="generation_stop">Sluta använda alla tidigare nycklar och avbryta väntande utbyten nu? Du måste bekräfta den nya nyckeln med varje kontakt. Detta kan inte ångras.</string>
+    <string name="generation_plan">Pausa nya förfrågningar för alla kontakter? Du måste bekräfta den nya nyckeln med var och en. Ett nytt byte eller en tidigare nyckel som gjorts för en enskild kontakt kan stoppa gamla nycklar direkt. Slutför först öppna förfrågningar och hämta alla väntande bevis från andra telefoner.</string>
     <string name="badge_help">Tillåt att startskärmen visar antalet väntande förfrågningar vid nya aviseringar under den här upplåsta sessionen. Vissa startskärmar visar en prick. Antalet kan bli inaktuellt. Låsning rensar det.</string>
     <string name="badge_channel">Väntande Pact-förfrågningar</string>
     <string name="badge_on">Aktivera räknaren för sessionen</string>
     <string name="badge_off">Stäng av räknaren</string>
     <string name="qr_stopped">Appen lämnade förgrunden. Öppna QR-överföringen igen och skanna hela serien.</string>
-    <string name="radio_background">Appen pausades. Starta en ny Bluetooth-inbjudan och håll båda apparna öppna.</string>
+    <string name="radio_background">Appen pausades. Börja om med en ny Bluetooth-kod och håll båda apparna öppna.</string>
     <string name="radio_timeout">Bluetooth tog för lång tid. Håll telefonerna nära varandra och försök igen med en ny kod.</string>
     <string name="radio_mismatch">Koden passar inte till överföringen. En telefon måste skicka och den andra ta emot. Använd en ny Bluetooth-kod.</string>
     <string name="device_manage">Hantera enheter och återställning</string>
@@ -317,7 +317,7 @@
     <string name="pending_remote">Fortsätt verifieringen på distans. Kontrollera koden med din kontakt.</string>
     <string name="pending_rotation">Fortsätt nyckelbytet för den här enheten.</string>
     <string name="pending_intro">Kontrollera den sparade presentationen före nästa steg.</string>
-    <string name="pending_trust">Förfrågningar är pausade. Se förtroendehistoriken i Kontakter.</string>
+    <string name="pending_trust">Förfrågningar är pausade. Öppna Hantera enheter och återställning → Förtroendehistorik och behörigheter i Kontakter.</string>
     <string name="pending_open">Öppna i Förfrågningar</string>
     <string name="remote_limit">Endast kontaktkontroller tills ni träffas personligen.</string>
     <string name="confirm_create_proof">Skapa beviset</string>

@@ -141,7 +141,7 @@ struct AdmissionControls: View {
         actions
         if snapshot.hasPacket {
             Text(
-                "After a resume, export the saved packet. Copy out to the intended peer’s in. A local export gives no receipt."
+                "After a resume, export the saved packet. Copy the “out” file to the intended peer as its “in” file. A local export gives no receipt."
             )
             Button("Export saved packet again") {
                 model.run(.admissionExport(snapshot), generation: current)

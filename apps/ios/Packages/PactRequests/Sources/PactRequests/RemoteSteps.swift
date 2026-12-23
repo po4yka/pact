@@ -31,7 +31,7 @@
             switch self {
             case .start:
                 requestsText(
-                    "Only contact checks are available. Meet in person for payments. An invitation lasts 24 hours. Share it privately. It contains your device name, ID and public keys. Private keys stay here."
+                    "Only contact checks are available. Meet in person for payments. An invitation lasts 24 hours. Share it privately. It contains your device name, ID and public keys. Private keys stay here. If you turn off the device passcode, even for a short time, your saved contacts and keys are lost and cannot be recovered."
                 )
             case .plan:
                 requestsText(
@@ -47,7 +47,7 @@
                 )
             case .first:
                 requestsText(
-                    "Check 1 of 2. Each person sends their own Pact code. The codes differ. Paste the entire message you received."
+                    "Check 1 of 2. Each of you sends your own Pact code. Your two codes are different, and this is expected. Paste the entire message you received."
                 )
             case .introduction:
                 requestsText(
@@ -78,7 +78,7 @@
             case .expired: requestsText("This invitation expired. Start again.")
             case .unknown:
                 requestsText(
-                    "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
+                    "Cannot verify this step. Check the file, step, and selected contact. If the code from the other person does not pass the check, stop and contact them independently."
                 )
             }
         }
@@ -104,7 +104,7 @@
             case .endorsed: requestsText("Send signed introduction to both people")
             default:
                 requestsText(
-                    "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
+                    "Cannot verify this step. Check the file, step, and selected contact. If the code from the other person does not pass the check, stop and contact them independently."
                 )
             }
         }

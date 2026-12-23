@@ -22,7 +22,7 @@ struct RevocationConfirmation: ViewModifier {
                     ConfirmationSheet(
                         title: requestsText("Apply this signed revocation?"),
                         message: requestsText(
-                            "Pact verified the signature. This phone will block the device below and cancel open requests with it."
+                            "Pact verified the signature. This phone will block the device below and cancel open requests with it. You cannot undo this. This phone will not pair with this device ID again."
                         ),
                         detail: preview.name + "\n" + preview.fingerprint,
                         action: requestsText("Block device"),

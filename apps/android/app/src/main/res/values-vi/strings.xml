@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Cho phép truy cập két</string>
-    <string name="vault_prompt_subtitle">Dùng sinh trắc học hoặc thông tin xác thực thiết bị cho thao tác khóa này.</string>
+    <string name="vault_prompt_subtitle">Dùng sinh trắc học hoặc khóa màn hình để tiếp tục.</string>
     <string name="tab_vault">Két</string>
     <string name="shortcut_open">Mở Pact</string>
     <string name="shortcut_lock_short">Khóa két</string>

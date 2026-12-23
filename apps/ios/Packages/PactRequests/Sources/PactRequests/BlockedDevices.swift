@@ -82,7 +82,7 @@
             ConfirmationSheet(
                 title: requestsText("Remove this device?"),
                 message: requestsText(
-                    "Pact deletes the device below with its requests, history and local name on this phone. The contact gets no message. To use the device again, remove this phone on the other device too, then pair again. If the other device cannot remove this phone, you cannot pair again. Records in Encrypted archive stay."
+                    "Pact deletes the device below with its requests, history and local name on this phone. The contact gets no message. To use the device again, block this phone on the other device and remove it from Blocked devices there, then pair again. If the other device cannot remove this phone, you cannot pair again. Records in Encrypted archive stay."
                 ),
                 detail: device.name + "\n" + device.fingerprint,
                 action: requestsText("Remove from this phone"),

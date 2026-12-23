@@ -27,6 +27,25 @@ struct SendScreen: View {
     @State private var shareAfterExplanation = false
     @State private var failed = false
 
+    private var deliveryNotes: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(
+                requestsText(
+                    "Make sure it reaches this person. Pact cannot verify delivery."
+                )
+            )
+            .font(.headline)
+            Text(requestsText("The other app sees who receives your Pact data."))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("send.deliveryNotice")
+            Text(requestsText("Trial format. Use test data only."))
+                .font(.body)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("send.format")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
     var body: some View {
         List {
             if let recipient = model.selectedContact {
@@ -42,18 +61,7 @@ struct SendScreen: View {
                 }
             }
             Section {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(requestsText("Check the chat. Pact cannot verify delivery."))
-                        .font(.headline)
-                    Text(requestsText("The other app sees who receives your Pact data."))
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("send.deliveryNotice")
-                    Text(requestsText("Trial format. Use test data only."))
-                        .font(.body)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("send.format")
-                }
-                .fixedSize(horizontal: false, vertical: true)
+                deliveryNotes
             }
             #if DEBUG
                 if model.selectedContact != nil {

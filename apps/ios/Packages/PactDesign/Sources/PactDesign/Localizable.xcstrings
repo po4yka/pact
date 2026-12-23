@@ -92,7 +92,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未検証"
+            "value" : "変更の提案あり"
           }
         },
         "ka" : {
@@ -667,7 +667,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新しい鍵が確認待ちです"
+            "value" : "新しい鍵が検証待ちです"
           }
         },
         "ka" : {
@@ -859,7 +859,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "対面で検証済み"
+            "value" : "未検証"
           }
         },
         "ka" : {
@@ -1523,7 +1523,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "读取代码"
+            "value" : "正在读取代码"
           }
         },
         "zh-Hant" : {
@@ -1817,7 +1817,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "対面で確認済み"
+            "value" : "対面で検証済み"
           }
         },
         "ka" : {

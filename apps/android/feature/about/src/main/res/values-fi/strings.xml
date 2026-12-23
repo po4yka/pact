@@ -35,7 +35,7 @@
     <string name="error_malformed_input">Tietojen muoto on virheellinen. Pact torjui ne.</string>
     <string name="error_internal_failure">Pactissa tapahtui sisäinen virhe. Toiminnolla ei ole tulosta.</string>
     <string name="error_outcome_unknown">Pact ei voinut vahvistaa tulosta. Näet nykyisen tilan, kun avaat tiedot uudelleen.</string>
-    <string name="about_token_label">Jaettu Pact-sinetti</string>
+    <string name="about_token_label">Halkaistu Pact-sinetti</string>
     <string name="about_token_open">Erota puolikkaat</string>
     <string name="about_token_close">Yhdistä puolikkaat</string>
     <string name="about_token_apart">Erillään</string>

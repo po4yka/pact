@@ -20,7 +20,7 @@
     <string name="lesson_reset">重新开始</string>
     <string name="lesson_count">示例 %1$s/%2$s</string>
     <string name="request_decline">该设备签名表示拒绝。两个签名均有效。</string>
-    <string name="request_decline_why">签名显示哪些设备密钥对回复签了名。该设备拒绝了请求。</string>
+    <string name="request_decline_why">签名显示此回复是用哪些设备密钥签名的。该设备拒绝了请求。</string>
     <string name="request_expired">回复送达前已超过截止时间。</string>
     <string name="request_expired_why">迟到的回复无法确认此请求。如有需要，发起新的核查。</string>
     <string name="request_invalid">某个签名与预期密钥不匹配。</string>

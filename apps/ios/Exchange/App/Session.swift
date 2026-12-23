@@ -169,7 +169,7 @@ nonisolated final class Session: Sendable {
                 service: admission
                     ? "dev.po4yka.pact.exchange.admission.vault"
                     : KeychainSecureStorage.defaultService,
-                promptReason: String(localized: "Authorize the Stage B vault operation.")
+                promptReason: String(localized: "Authorize the test vault operation.")
             ),
             readBootTime: DeviceBootClock.read,
             protectFiles: directory.protectFiles

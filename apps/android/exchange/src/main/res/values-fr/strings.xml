@@ -4,7 +4,7 @@
     <string name="app_name">Échange de test Pact</string>
     <string name="test_scope">Effectuez l’appairage en personne pour une seule vérification de contact de test. Cette session prend fin lorsque vous quittez l’écran.</string>
     <string name="transfer">Utilisez un hôte USB de confiance pour copier les paquets de test. Pact ne peut ni confirmer la remise ni rappeler les copies exportées.</string>
-    <string name="requirements">Le démarrage remplace la clé de test et les routes précédentes. Le coffre de test nécessite une autorisation. Les approbations et les mises à jour de clés utilisent des clés matérielles distinctes. Chaque paire de signatures nécessite deux autorisations.</string>
+    <string name="requirements">Le démarrage remplace la clé de test et les connexions précédentes. Le coffre de test nécessite une autorisation. Les approbations et les mises à jour de clés utilisent des clés matérielles distinctes. Chaque paire de signatures nécessite deux autorisations.</string>
     <string name="no_signing">Cet appareil ne peut pas démarrer le test. La signature matérielle ML-DSA-87 nécessite KeyMint 5 ou une version ultérieure.</string>
     <string name="offer_confirmation">Enregistrez une clé Android Protected Confirmation. L’autre testeur recevra ses certificats d’attestation.</string>
     <string name="no_confirmation">Android Protected Confirmation n’est pas disponible sur cet appareil.</string>
@@ -48,11 +48,11 @@
     <string name="no_input">Le paquet entrant est absent. Copiez-le par USB et réessayez.</string>
     <string name="manage_classic">Signer la mise à jour de clé de test avec P-256</string>
     <string name="manage_quantum">Signer la mise à jour de clé de test avec ML-DSA-87</string>
-    <string name="vault_title">Autoriser le coffre de l’étape B</string>
+    <string name="vault_title">Autoriser le coffre de test</string>
     <string name="vault_subtitle">Ouvrir des données de test protégées sur cet appareil.</string>
     <string name="resend">Exporter à nouveau la réponse enregistrée</string>
     <string name="rotate_key">Renouveler ma clé de destinataire de test</string>
-    <string name="rotate_warning">Cette action remplace votre clé X-Wing locale. L’ancienne clé ne peut plus recevoir que pendant 24 heures au maximum. Un redémarrage, une horloge incertaine ou un nouveau renouvellement met fin plus tôt à cette période.</string>
+    <string name="rotate_warning">Cette action remplace votre clé X-Wing locale. L’ancienne clé ne peut plus que recevoir des messages, pendant 24 heures au maximum. Un redémarrage, une horloge incertaine ou un nouveau renouvellement met fin plus tôt à cette période.</string>
     <string name="rotate_waiting">Pour tester une réponse différée, copiez d’abord la demande et faites exporter la réponse par le pair. Le renouvellement retire la demande du dossier d’export.</string>
     <string name="update_saved_reply">La lecture d’une offre de clé retire cette réponse du dossier d’export. Une offre de clé vérifiée bloque tout nouvel export de cette réponse.</string>
     <string name="update_during_review">La vérification d’une nouvelle offre de clé ferme cette demande. Vous ne pourrez plus y répondre.</string>
@@ -81,7 +81,7 @@
     <string name="circle_no">Aucun cercle commun au Relais</string>
     <string name="quorum_terms">Un changement de test. Le Collecteur et le Votant sont des appareils de la même identité de test. La version 2 retire au Votant, le deuxième appareil, l’autorisation d’approbation de test dans la portée sélectionnée. Aucun paiement n’est autorisé.</string>
     <string name="quorum_instructions">Choisissez un rôle différent sur chaque appareil. Utilisez la même portée et le même réglage de cercle sur les quatre.</string>
-    <string name="quorum_disclosure">Le transfert indique au Lecteur l’identité de test et son changement de politique. Le démarrage remplace la clé de test et les routes précédentes. Gardez cet écran ouvert.</string>
+    <string name="quorum_disclosure">Le transfert indique au Lecteur l’identité de test et son changement de politique. Le démarrage remplace la clé de test et les connexions précédentes. Gardez cet écran ouvert.</string>
     <string name="start_quorum">Démarrer le test de quorum</string>
     <string name="quorum_settings">Rôle de cet appareil : %1$s\nPortée — %2$s\n%3$s</string>
     <string name="share_roster">Copiez le fichier « out » vers les trois pairs avant de continuer. Copiez un fichier de pair à la fois dans le fichier « in » de cet appareil. Fichiers lus : %1$s sur 3.</string>

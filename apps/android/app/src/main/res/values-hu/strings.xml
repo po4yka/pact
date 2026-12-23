@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Széf-hozzáférés engedélyezése</string>
-    <string name="vault_prompt_subtitle">Ehhez a kulcsművelethez használja a biometrikus azonosítást vagy az eszköz hitelesítő adatát.</string>
+    <string name="vault_prompt_subtitle">A folytatáshoz használja a biometrikus azonosítást vagy a képernyőzárat.</string>
     <string name="tab_vault">Széf</string>
     <string name="shortcut_open">Pact megnyitása</string>
     <string name="shortcut_lock_short">Széf zárolása</string>

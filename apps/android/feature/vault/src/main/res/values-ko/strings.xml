@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">수신 키 변경 중…</string>
     <string name="vault_rotated_recipient">수신 키가 변경됐어요.</string>
     <string name="vault_recipient_title">수신 키를 교체할까요?</string>
-    <string name="vault_intro">이 버전의 Pact는 암호화한 데이터를 이 기기에 저장해요.</string>
+    <string name="vault_intro">이 버전의 Pact는 암호화한 데이터를 이 기기에 저장해요. 화면 잠금을 삭제하면 잠깐이라도 보관함 데이터와 저장한 연락처가 사라지며 복구할 수 없어요.</string>
     <string name="vault_checking">보관함 확인 중…</string>
     <string name="vault_retry">다시 확인</string>
     <string name="vault_open_security_settings">보안 설정 열기</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">수신 키 교체 확인</string>
     <string name="vault_verify_seed">수신 키 저장 상태 확인</string>
     <string name="vault_seed_checked">저장된 수신 키가 이 보관함과 일치해요.</string>
-    <string name="vault_unsupported">Android가 필요한 키 보호나 인증을 제공하지 못했어요. 아래에서 기기 지원 여부를 확인하세요.</string>
+    <string name="vault_unsupported">Android가 필요한 키 보호나 인증을 제공하지 못했어요. 아래의 “기기 세부 정보 표시”를 선택하세요.</string>
     <string name="vault_locked">보관함이 잠겨 있어요. 잠금 해제하려면 다시 확인하세요.</string>
     <string name="vault_cancelled">보관함이 잠겨 있어요. 준비되면 다시 시도할 수 있어요.</string>
     <string name="vault_invalid">Pact가 보관함을 확인할 수 없어요. 데이터를 유지하고 기기를 다시 확인하세요.</string>
     <string name="vault_stale">보관함이 변경됐어요. 다시 잠금 해제하세요.</string>
-    <string name="vault_storage">Pact가 보관함에 접근할 수 없어요. 기기 설정을 확인한 뒤 다시 시도하세요.</string>
+    <string name="vault_storage">Pact가 보관함에 접근할 수 없어요. 이 기기를 잠금 해제하고 다시 확인하세요. 보관함을 만든 뒤에 화면 잠금을 삭제했다면 보관함 데이터를 복구할 수 없어요. 이 경우에만, 처음부터 다시 시작하려면 Android 설정에서 Pact의 저장공간을 삭제하세요. 이 휴대전화의 모든 Pact 데이터가 삭제돼요.</string>
     <string name="vault_malformed">Pact가 이 형식을 읽을 수 없어요. 보관함을 다시 확인하세요.</string>
     <string name="vault_internal">Pact가 작업을 완료하지 못했어요. 다시 시도하세요.</string>
     <string name="vault_outcome_unknown">변경이 저장됐을 수 있어요. 보관함을 확인하고 잠금을 해제해 현재 상태를 보세요. Pact는 변경을 반복하지 않아요.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">자동 정리: 기한 %1$s일 후. 정리할 수 있는 바이트: %2$s.</string>
     <string name="journal_near_limit">기록장이 거의 가득 찼어요. 새 요청이 들어가지 않을 수 있어요.</string>
     <string name="journal_clean">정리 검토</string>
-    <string name="journal_remove_warning">최근 항목을 포함해 종료된 모든 작업의 요청 및 응답 데이터를 영구 삭제할까요? 아직 전달할 수 있는 응답은 보관돼요. 기록과 결정은 남아요. 정리해도 새 기록을 위한 공간은 생기지 않아요.</string>
+    <string name="journal_remove_warning">최근 항목을 포함해 종료된 모든 작업의 요청 및 응답 데이터를 영구 삭제할까요? 아직 전달할 수 있는 응답은 보관돼요. 기록과 결정은 남아요. 정리하면 저장 공간이 확보될 수 있지만 기록 수는 줄지 않아요.</string>
     <string name="journal_cleaned">정리를 마쳤어요. 남은 용량을 확인하세요.</string>
     <string name="journal_removed">요청 및 응답 데이터를 삭제했어요.</string>
     <string name="journal_remove">종료된 항목의 데이터 삭제</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">신뢰 변경으로 종료됨</string>
     <string name="journal_check">결정하기 전에 검토해야 해요.</string>
     <string name="journal_wait">응답을 기다리세요.</string>
-    <string name="journal_retry">저장된 응답이 있어요. 전달하려면 새로 확인해야 해요.</string>
+    <string name="journal_retry">응답이 저장되어 있어요. 다시 서명하지 마세요. 이 화면에서는 보낼 수 없어요.</string>
     <string name="journal_inspect">저장된 결과를 확인하세요.</string>
     <string name="journal_none">추가 조치 없음</string>
     <string name="journal_reopen">계속하기 전에 보관함을 잠갔다가 다시 여세요.</string>

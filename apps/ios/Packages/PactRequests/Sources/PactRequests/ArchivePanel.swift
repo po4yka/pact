@@ -98,7 +98,7 @@
             } message: {
                 Text(
                     requestsText(
-                        "Nobody can open the archive without this key. Pact cannot show it again."
+                        "Nobody can open the archive without this key, and Pact cannot show it again. Did you also save the archive file? If not, close this message and tap “Save encrypted archive”. Pact discards a file that you did not save."
                     )
                 )
             }
@@ -117,7 +117,7 @@
             .alert(
                 Text(
                     requestsText(
-                        "Pact could not verify this file for the phone that created the archive."
+                        "Pact could not verify this file for the phone that created the archive. Choose the .pact revocation file of that phone. If you do not have it, ask each contact to block that phone."
                     )
                 ),
                 isPresented: $wrongFile
@@ -160,7 +160,7 @@
                 Text(verbatim: plan.sourceID.inValueOrder()).font(.caption.monospaced())
                 Text(
                     requestsText(
-                        "Select the .pact revocation file you saved separately for the old phone. If you lost it, ask each contact to block that phone."
+                        "Select the .pact revocation file you saved separately for the old phone. If you printed an emergency copy instead, close this screen, tap “Scan emergency copy” under “Lost device”, save the Pact file and select it here. If you have neither, ask each contact to block that phone."
                     )
                 )
                 Button(requestsText("Check the old revocation file")) {
@@ -236,7 +236,7 @@
                 if let output {
                     Text(
                         requestsText(
-                            "Write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive."
+                            "First tap “Save encrypted archive”. Then write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive."
                         )
                     )
                     Text(verbatim: ArchiveKeyEntry.grouped(key).inValueOrder())

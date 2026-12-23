@@ -1338,193 +1338,193 @@
         }
       }
     },
-    "Bytes kept for open requests" : {
+    "Bytes kept for replies and revocations" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "البايتات المحتفظ بها للطلبات المفتوحة"
+            "value" : "البايتات المحتفظ بها للردود وإلغاءات الثقة"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bajty vyhrazené pro otevřené žádosti"
+            "value" : "Bajty vyhrazené pro odpovědi a odvolání"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Byte reserveret til åbne anmodninger"
+            "value" : "Byte reserveret til svar og tilbagekaldelser"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reservierte Bytes für offene Anfragen"
+            "value" : "Reservierte Bytes für Antworten und Widerrufe"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Byte δεσμευμένα για ανοιχτά αιτήματα"
+            "value" : "Byte δεσμευμένα για απαντήσεις και ανακλήσεις"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bytes kept for open requests"
+            "value" : "Bytes kept for replies and revocations"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bytes conservados para solicitudes abiertas"
+            "value" : "Bytes reservados para respuestas y revocaciones"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avoimille pyynnöille varatut tavut"
+            "value" : "Vastauksille ja mitätöinneille varatut tavut"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Octets réservés aux demandes ouvertes"
+            "value" : "Octets réservés aux réponses et aux révocations"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בתים שנשמרו לבקשות פתוחות"
+            "value" : "בתים שנשמרו לתשובות ולביטולי אמון"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "खुले अनुरोधों के लिए रखे गए बाइट"
+            "value" : "जवाबों और रिवोकेशन के लिए रखे गए बाइट"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nyitott kérésekre fenntartott bájtok"
+            "value" : "Válaszoknak és visszavonásoknak fenntartott bájtok"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Byte yang dipertahankan untuk permintaan terbuka"
+            "value" : "Byte yang dipertahankan untuk balasan dan pencabutan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Byte riservati per le richieste aperte"
+            "value" : "Byte riservati per risposte e revoche"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未完了のリクエスト用に保持しているバイト数"
+            "value" : "返信と取り消し用に保持しているバイト数"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ღია მოთხოვნებისთვის შენახული ბაიტები"
+            "value" : "პასუხებისა და ნდობის გაუქმებებისთვის შენახული ბაიტები"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "열린 요청용으로 보관 중인 바이트"
+            "value" : "답장 및 철회용으로 보관 중인 바이트"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bait disimpan untuk permintaan terbuka"
+            "value" : "Bait disimpan untuk balasan dan penarikan balik"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Byte reservert for åpne forespørsler"
+            "value" : "Byte reservert for svar og tilbakekallinger"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bytes gereserveerd voor openstaande verzoeken"
+            "value" : "Bytes gereserveerd voor antwoorden en intrekkingen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bajty zarezerwowane na otwarte prośby"
+            "value" : "Bajty zarezerwowane na odpowiedzi i cofnięcia zaufania"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bytes mantidos para solicitações abertas"
+            "value" : "Bytes reservados para respostas e revogações"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Octeți păstrați pentru cererile deschise"
+            "value" : "Octeți păstrați pentru răspunsuri și revocări"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зарезервировано байт для открытых запросов"
+            "value" : "Зарезервировано байт для ответов и отзыва доверия"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Byte som reserveras för öppna förfrågningar"
+            "value" : "Byte som reserveras för svar och återkallelser"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ไบต์ที่เก็บไว้สำหรับคำขอที่เปิดอยู่"
+            "value" : "ไบต์ที่เก็บไว้สำหรับคำตอบและการเพิกถอน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Açık istekler için ayrılan bayt"
+            "value" : "Yanıtlar ve güven iptalleri için ayrılan bayt"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Байтів, зарезервованих для відкритих запитів"
+            "value" : "Байтів, зарезервованих для відповідей і відкликань"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Số byte dành cho yêu cầu đang mở"
+            "value" : "Số byte dành cho phản hồi và thu hồi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "为进行中请求保留的字节数"
+            "value" : "为回复和撤销保留的字节数"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保留給未結束請求的位元組數"
+            "value" : "保留給回覆和撤銷的位元組數"
           }
         }
       }
@@ -1720,193 +1720,193 @@
         }
       }
     },
-    "Cleanup keeps the history of decisions and does not make room for new records." : {
+    "Cleanup keeps the history of decisions. It can free storage, but it does not reduce the number of records." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يحتفظ التنظيف بسجل القرارات ولا يوفر مساحة لسجلات جديدة."
+            "value" : "يحتفظ التنظيف بسجل القرارات. وقد يحرر مساحة تخزين، لكنه لا يقلل عدد السجلات."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Čištění zachová historii rozhodnutí a neuvolní místo pro nové záznamy."
+            "value" : "Čištění zachová historii rozhodnutí. Může uvolnit úložiště, ale nesníží počet záznamů."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oprydningen bevarer historikken over beslutninger og giver ikke plads til nye poster."
+            "value" : "Oprydningen bevarer historikken over beslutninger. Den kan frigøre lagerplads, men den reducerer ikke antallet af poster."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Bereinigung behält den Verlauf der Entscheidungen und schafft keinen Platz für neue Einträge."
+            "value" : "Die Bereinigung behält den Verlauf der Entscheidungen. Sie kann Speicher freigeben, verringert aber nicht die Anzahl der Einträge."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η εκκαθάριση διατηρεί το ιστορικό των αποφάσεων και δεν δημιουργεί χώρο για νέες εγγραφές."
+            "value" : "Η εκκαθάριση διατηρεί το ιστορικό των αποφάσεων. Μπορεί να ελευθερώσει αποθηκευτικό χώρο, αλλά δεν μειώνει τον αριθμό των εγγραφών."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cleanup keeps the history of decisions and does not make room for new records."
+            "value" : "Cleanup keeps the history of decisions. It can free storage, but it does not reduce the number of records."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La limpieza conserva el historial de decisiones y no libera espacio para registros nuevos."
+            "value" : "La limpieza conserva el historial de decisiones. Puede liberar almacenamiento, pero no reduce la cantidad de registros."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siivous säilyttää päätöshistorian eikä tee tilaa uusille merkinnöille."
+            "value" : "Siivous säilyttää päätöshistorian. Se voi vapauttaa tallennustilaa, mutta se ei vähennä merkintöjen määrää."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le nettoyage conserve l’historique des décisions et ne libère pas de place pour de nouveaux enregistrements."
+            "value" : "Le nettoyage conserve l’historique des décisions. Il peut libérer de l’espace de stockage, mais il ne réduit pas le nombre d’enregistrements."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הניקוי שומר את היסטוריית ההחלטות ולא מפנה מקום לרשומות חדשות."
+            "value" : "הניקוי שומר את היסטוריית ההחלטות. הוא יכול לפנות אחסון, אך אינו מקטין את מספר הרשומות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सफ़ाई से फ़ैसलों का इतिहास बना रहता है और नए रिकॉर्ड के लिए जगह नहीं बनती।"
+            "value" : "सफ़ाई फ़ैसलों का इतिहास बनाए रखती है। इससे स्टोरेज खाली हो सकता है, लेकिन रिकॉर्ड की संख्या कम नहीं होती।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A törlés megtartja a döntések előzményeit, és nem szabadít fel helyet új bejegyzéseknek."
+            "value" : "A törlés megtartja a döntések előzményeit. Tárhelyet szabadíthat fel, de a bejegyzések számát nem csökkenti."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pembersihan mempertahankan riwayat keputusan dan tidak menyediakan ruang untuk catatan baru."
+            "value" : "Pembersihan mempertahankan riwayat keputusan. Pembersihan dapat mengosongkan penyimpanan, tetapi tidak mengurangi jumlah catatan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La pulizia mantiene la cronologia delle decisioni e non libera spazio per nuovi record."
+            "value" : "La pulizia mantiene la cronologia delle decisioni. Può liberare spazio di archiviazione, ma non riduce il numero di record."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "整理しても判断の履歴は保持され、新しい記録用の空きは増えません。"
+            "value" : "整理しても判断の履歴は保持されます。保存容量が空くことがありますが、記録の件数は減りません。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "გასუფთავება გადაწყვეტილებების ისტორიას ინახავს და ახალი ჩანაწერებისთვის ადგილს არ ათავისუფლებს."
+            "value" : "გასუფთავება გადაწყვეტილებების ისტორიას ინახავს. მან შეიძლება მეხსიერება გაათავისუფლოს, მაგრამ ჩანაწერების რაოდენობას არ ამცირებს."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "정리해도 결정 내역은 남고, 새 기록을 위한 공간은 생기지 않아요."
+            "value" : "정리해도 결정 내역은 남아요. 저장 공간이 확보될 수 있지만 기록 수는 줄지 않아요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pembersihan mengekalkan sejarah keputusan dan tidak membuka ruang untuk rekod baharu."
+            "value" : "Pembersihan mengekalkan sejarah keputusan. Pembersihan boleh mengosongkan storan, tetapi tidak mengurangkan bilangan rekod."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oppryddingen beholder historikken over avgjørelser og gir ikke plass til nye oppføringer."
+            "value" : "Oppryddingen beholder historikken over avgjørelser. Den kan frigjøre lagringsplass, men den reduserer ikke antallet oppføringer."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opschonen behoudt de geschiedenis van beslissingen en maakt geen ruimte voor nieuwe records."
+            "value" : "Opschonen behoudt de geschiedenis van beslissingen. Het kan opslagruimte vrijmaken, maar verlaagt het aantal records niet."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Czyszczenie zachowuje historię decyzji i nie zwalnia miejsca na nowe wpisy."
+            "value" : "Czyszczenie zachowuje historię decyzji. Może zwolnić miejsce w pamięci, ale nie zmniejsza liczby wpisów."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A limpeza mantém o histórico de decisões e não libera espaço para novos registros."
+            "value" : "A limpeza mantém o histórico de decisões. Ela pode liberar armazenamento, mas não reduz o número de registros."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Curățarea păstrează istoricul deciziilor și nu face loc pentru înregistrări noi."
+            "value" : "Curățarea păstrează istoricul deciziilor. Poate elibera spațiu de stocare, dar nu reduce numărul de înregistrări."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Очистка сохраняет историю решений и не освобождает место для новых записей."
+            "value" : "Очистка сохраняет историю решений. Она может освободить память, но не уменьшает число записей."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rensningen behåller beslutshistoriken och ger inte plats för nya poster."
+            "value" : "Rensningen behåller beslutshistoriken. Den kan frigöra lagringsutrymme, men den minskar inte antalet poster."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "การล้างข้อมูลจะเก็บประวัติการตัดสินใจไว้ และไม่เพิ่มที่ว่างสำหรับระเบียนใหม่"
+            "value" : "การล้างข้อมูลจะเก็บประวัติการตัดสินใจไว้ และอาจเพิ่มพื้นที่เก็บข้อมูลว่างได้ แต่ไม่ทำให้จำนวนระเบียนลดลง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Temizlik karar geçmişini korur ve yeni kayıtlar için yer açmaz."
+            "value" : "Temizlik karar geçmişini korur. Depolama alanı açabilir ama kayıt sayısını azaltmaz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Очищення зберігає історію рішень і не звільняє місця для нових записів."
+            "value" : "Очищення зберігає історію рішень. Воно може звільнити пам’ять, але не зменшує кількість записів."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Việc dọn giữ lại lịch sử quyết định và không tạo chỗ cho bản ghi mới."
+            "value" : "Việc dọn giữ lại lịch sử quyết định. Việc dọn có thể giải phóng dung lượng lưu trữ, nhưng không làm giảm số bản ghi."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "清理会保留决定历史，但不会为新记录腾出空间。"
+            "value" : "清理会保留决定历史。它可以释放存储空间，但不会减少记录数量。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "清理會保留決定紀錄，且不會騰出新紀錄的空間。"
+            "value" : "清理會保留決定紀錄。清理可以釋出儲存空間，但不會減少紀錄筆數。"
           }
         }
       }
@@ -2568,7 +2568,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versione chiave %@"
+            "value" : "Versione della chiave: %@"
           }
         },
         "ja" : {
@@ -3057,193 +3057,193 @@
         }
       }
     },
-    "Records kept for open requests" : {
+    "Records kept for replies and revocations" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "السجلات المحتفظ بها للطلبات المفتوحة"
+            "value" : "السجلات المحتفظ بها للردود وإلغاءات الثقة"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Záznamy vyhrazené pro otevřené žádosti"
+            "value" : "Záznamy vyhrazené pro odpovědi a odvolání"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poster reserveret til åbne anmodninger"
+            "value" : "Poster reserveret til svar og tilbagekaldelser"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reservierte Einträge für offene Anfragen"
+            "value" : "Reservierte Einträge für Antworten und Widerrufe"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Εγγραφές δεσμευμένες για ανοιχτά αιτήματα"
+            "value" : "Εγγραφές δεσμευμένες για απαντήσεις και ανακλήσεις"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Records kept for open requests"
+            "value" : "Records kept for replies and revocations"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registros conservados para solicitudes abiertas"
+            "value" : "Registros reservados para respuestas y revocaciones"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avoimille pyynnöille varatut merkinnät"
+            "value" : "Vastauksille ja mitätöinneille varatut merkinnät"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrements réservés aux demandes ouvertes"
+            "value" : "Enregistrements réservés aux réponses et aux révocations"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "רשומות שנשמרו לבקשות פתוחות"
+            "value" : "רשומות שנשמרו לתשובות ולביטולי אמון"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "खुले अनुरोधों के लिए रखे गए रिकॉर्ड"
+            "value" : "जवाबों और रिवोकेशन के लिए रखे गए रिकॉर्ड"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nyitott kérésekre fenntartott bejegyzések"
+            "value" : "Válaszoknak és visszavonásoknak fenntartott bejegyzések"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Catatan yang dipertahankan untuk permintaan terbuka"
+            "value" : "Catatan yang dipertahankan untuk balasan dan pencabutan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Record riservati per le richieste aperte"
+            "value" : "Record riservati per risposte e revoche"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未完了のリクエスト用に保持している記録"
+            "value" : "返信と取り消し用に保持している記録"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ღია მოთხოვნებისთვის შენახული ჩანაწერები"
+            "value" : "პასუხებისა და ნდობის გაუქმებებისთვის შენახული ჩანაწერები"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "열린 요청용으로 보관 중인 기록"
+            "value" : "답장 및 철회용으로 보관 중인 기록"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rekod disimpan untuk permintaan terbuka"
+            "value" : "Rekod disimpan untuk balasan dan penarikan balik"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oppføringer reservert for åpne forespørsler"
+            "value" : "Oppføringer reservert for svar og tilbakekallinger"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Records gereserveerd voor openstaande verzoeken"
+            "value" : "Records gereserveerd voor antwoorden en intrekkingen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wpisy zarezerwowane na otwarte prośby"
+            "value" : "Wpisy zarezerwowane na odpowiedzi i cofnięcia zaufania"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registros mantidos para solicitações abertas"
+            "value" : "Registros reservados para respostas e revogações"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Înregistrări păstrate pentru cererile deschise"
+            "value" : "Înregistrări păstrate pentru răspunsuri și revocări"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зарезервировано записей для открытых запросов"
+            "value" : "Зарезервировано записей для ответов и отзыва доверия"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poster som reserveras för öppna förfrågningar"
+            "value" : "Poster som reserveras för svar och återkallelser"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ระเบียนที่เก็บไว้สำหรับคำขอที่เปิดอยู่"
+            "value" : "ระเบียนที่เก็บไว้สำหรับคำตอบและการเพิกถอน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Açık istekler için ayrılan kayıtlar"
+            "value" : "Yanıtlar ve güven iptalleri için ayrılan kayıtlar"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Записи, зарезервовані для відкритих запитів"
+            "value" : "Записи, зарезервовані для відповідей і відкликань"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bản ghi dành cho yêu cầu đang mở"
+            "value" : "Bản ghi dành cho phản hồi và thu hồi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "为进行中请求保留的记录"
+            "value" : "为回复和撤销保留的记录"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保留給未結束請求的紀錄"
+            "value" : "保留給回覆和撤銷的紀錄"
           }
         }
       }
@@ -4174,7 +4174,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Değişiklik doğrulanmadı"
+            "value" : "Değişiklik teyit edilemedi"
           }
         },
         "uk" : {
@@ -7206,7 +7206,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Decide."
+            "value" : "Decideți."
           }
         },
         "ru" : {
@@ -9175,7 +9175,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "في الإعدادات، يجب فتح Face ID & Passcode وتفعيل رمز دخول."
+            "value" : "في الإعدادات، يجب فتح «Face ID ورمز الدخول» وتفعيل رمز دخول."
           }
         },
         "cs" : {
@@ -9277,13 +9277,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dalam Tetapan, buka Face ID & Passcode dan hidupkan kod laluan."
+            "value" : "Dalam Tetapan, buka Face ID & Kod Laluan dan hidupkan kod laluan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Innstillinger og slå på en kode under innstillingene for Face ID."
+            "value" : "Åpne Face ID og kode i Innstillinger, og slå på en kode."
           }
         },
         "nl" : {
@@ -9366,7 +9366,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "في الإعدادات، يجب فتح Touch ID & Passcode وتفعيل رمز دخول."
+            "value" : "في الإعدادات، يجب فتح «Touch ID ورمز الدخول» وتفعيل رمز دخول."
           }
         },
         "cs" : {
@@ -9468,13 +9468,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dalam Tetapan, buka Touch ID & Passcode dan hidupkan kod laluan."
+            "value" : "Dalam Tetapan, buka Touch ID & Kod Laluan dan hidupkan kod laluan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Innstillinger og slå på en kode under innstillingene for Touch ID."
+            "value" : "Åpne Touch ID og kode i Innstillinger, og slå på en kode."
           }
         },
         "nl" : {
@@ -10506,193 +10506,193 @@
         }
       }
     },
-    "Locking the vault discards the unsaved name." : {
+    "The unsaved name is lost if the vault locks, for example when you leave this tab or the app." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يؤدي قفل الخزنة إلى تجاهل الاسم غير المحفوظ."
+            "value" : "يُفقد الاسم غير المحفوظ إذا قُفلت الخزنة، مثلًا عند مغادرة علامة التبويب هذه أو التطبيق."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zamknutím trezoru se neuložený název zahodí."
+            "value" : "Neuložený název se ztratí, pokud se trezor zamkne, například když opustíte tuto kartu nebo aplikaci."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Låser du boksen, kasseres det navn, der ikke er gemt."
+            "value" : "Det navn, der ikke er gemt, går tabt, hvis boksen låses, for eksempel når du forlader denne fane eller appen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beim Sperren des Tresors wird der nicht gespeicherte Name verworfen."
+            "value" : "Der nicht gespeicherte Name geht verloren, wenn der Tresor gesperrt wird, zum Beispiel wenn Sie diesen Tab oder die App verlassen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το κλείδωμα της θυρίδας απορρίπτει το μη αποθηκευμένο όνομα."
+            "value" : "Το μη αποθηκευμένο όνομα χάνεται αν κλειδώσει η θυρίδα, για παράδειγμα όταν φύγετε από αυτή την καρτέλα ή από την εφαρμογή."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Locking the vault discards the unsaved name."
+            "value" : "The unsaved name is lost if the vault locks, for example when you leave this tab or the app."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquear la bóveda descarta el nombre sin guardar."
+            "value" : "El nombre sin guardar se pierde si la bóveda se bloquea, por ejemplo cuando sales de esta pestaña o de la app."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Holvin lukitseminen hylkää tallentamattoman nimen."
+            "value" : "Tallentamaton nimi menetetään, jos holvi lukittuu, esimerkiksi kun poistut tästä välilehdestä tai sovelluksesta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verrouiller le coffre abandonne le nom non enregistré."
+            "value" : "Le nom non enregistré est perdu si le coffre se verrouille, par exemple lorsque vous quittez cet onglet ou l’application."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נעילת הכספת מבטלת את השם שלא נשמר."
+            "value" : "השם שלא נשמר יאבד אם הכספת ננעלת, למשל ביציאה מהלשונית הזו או מהיישום."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "वॉल्ट लॉक करने पर सेव न किया गया नाम हट जाता है।"
+            "value" : "वॉल्ट लॉक होने पर सेव न किया गया नाम खो जाता है, जैसे जब आप यह टैब या ऐप छोड़ते हैं।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A széf zárolásakor a nem mentett név elvész."
+            "value" : "A nem mentett név elvész, ha a széf zárolódik, például amikor elhagyja ezt a lapot vagy az alkalmazást."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mengunci brankas akan membuang nama yang belum disimpan."
+            "value" : "Nama yang belum disimpan akan hilang jika brankas terkunci, misalnya saat Anda meninggalkan tab ini atau aplikasi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il blocco della cassaforte scarta il nome non salvato."
+            "value" : "Il nome non salvato va perso se la cassaforte si blocca, per esempio quando esci da questa scheda o dall’app."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保管庫をロックすると、未保存の名前は破棄されます。"
+            "value" : "このタブやアプリを離れるなどして保管庫がロックされると、未保存の名前は失われます。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "საცავის ჩაკეტვისას შეუნახავი სახელი იკარგება."
+            "value" : "შეუნახავი სახელი იკარგება, თუ საცავი ჩაიკეტა, მაგალითად, როცა ამ ჩანართიდან ან აპიდან გადიხართ."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "보관함을 잠그면 저장하지 않은 이름이 삭제돼요."
+            "value" : "이 탭이나 앱을 벗어나는 경우처럼 보관함이 잠기면 저장하지 않은 이름이 사라져요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mengunci peti besi akan membuang nama yang belum disimpan."
+            "value" : "Nama yang belum disimpan akan hilang jika peti besi dikunci, contohnya apabila anda meninggalkan tab ini atau aplikasi."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Når du låser hvelvet, forkastes navnet som ikke er lagret."
+            "value" : "Navnet som ikke er lagret, går tapt hvis hvelvet låses, for eksempel når du går ut av denne fanen eller appen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als je de kluis vergrendelt, wordt de niet-opgeslagen naam verworpen."
+            "value" : "De niet-opgeslagen naam gaat verloren als de kluis wordt vergrendeld, bijvoorbeeld wanneer je dit tabblad of de app verlaat."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zablokowanie sejfu odrzuca niezapisaną nazwę."
+            "value" : "Niezapisana nazwa przepadnie, jeśli sejf się zablokuje, na przykład po opuszczeniu tej karty lub aplikacji."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trancar o cofre descarta o nome não salvo."
+            "value" : "O nome não salvo será perdido se o cofre for trancado, por exemplo quando você sai desta aba ou do app."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Încuierea seifului anulează numele nesalvat."
+            "value" : "Numele nesalvat se pierde dacă seiful se încuie, de exemplu când părăsești această filă sau aplicația."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При блокировке хранилища несохранённое имя будет сброшено."
+            "value" : "Если хранилище заблокируется, например когда вы уйдёте с этой вкладки или из приложения, несохранённое имя будет потеряно."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Om du låser valvet försvinner det osparade namnet."
+            "value" : "Det osparade namnet går förlorat om valvet låses, till exempel när du lämnar den här fliken eller appen."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "การล็อกห้องนิรภัยจะทิ้งชื่อที่ยังไม่บันทึก"
+            "value" : "ชื่อที่ยังไม่บันทึกจะหายไปหากห้องนิรภัยล็อก เช่น เมื่อคุณออกจากแท็บนี้หรือออกจากแอป"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kasayı kilitlerseniz kaydedilmemiş ad silinir."
+            "value" : "Kasa kilitlenirse (örneğin bu sekmeden veya uygulamadan ayrıldığınızda) kaydedilmemiş ad kaybolur."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Якщо замкнути сховище, незбережену назву буде відкинуто."
+            "value" : "Незбережену назву буде втрачено, якщо сховище замкнеться, наприклад коли ви залишите цю вкладку чи застосунок."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khóa két sẽ bỏ tên chưa lưu."
+            "value" : "Tên chưa lưu sẽ mất nếu két khóa, ví dụ khi bạn rời thẻ này hoặc rời ứng dụng."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "锁定保险库会丢弃未保存的名称。"
+            "value" : "如果保险库锁定（例如离开此标签页或应用时），未保存的名称会丢失。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "鎖定保險庫會捨棄未儲存的名稱。"
+            "value" : "如果保險庫鎖定（例如離開此分頁或 App 時），未儲存的名稱會遺失。"
           }
         }
       }
@@ -10715,7 +10715,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mødes."
+            "value" : "Mød hinanden."
           }
         },
         "de" : {
@@ -10775,7 +10775,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Temui."
+            "value" : "Bertemu."
           }
         },
         "it" : {
@@ -10811,7 +10811,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Møtes."
+            "value" : "Møt."
           }
         },
         "nl" : {
@@ -11843,193 +11843,193 @@
         }
       }
     },
-    "Pact cannot access the vault. Unlock your device and check again." : {
+    "Pact cannot access the vault. Unlock this device and check again. If the passcode was turned off after you created the vault, its data cannot be recovered." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يمكن لـ Pact الوصول إلى الخزنة. يجب فتح قفل جهازك والفحص مرة أخرى."
+            "value" : "لا يمكن لـ Pact الوصول إلى الخزنة. يجب فتح قفل هذا الجهاز والفحص مرة أخرى. إذا تم إيقاف رمز الدخول بعد إنشاء الخزنة، فلا يمكن استرداد بياناتها."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact nemá přístup k trezoru. Odemkněte zařízení a zkontrolujte to znovu."
+            "value" : "Pact nemá přístup k trezoru. Odemkněte toto zařízení a zkontrolujte to znovu. Pokud byl kód zařízení po vytvoření trezoru vypnut, jeho data nelze obnovit."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact har ikke adgang til boksen. Lås enheden op, og tjek igen."
+            "value" : "Pact har ikke adgang til boksen. Lås denne enhed op, og tjek igen. Blev adgangskoden slået fra, efter at du oprettede boksen, kan dens data ikke gendannes."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact kann nicht auf den Tresor zugreifen. Entsperren Sie Ihr Gerät und prüfen Sie erneut."
+            "value" : "Pact kann nicht auf den Tresor zugreifen. Entsperren Sie dieses Gerät und prüfen Sie erneut. Wenn der Gerätecode nach dem Erstellen des Tresors deaktiviert wurde, können seine Daten nicht wiederhergestellt werden."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Pact δεν έχει πρόσβαση στη θυρίδα. Ξεκλειδώστε τη συσκευή σας και ελέγξτε ξανά."
+            "value" : "Το Pact δεν έχει πρόσβαση στη θυρίδα. Ξεκλειδώστε αυτή τη συσκευή και ελέγξτε ξανά. Αν ο κωδικός πρόσβασης απενεργοποιήθηκε αφού δημιουργήσατε τη θυρίδα, τα δεδομένα της δεν μπορούν να ανακτηθούν."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact cannot access the vault. Unlock your device and check again."
+            "value" : "Pact cannot access the vault. Unlock this device and check again. If the passcode was turned off after you created the vault, its data cannot be recovered."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact no puede acceder a la bóveda. Desbloquea tu dispositivo y comprueba de nuevo."
+            "value" : "Pact no puede acceder a la bóveda. Desbloquea este dispositivo y comprueba de nuevo. Si el código se desactivó después de que creaste la bóveda, sus datos no se pueden recuperar."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact ei pääse holviin. Avaa laitteen lukitus ja tarkista uudelleen."
+            "value" : "Pact ei pääse holviin. Avaa tämän laitteen lukitus ja tarkista uudelleen. Jos pääsykoodi poistettiin käytöstä holvin luomisen jälkeen, sen tietoja ei voi palauttaa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact ne peut pas accéder au coffre. Déverrouillez votre appareil et vérifiez de nouveau."
+            "value" : "Pact ne peut pas accéder au coffre. Déverrouillez cet appareil et vérifiez de nouveau. Si le code de l’appareil a été désactivé après la création du coffre, ses données ne peuvent pas être récupérées."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ל-Pact אין גישה לכספת. יש לבטל את נעילת המכשיר ולבדוק שוב."
+            "value" : "ל-Pact אין גישה לכספת. יש לבטל את נעילת המכשיר הזה ולבדוק שוב. אם קוד הגישה כובה אחרי שיצרת את הכספת, אי אפשר לשחזר את הנתונים שלה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact वॉल्ट तक नहीं पहुँच सकता। डिवाइस अनलॉक करें और फिर जाँचें।"
+            "value" : "Pact वॉल्ट तक नहीं पहुँच सकता। यह डिवाइस अनलॉक करें और फिर जाँचें। अगर वॉल्ट बनाने के बाद पासकोड बंद किया गया था, तो उसका डेटा वापस नहीं मिल सकता।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Pact nem fér hozzá a széfhez. Oldja fel az eszközt, és ellenőrizze újra."
+            "value" : "A Pact nem fér hozzá a széfhez. Oldja fel ezt az eszközt, és ellenőrizze újra. Ha a jelkódot a széf létrehozása után kikapcsolták, a széf adatai nem állíthatók helyre."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact tidak dapat mengakses brankas. Buka kunci perangkat Anda lalu periksa lagi."
+            "value" : "Pact tidak dapat mengakses brankas. Buka kunci perangkat ini lalu periksa lagi. Jika kode sandi dinonaktifkan setelah Anda membuat brankas, data brankas tidak dapat dipulihkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact non può accedere alla cassaforte. Sblocca il dispositivo e controlla di nuovo."
+            "value" : "Pact non può accedere alla cassaforte. Sblocca questo dispositivo e controlla di nuovo. Se il codice è stato disattivato dopo la creazione della cassaforte, i suoi dati non si possono recuperare."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pactは保管庫にアクセスできません。端末のロックを解除して、もう一度確認してください。"
+            "value" : "Pactは保管庫にアクセスできません。この端末のロックを解除して、もう一度確認してください。保管庫の作成後にパスコードがオフにされた場合、そのデータは復元できません。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-ს საცავზე წვდომა არ აქვს. განბლოკეთ მოწყობილობა და ხელახლა შეამოწმეთ."
+            "value" : "Pact-ს საცავზე წვდომა არ აქვს. განბლოკეთ ეს მოწყობილობა და ხელახლა შეამოწმეთ. თუ საცავის შექმნის შემდეგ მოწყობილობის კოდი გამოირთო, მისი მონაცემების აღდგენა შეუძლებელია."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact가 보관함에 접근할 수 없어요. 기기를 잠금 해제하고 다시 확인하세요."
+            "value" : "Pact가 보관함에 접근할 수 없어요. 이 기기를 잠금 해제하고 다시 확인하세요. 보관함을 만든 뒤에 암호를 껐다면 보관함 데이터를 복구할 수 없어요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact tidak dapat mengakses peti besi. Buka kunci peranti anda dan semak sekali lagi."
+            "value" : "Pact tidak dapat mengakses peti besi. Buka kunci peranti ini dan semak sekali lagi. Jika kod laluan telah dimatikan selepas anda mencipta peti besi, data di dalamnya tidak dapat dipulihkan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact får ikke tilgang til hvelvet. Lås opp enheten og kontroller igjen."
+            "value" : "Pact får ikke tilgang til hvelvet. Lås opp denne enheten og kontroller igjen. Hvis koden ble slått av etter at du opprettet hvelvet, kan dataene i det ikke gjenopprettes."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact heeft geen toegang tot de kluis. Ontgrendel je apparaat en controleer opnieuw."
+            "value" : "Pact heeft geen toegang tot de kluis. Ontgrendel dit apparaat en controleer opnieuw. Als de toegangscode is uitgezet nadat je de kluis had gemaakt, kunnen de gegevens ervan niet worden hersteld."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact nie ma dostępu do sejfu. Odblokuj urządzenie i sprawdź ponownie."
+            "value" : "Pact nie ma dostępu do sejfu. Odblokuj to urządzenie i sprawdź ponownie. Jeśli kod urządzenia został wyłączony po utworzeniu sejfu, nie można odzyskać jego danych."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pact não consegue acessar o cofre. Desbloqueie seu dispositivo e confira de novo."
+            "value" : "O Pact não consegue acessar o cofre. Desbloqueie este dispositivo e confira de novo. Se o código foi desativado depois que você criou o cofre, os dados dele não podem ser recuperados."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact nu poate accesa seiful. Deblochează dispozitivul și verifică din nou."
+            "value" : "Pact nu poate accesa seiful. Deblochează acest dispozitiv și verifică din nou. Dacă codul de acces a fost dezactivat după crearea seifului, datele lui nu pot fi recuperate."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У Pact нет доступа к хранилищу. Разблокируйте устройство и повторите проверку."
+            "value" : "У Pact нет доступа к хранилищу. Разблокируйте устройство и повторите проверку. Если после создания хранилища код-пароль отключали, его данные восстановить нельзя."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact kommer inte åt valvet. Lås upp enheten och kontrollera igen."
+            "value" : "Pact kommer inte åt valvet. Lås upp den här enheten och kontrollera igen. Om lösenkoden stängdes av efter att du skapade valvet kan dess data inte återställas."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact เข้าถึงห้องนิรภัยไม่ได้ ปลดล็อกอุปกรณ์แล้วตรวจสอบอีกครั้ง"
+            "value" : "Pact เข้าถึงห้องนิรภัยไม่ได้ ปลดล็อกอุปกรณ์นี้แล้วตรวจสอบอีกครั้ง หากรหัสของอุปกรณ์ถูกปิดหลังจากที่คุณสร้างห้องนิรภัย ข้อมูลในห้องนิรภัยจะกู้คืนไม่ได้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact kasaya erişemiyor. Cihazınızın kilidini açıp yeniden kontrol edin."
+            "value" : "Pact kasaya erişemiyor. Bu cihazın kilidini açıp yeniden kontrol edin. Kasayı oluşturduktan sonra parola kapatıldıysa kasanın verileri kurtarılamaz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact не може отримати доступ до сховища. Розблокуйте пристрій і перевірте ще раз."
+            "value" : "Pact не може отримати доступ до сховища. Розблокуйте цей пристрій і перевірте ще раз. Якщо код допуску вимкнули після створення сховища, його дані відновити неможливо."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact không truy cập được két. Mở khóa thiết bị và kiểm tra lại."
+            "value" : "Pact không truy cập được két. Mở khóa thiết bị này và kiểm tra lại. Nếu mật mã đã bị tắt sau khi bạn tạo két, không thể khôi phục dữ liệu trong két."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact 无法访问保险库。解锁设备后再次检查。"
+            "value" : "Pact 无法访问保险库。解锁这台设备后再次检查。如果在创建保险库后关闭过密码，其中的数据将无法恢复。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact 無法存取保險庫。請解鎖裝置後再次檢查。"
+            "value" : "Pact 無法存取保險庫。請解鎖此裝置後再次檢查。如果在建立保險庫後曾關閉密碼，其中的資料將無法復原。"
           }
         }
       }
@@ -12458,7 +12458,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact vuelve a comprobar cuando regresas."
+            "value" : "Pact vuelve a comprobar cuando regreses."
           }
         },
         "fi" : {
@@ -12548,7 +12548,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pact confere de novo quando você volta."
+            "value" : "O Pact confere de novo quando você voltar."
           }
         },
         "ro" : {
@@ -12798,193 +12798,193 @@
         }
       }
     },
-    "Pact stores your encrypted data on this device." : {
+    "Pact stores your encrypted data on this device. If you turn off the device passcode, even for a short time, the vault data and saved contacts are lost and cannot be recovered." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يخزّن Pact بياناتك المشفّرة على هذا الجهاز."
+            "value" : "يخزّن Pact بياناتك المشفّرة على هذا الجهاز. إذا أوقفت رمز دخول الجهاز، ولو لفترة قصيرة، فستُفقد بيانات الخزنة وجهات الاتصال المحفوظة ولا يمكن استردادها."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact ukládá vaše šifrovaná data v tomto zařízení."
+            "value" : "Pact ukládá vaše šifrovaná data v tomto zařízení. Pokud vypnete kód zařízení, i jen na krátkou dobu, data trezoru a uložené kontakty budou ztraceny a nelze je obnovit."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact gemmer dine krypterede data på denne enhed."
+            "value" : "Pact gemmer dine krypterede data på denne enhed. Slår du enhedens adgangskode fra, selv kortvarigt, går boksens data og gemte kontakter tabt og kan ikke gendannes."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact speichert Ihre verschlüsselten Daten auf diesem Gerät."
+            "value" : "Pact speichert Ihre verschlüsselten Daten auf diesem Gerät. Wenn Sie den Gerätecode deaktivieren, auch nur kurz, sind die Tresordaten und gespeicherten Kontakte verloren und können nicht wiederhergestellt werden."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Pact αποθηκεύει τα κρυπτογραφημένα δεδομένα σας σε αυτή τη συσκευή."
+            "value" : "Το Pact αποθηκεύει τα κρυπτογραφημένα δεδομένα σας σε αυτή τη συσκευή. Αν απενεργοποιήσετε τον κωδικό πρόσβασης της συσκευής, ακόμη και για λίγο, τα δεδομένα της θυρίδας και οι αποθηκευμένες επαφές χάνονται και δεν μπορούν να ανακτηθούν."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact stores your encrypted data on this device."
+            "value" : "Pact stores your encrypted data on this device. If you turn off the device passcode, even for a short time, the vault data and saved contacts are lost and cannot be recovered."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact guarda tus datos cifrados en este dispositivo."
+            "value" : "Pact guarda tus datos cifrados en este dispositivo. Si desactivas el código del dispositivo, aunque sea por poco tiempo, los datos de la bóveda y los contactos guardados se pierden y no se pueden recuperar."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact säilyttää salattuja tietojasi tällä laitteella."
+            "value" : "Pact säilyttää salattuja tietojasi tällä laitteella. Jos poistat laitteen pääsykoodin käytöstä, vaikka vain hetkeksi, holvin tiedot ja tallennetut yhteyshenkilöt menetetään, eikä niitä voi palauttaa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact stocke vos données chiffrées sur cet appareil."
+            "value" : "Pact stocke vos données chiffrées sur cet appareil. Si vous désactivez le code de l’appareil, même pour un court instant, les données du coffre et les contacts enregistrés sont perdus et ne peuvent pas être récupérés."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Pact שומר את הנתונים המוצפנים שלך במכשיר הזה."
+            "value" : "‏Pact שומר את הנתונים המוצפנים שלך במכשיר הזה. אם תכבה את קוד הגישה של המכשיר, אפילו לזמן קצר, נתוני הכספת ואנשי הקשר השמורים יאבדו ולא יהיה אפשר לשחזר אותם."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact आपका एन्क्रिप्टेड डेटा इसी डिवाइस पर रखता है।"
+            "value" : "Pact आपका एन्क्रिप्टेड डेटा इसी डिवाइस पर रखता है। अगर आप डिवाइस का पासकोड बंद करते हैं, थोड़े समय के लिए भी, तो वॉल्ट का डेटा और सेव किए गए संपर्क खो जाते हैं और वापस नहीं मिल सकते।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Pact ezen az eszközön tárolja a titkosított adatait."
+            "value" : "A Pact ezen az eszközön tárolja a titkosított adatait. Ha kikapcsolja az eszköz jelkódját, akár csak rövid időre is, a széf adatai és a mentett névjegyek elvesznek, és nem állíthatók helyre."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact menyimpan data terenkripsi Anda di perangkat ini."
+            "value" : "Pact menyimpan data terenkripsi Anda di perangkat ini. Jika Anda menonaktifkan kode sandi perangkat, meskipun hanya sebentar, data brankas dan kontak tersimpan akan hilang dan tidak dapat dipulihkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact conserva i tuoi dati cifrati su questo dispositivo."
+            "value" : "Pact conserva i tuoi dati cifrati su questo dispositivo. Se disattivi il codice del dispositivo, anche per poco tempo, i dati della cassaforte e i contatti salvati vengono persi e non si possono recuperare."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pactは、暗号化したデータをこの端末に保存します。"
+            "value" : "Pactは、暗号化したデータをこの端末に保存します。端末のパスコードをオフにすると、短時間であっても、保管庫のデータと保存した連絡先は失われ、復元できません。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact თქვენს დაშიფრულ მონაცემებს ამ მოწყობილობაზე ინახავს."
+            "value" : "Pact თქვენს დაშიფრულ მონაცემებს ამ მოწყობილობაზე ინახავს. თუ მოწყობილობის კოდს გამორთავთ, თუნდაც მცირე ხნით, საცავის მონაცემები და შენახული კონტაქტები დაიკარგება და მათი აღდგენა შეუძლებელია."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact는 암호화한 데이터를 이 기기에 저장해요."
+            "value" : "Pact는 암호화한 데이터를 이 기기에 저장해요. 기기 암호를 끄면 잠깐이라도 보관함 데이터와 저장한 연락처가 사라지며 복구할 수 없어요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact menyimpan data anda yang disulitkan pada peranti ini."
+            "value" : "Pact menyimpan data anda yang disulitkan pada peranti ini. Jika anda mematikan kod laluan peranti, walaupun untuk seketika, data peti besi dan kenalan yang disimpan akan hilang dan tidak dapat dipulihkan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact lagrer de krypterte dataene dine på denne enheten."
+            "value" : "Pact lagrer de krypterte dataene dine på denne enheten. Hvis du slår av koden på enheten, selv for en kort stund, går hvelvdataene og lagrede kontakter tapt og kan ikke gjenopprettes."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact bewaart je versleutelde gegevens op dit apparaat."
+            "value" : "Pact bewaart je versleutelde gegevens op dit apparaat. Als je de toegangscode van het apparaat uitzet, ook al is het maar even, gaan de kluisgegevens en opgeslagen contacten verloren en kunnen ze niet worden hersteld."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact przechowuje Twoje zaszyfrowane dane na tym urządzeniu."
+            "value" : "Pact przechowuje Twoje zaszyfrowane dane na tym urządzeniu. Jeśli wyłączysz kod urządzenia, nawet na krótko, dane sejfu i zapisane kontakty zostaną utracone i nie będzie można ich odzyskać."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pact armazena seus dados criptografados neste dispositivo."
+            "value" : "O Pact armazena seus dados criptografados neste dispositivo. Se você desativar o código do dispositivo, mesmo por pouco tempo, os dados do cofre e os contatos salvos serão perdidos e não poderão ser recuperados."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact stochează datele tale criptate pe acest dispozitiv."
+            "value" : "Pact stochează datele tale criptate pe acest dispozitiv. Dacă dezactivezi codul de acces al dispozitivului, chiar și pentru scurt timp, datele seifului și contactele salvate se pierd și nu pot fi recuperate."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact хранит ваши данные на этом устройстве в зашифрованном виде."
+            "value" : "Pact хранит ваши данные на этом устройстве в зашифрованном виде. Если отключить код-пароль устройства, даже ненадолго, данные хранилища и сохранённые контакты будут потеряны без возможности восстановления."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact lagrar dina krypterade data på den här enheten."
+            "value" : "Pact lagrar dina krypterade data på den här enheten. Om du stänger av enhetens lösenkod, även för en kort stund, går valvets data och sparade kontakter förlorade och kan inte återställas."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact จัดเก็บข้อมูลที่เข้ารหัสของคุณไว้บนอุปกรณ์นี้"
+            "value" : "Pact จัดเก็บข้อมูลที่เข้ารหัสของคุณไว้บนอุปกรณ์นี้ หากคุณปิดรหัสของอุปกรณ์ แม้เพียงชั่วครู่ ข้อมูลในห้องนิรภัยและผู้ติดต่อที่บันทึกไว้จะสูญหายและกู้คืนไม่ได้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact şifrelenmiş verinizi bu cihazda saklar."
+            "value" : "Pact şifrelenmiş verinizi bu cihazda saklar. Cihaz parolasını kısa bir süreliğine bile kapatırsanız kasa verileri ve kayıtlı kişiler kaybolur ve kurtarılamaz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact зберігає ваші зашифровані дані на цьому пристрої."
+            "value" : "Pact зберігає ваші зашифровані дані на цьому пристрої. Якщо вимкнути код допуску пристрою, навіть на короткий час, дані сховища та збережені контакти буде втрачено, і відновити їх неможливо."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact lưu dữ liệu mã hóa của bạn trên thiết bị này."
+            "value" : "Pact lưu dữ liệu mã hóa của bạn trên thiết bị này. Nếu bạn tắt mật mã thiết bị, dù chỉ trong thời gian ngắn, dữ liệu trong két và các liên hệ đã lưu sẽ bị mất và không thể khôi phục."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact 将你的加密数据存储在这台设备上。"
+            "value" : "Pact 将你的加密数据存储在这台设备上。如果你关闭设备密码，即使只是很短时间，保险库数据和已保存的联系人也会丢失且无法恢复。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact 將你的加密資料儲存在此裝置上。"
+            "value" : "Pact 將你的加密資料儲存在此裝置上。如果你關閉裝置密碼，即使只是很短的時間，保險庫資料和已儲存的聯絡人也會遺失且無法復原。"
           }
         }
       }
@@ -23411,7 +23411,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bagaimana jika balasan"
+            "value" : "Bagaimana jika balasannya"
           }
         },
         "nb" : {
@@ -24366,7 +24366,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ialah ya?"
+            "value" : "ya?"
           }
         },
         "nb" : {
@@ -28055,7 +28055,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкликано"
+            "value" : "Відкликаний"
           }
         },
         "vi" : {
@@ -28544,7 +28544,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Approvata"
+            "value" : "Richiesta approvata"
           }
         },
         "ja" : {
@@ -29081,7 +29081,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitätöitynyt luottamuksen muutoksen vuoksi"
+            "value" : "Suljettu luottamuksen muutoksen vuoksi"
           }
         },
         "fr" : {
@@ -29499,7 +29499,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serve un nuovo esame. Nessuna risposta è stata salvata."
+            "value" : "Devi esaminare di nuovo la richiesta. Nessuna risposta è stata salvata."
           }
         },
         "ja" : {
@@ -29797,193 +29797,193 @@
         }
       }
     },
-    "An answer was saved. Do not sign again. Delivery is unavailable here." : {
+    "An answer is saved. Do not sign again. You cannot send it from this screen." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم حفظ رد. لا يجوز التوقيع مرة أخرى. التسليم غير متاح هنا."
+            "value" : "يوجد رد محفوظ. لا يجوز التوقيع مرة أخرى. لا يمكنك إرساله من هذه الشاشة."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odpověď je uložená. Znovu nepodepisujte. Doručení tu není k dispozici."
+            "value" : "Odpověď je uložená. Znovu nepodepisujte. Z této obrazovky ji nelze odeslat."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Et svar er gemt. Signér ikke igen. Levering er ikke tilgængelig her."
+            "value" : "Et svar er gemt. Signér ikke igen. Du kan ikke sende det fra denne skærm."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Antwort wurde gespeichert. Signieren Sie nicht erneut. Eine Zustellung ist hier nicht verfügbar."
+            "value" : "Eine Antwort ist gespeichert. Signieren Sie nicht erneut. Sie können sie von dieser Ansicht aus nicht senden."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μια απάντηση αποθηκεύτηκε. Μην υπογράψετε ξανά. Η παράδοση δεν είναι διαθέσιμη εδώ."
+            "value" : "Μια απάντηση είναι αποθηκευμένη. Μην υπογράψετε ξανά. Δεν μπορείτε να τη στείλετε από αυτή την οθόνη."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An answer was saved. Do not sign again. Delivery is unavailable here."
+            "value" : "An answer is saved. Do not sign again. You cannot send it from this screen."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se guardó una respuesta. No firmes de nuevo. Aquí no se puede entregar."
+            "value" : "Hay una respuesta guardada. No firmes de nuevo. No puedes enviarla desde esta pantalla."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vastaus tallennettiin. Älä allekirjoita uudelleen. Toimittaminen ei ole käytettävissä täällä."
+            "value" : "Vastaus on tallennettu. Älä allekirjoita uudelleen. Et voi lähettää sitä tästä näkymästä."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une réponse a été enregistrée. Ne signez pas de nouveau. La remise n’est pas disponible ici."
+            "value" : "Une réponse est enregistrée. Ne signez pas de nouveau. Vous ne pouvez pas l’envoyer depuis cet écran."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נשמרה תשובה. אין לחתום שוב. המסירה אינה זמינה כאן."
+            "value" : "נשמרה תשובה. אין לחתום שוב. אי אפשר לשלוח אותה מהמסך הזה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "एक जवाब सेव हो गया था। दोबारा हस्ताक्षर न करें। यहाँ डिलीवरी उपलब्ध नहीं है।"
+            "value" : "एक जवाब सेव है। दोबारा हस्ताक्षर न करें। आप इसे इस स्क्रीन से नहीं भेज सकते।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A válasz mentve. Ne írja alá újra. A kézbesítés itt nem érhető el."
+            "value" : "A válasz mentve van. Ne írja alá újra. Erről a képernyőről nem küldheti el."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jawaban sudah disimpan. Jangan menandatangani lagi. Pengiriman tidak tersedia di sini."
+            "value" : "Jawaban sudah disimpan. Jangan menandatangani lagi. Anda tidak dapat mengirimnya dari layar ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "È stata salvata una risposta. Non firmare di nuovo. La consegna non è disponibile qui."
+            "value" : "C’è una risposta salvata. Non firmare di nuovo. Non puoi inviarla da questa schermata."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "回答は保存されました。もう一度署名しないでください。ここでは配信できません。"
+            "value" : "回答は保存されています。もう一度署名しないでください。この画面からは送信できません。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "პასუხი შენახულია. ხელახლა ხელი არ მოაწეროთ. მიწოდება აქ მიუწვდომელია."
+            "value" : "პასუხი შენახულია. ხელახლა ხელი არ მოაწეროთ. ამ ეკრანიდან მისი გაგზავნა შეუძლებელია."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "응답이 저장됐어요. 다시 서명하지 마세요. 여기서는 전달할 수 없어요."
+            "value" : "응답이 저장되어 있어요. 다시 서명하지 마세요. 이 화면에서는 보낼 수 없어요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jawapan telah disimpan. Jangan tandatangani semula. Penghantaran tidak tersedia di sini."
+            "value" : "Jawapan telah disimpan. Jangan tandatangani semula. Anda tidak boleh menghantarnya dari skrin ini."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Et svar er lagret. Ikke signer på nytt. Levering er ikke tilgjengelig her."
+            "value" : "Et svar er lagret. Ikke signer på nytt. Du kan ikke sende det fra denne skjermen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Er is een antwoord opgeslagen. Onderteken niet opnieuw. Aflevering is hier niet beschikbaar."
+            "value" : "Er is een antwoord opgeslagen. Onderteken niet opnieuw. Je kunt het niet vanaf dit scherm sturen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odpowiedź została zapisana. Nie podpisuj ponownie. Dostarczenie jest tu niedostępne."
+            "value" : "Odpowiedź jest zapisana. Nie podpisuj ponownie. Nie można jej wysłać z tego ekranu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uma resposta foi salva. Não assine de novo. A entrega não está disponível aqui."
+            "value" : "Há uma resposta salva. Não assine de novo. Não é possível enviá-la nesta tela."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un răspuns a fost salvat. Nu semna din nou. Livrarea nu este disponibilă aici."
+            "value" : "Un răspuns este salvat. Nu semna din nou. Nu îl poți trimite din acest ecran."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ответ сохранён. Не подписывайте его повторно. Отправка здесь недоступна."
+            "value" : "Ответ сохранён. Не подписывайте его повторно. С этого экрана отправить его нельзя."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ett svar har sparats. Signera inte igen. Leverans är inte tillgänglig här."
+            "value" : "Ett svar är sparat. Signera inte igen. Du kan inte skicka det från den här skärmen."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บันทึกคำตอบแล้ว อย่าลงนามอีกครั้ง ส่งจากที่นี่ไม่ได้"
+            "value" : "บันทึกคำตอบแล้ว อย่าลงนามอีกครั้ง คุณส่งคำตอบจากหน้าจอนี้ไม่ได้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir yanıt kaydedildi. Yeniden imzalamayın. Burada teslimat kullanılamıyor."
+            "value" : "Kayıtlı bir yanıt var. Yeniden imzalamayın. Onu bu ekrandan gönderemezsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відповідь збережено. Не підписуйте ще раз. Тут доставка недоступна."
+            "value" : "Відповідь збережено. Не підписуйте ще раз. Із цього екрана її не можна надіслати."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã lưu một câu trả lời. Đừng ký lại. Không gửi đi được tại đây."
+            "value" : "Đã lưu một câu trả lời. Đừng ký lại. Bạn không thể gửi từ màn hình này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已保存一个答复。不要再次签名。此处无法递送。"
+            "value" : "已保存一个答复。不要再次签名。无法从此界面发送。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "回覆已儲存。請勿再次簽署。此處無法傳遞。"
+            "value" : "回覆已儲存。請勿再次簽署。無法從此畫面傳送。"
           }
         }
       }
@@ -30436,7 +30436,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "नए अनुरोध से पहले ऐक्सेस की पाबंदी हल करें।"
+            "value" : "नए अनुरोध से पहले ऐक्सेस की पाबंदी दूर करें।"
           }
         },
         "hu" : {
@@ -33194,7 +33194,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Data för förfrågningar och svar raderas permanent för avslutade poster, även nyliga. Väntande åtgärder och svar som fortfarande kan levereras sparas."
+            "value" : "Data för förfrågningar och svar raderas permanent för avslutade poster, även nyligen avslutade. Väntande åtgärder och svar som fortfarande kan levereras sparas."
           }
         },
         "th" : {
@@ -33403,7 +33403,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Локальна назва не перевіряє цей контакт."
+            "value" : "Локальне ім’я не перевіряє цей контакт."
           }
         },
         "vi" : {

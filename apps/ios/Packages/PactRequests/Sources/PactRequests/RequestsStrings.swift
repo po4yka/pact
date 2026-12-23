@@ -127,7 +127,10 @@ extension ApprovalError {
             requestsText(
                 "Too many attempts. Lock the device, unlock it with its passcode, then try again."
             )
-        case .expired: requestsText("The request or answer is no longer available.")
+        case .expired:
+            requestsText(
+                "The request or answer is no longer available. If you still need it, start a new request or ask for one."
+            )
         case .internalFailure, .unavailable:
             requestsText(
                 "Pact could not finish the operation. Check the saved contacts and requests, then try again."

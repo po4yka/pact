@@ -35,7 +35,7 @@
                                 )
                                 Text(policy.assessment)
                                 Button(
-                                    requestsText("Open device links to check trust history"),
+                                    requestsText("Open Link devices to check trust history"),
                                     action: openDevices
                                 )
                             }
@@ -68,7 +68,7 @@
                         )
                         if model.trust.paused(contact) {
                             Button(
-                                requestsText("Open device links to check trust history"),
+                                requestsText("Open Link devices to check trust history"),
                                 action: openDevices
                             )
                         } else if task.kind == .rotation {

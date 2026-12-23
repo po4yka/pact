@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Alıcı anahtarı değiştiriliyor…</string>
     <string name="vault_rotated_recipient">Alıcı anahtarı değiştirildi.</string>
     <string name="vault_recipient_title">Alıcı anahtarı yenilensin mi?</string>
-    <string name="vault_intro">Pact’in bu sürümü şifrelenmiş veriyi bu cihazda saklar.</string>
+    <string name="vault_intro">Pact’in bu sürümü şifrelenmiş veriyi bu cihazda saklar. Ekran kilidini kısa bir süreliğine bile kaldırırsanız kasa verileri ve kayıtlı kişiler kaybolur ve kurtarılamaz.</string>
     <string name="vault_checking">Kasa kontrol ediliyor…</string>
     <string name="vault_retry">Yeniden kontrol et</string>
     <string name="vault_open_security_settings">Güvenlik ayarlarını aç</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Alıcı anahtarını yenilemeyi onayla</string>
     <string name="vault_verify_seed">Alıcı anahtarı depolamasını kontrol et</string>
     <string name="vault_seed_checked">Saklanan alıcı anahtarı bu kasayla eşleşiyor.</string>
-    <string name="vault_unsupported">Android gereken anahtar korumasını veya kimlik doğrulamayı sağlayamadı. Aşağıdan cihaz desteğini kontrol edin.</string>
+    <string name="vault_unsupported">Android gereken anahtar korumasını veya kimlik doğrulamayı sağlayamadı. Aşağıdan “Cihaz ayrıntılarını göster” seçeneğini seçin.</string>
     <string name="vault_locked">Kasa kilitli. Kilidini açmak için yeniden kontrol edin.</string>
     <string name="vault_cancelled">Kasa kilitli. Hazır olduğunuzda yeniden deneyebilirsiniz.</string>
     <string name="vault_invalid">Pact kasayı doğrulayamıyor. Veriyi silmeyin ve cihazı yeniden kontrol edin.</string>
     <string name="vault_stale">Kasa değişti. Kilidini yeniden açın.</string>
-    <string name="vault_storage">Pact kasaya erişemiyor. Cihaz ayarlarınızı kontrol edip yeniden deneyin.</string>
+    <string name="vault_storage">Pact kasaya erişemiyor. Bu cihazın kilidini açıp yeniden kontrol edin. Kasayı oluşturduktan sonra ekran kilidini kaldırdıysanız kasanın verileri kurtarılamaz. Yalnızca bu durumda, yeniden başlamak için Android ayarlarından Pact’in depolama alanını temizleyin. Bu işlem bu telefondaki tüm Pact verilerini siler.</string>
     <string name="vault_malformed">Pact bu biçimi okuyamıyor. Kasayı yeniden kontrol edin.</string>
     <string name="vault_internal">Pact işlemi tamamlayamadı. Yeniden deneyin.</string>
     <string name="vault_outcome_unknown">Değişiklik kaydedilmiş olabilir. Güncel durumu görmek için kasayı kontrol edip kilidini açın. Pact değişikliği yinelemeyecek.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Otomatik temizlik: son süreden %1$s gün sonra. Temizlenebilecek bayt: %2$s.</string>
     <string name="journal_near_limit">Günlük neredeyse dolu. Yeni bir istek sığmayabilir.</string>
     <string name="journal_clean">Temizliği incele</string>
-    <string name="journal_remove_warning">Yakın zamandakiler dahil tüm kapalı işlemlerin istek ve yanıt verileri kalıcı olarak silinsin mi? Hâlâ teslim edilebilecek yanıtlar tutulur. Kayıtlar ve kararlar kalır. Temizlik yeni kayıtlar için yer açmaz.</string>
+    <string name="journal_remove_warning">Yakın zamandakiler dahil tüm kapalı işlemlerin istek ve yanıt verileri kalıcı olarak silinsin mi? Hâlâ teslim edilebilecek yanıtlar tutulur. Kayıtlar ve kararlar kalır. Temizlik depolama alanı açabilir ama kayıt sayısını azaltmaz.</string>
     <string name="journal_cleaned">Temizlik tamamlandı. Boş kapasiteyi kontrol edin.</string>
     <string name="journal_removed">İstek ve yanıt verileri silindi.</string>
     <string name="journal_remove">Kapalı kayıtların verilerini sil</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Güven değişikliği nedeniyle kapatıldı</string>
     <string name="journal_check">Karar vermeden önce inceleme gerekli.</string>
     <string name="journal_wait">Yanıt bekleyin.</string>
-    <string name="journal_retry">Kayıtlı bir yanıt var. Teslimat için yeni bir kontrol gerekir.</string>
+    <string name="journal_retry">Kayıtlı bir yanıt var. Yeniden imzalamayın. Onu bu ekrandan gönderemezsiniz.</string>
     <string name="journal_inspect">Kayıtlı sonucu kontrol edin.</string>
     <string name="journal_none">Başka işlem yok.</string>
     <string name="journal_reopen">Devam etmeden önce kasayı kilitleyip yeniden açın.</string>

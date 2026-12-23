@@ -80,7 +80,7 @@ class ReleaseRequestsAreaTest {
             compose.onNodeWithText("Local preview only.", substring = true).assertIsDisplayed()
             assertEquals(
                 0,
-                compose.onAllNodes(hasText("Sign payment question")).fetchSemanticsNodes().size,
+                compose.onAllNodes(hasText("Sign payment request")).fetchSemanticsNodes().size,
             )
             assertEquals(
                 0,

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
-    <string name="app_name">Pact testudveksling</string>
+    <string name="app_name">Pact-testudveksling</string>
     <string name="test_scope">Par personligt til et enkelt test-kontakttjek. Sessionen slutter, når du forlader skærmen.</string>
     <string name="transfer">Brug en betroet USB-vært til at kopiere testpakker. Pact kan ikke bekræfte levering eller kalde eksporterede kopier tilbage.</string>
-    <string name="requirements">Når du starter, erstattes den tidligere testnøgle og de tidligere ruter. Testboksen kræver autorisation. Godkendelser og nøgleopdateringer bruger separate hardwarenøgler. Hvert signaturpar kræver to autorisationer.</string>
+    <string name="requirements">Når du starter, erstattes den tidligere testnøgle og de tidligere forbindelser. Testboksen kræver autorisation. Godkendelser og nøgleopdateringer bruger separate hardwarenøgler. Hvert signaturpar kræver to autorisationer.</string>
     <string name="no_signing">Denne enhed kan ikke starte testen. Hardwarebaseret ML-DSA-87 kræver KeyMint 5 eller nyere.</string>
     <string name="offer_confirmation">Registrér en nøgle til Android Protected Confirmation. Den anden tester modtager dens attesteringscertifikater.</string>
     <string name="no_confirmation">Android Protected Confirmation er ikke tilgængelig på denne enhed.</string>
@@ -47,11 +47,11 @@
     <string name="no_input">Den indkommende pakke mangler. Kopiér den via USB, og prøv igen.</string>
     <string name="manage_classic">Signér testnøgleopdateringen med P-256</string>
     <string name="manage_quantum">Signér testnøgleopdateringen med ML-DSA-87</string>
-    <string name="vault_title">Autorisér boksen til trin B</string>
+    <string name="vault_title">Autorisér testboksen</string>
     <string name="vault_subtitle">Åbn beskyttede testdata på denne enhed.</string>
     <string name="resend">Eksportér det gemte svar igen</string>
     <string name="rotate_key">Udskift min testmodtagernøgle</string>
-    <string name="rotate_warning">Dette erstatter din lokale X-Wing-nøgle. Den tidligere nøgle kan kun modtage i op til 24 timer. En genstart, et usikkert ur eller en ny udskiftning afslutter perioden før tid.</string>
+    <string name="rotate_warning">Dette erstatter din lokale X-Wing-nøgle. Den tidligere nøgle kan kun modtage beskeder i op til 24 timer. En genstart, et usikkert ur eller en ny udskiftning afslutter perioden før tid.</string>
     <string name="rotate_waiting">Vil du teste et forsinket svar, skal du først kopiere anmodningen og få den anden part til at eksportere svaret. Udskiftningen fjerner anmodningen fra eksportmappen.</string>
     <string name="update_saved_reply">Når et nøgletilbud læses, fjernes dette svar fra eksportmappen. Et verificeret nøgletilbud blokerer for yderligere eksport af dette svar.</string>
     <string name="update_during_review">Når et nyt nøgletilbud tjekkes, lukkes denne anmodning. Du kan derefter ikke besvare den.</string>
@@ -80,28 +80,28 @@
     <string name="circle_no">Ingen fælles kreds hos Videresender</string>
     <string name="quorum_terms">Én testændring. Indsamler og Stemmegiver er enheder under den samme testidentitet. Version 2 fjerner tilladelsen til testgodkendelse fra Stemmegiver, den anden enhed, i det valgte omfang. Der autoriseres ingen betaling.</string>
     <string name="quorum_instructions">Vælg en særskilt rolle til hver enhed. Brug samme indstilling for omfang og kreds på alle fire.</string>
-    <string name="quorum_disclosure">Videresendelsen fortæller Læser om testidentiteten og ændringen af dens politik. Når du starter, erstattes den tidligere testnøgle og de tidligere ruter. Hold denne skærm åben.</string>
+    <string name="quorum_disclosure">Videresendelsen fortæller Læser om testidentiteten og ændringen af dens politik. Når du starter, erstattes den tidligere testnøgle og de tidligere forbindelser. Hold denne skærm åben.</string>
     <string name="start_quorum">Start quorumtest</string>
     <string name="quorum_settings">Denne enhed er %1$s\nOmfang — %2$s\n%3$s</string>
-    <string name="share_roster">Kopiér out til alle de tre andre enheder, før du fortsætter. Læg én fil ad gangen fra de andre i denne enheds in. %1$s af 3 er læst.</string>
+    <string name="share_roster">Kopiér filen “out” til alle de tre andre enheder, før du fortsætter. Læg én fil ad gangen fra de andre på denne enhed som filen “in”. %1$s af 3 er læst.</string>
     <string name="read_card">Læs næste kort</string>
     <string name="next_intro">Læs næste introduktion</string>
     <string name="quorum_compare">Tjek %1$s af 2. Sammenlign hele koden på alle fire skærme personligt. Tjek alle roller, omfang og kredse. Afslut testen, hvis noget er forskelligt.</string>
     <string name="quorum_match">Alle fire koder og indstillinger er ens</string>
     <string name="propose_vote">Stem for at fjerne testtilladelsen</string>
     <string name="confirm_vote">Tjek enheden og omfanget. Begge stemmer er nødvendige. Denne stemme kræver to autorisationer. Afslut testen, hvis du er uenig.</string>
-    <string name="collect_vote">Kun din stemme er klar. Politikken er ikke ændret. Læg den krypterede stemme fra Stemmegiver i denne enheds in.</string>
-    <string name="vote_ready">Kopiér din krypterede stemme fra out til Indsamler. Én stemme kan ikke ændre politikken. Vent på den fuldstændige hændelse fra Indsamler.</string>
-    <string name="from_collector">Læg den fuldstændige hændelse fra Indsamler i denne enheds in.</string>
-    <string name="from_relay">Læg den videresendte hændelse fra Videresender i denne enheds in.</string>
+    <string name="collect_vote">Kun din stemme er klar. Politikken er ikke ændret. Læg den krypterede stemme fra Stemmegiver på denne enhed som filen “in”.</string>
+    <string name="vote_ready">Kopiér din krypterede stemme fra filen “out” til Indsamler. Én stemme kan ikke ændre politikken. Vent på den fuldstændige hændelse fra Indsamler.</string>
+    <string name="from_collector">Læg den fuldstændige hændelse fra Indsamler på denne enhed som filen “in”.</string>
+    <string name="from_relay">Læg den videresendte hændelse fra Videresender på denne enhed som filen “in”.</string>
     <string name="no_circle_at_relay">Videresender har ingen fælles kreds og kan ikke videresende til dig. Læser kan stadig verificere en indkommende identitetshændelse.</string>
     <string name="apply_vote">Verificér stemmen, og anvend hændelsen</string>
     <string name="apply_event">Verificér og anvend hændelsen</string>
     <string name="event_applied">Begge stemmer er verificeret, og version 2 er anvendt her.</string>
     <string name="event_duplicate">Hændelsen er en dublet. Den lokale politik blev ikke ændret igen.</string>
     <string name="event_conflict">Hændelserne er i konflikt. Flere handlinger er blokeret. Afslut testen på alle fire enheder.</string>
-    <string name="copy_event">Kopiér out til %1$s før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage.</string>
-    <string name="separate_exports">Eksportér særskilt til hver modtager. Den næste eksport erstatter out.</string>
+    <string name="copy_event">Kopiér filen “out” til %1$s før den næste handling. Pact kan ikke bekræfte levering eller kalde en kopi tilbage.</string>
+    <string name="separate_exports">Eksportér særskilt til hver modtager. Den næste eksport erstatter filen “out”.</string>
     <string name="to_voter">Eksportér til Stemmegiver</string>
     <string name="to_relay">Eksportér til Videresender</string>
     <string name="to_reader">Videresend til Læser</string>
@@ -120,7 +120,7 @@
     <string name="admission_read_card">Læs den anden parts kort</string>
     <string name="admission_confirm_peer">Begge de første fingeraftryk er ens</string>
     <string name="admission_read_setup">Læs den krypterede opsætningspakke</string>
-    <string name="admission_confirm_link">Begge de næste fingeraftryk er ens</string>
+    <string name="admission_confirm_link">Begge fingeraftryk i anden runde er ens</string>
     <string name="admission_consent">Tillad, at D1 deler mine kontaktdata med D2</string>
     <string name="admission_admit">Optag denne D2 til test-kontakttjek</string>
     <string name="admission_resend">Send det gemte test-kontakttjek igen</string>

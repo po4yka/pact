@@ -5,7 +5,7 @@
     <string name="welcome_help">Cara kerja Pact</string>
     <string name="welcome_example">Bagaimana cara memeriksa permintaan uang? Contoh ini tidak memasangkan ponsel atau mengirim permintaan.</string>
     <string name="welcome_brand">Pact</string>
-    <string name="welcome_meet">Temui.</string>
+    <string name="welcome_meet">Bertemu.</string>
     <string name="welcome_compare">Bandingkan.</string>
     <string name="welcome_decide">Putuskan.</string>
     <string name="welcome_start">Lihat contoh</string>
@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Mengganti kunci penerima…</string>
     <string name="vault_rotated_recipient">Kunci penerima sudah diganti.</string>
     <string name="vault_recipient_title">Ganti kunci penerima?</string>
-    <string name="vault_intro">Versi Pact ini menyimpan data terenkripsi di perangkat ini.</string>
+    <string name="vault_intro">Versi Pact ini menyimpan data terenkripsi di perangkat ini. Jika Anda menghapus kunci layar, meskipun hanya sebentar, data brankas dan kontak tersimpan akan hilang dan tidak dapat dipulihkan.</string>
     <string name="vault_checking">Memeriksa brankas…</string>
     <string name="vault_retry">Periksa lagi</string>
     <string name="vault_open_security_settings">Buka setelan keamanan</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Konfirmasi penggantian kunci penerima</string>
     <string name="vault_verify_seed">Periksa penyimpanan kunci penerima</string>
     <string name="vault_seed_checked">Kunci penerima tersimpan cocok dengan brankas ini.</string>
-    <string name="vault_unsupported">Android tidak dapat menyediakan perlindungan kunci atau autentikasi yang diperlukan. Periksa dukungan perangkat di bawah.</string>
+    <string name="vault_unsupported">Android tidak dapat menyediakan perlindungan kunci atau autentikasi yang diperlukan. Pilih “Tampilkan detail perangkat” di bawah.</string>
     <string name="vault_locked">Brankas terkunci. Periksa lagi untuk membuka kuncinya.</string>
     <string name="vault_cancelled">Brankas terkunci. Anda dapat mencoba lagi jika sudah siap.</string>
     <string name="vault_invalid">Pact tidak dapat memverifikasi brankas. Biarkan datanya dan periksa perangkat lagi.</string>
     <string name="vault_stale">Brankas berubah. Buka kuncinya lagi.</string>
-    <string name="vault_storage">Pact tidak dapat mengakses brankas. Periksa setelan perangkat Anda lalu coba lagi.</string>
+    <string name="vault_storage">Pact tidak dapat mengakses brankas. Buka kunci perangkat ini lalu periksa lagi. Jika Anda menghapus kunci layar setelah membuat brankas, data brankas tidak dapat dipulihkan. Hanya dalam kasus itu, untuk memulai lagi, hapus penyimpanan Pact di Setelan Android. Tindakan ini menghapus semua data Pact di ponsel ini.</string>
     <string name="vault_malformed">Pact tidak dapat membaca format ini. Periksa brankas lagi.</string>
     <string name="vault_internal">Pact tidak dapat menyelesaikan operasi. Coba lagi.</string>
     <string name="vault_outcome_unknown">Perubahan mungkin sudah tersimpan. Periksa brankas dan buka kuncinya untuk melihat status saat ini. Pact tidak akan mengulang perubahan.</string>
@@ -117,8 +117,8 @@
     <string name="support_no_hardware">Perangkat ini tidak melaporkan adanya perangkat keras terlindung untuk kunci.</string>
     <string name="support_strongbox">Perangkat ini melaporkan adanya chip keamanan terpisah untuk kunci.</string>
     <string name="support_no_strongbox">Perangkat ini tidak melaporkan adanya chip keamanan terpisah. Dalam hal ini, Pact memerlukan perangkat keras terlindung di prosesor utama.</string>
-    <string name="support_mldsa">Perangkat keras terlindung perangkat ini mendukung kunci penandatanganan Pact.</string>
-    <string name="support_no_mldsa">Perangkat keras terlindung perangkat ini tidak mendukung kunci penandatanganan Pact. Brankas memeriksa kunci enkripsinya secara terpisah.</string>
+    <string name="support_mldsa">Perangkat keras terlindung pada perangkat ini mendukung kunci penandatanganan Pact.</string>
+    <string name="support_no_mldsa">Perangkat keras terlindung pada perangkat ini tidak mendukung kunci penandatanganan Pact. Brankas memeriksa kunci enkripsinya secara terpisah.</string>
     <string name="support_confirmation">Android dapat menampilkan konfirmasi di layar sistem terlindung.</string>
     <string name="support_no_confirmation">Android tidak dapat menampilkan konfirmasi di layar sistem terlindung.</string>
     <string name="support_limits">Ini kemampuan sistem. Pact memeriksa tiap kunci brankas sebelum dipakai. Jika perlindungan gagal, gunakan perangkat yang kompatibel.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Pembersihan otomatis — %1$s hari setelah tenggat. Byte yang dapat dibersihkan — %2$s.</string>
     <string name="journal_near_limit">Jurnal hampir penuh. Permintaan baru mungkin tidak muat.</string>
     <string name="journal_clean">Tinjau pembersihan</string>
-    <string name="journal_remove_warning">Hapus permanen data permintaan dan balasan untuk semua operasi yang ditutup, termasuk yang baru? Balasan yang masih tersedia untuk dikirim tetap disimpan. Catatan dan keputusan tetap ada. Pembersihan tidak menyediakan ruang untuk catatan baru.</string>
+    <string name="journal_remove_warning">Hapus permanen data permintaan dan balasan untuk semua operasi yang ditutup, termasuk yang baru? Balasan yang masih tersedia untuk dikirim tetap disimpan. Catatan dan keputusan tetap ada. Pembersihan dapat mengosongkan penyimpanan, tetapi tidak mengurangi jumlah catatan.</string>
     <string name="journal_cleaned">Pembersihan selesai. Periksa kapasitas yang tersedia.</string>
     <string name="journal_removed">Data permintaan dan balasan dihapus.</string>
     <string name="journal_remove">Hapus data entri yang ditutup</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Ditutup karena perubahan kepercayaan</string>
     <string name="journal_check">Tinjauan diperlukan sebelum keputusan.</string>
     <string name="journal_wait">Tunggu jawaban.</string>
-    <string name="journal_retry">Ada balasan tersimpan. Pengiriman memerlukan pemeriksaan baru.</string>
+    <string name="journal_retry">Jawaban sudah disimpan. Jangan menandatangani lagi. Anda tidak dapat mengirimnya dari layar ini.</string>
     <string name="journal_inspect">Periksa hasil yang tersimpan.</string>
     <string name="journal_none">Tidak ada tindakan lagi.</string>
     <string name="journal_reopen">Kunci dan buka kembali brankas sebelum melanjutkan.</string>

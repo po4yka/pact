@@ -30,7 +30,7 @@ public struct PhoneLossGuide: View {
                 )
                 Text(
                     requestsText(
-                        "On the new phone, open the archive before pairing. It restores contacts, history and preferences, without active keys or trust. Pair again in person."
+                        "On the new phone, open the archive before pairing. It gives a read-only copy of contacts, history and preferences, without active keys or trust. Pair again in person."
                     )
                 )
                 Text(requestsText("My phone is lost")).font(.headline).accessibilityAddTraits(

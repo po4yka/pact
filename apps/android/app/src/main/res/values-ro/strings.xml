@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Autorizează accesul la seif</string>
-    <string name="vault_prompt_subtitle">Folosește datele biometrice sau datele de autentificare ale dispozitivului pentru această operațiune cu cheia.</string>
+    <string name="vault_prompt_subtitle">Folosește datele biometrice sau blocarea ecranului pentru a continua.</string>
     <string name="tab_vault">Seif</string>
     <string name="shortcut_open">Deschide Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Încuie seiful</string>

@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">보관함 접근 인증</string>
-    <string name="vault_prompt_subtitle">이 키 작업에는 생체 인식이나 기기 인증 정보를 사용하세요.</string>
+    <string name="vault_prompt_subtitle">계속하려면 생체 인식이나 화면 잠금을 사용하세요.</string>
     <string name="tab_vault">보관함</string>
     <string name="shortcut_open">Pact 열기</string>
     <string name="shortcut_lock_short">보관함 잠금</string>

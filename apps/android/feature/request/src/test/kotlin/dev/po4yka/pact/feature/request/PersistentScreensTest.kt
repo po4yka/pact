@@ -194,7 +194,7 @@ class PersistentScreensTest {
         compose.onNodeWithText("Purpose").performTextInput(CLAIM.purpose)
         compose.onNodeWithText("Review details").performClick()
         compose.onNodeWithText("Edit details").assertIsDisplayed()
-        compose.onNodeWithText("Sign payment question").assertDoesNotExist()
+        compose.onNodeWithText("Sign payment request").assertDoesNotExist()
         compose.onRoot().captureRoboImage("src/test/screenshots/payment_preview.png")
     }
 
@@ -219,7 +219,7 @@ class PersistentScreensTest {
         }
         compose.onNodeWithText("Account").performTextInput("DE89 3704 0044 ")
         compose.onNodeWithText("Review details").performScrollTo().performClick()
-        compose.onNodeWithText("Sign payment question").performScrollTo().performClick()
+        compose.onNodeWithText("Sign payment request").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf("DE8937040044", "DE8937040044"), accounts) }
     }
 }

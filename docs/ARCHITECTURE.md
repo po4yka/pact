@@ -1884,7 +1884,7 @@ The JSON report contains the commit, device model, Android version, hardware lev
 5. Unlock the vault with the device credential. Check the saved name and lock the vault.
 6. In the system settings, remove only the biometric that you added in step 3. Unlock the vault with the original biometric and check the saved name.
 
-Each unlock must open the same vault and show the name saved in step 1. Fail the test if the name changes, Pact asks to create a new vault, or Pact cannot open the vault. For a storage failure, the English UI shows **Vault unavailable** and "Pact cannot access the vault. Check your device settings and try again."
+Each unlock must open the same vault and show the name saved in step 1. Fail the test if the name changes, Pact asks to create a new vault, or Pact cannot open the vault. For a storage failure, the English UI shows **Vault unavailable** and a text that starts with "Pact cannot access the vault. Unlock this device and check again."
 
 Record both results in this table. Copy the commit, device model, Android version and security level from the probe report. Record a pass only if the probe and the manual vault check both pass. For a failure or a skipped test, include the step or test name and the reason. Include the release result in the same change as the release.
 

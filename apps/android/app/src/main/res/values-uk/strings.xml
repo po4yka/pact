@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Дозвольте доступ до сховища</string>
-    <string name="vault_prompt_subtitle">Для цієї операції з ключем скористайтеся біометрією або обліковими даними пристрою.</string>
+    <string name="vault_prompt_subtitle">Щоб продовжити, скористайтеся біометрією або блокуванням екрана.</string>
     <string name="tab_vault">Сховище</string>
     <string name="shortcut_open">Відкрити Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Замкнути сховище</string>

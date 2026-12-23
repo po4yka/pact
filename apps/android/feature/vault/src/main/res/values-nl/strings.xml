@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Ontvangersleutel wordt gewijzigd…</string>
     <string name="vault_rotated_recipient">Ontvangersleutel gewijzigd.</string>
     <string name="vault_recipient_title">Ontvangersleutel roteren?</string>
-    <string name="vault_intro">Deze versie van Pact bewaart versleutelde gegevens op dit apparaat.</string>
+    <string name="vault_intro">Deze versie van Pact bewaart versleutelde gegevens op dit apparaat. Als je de schermvergrendeling verwijdert, ook al is het maar even, gaan de kluisgegevens en opgeslagen contacten verloren en kunnen ze niet worden hersteld.</string>
     <string name="vault_checking">Kluis wordt gecontroleerd…</string>
     <string name="vault_retry">Opnieuw controleren</string>
     <string name="vault_open_security_settings">Beveiligingsinstellingen openen</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Rotatie van de ontvangersleutel bevestigen</string>
     <string name="vault_verify_seed">Opslag van de ontvangersleutel controleren</string>
     <string name="vault_seed_checked">De opgeslagen ontvangersleutel hoort bij deze kluis.</string>
-    <string name="vault_unsupported">Android kon de vereiste sleutelbeveiliging of verificatie niet bieden. Controleer hieronder de ondersteuning van het apparaat.</string>
+    <string name="vault_unsupported">Android kon de vereiste sleutelbeveiliging of verificatie niet bieden. Kies hieronder “Apparaatdetails tonen”.</string>
     <string name="vault_locked">De kluis is vergrendeld. Controleer hem opnieuw om te ontgrendelen.</string>
     <string name="vault_cancelled">De kluis is vergrendeld. Je kunt het opnieuw proberen als je klaar bent.</string>
     <string name="vault_invalid">Pact kan de kluis niet verifiëren. Bewaar de gegevens en controleer het apparaat opnieuw.</string>
     <string name="vault_stale">De kluis is veranderd. Ontgrendel hem opnieuw.</string>
-    <string name="vault_storage">Pact heeft geen toegang tot de kluis. Controleer je apparaatinstellingen en probeer het opnieuw.</string>
+    <string name="vault_storage">Pact heeft geen toegang tot de kluis. Ontgrendel dit apparaat en controleer opnieuw. Als je de schermvergrendeling hebt verwijderd nadat je de kluis had gemaakt, kunnen de gegevens ervan niet worden hersteld. Wis alleen in dat geval, om opnieuw te beginnen, de opslag van Pact in de Android-instellingen. Daarmee worden alle Pact-gegevens op deze telefoon verwijderd.</string>
     <string name="vault_malformed">Pact kan deze indeling niet lezen. Controleer de kluis opnieuw.</string>
     <string name="vault_internal">Pact kon de bewerking niet voltooien. Probeer het opnieuw.</string>
     <string name="vault_outcome_unknown">De wijziging is mogelijk opgeslagen. Controleer de kluis en ontgrendel hem om de huidige status te zien. Pact herhaalt de wijziging niet.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Automatisch opschonen — %1$s dagen na de deadline. Bytes die kunnen worden opgeschoond — %2$s.</string>
     <string name="journal_near_limit">Het journaal is bijna vol. Een nieuw verzoek past mogelijk niet.</string>
     <string name="journal_clean">Opschonen bekijken</string>
-    <string name="journal_remove_warning">Verzoek- en antwoordgegevens van alle gesloten bewerkingen, ook recente, permanent verwijderen? Antwoorden die nog kunnen worden afgeleverd, blijven bewaard. Records en beslissingen blijven. Opschonen maakt geen ruimte voor nieuwe records.</string>
+    <string name="journal_remove_warning">Verzoek- en antwoordgegevens van alle gesloten bewerkingen, ook recente, permanent verwijderen? Antwoorden die nog kunnen worden afgeleverd, blijven bewaard. Records en beslissingen blijven. Opschonen kan opslagruimte vrijmaken, maar verlaagt het aantal records niet.</string>
     <string name="journal_cleaned">Opschonen voltooid. Controleer de beschikbare capaciteit.</string>
     <string name="journal_removed">Verzoek- en antwoordgegevens verwijderd.</string>
     <string name="journal_remove">Gegevens van gesloten vermeldingen verwijderen</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Gesloten door een vertrouwenswijziging</string>
     <string name="journal_check">Controle is vereist vóór een beslissing.</string>
     <string name="journal_wait">Wacht op een antwoord.</string>
-    <string name="journal_retry">Er is een opgeslagen antwoord. Aflevering vereist een nieuwe controle.</string>
+    <string name="journal_retry">Er is een antwoord opgeslagen. Onderteken niet opnieuw. Je kunt het niet vanaf dit scherm sturen.</string>
     <string name="journal_inspect">Controleer de opgeslagen uitkomst.</string>
     <string name="journal_none">Geen verdere actie.</string>
     <string name="journal_reopen">Vergrendel de kluis en open hem opnieuw voordat je verdergaat.</string>

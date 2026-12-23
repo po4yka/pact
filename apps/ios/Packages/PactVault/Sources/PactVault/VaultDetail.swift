@@ -103,8 +103,12 @@ struct VaultDetail: View {
                     }
                 }
             } footer: {
-                Text(vaultText("Locking the vault discards the unsaved name."))
-                    .foregroundStyle(Color(uiColor: .label))
+                Text(
+                    vaultText(
+                        "The unsaved name is lost if the vault locks, for example when you leave this tab or the app."
+                    )
+                )
+                .foregroundStyle(Color(uiColor: .label))
             }
         } else {
             completion(.saveName)

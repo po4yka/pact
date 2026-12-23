@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Подтвердить доступ к хранилищу</string>
-    <string name="vault_prompt_subtitle">Для операции с ключом используйте биометрию или код устройства.</string>
+    <string name="vault_prompt_subtitle">Чтобы продолжить, используйте биометрию или блокировку экрана.</string>
     <string name="tab_vault">Хранилище</string>
     <string name="shortcut_open">Открыть Pact</string>
     <string name="shortcut_lock_short">Заблокировать</string>
