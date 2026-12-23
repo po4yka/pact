@@ -141,7 +141,12 @@
                         Text(record.status.text(for: record.intent))
                         Text(
                             record.created,
-                            format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                            format: Date.FormatStyle(
+                                date: .abbreviated,
+                                time: .shortened,
+                                locale: .current.latinDigits,
+                                calendar: Calendar(identifier: .gregorian)
+                            )
                         )
                         .font(.subheadline)
                     }

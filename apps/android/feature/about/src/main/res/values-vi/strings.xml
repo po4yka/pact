@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Giới thiệu về Pact</string>
+    <string name="about_core_version_label">Phiên bản lõi Rust</string>
+    <string name="about_profiles_title">Hồ sơ mã hóa</string>
+    <string name="about_profiles_note">Các định dạng hồ sơ này đang được thẩm định.</string>
+    <string name="about_loading">Đang tải</string>
+    <string name="about_retry">Thử lại</string>
+    <string name="about_technical">Chi tiết kỹ thuật</string>
+    <string name="profile_used">Được dùng trong phiên bản này</string>
+    <string name="profile_unused">Không dùng trong phiên bản này</string>
+    <string name="profile_select">Chọn một hồ sơ</string>
+    <string name="profile_back">Quay lại danh sách hồ sơ</string>
+    <string name="profile_title">Hồ sơ</string>
+    <string name="profile_status_label">Trạng thái</string>
+    <string name="profile_unknown">Phiên bản Pact này không biết hồ sơ này.</string>
+    <string name="profile_purpose_signature">Chữ ký số</string>
+    <string name="profile_purpose_capsule_encryption">Mã hóa gói tin</string>
+    <string name="profile_purpose_local_storage_encryption">Mã hóa két</string>
+    <string name="profile_status_implemented_candidate">Ứng viên đã triển khai</string>
+    <string name="profile_status_implemented_candidate_description">Pact dùng ứng viên này để mã hóa dữ liệu két trên thiết bị. Định dạng của nó đang được thẩm định.</string>
+    <string name="profile_status_candidate">Ứng viên</string>
+    <string name="profile_status_candidate_description">Hồ sơ này đang được thẩm định. Phiên bản Pact này không dùng nó.</string>
+    <string name="error_unsupported_capability">Thiết bị này hoặc phiên bản Pact này không có khả năng cần thiết.</string>
+    <string name="error_locked">Pact đang khóa.</string>
+    <string name="error_cancelled">Thao tác đã bị hủy.</string>
+    <string name="error_invalid_evidence">Một bằng chứng không hợp lệ. Pact đã từ chối thao tác.</string>
+    <string name="error_stale_state">Dữ liệu không còn hiện hành. Pact đã từ chối thao tác.</string>
+    <string name="error_storage_failure">Pact không đọc hoặc ghi được dữ liệu của mình.</string>
+    <string name="error_malformed_input">Dữ liệu sai định dạng. Pact đã từ chối.</string>
+    <string name="error_internal_failure">Pact gặp lỗi nội bộ. Thao tác không có kết quả.</string>
+    <string name="error_outcome_unknown">Pact không xác nhận được kết quả. Mở lại dữ liệu để xem trạng thái hiện tại.</string>
+    <string name="about_token_label">Con dấu Pact tách đôi</string>
+    <string name="about_token_open">Tách hai nửa</string>
+    <string name="about_token_close">Ghép hai nửa lại</string>
+    <string name="about_token_apart">Đang tách rời</string>
+    <string name="about_token_aligned">Đã khớp</string>
+    <string name="about_token_story">Đường cắt và con dấu cho thấy hai nửa của một thỏa thuận khớp với nhau ra sao. Trong Pact, bạn và liên hệ so sánh mã.</string>
+    <string name="about_token_hint">Chạm vào con dấu hoặc kéo sang ngang.</string>
+    <string name="about_token_tap">Chạm vào con dấu để tách hoặc ghép hai nửa.</string>
+    <string name="diagnostics">Chẩn đoán</string>
+    <string name="diagnostics_policy">Trao đổi đang tắt trong bản phát hành. Các hồ sơ giao thức vẫn cần được phê duyệt.</string>
+    <string name="diagnostics_format">Mở khóa két và mở Nhật ký cục bộ để xem định dạng hiện tại. Nâng cấp két có định dạng cũ để dùng nhật ký.</string>
+    <string name="diagnostics_report">Báo cáo bản dựng</string>
+    <string name="diagnostics_privacy">Chỉ báo cáo này được chia sẻ. Kết quả kiểm tra thiết bị ở lại trên điện thoại này.</string>
+    <string name="diagnostics_share">Chia sẻ báo cáo bản dựng</string>
+    <string name="diagnostics_close">Đóng</string>
+    <string name="diagnostics_unavailable">Pact không đọc được phiên bản lõi.</string>
+    <string name="diagnostics_share_failed">Pact không mở được trình đơn chia sẻ.</string>
+</resources>

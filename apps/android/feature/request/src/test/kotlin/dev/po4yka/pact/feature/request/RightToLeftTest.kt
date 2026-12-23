@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import android.content.pm.ApplicationInfo
+import android.provider.Settings
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
@@ -28,8 +29,8 @@ import org.robolectric.annotation.GraphicsMode
 private const val SHOTS = "src/test/screenshots"
 
 /**
- * A payment review on a device in Arabic. The application has no Arabic texts. The manifest of a
- * library test does not support RTL and the dialog window reads its flag, so the test sets it.
+ * A payment review on a device in a right-to-left language without texts (Hebrew). The manifest of
+ * a library test does not support RTL and the dialog window reads its flag, so the test sets it.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -37,6 +38,11 @@ class RightToLeftTest {
     init {
         val info = RuntimeEnvironment.getApplication().applicationInfo
         info.flags = info.flags or ApplicationInfo.FLAG_SUPPORTS_RTL
+        Settings.System.putString(
+            RuntimeEnvironment.getApplication().contentResolver,
+            Settings.System.TIME_12_24,
+            "12",
+        )
     }
 
     @get:Rule val compose = createComposeRule()
@@ -63,7 +69,7 @@ class RightToLeftTest {
     }
 
     @Test
-    @Config(qualifiers = "ar-rEG-ldrtl-w390dp-h1200dp-xhdpi")
+    @Config(qualifiers = "iw-rIL-ldrtl-w390dp-h1200dp-xhdpi")
     fun theReviewKeepsTheTermsAndTheEnglishDate() {
         show(DecisionState.Reviewing)
         compose.onNodeWithText("Answer by Dec 17, 2026", substring = true).assertIsDisplayed()
@@ -71,7 +77,7 @@ class RightToLeftTest {
     }
 
     @Test
-    @Config(qualifiers = "ar-rEG-ldrtl-w390dp-h480dp-xhdpi")
+    @Config(qualifiers = "iw-rIL-ldrtl-w390dp-h480dp-xhdpi")
     fun theConfirmationKeepsTheTermsAndTheScrollBarBesideThem() {
         show(DecisionState.Confirming)
         compose

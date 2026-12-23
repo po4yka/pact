@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
+import PactDesign
 import SwiftUI
 
 struct HistoryLookup {
@@ -74,14 +75,21 @@ struct RequestHistory: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: record.device).font(.headline)
-                        Text(verbatim: record.fingerprint).font(.caption.monospaced())
+                        Text(verbatim: record.fingerprint.inValueOrder()).font(
+                            .caption.monospaced()
+                        )
                         if let intent = record.status.title(for: record.intent) {
                             Text(intent)
                         }
                         Text(record.status.text(for: record.intent))
                         Text(
                             record.created,
-                            format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                            format: Date.FormatStyle(
+                                date: .abbreviated,
+                                time: .shortened,
+                                locale: .current.latinDigits,
+                                calendar: Calendar(identifier: .gregorian)
+                            )
                         )
                         .font(.subheadline).monospacedDigit()
                     }
@@ -156,7 +164,15 @@ struct RemoteVerificationLabel: View {
             Text(requestsText("Remote · Contact checks only"))
             Text(remoteMethod(method))
             if let verifiedAt {
-                Text(verifiedAt, format: Date.FormatStyle(date: .abbreviated, time: .shortened))
+                Text(
+                    verifiedAt,
+                    format: Date.FormatStyle(
+                        date: .abbreviated,
+                        time: .shortened,
+                        locale: .current.latinDigits,
+                        calendar: Calendar(identifier: .gregorian)
+                    )
+                )
             }
         }
     }

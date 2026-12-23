@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Oefenen</string>
+    <string name="request_lesson">Een antwoord lezen</string>
+    <string name="request_notice">Alleen oefenen. Deze oefening stuurt geen verzoeken.</string>
+    <string name="request_question">Wat kun je concluderen?</string>
+    <string name="contact_lesson">Twee codes vergelijken</string>
+    <string name="contact_notice">Voorbeeldcodes. Er worden geen apparaten gekoppeld.</string>
+    <string name="contact_instruction">Vergelijk elk paar. Markeringen helpen alleen om je plaats bij te houden.</string>
+    <string name="contact_same">Alle rijen komen overeen</string>
+    <string name="contact_explain">Bij een persoonlijke controle toont elke telefoon één kolom. Vergelijk rijen met hetzelfde nummer. Stop als een teken verschilt.</string>
+    <string name="contact_equal">Alle rijen komen overeen. Bij een echte controle bevestig je ook wie er bij je is.</string>
+    <string name="contact_difference">De codes verschillen in rij %1$s. Stop de vergelijking.</string>
+    <string name="contact_row">Rij %1$s</string>
+    <string name="contact_retry">Nieuwe codes</string>
+    <string name="lesson_correct">Juist</string>
+    <string name="lesson_review">Bekijk de uitleg</string>
+    <string name="lesson_next">Volgend voorbeeld</string>
+    <string name="lesson_reset">Opnieuw beginnen</string>
+    <string name="lesson_count">Voorbeeld %1$s van %2$s</string>
+    <string name="request_decline">Het apparaat heeft een weigering ondertekend. Beide handtekeningen zijn geldig.</string>
+    <string name="request_decline_why">De handtekeningen tonen welke apparaatsleutels het antwoord hebben ondertekend. Het apparaat heeft het verzoek geweigerd.</string>
+    <string name="request_expired">De deadline verstreek voordat het antwoord aankwam.</string>
+    <string name="request_expired_why">Een te laat antwoord kan dit verzoek niet bevestigen. Start zo nodig een nieuwe controle.</string>
+    <string name="request_invalid">Een handtekening komt niet overeen met de verwachte sleutel.</string>
+    <string name="request_invalid_why">Je kunt niet op dit antwoord vertrouwen. Controleer de sleutels samen, persoonlijk.</string>
+    <string name="request_unknown">De app sloot voordat die het resultaat van het versturen van een antwoord kon verifiëren.</string>
+    <string name="request_unknown_why">Controleer de opgeslagen status voordat je het opnieuw probeert. Een onderbreking bewijst niet dat het versturen is mislukt.</string>
+    <string name="request_approve">Het apparaat heeft een goedkeuring ondertekend. Beide handtekeningen en de deadlinecontrole zijn geslaagd.</string>
+    <string name="request_approve_why">Het apparaat heeft dit verzoek goedgekeurd. Dit bewijst niet dat er een betaling heeft plaatsgevonden.</string>
+    <string name="approved">Verzoek goedgekeurd</string>
+    <string name="declined">Verzoek geweigerd</string>
+    <string name="invalid">Antwoord kon niet worden geverifieerd</string>
+    <string name="expired">Deadline verstreken</string>
+    <string name="unknown">Uitkomst onbekend</string>
+    <string name="requests_title">Voorbeeldantwoord</string>
+    <string name="contacts_title">Voorbeeldcodes</string>
+    <string name="lesson_your_answer">Jouw antwoord: %1$s</string>
+    <string name="lesson_correct_answer">Juiste antwoord: %1$s</string>
+    <string name="contact_marked">Gemarkeerde rijen: %1$s van %2$s</string>
+    <string name="contact_different">De codes verschillen</string>
+    <string name="contact_which">Welke rij verschilt?</string>
+    <string name="contact_back">Terug naar de codes</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Nowa prośba</string>
+    <string name="camera_unavailable">Pact nie może teraz odczytywać kodów aparatem. Zamknij ten ekran i spróbuj ponownie albo użyj pliku, jeśli ten ekran daje taką możliwość.</string>
+    <string name="welcome_practice_text">W tej wersji testowej możesz skonfigurować sejf, sparować się z kontaktem i wysyłać prośby. Ćwiczenia używają przykładowych danych. Nigdy nie parują telefonów ani nie wysyłają próśb.</string>
+</resources>

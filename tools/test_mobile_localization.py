@@ -6,7 +6,7 @@ PLURALS has the CLDR cardinal categories. In the languages of ONE_IS_1, the
 category "one" is only the number 1, so a text can leave the number out.
 QUALIFIERS has the Android folders that differ from the tag: the Compose
 libraries have Chinese texts only with a region, and the resource filter drops
-them when it names a script.
+them when it names a script. Android knows Indonesian by its old code.
 """
 
 from __future__ import annotations
@@ -29,13 +29,21 @@ PLURALS = {
     "fr": {"one", "many", "other"},
     "it": {"one", "many", "other"},
     "pt": {"one", "many", "other"},
+    "ar": {"zero", "one", "two", "few", "many", "other"},
+    "hi": {"one", "other"},
+    "nl": {"one", "other"},
+    "pl": {"one", "few", "many", "other"},
     "ru": {"one", "few", "many", "other"},
+    "uk": {"one", "few", "many", "other"},
+    "id": {"other"},
+    "th": {"other"},
+    "vi": {"other"},
     "ja": {"other"},
     "ko": {"other"},
     "zh": {"other"},
 }
-ONE_IS_1 = {"en", "de", "tr", "es", "it"}
-QUALIFIERS = {"zh-Hans": "zh-rCN", "zh-Hant": "zh-rTW"}
+ONE_IS_1 = {"en", "ar", "de", "nl", "pl", "tr", "es", "it"}
+QUALIFIERS = {"id": "in", "zh-Hans": "zh-rCN", "zh-Hant": "zh-rTW"}
 TEXT_ELEMENTS = ("string", "plurals", "string-array")
 
 

@@ -49,7 +49,7 @@ struct DeviceIdentity: View {
                 .accessibilityAddTraits(alias == nil ? .isHeader : [])
             Text(requestsText("Device fingerprint"))
                 .font(.subheadline)
-            Text(verbatim: fingerprint)
+            Text(verbatim: fingerprint.inValueOrder())
                 .font(.callout.monospaced())
         }
         .lineLimit(nil)

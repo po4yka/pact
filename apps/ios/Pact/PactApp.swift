@@ -18,6 +18,7 @@ struct PactApp: App {
     var body: some Scene {
         WindowGroup {
             root
+                .environment(\.locale, Locale.autoupdatingCurrent.latinDigits)
                 .environment(\.pactCore, delegate.composition.core)
                 .privacyCover { capture in
                     delegate.composition.vault.setScreenVisible(capture == .notCaptured)

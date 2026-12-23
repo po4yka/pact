@@ -154,7 +154,7 @@ struct VaultOverview: View {
     }
 
     private func generation(_ number: UInt64) -> some View {
-        Text(vaultText("Key version \(number.formatted())"))
+        Text(vaultText("Key version \(String(number))"))
             .font(.subheadline)
             .monospacedDigit()
             .countTransition(number, reduceMotion: reduceMotion)

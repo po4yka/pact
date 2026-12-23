@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Вправи</string>
+    <string name="request_lesson">Прочитати відповідь</string>
+    <string name="request_notice">Лише вправа. Вона не надсилає жодних запитів.</string>
+    <string name="request_question">Який висновок можна зробити?</string>
+    <string name="contact_lesson">Порівняти два коди</string>
+    <string name="contact_notice">Зразкові коди. Жодні пристрої не прив’язані.</string>
+    <string name="contact_instruction">Порівняйте кожну пару. Позначки лише допомагають не збитися.</string>
+    <string name="contact_same">Усі рядки збігаються</string>
+    <string name="contact_explain">Під час особистої зустрічі кожен телефон показує один стовпець. Порівняйте рядки з однаковими номерами. Зупиніться, якщо відрізняється хоча б один символ.</string>
+    <string name="contact_equal">Усі рядки збігаються. Справжня перевірка також вимагає, щоб ви підтвердили, хто поруч із вами.</string>
+    <string name="contact_difference">Коди відрізняються в рядку %1$s. Припиніть порівняння.</string>
+    <string name="contact_row">Рядок %1$s</string>
+    <string name="contact_retry">Нові коди</string>
+    <string name="lesson_correct">Правильно</string>
+    <string name="lesson_review">Перегляньте пояснення</string>
+    <string name="lesson_next">Наступний приклад</string>
+    <string name="lesson_reset">Почати знову</string>
+    <string name="lesson_count">Приклад %1$s з %2$s</string>
+    <string name="request_decline">Пристрій підписав відмову. Обидва підписи дійсні.</string>
+    <string name="request_decline_why">Підписи показують, які ключі пристрою підписали відповідь. Пристрій відхилив запит.</string>
+    <string name="request_expired">Кінцевий термін минув до надходження відповіді.</string>
+    <string name="request_expired_why">Запізніла відповідь не може підтвердити цей запит. За потреби розпочніть нову перевірку.</string>
+    <string name="request_invalid">Підпис не відповідає очікуваному ключу.</string>
+    <string name="request_invalid_why">На цю відповідь не можна покладатися. Перевірте ключі разом під час особистої зустрічі.</string>
+    <string name="request_unknown">Застосунок закрився, перш ніж зміг перевірити результат надсилання відповіді.</string>
+    <string name="request_unknown_why">Перш ніж спробувати знову, перевірте збережений стан. Переривання не доводить, що надсилання не вдалося.</string>
+    <string name="request_approve">Пристрій підписав схвалення. Обидва підписи й кінцевий термін пройшли перевірку.</string>
+    <string name="request_approve_why">Пристрій схвалив цей запит. Це не доводить, що платіж відбувся.</string>
+    <string name="approved">Запит схвалено</string>
+    <string name="declined">Запит відхилено</string>
+    <string name="invalid">Відповідь не вдалося перевірити</string>
+    <string name="expired">Кінцевий термін минув</string>
+    <string name="unknown">Результат невідомий</string>
+    <string name="requests_title">Зразкова відповідь</string>
+    <string name="contacts_title">Зразкові коди</string>
+    <string name="lesson_your_answer">Ваша відповідь: %1$s</string>
+    <string name="lesson_correct_answer">Правильна відповідь: %1$s</string>
+    <string name="contact_marked">Позначено рядків: %1$s з %2$s</string>
+    <string name="contact_different">Коди різні</string>
+    <string name="contact_which">Який рядок відрізняється?</string>
+    <string name="contact_back">Назад до кодів</string>
+</resources>

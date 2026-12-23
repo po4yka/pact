@@ -219,6 +219,14 @@
 				tr,
 				"zh-Hans",
 				"zh-Hant",
+				hi,
+				id,
+				nl,
+				pl,
+				th,
+				uk,
+				vi,
+				ar,
 				Base,
 			);
 			mainGroup = A1C0DE000000000000000070;

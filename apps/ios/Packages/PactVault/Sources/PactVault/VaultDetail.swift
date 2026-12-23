@@ -147,7 +147,7 @@ struct VaultDetail: View {
     private func keySummary(_ generation: UInt64, explanation: LocalizedStringResource) -> some View
     {
         Section {
-            Text(vaultText("Key version \(generation.formatted())"))
+            Text(vaultText("Key version \(String(generation))"))
                 .font(.headline)
                 .monospacedDigit()
                 .countTransition(generation, reduceMotion: reduceMotion)
@@ -173,7 +173,7 @@ struct VaultDetail: View {
         if let previous = status.retiringGeneration {
             Text(
                 vaultText(
-                    "At the last check, Pact retained recipient key version \(previous.formatted())."
+                    "At the last check, Pact retained recipient key version \(String(previous))."
                 )
             )
             .font(.callout)

@@ -14,8 +14,11 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import java.text.DateFormat
+import java.util.Date
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,7 +32,7 @@ class TextDirectionTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    @Config(qualifiers = "ar-rEG-ldrtl-w390dp-h700dp")
+    @Config(qualifiers = "iw-rIL-ldrtl-w390dp-h700dp")
     fun aRightToLeftLayoutKeepsTheOrderOfCriticalValues() {
         val id = "01234567 89abcdef 01234567 89abcdef"
         compose.setContent {
@@ -80,8 +83,19 @@ class TextDirectionTest {
     }
 
     @Test
-    @Config(qualifiers = "ar-rEG")
+    @Config(qualifiers = "iw-rIL")
     fun aLanguageWithoutTextsUsesTheEnglishLocale() = assertTextLocale("en")
+
+    @Test
+    @Config(qualifiers = "ar-rEG")
+    fun anArabicRegionFormatsADateWithTheDigitsOfTheOtherPhone() {
+        var locale = Locale.ROOT
+        compose.setContent { locale = textLocale() }
+        compose.waitForIdle()
+        assertEquals("ar", locale.language)
+        val date = DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date(15_000_000_000))
+        assertTrue(date, date.contains("1970"))
+    }
 
     @Test
     @Config(qualifiers = "ru-rRU")

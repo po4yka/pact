@@ -64,7 +64,7 @@ public struct TermsRow: View {
     /// The title and the full value.
     public var body: some View {
         LabeledContent {
-            Text(verbatim: value)
+            Text(verbatim: value.inValueOrder())
                 .font(valueFont)
                 .monospacedDigit(style == .tabularFigures || style == .amount)
                 .foregroundStyle(.primary)

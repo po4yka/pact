@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">अभ्यास</string>
+    <string name="request_lesson">जवाब पढ़ें</string>
+    <string name="request_notice">सिर्फ़ अभ्यास। इस अभ्यास में कोई अनुरोध नहीं भेजा जाता।</string>
+    <string name="request_question">इससे क्या नतीजा निकाला जा सकता है?</string>
+    <string name="contact_lesson">दो कोड का मिलान करें</string>
+    <string name="contact_notice">सैंपल कोड। कोई डिवाइस लिंक नहीं है।</string>
+    <string name="contact_instruction">हर जोड़े का मिलान करें। निशान सिर्फ़ आपकी जगह याद रखने में मदद करते हैं।</string>
+    <string name="contact_same">सभी पंक्तियाँ मेल खाती हैं</string>
+    <string name="contact_explain">आमने-सामने होने पर हर फ़ोन एक कॉलम दिखाता है। एक ही नंबर वाली पंक्तियों का मिलान करें। एक भी कैरेक्टर अलग हो तो रुक जाएँ।</string>
+    <string name="contact_equal">सभी पंक्तियाँ मेल खाती हैं। असली जाँच में यह पुष्टि भी ज़रूरी है कि आपके साथ कौन है।</string>
+    <string name="contact_difference">पंक्ति %1$s में कोड अलग हैं। मिलान रोक दें।</string>
+    <string name="contact_row">पंक्ति %1$s</string>
+    <string name="contact_retry">नए कोड</string>
+    <string name="lesson_correct">सही</string>
+    <string name="lesson_review">स्पष्टीकरण देखें</string>
+    <string name="lesson_next">अगला उदाहरण</string>
+    <string name="lesson_reset">फिर से शुरू करें</string>
+    <string name="lesson_count">%2$s में से उदाहरण %1$s</string>
+    <string name="request_decline">डिवाइस ने इनकार पर हस्ताक्षर किए। दोनों हस्ताक्षर मान्य हैं।</string>
+    <string name="request_decline_why">हस्ताक्षर दिखाते हैं कि किन डिवाइस कुंजियों ने जवाब पर हस्ताक्षर किए। डिवाइस ने अनुरोध अस्वीकार किया।</string>
+    <string name="request_expired">जवाब आने से पहले समय-सीमा बीत गई।</string>
+    <string name="request_expired_why">देर से आया जवाब इस अनुरोध की पुष्टि नहीं कर सकता। ज़रूरत हो तो नई जाँच शुरू करें।</string>
+    <string name="request_invalid">एक हस्ताक्षर अपेक्षित कुंजी से मेल नहीं खाता।</string>
+    <string name="request_invalid_why">इस जवाब पर भरोसा नहीं किया जा सकता। आमने-सामने मिलकर कुंजियाँ जाँचें।</string>
+    <string name="request_unknown">जवाब भेजने का नतीजा सत्यापित होने से पहले ऐप बंद हो गया।</string>
+    <string name="request_unknown_why">फिर कोशिश करने से पहले सेव की गई स्थिति जाँचें। रुकावट से यह साबित नहीं होता कि भेजना फ़ेल हुआ।</string>
+    <string name="request_approve">डिवाइस ने मंज़ूरी पर हस्ताक्षर किए। दोनों हस्ताक्षर और समय-सीमा की जाँच पास हुई।</string>
+    <string name="request_approve_why">डिवाइस ने इस अनुरोध को मंज़ूरी दी। इससे यह साबित नहीं होता कि कोई भुगतान हुआ।</string>
+    <string name="approved">अनुरोध मंज़ूर हुआ</string>
+    <string name="declined">अनुरोध अस्वीकार हुआ</string>
+    <string name="invalid">जवाब सत्यापित नहीं हो सका</string>
+    <string name="expired">समय-सीमा बीत गई</string>
+    <string name="unknown">नतीजा पता नहीं</string>
+    <string name="requests_title">सैंपल जवाब</string>
+    <string name="contacts_title">सैंपल कोड</string>
+    <string name="lesson_your_answer">आपका जवाब: %1$s</string>
+    <string name="lesson_correct_answer">सही जवाब: %1$s</string>
+    <string name="contact_marked">निशान लगी पंक्तियाँ: %2$s में से %1$s</string>
+    <string name="contact_different">कोड अलग हैं</string>
+    <string name="contact_which">कौन सी पंक्ति अलग है?</string>
+    <string name="contact_back">कोड पर वापस जाएँ</string>
+</resources>

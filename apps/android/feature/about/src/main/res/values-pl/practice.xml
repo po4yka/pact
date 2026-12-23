@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Ćwiczenia</string>
+    <string name="request_lesson">Odczytaj odpowiedź</string>
+    <string name="request_notice">Tylko ćwiczenie. To ćwiczenie nie wysyła próśb.</string>
+    <string name="request_question">Jaki z tego wniosek?</string>
+    <string name="contact_lesson">Porównaj dwa kody</string>
+    <string name="contact_notice">Przykładowe kody. Żadne urządzenia nie są sparowane.</string>
+    <string name="contact_instruction">Porównaj każdą parę. Oznaczenia tylko pomagają nie zgubić miejsca.</string>
+    <string name="contact_same">Wszystkie wiersze są zgodne</string>
+    <string name="contact_explain">Przy spotkaniu osobistym każdy telefon pokazuje jedną kolumnę. Porównujcie wiersze o tym samym numerze. Przerwijcie, jeśli różni się choć jeden znak.</string>
+    <string name="contact_equal">Wszystkie wiersze są zgodne. Przy prawdziwym sprawdzeniu trzeba też potwierdzić, kto jest z Tobą.</string>
+    <string name="contact_difference">Kody różnią się w wierszu %1$s. Przerwij porównywanie.</string>
+    <string name="contact_row">Wiersz %1$s</string>
+    <string name="contact_retry">Nowe kody</string>
+    <string name="lesson_correct">Poprawnie</string>
+    <string name="lesson_review">Sprawdź wyjaśnienie</string>
+    <string name="lesson_next">Następny przykład</string>
+    <string name="lesson_reset">Zacznij od nowa</string>
+    <string name="lesson_count">Przykład %1$s z %2$s</string>
+    <string name="request_decline">Urządzenie podpisało odmowę. Oba podpisy są ważne.</string>
+    <string name="request_decline_why">Podpisy pokazują, którymi kluczami urządzenia podpisano odpowiedź. Urządzenie odrzuciło prośbę.</string>
+    <string name="request_expired">Termin minął, zanim dotarła odpowiedź.</string>
+    <string name="request_expired_why">Spóźniona odpowiedź nie może potwierdzić tej prośby. W razie potrzeby rozpocznij nowe sprawdzenie.</string>
+    <string name="request_invalid">Podpis nie pasuje do oczekiwanego klucza.</string>
+    <string name="request_invalid_why">Nie można polegać na tej odpowiedzi. Sprawdźcie klucze razem, osobiście.</string>
+    <string name="request_unknown">Aplikacja zamknęła się, zanim mogła zweryfikować wynik wysyłania odpowiedzi.</string>
+    <string name="request_unknown_why">Sprawdź zapisany stan, zanim spróbujesz ponownie. Przerwanie nie dowodzi, że wysyłanie się nie powiodło.</string>
+    <string name="request_approve">Urządzenie podpisało zatwierdzenie. Oba podpisy i termin przeszły kontrolę.</string>
+    <string name="request_approve_why">Urządzenie zatwierdziło tę prośbę. To nie dowodzi, że płatność została wykonana.</string>
+    <string name="approved">Prośba zatwierdzona</string>
+    <string name="declined">Prośba odrzucona</string>
+    <string name="invalid">Nie można było zweryfikować odpowiedzi</string>
+    <string name="expired">Termin minął</string>
+    <string name="unknown">Wynik nieznany</string>
+    <string name="requests_title">Przykładowa odpowiedź</string>
+    <string name="contacts_title">Przykładowe kody</string>
+    <string name="lesson_your_answer">Twoja odpowiedź: %1$s</string>
+    <string name="lesson_correct_answer">Poprawna odpowiedź: %1$s</string>
+    <string name="contact_marked">Oznaczone wiersze: %1$s z %2$s</string>
+    <string name="contact_different">Kody są różne</string>
+    <string name="contact_which">Który wiersz się różni?</string>
+    <string name="contact_back">Wróć do kodów</string>
+</resources>

@@ -358,7 +358,7 @@
                 }
                 if !first {
                     Text(requestsText("Device and fingerprint")).font(.headline)
-                    Text(verbatim: peer).font(.callout.monospaced())
+                    Text(verbatim: peer.inValueOrder()).font(.callout.monospaced())
                     Text(requestsText("Remote · Contact checks only"))
                 }
                 Button(

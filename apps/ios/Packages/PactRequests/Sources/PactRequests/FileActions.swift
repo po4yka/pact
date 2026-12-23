@@ -3,6 +3,7 @@
 #if DEBUG
     public import Foundation
     import PactCoreFFI
+    import PactDesign
     import SwiftUI
 
     extension SavedInbox {
@@ -92,7 +93,9 @@
                         checkButton(pending)
                     } else if let inbox, let contact = inbox.selectedContact {
                         Text(verbatim: contact.name).font(.headline)
-                        Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                        Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                            .caption.monospaced()
+                        )
                         Button(requestsText("Verify file with this device")) {
                             Task { await directory.verify(inbox) }
                         }

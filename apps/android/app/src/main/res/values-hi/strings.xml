@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">वॉल्ट का ऐक्सेस अधिकृत करें</string>
+    <string name="vault_prompt_subtitle">इस कुंजी कार्रवाई के लिए अपना बायोमेट्रिक या डिवाइस क्रेडेंशियल इस्तेमाल करें।</string>
+    <string name="tab_vault">वॉल्ट</string>
+    <string name="shortcut_open">Pact खोलें</string>
+    <string name="shortcut_lock_short">वॉल्ट लॉक करें</string>
+    <string name="shortcut_lock_long">वॉल्ट को लॉक करें</string>
+    <string name="preview_payment">भुगतान अनुरोध का प्रीव्यू देखें</string>
+    <string name="contacts_prompt_title">सेव किए गए संपर्क खोलें</string>
+    <string name="tab_examples">उदाहरण</string>
+    <string name="tab_codes">कोड</string>
+    <string name="tab_settings">सेटिंग</string>
+    <string name="practice_contacts">संपर्क खोलें</string>
+    <string name="practice_requests">अनुरोध खोलें</string>
+    <string name="settings_practice">अभ्यास</string>
+    <string name="settings_help">सहायता</string>
+    <string name="practice_finish">अभ्यास खत्म करें</string>
+    <string name="practice_codes">सैंपल कोड का मिलान करें</string>
+    <string name="practice_replies">सैंपल जवाब पढ़ें</string>
+    <string name="system_settings">Pact के लिए सिस्टम सेटिंग</string>
+    <string name="about_pact">Pact के बारे में</string>
+    <string name="mode_trial">ट्रायल मोड। पेयर करने या टेस्ट एक्सचेंज फिर शुरू करने के लिए संपर्क खोलें।</string>
+    <string name="mode_local">लोकल मोड। सैंपल जवाब आज़माएँ। ड्राफ़्ट का प्रीव्यू देखा जा सकता है, लेकिन उन्हें भेजा नहीं जा सकता।</string>
+    <string name="import_lock">स्क्रीन लॉक सेट करें, फिर शेयर किया गया आइटम दोबारा खोलें।</string>
+    <string name="import_unavailable">Pact यह आइटम नहीं खोल सका। स्क्रीन रिकॉर्डिंग चालू हो तो बंद करें, फिर आइटम दोबारा खोलें।</string>
+    <string name="import_retry">दोबारा खोलें</string>
+    <string name="import_close">बंद करें</string>
+</resources>

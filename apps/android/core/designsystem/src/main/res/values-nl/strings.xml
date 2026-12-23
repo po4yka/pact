@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">nl</string>
+    <string name="trust_state_verified">Persoonlijk geverifieerd</string>
+    <string name="trust_state_unverified">Niet geverifieerd</string>
+    <string name="trust_state_change_pending">Wijziging voorgesteld</string>
+    <string name="trust_state_stale">Sleutelgegevens mogelijk verouderd</string>
+    <string name="trust_state_suspended">Gepauzeerd op dit apparaat</string>
+    <string name="trust_state_revoked">Ingetrokken</string>
+    <string name="trust_state_recovery_pending">Nieuwe sleutels wachten op verificatie</string>
+    <string name="scan_progress">Gelezen codedelen: %1$s van %2$s</string>
+    <string name="scan_reading">Code wordt gelezen</string>
+</resources>
