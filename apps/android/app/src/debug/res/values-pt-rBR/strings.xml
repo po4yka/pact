@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Nova solicitação</string>
+    <string name="camera_unavailable">O Pact não pode ler códigos com a câmera agora. Feche esta tela e tente de novo, ou use um arquivo se esta tela oferecer um.</string>
+    <string name="welcome_practice_text">Nesta versão de teste, você pode configurar um cofre, emparelhar com um contato e enviar solicitações. Os exercícios usam dados de exemplo. Eles nunca emparelham celulares nem enviam solicitações.</string>
+</resources>

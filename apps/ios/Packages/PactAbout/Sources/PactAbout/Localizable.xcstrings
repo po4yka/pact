@@ -46,6 +46,12 @@
             "value" : "%@, 여기서 사용 안 함, %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, não usado aqui, %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -97,6 +103,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, 여기서 사용함, %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, usado aqui, %@"
           }
         },
         "ru" : {
@@ -152,6 +164,12 @@
             "value" : "유효하지 않은 증명이 있어요. Pact가 작업을 거부했어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um comprovante não é válido. O Pact rejeitou a operação."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -203,6 +221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 정보"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre o Pact"
           }
         },
         "ru" : {
@@ -258,6 +282,12 @@
             "value" : "두 조각 다시 맞붙이기"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juntar as metades de novo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -309,6 +339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "후보"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Candidato"
           }
         },
         "ru" : {
@@ -364,6 +400,12 @@
             "value" : "암호화 프로필"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfis criptográficos"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -415,6 +457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "디지털 서명"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinaturas digitais"
           }
         },
         "ru" : {
@@ -470,6 +518,12 @@
             "value" : "캡슐 암호화"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criptografia de cápsulas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -521,6 +575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "두 조각이 분리됨"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metades separadas"
           }
         },
         "ru" : {
@@ -576,6 +636,12 @@
             "value" : "두 조각이 맞춰짐"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metades alinhadas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -627,6 +693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "구현된 후보"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Candidato implementado"
           }
         },
         "ru" : {
@@ -682,6 +754,12 @@
             "value" : "불러오는 중"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -733,6 +811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "두 조각 벌리기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separar as metades"
           }
         },
         "ru" : {
@@ -788,6 +872,12 @@
             "value" : "두 조각이 벌어졌다가 다시 돌아와요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separa e junta as metades."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -839,6 +929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 버전에서 사용 안 함"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não usado nesta versão"
           }
         },
         "ru" : {
@@ -894,6 +990,12 @@
             "value" : "Pact가 이 데이터를 표시할 수 없음"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não pode mostrar estes dados"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -945,6 +1047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact가 결과를 확인할 수 없었어요. 데이터를 다시 열어 현재 상태를 확인하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não conseguiu confirmar o resultado. Abra os dados de novo para ver o estado atual."
           }
         },
         "ru" : {
@@ -1000,6 +1108,12 @@
             "value" : "Pact가 데이터를 읽거나 쓸 수 없었어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não conseguiu ler ou gravar os próprios dados."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1051,6 +1165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact에 내부 오류가 발생했어요. 작업 결과가 없어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact teve um erro interno. A operação não tem resultado."
           }
         },
         "ru" : {
@@ -1106,6 +1226,12 @@
             "value" : "Pact가 잠겨 있어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact está trancado."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1157,6 +1283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact는 이 후보를 사용해 로컬 보관함 데이터를 암호화해요. 형식은 검토 중이에요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact usa este candidato para criptografar os dados do cofre local. O formato dele está em revisão."
           }
         },
         "ru" : {
@@ -1212,6 +1344,12 @@
             "value" : "프로필"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1263,6 +1401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로필 선택"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione um perfil"
           }
         },
         "ru" : {
@@ -1318,6 +1462,12 @@
             "value" : "프로필을 표시해요"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra o perfil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1369,6 +1519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "둘로 나뉜 Pact 인장"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selo do Pact dividido"
           }
         },
         "ru" : {
@@ -1424,6 +1580,12 @@
             "value" : "상태"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1475,6 +1637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "인장을 탭하거나 옆으로 드래그하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no selo ou arraste-o para o lado."
           }
         },
         "ru" : {
@@ -1530,6 +1698,12 @@
             "value" : "탭하면 두 조각이 다시 붙어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para juntar as metades de novo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1581,6 +1755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "탭하면 두 조각이 분리돼요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para separar as metades."
           }
         },
         "ru" : {
@@ -1636,6 +1816,12 @@
             "value" : "기술 세부 정보"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalhes técnicos"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1687,6 +1873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "자른 선과 인장은 약정서의 두 조각이 어떻게 맞물리는지 보여 줘요. Pact에서는 나와 연락처가 코드를 비교해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O corte e o selo mostram como as duas metades de um acordo se encaixam. No Pact, você e seu contato comparam códigos."
           }
         },
         "ru" : {
@@ -1742,6 +1934,12 @@
             "value" : "데이터 형식이 올바르지 않아요. Pact가 데이터를 거부했어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados têm um formato incorreto. O Pact os rejeitou."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1793,6 +1991,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최신 데이터가 아니에요. Pact가 작업을 거부했어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados não são atuais. O Pact rejeitou a operação."
           }
         },
         "ru" : {
@@ -1848,6 +2052,12 @@
             "value" : "작업이 취소됐어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A operação foi cancelada."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1899,6 +2109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 프로필 형식은 검토 중이에요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estes formatos de perfil estão em revisão."
           }
         },
         "ru" : {
@@ -1954,6 +2170,12 @@
             "value" : "이 기기 또는 이 버전의 Pact에는 필요한 기능이 없어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo ou esta versão do Pact não tem a capacidade necessária."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2005,6 +2227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 프로필은 검토 중이에요. 이 버전의 Pact는 사용하지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este perfil está em revisão. Esta versão do Pact não o usa."
           }
         },
         "ru" : {
@@ -2060,6 +2288,12 @@
             "value" : "이 버전의 Pact는 이 프로필을 알지 못해요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta versão do Pact não conhece este perfil."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2111,6 +2345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 시도"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar de novo"
           }
         },
         "ru" : {
@@ -2166,6 +2406,12 @@
             "value" : "알 수 없는 프로필"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil desconhecido"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2217,6 +2463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 버전에서 사용함"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usado nesta versão"
           }
         },
         "ru" : {
@@ -2272,6 +2524,12 @@
             "value" : "보관함 암호화"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criptografia do cofre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2325,6 +2583,12 @@
             "value" : "Rust 코어 버전"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão do núcleo em Rust"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2376,6 +2640,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rust 코어 버전, %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão do núcleo em Rust, %@"
           }
         },
         "ru" : {

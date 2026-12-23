@@ -46,6 +46,12 @@
             "value" : "닫기"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -97,6 +103,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "작업 취소됨"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ação cancelada"
           }
         },
         "ru" : {
@@ -152,6 +164,12 @@
             "value" : "Anna와 Boris는 만나서 휴대전화를 페어링했어요. 나눠 가진 약정서의 가장자리가 서로 맞아요. 두 코드는 두 휴대전화에서 모두 일치해야 해요. 한 글자라도 다르면 중단하세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna e Boris se encontraram para emparelhar os celulares. As bordas de um acordo dividido se encaixam. Os dois códigos precisam coincidir nos dois celulares. Se um caractere for diferente, parem."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -203,6 +221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna는 전에 Boris의 것으로 페어링한 휴대전화에 암호화된 요청을 보내요. 요청에는 받는 사람, 금액, 응답 기한이 적혀 있어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna envia uma solicitação criptografada ao celular que emparelhou com o de Boris. A solicitação informa o destinatário, o valor e o prazo para resposta."
           }
         },
         "ru" : {
@@ -258,6 +282,12 @@
             "value" : "마지막 확인 때 Pact는 수신 키 버전 %@도 보관하고 있었어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na última conferência, o Pact manteve a versão %@ da chave do destinatário."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -309,6 +339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "뒤로"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
           }
         },
         "ru" : {
@@ -364,6 +400,12 @@
             "value" : "두 휴대전화에 같은 예시 코드가 표시돼요. 2, 4, 7."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dois celulares mostram o mesmo código de exemplo. 2, 4, 7."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -415,6 +457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "열린 요청용으로 보관 중인 바이트"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytes mantidos para solicitações abertas"
           }
         },
         "ru" : {
@@ -470,6 +518,12 @@
             "value" : "취소됨"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelada"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -521,6 +575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정리해도 결정 내역은 남고, 새 기록을 위한 공간은 생기지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A limpeza mantém o histórico de decisões e não libera espaço para novos registros."
           }
         },
         "ru" : {
@@ -576,6 +636,12 @@
             "value" : "출시 버전에서는 교환이 꺼져 있어요. 프로토콜 프로필은 아직 승인이 필요해요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A troca está desativada na versão de lançamento. Os perfis de protocolo ainda precisam de aprovação."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -627,6 +693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "돈을 보내 달라는 요청은 어떻게 확인할 수 있을까요? 이 예시는 휴대전화를 페어링하거나 요청을 보내지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como conferir um pedido de dinheiro? Este exemplo não emparelha celulares nem envia solicitações."
           }
         },
         "ru" : {
@@ -682,6 +754,12 @@
             "value" : "이 테스트 버전에서는 보관함을 설정하고, 연락처와 페어링하고, 요청을 보낼 수 있어요. 연습에는 예시 데이터를 사용해요. 연습에서는 휴대전화를 페어링하거나 요청을 보내지 않아요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nesta versão de teste, você pode configurar um cofre, emparelhar com um contato e enviar solicitações. Os exercícios usam dados de exemplo. Eles nunca emparelham celulares nem enviam solicitações."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -733,6 +811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "키 버전 %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão da chave: %@"
           }
         },
         "ru" : {
@@ -788,6 +872,12 @@
             "value" : "Pact가 저장된 데이터를 새 키로 암호화해요. 데이터는 그대로 남아요. 이전 키로 되돌릴 수 없어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact criptografa os dados salvos com uma nova chave. Seus dados permanecem. Não é possível voltar à chave anterior."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -839,6 +929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros"
           }
         },
         "ru" : {
@@ -894,6 +990,12 @@
             "value" : "열린 요청용으로 보관 중인 기록"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros mantidos para solicitações abertas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -945,6 +1047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "암호화 키를 교체할까요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocar a chave de criptografia?"
           }
         },
         "ru" : {
@@ -1000,6 +1108,12 @@
             "value" : "저장 공간(바이트)"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Armazenamento, bytes"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1051,6 +1165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "대답은 ‘아니요’."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A resposta é não."
           }
         },
         "ru" : {
@@ -1106,6 +1226,12 @@
             "value" : "취소"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1157,6 +1283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "변경 확인 안 됨"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alteração não confirmada"
           }
         },
         "ru" : {
@@ -1212,6 +1344,12 @@
             "value" : "암호화 키 변경 중"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocando a chave de criptografia"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1263,6 +1401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키 변경 중"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocando a chave do destinatário"
           }
         },
         "ru" : {
@@ -1318,6 +1462,12 @@
             "value" : "다시 확인"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferir de novo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1369,6 +1519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키 저장 상태 확인"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferir o armazenamento da chave do destinatário"
           }
         },
         "ru" : {
@@ -1424,6 +1580,12 @@
             "value" : "마지막 변경 확인"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferir a última alteração"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1475,6 +1637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "조건과 기한을 확인하세요. 승인은 해당 요청에만 적용돼요. 사기 가능성을 배제하지는 못해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira os termos e o prazo. A aprovação vale somente para aquela solicitação. Ela não descarta a possibilidade de fraude."
           }
         },
         "ru" : {
@@ -1530,6 +1698,12 @@
             "value" : "설정에서 암호를 확인하세요. 이 기기의 보관함을 보호하려면 암호가 필요해요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira seu código nos Ajustes. O Pact precisa de um código para proteger o cofre neste dispositivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1581,6 +1755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키 저장소 확인 중"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferindo o armazenamento da chave do destinatário"
           }
         },
         "ru" : {
@@ -1636,6 +1816,12 @@
             "value" : "보관함 확인 중"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferindo o cofre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1687,6 +1873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비교."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparem."
           }
         },
         "ru" : {
@@ -1742,6 +1934,12 @@
             "value" : "설정 계속"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar configuração"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1793,6 +1991,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기에서 설정을 계속하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue a configuração neste dispositivo."
           }
         },
         "ru" : {
@@ -1848,6 +2052,12 @@
             "value" : "설정 계속하는 중"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuando a configuração"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1899,6 +2109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함 만들기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar cofre"
           }
         },
         "ru" : {
@@ -1954,6 +2170,12 @@
             "value" : "보관함 만드는 중"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criando cofre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2005,6 +2227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "결정."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decidam."
           }
         },
         "ru" : {
@@ -2060,6 +2288,12 @@
             "value" : "기기 인증을 일시적으로 사용할 수 없어요. 나중에 다시 확인하세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A autenticação do dispositivo está temporariamente indisponível. Confira de novo mais tarde."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2111,6 +2345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기기 지원"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suporte do dispositivo"
           }
         },
         "ru" : {
@@ -2166,6 +2406,12 @@
             "value" : "암호화 키가 변경됐어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chave de criptografia trocada."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2217,6 +2463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정확한 조건."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termos exatos."
           }
         },
         "ru" : {
@@ -2272,6 +2524,12 @@
             "value" : "예시 · %lld/%lld"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemplo · %lld de %lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2323,6 +2581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "익숙한 목소리."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voz conhecida."
           }
         },
         "ru" : {
@@ -2378,6 +2642,12 @@
             "value" : "가족"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Família"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2429,6 +2699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함으로 이동"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir para o cofre"
           }
         },
         "ru" : {
@@ -2484,6 +2760,12 @@
             "value" : "햅틱 피드백"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resposta tátil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2535,6 +2817,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 작동 방식"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como o Pact funciona"
           }
         },
         "ru" : {
@@ -2590,6 +2878,12 @@
             "value" : "설정에서 ‘Face ID 및 암호’를 열고 암호를 켜세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos Ajustes, abra Face ID e Código e ative um código."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2641,6 +2935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설정에서 ‘Touch ID 및 암호’를 열고 암호를 켜세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos Ajustes, abra Touch ID e Código e ative um código."
           }
         },
         "ru" : {
@@ -2696,6 +2996,12 @@
             "value" : "설정에서 기기 암호를 켜세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos Ajustes, ative um código do dispositivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2747,6 +3053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 버전에서는 휴대전화에 보관함을 설정할 수 있어요. 연습에는 예시 데이터를 사용해요. 휴대전화를 페어링하거나 요청을 보내지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nesta versão, você pode configurar um cofre no seu celular. Os exercícios usam dados de exemplo. Eles nunca emparelham celulares nem enviam solicitações."
           }
         },
         "ru" : {
@@ -2802,6 +3114,12 @@
             "value" : "들어오는 요청용 키"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chave para solicitações recebidas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2853,6 +3171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시작은"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Começa"
           }
         },
         "ru" : {
@@ -2908,6 +3232,12 @@
             "value" : "보관함 잠금"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trancar cofre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2959,6 +3289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함을 잠그면 저장하지 않은 이름이 삭제돼요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trancar o cofre descarta o nome não salvo."
           }
         },
         "ru" : {
@@ -3014,6 +3350,12 @@
             "value" : "만남."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrem-se."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3065,6 +3407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "내 보관함"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meu cofre"
           }
         },
         "ru" : {
@@ -3120,6 +3468,12 @@
             "value" : "다음 장면"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima cena"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3171,6 +3525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청 하나."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma solicitação."
           }
         },
         "ru" : {
@@ -3226,6 +3586,12 @@
             "value" : "이 기기에서 열림"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aberto neste dispositivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3274,6 +3640,12 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -3332,6 +3704,12 @@
             "value" : "Pact가 보관함에 접근할 수 없어요. 기기를 잠금 해제하고 다시 확인하세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não consegue acessar o cofre. Desbloqueie seu dispositivo e confira de novo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3383,6 +3761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact가 이 형식을 읽을 수 없어요. 보관함을 다시 확인하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não consegue ler este formato. Confira o cofre de novo."
           }
         },
         "ru" : {
@@ -3438,6 +3822,12 @@
             "value" : "Pact가 보관함을 확인할 수 없어요. 데이터를 유지하고 기기를 다시 확인하세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não pode verificar o cofre. Mantenha os dados e confira o dispositivo de novo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3489,6 +3879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "돌아오면 Pact가 다시 확인해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact confere de novo quando você volta."
           }
         },
         "ru" : {
@@ -3544,6 +3940,12 @@
             "value" : "Pact가 작업을 완료하지 못했어요. 다시 시도하세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não conseguiu concluir a operação. Tente de novo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3595,6 +3997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact는 암호화한 데이터를 이 기기에 저장해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact armazena seus dados criptografados neste dispositivo."
           }
         },
         "ru" : {
@@ -3650,6 +4058,12 @@
             "value" : "일시 중지"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3701,6 +4115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pessoal"
           }
         },
         "ru" : {
@@ -3756,6 +4176,12 @@
             "value" : "재생"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzir"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3807,6 +4233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "환경설정"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferências"
           }
         },
         "ru" : {
@@ -3862,6 +4294,12 @@
             "value" : "예시 응답 읽기"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler uma resposta de exemplo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3913,6 +4351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "진짜 요청일까요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedido verdadeiro?"
           }
         },
         "ru" : {
@@ -3968,6 +4412,12 @@
             "value" : "수신 키가 변경됐어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chave do destinatário trocada."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4019,6 +4469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "암호화 키 교체"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocar chave de criptografia"
           }
         },
         "ru" : {
@@ -4074,6 +4530,12 @@
             "value" : "키 교체"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocar chave"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4125,6 +4587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키 교체"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocar chave do destinatário"
           }
         },
         "ru" : {
@@ -4180,6 +4648,12 @@
             "value" : "수신 키를 교체할까요?"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocar a chave do destinatário?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4231,6 +4705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이름 저장"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar nome"
           }
         },
         "ru" : {
@@ -4286,6 +4766,12 @@
             "value" : "저장된 이름"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome salvo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4337,6 +4823,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이름 저장 중"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvando nome"
           }
         },
         "ru" : {
@@ -4392,6 +4884,12 @@
             "value" : "예시 보기"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver um exemplo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4443,6 +4941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기기 암호 설정"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Defina um código para o dispositivo"
           }
         },
         "ru" : {
@@ -4498,6 +5002,12 @@
             "value" : "설정이 완료되지 않음"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A configuração está incompleta"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4549,6 +5059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "인증 취소됨"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Login cancelado"
           }
         },
         "ru" : {
@@ -4604,6 +5120,12 @@
             "value" : "서명된 응답."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resposta assinada."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4655,6 +5177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boris와 목소리가 비슷한 사람이 Anna에게 전화해 돈을 보내 달라고 해요. Anna는 전화를 끊어요. 누가 요청했는지 어떻게 확인할 수 있을까요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguém com a voz parecida com a de Boris liga para Anna e pede que ela transfira dinheiro. Ela desliga. Como ela pode conferir quem fez o pedido?"
           }
         },
         "ru" : {
@@ -4710,6 +5238,12 @@
             "value" : "저장된 데이터"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados armazenados"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4761,6 +5295,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "변경 사항이 저장됐을 수 있어요. 보관함을 잠금 해제해 확인하세요. Pact는 변경을 반복하지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A alteração pode estar salva. Destranque o cofre para conferir. O Pact não vai repetir a alteração."
           }
         },
         "ru" : {
@@ -4816,6 +5356,12 @@
             "value" : "암호화 키는 이 기기의 데이터를 보호해요. 키를 바꿔도 저장한 데이터는 남아요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A chave de criptografia protege os dados neste dispositivo. Trocá-la mantém seus dados salvos."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4867,6 +5413,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "키를 변경하면 숫자가 올라가요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O número aumenta quando você troca a chave."
           }
         },
         "ru" : {
@@ -4922,6 +5474,12 @@
             "value" : "이전 키는 최대 24시간 동안 요청을 받는 데만 쓸 수 있어요. 다시 시작하거나, 시계가 불확실하거나, 키를 한 번 더 교체하면 이 기간은 바로 끝나요. 그 뒤에는 Pact가 이전 키로 온 요청을 열 수 없어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A chave anterior só pode receber solicitações por até 24 horas. Uma reinicialização, um relógio incerto ou outra troca de chave encerra esse período imediatamente. Depois disso, o Pact não pode abrir solicitações para a chave anterior."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4973,6 +5531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수신 키는 받은 요청을 여는 데 써요. 저장된 데이터는 별도의 키가 보호해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A chave do destinatário abre as solicitações recebidas. Uma chave separada protege os dados armazenados."
           }
         },
         "ru" : {
@@ -5028,6 +5592,12 @@
             "value" : "저장된 이름이 바뀌었어요. 이름을 다시 선택하거나 저장된 이름을 사용하세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O nome salvo mudou. Selecione um nome de novo ou use o nome salvo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5079,6 +5649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna가 Boris의 것으로 페어링한 휴대전화가 이 요청에 대한 거절에 서명했어요. Anna는 돈을 보내지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O celular que Anna emparelhou com o de Boris assinou uma recusa a esta solicitação. Anna não envia dinheiro."
           }
         },
         "ru" : {
@@ -5134,6 +5710,12 @@
             "value" : "저장된 수신 키가 이 보관함과 일치해요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A chave do destinatário armazenada corresponde a este cofre."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5185,6 +5767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함이 변경됐어요. 다시 잠금 해제하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O cofre mudou. Destranque-o de novo."
           }
         },
         "ru" : {
@@ -5240,6 +5828,12 @@
             "value" : "보관함이 잠겨 있어요. 잠금 해제하려면 다시 확인하세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O cofre está trancado. Confira de novo para destrancá-lo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5291,6 +5885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 점검은 보관함 접근을 시험하지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essas conferências não testam o acesso ao cofre."
           }
         },
         "ru" : {
@@ -5346,6 +5946,12 @@
             "value" : "이 기기에는 키를 위한 보호 하드웨어가 없어요. 보관함은 키를 시스템 키체인에 보관해요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo não tem hardware protegido para chaves. O cofre guarda as chaves no chaveiro do sistema."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5397,6 +6003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기에는 키를 위한 보호 하드웨어가 있어요. 서명 키는 별도 확인이 필요해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo tem hardware protegido para chaves. As chaves de assinatura precisam de uma conferência separada."
           }
         },
         "ru" : {
@@ -5452,6 +6064,12 @@
             "value" : "이 이름은 이 기기의 보관함을 알아보는 데 써요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este nome ajuda você a identificar o cofre neste dispositivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5503,6 +6121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 설정은 Pact를 다시 시작할 때까지 적용돼요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este ajuste vale até você reiniciar o Pact."
           }
         },
         "ru" : {
@@ -5558,6 +6182,12 @@
             "value" : "이 보관함은 이전 형식을 사용해요. 기록장을 사용하려면 업그레이드하세요. 업그레이드 후에는 이전 버전의 Pact에서 열 수 없어요. 업그레이드는 되돌릴 수 없어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este cofre usa um formato anterior. Atualize-o para usar o diário. Depois da atualização, versões anteriores do Pact não podem abri-lo. Não é possível desfazer a atualização."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5609,6 +6239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 보관함은 현재 형식을 사용해요. 기록장에는 로컬 기록만 표시돼요. 출시 버전에서는 교환이 꺼져 있어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este cofre usa o formato atual. O diário mostra somente registros locais. A troca está desativada na versão de lançamento."
           }
         },
         "ru" : {
@@ -5664,6 +6300,12 @@
             "value" : "보관함 형식을 보려면 보관함을 잠금 해제하고 ‘로컬 기록장’을 여세요. 기록장을 준비하면 이전 형식의 보관함이 업그레이드돼요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para ver o formato do cofre, destranque o cofre e abra o Diário local. Preparar o diário atualiza um cofre em formato anterior."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5715,6 +6357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 시도"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar de novo"
           }
         },
         "ru" : {
@@ -5770,6 +6418,12 @@
             "value" : "직접"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimente"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5821,6 +6475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예시 코드 사용해 보기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testar códigos de exemplo"
           }
         },
         "ru" : {
@@ -5876,6 +6536,12 @@
             "value" : "보관함 잠금 해제"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destrancar cofre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5927,6 +6593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함 잠금 해제 중"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destrancando cofre"
           }
         },
         "ru" : {
@@ -5982,6 +6654,12 @@
             "value" : "저장 안 된 변경 사항"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alteração não salva"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6033,6 +6711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "생체 인증이나 기기 암호를 사용하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use a autenticação biométrica ou o código do seu dispositivo."
           }
         },
         "ru" : {
@@ -6088,6 +6772,12 @@
             "value" : "저장된 이름 사용"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar nome salvo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6139,6 +6829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기기 암호를 사용하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use o código do seu dispositivo."
           }
         },
         "ru" : {
@@ -6194,6 +6890,12 @@
             "value" : "보관함"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6245,6 +6947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함을 확인했어요. 현재 값을 검토하세요. Pact는 변경을 반복하지 않았어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofre conferido. Revise os valores atuais. O Pact não repetiu a alteração."
           }
         },
         "ru" : {
@@ -6300,6 +7008,12 @@
             "value" : "보관함 잠김"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofre trancado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6351,6 +7065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함 이름"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome do cofre"
           }
         },
         "ru" : {
@@ -6406,6 +7126,12 @@
             "value" : "보관함 이름을 저장했어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome do cofre salvo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6457,6 +7183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함을 사용할 수 없음"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofre indisponível"
           }
         },
         "ru" : {
@@ -6512,6 +7244,12 @@
             "value" : "응답이"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E se a resposta"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6563,6 +7301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "업무"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabalho"
           }
         },
         "ru" : {
@@ -6618,6 +7362,12 @@
             "value" : "로컬 보관함"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu cofre local"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6669,6 +7419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함이 잠겨 있어요. 준비되면 다시 시도할 수 있어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu cofre está trancado. Você pode tentar de novo quando quiser."
           }
         },
         "ru" : {
@@ -6724,6 +7480,12 @@
             "value" : "직접 만나서."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "presencialmente."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6775,6 +7537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "‘예’라면?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "for sim?"
           }
         },
         "ru" : {
@@ -6830,6 +7598,12 @@
             "value" : "해 보세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "por conta própria."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6881,6 +7655,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "로컬 기록장"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diário local"
           }
         },
         "ru" : {
@@ -6936,6 +7716,12 @@
             "value" : "준비 안 됨"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não preparado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6987,6 +7773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "준비됨"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparado"
           }
         },
         "ru" : {
@@ -7042,6 +7834,12 @@
             "value" : "로컬 기록장을 준비했어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diário local preparado."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7093,6 +7891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "로컬 연락처가 없어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum contato local."
           }
         },
         "ru" : {
@@ -7148,6 +7952,12 @@
             "value" : "연락처 제한과 요청 기록을 위한 비공개 기록장을 이 기기에 준비하세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepare um diário privado para as restrições de contatos e o histórico de solicitações neste dispositivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7199,6 +8009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록장 준비 중"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando o diário"
           }
         },
         "ru" : {
@@ -7254,6 +8070,12 @@
             "value" : "기록장 준비"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparar diário"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7305,6 +8127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "업그레이드해도 시험 데이터를 가져오거나 공개 교환을 켜지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A atualização não importa dados de teste nem ativa a troca pública."
           }
         },
         "ru" : {
@@ -7360,6 +8188,12 @@
             "value" : "이 보관함을 업그레이드할까요?"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar este cofre?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7411,6 +8245,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보관함 업그레이드"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar cofre"
           }
         },
         "ru" : {
@@ -7466,6 +8306,12 @@
             "value" : "이전 버전의 Pact에서는 이 보관함을 더 이상 열 수 없어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versões anteriores do Pact não vão mais abrir este cofre."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7517,6 +8363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "받은 요청"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solicitação recebida"
           }
         },
         "ru" : {
@@ -7572,6 +8424,12 @@
             "value" : "보낸 요청"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solicitação enviada"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7623,6 +8481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기한"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prazo"
           }
         },
         "ru" : {
@@ -7678,6 +8542,12 @@
             "value" : "활성"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7729,6 +8599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일시 중지됨"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suspenso"
           }
         },
         "ru" : {
@@ -7784,6 +8660,12 @@
             "value" : "철회됨"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revogado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7835,6 +8717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "검토 대기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando revisão"
           }
         },
         "ru" : {
@@ -7890,6 +8778,12 @@
             "value" : "응답 대기"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando resposta"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7941,6 +8835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "승인됨"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprovada"
           }
         },
         "ru" : {
@@ -7996,6 +8896,12 @@
             "value" : "거절됨"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recusada"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8047,6 +8953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기한 만료"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expirada"
           }
         },
         "ru" : {
@@ -8102,6 +9014,12 @@
             "value" : "신뢰 변경으로 무효화됨"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalidada por uma mudança de confiança"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8153,6 +9071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "접근 내역"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histórico de acesso"
           }
         },
         "ru" : {
@@ -8208,6 +9132,12 @@
             "value" : "새로 검토해야 해요. 저장된 응답은 없어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É necessária uma nova revisão. Nenhuma resposta foi salva."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8259,6 +9189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "응답을 기다리세요. 요청을 반복하지 마세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguarde uma resposta. Não repita a solicitação."
           }
         },
         "ru" : {
@@ -8314,6 +9250,12 @@
             "value" : "응답이 저장됐어요. 다시 서명하지 마세요. 여기서는 전달할 수 없어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma resposta foi salva. Não assine de novo. A entrega não está disponível aqui."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8365,6 +9307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장된 결과를 확인하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira o resultado salvo."
           }
         },
         "ru" : {
@@ -8420,6 +9368,12 @@
             "value" : "보관함을 잠갔다가 다시 열어 저장된 상태를 확인하세요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tranque e reabra o cofre para conferir o estado salvo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8471,6 +9425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새 요청 전에 접근 제한을 해결하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolva a restrição de acesso antes de uma nova solicitação."
           }
         },
         "ru" : {
@@ -8526,6 +9486,12 @@
             "value" : "기록장이 거의 가득 찼어요. 새 항목이 들어가지 않을 수 있어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O diário está quase cheio. Uma nova entrada pode não caber."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8577,6 +9543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "삭제할 수 있는 바이트"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytes que podem ser removidos"
           }
         },
         "ru" : {
@@ -8632,6 +9604,12 @@
             "value" : "기록장 용량"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacidade do diário"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8683,6 +9661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "진단"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnóstico"
           }
         },
         "ru" : {
@@ -8738,6 +9722,12 @@
             "value" : "기기 점검"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferências do dispositivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8789,6 +9779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "빌드 보고서 공유"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar relatório da compilação"
           }
         },
         "ru" : {
@@ -8844,6 +9840,12 @@
             "value" : "Pact가 코어 버전을 읽을 수 없었어요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não conseguiu ler a versão do núcleo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8895,6 +9897,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "빌드 보고서"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatório da compilação"
           }
         },
         "ru" : {
@@ -8950,6 +9958,12 @@
             "value" : "이 섹션의 텍스트만 공유돼요. 기기 점검 결과는 이 휴대전화에 남아요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somente o texto desta seção é compartilhado. As conferências do dispositivo ficam neste celular."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9001,6 +10015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청 및 응답 데이터를 삭제할까요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar os dados de solicitações e respostas?"
           }
         },
         "ru" : {
@@ -9056,6 +10076,12 @@
             "value" : "종료된 항목의 데이터 삭제"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar dados de entradas encerradas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9107,6 +10133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청 및 응답 데이터를 삭제했어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados de solicitações e respostas apagados."
           }
         },
         "ru" : {
@@ -9162,6 +10194,12 @@
             "value" : "자동 정리까지 기한 후 일수"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dias após o prazo antes da limpeza automática"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9213,6 +10251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 항목을 포함해 종료된 항목의 요청 및 응답 데이터가 영구 삭제돼요. 대기 중인 작업과 아직 전달할 수 있는 응답은 보관돼요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso remove permanentemente os dados de solicitações e respostas de entradas encerradas, mesmo as recentes. Operações pendentes e respostas ainda disponíveis para entrega são mantidas."
           }
         },
         "ru" : {
@@ -9268,6 +10312,12 @@
             "value" : "로컬 이름은 이 연락처를 확인해 주지 않아요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um nome local não verifica este contato."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9319,6 +10369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 시작하거나 시계를 바꾸면 허용 시간이 일찍 끝날 수 있어요. 보관함을 다시 열어 현재 상태를 확인하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma reinicialização ou uma mudança de relógio pode fechar a janela de tempo antes. Reabra o cofre para conferir o estado atual."
           }
         },
         "ru" : {

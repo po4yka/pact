@@ -45,6 +45,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -97,6 +103,12 @@
             "value": "%1$@. D2 키 묶음 %2$@"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Conjunto de chaves de D2: %2$@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -141,6 +153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "공통 서클은 중계자가 테스트 신원과 열람자를 같은 서클에 둔 상태를 뜻해요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um círculo em comum significa que o Repassador tem a identidade de teste e o Leitor no mesmo círculo."
           }
         },
         "ru": {
@@ -189,6 +207,12 @@
             "value": "확인된 키 제안이 있으면 이 응답을 더 이상 내보낼 수 없어요. Pact는 이전 사본을 회수할 수 없어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma proposta de chave verificada bloqueia novas exportações desta resposta. O Pact não pode recolher cópias anteriores."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -233,6 +257,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인된 키 제안이 있으면 이 요청이 종료돼요. 그 뒤에는 응답에 서명할 수 없어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma proposta de chave verificada encerra esta solicitação. Depois disso, não é possível assinar uma resposta."
           }
         },
         "ru": {
@@ -281,6 +311,12 @@
             "value": "테스트 연락 확인용으로 D2 추가"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admitir D2 para verificações de contato de teste"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -325,6 +361,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락 확인 전용으로 이 기기 추가"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admitir este dispositivo somente para verificações de contato"
           }
         },
         "ru": {
@@ -373,6 +415,12 @@
             "value": "재개한 후 저장된 패킷을 내보내세요. out을 해당 상대 기기의 in에 복사하세요. 로컬 내보내기는 수신 확인을 주지 않아요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois de retomar, exporte o pacote salvo. Copie de out para o in do par pretendido. Uma exportação local não gera recibo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -417,6 +465,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "네 기기의 코드와 설정이 모두 일치함"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os quatro códigos e as configurações coincidem"
           }
         },
         "ru": {
@@ -465,6 +519,12 @@
             "value": "D1이 내 연락처 정보를 D2와 공유하도록 허용"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir que D1 compartilhe meus dados de contato com D2"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -509,6 +569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중개자가 이 연락처를 추가된 기기와 공유하도록 허용"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir que o intermediário compartilhe este contato com o dispositivo admitido"
           }
         },
         "ru": {
@@ -557,6 +623,12 @@
             "value": "Android 신뢰 화면 증명을 확인했어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprovante de exibição confiável do Android verificado."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -601,6 +673,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락 확인 요청"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solicitar uma verificação de contato"
           }
         },
         "ru": {
@@ -649,6 +727,12 @@
             "value": "인증 %lld/%lld · %@"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorização %lld de %lld · %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -693,6 +777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "인증이 중단됐어요. 저장된 기기 추가를 재개하려면 보관함을 잠금 해제하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorização interrompida. Destranque o cofre para retomar uma admissão salva."
           }
         },
         "ru": {
@@ -741,6 +831,12 @@
             "value": "인증 시간이 초과됐어요. 다시 시도하기 전에 저장된 상태를 확인하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O tempo da autorização se esgotou. Confira o estado salvo antes de tentar de novo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -785,6 +881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "인증이 취소되어 테스트가 종료됐어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A autorização foi cancelada. O teste terminou."
           }
         },
         "ru": {
@@ -833,6 +935,12 @@
             "value": "Pact 테스트 키 작업을 인증하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorize uma operação de chave de teste do Pact."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -877,6 +985,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stage B 보관함 작업을 인증하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorize a operação do cofre da Etapa B."
           }
         },
         "ru": {
@@ -925,6 +1039,12 @@
             "value": "두 서명 모두 이 세션의 키와 일치했어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As duas assinaturas corresponderam às chaves desta sessão."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -969,6 +1089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
           }
         },
         "ru": {
@@ -1017,6 +1143,12 @@
             "value": "이 기기에서 기기 추가 취소"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar admissão neste dispositivo"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1061,6 +1193,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol의 기기가 테스트 연락 확인을 승인했어요. 두 서명 모두 확인됐어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol confirmou a verificação de contato de teste. As duas assinaturas foram verificadas."
           }
         },
         "ru": {
@@ -1109,6 +1247,12 @@
             "value": "Carol의 기기가 테스트 연락 확인을 거절했어요. 두 서명 모두 확인됐어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol recusou a verificação de contato de teste. As duas assinaturas foram verificadas."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1153,6 +1297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol · 연락처"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Contato"
           }
         },
         "ru": {
@@ -1201,6 +1351,12 @@
             "value": "챌린지 확인 후 증명에 서명"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conferir desafio e assinar comprovante"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1245,6 +1401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "제안 확인 후 챌린지에 서명"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conferir proposta e assinar desafio"
           }
         },
         "ru": {
@@ -1293,6 +1455,12 @@
             "value": "기기와 범위를 확인하세요. 두 표가 모두 필요해요. 동의하지 않으면 테스트를 종료하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira o dispositivo e o escopo. Os dois votos são necessários. Encerre o teste se discordar."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1337,6 +1505,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 암호와 Secure Enclave의 P-256, ML-DSA-87 지원을 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira o código do dispositivo e o suporte do Secure Enclave a P-256 e ML-DSA-87."
           }
         },
         "ru": {
@@ -1385,6 +1559,12 @@
             "value": "기기 암호와 Secure Enclave의 P-256, ML-DSA-87 지원을 확인하세요. 테스트가 종료됐어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira o código do dispositivo e o suporte do Secure Enclave a P-256 e ML-DSA-87. O teste terminou."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1429,6 +1609,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "보관함에서 명령 확인 중…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conferindo o comando no cofre…"
           }
         },
         "ru": {
@@ -1477,6 +1663,12 @@
             "value": "로컬 전달 전에 내보내기 확인 중…"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conferindo a exportação antes da entrega local…"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1521,6 +1713,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "읽은 코드 조각: %2$lld개 중 %1$lld개"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partes do código lidas: %lld de %lld"
           }
         },
         "ru": {
@@ -1569,6 +1767,12 @@
             "value": "코드가 다름. 테스트 종료"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os códigos diferem. Encerrar teste"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1613,6 +1817,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수집자"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coletor"
           }
         },
         "ru": {
@@ -1661,6 +1871,12 @@
             "value": "중계자에 공통 서클 있음"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Círculo em comum no Repassador"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1705,6 +1921,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 만나 두 화면의 모든 글자를 비교하세요. 하나라도 다르면 기기 추가를 취소하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare presencialmente cada caractere nas duas telas. Cancele a admissão se algo for diferente."
           }
         },
         "ru": {
@@ -1753,6 +1975,12 @@
             "value": "직접 만나 두 화면의 모든 글자를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare presencialmente cada caractere nas duas telas. Encerre o teste se algo for diferente."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1797,6 +2025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비공개 연결의 전체 지문 비교"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparar a impressão digital completa do vínculo privado"
           }
         },
         "ru": {
@@ -1845,6 +2079,12 @@
             "value": "공개 카드의 전체 지문 비교"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparar a impressão digital completa do cartão público"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1889,6 +2129,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 만나 코드를 두 번 비교하세요. 먼저 제안, 그다음 소개의 코드예요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare dois códigos presencialmente, primeiro o da oferta e depois o da apresentação."
           }
         },
         "ru": {
@@ -1937,6 +2183,12 @@
             "value": "첫 번째 비교(총 2개) · 공개 데이터"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparação 1 de 2 · Dados públicos"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1981,6 +2233,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 번째 비교(총 2개) · 암호화된 데이터"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparação 2 de 2 · Dados criptografados"
           }
         },
         "ru": {
@@ -2029,6 +2287,12 @@
             "value": "테스트 연락 확인 승인"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmar verificação de contato de teste"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2073,6 +2337,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "충돌하는 이벤트가 있어요. 이후 작업이 차단돼요. 모든 기기에서 테스트를 종료하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eventos conflitantes. Novas operações estão bloqueadas. Encerre o teste em todos os dispositivos."
           }
         },
         "ru": {
@@ -2121,6 +2391,12 @@
             "value": "연락 확인"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificação de contato"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2165,6 +2441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처 키 업데이트"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualização de chave de contato"
           }
         },
         "ru": {
@@ -2213,6 +2495,12 @@
             "value": "테스트 계속"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar o teste"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2257,6 +2545,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 작업 전에 out을 수집자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie de out para o Coletor antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia."
           }
         },
         "ru": {
@@ -2305,6 +2599,12 @@
             "value": "out을 수집자에게 복사하세요. 완성된 이벤트를 기다리세요. 받은 이벤트를 이 기기의 in에 넣으세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie de out para o Coletor. Aguarde o evento completo. Coloque-o no in deste dispositivo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2349,6 +2649,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 작업 전에 out을 열람자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie de out para o Leitor antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia."
           }
         },
         "ru": {
@@ -2397,6 +2703,12 @@
             "value": "다음 작업 전에 out을 중계자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie de out para o Repassador antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2441,6 +2753,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 작업 전에 out을 투표자에게 복사하세요. Pact는 전달을 확인하거나 사본을 회수할 수 없어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie de out para o Votante antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia."
           }
         },
         "ru": {
@@ -2489,6 +2807,12 @@
             "value": "out을 상대 기기의 in에 복사하세요. 상대의 응답은 이 기기의 in에 넣으세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie de out para o in do outro dispositivo. Coloque a resposta dele no in deste dispositivo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2533,6 +2857,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out을 상대 기기의 in에 복사하세요. 이 기기는 도착 여부를 알 수 없어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie de out para o in do outro dispositivo. Este dispositivo não consegue saber se o arquivo chegou."
           }
         },
         "ru": {
@@ -2581,6 +2911,12 @@
             "value": "out의 챌린지를 상대의 in에 복사하세요. 상대의 증명은 이 기기의 in에 넣으세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie o desafio de out para o in da outra pessoa. Coloque o comprovante dela no in deste dispositivo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2625,6 +2961,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out의 키 제안을 상대의 in에 복사하세요. 상대의 챌린지는 이 기기의 in에 넣으세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie a proposta de chave de out para o in da outra pessoa. Coloque o desafio dela no in deste dispositivo."
           }
         },
         "ru": {
@@ -2673,6 +3015,12 @@
             "value": "out의 증명을 상대의 in에 복사하세요. 상대에게 확인을 요청하세요. Pact는 전달을 확인할 수 없어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie o comprovante de out para o in da outra pessoa. Peça que ela o verifique. O Pact não pode confirmar a entrega."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2717,6 +3065,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "필요한 파일을 USB로 이 기기에 복사한 후 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie o arquivo necessário para este dispositivo por USB e tente de novo."
           }
         },
         "ru": {
@@ -2765,6 +3119,12 @@
             "value": "out에서 내 카드 파일을 상대 기기 세 대 모두에 복사하세요. 상대 파일을 한 번에 하나씩 이 기기의 in에 넣으세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie seu cartão de out para os três pares. Coloque no in deste dispositivo um arquivo de par por vez."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2809,6 +3169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "out에서 내 소개 파일을 상대 기기 세 대 모두에 복사하세요. 상대 파일을 한 번에 하나씩 이 기기의 in에 넣으세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie sua apresentação de out para os três pares. Coloque no in deste dispositivo um arquivo de par por vez."
           }
         },
         "ru": {
@@ -2857,6 +3223,12 @@
             "value": "D1은 Carol, D2와 각각 별도의 연결을 설정해요. D2는 추가된 연결로 테스트 연락 확인을 할 수 있어요. 관리 권한은 받지 않아요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 cria vínculos separados com Carol e D2. D2 pode usar o vínculo admitido para uma verificação de contato de teste. Não recebe permissão de gerenciamento."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2901,6 +3273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1이 내 기기와 확인된 키를 D2에 소개해요. 그런 다음 D2와 이 기기가 각자의 키를 직접 확인해야 해요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 vai apresentar seu dispositivo e as chaves verificadas dele a D2. Depois, D2 e este dispositivo precisam confirmar diretamente as próprias chaves."
           }
         },
         "ru": {
@@ -2949,6 +3327,12 @@
             "value": "D1 · 기존 기기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Dispositivo existente"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -2993,6 +3377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2가 보낸 요청이에요. 이 테스트 연락 확인을 받았음을 확인해 달라고 해요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 pede que você confirme o recebimento desta verificação de contato de teste. Nenhum pagamento é autorizado."
           }
         },
         "ru": {
@@ -3041,6 +3431,12 @@
             "value": "D2는 직접 키를 확인한 후 선택한 연락처와 테스트 연락 확인을 주고받을 수 있어요. D2는 관리 권한을 받지 않아요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 pode trocar verificações de contato de teste com o contato selecionado após a confirmação direta das chaves. D2 não recebe autoridade de gerenciamento."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3085,6 +3481,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · 새 기기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Dispositivo novo"
           }
         },
         "ru": {
@@ -3133,6 +3535,12 @@
             "value": "기한: %@"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prazo %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3177,6 +3585,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 연락 확인 거절"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recusar verificação de contato de teste"
           }
         },
         "ru": {
@@ -3225,6 +3639,12 @@
             "value": "개발용 테스트예요. 직접 만나 기기를 비교하세요. 이 테스트로는 송금을 승인할 수 없어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teste de desenvolvimento. Compare os dispositivos presencialmente. Este teste não pode aprovar um pagamento."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3269,6 +3689,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 연락 확인용 직접 경로 확인됨"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rota direta confirmada para uma verificação de contato de teste"
           }
         },
         "ru": {
@@ -3317,6 +3743,12 @@
             "value": "기기 추가 작업 버리기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descartar admissão"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3361,6 +3793,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 기기에 저장된 기기 추가 작업을 버릴까요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descartar a admissão salva neste dispositivo?"
           }
         },
         "ru": {
@@ -3409,6 +3847,12 @@
             "value": "중복 이벤트예요. 로컬 정책은 다시 바뀌지 않았어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evento duplicado. A política local não mudou de novo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3453,6 +3897,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 종료"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encerrar teste"
           }
         },
         "ru": {
@@ -3501,6 +3951,12 @@
             "value": "테스트를 종료할까요?"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encerrar o teste?"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3545,6 +4001,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 간 X-Wing 챌린지와 수신 확인 직접 교환"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trocar desafios X-Wing diretos e confirmações de recebimento"
           }
         },
         "ru": {
@@ -3593,6 +4055,12 @@
             "value": "USB로 파일 교환"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trocar arquivos por USB"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3637,6 +4105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비공개 연결 설정 패킷 교환"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trocar pacotes de configuração do vínculo privado"
           }
         },
         "ru": {
@@ -3685,6 +4159,12 @@
             "value": "표시된 상대 기기와 공개 카드 교환"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trocar cartões públicos com o par indicado"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3729,6 +4209,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "USB로 소개 파일을 교환하세요. 각 기기에서 out을 상대 기기의 in에 복사하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Troque as apresentações por USB. Em cada dispositivo, copie de out para o in do outro."
           }
         },
         "ru": {
@@ -3777,6 +4263,12 @@
             "value": "USB로 페어링 제안 파일을 교환하세요. 각 기기에서 out을 상대 기기의 in에 복사하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Troque as ofertas de emparelhamento por USB. Em cada dispositivo, copie de out para o in do outro."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3821,6 +4313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중계자용 내보내기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar para o Repassador"
           }
         },
         "ru": {
@@ -3869,6 +4367,12 @@
             "value": "투표자용 내보내기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar para o Votante"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -3913,6 +4417,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장된 패킷 다시 내보내기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar o pacote salvo de novo"
           }
         },
         "ru": {
@@ -3961,6 +4471,12 @@
             "value": "저장된 응답 다시 내보내기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar a resposta salva de novo"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4005,6 +4521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "받는 쪽마다 따로 내보내세요. 다음 내보내기는 out을 덮어써요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporte separadamente para cada destinatário. A próxima exportação substitui out."
           }
         },
         "ru": {
@@ -4053,6 +4575,12 @@
             "value": "Google 목록 가져와 Android 키 확인"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar lista do Google e conferir chave do Android"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4097,6 +4625,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "열람자에게 전달"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encaminhar para o Leitor"
           }
         },
         "ru": {
@@ -4145,6 +4679,12 @@
             "value": "열람자에게 전달할 수 없어요. 신원 범위와 중계자의 공통 서클이 필요해요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O encaminhamento para o Leitor está bloqueado. Ele exige escopo de identidade e um círculo em comum no Repassador."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4189,6 +4729,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "그룹 %lld/%lld, %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupo %lld de %lld, %@"
           }
         },
         "ru": {
@@ -4237,6 +4783,12 @@
             "value": "카드 코드 전체를 상대와 비교함"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparei o código completo do cartão com meu par"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4281,6 +4833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정 코드 전체를 상대와 비교함"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparei o código completo de configuração com meu par"
           }
         },
         "ru": {
@@ -4329,6 +4887,12 @@
             "value": "증명 복사 완료"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiei o comprovante"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4373,6 +4937,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "전달된 이벤트가 도착하면 이 기기의 in에 넣으세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se chegar um evento encaminhado, coloque-o no in deste dispositivo."
           }
         },
         "ru": {
@@ -4421,6 +4991,12 @@
             "value": "상대 테스터가 Android 확인 키를 등록했다면, 직접 관리하는 신뢰할 수 있는 호스트에서 APK 서명자를 제공하세요. 해지 목록을 가져오면 이 기기의 네트워크 주소가 Google에 전달돼요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se a outra pessoa do teste registrou uma chave de confirmação do Android, informe o assinante do APK a partir do seu próprio host confiável. Buscar a lista de revogação compartilha com o Google o endereço de rede deste dispositivo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4465,6 +5041,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 만나 네 기기의 역할, 범위, 서클을 모두 확인하세요. 네 화면의 카드 코드 전체를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presencialmente, confira as quatro funções, o escopo e o círculo. Compare o código inteiro do cartão nas quatro telas. Encerre o teste se algo for diferente."
           }
         },
         "ru": {
@@ -4513,6 +5095,12 @@
             "value": "직접 만나 네 기기의 역할, 범위, 서클을 모두 확인하세요. 네 화면의 소개 코드 전체를 비교하세요. 하나라도 다르면 테스트를 종료하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presencialmente, confira as quatro funções, o escopo e o círculo. Compare o código inteiro da apresentação nas quatro telas. Encerre o teste se algo for diferente."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4557,6 +5145,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 추가 작업 유지"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter admissão"
           }
         },
         "ru": {
@@ -4605,6 +5199,12 @@
             "value": "테스트 앱을 열어 두세요. 시작하면 이전 테스트 키와 경로가 교체돼요. 서명에는 인증이 두 번 필요할 수 있어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha os apps de teste abertos. Iniciar substitui a chave de teste e as rotas anteriores. A assinatura pode exigir duas autorizações."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4649,6 +5249,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 기기에서 기기 추가 잠금"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trancar admissão neste dispositivo"
           }
         },
         "ru": {
@@ -4697,6 +5303,12 @@
             "value": "아니요"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4741,6 +5353,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "신뢰 화면 증명이 없어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem comprovante de exibição confiável."
           }
         },
         "ru": {
@@ -4789,6 +5407,12 @@
             "value": "한 기기가 테스트 연락 확인을 요청해요. 다른 기기가 암호화된 요청을 읽어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um dispositivo solicita uma verificação de contato de teste. O outro lê a solicitação criptografada."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4833,6 +5457,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 정책 변경 1건이에요. 수집자와 투표자는 같은 테스트 신원에 속해요. 버전 2는 전체 신원에서 투표자의 테스트 승인 권한을 제거해요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma alteração de política de teste. Coletor e Votante pertencem à mesma identidade de teste. A versão 2 remove do Votante a permissão de aprovação de teste para a identidade inteira."
           }
         },
         "ru": {
@@ -4881,6 +5511,12 @@
             "value": "테스트 정책 변경 1건이에요. 수집자와 투표자는 같은 테스트 신원에 속해요. 버전 2는 중계자와의 관계에서만 투표자의 테스트 승인 권한을 제거해요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma alteração de política de teste. Coletor e Votante pertencem à mesma identidade de teste. A versão 2 remove do Votante a permissão de aprovação de teste somente na relação com o Repassador."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4927,6 +5563,12 @@
             "value": "한 표로는 정책을 바꿀 수 없어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um único voto não pode mudar a política."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -4968,6 +5610,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -5019,6 +5667,12 @@
             "value": "Pact Test"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5063,6 +5717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "화면을 녹화, 미러링 또는 공유하는 동안 Pact는 내용을 숨겨요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pact oculta o conteúdo enquanto a tela está sendo gravada, espelhada ou compartilhada."
           }
         },
         "ru": {
@@ -5111,6 +5771,12 @@
             "value": "Pact가 교환을 거부했어요. 모든 참여자와 새 테스트를 시작하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pact rejeitou a troca. Inicie um novo teste com todos os participantes."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5155,6 +5821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact가 이 작업을 거부했어요. 재개하기 전에 기기, 역할, 입력 파일을 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pact rejeitou esta operação. Confira o dispositivo, a função e o arquivo de entrada antes de retomar."
           }
         },
         "ru": {
@@ -5203,6 +5875,12 @@
             "value": "페어링한 기기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivo emparelhado"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5247,6 +5925,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장할 패킷 준비 중…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando o pacote salvo…"
           }
         },
         "ru": {
@@ -5295,6 +5979,12 @@
             "value": "수집자의 완성된 이벤트를 이 기기의 in에 넣으세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloque o evento completo do Coletor no in deste dispositivo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5339,6 +6029,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "투표자의 암호화된 표를 이 기기의 in에 넣으세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloque o voto criptografado do Votante no in deste dispositivo."
           }
         },
         "ru": {
@@ -5387,6 +6083,12 @@
             "value": "업데이트 전에 내보낸 응답을 이 기기의 in에 넣으세요. 원래 기한이 그대로 적용돼요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloque no in deste dispositivo a resposta exportada antes da atualização. O prazo original continua valendo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5431,6 +6133,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "정족수"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quórum"
           }
         },
         "ru": {
@@ -5479,6 +6187,12 @@
             "value": "상대 파일 3개 중 %lld개 읽음"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de 3 arquivos de pares lidos"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5523,6 +6237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 카드 읽기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler o próximo cartão"
           }
         },
         "ru": {
@@ -5571,6 +6291,12 @@
             "value": "다음 소개 읽기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a próxima apresentação"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5615,6 +6341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 암호화된 설정 읽기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a configuração criptografada do par"
           }
         },
         "ru": {
@@ -5663,6 +6395,12 @@
             "value": "상대의 공개 카드 읽기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler o cartão público do par"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5707,6 +6445,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중개자가 이 기기 앞으로 보낸 소개 읽기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a apresentação endereçada pelo intermediário"
           }
         },
         "ru": {
@@ -5755,6 +6499,12 @@
             "value": "연락처가 직접 보낸 응답 읽기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a resposta direta do contato"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5799,6 +6549,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처의 서명된 동의 읽기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler o consentimento assinado do contato"
           }
         },
         "ru": {
@@ -5847,6 +6603,12 @@
             "value": "새 기기가 이 연락처에 보내는 제안 읽기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a oferta do novo dispositivo para este contato"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5891,6 +6653,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "선택한 연락처를 중개자에게서 받아 읽기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler o contato selecionado enviado pelo intermediário"
           }
         },
         "ru": {
@@ -5939,6 +6707,12 @@
             "value": "새 경로의 서명된 응답 읽기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a resposta assinada na nova rota"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5983,6 +6757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 소개 읽기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a apresentação recebida"
           }
         },
         "ru": {
@@ -6031,6 +6811,12 @@
             "value": "상대의 제안 읽기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a oferta recebida"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6075,6 +6861,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 요청 읽기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a solicitação recebida"
           }
         },
         "ru": {
@@ -6123,6 +6915,12 @@
             "value": "열람자"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leitor"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6167,6 +6965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "코드 읽는 중"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lendo código"
           }
         },
         "ru": {
@@ -6215,6 +7019,12 @@
             "value": "새 기기의 키 소유 증명 받기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receber os comprovantes de posse do novo dispositivo"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6259,6 +7069,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중개자가 서명한 기기 추가 승인 받기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receber do intermediário a admissão assinada do dispositivo"
           }
         },
         "ru": {
@@ -6307,6 +7123,12 @@
             "value": "받는 쪽은 서명된 표를 보관하고 보여 줄 수 있어요. Pact는 사본을 회수할 수 없어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os destinatários podem guardar e mostrar os votos assinados. O Pact não pode recolher uma cópia."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6351,6 +7173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장된 응답을 이 입력 파일에 다시 발급"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemitir a resposta salva para este arquivo de entrada"
           }
         },
         "ru": {
@@ -6399,6 +7227,12 @@
             "value": "중계자와의 관계"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relação com o Repassador"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6443,6 +7277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중계자"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repassador"
           }
         },
         "ru": {
@@ -6491,6 +7331,12 @@
             "value": "중계자에 공통 서클 있음"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Repassador tem um círculo em comum"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6535,6 +7381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 전송하기 전에 기기 추가 보관함을 다시 열어 저장된 단계를 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reabra o cofre de admissão para conferir a etapa salva antes de outra transferência."
           }
         },
         "ru": {
@@ -6583,6 +7435,12 @@
             "value": "저장된 테스트 연락 확인 다시 보내기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reenviar a verificação de contato de teste salva"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6627,6 +7485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "보관함에서 재개"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retomar do cofre"
           }
         },
         "ru": {
@@ -6675,6 +7539,12 @@
             "value": "교체 후 제안에 서명"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trocar a chave e assinar a proposta"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6719,6 +7589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "범위"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escopo"
           }
         },
         "ru": {
@@ -6767,6 +7643,12 @@
             "value": "두 번째 기기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundo dispositivo"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6811,6 +7693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 X-Wing 챌린지 보내기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar desafio X-Wing direto"
           }
         },
         "ru": {
@@ -6859,6 +7747,12 @@
             "value": "현재 코드 표시"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar o código atual"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6903,6 +7797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2에 보낼 거절 응답에 서명"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assinar uma recusa para D2"
           }
         },
         "ru": {
@@ -6951,6 +7851,12 @@
             "value": "Carol에게 보낼 테스트 연락 확인에 서명"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assinar uma verificação de contato de teste para Carol"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -6995,6 +7901,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ML-DSA-87로 이 Pact 테스트에 서명하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assine este teste do Pact com ML-DSA-87."
           }
         },
         "ru": {
@@ -7043,6 +7955,12 @@
             "value": "P-256으로 이 Pact 테스트에 서명하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assine este teste do Pact com P-256."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7087,6 +8005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ML-DSA-87 관리 키로 이 테스트에 서명하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assine este teste com a chave de gerenciamento ML-DSA-87."
           }
         },
         "ru": {
@@ -7135,6 +8059,12 @@
             "value": "P-256 관리 키로 이 테스트에 서명하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assine este teste com a chave de gerenciamento P-256."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7179,6 +8109,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 연락 확인의 승인에 서명함"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmação da verificação de contato de teste assinada"
           }
         },
         "ru": {
@@ -7227,6 +8163,12 @@
             "value": "거절에 서명함"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recusa assinada"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7271,6 +8213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기기 추가 시작: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar admissão como %@"
           }
         },
         "ru": {
@@ -7319,6 +8267,12 @@
             "value": "페어링 시작"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar emparelhamento"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7363,6 +8317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "정족수 테스트 시작"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar teste de quórum"
           }
         },
         "ru": {
@@ -7411,6 +8371,12 @@
             "value": "읽는 동안 그룹을 탭하면 강조 표시돼요. 일치 확인은 아니에요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque em um grupo para destacá-lo durante a leitura. Isso não confirma uma correspondência."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7455,6 +8421,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teste"
           }
         },
         "ru": {
@@ -7503,6 +8475,12 @@
             "value": "테스트 연락 확인\n보낸 기기(페어링됨): %@\n이 테스트 요청을 받았음을 확인하거나, 요청을 거절하세요. 어떤 송금도 승인되지 않아요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificação de contato de teste\nDo dispositivo emparelhado %@\nConfirme que você recebeu esta solicitação de teste, ou recuse-a. Nenhum pagamento é autorizado."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7547,6 +8525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항이 저장됐을 수 있어요. 이 세션은 끝났어요. 모든 기기에서 테스트를 종료하고 다시 페어링하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A alteração pode estar salva. Esta sessão terminou. Encerre o teste em todos os dispositivos e emparelhe de novo."
           }
         },
         "ru": {
@@ -7595,6 +8579,12 @@
             "value": "코드를 사용할 수 없어요. 이 테스트를 종료하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O código não está disponível. Encerre este teste."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7639,6 +8629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기한이 지났어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O prazo passou."
           }
         },
         "ru": {
@@ -7687,6 +8683,12 @@
             "value": "두 기기의 전체 코드가 일치함"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O código completo coincide nos dois dispositivos"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7731,6 +8733,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "작업이 실패했어요. 새 테스트를 시작하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A operação falhou. Inicie um novo teste."
           }
         },
         "ru": {
@@ -7779,6 +8787,12 @@
             "value": "페어링한 기기가 테스트 연락 확인을 승인했어요"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dispositivo emparelhado confirmou a verificação de contato de teste"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7823,6 +8837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "페어링한 기기가 테스트 연락 확인을 거절했어요"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dispositivo emparelhado recusou a verificação de contato de teste"
           }
         },
         "ru": {
@@ -7871,6 +8891,12 @@
             "value": "요청한 사람은 내 승인을 다른 사람에게 보여 줄 수 있어요"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quem solicitou pode mostrar sua aprovação a outras pessoas"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -7915,6 +8941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "응답이 5분 안에 도착했어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A resposta chegou em até cinco minutos."
           }
         },
         "ru": {
@@ -8059,6 +9091,30 @@
             }
           }
         },
+        "pt-BR": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A solicitação termina em %lld minuto."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A solicitação termina em %lld minutos."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A solicitação termina em %lld minutos."
+                }
+              }
+            }
+          }
+        },
         "ru": {
           "variations": {
             "plural": {
@@ -8129,6 +9185,12 @@
             "value": "요청이 1분 후에 끝나요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A solicitação termina em 1 minuto."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8173,6 +9235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "요청이 1분 안에 끝나요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A solicitação termina em menos de 1 minuto."
           }
         },
         "ru": {
@@ -8221,6 +9289,12 @@
             "value": "요청 또는 세션이 더 이상 유효하지 않아요. 다른 테스트를 시작하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A solicitação ou a sessão não está mais vigente. Inicie outro teste."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8265,6 +9339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Google에서 최신 해지 데이터를 가져올 수 없어 세션이 끝났어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teste não conseguiu obter do Google dados de revogação atuais. A sessão terminou."
           }
         },
         "ru": {
@@ -8313,6 +9393,12 @@
             "value": "보호된 파일을 읽거나 쓸 수 없었어요. 파일을 확인하고 다시 시작하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teste não conseguiu ler ou gravar um arquivo protegido. Confira os arquivos e comece de novo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8357,6 +9443,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "끝나지 않은 교환이 종료돼요. 그런 다음 테스트의 모든 참여자가 다시 시작해야 해요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A troca inacabada termina. Depois disso, todos no teste precisam começar de novo."
           }
         },
         "ru": {
@@ -8405,6 +9497,12 @@
             "value": "이 기기"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este dispositivo"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8449,6 +9547,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "로컬 복구와 반복 내보내기가 끝나요. 이미 다른 기기에 복사한 패킷은 그곳에 남아요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso encerra a recuperação local e as exportações repetidas. Os pacotes já copiados para outros dispositivos permanecem neles."
           }
         },
         "ru": {
@@ -8497,6 +9601,12 @@
             "value": "out을 덮어써요. 이전 X-Wing 키는 최대 24시간 동안 받기만 할 수 있어요. 다시 시작하거나, 시계가 불확실하거나, 키를 한 번 더 교체하면 이 기간이 끝나요. 요청 기한은 그대로예요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso substitui out. A chave X-Wing anterior só pode receber por até 24 horas. Uma reinicialização, um relógio incerto ou outra troca de chave encerra esse período. O prazo da solicitação continua o mesmo."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8541,6 +9651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 단계는 더 이상 사용할 수 없어요. 대기 중인 기기 추가를 원래 기한 전에 재개하거나, 취소한 후 다시 시작하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta etapa não está mais disponível. Retome uma admissão pendente antes do prazo original ou cancele-a antes de começar de novo."
           }
         },
         "ru": {
@@ -8589,6 +9705,12 @@
             "value": "앱을 다시 시작한 후 계속하려면 원래의 5분 안에 같은 부팅에서 이 기기를 잠금 해제하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para continuar após uma reinicialização, desbloqueie este dispositivo na mesma inicialização, dentro dos cinco minutos originais."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8633,6 +9755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "오프라인 응답을 시험하려면 키를 교체하기 전에 상대가 내보낸 응답을 신뢰할 수 있는 호스트에 저장하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para testar uma resposta offline, salve no host confiável a resposta exportada pela outra pessoa antes de trocar a chave."
           }
         },
         "ru": {
@@ -8681,6 +9809,12 @@
             "value": "신뢰할 수 있는 USB 호스트로 테스트 파일을 전송하세요. 호스트에 사본이 남을 수 있어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfira os arquivos de teste por um host USB confiável. O host pode guardar cópias."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8725,6 +9859,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "시험 완료"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teste concluído"
           }
         },
         "ru": {
@@ -8773,6 +9913,12 @@
             "value": "연락처 키를 업데이트했어요. Pact는 저장된 응답을 다시 내보내거나 이전 사본을 회수할 수 없어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A chave de contato foi atualizada. O Pact não pode exportar de novo a resposta salva nem recolher uma cópia anterior."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8817,6 +9963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처 키를 업데이트했어요. 이 요청은 종료됐어요. 두 기기에서 이 테스트를 종료하고 다시 페어링하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A chave de contato foi atualizada. Esta solicitação está encerrada. Encerre este teste nos dois dispositivos e emparelhe de novo."
           }
         },
         "ru": {
@@ -8865,6 +10017,12 @@
             "value": "기기 4대를 사용하세요. 각각 다른 역할을 지정하세요. 네 대 모두 같은 범위와 서클을 선택하세요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use quatro dispositivos. Dê uma função diferente a cada um. Escolha o mesmo escopo e círculo nos quatro."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -8909,6 +10067,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 결정의 보관함 확인 횟수: %lld. Pact는 명령을 확인하고, 파일을 준비하고, 내보내기를 확인해요. 두 서명 키도 인증해야 해요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conferências do cofre para esta decisão: %lld. O Pact confere o comando, prepara o arquivo e confere a exportação. Você também autoriza as duas chaves de assinatura."
           }
         },
         "ru": {
@@ -8957,6 +10121,12 @@
             "value": "두 표를 확인하고 여기에 버전 2를 적용했어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os dois votos foram verificados e a versão 2 foi aplicada aqui."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9001,6 +10171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이벤트 확인 후 적용"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar e aplicar o evento"
           }
         },
         "ru": {
@@ -9049,6 +10225,12 @@
             "value": "다른 사본 확인"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar outra cópia"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9093,6 +10275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "받은 패킷 확인"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar o pacote recebido"
           }
         },
         "ru": {
@@ -9141,6 +10329,12 @@
             "value": "증명 확인 후 연락처 키 업데이트"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar o comprovante e atualizar a chave de contato"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9185,6 +10379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대의 응답 확인"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar a resposta recebida"
           }
         },
         "ru": {
@@ -9233,6 +10433,12 @@
             "value": "투표 확인 후 이벤트 적용"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar o voto e aplicar o evento"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9277,6 +10483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "중계자와의 관계에만 적용되는 버전 1에서 2로의 변경이에요. 투표자(%@)의 테스트 승인 권한을 제거해요. 두 관리 권한은 유지돼요. 수집자와 투표자가 모두 서명해야 해요. 어떤 송금도 승인되지 않아요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da versão 1 para a 2 somente na relação com o Repassador. Remover do Votante (%@) a permissão de aprovação de teste. As duas permissões de gerenciamento permanecem. Tanto o Coletor quanto o Votante precisam assinar. Nenhum pagamento é autorizado."
           }
         },
         "ru": {
@@ -9325,6 +10537,12 @@
             "value": "테스트 신원에 대한 버전 1에서 2로의 변경이에요. 투표자(%@)의 테스트 승인 권한을 제거해요. 두 관리 권한은 유지돼요. 수집자와 투표자가 모두 서명해야 해요. 어떤 송금도 승인되지 않아요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da versão 1 para a 2 na identidade de teste. Remover do Votante (%@) a permissão de aprovação de teste. As duas permissões de gerenciamento permanecem. Tanto o Coletor quanto o Votante precisam assinar. Nenhum pagamento é autorizado."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9369,6 +10587,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "테스트 권한 제거에 투표"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votar para remover a permissão de teste"
           }
         },
         "ru": {
@@ -9417,6 +10641,12 @@
             "value": "투표자"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votante"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9461,6 +10691,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "파일 대기 중"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguardando um arquivo"
           }
         },
         "ru": {
@@ -9509,6 +10745,12 @@
             "value": "작업을 기다리는 중"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguardando a operação"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9553,6 +10795,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "승인하면 이 기기가 내 응답에 서명해요. 요청한 사람은 서명된 응답을 보관해요. 그 사람은 이를 다른 사람에게 보여 줄 수 있고, 그들은 이 기기가 서명했다는 것을 확인할 수 있어요. Pact는 서명된 응답을 회수할 수 없어요. 서명된 응답에 법적 효력이 있는지는 Pact가 판단하지 않아요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você aprova, este dispositivo assina sua resposta. Quem solicitou guarda a resposta assinada. Essa pessoa pode mostrá-la a outras pessoas, que podem conferir que este dispositivo a assinou. O Pact não pode retirar uma resposta assinada. O Pact não decide se uma resposta assinada tem efeito legal."
           }
         },
         "ru": {
@@ -9601,6 +10849,12 @@
             "value": "전체 테스트 신원"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identidade de teste inteira"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9645,6 +10899,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "예"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sim"
           }
         },
         "ru": {
@@ -9693,6 +10953,12 @@
             "value": "D2에 보낼 승인 응답에 서명했어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você assinou uma confirmação para D2."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9739,6 +11005,12 @@
             "value": "D2에 보낼 거절 응답에 서명했어요."
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você assinou uma recusa para D2."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -9783,6 +11055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연락처"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contato"
           }
         },
         "ru": {

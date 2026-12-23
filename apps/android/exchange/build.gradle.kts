@@ -25,6 +25,7 @@ android {
                 "it",
                 "ja",
                 "ko",
+                "pt-rBR",
                 "ru",
                 "b+es+419",
             )
