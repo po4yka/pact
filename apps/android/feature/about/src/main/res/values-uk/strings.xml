@@ -22,7 +22,7 @@
     <string name="profile_purpose_local_storage_encryption">Шифрування сховища</string>
 
     <string name="profile_status_implemented_candidate">Реалізований кандидат</string>
-    <string name="profile_status_implemented_candidate_description">Pact використовує цього кандидата для шифрування локальних даних сховища. Його формат проходить перевірку.</string>
+    <string name="profile_status_implemented_candidate_description">Pact використовує цю конструкцію-кандидата для шифрування локальних даних сховища. Її формат проходить перевірку.</string>
     <string name="profile_status_candidate">Кандидат</string>
     <string name="profile_status_candidate_description">Цей профіль проходить перевірку. Ця версія Pact його не використовує.</string>
 

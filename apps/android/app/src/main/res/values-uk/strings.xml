@@ -22,7 +22,7 @@
     <string name="practice_replies">Прочитати зразкову відповідь</string>
     <string name="system_settings">Системні налаштування Pact</string>
     <string name="about_pact">Про Pact</string>
-    <string name="mode_trial">Пробний режим. Відкрийте «Контакти», щоб створити пару або відновити тестовий обмін.</string>
+    <string name="mode_trial">Пробний режим. Відкрийте «Контакти», щоб створити пару або продовжити тестовий обмін.</string>
     <string name="mode_local">Локальний режим. Спробуйте зразкову відповідь. Чернетки можна переглядати, але не надсилати.</string>
     <string name="import_lock">Налаштуйте блокування екрана, а потім відкрийте надісланий елемент ще раз.</string>
     <string name="import_unavailable">Pact не вдалося відкрити цей елемент. Якщо триває запис екрана, зупиніть його, а потім відкрийте елемент ще раз.</string>
