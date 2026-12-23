@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<resources>
+    <string name="about_title">關於 Pact</string>
+    <string name="about_core_version_label">Rust 核心版本</string>
+    <string name="about_profiles_title">密碼學設定檔</string>
+    <string name="about_profiles_note">這些設定檔格式正在審查中。</string>
+    <string name="about_loading">載入中</string>
+    <string name="about_retry">再試一次</string>
+
+    <string name="about_technical">技術詳細資料</string>
+    <string name="profile_used">此版本使用</string>
+    <string name="profile_unused">此版本未使用</string>
+    <string name="profile_select">選取設定檔</string>
+    <string name="profile_back">返回設定檔</string>
+    <string name="profile_title">設定檔</string>
+    <string name="profile_status_label">狀態</string>
+    <string name="profile_unknown">此版本的 Pact 不認得此設定檔。</string>
+
+    <string name="profile_purpose_signature">數位簽章</string>
+    <string name="profile_purpose_capsule_encryption">封裝容器加密</string>
+    <string name="profile_purpose_local_storage_encryption">保險庫加密</string>
+
+    <string name="profile_status_implemented_candidate">已實作的候選方案</string>
+    <string name="profile_status_implemented_candidate_description">Pact 使用此候選方案加密本機保險庫資料。其格式正在審查中。</string>
+    <string name="profile_status_candidate">候選</string>
+    <string name="profile_status_candidate_description">此設定檔正在審查中。此版本的 Pact 不使用它。</string>
+
+    <string name="error_unsupported_capability">此裝置或此版本的 Pact 沒有所需的功能。</string>
+    <string name="error_locked">Pact 已鎖定。</string>
+    <string name="error_cancelled">作業已取消。</string>
+    <string name="error_invalid_evidence">證明無效。Pact 拒絕了此作業。</string>
+    <string name="error_stale_state">資料不是最新的。Pact 拒絕了此作業。</string>
+    <string name="error_storage_failure">Pact 無法讀取或寫入其資料。</string>
+    <string name="error_malformed_input">資料格式不正確。Pact 已拒絕。</string>
+    <string name="error_internal_failure">Pact 發生內部錯誤。此作業沒有結果。</string>
+    <string name="error_outcome_unknown">Pact 無法確認結果。請再次開啟資料以查看目前狀態。</string>
+    <string name="about_token_label">分開的 Pact 印章</string>
+    <string name="about_token_open">分開兩半</string>
+    <string name="about_token_close">合起兩半</string>
+    <string name="about_token_apart">已分開</string>
+    <string name="about_token_aligned">已對齊</string>
+    <string name="about_token_story">切口和印章顯示一份協議的兩半如何相合。在 Pact 中，你和聯絡人比對代碼。</string>
+    <string name="about_token_hint">點一下印章或將其往旁邊拖曳。</string>
+    <string name="about_token_tap">點一下印章以分開或對齊兩半。</string>
+    <string name="diagnostics">診斷</string>
+    <string name="diagnostics_policy">發行版本中已停用交換功能。通訊協定設定檔仍需核准。</string>
+    <string name="diagnostics_format">解鎖保險庫並開啟「本機日誌」以查看目前格式。若要使用日誌，請升級舊格式的保險庫。</string>
+    <string name="diagnostics_report">組建報告</string>
+    <string name="diagnostics_privacy">只會分享此報告。裝置檢查結果保留在此手機上。</string>
+    <string name="diagnostics_share">分享組建報告</string>
+    <string name="diagnostics_close">關閉</string>
+    <string name="diagnostics_unavailable">Pact 無法讀取核心版本。</string>
+    <string name="diagnostics_share_failed">Pact 無法開啟分享選單。</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">授權存取保險庫</string>
+    <string name="vault_prompt_subtitle">使用生物辨識或螢幕鎖定授權此金鑰作業。</string>
+    <string name="tab_vault">保險庫</string>
+    <string name="shortcut_open">開啟 Pact</string>
+    <string name="shortcut_lock_short">鎖定保險庫</string>
+    <string name="shortcut_lock_long">鎖定保險庫</string>
+    <string name="preview_payment">預覽付款請求</string>
+    <string name="contacts_prompt_title">開啟已儲存的聯絡人</string>
+    <string name="tab_examples">範例</string>
+    <string name="tab_codes">代碼</string>
+    <string name="tab_settings">設定</string>
+    <string name="practice_contacts">開啟聯絡人</string>
+    <string name="practice_requests">開啟請求</string>
+    <string name="settings_practice">練習</string>
+    <string name="settings_help">說明</string>
+    <string name="practice_finish">結束練習</string>
+    <string name="practice_codes">比對範例代碼</string>
+    <string name="practice_replies">閱讀範例回覆</string>
+    <string name="system_settings">Pact 的系統設定</string>
+    <string name="about_pact">關於 Pact</string>
+    <string name="mode_trial">試用模式。開啟「聯絡人」，即可配對或繼續測試交換。</string>
+    <string name="mode_local">本機模式。可以試用範例回覆。你可以預覽草稿，但無法傳送。</string>
+    <string name="import_lock">請設定螢幕鎖定，然後再次開啟分享的項目。</string>
+    <string name="import_unavailable">Pact 無法開啟此項目。如果正在錄製螢幕，請停止錄製，然後再次開啟此項目。</string>
+    <string name="import_retry">再次開啟</string>
+    <string name="import_close">關閉</string>
+</resources>

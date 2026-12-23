@@ -15,6 +15,12 @@
             "state" : "translated",
             "value" : "%@, профиль не используется, %@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，此版本未使用，%@"
+          }
         }
       }
     },
@@ -31,6 +37,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, профиль используется, %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，此版本使用，%@"
           }
         }
       }
@@ -49,6 +61,12 @@
             "state" : "translated",
             "value" : "Доказательство недействительно. Pact отклонил операцию."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "證明無效。Pact 拒絕了此作業。"
+          }
         }
       }
     },
@@ -65,6 +83,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "О Pact"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於 Pact"
           }
         }
       }
@@ -83,6 +107,12 @@
             "state" : "translated",
             "value" : "Вернуть половинки"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將兩半合回"
+          }
         }
       }
     },
@@ -99,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Кандидат"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "候選"
           }
         }
       }
@@ -117,6 +153,12 @@
             "state" : "translated",
             "value" : "Криптографические профили"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼學設定檔"
+          }
         }
       }
     },
@@ -133,6 +175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цифровые подписи"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "數位簽章"
           }
         }
       }
@@ -151,6 +199,12 @@
             "state" : "translated",
             "value" : "Шифрование капсул"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "封裝容器加密"
+          }
         }
       }
     },
@@ -167,6 +221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Половинки раздвинуты"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩半已分開"
           }
         }
       }
@@ -185,6 +245,12 @@
             "state" : "translated",
             "value" : "Половинки совмещены"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩半已對齊"
+          }
         }
       }
     },
@@ -201,6 +267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используемый кандидат"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已實作的候選方案"
           }
         }
       }
@@ -219,6 +291,12 @@
             "state" : "translated",
             "value" : "Загрузка"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "載入中"
+          }
         }
       }
     },
@@ -235,6 +313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Раздвинуть половинки"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將兩半分開"
           }
         }
       }
@@ -253,6 +337,12 @@
             "state" : "translated",
             "value" : "Раздвигает половинки и возвращает их на место."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將兩半分開再合回。"
+          }
         }
       }
     },
@@ -269,6 +359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В этой версии не используется"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本未使用"
           }
         }
       }
@@ -287,6 +383,12 @@
             "state" : "translated",
             "value" : "Pact не может показать данные"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法顯示此資料"
+          }
         }
       }
     },
@@ -303,6 +405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact не удалось подтвердить результат. Снова откройте данные и проверьте их состояние."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法確認結果。請再次開啟資料以查看目前狀態。"
           }
         }
       }
@@ -321,6 +429,12 @@
             "state" : "translated",
             "value" : "Pact не удалось прочитать или записать данные."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法讀取或寫入其資料。"
+          }
         }
       }
     },
@@ -337,6 +451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Внутренняя ошибка Pact. Операция не дала результата."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 發生內部錯誤。此作業沒有結果。"
           }
         }
       }
@@ -355,6 +475,12 @@
             "state" : "translated",
             "value" : "Pact заблокирован."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 已鎖定。"
+          }
         }
       }
     },
@@ -371,6 +497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact шифрует данные хранилища на устройстве с помощью этого профиля-кандидата. Его формат проходит проверку."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 使用此候選方案加密本機保險庫資料。其格式正在審查中。"
           }
         }
       }
@@ -389,6 +521,12 @@
             "state" : "translated",
             "value" : "Профиль"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定檔"
+          }
         }
       }
     },
@@ -405,6 +543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выберите профиль"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取設定檔"
           }
         }
       }
@@ -423,6 +567,12 @@
             "state" : "translated",
             "value" : "Открывает профиль"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示設定檔"
+          }
         }
       }
     },
@@ -439,6 +589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разделённая печать Pact"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分開的 Pact 印章"
           }
         }
       }
@@ -457,6 +613,12 @@
             "state" : "translated",
             "value" : "Статус"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狀態"
+          }
         }
       }
     },
@@ -473,6 +635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коснитесь печати или потяните её в сторону."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下印章或將其往旁邊拖曳。"
           }
         }
       }
@@ -491,6 +659,12 @@
             "state" : "translated",
             "value" : "Коснитесь печати, чтобы вернуть половинки."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下即可將兩半合回。"
+          }
         }
       }
     },
@@ -507,6 +681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коснитесь печати, чтобы раздвинуть половинки."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下即可將兩半分開。"
           }
         }
       }
@@ -525,6 +705,12 @@
             "state" : "translated",
             "value" : "Технические сведения"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "技術詳細資料"
+          }
         }
       }
     },
@@ -541,6 +727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "По срезу и печати можно сверить две части договора. В Pact вы с контактом сверяете коды."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切口和印章顯示一份協議的兩半如何相合。在 Pact 中，你和聯絡人比對代碼。"
           }
         }
       }
@@ -559,6 +751,12 @@
             "state" : "translated",
             "value" : "Неверный формат данных. Pact их отклонил."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資料格式不正確。Pact 已拒絕。"
+          }
         }
       }
     },
@@ -575,6 +773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Данные устарели. Pact отклонил операцию."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資料不是最新的。Pact 拒絕了此作業。"
           }
         }
       }
@@ -593,6 +797,12 @@
             "state" : "translated",
             "value" : "Операция отменена."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作業已取消。"
+          }
         }
       }
     },
@@ -609,6 +819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Форматы этих профилей проходят проверку."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這些設定檔格式正在審查中。"
           }
         }
       }
@@ -627,6 +843,12 @@
             "state" : "translated",
             "value" : "Устройство или эта версия Pact не поддерживает нужную функцию."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置或此版本的 Pact 沒有所需的功能。"
+          }
         }
       }
     },
@@ -643,6 +865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Профиль проходит проверку. Эта версия Pact его не использует."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此設定檔正在審查中。此版本的 Pact 不使用它。"
           }
         }
       }
@@ -661,6 +889,12 @@
             "state" : "translated",
             "value" : "Эта версия Pact не распознаёт профиль."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本的 Pact 不認得此設定檔。"
+          }
         }
       }
     },
@@ -677,6 +911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Повторить"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試一次"
           }
         }
       }
@@ -695,6 +935,12 @@
             "state" : "translated",
             "value" : "Неизвестный профиль"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知的設定檔"
+          }
         }
       }
     },
@@ -711,6 +957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используется в этой версии"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本使用"
           }
         }
       }
@@ -729,6 +981,12 @@
             "state" : "translated",
             "value" : "Шифрование хранилища"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫加密"
+          }
         }
       }
     },
@@ -746,6 +1004,12 @@
             "state" : "translated",
             "value" : "Версия ядра Rust"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust 核心版本"
+          }
         }
       }
     },
@@ -762,6 +1026,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версия ядра Rust, %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust 核心版本，%@"
           }
         }
       }

@@ -8,6 +8,12 @@
             "state": "translated",
             "value": "У Посредника тестовая идентичность и Читатель входят в один круг."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「共同的圈」表示轉送者將測試身分和讀取者歸在同一圈。"
+          }
         }
       }
     },
@@ -17,6 +23,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "После проверки предложения новый ключ заблокирует выгрузку ответа. Pact не может отозвать прежние копии."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已驗證的金鑰提議會禁止再次匯出此回覆。Pact 無法收回先前的副本。"
           }
         }
       }
@@ -28,6 +40,12 @@
             "state": "translated",
             "value": "После проверки предложения ключа запрос закроется. Подписать ответ больше не получится."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已驗證的金鑰提議會關閉此請求。之後你無法簽署回覆。"
+          }
         }
       }
     },
@@ -37,6 +55,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Разрешить D2 тестовые проверки контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓 D2 加入以進行測試聯絡人查核"
           }
         }
       }
@@ -48,6 +72,12 @@
             "state": "translated",
             "value": "После возобновления выгрузите сохранённый пакет. Скопируйте файл out в файл in получателя. Локальная выгрузка не подтверждает доставку."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續後，匯出已儲存的封包。將「out」複製到指定對方的「in」。本機匯出不會提供送達確認。"
+          }
         }
       }
     },
@@ -57,6 +87,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Все четыре кода и настройки совпадают"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "四組代碼和設定全部相符"
           }
         }
       }
@@ -68,6 +104,12 @@
             "state": "translated",
             "value": "Разрешить D1 передать мои контактные данные устройству D2"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允許 D1 將我的聯絡資料分享給 D2"
+          }
         }
       }
     },
@@ -77,6 +119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подтверждение с защищённого экрана Android проверено."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android 受信任顯示證明已驗證。"
           }
         }
       }
@@ -88,6 +136,12 @@
             "state": "translated",
             "value": "Запросить проверку контакта"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請求聯絡人查核"
+          }
         }
       }
     },
@@ -97,6 +151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Авторизация %lld из %lld · %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授權 %lld/%lld · %@"
           }
         }
       }
@@ -108,6 +168,12 @@
             "state": "translated",
             "value": "Авторизация прервана. Откройте хранилище, чтобы продолжить сохранённое добавление."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授權已停止。請解鎖保險庫以繼續已儲存的加入程序。"
+          }
         }
       }
     },
@@ -117,6 +183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Время авторизации истекло. Перед повторной попыткой проверьте сохранённое состояние."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授權逾時。再試一次之前，請先檢查已儲存的狀態。"
           }
         }
       }
@@ -128,6 +200,12 @@
             "state": "translated",
             "value": "Авторизация отменена. Тест завершён."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授權已取消。測試已結束。"
+          }
         }
       }
     },
@@ -137,6 +215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Разрешить операцию с тестовым ключом Pact."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授權 Pact 測試金鑰作業。"
           }
         }
       }
@@ -148,6 +232,12 @@
             "state": "translated",
             "value": "Разрешить операцию в хранилище этапа B."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授權 Stage B 保險庫作業。"
+          }
         }
       }
     },
@@ -157,6 +247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обе подписи соответствуют ключам этого сеанса."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "兩組簽章均與此工作階段的金鑰相符。"
           }
         }
       }
@@ -168,6 +264,12 @@
             "state": "translated",
             "value": "Отмена"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
         }
       }
     },
@@ -177,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отменить добавление на этом устройстве"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消此裝置上的加入程序"
           }
         }
       }
@@ -188,6 +296,12 @@
             "state": "translated",
             "value": "Кэрол · Контакт"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · 聯絡人"
+          }
         }
       }
     },
@@ -197,6 +311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверить запрос и подписать доказательство"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查挑戰並簽署證明"
           }
         }
       }
@@ -208,6 +328,12 @@
             "state": "translated",
             "value": "Проверить предложение и подписать запрос"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查提議並簽署挑戰"
+          }
         }
       }
     },
@@ -217,6 +343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверьте устройство и область. Нужны оба голоса. Если вы против, завершите тест."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查裝置和範圍。需要兩票。如果不同意，請結束測試。"
           }
         }
       }
@@ -228,6 +360,12 @@
             "state": "translated",
             "value": "Проверьте код-пароль устройства и поддержку P-256 и ML-DSA-87 в Secure Enclave."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請檢查裝置密碼，以及 Secure Enclave 對 P-256 和 ML-DSA-87 的支援。"
+          }
         }
       }
     },
@@ -237,6 +375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверьте код-пароль устройства и поддержку P-256 и ML-DSA-87 в Secure Enclave. Тест завершён."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請檢查裝置密碼，以及 Secure Enclave 對 P-256 和 ML-DSA-87 的支援。測試已結束。"
           }
         }
       }
@@ -248,6 +392,12 @@
             "state": "translated",
             "value": "Проверка команды в хранилище…"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在檢查保險庫中的指令…"
+          }
         }
       }
     },
@@ -257,6 +407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверка выгрузки перед локальной передачей…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本機交接前，正在檢查匯出內容…"
           }
         }
       }
@@ -268,6 +424,12 @@
             "state": "translated",
             "value": "Прочитано частей кода — %lld из %lld"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已讀取代碼分段：%lld/%lld"
+          }
         }
       }
     },
@@ -277,6 +439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Коды различаются. Завершить тест"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代碼不同。結束測試"
           }
         }
       }
@@ -288,6 +456,12 @@
             "state": "translated",
             "value": "Сборщик"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集者"
+          }
         }
       }
     },
@@ -297,6 +471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "У Посредника есть общий круг"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉送者上有共同的圈"
           }
         }
       }
@@ -308,6 +488,12 @@
             "state": "translated",
             "value": "При личной встрече сверьте каждый символ на обоих экранах. При любом отличии отмените добавление."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當面比對兩個畫面上的每個字元。只要有任何不同，就取消加入程序。"
+          }
         }
       }
     },
@@ -317,6 +503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "При личной встрече сверьте каждый символ на обоих экранах. При любом отличии завершите тест."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當面比對兩個畫面上的每個字元。只要有任何不同，就結束測試。"
           }
         }
       }
@@ -328,6 +520,12 @@
             "state": "translated",
             "value": "Сверьте два кода при личной встрече. Сначала предложение, затем знакомство."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當面比對兩組代碼：第一組用於提議，第二組用於引介資料。"
+          }
         }
       }
     },
@@ -337,6 +535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сверка 1 из 2 · Открытые данные"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比對 1/2 · 公開資料"
           }
         }
       }
@@ -348,6 +552,12 @@
             "state": "translated",
             "value": "Сверка 2 из 2 · Зашифрованные данные"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比對 2/2 · 加密資料"
+          }
         }
       }
     },
@@ -357,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подтвердить тестовую проверку контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認測試聯絡人查核"
           }
         }
       }
@@ -368,6 +584,12 @@
             "state": "translated",
             "value": "Конфликт событий. Дальнейшие операции заблокированы. Завершите тест на всех устройствах."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "事件互相衝突。已禁止後續作業。請在所有裝置上結束測試。"
+          }
         }
       }
     },
@@ -377,6 +599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверка контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聯絡人查核"
           }
         }
       }
@@ -388,6 +616,12 @@
             "state": "translated",
             "value": "Обновление ключа контакта"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聯絡人金鑰更新"
+          }
         }
       }
     },
@@ -397,6 +631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Продолжить тест"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續測試"
           }
         }
       }
@@ -408,6 +648,12 @@
             "state": "translated",
             "value": "Скопируйте файл out до следующей операции. Получатель — %@. Pact не может подтвердить доставку или отозвать копию."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一項作業前，請從「out」複製給%@。Pact 無法確認是否送達，也無法收回副本。"
+          }
         }
       }
     },
@@ -417,6 +663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте файл out Сборщику. Дождитесь полного события и поместите его в файл in этого устройства."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將「out」複製給收集者。等待完整事件，再放入此裝置的「in」。"
           }
         }
       }
@@ -428,6 +680,12 @@
             "state": "translated",
             "value": "Скопируйте файл out в файл in другого устройства. Поместите ответ в файл in этого устройства."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將「out」複製到另一支裝置的「in」。將其回覆放入此裝置的「in」。"
+          }
         }
       }
     },
@@ -437,6 +695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте файл out в файл in другого устройства. Это устройство не может подтвердить доставку."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將「out」複製到另一支裝置的「in」。此裝置無法得知是否已送達。"
           }
         }
       }
@@ -448,6 +712,12 @@
             "state": "translated",
             "value": "Скопируйте запрос из файла out в файл in другого устройства. Поместите его доказательство в файл in этого устройства."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將「out」中的挑戰複製到對方的「in」。將對方的證明放入此裝置的「in」。"
+          }
         }
       }
     },
@@ -457,6 +727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте предложение ключа из файла out в файл in другого устройства. Поместите его проверочный запрос в файл in этого устройства."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將「out」中的金鑰提議複製到對方的「in」。將對方的挑戰放入此裝置的「in」。"
           }
         }
       }
@@ -468,6 +744,12 @@
             "state": "translated",
             "value": "Скопируйте доказательство из файла out в файл in другого устройства. Попросите участника проверить его. Pact не может подтвердить доставку."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將「out」中的證明複製到對方的「in」，並請對方驗證。Pact 無法確認是否送達。"
+          }
         }
       }
     },
@@ -477,6 +759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопируйте нужный файл на это устройство по USB и повторите попытку."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請以 USB 將所需檔案複製到此裝置，然後再試一次。"
           }
         }
       }
@@ -488,6 +776,12 @@
             "state": "translated",
             "value": "Скопируйте свой файл %@ (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將你的%@從「out」複製到其他三支裝置。每次將其中一支裝置的檔案放入此裝置的「in」。"
+          }
         }
       }
     },
@@ -497,6 +791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 создаёт отдельные каналы с Кэрол и D2. D2 сможет использовать новый канал для тестовой проверки контакта. Прав управления у D2 не будет."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 分別與 Carol 和 D2 建立連結。D2 可以使用已加入的連結進行測試聯絡人查核。它不會取得管理權限。"
           }
         }
       }
@@ -508,6 +808,12 @@
             "state": "translated",
             "value": "D1 передаст данные вашего устройства и его проверенные ключи устройству D2. Затем D2 и это устройство должны подтвердить свои ключи напрямую."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 會將你的裝置及其已驗證的金鑰引介給 D2。之後 D2 和此裝置必須直接確認彼此的金鑰。"
+          }
         }
       }
     },
@@ -517,6 +823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 · Уже имеющееся устройство"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · 現有裝置"
           }
         }
       }
@@ -528,6 +840,12 @@
             "state": "translated",
             "value": "После прямого подтверждения ключей D2 сможет обмениваться тестовыми запросами с выбранным контактом. D2 не получит прав управления."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接確認金鑰後，D2 可以與選取的聯絡人交換測試聯絡人查核。D2 不會取得管理權限。"
+          }
         }
       }
     },
@@ -537,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 · Новое устройство"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · 新裝置"
           }
         }
       }
@@ -548,6 +872,12 @@
             "state": "translated",
             "value": "Срок действия до %@"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "期限 %@"
+          }
         }
       }
     },
@@ -557,6 +887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отклонить тестовую проверку контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒絕測試聯絡人查核"
           }
         }
       }
@@ -568,6 +904,12 @@
             "state": "translated",
             "value": "Тест для разработчиков. Сверьте устройства лично. В этом тесте нельзя подтвердить платёж."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開發測試。請當面比對裝置。此測試無法核准付款。"
+          }
         }
       }
     },
@@ -577,6 +919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отменить добавление"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "捨棄加入程序"
           }
         }
       }
@@ -588,6 +936,12 @@
             "state": "translated",
             "value": "Отменить сохранённое добавление на этом устройстве?"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要捨棄此裝置已儲存的加入程序嗎？"
+          }
         }
       }
     },
@@ -597,6 +951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повтор события. Локальные правила не изменились повторно."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重複的事件。本機政策沒有再次變更。"
           }
         }
       }
@@ -608,6 +968,12 @@
             "state": "translated",
             "value": "Завершить тест"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結束測試"
+          }
         }
       }
     },
@@ -617,6 +983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Завершить тест?"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要結束測試嗎？"
           }
         }
       }
@@ -628,6 +1000,12 @@
             "state": "translated",
             "value": "Обменяйтесь файлами по USB"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 USB 交換檔案"
+          }
         }
       }
     },
@@ -637,6 +1015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обменяйтесь файлами %@ по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 USB 交換%@。在每支裝置上，將「out」複製到另一支裝置的「in」。"
           }
         }
       }
@@ -648,6 +1032,12 @@
             "state": "translated",
             "value": "Выгрузить для Посредника"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出給轉送者"
+          }
         }
       }
     },
@@ -657,6 +1047,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выгрузить для Голосующего"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出給投票者"
           }
         }
       }
@@ -668,6 +1064,12 @@
             "state": "translated",
             "value": "Повторно выгрузить сохранённый пакет"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次匯出已儲存的封包"
+          }
         }
       }
     },
@@ -677,6 +1079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повторно выгрузить сохранённый ответ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次匯出已儲存的回覆"
           }
         }
       }
@@ -688,6 +1096,12 @@
             "state": "translated",
             "value": "Выгружайте файл отдельно для каждого получателя. Следующая выгрузка заменит файл out."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為每位收件者分別匯出。下一次匯出會取代「out」。"
+          }
         }
       }
     },
@@ -697,6 +1111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Получить список Google и проверить ключ Android"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取得 Google 清單並檢查 Android 金鑰"
           }
         }
       }
@@ -708,6 +1128,12 @@
             "state": "translated",
             "value": "Переслать Читателю"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉送給讀取者"
+          }
         }
       }
     },
@@ -717,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пересылка Читателю заблокирована. Нужны область всей идентичности и общий круг у Посредника."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法轉送給讀取者。這需要身分範圍，且轉送者上有共同的圈。"
           }
         }
       }
@@ -728,6 +1160,12 @@
             "state": "translated",
             "value": "Группа %lld из %lld, %@"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld/%lld 組，%@"
+          }
         }
       }
     },
@@ -737,6 +1175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Мы с участником сверили весь код карточки"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我已與對方比對完整的名片代碼"
           }
         }
       }
@@ -748,6 +1192,12 @@
             "state": "translated",
             "value": "Мы с участником сверили весь код настройки"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我已與對方比對完整的設定代碼"
+          }
         }
       }
     },
@@ -757,6 +1207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Доказательство скопировано"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我已複製證明"
           }
         }
       }
@@ -768,6 +1224,12 @@
             "state": "translated",
             "value": "Если придёт пересланное событие, поместите его в файл in этого устройства."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果收到轉送的事件，請放入此裝置的「in」。"
+          }
         }
       }
     },
@@ -777,6 +1239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Если другой участник зарегистрировал ключ подтверждения Android, укажите ключ подписи APK со своего доверенного компьютера. При загрузке списка отзыва Google получит сетевой адрес этого устройства."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果另一位測試者註冊了 Android 確認金鑰，請從你自己的受信任主機提供 APK 簽署者。取得撤銷清單會讓 Google 得知此裝置的網路位址。"
           }
         }
       }
@@ -788,6 +1256,12 @@
             "state": "translated",
             "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код %@ на четырёх экранах. При любом отличии завершите тест."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當面檢查四個角色、範圍和圈。比對四個畫面上完整的%@代碼。只要有任何不同，就結束測試。"
+          }
         }
       }
     },
@@ -797,6 +1271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не отменять"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留加入程序"
           }
         }
       }
@@ -808,6 +1288,12 @@
             "state": "translated",
             "value": "Держите тестовые приложения открытыми. При запуске заменятся прежний тестовый ключ и маршруты. Для подписи могут потребоваться две авторизации."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓測試 App 保持開啟。開始後會取代先前的測試金鑰和路徑。簽署可能需要授權兩次。"
+          }
         }
       }
     },
@@ -817,6 +1303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Заблокировать добавление на этом устройстве"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鎖定此裝置上的加入程序"
           }
         }
       }
@@ -828,6 +1320,12 @@
             "state": "translated",
             "value": "Нет"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "否"
+          }
         }
       }
     },
@@ -837,6 +1335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подтверждения с защищённого экрана нет."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有受信任顯示證明。"
           }
         }
       }
@@ -848,6 +1352,12 @@
             "state": "translated",
             "value": "Одно устройство запрашивает тестовую проверку контакта. Другое читает зашифрованный запрос."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一支裝置請求測試聯絡人查核，另一支讀取加密請求。"
+          }
         }
       }
     },
@@ -857,6 +1367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Одно тестовое изменение правил. Сборщик и Голосующий принадлежат одной тестовой идентичности. В версии 2 Голосующий потеряет право тестового подтверждения для всей идентичности."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一項測試政策變更。收集者和投票者屬於同一測試身分。版本 2 移除投票者對整個身分的測試核准權限。"
           }
         }
       }
@@ -868,6 +1384,12 @@
             "state": "translated",
             "value": "Одно тестовое изменение правил. Сборщик и Голосующий принадлежат одной тестовой идентичности. В версии 2 Голосующий потеряет право тестового подтверждения только для связи с Посредником."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一項測試政策變更。收集者和投票者屬於同一測試身分。版本 2 只移除投票者在與轉送者關係中的測試核准權限。"
+          }
         }
       }
     },
@@ -878,12 +1400,24 @@
             "state": "translated",
             "value": "Одного голоса недостаточно для изменения правил."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "單一票無法變更政策。"
+          }
         }
       }
     },
     "Pact": {
       "localizations": {
         "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -898,6 +1432,12 @@
             "state": "translated",
             "value": "Тест Pact"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
         }
       }
     },
@@ -907,6 +1447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact скрывает содержимое во время записи, дублирования или трансляции экрана."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "螢幕被錄製、鏡像輸出或分享時，Pact 會隱藏內容。"
           }
         }
       }
@@ -918,6 +1464,12 @@
             "state": "translated",
             "value": "Pact отклонил обмен. Начните новый тест со всеми участниками."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact 拒絕了此次交換。請與所有參與者開始新的測試。"
+          }
         }
       }
     },
@@ -927,6 +1479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact отклонил операцию. Перед возобновлением проверьте устройство, роль и входящий файл."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact 拒絕了此作業。繼續前請檢查裝置、角色和輸入檔案。"
           }
         }
       }
@@ -938,6 +1496,12 @@
             "state": "translated",
             "value": "Сопряжённое устройство"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配對的裝置"
+          }
         }
       }
     },
@@ -947,6 +1511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подготовка сохранённого пакета…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在準備已儲存的封包…"
           }
         }
       }
@@ -958,6 +1528,12 @@
             "state": "translated",
             "value": "Поместите полное событие Сборщика в файл in этого устройства."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將收集者的完整事件放入此裝置的「in」。"
+          }
         }
       }
     },
@@ -967,6 +1543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поместите зашифрованный голос Голосующего в файл in этого устройства."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將投票者的加密票放入此裝置的「in」。"
           }
         }
       }
@@ -978,6 +1560,12 @@
             "state": "translated",
             "value": "Поместите ответ, выгруженный до обновления, в файл in этого устройства. Исходный срок действия не изменился."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將更新前匯出的回覆放入此裝置的「in」。原期限仍然適用。"
+          }
         }
       }
     },
@@ -987,6 +1575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кворум"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "法定人數"
           }
         }
       }
@@ -998,6 +1592,12 @@
             "state": "translated",
             "value": "Прочитано файлов участников — %lld из 3"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已讀取對方檔案：%lld/3"
+          }
         }
       }
     },
@@ -1007,6 +1607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитать следующий файл %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取下一份%@"
           }
         }
       }
@@ -1018,6 +1624,12 @@
             "state": "translated",
             "value": "Прочитать зашифрованные данные настройки"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取對方的加密設定"
+          }
         }
       }
     },
@@ -1027,6 +1639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитать открытую карточку участника"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取對方的公開名片"
           }
         }
       }
@@ -1038,6 +1656,12 @@
             "state": "translated",
             "value": "Прочитать файл знакомства другого участника"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取對方的引介資料"
+          }
         }
       }
     },
@@ -1047,6 +1671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прочитать встречное предложение"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取對方的提議"
           }
         }
       }
@@ -1058,6 +1688,12 @@
             "state": "translated",
             "value": "Прочитать запрос"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取對方的請求"
+          }
         }
       }
     },
@@ -1067,6 +1703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Читатель"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取者"
           }
         }
       }
@@ -1078,6 +1720,12 @@
             "state": "translated",
             "value": "Чтение кода"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在讀取代碼"
+          }
         }
       }
     },
@@ -1087,6 +1735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Получатели смогут сохранить и показать подписанные голоса. Pact не сможет отозвать копию."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收件者可以保留並出示已簽署的票。Pact 無法收回副本。"
           }
         }
       }
@@ -1098,6 +1752,12 @@
             "state": "translated",
             "value": "Повторно выдать сохранённый ответ на этот входящий файл"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "針對此輸入檔案重新發出已儲存的回覆"
+          }
         }
       }
     },
@@ -1107,6 +1767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Связь с Посредником"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與轉送者的關係"
           }
         }
       }
@@ -1118,6 +1784,12 @@
             "state": "translated",
             "value": "Посредник"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉送者"
+          }
         }
       }
     },
@@ -1127,6 +1799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "У Посредника есть общий круг"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉送者有共同的圈"
           }
         }
       }
@@ -1138,6 +1816,12 @@
             "state": "translated",
             "value": "Откройте хранилище добавления и проверьте сохранённый шаг перед следующей передачей."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次傳輸前，請重新開啟加入程序的保險庫以查看已儲存的步驟。"
+          }
         }
       }
     },
@@ -1147,6 +1831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повторно отправить сохранённый тестовый запрос"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新傳送已儲存的測試聯絡人查核"
           }
         }
       }
@@ -1158,6 +1848,12 @@
             "state": "translated",
             "value": "Продолжить из хранилища"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從保險庫繼續"
+          }
         }
       }
     },
@@ -1167,6 +1863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сменить ключ и подписать предложение"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輪替並簽署提議"
           }
         }
       }
@@ -1178,6 +1880,12 @@
             "state": "translated",
             "value": "Область"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範圍"
+          }
         }
       }
     },
@@ -1187,6 +1895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Второе устройство"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第二支裝置"
           }
         }
       }
@@ -1198,6 +1912,12 @@
             "state": "translated",
             "value": "Отправить прямой проверочный запрос X-Wing"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傳送直接 X-Wing 挑戰"
+          }
         }
       }
     },
@@ -1207,6 +1927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показать текущий код"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示目前的代碼"
           }
         }
       }
@@ -1218,6 +1944,12 @@
             "state": "translated",
             "value": "Подписать отказ для D2"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "簽署對 D2 的拒絕"
+          }
         }
       }
     },
@@ -1227,6 +1959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подписать тестовый запрос проверки контакта для Кэрол"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為 Carol 簽署測試聯絡人查核"
           }
         }
       }
@@ -1238,6 +1976,12 @@
             "state": "translated",
             "value": "Подписать этот тест Pact с помощью ML-DSA-87."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 ML-DSA-87 簽署此 Pact 測試。"
+          }
         }
       }
     },
@@ -1247,6 +1991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подписать этот тест Pact с помощью P-256."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 P-256 簽署此 Pact 測試。"
           }
         }
       }
@@ -1258,6 +2008,12 @@
             "state": "translated",
             "value": "Подписать этот тест ключом управления ML-DSA-87."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 ML-DSA-87 管理金鑰簽署此測試。"
+          }
         }
       }
     },
@@ -1267,6 +2023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подписать этот тест ключом управления P-256."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 P-256 管理金鑰簽署此測試。"
           }
         }
       }
@@ -1278,6 +2040,12 @@
             "state": "translated",
             "value": "Подтверждение тестовой проверки контакта подписано"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已簽署測試聯絡人查核的確認"
+          }
         }
       }
     },
@@ -1287,6 +2055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отказ подписан"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已簽署拒絕"
           }
         }
       }
@@ -1298,6 +2072,12 @@
             "state": "translated",
             "value": "Начать добавление в роли «%@»"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以%@身分開始加入"
+          }
         }
       }
     },
@@ -1307,6 +2087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Начать сопряжение"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始配對"
           }
         }
       }
@@ -1318,6 +2104,12 @@
             "state": "translated",
             "value": "Начать тест кворума"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始法定人數測試"
+          }
         }
       }
     },
@@ -1327,6 +2119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Коснитесь группы для подсветки при чтении. Это не подтверждает совпадение."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閱讀時點一下某組可加以醒目標示。這不代表確認相符。"
           }
         }
       }
@@ -1338,6 +2136,12 @@
             "state": "translated",
             "value": "Тест"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測試"
+          }
         }
       }
     },
@@ -1347,6 +2151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Изменение могло сохраниться. Сеанс завершён. Завершите тест на всех устройствах и повторите сопряжение."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "變更可能已儲存。此工作階段已結束。請在所有裝置上結束測試，然後重新配對。"
           }
         }
       }
@@ -1358,6 +2168,12 @@
             "state": "translated",
             "value": "Код недоступен. Завершите тест."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代碼無法使用。請結束此測試。"
+          }
         }
       }
     },
@@ -1367,6 +2183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Срок действия истёк."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "期限已過。"
           }
         }
       }
@@ -1378,6 +2200,12 @@
             "state": "translated",
             "value": "Весь код совпадает на обоих устройствах"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "兩支裝置上的完整代碼相符"
+          }
         }
       }
     },
@@ -1387,6 +2215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось выполнить операцию. Начните новый тест."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作業失敗。請開始新的測試。"
           }
         }
       }
@@ -1398,6 +2232,12 @@
             "state": "translated",
             "value": "Сопряжённое устройство подтвердило тестовую проверку контакта"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配對的裝置確認了測試聯絡人查核"
+          }
         }
       }
     },
@@ -1407,6 +2247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сопряжённое устройство отклонило тестовую проверку контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配對的裝置拒絕了測試聯絡人查核"
           }
         }
       }
@@ -1418,6 +2264,12 @@
             "state": "translated",
             "value": "Инициатор запроса сможет показать ваше подтверждение другим людям"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提出請求的人可以向他人出示你的核准"
+          }
         }
       }
     },
@@ -1427,6 +2279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ответ получен в течение пяти минут."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回覆在五分鐘內送達。"
           }
         }
       }
@@ -1438,6 +2296,12 @@
             "state": "translated",
             "value": "До окончания срока действия запроса %lld мин."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請求將在 %lld 分鐘後結束。"
+          }
         }
       }
     },
@@ -1447,6 +2311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "До окончания срока действия запроса 1 минута."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請求將在 1 分鐘後結束。"
           }
         }
       }
@@ -1458,6 +2328,12 @@
             "state": "translated",
             "value": "Запрос истекает меньше чем через минуту."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請求將在不到 1 分鐘後結束。"
+          }
         }
       }
     },
@@ -1467,6 +2343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запрос или сеанс уже неактуален. Начните новый тест."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此請求或工作階段已失效。請開始另一次測試。"
           }
         }
       }
@@ -1478,6 +2360,12 @@
             "state": "translated",
             "value": "Не удалось получить от Google свежие данные об отозванных ключах. Сеанс завершён."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測試無法從 Google 取得最新的撤銷資料。工作階段已結束。"
+          }
         }
       }
     },
@@ -1487,6 +2375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось прочитать или записать защищённый файл. Проверьте файлы и начните заново."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測試無法讀取或寫入受保護的檔案。請檢查檔案後重新開始。"
           }
         }
       }
@@ -1498,6 +2392,12 @@
             "state": "translated",
             "value": "Незавершённый обмен прервётся. Всем участникам теста придётся начать заново."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完成的交換結束。之後測試中的每個人都必須重新開始。"
+          }
         }
       }
     },
@@ -1507,6 +2407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Это устройство"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此裝置"
           }
         }
       }
@@ -1518,6 +2424,12 @@
             "state": "translated",
             "value": "Локальное восстановление и повторная выгрузка станут недоступны. Скопированные пакеты останутся на других устройствах."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這會結束本機復原和重複匯出。已複製到其他裝置的封包仍保留在那些裝置上。"
+          }
         }
       }
     },
@@ -1527,6 +2439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Файл out будет заменён. Прежний ключ X-Wing сможет только принимать данные не более 24 часов. Перезагрузка, ненадёжное время или новая смена ключа сократят этот срок. Срок действия запроса не изменится."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這會取代「out」。先前的 X-Wing 金鑰最多只能再接收 24 小時。重新啟動、無法確定時鐘時間或再次輪替都會結束此期間。請求期限不變。"
           }
         }
       }
@@ -1538,6 +2456,12 @@
             "state": "translated",
             "value": "Этот шаг недоступен. Продолжите добавление до исходного срока или отмените его перед повторным запуском."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此步驟已無法使用。請在原期限前繼續待處理的加入程序，或先取消再重新開始。"
+          }
         }
       }
     },
@@ -1547,6 +2471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Чтобы продолжить после перезапуска приложения, разблокируйте это устройство в течение исходных пяти минут. Не перезагружайте устройство."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "若要在重新啟動後繼續，請在原本的五分鐘內，於同一次開機中解鎖此裝置。"
           }
         }
       }
@@ -1558,6 +2488,12 @@
             "state": "translated",
             "value": "Для проверки отложенного ответа сохраните выгруженный ответ участника на доверенном компьютере перед сменой ключа."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "若要測試離線回覆，請在輪替前將對方匯出的回覆儲存在受信任的主機上。"
+          }
         }
       }
     },
@@ -1567,6 +2503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Передавайте тестовые файлы через доверенный компьютер по USB. Компьютер может сохранять копии."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過受信任的 USB 主機傳輸測試檔案。主機可能保留副本。"
           }
         }
       }
@@ -1578,6 +2520,12 @@
             "state": "translated",
             "value": "Ключ контакта обновлён. Pact не может повторно выгрузить сохранённый ответ или отозвать прежнюю копию."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更新聯絡人金鑰。Pact 無法再次匯出已儲存的回覆，也無法收回先前的副本。"
+          }
         }
       }
     },
@@ -1587,6 +2535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ключ контакта обновлён. Запрос закрыт. Завершите тест на обоих устройствах и повторите сопряжение."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更新聯絡人金鑰。此請求已關閉。請在兩支裝置上結束此測試，然後重新配對。"
           }
         }
       }
@@ -1598,6 +2552,12 @@
             "state": "translated",
             "value": "Используйте четыре устройства и назначьте каждому отдельную роль. На всех четырёх выберите одинаковую область и настройку круга."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用四支裝置。每支擔任不同角色。四支裝置選擇相同的範圍和圈。"
+          }
         }
       }
     },
@@ -1607,6 +2567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверок хранилища для этого решения — %lld. Pact проверит команду, подготовит файл и проверит выгрузку. Оба ключа подписи требуют отдельной авторизации."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此決定的保險庫檢查次數：%lld。Pact 會檢查指令、準備檔案並檢查匯出內容。你還要授權兩把簽署金鑰。"
           }
         }
       }
@@ -1618,6 +2584,12 @@
             "state": "translated",
             "value": "Оба голоса проверены. На этом устройстве применена версия 2."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已驗證兩票，並在此套用版本 2。"
+          }
         }
       }
     },
@@ -1627,6 +2599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверить и применить событие"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "驗證並套用事件"
           }
         }
       }
@@ -1638,6 +2616,12 @@
             "state": "translated",
             "value": "Проверить другую копию"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "驗證另一份副本"
+          }
         }
       }
     },
@@ -1647,6 +2631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверить входящий пакет"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "驗證收到的封包"
           }
         }
       }
@@ -1658,6 +2648,12 @@
             "state": "translated",
             "value": "Проверить доказательство и обновить ключ контакта"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "驗證證明並更新聯絡人金鑰"
+          }
         }
       }
     },
@@ -1667,6 +2663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверить ответ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "驗證對方的回覆"
           }
         }
       }
@@ -1678,6 +2680,12 @@
             "state": "translated",
             "value": "Проверить голос и применить событие"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "驗證投票並套用事件"
+          }
         }
       }
     },
@@ -1687,6 +2695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проголосовать за отзыв тестового права"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投票移除測試權限"
           }
         }
       }
@@ -1698,6 +2712,12 @@
             "state": "translated",
             "value": "Голосующий"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投票者"
+          }
         }
       }
     },
@@ -1707,6 +2727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ожидание файла"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待檔案"
           }
         }
       }
@@ -1718,6 +2744,12 @@
             "state": "translated",
             "value": "Ожидание завершения операции"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待作業"
+          }
         }
       }
     },
@@ -1727,6 +2759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Если вы согласитесь, устройство подпишет ответ. Инициатор сохранит его и сможет показать другим людям. Они смогут проверить, что это устройство подписало ответ. Отозвать подпись через Pact нельзя. Pact не определяет юридическую силу подписанного ответа."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你核准時，此裝置會簽署你的回覆。提出請求的人會保留已簽署的回覆，並可向他人出示；那些人可以查驗此回覆由此裝置簽署。Pact 無法收回已簽署的回覆。Pact 不判斷已簽署的回覆是否具有法律效力。"
           }
         }
       }
@@ -1738,6 +2776,12 @@
             "state": "translated",
             "value": "Вся тестовая идентичность"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整個測試身分"
+          }
         }
       }
     },
@@ -1747,6 +2791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Да"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "是"
           }
         }
       }
@@ -1758,6 +2808,12 @@
             "state": "translated",
             "value": "карточки"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名片"
+          }
         }
       }
     },
@@ -1768,6 +2824,12 @@
             "state": "translated",
             "value": "знакомства"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引介資料"
+          }
         }
       }
     },
@@ -1777,6 +2839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "предложения сопряжения"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配對提議"
           }
         }
       }
