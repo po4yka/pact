@@ -1,6 +1,50 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@（%2$@）"
+          }
+        }
+      }
+    },
+    "%@. D2 bundle %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. D2 bundle %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Набор ключей D2 %2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@。D2 金鑰組合 %2$@"
+          }
+        }
+      }
+    },
     "A common circle means Relay has the test identity and Reader in the same circle.": {
       "localizations": {
         "ru": {
@@ -65,6 +109,22 @@
         }
       }
     },
+    "Admit this device for contact checks only": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите устройству только проверки контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓此裝置加入，僅限用於聯絡人查核"
+          }
+        }
+      }
+    },
     "After a resume, export the saved packet. Copy out to the intended peer’s in. A local export gives no receipt.": {
       "localizations": {
         "ru": {
@@ -109,6 +169,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "允許 D1 將我的聯絡資料分享給 D2"
+          }
+        }
+      }
+    },
+    "Allow the broker to share this contact with the admitted device": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите посреднику передать этот контакт добавленному устройству"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允許中介者將此聯絡人分享給已加入的裝置"
           }
         }
       }
@@ -285,6 +361,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消此裝置上的加入程序"
+          }
+        }
+      }
+    },
+    "Carol confirmed the test contact check. Both signatures verified.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кэрол подтвердила тестовую проверку контакта. Обе подписи проверены."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol 確認了測試聯絡人查核。兩組簽章均已驗證。"
+          }
+        }
+      }
+    },
+    "Carol declined the test contact check. Both signatures verified.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кэрол отклонила тестовую проверку контакта. Обе подписи проверены."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol 拒絕了測試聯絡人查核。兩組簽章均已驗證。"
           }
         }
       }
@@ -513,6 +621,38 @@
         }
       }
     },
+    "Compare the full private link fingerprint": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверьте весь отпечаток частного канала"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比對完整的私密連結指紋"
+          }
+        }
+      }
+    },
+    "Compare the full public card fingerprint": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверьте весь отпечаток открытой карточки"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比對完整的公開名片指紋"
+          }
+        }
+      }
+    },
     "Compare two codes in person, first for the offer and then for the introduction.": {
       "localizations": {
         "ru": {
@@ -641,6 +781,22 @@
         }
       }
     },
+    "Copy out to Collector before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Сборщик. Pact не может подтвердить доставку или отозвать копию."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一項作業前，請將「out」複製給收集者。Pact 無法確認是否送達，也無法收回副本。"
+          }
+        }
+      }
+    },
     "Copy out to Collector. Wait for the complete event. Put it in this device’s in.": {
       "localizations": {
         "ru": {
@@ -653,6 +809,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "將「out」複製給收集者。等待完整事件，再放入此裝置的「in」。"
+          }
+        }
+      }
+    },
+    "Copy out to Reader before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Читатель. Pact не может подтвердить доставку или отозвать копию."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一項作業前，請將「out」複製給讀取者。Pact 無法確認是否送達，也無法收回副本。"
+          }
+        }
+      }
+    },
+    "Copy out to Relay before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Посредник. Pact не может подтвердить доставку или отозвать копию."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一項作業前，請將「out」複製給轉送者。Pact 無法確認是否送達，也無法收回副本。"
+          }
+        }
+      }
+    },
+    "Copy out to Voter before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл out до следующей операции. Получатель — Голосующий. Pact не может подтвердить доставку или отозвать копию."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一項作業前，請將「out」複製給投票者。Pact 無法確認是否送達，也無法收回副本。"
           }
         }
       }
@@ -753,6 +957,38 @@
         }
       }
     },
+    "Copy your card from out to all three peers. Put one peer’s file at a time in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте свой файл карточки (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將你的名片從「out」複製到其他三支裝置。每次將其中一支裝置的檔案放入此裝置的「in」。"
+          }
+        }
+      }
+    },
+    "Copy your introduction from out to all three peers. Put one peer’s file at a time in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте свой файл знакомства (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將你的引介資料從「out」複製到其他三支裝置。每次將其中一支裝置的檔案放入此裝置的「in」。"
+          }
+        }
+      }
+    },
     "D1 sets up separate links with Carol and D2. D2 can use the admitted link for a test contact check. It receives no management permission.": {
       "localizations": {
         "ru": {
@@ -797,6 +1033,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 · 現有裝置"
+          }
+        }
+      }
+    },
+    "D2 asks you to confirm receipt of this test contact check. No payment is authorized.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 просит подтвердить получение тестового запроса проверки контакта. Этот тест не разрешает никаких платежей."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 請你確認已收到此測試聯絡人查核。不授權任何付款。"
           }
         }
       }
@@ -881,6 +1133,22 @@
         }
       }
     },
+    "Direct route confirmed for a test contact check": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямой маршрут подтверждён для тестовой проверки контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已確認用於測試聯絡人查核的直接路徑"
+          }
+        }
+      }
+    },
     "Discard admission": {
       "localizations": {
         "ru": {
@@ -961,6 +1229,22 @@
         }
       }
     },
+    "Exchange direct X-Wing challenges and acknowledgments": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь прямыми запросами X-Wing и подтверждениями"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交換直接 X-Wing 挑戰和確認回條"
+          }
+        }
+      }
+    },
     "Exchange files by USB": {
       "localizations": {
         "ru": {
@@ -973,6 +1257,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "以 USB 交換檔案"
+          }
+        }
+      }
+    },
+    "Exchange private link setup packets": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь пакетами настройки частного канала"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交換私密連結設定封包"
+          }
+        }
+      }
+    },
+    "Exchange public cards with the indicated peer": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь открытыми карточками с указанным участником"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與指定的對方交換公開名片"
+          }
+        }
+      }
+    },
+    "Exchange the introduction by USB. On each device, copy out to the other device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь файлами знакомства по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 USB 交換引介資料。在每支裝置上，將「out」複製到另一支裝置的「in」。"
+          }
+        }
+      }
+    },
+    "Exchange the pairing offer by USB. On each device, copy out to the other device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь файлами предложения сопряжения по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 USB 交換配對提議。在每支裝置上，將「out」複製到另一支裝置的「in」。"
           }
         }
       }
@@ -1197,6 +1545,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "如果另一位測試者註冊了 Android 確認金鑰，請從你自己的受信任主機提供 APK 簽署者。取得撤銷清單會讓 Google 得知此裝置的網路位址。"
+          }
+        }
+      }
+    },
+    "In person, check all four roles, scope and circle. Compare the entire card code on all four screens. End the test if anything differs.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код карточки на четырёх экранах. При любом отличии завершите тест."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當面檢查四個角色、範圍和圈。比對四個畫面上完整的名片代碼。只要有任何不同，就結束測試。"
+          }
+        }
+      }
+    },
+    "In person, check all four roles, scope and circle. Compare the entire introduction code on all four screens. End the test if anything differs.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код знакомства на четырёх экранах. При любом отличии завершите тест."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當面檢查四個角色、範圍和圈。比對四個畫面上完整的引介資料代碼。只要有任何不同，就結束測試。"
           }
         }
       }
@@ -1537,6 +1917,38 @@
         }
       }
     },
+    "Read next card": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать следующий файл карточки"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取下一張名片"
+          }
+        }
+      }
+    },
+    "Read next introduction": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать следующий файл знакомства"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取下一份引介資料"
+          }
+        }
+      }
+    },
     "Read peer’s encrypted setup": {
       "localizations": {
         "ru": {
@@ -1565,6 +1977,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "讀取對方的公開名片"
+          }
+        }
+      }
+    },
+    "Read the broker's addressed introduction": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте адресные данные знакомства от посредника"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取中介者發出、已指定收件者的引介資料"
+          }
+        }
+      }
+    },
+    "Read the contact's direct reply": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте прямой ответ контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取聯絡人的直接回覆"
+          }
+        }
+      }
+    },
+    "Read the contact's signed consent": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте подписанное согласие контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取聯絡人已簽署的同意"
+          }
+        }
+      }
+    },
+    "Read the new device's offer for this contact": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте предложение нового устройства для этого контакта"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取新裝置給此聯絡人的提議"
+          }
+        }
+      }
+    },
+    "Read the selected contact from the broker": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте данные выбранного контакта от посредника"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取中介者提供的選定聯絡人"
+          }
+        }
+      }
+    },
+    "Read the signed reply on the new route": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте подписанный ответ по новому маршруту"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取新路徑上的已簽署回覆"
           }
         }
       }
@@ -1645,6 +2153,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在讀取代碼"
+          }
+        }
+      }
+    },
+    "Receive the new device's proofs of possession": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получите доказательства владения ключами нового устройства"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接收新裝置的持有證明"
+          }
+        }
+      }
+    },
+    "Receive the signed device admission from the broker": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получите от посредника подписанное разрешение для устройства"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接收中介者傳來、經簽署的裝置加入資料"
           }
         }
       }
@@ -2065,6 +2605,22 @@
         }
       }
     },
+    "Test contact check\nFrom paired device %@\nConfirm that you received this test request, or decline. No payment is authorized.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тестовая проверка контакта\nОт сопряжённого устройства %@\nПодтвердите получение тестового запроса или отклоните его. Этот тест не разрешает никаких платежей."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測試聯絡人查核\n來自配對的裝置 %@\n請確認你已收到此測試請求，或予以拒絕。不授權任何付款。"
+          }
+        }
+      }
+    },
     "The change may be saved. This session ended. End the test on all devices and pair again.": {
       "localizations": {
         "ru": {
@@ -2481,6 +3037,22 @@
         }
       }
     },
+    "Trial completed": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тест завершён"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試驗已完成"
+          }
+        }
+      }
+    },
     "Updated the contact key. Pact cannot export the saved reply again or recall an earlier copy.": {
       "localizations": {
         "ru": {
@@ -2657,6 +3229,38 @@
         }
       }
     },
+    "Version 1 to 2 for only the relationship with Relay. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смена версии 1 на 2 для связи с Посредником. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從版本 1 變更為版本 2，僅限與轉送者的關係。移除投票者（%@）的測試核准權限。收集者和投票者均保留管理權限。收集者和投票者都必須簽署。不授權任何付款。"
+          }
+        }
+      }
+    },
+    "Version 1 to 2 for the test identity. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смена версии 1 на 2 для всей тестовой идентичности. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從版本 1 變更為版本 2，適用於測試身分。移除投票者（%@）的測試核准權限。收集者和投票者均保留管理權限。收集者和投票者都必須簽署。不授權任何付款。"
+          }
+        }
+      }
+    },
     "Vote to remove test permission": {
       "localizations": {
         "ru": {
@@ -2765,610 +3369,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "是"
-          }
-        }
-      }
-    },
-    "%@ (%@)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ (%2$@)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ (%2$@)"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@（%2$@）"
-          }
-        }
-      }
-    },
-    "%@. D2 bundle %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. D2 bundle %2$@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. Набор ключей D2 %2$@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@。D2 金鑰組合 %2$@"
-          }
-        }
-      }
-    },
-    "Admit this device for contact checks only": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Разрешите устройству только проверки контакта"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讓此裝置加入，僅限用於聯絡人查核"
-          }
-        }
-      }
-    },
-    "Allow the broker to share this contact with the admitted device": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Разрешите посреднику передать этот контакт добавленному устройству"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "允許中介者將此聯絡人分享給已加入的裝置"
-          }
-        }
-      }
-    },
-    "Carol confirmed the test contact check. Both signatures verified.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кэрол подтвердила тестовую проверку контакта. Обе подписи проверены."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carol 確認了測試聯絡人查核。兩組簽章均已驗證。"
-          }
-        }
-      }
-    },
-    "Carol declined the test contact check. Both signatures verified.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кэрол отклонила тестовую проверку контакта. Обе подписи проверены."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carol 拒絕了測試聯絡人查核。兩組簽章均已驗證。"
-          }
-        }
-      }
-    },
-    "Compare the full private link fingerprint": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сверьте весь отпечаток частного канала"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "比對完整的私密連結指紋"
-          }
-        }
-      }
-    },
-    "Compare the full public card fingerprint": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сверьте весь отпечаток открытой карточки"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "比對完整的公開名片指紋"
-          }
-        }
-      }
-    },
-    "Copy out to Collector before the next operation. Pact cannot confirm delivery or recall a copy.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте файл out до следующей операции. Получатель — Сборщик. Pact не может подтвердить доставку или отозвать копию."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一項作業前，請將「out」複製給收集者。Pact 無法確認是否送達，也無法收回副本。"
-          }
-        }
-      }
-    },
-    "Copy out to Reader before the next operation. Pact cannot confirm delivery or recall a copy.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте файл out до следующей операции. Получатель — Читатель. Pact не может подтвердить доставку или отозвать копию."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一項作業前，請將「out」複製給讀取者。Pact 無法確認是否送達，也無法收回副本。"
-          }
-        }
-      }
-    },
-    "Copy out to Relay before the next operation. Pact cannot confirm delivery or recall a copy.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте файл out до следующей операции. Получатель — Посредник. Pact не может подтвердить доставку или отозвать копию."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一項作業前，請將「out」複製給轉送者。Pact 無法確認是否送達，也無法收回副本。"
-          }
-        }
-      }
-    },
-    "Copy out to Voter before the next operation. Pact cannot confirm delivery or recall a copy.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте файл out до следующей операции. Получатель — Голосующий. Pact не может подтвердить доставку или отозвать копию."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一項作業前，請將「out」複製給投票者。Pact 無法確認是否送達，也無法收回副本。"
-          }
-        }
-      }
-    },
-    "Copy your card from out to all three peers. Put one peer’s file at a time in this device’s in.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте свой файл карточки (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "將你的名片從「out」複製到其他三支裝置。每次將其中一支裝置的檔案放入此裝置的「in」。"
-          }
-        }
-      }
-    },
-    "Copy your introduction from out to all three peers. Put one peer’s file at a time in this device’s in.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопируйте свой файл знакомства (out) всем трём участникам. Помещайте их файлы по одному в файл in этого устройства."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "將你的引介資料從「out」複製到其他三支裝置。每次將其中一支裝置的檔案放入此裝置的「in」。"
-          }
-        }
-      }
-    },
-    "D2 asks you to confirm receipt of this test contact check. No payment is authorized.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "D2 просит подтвердить получение тестового запроса проверки контакта. Этот тест не разрешает никаких платежей."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "D2 請你確認已收到此測試聯絡人查核。不授權任何付款。"
-          }
-        }
-      }
-    },
-    "Direct route confirmed for a test contact check": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прямой маршрут подтверждён для тестовой проверки контакта"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已確認用於測試聯絡人查核的直接路徑"
-          }
-        }
-      }
-    },
-    "Exchange direct X-Wing challenges and acknowledgments": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь прямыми запросами X-Wing и подтверждениями"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "交換直接 X-Wing 挑戰和確認回條"
-          }
-        }
-      }
-    },
-    "Exchange private link setup packets": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь пакетами настройки частного канала"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "交換私密連結設定封包"
-          }
-        }
-      }
-    },
-    "Exchange public cards with the indicated peer": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь открытыми карточками с указанным участником"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "與指定的對方交換公開名片"
-          }
-        }
-      }
-    },
-    "Exchange the introduction by USB. On each device, copy out to the other device’s in.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь файлами знакомства по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "以 USB 交換引介資料。在每支裝置上，將「out」複製到另一支裝置的「in」。"
-          }
-        }
-      }
-    },
-    "Exchange the pairing offer by USB. On each device, copy out to the other device’s in.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обменяйтесь файлами предложения сопряжения по USB. На каждом устройстве скопируйте файл out в файл in другого устройства."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "以 USB 交換配對提議。在每支裝置上，將「out」複製到另一支裝置的「in」。"
-          }
-        }
-      }
-    },
-    "In person, check all four roles, scope and circle. Compare the entire card code on all four screens. End the test if anything differs.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код карточки на четырёх экранах. При любом отличии завершите тест."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "當面檢查四個角色、範圍和圈。比對四個畫面上完整的名片代碼。只要有任何不同，就結束測試。"
-          }
-        }
-      }
-    },
-    "In person, check all four roles, scope and circle. Compare the entire introduction code on all four screens. End the test if anything differs.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код знакомства на четырёх экранах. При любом отличии завершите тест."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "當面檢查四個角色、範圍和圈。比對四個畫面上完整的引介資料代碼。只要有任何不同，就結束測試。"
-          }
-        }
-      }
-    },
-    "Read next card": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитать следующий файл карточки"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取下一張名片"
-          }
-        }
-      }
-    },
-    "Read next introduction": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитать следующий файл знакомства"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取下一份引介資料"
-          }
-        }
-      }
-    },
-    "Read the broker's addressed introduction": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте адресные данные знакомства от посредника"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取中介者發出、已指定收件者的引介資料"
-          }
-        }
-      }
-    },
-    "Read the contact's direct reply": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте прямой ответ контакта"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取聯絡人的直接回覆"
-          }
-        }
-      }
-    },
-    "Read the contact's signed consent": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте подписанное согласие контакта"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取聯絡人已簽署的同意"
-          }
-        }
-      }
-    },
-    "Read the new device's offer for this contact": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте предложение нового устройства для этого контакта"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取新裝置給此聯絡人的提議"
-          }
-        }
-      }
-    },
-    "Read the selected contact from the broker": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте данные выбранного контакта от посредника"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取中介者提供的選定聯絡人"
-          }
-        }
-      }
-    },
-    "Read the signed reply on the new route": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочитайте подписанный ответ по новому маршруту"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取新路徑上的已簽署回覆"
-          }
-        }
-      }
-    },
-    "Receive the new device's proofs of possession": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Получите доказательства владения ключами нового устройства"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "接收新裝置的持有證明"
-          }
-        }
-      }
-    },
-    "Receive the signed device admission from the broker": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Получите от посредника подписанное разрешение для устройства"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "接收中介者傳來、經簽署的裝置加入資料"
-          }
-        }
-      }
-    },
-    "Test contact check\nFrom paired device %@\nConfirm that you received this test request, or decline. No payment is authorized.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тестовая проверка контакта\nОт сопряжённого устройства %@\nПодтвердите получение тестового запроса или отклоните его. Этот тест не разрешает никаких платежей."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "測試聯絡人查核\n來自配對的裝置 %@\n請確認你已收到此測試請求，或予以拒絕。不授權任何付款。"
-          }
-        }
-      }
-    },
-    "Trial completed": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тест завершён"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "試驗已完成"
-          }
-        }
-      }
-    },
-    "Version 1 to 2 for only the relationship with Relay. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Смена версии 1 на 2 для связи с Посредником. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "從版本 1 變更為版本 2，僅限與轉送者的關係。移除投票者（%@）的測試核准權限。收集者和投票者均保留管理權限。收集者和投票者都必須簽署。不授權任何付款。"
-          }
-        }
-      }
-    },
-    "Version 1 to 2 for the test identity. Remove test approval permission from Voter (%@). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Смена версии 1 на 2 для всей тестовой идентичности. Отозвать у Голосующего (%@) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Этот тест не разрешает никаких платежей."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "從版本 1 變更為版本 2，適用於測試身分。移除投票者（%@）的測試核准權限。收集者和投票者均保留管理權限。收集者和投票者都必須簽署。不授權任何付款。"
           }
         }
       }
