@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
+    <string name="text_locale">ja</string>
     <string name="trust_state_verified">対面で確認済み</string>
     <string name="trust_state_unverified">対面で検証済み</string>
     <string name="trust_state_change_pending">未検証</string>

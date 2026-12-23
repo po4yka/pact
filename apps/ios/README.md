@@ -23,7 +23,7 @@ Pact checks the local store without an authentication prompt. An empty store sta
 
 The system tab bar and toolbar use Liquid Glass. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. In **Settings**, you can turn off haptic feedback until you restart Pact.
 
-The welcome guide opens exercises in English and Russian. In a release build, use **Examples** and **Codes**. In a trial build, use **Requests** and **Contacts** to work with paired phones. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact.
+The welcome guide opens exercises in each [language of the application](../../docs/DESIGN.md#61-languages-and-formats). In a release build, use **Examples** and **Codes**. In a trial build, use **Requests** and **Contacts** to work with paired phones. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact.
 
 Open **Settings** → **How Pact works** to replay the example. Start either exercise from **Settings**. **Finish practice** returns there even after a switch between exercises. In the trial, use **Open contacts** or **Open requests** to continue to the corresponding protected area. These actions do not unlock it.
 
@@ -42,7 +42,7 @@ Select **Settings** → **About Pact** to see how Pact uses each profile.
 | `Packages/PactPlatform` | The native adapters: `KeychainSecureStorage`. Its Keychain tests are in `PactTests`, because the Keychain needs a host application |
 | `Packages/PactVault` | The local vault screen and its session model. Vault actions use the Rust controller and the device Keychain |
 | `Packages/PactRequests` | Practice payment preview, contact directory, pairing, review, results, transfers, alerts, device changes and recovery |
-| `Packages/PactDesign` | The fixed status colors, the shared components, the presentation of the trust states with its String Catalog (`Localizable.xcstrings`, English and Russian), the privacy cover, which hides the content when the scene is not active or when the screen is captured, and the modifier of a sensitive text field, which closes the keyboard under the same conditions |
+| `Packages/PactDesign` | The fixed status colors, the shared components, the presentation of the trust states with its String Catalog (`Localizable.xcstrings`), the privacy cover, which hides the content when the scene is not active or when the screen is captured, and the modifier of a sensitive text field, which closes the keyboard under the same conditions |
 | `Packages/PactAbout` | The views and the models that show the version of the Rust core and its cryptographic profiles |
 
 The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project.
