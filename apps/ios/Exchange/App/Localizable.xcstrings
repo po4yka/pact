@@ -27,6 +27,12 @@
             "value": "%1$@ (%2$@)"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -161,6 +167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@. D2-Schlüsselbündel %2$@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Δέσμη D2 %2$@"
           }
         },
         "en": {
@@ -299,6 +311,12 @@
             "value": "Ein gemeinsamer Kreis bedeutet, dass das Relaisgerät die Testidentität und das Lesegerät im selben Kreis führt."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κοινός κύκλος σημαίνει ότι ο Αναμεταδότης έχει τη δοκιμαστική ταυτότητα και τον Αναγνώστη στον ίδιο κύκλο."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -427,6 +445,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein verifizierter Schlüsselvorschlag verhindert weitere Exporte dieser Antwort. Pact kann frühere Kopien nicht zurückrufen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μια επαληθευμένη πρόταση κλειδιού αποκλείει άλλες εξαγωγές αυτής της απάντησης. Το Pact δεν μπορεί να ανακαλέσει παλαιότερα αντίγραφα."
           }
         },
         "es-419": {
@@ -559,6 +583,12 @@
             "value": "Ein verifizierter Schlüsselvorschlag schließt diese Anfrage. Danach können Sie keine Antwort mehr signieren."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μια επαληθευμένη πρόταση κλειδιού κλείνει αυτό το αίτημα. Μετά από αυτό δεν μπορείτε να υπογράψετε απάντηση."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -687,6 +717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 für Test-Kontaktprüfungen aufnehmen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αποδοχή της D2 για δοκιμαστικούς ελέγχους επαφής"
           }
         },
         "es-419": {
@@ -819,6 +855,12 @@
             "value": "Dieses Gerät nur für Kontaktprüfungen aufnehmen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αποδοχή αυτής της συσκευής μόνο για ελέγχους επαφής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -947,6 +989,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportieren Sie nach dem Fortsetzen das gespeicherte Paket. Kopieren Sie die Datei „out“ als Datei „in“ auf das Gerät der vorgesehenen Gegenseite. Ein lokaler Export liefert keine Empfangsbestätigung."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μετά τη συνέχιση, εξαγάγετε το αποθηκευμένο πακέτο. Αντιγράψτε το out στο in της προβλεπόμενης συσκευής. Η τοπική εξαγωγή δεν δίνει απόδειξη λήψης."
           }
         },
         "es-419": {
@@ -1079,6 +1127,12 @@
             "value": "Alle vier Codes und Einstellungen stimmen überein"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ταιριάζουν και οι τέσσερις κωδικοί και ρυθμίσεις"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -1207,6 +1261,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 erlauben, meine Kontaktdaten mit D2 zu teilen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Να επιτρέπεται στην D1 να κοινοποιήσει τα στοιχεία επαφής μου στην D2"
           }
         },
         "es-419": {
@@ -1339,6 +1399,12 @@
             "value": "Dem Vermittlungsgerät erlauben, diesen Kontakt mit dem aufgenommenen Gerät zu teilen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Να επιτρέπεται στον διαμεσολαβητή να κοινοποιήσει αυτή την επαφή στη συσκευή που έγινε δεκτή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -1467,6 +1533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Android-Nachweis der geschützten Anzeige verifiziert."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η απόδειξη αξιόπιστης οθόνης Android επαληθεύτηκε."
           }
         },
         "es-419": {
@@ -1599,6 +1671,12 @@
             "value": "Kontaktprüfung anfragen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αίτημα ελέγχου επαφής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -1727,6 +1805,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autorisierung %lld von %lld · %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εξουσιοδότηση %lld από %lld · %@"
           }
         },
         "es-419": {
@@ -1859,6 +1943,12 @@
             "value": "Die Autorisierung wurde angehalten. Entsperren Sie den Tresor, um eine gespeicherte Aufnahme fortzusetzen."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η εξουσιοδότηση διακόπηκε. Ξεκλειδώστε τη θυρίδα για να συνεχίσετε μια αποθηκευμένη αποδοχή."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -1987,6 +2077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeitüberschreitung bei der Autorisierung. Prüfen Sie den gespeicherten Stand, bevor Sie es erneut versuchen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έληξε το χρονικό όριο εξουσιοδότησης. Ελέγξτε την αποθηκευμένη κατάσταση πριν δοκιμάσετε ξανά."
           }
         },
         "es-419": {
@@ -2119,6 +2215,12 @@
             "value": "Die Autorisierung wurde abgebrochen. Der Test wurde beendet."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η εξουσιοδότηση ακυρώθηκε. Η δοκιμή τελείωσε."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -2247,6 +2349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autorisieren Sie einen Pact-Testschlüsselvorgang."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εξουσιοδοτήστε μια δοκιμαστική ενέργεια με κλειδί του Pact."
           }
         },
         "es-419": {
@@ -2379,6 +2487,12 @@
             "value": "Autorisieren Sie den Stage-B-Tresorvorgang."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εξουσιοδοτήστε την ενέργεια της θυρίδας Stage B."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -2507,6 +2621,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beide Signaturen passen zu den Schlüsseln aus dieser Sitzung."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Και οι δύο υπογραφές ταίριαξαν με τα κλειδιά αυτής της συνεδρίας."
           }
         },
         "es-419": {
@@ -2639,6 +2759,12 @@
             "value": "Abbrechen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ακύρωση"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -2767,6 +2893,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aufnahme auf diesem Gerät abbrechen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ακύρωση αποδοχής σε αυτή τη συσκευή"
           }
         },
         "es-419": {
@@ -2899,6 +3031,12 @@
             "value": "Carol hat die Test-Kontaktprüfung bestätigt. Beide Signaturen wurden verifiziert."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η επαφή Carol επιβεβαίωσε τον δοκιμαστικό έλεγχο επαφής. Και οι δύο υπογραφές επαληθεύτηκαν."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -3027,6 +3165,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carol hat die Test-Kontaktprüfung abgelehnt. Beide Signaturen wurden verifiziert."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η επαφή Carol απέρριψε τον δοκιμαστικό έλεγχο επαφής. Και οι δύο υπογραφές επαληθεύτηκαν."
           }
         },
         "es-419": {
@@ -3159,6 +3303,12 @@
             "value": "Carol · Kontakt"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol · Επαφή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -3287,6 +3437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Challenge prüfen und Nachweis signieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχος πρόκλησης και υπογραφή απόδειξης"
           }
         },
         "es-419": {
@@ -3419,6 +3575,12 @@
             "value": "Vorschlag prüfen und Challenge signieren"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχος πρότασης και υπογραφή πρόκλησης"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -3547,6 +3709,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prüfen Sie Gerät und Bereich. Beide Stimmen sind erforderlich. Beenden Sie den Test, wenn Sie nicht zustimmen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ελέγξτε τη συσκευή και το πεδίο. Χρειάζονται και οι δύο ψήφοι. Τερματίστε τη δοκιμή αν διαφωνείτε."
           }
         },
         "es-419": {
@@ -3679,6 +3847,12 @@
             "value": "Prüfen Sie den Gerätecode und die Unterstützung der Secure Enclave für P-256 und ML-DSA-87."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ελέγξτε τον κωδικό της συσκευής και την υποστήριξη του Secure Enclave για P-256 και ML-DSA-87."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -3807,6 +3981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prüfen Sie den Gerätecode und die Unterstützung der Secure Enclave für P-256 und ML-DSA-87. Der Test wurde beendet."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ελέγξτε τον κωδικό της συσκευής και την υποστήριξη του Secure Enclave για P-256 και ML-DSA-87. Η δοκιμή τελείωσε."
           }
         },
         "es-419": {
@@ -3939,6 +4119,12 @@
             "value": "Befehl wird im Tresor geprüft…"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχος της εντολής στη θυρίδα…"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -4067,6 +4253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export wird vor der lokalen Übergabe geprüft…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχος της εξαγωγής πριν από την τοπική παράδοση…"
           }
         },
         "es-419": {
@@ -4199,6 +4391,12 @@
             "value": "Gelesene Codeteile: %lld von %lld"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μέρη κωδικού που διαβάστηκαν: %lld από %lld"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -4327,6 +4525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Codes abweichend. Test beenden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαφορετικοί κωδικοί. Τερματισμός δοκιμής"
           }
         },
         "es-419": {
@@ -4459,6 +4663,12 @@
             "value": "Sammelgerät"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συλλέκτης"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -4587,6 +4797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gemeinsamer Kreis beim Relaisgerät"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κοινός κύκλος στον Αναμεταδότη"
           }
         },
         "es-419": {
@@ -4719,6 +4935,12 @@
             "value": "Vergleichen Sie persönlich jedes Zeichen auf beiden Bildschirmen. Brechen Sie die Aufnahme ab, wenn etwas abweicht."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συγκρίνετε διά ζώσης κάθε χαρακτήρα στις δύο οθόνες. Ακυρώστε την αποδοχή αν κάτι διαφέρει."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -4847,6 +5069,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vergleichen Sie persönlich jedes Zeichen auf beiden Bildschirmen. Beenden Sie den Test, wenn etwas abweicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συγκρίνετε διά ζώσης κάθε χαρακτήρα στις δύο οθόνες. Τερματίστε τη δοκιμή αν κάτι διαφέρει."
           }
         },
         "es-419": {
@@ -4979,6 +5207,12 @@
             "value": "Den vollständigen Fingerabdruck der privaten Verbindung vergleichen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σύγκριση ολόκληρου του αποτυπώματος της ιδιωτικής σύνδεσης"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -5107,6 +5341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Den vollständigen Fingerabdruck der öffentlichen Karte vergleichen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σύγκριση ολόκληρου του αποτυπώματος της δημόσιας κάρτας"
           }
         },
         "es-419": {
@@ -5239,6 +5479,12 @@
             "value": "Vergleichen Sie persönlich zwei Codes: zuerst für das Angebot und dann für die Vorstellung."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συγκρίνετε διά ζώσης δύο κωδικούς, πρώτα για την προσφορά και μετά για τη σύσταση."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -5367,6 +5613,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vergleich 1 von 2 · Öffentliche Daten"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σύγκριση 1 από 2 · Δημόσια δεδομένα"
           }
         },
         "es-419": {
@@ -5499,6 +5751,12 @@
             "value": "Vergleich 2 von 2 · Verschlüsselte Daten"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σύγκριση 2 από 2 · Κρυπτογραφημένα δεδομένα"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -5627,6 +5885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test-Kontaktprüfung bestätigen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επιβεβαίωση δοκιμαστικού ελέγχου επαφής"
           }
         },
         "es-419": {
@@ -5759,6 +6023,12 @@
             "value": "Widersprüchliche Ereignisse. Weitere Vorgänge sind blockiert. Beenden Sie den Test auf allen Geräten."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντικρουόμενα συμβάντα. Οι περαιτέρω ενέργειες αποκλείονται. Τερματίστε τη δοκιμή σε όλες τις συσκευές."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -5887,6 +6157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kontaktprüfung"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχος επαφής"
           }
         },
         "es-419": {
@@ -6019,6 +6295,12 @@
             "value": "Aktualisierung des Kontaktschlüssels"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ενημέρωση κλειδιού επαφής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -6147,6 +6429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test fortsetzen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συνέχιση της δοκιμής"
           }
         },
         "es-419": {
@@ -6279,6 +6567,12 @@
             "value": "Kopieren Sie die Datei „out“ vor dem nächsten Vorgang zum Sammelgerät. Pact kann die Zustellung nicht bestätigen und eine Kopie nicht zurückrufen."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε το out προς τον Συλλέκτη πριν από την επόμενη ενέργεια. Το Pact δεν μπορεί να επιβεβαιώσει την παράδοση ούτε να ανακαλέσει αντίγραφο."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -6407,6 +6701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieren Sie die Datei „out“ zum Sammelgerät. Warten Sie auf das vollständige Ereignis. Speichern Sie es auf diesem Gerät als Datei „in“."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε το out προς τον Συλλέκτη. Περιμένετε το πλήρες συμβάν. Βάλτε το στο in αυτής της συσκευής."
           }
         },
         "es-419": {
@@ -6539,6 +6839,12 @@
             "value": "Kopieren Sie die Datei „out“ vor dem nächsten Vorgang zum Lesegerät. Pact kann die Zustellung nicht bestätigen und eine Kopie nicht zurückrufen."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε το out προς τον Αναγνώστη πριν από την επόμενη ενέργεια. Το Pact δεν μπορεί να επιβεβαιώσει την παράδοση ούτε να ανακαλέσει αντίγραφο."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -6667,6 +6973,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieren Sie die Datei „out“ vor dem nächsten Vorgang zum Relaisgerät. Pact kann die Zustellung nicht bestätigen und eine Kopie nicht zurückrufen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε το out προς τον Αναμεταδότη πριν από την επόμενη ενέργεια. Το Pact δεν μπορεί να επιβεβαιώσει την παράδοση ούτε να ανακαλέσει αντίγραφο."
           }
         },
         "es-419": {
@@ -6799,6 +7111,12 @@
             "value": "Kopieren Sie die Datei „out“ vor dem nächsten Vorgang zum Abstimmungsgerät. Pact kann die Zustellung nicht bestätigen und eine Kopie nicht zurückrufen."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε το out προς τον Ψηφοφόρο πριν από την επόμενη ενέργεια. Το Pact δεν μπορεί να επιβεβαιώσει την παράδοση ούτε να ανακαλέσει αντίγραφο."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -6927,6 +7245,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieren Sie die Datei „out“ als Datei „in“ auf das andere Gerät. Speichern Sie dessen Antwort auf diesem Gerät als Datei „in“."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε το out στο in της άλλης συσκευής. Βάλτε την απάντησή της στο in αυτής της συσκευής."
           }
         },
         "es-419": {
@@ -7059,6 +7383,12 @@
             "value": "Kopieren Sie die Datei „out“ als Datei „in“ auf das andere Gerät. Dieses Gerät kann nicht erkennen, ob die Datei angekommen ist."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε το out στο in της άλλης συσκευής. Αυτή η συσκευή δεν μπορεί να ξέρει αν έφτασε."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -7187,6 +7517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieren Sie die Challenge aus der Datei „out“ als Datei „in“ auf das Gerät der Gegenseite. Speichern Sie deren Nachweis auf diesem Gerät als Datei „in“."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε την πρόκληση από το out στο in της άλλης συσκευής. Βάλτε την απόδειξή της στο in αυτής της συσκευής."
           }
         },
         "es-419": {
@@ -7319,6 +7655,12 @@
             "value": "Kopieren Sie den Schlüsselvorschlag aus der Datei „out“ als Datei „in“ auf das Gerät der Gegenseite. Speichern Sie deren Challenge auf diesem Gerät als Datei „in“."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε την πρόταση κλειδιού από το out στο in της άλλης συσκευής. Βάλτε την πρόκλησή της στο in αυτής της συσκευής."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -7447,6 +7789,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieren Sie den Nachweis aus der Datei „out“ als Datei „in“ auf das Gerät der Gegenseite. Bitten Sie die Gegenseite, ihn zu verifizieren. Pact kann die Zustellung nicht bestätigen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε την απόδειξη από το out στο in της άλλης συσκευής. Ζητήστε να την επαληθεύσουν. Το Pact δεν μπορεί να επιβεβαιώσει την παράδοση."
           }
         },
         "es-419": {
@@ -7579,6 +7927,12 @@
             "value": "Kopieren Sie die erforderliche Datei per USB auf dieses Gerät und versuchen Sie es erneut."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε το απαιτούμενο αρχείο σε αυτή τη συσκευή μέσω USB και μετά δοκιμάστε ξανά."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -7707,6 +8061,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieren Sie Ihre Karte aus der Datei „out“ an alle drei Gegenseiten. Speichern Sie jeweils die Datei einer Gegenseite auf diesem Gerät als Datei „in“."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε την κάρτα σας από το out και στις τρεις άλλες συσκευές. Βάζετε στο in αυτής της συσκευής ένα αρχείο άλλης συσκευής κάθε φορά."
           }
         },
         "es-419": {
@@ -7839,6 +8199,12 @@
             "value": "Kopieren Sie Ihre Vorstellung aus der Datei „out“ an alle drei Gegenseiten. Speichern Sie jeweils die Datei einer Gegenseite auf diesem Gerät als Datei „in“."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγράψτε τη σύστασή σας από το out και στις τρεις άλλες συσκευές. Βάζετε στο in αυτής της συσκευής ένα αρχείο άλλης συσκευής κάθε φορά."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -7967,6 +8333,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 richtet separate Verbindungen mit Carol und D2 ein. D2 kann die aufgenommene Verbindung für eine Test-Kontaktprüfung nutzen. Es erhält keine Verwaltungsberechtigung."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η D1 ρυθμίζει χωριστές συνδέσεις με την επαφή Carol και την D2. Η D2 μπορεί να χρησιμοποιήσει τη σύνδεση που έγινε δεκτή για δοκιμαστικό έλεγχο επαφής. Δεν λαμβάνει άδεια διαχείρισης."
           }
         },
         "es-419": {
@@ -8099,6 +8471,12 @@
             "value": "D1 stellt D2 Ihr Gerät und dessen verifizierte Schlüssel vor. D2 und dieses Gerät müssen dann ihre eigenen Schlüssel direkt bestätigen."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η D1 θα συστήσει τη συσκευή σας και τα επαληθευμένα κλειδιά της στην D2. Η D2 και αυτή η συσκευή πρέπει μετά να επιβεβαιώσουν απευθείας τα δικά τους κλειδιά."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -8227,6 +8605,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D1 · Vorhandenes Gerät"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Υπάρχουσα συσκευή"
           }
         },
         "es-419": {
@@ -8359,6 +8743,12 @@
             "value": "D2 bittet Sie, den Empfang dieser Test-Kontaktprüfung zu bestätigen. Es wird keine Zahlung autorisiert."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η D2 σας ζητά να επιβεβαιώσετε τη λήψη αυτού του δοκιμαστικού ελέγχου επαφής. Δεν εξουσιοδοτείται καμία πληρωμή."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -8487,6 +8877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "D2 kann nach direkter Schlüsselbestätigung Test-Kontaktprüfungen mit dem ausgewählten Kontakt austauschen. D2 erhält keine Verwaltungsrechte."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η D2 μπορεί να ανταλλάσσει δοκιμαστικούς ελέγχους επαφής με την επιλεγμένη επαφή μετά την άμεση επιβεβαίωση κλειδιού. Δεν λαμβάνει δικαιοδοσία διαχείρισης."
           }
         },
         "es-419": {
@@ -8619,6 +9015,12 @@
             "value": "D2 · Neues Gerät"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Νέα συσκευή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -8747,6 +9149,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Frist %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προθεσμία %@"
           }
         },
         "es-419": {
@@ -8879,6 +9287,12 @@
             "value": "Test-Kontaktprüfung ablehnen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απόρριψη δοκιμαστικού ελέγχου επαφής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -9007,6 +9421,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entwicklungstest. Vergleichen Sie die Geräte persönlich. Dieser Test kann keine Zahlung genehmigen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δοκιμή ανάπτυξης. Συγκρίνετε τις συσκευές διά ζώσης. Αυτή η δοκιμή δεν μπορεί να εγκρίνει πληρωμή."
           }
         },
         "es-419": {
@@ -9139,6 +9559,12 @@
             "value": "Direkte Route für eine Test-Kontaktprüfung bestätigt"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η άμεση διαδρομή επιβεβαιώθηκε για δοκιμαστικό έλεγχο επαφής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -9267,6 +9693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aufnahme verwerfen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εγκατάλειψη της αποδοχής"
           }
         },
         "es-419": {
@@ -9399,6 +9831,12 @@
             "value": "Die gespeicherte Aufnahme dieses Geräts verwerfen?"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Να εγκαταλειφθεί η αποθηκευμένη αποδοχή αυτής της συσκευής;"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -9527,6 +9965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Doppeltes Ereignis. Die lokale Richtlinie wurde nicht erneut geändert."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διπλότυπο συμβάν. Η τοπική πολιτική δεν άλλαξε ξανά."
           }
         },
         "es-419": {
@@ -9659,6 +10103,12 @@
             "value": "Test beenden"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τερματισμός δοκιμής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -9787,6 +10237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test beenden?"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Να τερματιστεί η δοκιμή;"
           }
         },
         "es-419": {
@@ -9919,6 +10375,12 @@
             "value": "Direkte X-Wing-Challenges und Bestätigungen austauschen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανταλλαγή άμεσων προκλήσεων και βεβαιώσεων λήψης X-Wing"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -10047,6 +10509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dateien per USB austauschen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανταλλαγή αρχείων μέσω USB"
           }
         },
         "es-419": {
@@ -10179,6 +10647,12 @@
             "value": "Einrichtungspakete für die private Verbindung austauschen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανταλλαγή πακέτων ρύθμισης της ιδιωτικής σύνδεσης"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -10307,6 +10781,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öffentliche Karten mit der angegebenen Gegenseite austauschen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανταλλαγή δημόσιων καρτών με την υποδεικνυόμενη συσκευή"
           }
         },
         "es-419": {
@@ -10439,6 +10919,12 @@
             "value": "Tauschen Sie die Vorstellung per USB aus. Kopieren Sie auf jedem Gerät die Datei „out“ als Datei „in“ auf das andere Gerät."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανταλλάξτε τη σύσταση μέσω USB. Σε κάθε συσκευή, αντιγράψτε το out στο in της άλλης συσκευής."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -10567,6 +11053,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tauschen Sie das Kopplungsangebot per USB aus. Kopieren Sie auf jedem Gerät die Datei „out“ als Datei „in“ auf das andere Gerät."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανταλλάξτε την προσφορά σύζευξης μέσω USB. Σε κάθε συσκευή, αντιγράψτε το out στο in της άλλης συσκευής."
           }
         },
         "es-419": {
@@ -10699,6 +11191,12 @@
             "value": "Für das Relaisgerät exportieren"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εξαγωγή για τον Αναμεταδότη"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -10827,6 +11325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Für das Abstimmungsgerät exportieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εξαγωγή για τον Ψηφοφόρο"
           }
         },
         "es-419": {
@@ -10959,6 +11463,12 @@
             "value": "Gespeichertes Paket erneut exportieren"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Νέα εξαγωγή του αποθηκευμένου πακέτου"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -11087,6 +11597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gespeicherte Antwort erneut exportieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Νέα εξαγωγή της αποθηκευμένης απάντησης"
           }
         },
         "es-419": {
@@ -11219,6 +11735,12 @@
             "value": "Exportieren Sie für jede empfangende Seite separat. Der nächste Export ersetzt die Datei „out“."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κάντε χωριστή εξαγωγή για κάθε παραλήπτη. Η επόμενη εξαγωγή αντικαθιστά το out."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -11347,6 +11869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Google-Liste abrufen und Android-Schlüssel prüfen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Λήψη λίστας Google και έλεγχος κλειδιού Android"
           }
         },
         "es-419": {
@@ -11479,6 +12007,12 @@
             "value": "An das Lesegerät weiterleiten"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προώθηση στον Αναγνώστη"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -11607,6 +12141,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Weiterleitung an das Lesegerät ist blockiert. Sie erfordert den Identitätsbereich und einen gemeinsamen Kreis beim Relaisgerät."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η προώθηση στον Αναγνώστη αποκλείεται. Απαιτεί πεδίο ταυτότητας και κοινό κύκλο στον Αναμεταδότη."
           }
         },
         "es-419": {
@@ -11739,6 +12279,12 @@
             "value": "Gruppe %lld von %lld, %@"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ομάδα %lld από %lld, %@"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -11867,6 +12413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ich habe den vollständigen Kartencode mit der Gegenseite verglichen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συνέκρινα ολόκληρο τον κωδικό της κάρτας με την άλλη συσκευή"
           }
         },
         "es-419": {
@@ -11999,6 +12551,12 @@
             "value": "Ich habe den vollständigen Einrichtungscode mit der Gegenseite verglichen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συνέκρινα ολόκληρο τον κωδικό ρύθμισης με την άλλη συσκευή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -12127,6 +12685,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nachweis wurde kopiert"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντέγραψα την απόδειξη"
           }
         },
         "es-419": {
@@ -12259,6 +12823,12 @@
             "value": "Kommt ein weitergeleitetes Ereignis an, speichern Sie es auf diesem Gerät als Datei „in“."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αν φτάσει προωθημένο συμβάν, βάλτε το στο in αυτής της συσκευής."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -12387,6 +12957,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hat die andere Testperson einen Android-Bestätigungsschlüssel registriert, stellen Sie den APK-Signierer von Ihrem eigenen vertrauenswürdigen Host bereit. Beim Abrufen der Sperrliste erfährt Google die Netzwerkadresse dieses Geräts."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αν ο άλλος δοκιμαστής καταχώρισε κλειδί επιβεβαίωσης Android, δώστε τον υπογράφοντα του APK από δικό σας αξιόπιστο κεντρικό υπολογιστή. Η λήψη της λίστας ανακλήσεων κοινοποιεί τη διεύθυνση δικτύου αυτής της συσκευής στην Google."
           }
         },
         "es-419": {
@@ -12519,6 +13095,12 @@
             "value": "Prüfen Sie persönlich alle vier Rollen, den Bereich und den Kreis. Vergleichen Sie den gesamten Kartencode auf allen vier Bildschirmen. Beenden Sie den Test, wenn etwas abweicht."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ελέγξτε διά ζώσης και τους τέσσερις ρόλους, το πεδίο και τον κύκλο. Συγκρίνετε ολόκληρο τον κωδικό της κάρτας και στις τέσσερις οθόνες. Τερματίστε τη δοκιμή αν κάτι διαφέρει."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -12647,6 +13229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prüfen Sie persönlich alle vier Rollen, den Bereich und den Kreis. Vergleichen Sie den gesamten Vorstellungscode auf allen vier Bildschirmen. Beenden Sie den Test, wenn etwas abweicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ελέγξτε διά ζώσης και τους τέσσερις ρόλους, το πεδίο και τον κύκλο. Συγκρίνετε ολόκληρο τον κωδικό της σύστασης και στις τέσσερις οθόνες. Τερματίστε τη δοκιμή αν κάτι διαφέρει."
           }
         },
         "es-419": {
@@ -12779,6 +13367,12 @@
             "value": "Aufnahme behalten"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διατήρηση της αποδοχής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -12907,6 +13501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lassen Sie die Test-Apps geöffnet. Beim Start werden der bisherige Testschlüssel und die bisherigen Routen ersetzt. Das Signieren kann zwei Autorisierungen erfordern."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κρατήστε τις δοκιμαστικές εφαρμογές ανοιχτές. Η έναρξη αντικαθιστά το προηγούμενο δοκιμαστικό κλειδί και τις διαδρομές. Η υπογραφή μπορεί να απαιτεί δύο εξουσιοδοτήσεις."
           }
         },
         "es-419": {
@@ -13039,6 +13639,12 @@
             "value": "Aufnahme auf diesem Gerät sperren"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κλείδωμα αποδοχής σε αυτή τη συσκευή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -13167,6 +13773,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nein"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Όχι"
           }
         },
         "es-419": {
@@ -13299,6 +13911,12 @@
             "value": "Kein Nachweis der geschützten Anzeige."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χωρίς απόδειξη αξιόπιστης οθόνης."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -13427,6 +14045,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein Gerät bittet um eine Test-Kontaktprüfung. Das andere liest die verschlüsselte Anfrage."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η μία συσκευή ζητά δοκιμαστικό έλεγχο επαφής. Η άλλη διαβάζει το κρυπτογραφημένο αίτημα."
           }
         },
         "es-419": {
@@ -13559,6 +14183,12 @@
             "value": "Eine Test-Richtlinienänderung. Sammelgerät und Abstimmungsgerät gehören zur selben Testidentität. Version 2 entzieht dem Abstimmungsgerät die Berechtigung für Testgenehmigungen für die gesamte Identität."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μία δοκιμαστική αλλαγή πολιτικής. Ο Συλλέκτης και ο Ψηφοφόρος ανήκουν στην ίδια δοκιμαστική ταυτότητα. Η έκδοση 2 αφαιρεί τη δοκιμαστική άδεια έγκρισης από τον Ψηφοφόρο για ολόκληρη την ταυτότητα."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -13687,6 +14317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eine Test-Richtlinienänderung. Sammelgerät und Abstimmungsgerät gehören zur selben Testidentität. Version 2 entzieht dem Abstimmungsgerät die Berechtigung für Testgenehmigungen nur für die Beziehung zum Relaisgerät."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μία δοκιμαστική αλλαγή πολιτικής. Ο Συλλέκτης και ο Ψηφοφόρος ανήκουν στην ίδια δοκιμαστική ταυτότητα. Η έκδοση 2 αφαιρεί τη δοκιμαστική άδεια έγκρισης από τον Ψηφοφόρο μόνο για τη σχέση με τον Αναμεταδότη."
           }
         },
         "es-419": {
@@ -13819,6 +14455,12 @@
             "value": "Eine Stimme kann die Richtlinie nicht ändern."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μία ψήφος δεν μπορεί να αλλάξει την πολιτική."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -13944,6 +14586,12 @@
           }
         },
         "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
+        "el": {
           "stringUnit": {
             "state": "translated",
             "value": "Pact"
@@ -14079,6 +14727,12 @@
             "value": "Pact Test"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -14207,6 +14861,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact blendet seine Inhalte aus, während der Bildschirm aufgenommen, gespiegelt oder geteilt wird."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Pact κρύβει το περιεχόμενό του όσο γίνεται εγγραφή, κατοπτρισμός ή κοινή χρήση της οθόνης."
           }
         },
         "es-419": {
@@ -14339,6 +14999,12 @@
             "value": "Pact hat den Austausch zurückgewiesen. Starten Sie mit allen Beteiligten einen neuen Test."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Pact απέρριψε την ανταλλαγή. Ξεκινήστε νέα δοκιμή με όλους τους συμμετέχοντες."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -14467,6 +15133,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact hat diesen Vorgang zurückgewiesen. Prüfen Sie Gerät, Rolle und Eingabedatei, bevor Sie fortfahren."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Pact απέρριψε αυτή την ενέργεια. Ελέγξτε τη συσκευή, τον ρόλο και το αρχείο εισόδου πριν συνεχίσετε."
           }
         },
         "es-419": {
@@ -14599,6 +15271,12 @@
             "value": "Gekoppeltes Gerät"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συζευγμένη συσκευή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -14727,6 +15405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gespeichertes Paket wird vorbereitet…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προετοιμασία του αποθηκευμένου πακέτου…"
           }
         },
         "es-419": {
@@ -14859,6 +15543,12 @@
             "value": "Speichern Sie das vollständige Ereignis des Sammelgeräts auf diesem Gerät als Datei „in“."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Βάλτε το πλήρες συμβάν του Συλλέκτη στο in αυτής της συσκευής."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -14987,6 +15677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speichern Sie die verschlüsselte Stimme des Abstimmungsgeräts auf diesem Gerät als Datei „in“."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Βάλτε την κρυπτογραφημένη ψήφο του Ψηφοφόρου στο in αυτής της συσκευής."
           }
         },
         "es-419": {
@@ -15119,6 +15815,12 @@
             "value": "Speichern Sie die vor der Aktualisierung exportierte Antwort auf diesem Gerät als Datei „in“. Die ursprüngliche Frist gilt weiterhin."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Βάλτε την απάντηση που εξήχθη πριν από την ενημέρωση στο in αυτής της συσκευής. Η αρχική προθεσμία εξακολουθεί να ισχύει."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -15247,6 +15949,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quorum"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απαρτία"
           }
         },
         "es-419": {
@@ -15379,6 +16087,12 @@
             "value": "%lld von 3 Gegenseiten-Dateien gelesen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαβάστηκαν %lld από 3 αρχεία των άλλων συσκευών"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -15507,6 +16221,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nächste Karte lesen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της επόμενης κάρτας"
           }
         },
         "es-419": {
@@ -15639,6 +16359,12 @@
             "value": "Nächste Vorstellung lesen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της επόμενης σύστασης"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -15767,6 +16493,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verschlüsselte Einrichtung der Gegenseite lesen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της κρυπτογραφημένης ρύθμισης της άλλης συσκευής"
           }
         },
         "es-419": {
@@ -15899,6 +16631,12 @@
             "value": "Öffentliche Karte der Gegenseite lesen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της δημόσιας κάρτας της άλλης συσκευής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -16027,6 +16765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die adressierte Vorstellung des Vermittlungsgeräts lesen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της σύστασης που σας απευθύνει ο διαμεσολαβητής"
           }
         },
         "es-419": {
@@ -16159,6 +16903,12 @@
             "value": "Die direkte Antwort des Kontakts lesen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της άμεσης απάντησης της επαφής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -16287,6 +17037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die signierte Zustimmung des Kontakts lesen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της υπογεγραμμένης συγκατάθεσης της επαφής"
           }
         },
         "es-419": {
@@ -16419,6 +17175,12 @@
             "value": "Das Angebot des neuen Geräts für diesen Kontakt lesen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της προσφοράς της νέας συσκευής για αυτή την επαφή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -16547,6 +17309,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Den ausgewählten Kontakt vom Vermittlungsgerät lesen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της επιλεγμένης επαφής από τον διαμεσολαβητή"
           }
         },
         "es-419": {
@@ -16679,6 +17447,12 @@
             "value": "Die signierte Antwort auf der neuen Route lesen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της υπογεγραμμένης απάντησης στη νέα διαδρομή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -16807,6 +17581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deren Vorstellung lesen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της σύστασης της άλλης συσκευής"
           }
         },
         "es-419": {
@@ -16939,6 +17719,12 @@
             "value": "Deren Angebot lesen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της προσφοράς της άλλης συσκευής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -17067,6 +17853,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deren Anfrage lesen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση του αιτήματος της άλλης συσκευής"
           }
         },
         "es-419": {
@@ -17199,6 +17991,12 @@
             "value": "Lesegerät"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αναγνώστης"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -17327,6 +18125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Code wird gelesen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση κωδικού"
           }
         },
         "es-419": {
@@ -17459,6 +18263,12 @@
             "value": "Besitznachweise des neuen Geräts empfangen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Λήψη των αποδείξεων κατοχής της νέας συσκευής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -17587,6 +18397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die signierte Geräteaufnahme vom Vermittlungsgerät empfangen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Λήψη της υπογεγραμμένης αποδοχής συσκευής από τον διαμεσολαβητή"
           }
         },
         "es-419": {
@@ -17719,6 +18535,12 @@
             "value": "Empfangende Seiten können die signierten Stimmen behalten und zeigen. Pact kann eine Kopie nicht zurückrufen."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι παραλήπτες μπορούν να κρατήσουν και να δείξουν τις υπογεγραμμένες ψήφους. Το Pact δεν μπορεί να ανακαλέσει αντίγραφο."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -17847,6 +18669,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gespeicherte Antwort auf diese Eingabedatei erneut ausgeben"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Νέα εξαγωγή της αποθηκευμένης απάντησης για αυτό το αρχείο εισόδου"
           }
         },
         "es-419": {
@@ -17979,6 +18807,12 @@
             "value": "Beziehung zum Relaisgerät"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σχέση με τον Αναμεταδότη"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -18107,6 +18941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relaisgerät"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αναμεταδότης"
           }
         },
         "es-419": {
@@ -18239,6 +19079,12 @@
             "value": "Das Relaisgerät hat einen gemeinsamen Kreis"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο Αναμεταδότης έχει κοινό κύκλο"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -18367,6 +19213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öffnen Sie den Aufnahme-Tresor erneut, um vor einer weiteren Übertragung den gespeicherten Schritt zu prüfen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανοίξτε ξανά τη θυρίδα αποδοχής για να ελέγξετε το αποθηκευμένο βήμα πριν από άλλη μεταφορά."
           }
         },
         "es-419": {
@@ -18499,6 +19351,12 @@
             "value": "Gespeicherte Test-Kontaktprüfung erneut senden"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Νέα αποστολή του αποθηκευμένου δοκιμαστικού ελέγχου επαφής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -18627,6 +19485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aus dem Tresor fortsetzen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συνέχιση από τη θυρίδα"
           }
         },
         "es-419": {
@@ -18759,6 +19623,12 @@
             "value": "Schlüssel erneuern und Vorschlag signieren"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αλλαγή κλειδιού και υπογραφή πρότασης"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -18887,6 +19757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bereich"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πεδίο"
           }
         },
         "es-419": {
@@ -19019,6 +19895,12 @@
             "value": "Zweites Gerät"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεύτερη συσκευή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -19147,6 +20029,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Direkte X-Wing-Challenge senden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αποστολή άμεσης πρόκλησης X-Wing"
           }
         },
         "es-419": {
@@ -19279,6 +20167,12 @@
             "value": "Aktuellen Code anzeigen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφάνιση του τρέχοντος κωδικού"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -19407,6 +20301,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ablehnung für D2 signieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογραφή απόρριψης για την D2"
           }
         },
         "es-419": {
@@ -19539,6 +20439,12 @@
             "value": "Test-Kontaktprüfung für Carol signieren"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογραφή δοκιμαστικού ελέγχου για την επαφή Carol"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -19667,6 +20573,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Signieren Sie diesen Pact-Test mit ML-DSA-87."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογράψτε αυτή τη δοκιμή του Pact με ML-DSA-87."
           }
         },
         "es-419": {
@@ -19799,6 +20711,12 @@
             "value": "Signieren Sie diesen Pact-Test mit P-256."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογράψτε αυτή τη δοκιμή του Pact με P-256."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -19927,6 +20845,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Signieren Sie diesen Test mit dem ML-DSA-87-Verwaltungsschlüssel."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογράψτε αυτή τη δοκιμή με το κλειδί διαχείρισης ML-DSA-87."
           }
         },
         "es-419": {
@@ -20059,6 +20983,12 @@
             "value": "Signieren Sie diesen Test mit dem P-256-Verwaltungsschlüssel."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογράψτε αυτή τη δοκιμή με το κλειδί διαχείρισης P-256."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -20187,6 +21117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eine Bestätigung der Test-Kontaktprüfung signiert"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογράφηκε επιβεβαίωση του δοκιμαστικού ελέγχου επαφής"
           }
         },
         "es-419": {
@@ -20319,6 +21255,12 @@
             "value": "Eine Ablehnung signiert"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογράφηκε απόρριψη"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -20447,6 +21389,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aufnahme als %@ starten"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έναρξη αποδοχής ως %@"
           }
         },
         "es-419": {
@@ -20579,6 +21527,12 @@
             "value": "Kopplung starten"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έναρξη σύζευξης"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -20707,6 +21661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quorum-Test starten"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έναρξη δοκιμής απαρτίας"
           }
         },
         "es-419": {
@@ -20839,6 +21799,12 @@
             "value": "Tippen Sie auf eine Gruppe, um sie beim Lesen hervorzuheben. Das bestätigt keine Übereinstimmung."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πατήστε μια ομάδα για να την επισημάνετε καθώς διαβάζετε. Αυτό δεν επιβεβαιώνει ότι ταιριάζει."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -20967,6 +21933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δοκιμή"
           }
         },
         "es-419": {
@@ -21099,6 +22071,12 @@
             "value": "Test-Kontaktprüfung\nVom gekoppelten Gerät %@\nBestätigen Sie den Empfang dieser Testanfrage oder lehnen Sie ab. Es wird keine Zahlung autorisiert."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δοκιμαστικός έλεγχος επαφής\nΑπό τη συζευγμένη συσκευή %@\nΕπιβεβαιώστε ότι λάβατε αυτό το δοκιμαστικό αίτημα ή απορρίψτε το. Δεν εξουσιοδοτείται καμία πληρωμή."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -21227,6 +22205,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Änderung wurde möglicherweise gespeichert. Diese Sitzung wurde beendet. Beenden Sie den Test auf allen Geräten und koppeln Sie erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η αλλαγή ίσως αποθηκεύτηκε. Η συνεδρία τελείωσε. Τερματίστε τη δοκιμή σε όλες τις συσκευές και κάντε ξανά σύζευξη."
           }
         },
         "es-419": {
@@ -21359,6 +22343,12 @@
             "value": "Der Code ist nicht verfügbar. Beenden Sie diesen Test."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο κωδικός δεν είναι διαθέσιμος. Τερματίστε αυτή τη δοκιμή."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -21487,6 +22477,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Frist ist abgelaufen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η προθεσμία πέρασε."
           }
         },
         "es-419": {
@@ -21619,6 +22615,12 @@
             "value": "Der vollständige Code stimmt auf beiden Geräten überein"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ολόκληρος ο κωδικός ταιριάζει στις δύο συσκευές"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -21747,6 +22749,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Vorgang ist fehlgeschlagen. Starten Sie einen neuen Test."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ενέργεια απέτυχε. Ξεκινήστε νέα δοκιμή."
           }
         },
         "es-419": {
@@ -21879,6 +22887,12 @@
             "value": "Das gekoppelte Gerät hat die Test-Kontaktprüfung bestätigt"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η συζευγμένη συσκευή επιβεβαίωσε τον δοκιμαστικό έλεγχο επαφής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -22007,6 +23021,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das gekoppelte Gerät hat die Test-Kontaktprüfung abgelehnt"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η συζευγμένη συσκευή απέρριψε τον δοκιμαστικό έλεγχο επαφής"
           }
         },
         "es-419": {
@@ -22139,6 +23159,12 @@
             "value": "Die anfragende Person kann Ihre Genehmigung anderen zeigen"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το άτομο που ρώτησε μπορεί να δείξει την έγκρισή σας σε άλλους"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -22267,6 +23293,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Antwort traf innerhalb von fünf Minuten ein."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η απάντηση έφτασε μέσα σε πέντε λεπτά."
           }
         },
         "es-419": {
@@ -22478,6 +23510,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Die Anfrage endet in %lld Minuten."
+                }
+              }
+            }
+          }
+        },
+        "el": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Το αίτημα λήγει σε %lld λεπτό."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Το αίτημα λήγει σε %lld λεπτά."
                 }
               }
             }
@@ -22841,6 +23891,12 @@
             "value": "Die Anfrage endet in 1 Minute."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το αίτημα λήγει σε 1 λεπτό."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -22969,6 +24025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Anfrage endet in weniger als 1 Minute."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το αίτημα λήγει σε λιγότερο από 1 λεπτό."
           }
         },
         "es-419": {
@@ -23101,6 +24163,12 @@
             "value": "Die Anfrage oder Sitzung ist nicht mehr aktuell. Starten Sie einen neuen Test."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το αίτημα ή η συνεδρία δεν είναι πλέον σε ισχύ. Ξεκινήστε άλλη δοκιμή."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -23229,6 +24297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Test konnte keine aktuellen Sperrdaten von Google abrufen. Die Sitzung wurde beendet."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η δοκιμή δεν μπόρεσε να λάβει πρόσφατα δεδομένα ανάκλησης από την Google. Η συνεδρία τελείωσε."
           }
         },
         "es-419": {
@@ -23361,6 +24435,12 @@
             "value": "Der Test konnte eine geschützte Datei nicht lesen oder schreiben. Prüfen Sie die Dateien und beginnen Sie neu."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η δοκιμή δεν μπόρεσε να διαβάσει ή να γράψει ένα προστατευμένο αρχείο. Ελέγξτε τα αρχεία και ξεκινήστε ξανά."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -23489,6 +24569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der unvollendete Austausch endet. Alle Beteiligten im Test müssen dann von vorn beginnen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ημιτελής ανταλλαγή τερματίζεται. Όλοι όσοι συμμετέχουν στη δοκιμή πρέπει τότε να ξεκινήσουν ξανά."
           }
         },
         "es-419": {
@@ -23621,6 +24707,12 @@
             "value": "Dieses Gerät"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτή η συσκευή"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -23749,6 +24841,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dadurch enden die lokale Wiederherstellung und wiederholte Exporte. Bereits auf andere Geräte kopierte Pakete bleiben dort."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έτσι τερματίζονται η τοπική ανάκτηση και οι νέες εξαγωγές. Τα πακέτα που έχουν ήδη αντιγραφεί σε άλλες συσκευές μένουν εκεί."
           }
         },
         "es-419": {
@@ -23881,6 +24979,12 @@
             "value": "Dadurch wird die Datei „out“ ersetzt. Der vorherige X-Wing-Schlüssel kann nur noch bis zu 24 Stunden empfangen. Ein Neustart, eine unsichere Uhrzeit oder eine weitere Erneuerung beendet diesen Zeitraum. Die Frist der Anfrage bleibt gleich."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έτσι αντικαθίσταται το out. Το προηγούμενο κλειδί X-Wing μπορεί μόνο να λαμβάνει, το πολύ για 24 ώρες. Μια επανεκκίνηση, ένα αβέβαιο ρολόι ή μια νέα αλλαγή κλειδιού τερματίζει αυτή την περίοδο. Η προθεσμία του αιτήματος μένει ίδια."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -24009,6 +25113,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dieser Schritt ist nicht mehr verfügbar. Setzen Sie eine offene Aufnahme vor ihrer ursprünglichen Frist fort oder brechen Sie sie ab, bevor Sie neu beginnen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το βήμα δεν είναι πλέον διαθέσιμο. Συνεχίστε μια αποδοχή σε εκκρεμότητα πριν από την αρχική προθεσμία της ή ακυρώστε την πριν ξεκινήσετε ξανά."
           }
         },
         "es-419": {
@@ -24141,6 +25251,12 @@
             "value": "Um nach einem Neustart der App fortzufahren, entsperren Sie dieses Gerät ohne Geräteneustart innerhalb der ursprünglichen fünf Minuten."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Για να συνεχίσετε μετά από διακοπή, ξεκλειδώστε αυτή τη συσκευή χωρίς να την επανεκκινήσετε, μέσα στα αρχικά πέντε λεπτά."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -24269,6 +25385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Um eine Offline-Antwort zu testen, speichern Sie vor der Erneuerung die exportierte Antwort der Gegenseite auf dem vertrauenswürdigen Host."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Για να δοκιμάσετε μια απάντηση εκτός σύνδεσης, αποθηκεύστε την απάντηση που εξήγαγε η άλλη συσκευή στον αξιόπιστο κεντρικό υπολογιστή πριν αλλάξετε κλειδί."
           }
         },
         "es-419": {
@@ -24401,6 +25523,12 @@
             "value": "Übertragen Sie Testdateien über einen vertrauenswürdigen USB-Host. Der Host kann Kopien behalten."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μεταφέρετε τα δοκιμαστικά αρχεία μέσω αξιόπιστου κεντρικού υπολογιστή USB. Ο υπολογιστής μπορεί να κρατήσει αντίγραφα."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -24529,6 +25657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Testlauf abgeschlossen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η δοκιμή ολοκληρώθηκε"
           }
         },
         "es-419": {
@@ -24661,6 +25795,12 @@
             "value": "Kontaktschlüssel aktualisiert. Pact kann die gespeicherte Antwort nicht erneut exportieren und frühere Kopien nicht zurückrufen."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το κλειδί της επαφής ενημερώθηκε. Το Pact δεν μπορεί να εξαγάγει ξανά την αποθηκευμένη απάντηση ούτε να ανακαλέσει παλαιότερο αντίγραφο."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -24789,6 +25929,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kontaktschlüssel aktualisiert. Diese Anfrage ist geschlossen. Beenden Sie diesen Test auf beiden Geräten und koppeln Sie erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το κλειδί της επαφής ενημερώθηκε. Αυτό το αίτημα έκλεισε. Τερματίστε αυτή τη δοκιμή στις δύο συσκευές και κάντε ξανά σύζευξη."
           }
         },
         "es-419": {
@@ -24921,6 +26067,12 @@
             "value": "Verwenden Sie vier Geräte. Geben Sie jedem eine andere Rolle. Wählen Sie auf allen vier denselben Bereich und Kreis."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρησιμοποιήστε τέσσερις συσκευές. Δώστε στην καθεμία διαφορετικό ρόλο. Επιλέξτε το ίδιο πεδίο και τον ίδιο κύκλο και στις τέσσερις."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -25049,6 +26201,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tresorprüfungen für diese Entscheidung: %lld. Pact prüft den Befehl, bereitet die Datei vor und prüft den Export. Außerdem autorisieren Sie beide Signaturschlüssel."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχοι θυρίδας για αυτή την απόφαση: %lld. Το Pact ελέγχει την εντολή, ετοιμάζει το αρχείο και ελέγχει την εξαγωγή. Εξουσιοδοτείτε επίσης και τα δύο κλειδιά υπογραφής."
           }
         },
         "es-419": {
@@ -25181,6 +26339,12 @@
             "value": "Beide Stimmen verifiziert und Version 2 hier angewendet."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επαληθεύτηκαν και οι δύο ψήφοι και η έκδοση 2 εφαρμόστηκε εδώ."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -25309,6 +26473,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ereignis verifizieren und anwenden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επαλήθευση και εφαρμογή συμβάντος"
           }
         },
         "es-419": {
@@ -25441,6 +26611,12 @@
             "value": "Weitere Kopie verifizieren"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επαλήθευση άλλου αντιγράφου"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -25569,6 +26745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eingehendes Paket verifizieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επαλήθευση εισερχόμενου πακέτου"
           }
         },
         "es-419": {
@@ -25701,6 +26883,12 @@
             "value": "Nachweis verifizieren und Kontaktschlüssel aktualisieren"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επαλήθευση απόδειξης και ενημέρωση κλειδιού επαφής"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -25829,6 +27017,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deren Antwort verifizieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επαλήθευση της απάντησης της άλλης συσκευής"
           }
         },
         "es-419": {
@@ -25961,6 +27155,12 @@
             "value": "Stimme verifizieren und Ereignis anwenden"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επαλήθευση ψήφου και εφαρμογή συμβάντος"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -26089,6 +27289,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Änderung von Version 1 auf 2 nur für die Beziehung zum Relaisgerät. Dem Abstimmungsgerät (%@) wird die Berechtigung für Testgenehmigungen entzogen. Beide Verwaltungsberechtigungen bleiben bestehen. Sammelgerät und Abstimmungsgerät müssen beide signieren. Es wird keine Zahlung autorisiert."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Από την έκδοση 1 στη 2 μόνο για τη σχέση με τον Αναμεταδότη. Αφαίρεση της δοκιμαστικής άδειας έγκρισης από τον Ψηφοφόρο (%@). Και οι δύο άδειες διαχείρισης παραμένουν. Πρέπει να υπογράψουν και ο Συλλέκτης και ο Ψηφοφόρος. Δεν εξουσιοδοτείται καμία πληρωμή."
           }
         },
         "es-419": {
@@ -26221,6 +27427,12 @@
             "value": "Änderung von Version 1 auf 2 für die Testidentität. Dem Abstimmungsgerät (%@) wird die Berechtigung für Testgenehmigungen entzogen. Beide Verwaltungsberechtigungen bleiben bestehen. Sammelgerät und Abstimmungsgerät müssen beide signieren. Es wird keine Zahlung autorisiert."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Από την έκδοση 1 στη 2 για τη δοκιμαστική ταυτότητα. Αφαίρεση της δοκιμαστικής άδειας έγκρισης από τον Ψηφοφόρο (%@). Και οι δύο άδειες διαχείρισης παραμένουν. Πρέπει να υπογράψουν και ο Συλλέκτης και ο Ψηφοφόρος. Δεν εξουσιοδοτείται καμία πληρωμή."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -26349,6 +27561,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Für das Entfernen der Testberechtigung stimmen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ψήφος για αφαίρεση της δοκιμαστικής άδειας"
           }
         },
         "es-419": {
@@ -26481,6 +27699,12 @@
             "value": "Abstimmungsgerät"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ψηφοφόρος"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -26609,6 +27833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warten auf eine Datei"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αναμονή για αρχείο"
           }
         },
         "es-419": {
@@ -26741,6 +27971,12 @@
             "value": "Warten auf den Vorgang"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αναμονή για την ενέργεια"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -26869,6 +28105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wenn Sie genehmigen, signiert dieses Gerät Ihre Antwort. Die anfragende Person behält die signierte Antwort. Sie kann sie anderen Personen zeigen, und diese können prüfen, dass dieses Gerät sie signiert hat. Pact kann eine signierte Antwort nicht zurücknehmen. Pact entscheidet nicht, ob eine signierte Antwort rechtlich wirksam ist."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Όταν εγκρίνετε, αυτή η συσκευή υπογράφει την απάντησή σας. Το άτομο που ρώτησε κρατά την υπογεγραμμένη απάντηση. Μπορεί να τη δείξει σε άλλα άτομα, και αυτά μπορούν να ελέγξουν ότι την υπέγραψε αυτή η συσκευή. Το Pact δεν μπορεί να πάρει πίσω μια υπογεγραμμένη απάντηση. Το Pact δεν κρίνει αν μια υπογεγραμμένη απάντηση έχει νομική ισχύ."
           }
         },
         "es-419": {
@@ -27001,6 +28243,12 @@
             "value": "Gesamte Testidentität"
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ολόκληρη η δοκιμαστική ταυτότητα"
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -27129,6 +28377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ja"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ναι"
           }
         },
         "es-419": {
@@ -27261,6 +28515,12 @@
             "value": "Sie haben eine Bestätigung für D2 signiert."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογράψατε επιβεβαίωση για την D2."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -27391,6 +28651,12 @@
             "value": "Sie haben eine Ablehnung für D2 signiert."
           }
         },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπογράψατε απόρριψη για την D2."
+          }
+        },
         "es-419": {
           "stringUnit": {
             "state": "translated",
@@ -27519,6 +28785,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kontakt"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "επαφή"
           }
         },
         "es-419": {

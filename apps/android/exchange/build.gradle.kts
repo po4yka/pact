@@ -23,6 +23,7 @@ android {
                 "cs",
                 "da",
                 "de",
+                "el",
                 "en",
                 "fr",
                 "hi",

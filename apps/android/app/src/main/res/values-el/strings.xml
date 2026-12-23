@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Εξουσιοδότηση πρόσβασης στη θυρίδα</string>
+    <string name="vault_prompt_subtitle">Χρησιμοποιήστε τα βιομετρικά στοιχεία ή το διαπιστευτήριο της συσκευής για αυτή την ενέργεια με κλειδί.</string>
+    <string name="tab_vault">Θυρίδα</string>
+    <string name="shortcut_open">Άνοιγμα Pact</string>
+    <string name="shortcut_lock_short">Κλείδωμα</string>
+    <string name="shortcut_lock_long">Κλείδωμα της θυρίδας</string>
+    <string name="preview_payment">Προεπισκόπηση αιτήματος πληρωμής</string>
+    <string name="contacts_prompt_title">Άνοιγμα αποθηκευμένων επαφών</string>
+    <string name="tab_examples">Παραδείγματα</string>
+    <string name="tab_codes">Κωδικοί</string>
+    <string name="tab_settings">Ρυθμίσεις</string>
+    <string name="practice_contacts">Άνοιγμα επαφών</string>
+    <string name="practice_requests">Άνοιγμα αιτημάτων</string>
+    <string name="settings_practice">Εξάσκηση</string>
+    <string name="settings_help">Βοήθεια</string>
+    <string name="practice_finish">Τέλος εξάσκησης</string>
+    <string name="practice_codes">Σύγκριση δειγμάτων κωδικών</string>
+    <string name="practice_replies">Ανάγνωση δείγματος απάντησης</string>
+    <string name="system_settings">Ρυθμίσεις συστήματος για το Pact</string>
+    <string name="about_pact">Πληροφορίες για το Pact</string>
+    <string name="mode_trial">Λειτουργία δοκιμής. Ανοίξτε τις Επαφές για σύζευξη ή για να συνεχίσετε μια δοκιμαστική ανταλλαγή.</string>
+    <string name="mode_local">Τοπική λειτουργία. Δοκιμάστε ένα δείγμα απάντησης. Μπορείτε να δείτε προεπισκόπηση προχείρων, αλλά δεν μπορείτε να τα στείλετε.</string>
+    <string name="import_lock">Ορίστε κλείδωμα οθόνης και μετά ανοίξτε ξανά το κοινόχρηστο στοιχείο.</string>
+    <string name="import_unavailable">Το Pact δεν μπόρεσε να ανοίξει αυτό το στοιχείο. Διακόψτε την εγγραφή οθόνης, αν είναι ενεργή, και μετά ανοίξτε ξανά το στοιχείο.</string>
+    <string name="import_retry">Άνοιγμα ξανά</string>
+    <string name="import_close">Κλείσιμο</string>
+</resources>

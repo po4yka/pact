@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Εξάσκηση</string>
+    <string name="request_lesson">Ανάγνωση απάντησης</string>
+    <string name="request_notice">Μόνο εξάσκηση. Αυτή η άσκηση δεν στέλνει αιτήματα.</string>
+    <string name="request_question">Τι μπορείτε να συμπεράνετε;</string>
+    <string name="contact_lesson">Σύγκριση δύο κωδικών</string>
+    <string name="contact_notice">Δείγματα κωδικών. Δεν συνδέονται συσκευές.</string>
+    <string name="contact_instruction">Συγκρίνετε κάθε ζεύγος. Τα σημάδια μόνο σας βοηθούν να μη χάνετε τη θέση σας.</string>
+    <string name="contact_same">Ταιριάζουν όλες οι σειρές</string>
+    <string name="contact_explain">Διά ζώσης, κάθε τηλέφωνο δείχνει μία στήλη. Συγκρίνετε τις σειρές με τον ίδιο αριθμό. Σταματήστε αν διαφέρει έστω και ένας χαρακτήρας.</string>
+    <string name="contact_equal">Ταιριάζουν όλες οι σειρές. Ένας πραγματικός έλεγχος απαιτεί επίσης να επιβεβαιώσετε ποιος είναι μαζί σας.</string>
+    <string name="contact_difference">Οι κωδικοί διαφέρουν στη σειρά %1$s. Σταματήστε τη σύγκριση.</string>
+    <string name="contact_row">Σειρά %1$s</string>
+    <string name="contact_retry">Νέοι κωδικοί</string>
+    <string name="lesson_correct">Σωστό</string>
+    <string name="lesson_review">Ελέγξτε την εξήγηση</string>
+    <string name="lesson_next">Επόμενο παράδειγμα</string>
+    <string name="lesson_reset">Έναρξη από την αρχή</string>
+    <string name="lesson_count">Παράδειγμα %1$s από %2$s</string>
+    <string name="request_decline">Η συσκευή υπέγραψε απόρριψη. Και οι δύο υπογραφές είναι έγκυρες.</string>
+    <string name="request_decline_why">Οι υπογραφές δείχνουν ποια κλειδιά συσκευής υπέγραψαν την απάντηση. Η συσκευή απέρριψε το αίτημα.</string>
+    <string name="request_expired">Η προθεσμία πέρασε πριν φτάσει η απάντηση.</string>
+    <string name="request_expired_why">Μια καθυστερημένη απάντηση δεν μπορεί να επιβεβαιώσει αυτό το αίτημα. Ξεκινήστε νέο έλεγχο, αν χρειάζεται.</string>
+    <string name="request_invalid">Μια υπογραφή δεν ταιριάζει με το αναμενόμενο κλειδί.</string>
+    <string name="request_invalid_why">Δεν μπορείτε να βασιστείτε σε αυτή την απάντηση. Ελέγξτε μαζί τα κλειδιά διά ζώσης.</string>
+    <string name="request_unknown">Η εφαρμογή έκλεισε πριν μπορέσει να επαληθεύσει το αποτέλεσμα της αποστολής μιας απάντησης.</string>
+    <string name="request_unknown_why">Ελέγξτε την αποθηκευμένη κατάσταση πριν δοκιμάσετε ξανά. Μια διακοπή δεν αποδεικνύει ότι η αποστολή απέτυχε.</string>
+    <string name="request_approve">Η συσκευή υπέγραψε έγκριση. Και οι δύο υπογραφές και ο έλεγχος προθεσμίας πέρασαν.</string>
+    <string name="request_approve_why">Η συσκευή ενέκρινε αυτό το αίτημα. Αυτό δεν αποδεικνύει ότι έγινε πληρωμή.</string>
+    <string name="approved">Το αίτημα εγκρίθηκε</string>
+    <string name="declined">Το αίτημα απορρίφθηκε</string>
+    <string name="invalid">Η απάντηση δεν μπόρεσε να επαληθευτεί</string>
+    <string name="expired">Η προθεσμία πέρασε</string>
+    <string name="unknown">Άγνωστο αποτέλεσμα</string>
+    <string name="requests_title">Δείγμα απάντησης</string>
+    <string name="contacts_title">Δείγματα κωδικών</string>
+    <string name="lesson_your_answer">Η απάντησή σας: %1$s</string>
+    <string name="lesson_correct_answer">Σωστή απάντηση: %1$s</string>
+    <string name="contact_marked">Σημειωμένες σειρές: %1$s από %2$s</string>
+    <string name="contact_different">Οι κωδικοί διαφέρουν</string>
+    <string name="contact_which">Ποια σειρά διαφέρει;</string>
+    <string name="contact_back">Πίσω στους κωδικούς</string>
+</resources>

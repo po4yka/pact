@@ -28,6 +28,12 @@
             "value" : "Vergleichen Sie jedes Paar. Es werden keine Geräte gekoppelt."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συγκρίνετε κάθε ζεύγος. Δεν συνδέονται συσκευές."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -163,6 +169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Markierungen helfen Ihnen nur, die Stelle zu behalten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα σημάδια μόνο σας βοηθούν να μη χάνετε τη θέση σας."
           }
         },
         "en" : {
@@ -302,6 +314,12 @@
             "value" : "Kontakte öffnen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άνοιγμα επαφών"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -437,6 +455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anfragen öffnen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άνοιγμα αιτημάτων"
           }
         },
         "en" : {
@@ -576,6 +600,12 @@
             "value" : "Erneut versuchen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δοκιμάστε ξανά"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -711,6 +741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieses Gerät unterstützt das Scannen von Codes nicht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή η συσκευή δεν υποστηρίζει σάρωση κωδικών."
           }
         },
         "en" : {
@@ -850,6 +886,12 @@
             "value" : "Code-Scanner nicht verfügbar"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ο σαρωτής κωδικών δεν είναι διαθέσιμος"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -985,6 +1027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Richten Sie eine Displaysperre ein und öffnen Sie dann das geteilte Element erneut."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ορίστε κλείδωμα οθόνης και μετά ανοίξτε ξανά το κοινόχρηστο στοιχείο."
           }
         },
         "en" : {
@@ -1124,6 +1172,12 @@
             "value" : "Pact konnte dieses Element nicht öffnen. Beenden Sie eine laufende Bildschirmaufnahme und öffnen Sie das Element dann erneut."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπόρεσε να ανοίξει αυτό το στοιχείο. Διακόψτε την εγγραφή οθόνης, αν είναι ενεργή, και μετά ανοίξτε ξανά το στοιχείο."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1259,6 +1313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut öffnen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άνοιγμα ξανά"
           }
         },
         "en" : {
@@ -1398,6 +1458,12 @@
             "value" : "Schließen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κλείσιμο"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1533,6 +1599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Einstellung gilt, bis Sie Pact neu starten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή η ρύθμιση ισχύει ώσπου να κάνετε επανεκκίνηση του Pact."
           }
         },
         "en" : {
@@ -1672,6 +1744,12 @@
             "value" : "Einstellungen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ρυθμίσεις"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1807,6 +1885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übung beenden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τέλος εξάσκησης"
           }
         },
         "en" : {
@@ -1946,6 +2030,12 @@
             "value" : "Beispielcodes vergleichen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σύγκριση δειγμάτων κωδικών"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2081,6 +2171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beispielantwort lesen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανάγνωση δείγματος απάντησης"
           }
         },
         "en" : {
@@ -2220,6 +2316,12 @@
             "value" : "Haptisches Feedback"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απτική απόκριση"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2355,6 +2457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Systemeinstellungen für Pact"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ρυθμίσεις συστήματος για το Pact"
           }
         },
         "en" : {
@@ -2494,6 +2602,12 @@
             "value" : "Über Pact"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πληροφορίες για το Pact"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2629,6 +2743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Testmodus. Öffnen Sie Kontakte, um zu koppeln oder einen Testaustausch fortzusetzen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Λειτουργία δοκιμής. Ανοίξτε τις Επαφές για σύζευξη ή για να συνεχίσετε μια δοκιμαστική ανταλλαγή."
           }
         },
         "en" : {
@@ -2768,6 +2888,12 @@
             "value" : "Lokaler Modus. Probieren Sie eine Beispielantwort aus. Sie können Entwürfe ansehen, aber nicht senden."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τοπική λειτουργία. Δοκιμάστε ένα δείγμα απάντησης. Μπορείτε να δείτε προεπισκόπηση προχείρων, αλλά δεν μπορείτε να τα στείλετε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2903,6 +3029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fertig"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τέλος"
           }
         },
         "en" : {
@@ -3042,6 +3174,12 @@
             "value" : "Anfrage vorbereiten"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προετοιμασία αιτήματος"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3177,6 +3315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffnen Sie Anfragen in Pact, um einen Kontakt auszuwählen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανοίξτε τα Αιτήματα στο Pact για να επιλέξετε επαφή."
           }
         },
         "en" : {
@@ -3316,6 +3460,12 @@
             "value" : "Eine verspätete Antwort kann diese Anfrage nicht bestätigen. Starten Sie bei Bedarf eine neue Prüfung."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μια καθυστερημένη απάντηση δεν μπορεί να επιβεβαιώσει αυτό το αίτημα. Ξεκινήστε νέο έλεγχο, αν χρειάζεται."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3451,6 +3601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eine Signatur passt nicht zum erwarteten Schlüssel."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μια υπογραφή δεν ταιριάζει με το αναμενόμενο κλειδί."
           }
         },
         "en" : {
@@ -3590,6 +3746,12 @@
             "value" : "Info"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πληροφορίες"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3725,6 +3887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alle Zeilen stimmen überein"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ταιριάζουν όλες οι σειρές"
           }
         },
         "en" : {
@@ -3864,6 +4032,12 @@
             "value" : "Alle Zeilen stimmen überein. Bei einer echten Prüfung müssen Sie außerdem bestätigen, wer bei Ihnen ist."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ταιριάζουν όλες οι σειρές. Ένας πραγματικός έλεγχος απαιτεί επίσης να επιβεβαιώσετε ποιος είναι μαζί σας."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3999,6 +4173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sehen Sie sich die Erklärung an"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ελέγξτε την εξήγηση"
           }
         },
         "en" : {
@@ -4138,6 +4318,12 @@
             "value" : "Prüfen Sie den gespeicherten Stand, bevor Sie es erneut versuchen. Eine Unterbrechung beweist nicht, dass das Senden fehlgeschlagen ist."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ελέγξτε την αποθηκευμένη κατάσταση πριν δοκιμάσετε ξανά. Μια διακοπή δεν αποδεικνύει ότι η αποστολή απέτυχε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4273,6 +4459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vergleichen Sie jedes Paar. Markierungen helfen nur, die Stelle zu behalten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συγκρίνετε κάθε ζεύγος. Τα σημάδια μόνο σας βοηθούν να μη χάνετε τη θέση σας."
           }
         },
         "en" : {
@@ -4412,6 +4604,12 @@
             "value" : "Zwei Codes vergleichen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σύγκριση δύο κωδικών"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4547,6 +4745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kontakte"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επαφές"
           }
         },
         "en" : {
@@ -4686,6 +4890,12 @@
             "value" : "Richtig"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σωστό"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4821,6 +5031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Richtige Antwort: %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σωστή απάντηση: %@"
           }
         },
         "en" : {
@@ -4960,6 +5176,12 @@
             "value" : "Frist abgelaufen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η προθεσμία πέρασε"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5095,6 +5317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beispiel %lld von %lld"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Παράδειγμα %lld από %lld"
           }
         },
         "en" : {
@@ -5234,6 +5462,12 @@
             "value" : "Tresor sperren"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κλείδωμα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5369,6 +5603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sperrt den Tresor von Pact."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κλειδώνει τη θυρίδα του Pact."
           }
         },
         "en" : {
@@ -5508,6 +5748,12 @@
             "value" : "Neue Codes"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Νέοι κωδικοί"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5643,6 +5889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nächstes Beispiel"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επόμενο παράδειγμα"
           }
         },
         "en" : {
@@ -5782,6 +6034,12 @@
             "value" : "Pact öffnen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άνοιγμα Pact"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5917,6 +6175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffnet Pact."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανοίγει το Pact."
           }
         },
         "en" : {
@@ -6056,6 +6320,12 @@
             "value" : "Ergebnis unbekannt"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άγνωστο αποτέλεσμα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6191,6 +6461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εξάσκηση"
           }
         },
         "en" : {
@@ -6330,6 +6606,12 @@
             "value" : "Nur zur Übung. Diese Übung sendet keine Anfragen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μόνο εξάσκηση. Αυτή η άσκηση δεν στέλνει αιτήματα."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6465,6 +6747,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antwort lesen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανάγνωση απάντησης"
           }
         },
         "en" : {
@@ -6604,6 +6892,12 @@
             "value" : "Antwort nicht verifizierbar"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η απάντηση δεν μπόρεσε να επαληθευτεί"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6739,6 +7033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anfrage genehmigt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το αίτημα εγκρίθηκε"
           }
         },
         "en" : {
@@ -6878,6 +7178,12 @@
             "value" : "Anfrage abgelehnt"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το αίτημα απορρίφθηκε"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7013,6 +7319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anfragen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αιτήματα"
           }
         },
         "en" : {
@@ -7152,6 +7464,12 @@
             "value" : "Zeile %lld"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σειρά %lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7287,6 +7605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Von vorn beginnen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έναρξη από την αρχή"
           }
         },
         "en" : {
@@ -7426,6 +7750,12 @@
             "value" : "Die App wurde geschlossen, bevor sie das Ergebnis des Antwortversands verifizieren konnte."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η εφαρμογή έκλεισε πριν μπορέσει να επαληθεύσει το αποτέλεσμα της αποστολής μιας απάντησης."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7561,6 +7891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Codes unterscheiden sich in Zeile %lld. Brechen Sie den Vergleich ab."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι κωδικοί διαφέρουν στη σειρά %lld. Σταματήστε τη σύγκριση."
           }
         },
         "en" : {
@@ -7700,6 +8036,12 @@
             "value" : "Die Frist lief ab, bevor die Antwort eintraf."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η προθεσμία πέρασε πριν φτάσει η απάντηση."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7835,6 +8177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Gerät hat diese Anfrage genehmigt. Das beweist nicht, dass eine Zahlung stattgefunden hat."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η συσκευή ενέκρινε αυτό το αίτημα. Αυτό δεν αποδεικνύει ότι έγινε πληρωμή."
           }
         },
         "en" : {
@@ -7974,6 +8322,12 @@
             "value" : "Das Gerät hat eine Ablehnung signiert. Beide Signaturen sind gültig."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η συσκευή υπέγραψε απόρριψη. Και οι δύο υπογραφές είναι έγκυρες."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8109,6 +8463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Gerät hat eine Genehmigung signiert. Beide Signaturen und die Fristprüfung waren erfolgreich."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η συσκευή υπέγραψε έγκριση. Και οι δύο υπογραφές και ο έλεγχος προθεσμίας πέρασαν."
           }
         },
         "en" : {
@@ -8248,6 +8608,12 @@
             "value" : "Die Signaturen zeigen, welche Geräteschlüssel die Antwort signiert haben. Das Gerät hat die Anfrage abgelehnt."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι υπογραφές δείχνουν ποια κλειδιά συσκευής υπέγραψαν την απάντηση. Η συσκευή απέρριψε το αίτημα."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8383,6 +8749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Tresor ist gesperrt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η θυρίδα είναι κλειδωμένη."
           }
         },
         "en" : {
@@ -8522,6 +8894,12 @@
             "value" : "Geschützte Pact-Daten auf diesem Gerät entsperren."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ξεκλειδώστε τα προστατευμένα δεδομένα του Pact σε αυτή τη συσκευή."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8657,6 +9035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tresor"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Θυρίδα"
           }
         },
         "en" : {
@@ -8796,6 +9180,12 @@
             "value" : "Was können Sie daraus schließen?"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τι μπορείτε να συμπεράνετε;"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8931,6 +9321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beim persönlichen Treffen zeigt jedes Telefon eine Spalte. Vergleichen Sie Zeilen mit derselben Nummer. Brechen Sie ab, wenn auch nur ein Zeichen abweicht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διά ζώσης, κάθε τηλέφωνο δείχνει μία στήλη. Συγκρίνετε τις σειρές με τον ίδιο αριθμό. Σταματήστε αν διαφέρει έστω και ένας χαρακτήρας."
           }
         },
         "en" : {
@@ -9070,6 +9466,12 @@
             "value" : "Auf diese Antwort können Sie sich nicht verlassen. Prüfen Sie die Schlüssel gemeinsam bei einem persönlichen Treffen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν μπορείτε να βασιστείτε σε αυτή την απάντηση. Ελέγξτε μαζί τα κλειδιά διά ζώσης."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9205,6 +9607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ihre Antwort: %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η απάντησή σας: %@"
           }
         },
         "en" : {
@@ -9344,6 +9752,12 @@
             "value" : "Neue Pact-Anfrage"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Νέο αίτημα Pact"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9479,6 +9893,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnose"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγνωστικά"
           }
         },
         "en" : {
@@ -9618,6 +10038,12 @@
             "value" : "Markierte Zeilen: %lld von %lld"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σημειωμένες σειρές: %lld από %lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9753,6 +10179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Codes sind unterschiedlich"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι κωδικοί διαφέρουν"
           }
         },
         "en" : {
@@ -9892,6 +10324,12 @@
             "value" : "Welche Zeile weicht ab?"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ποια σειρά διαφέρει;"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10027,6 +10465,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beispiele"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Παραδείγματα"
           }
         },
         "en" : {
@@ -10166,6 +10610,12 @@
             "value" : "Codes"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κωδικοί"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10301,6 +10751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beispielantwort"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείγμα απάντησης"
           }
         },
         "en" : {
@@ -10440,6 +10896,12 @@
             "value" : "Nur zur Übung. Es werden keine Geräte gekoppelt."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μόνο εξάσκηση. Δεν συνδέονται συσκευές."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10575,6 +11037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beispielcodes"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείγματα κωδικών"
           }
         },
         "en" : {

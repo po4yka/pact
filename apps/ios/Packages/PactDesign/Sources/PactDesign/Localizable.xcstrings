@@ -29,6 +29,12 @@
             "value" : "Änderung vorgeschlagen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προτάθηκε αλλαγή"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -164,6 +170,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gelesene Codeteile: %lld von %lld"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μέρη κωδικού που διαβάστηκαν: %lld από %lld"
           }
         },
         "en" : {
@@ -304,6 +316,12 @@
             "value" : "Schlüsseldaten eventuell veraltet"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ίσως τα δεδομένα κλειδιών είναι παλιά"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -440,6 +458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neue Schlüssel warten auf Verifizierung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Νέα κλειδιά σε αναμονή επαλήθευσης"
           }
         },
         "en" : {
@@ -580,6 +604,12 @@
             "value" : "Nicht verifiziert"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν έχει επαληθευτεί"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -715,6 +745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact blendet seine Inhalte aus, während der Bildschirm aufgenommen, gespiegelt oder geteilt wird."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact κρύβει το περιεχόμενό του όσο γίνεται εγγραφή, κατοπτρισμός ή κοινή χρήση της οθόνης."
           }
         },
         "en" : {
@@ -855,6 +891,12 @@
             "value" : "Auf diesem Gerät pausiert"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σε παύση σε αυτή τη συσκευή"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -990,6 +1032,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code wird gelesen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανάγνωση κωδικού"
           }
         },
         "en" : {
@@ -1130,6 +1178,12 @@
             "value" : "Widerrufen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανακλήθηκε"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1266,6 +1320,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Persönlich verifiziert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επαληθεύτηκε διά ζώσης"
           }
         },
         "en" : {

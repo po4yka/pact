@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">el</string>
+    <string name="trust_state_verified">Επαληθεύτηκε διά ζώσης</string>
+    <string name="trust_state_unverified">Δεν έχει επαληθευτεί</string>
+    <string name="trust_state_change_pending">Προτάθηκε αλλαγή</string>
+    <string name="trust_state_stale">Ίσως τα δεδομένα κλειδιών είναι παλιά</string>
+    <string name="trust_state_suspended">Σε παύση σε αυτή τη συσκευή</string>
+    <string name="trust_state_revoked">Ανακλήθηκε</string>
+    <string name="trust_state_recovery_pending">Νέα κλειδιά σε αναμονή επαλήθευσης</string>
+    <string name="scan_progress">Μέρη κωδικού που διαβάστηκαν: %1$s από %2$s</string>
+    <string name="scan_reading">Ανάγνωση κωδικού</string>
+</resources>

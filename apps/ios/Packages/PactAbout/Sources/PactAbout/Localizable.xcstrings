@@ -28,6 +28,12 @@
             "value" : "%@, hier nicht verwendet, %@"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Δεν χρησιμοποιείται εδώ, %@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -163,6 +169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, hier verwendet, %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Χρησιμοποιείται εδώ, %@"
           }
         },
         "en" : {
@@ -302,6 +314,12 @@
             "value" : "Ein Nachweis ist ungültig. Pact hat den Vorgang zurückgewiesen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μια απόδειξη δεν είναι έγκυρη. Το Pact απέρριψε την ενέργεια."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -437,6 +455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Über Pact"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πληροφορίες για το Pact"
           }
         },
         "en" : {
@@ -576,6 +600,12 @@
             "value" : "Hälften wieder zusammenführen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επαναφορά των δύο μισών"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -711,6 +741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kandidat"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υποψήφια λύση"
           }
         },
         "en" : {
@@ -850,6 +886,12 @@
             "value" : "Kryptografische Profile"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κρυπτογραφικά προφίλ"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -985,6 +1027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digitale Signaturen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ψηφιακές υπογραφές"
           }
         },
         "en" : {
@@ -1124,6 +1172,12 @@
             "value" : "Verschlüsselung von Kapseln"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κρυπτογράφηση καψουλών"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1259,6 +1313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hälften getrennt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα μισά είναι χωρισμένα"
           }
         },
         "en" : {
@@ -1398,6 +1458,12 @@
             "value" : "Hälften ausgerichtet"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα μισά είναι ευθυγραμμισμένα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1533,6 +1599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Implementierter Kandidat"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υλοποιημένη υποψήφια λύση"
           }
         },
         "en" : {
@@ -1672,6 +1744,12 @@
             "value" : "Wird geladen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Φόρτωση"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1807,6 +1885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hälften auseinanderschieben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απομάκρυνση των δύο μισών"
           }
         },
         "en" : {
@@ -1946,6 +2030,12 @@
             "value" : "Schiebt die Hälften auseinander und zurück."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απομακρύνει τα δύο μισά και τα επαναφέρει."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2081,6 +2171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In dieser Version nicht verwendet"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν χρησιμοποιείται σε αυτή την έκδοση"
           }
         },
         "en" : {
@@ -2220,6 +2316,12 @@
             "value" : "Pact kann diese Daten nicht anzeigen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπορεί να εμφανίσει αυτά τα δεδομένα"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2355,6 +2457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact konnte das Ergebnis nicht bestätigen. Öffnen Sie die Daten erneut, um den aktuellen Stand zu sehen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπόρεσε να επιβεβαιώσει το αποτέλεσμα. Ανοίξτε ξανά τα δεδομένα για να δείτε την τρέχουσα κατάσταση."
           }
         },
         "en" : {
@@ -2494,6 +2602,12 @@
             "value" : "Pact konnte seine Daten nicht lesen oder schreiben."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπόρεσε να διαβάσει ή να γράψει τα δεδομένα του."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2629,6 +2743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Pact ist ein interner Fehler aufgetreten. Der Vorgang hat kein Ergebnis."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Παρουσιάστηκε εσωτερικό σφάλμα στο Pact. Η ενέργεια δεν έχει αποτέλεσμα."
           }
         },
         "en" : {
@@ -2768,6 +2888,12 @@
             "value" : "Pact ist gesperrt."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact είναι κλειδωμένο."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2903,6 +3029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact verschlüsselt lokale Tresordaten mit diesem Kandidaten. Sein Format wird derzeit geprüft."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact χρησιμοποιεί αυτή την υποψήφια λύση για να κρυπτογραφεί τα τοπικά δεδομένα της θυρίδας. Η μορφή της είναι υπό εξέταση."
           }
         },
         "en" : {
@@ -3042,6 +3174,12 @@
             "value" : "Profil"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προφίλ"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3177,6 +3315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil auswählen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιλέξτε προφίλ"
           }
         },
         "en" : {
@@ -3316,6 +3460,12 @@
             "value" : "Zeigt das Profil"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εμφανίζει το προφίλ"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3451,6 +3601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geteiltes Pact-Siegel"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαιρεμένη σφραγίδα Pact"
           }
         },
         "en" : {
@@ -3590,6 +3746,12 @@
             "value" : "Status"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κατάσταση"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3725,6 +3887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tippen Sie auf das Siegel oder ziehen Sie es zur Seite."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πατήστε τη σφραγίδα ή σύρετέ την στο πλάι."
           }
         },
         "en" : {
@@ -3864,6 +4032,12 @@
             "value" : "Tippen, um die Hälften zusammenzuführen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πατήστε για να επαναφέρετε τα δύο μισά."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3999,6 +4173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tippen, um die Hälften zu trennen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πατήστε για να απομακρύνετε τα δύο μισά."
           }
         },
         "en" : {
@@ -4138,6 +4318,12 @@
             "value" : "Technische Details"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τεχνικές λεπτομέρειες"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4273,6 +4459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schnitt und Siegel zeigen, wie die zwei Hälften einer Vereinbarung zusammenpassen. In Pact vergleichen Sie und Ihr Kontakt Codes."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η τομή και η σφραγίδα δείχνουν πώς ταιριάζουν τα δύο μισά μιας συμφωνίας. Στο Pact, εσείς και η επαφή σας συγκρίνετε κωδικούς."
           }
         },
         "en" : {
@@ -4412,6 +4604,12 @@
             "value" : "Die Daten haben ein falsches Format. Pact hat sie zurückgewiesen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα δεδομένα έχουν εσφαλμένη μορφή. Το Pact τα απέρριψε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4547,6 +4745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Daten sind nicht aktuell. Pact hat den Vorgang zurückgewiesen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα δεδομένα δεν είναι τρέχοντα. Το Pact απέρριψε την ενέργεια."
           }
         },
         "en" : {
@@ -4686,6 +4890,12 @@
             "value" : "Der Vorgang wurde abgebrochen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η ενέργεια ακυρώθηκε."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4821,6 +5031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Profilformate werden derzeit geprüft."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι μορφές αυτών των προφίλ είναι υπό εξέταση."
           }
         },
         "en" : {
@@ -4960,6 +5176,12 @@
             "value" : "Diesem Gerät oder dieser Version von Pact fehlt die erforderliche Fähigkeit."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή η συσκευή ή αυτή η έκδοση του Pact δεν έχει την απαραίτητη δυνατότητα."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5095,6 +5317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieses Profil wird derzeit geprüft. Diese Version von Pact verwendet es nicht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτό το προφίλ είναι υπό εξέταση. Αυτή η έκδοση του Pact δεν το χρησιμοποιεί."
           }
         },
         "en" : {
@@ -5234,6 +5462,12 @@
             "value" : "Diese Version von Pact kennt dieses Profil nicht."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή η έκδοση του Pact δεν γνωρίζει αυτό το προφίλ."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5369,6 +5603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut versuchen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δοκιμάστε ξανά"
           }
         },
         "en" : {
@@ -5508,6 +5748,12 @@
             "value" : "Unbekanntes Profil"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άγνωστο προφίλ"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5643,6 +5889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In dieser Version verwendet"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρησιμοποιείται σε αυτή την έκδοση"
           }
         },
         "en" : {
@@ -5782,6 +6034,12 @@
             "value" : "Tresorverschlüsselung"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κρυπτογράφηση θυρίδας"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5919,6 +6177,12 @@
             "value" : "Version des Rust-Kerns"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έκδοση του πυρήνα Rust"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6054,6 +6318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version des Rust-Kerns, %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έκδοση του πυρήνα Rust, %@"
           }
         },
         "en" : {
