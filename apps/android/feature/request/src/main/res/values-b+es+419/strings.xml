@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="review_title">Revisar la solicitud</string>
+    <string name="review_title" tools:ignore="DuplicateStrings">Revisar la solicitud</string>
     <string name="review_close">Cerrar la solicitud</string>
     <string name="review_question_contact_check">El dispositivo de arriba pide una comprobación de contacto. ¿Quieres responder?</string>
     <string name="review_question_claim">¿Pediste este pago?</string>
@@ -29,7 +29,7 @@
     <string name="prompts_two">Tu dispositivo te pide confirmar 2 veces.</string>
     <string name="decision_approve_contact_check">Responder la comprobación de contacto</string>
     <string name="decision_approve_claim">Confirmar que pedí %1$s</string>
-    <string name="decision_decline">Rechazar la solicitud</string>
+    <string name="decision_decline" tools:ignore="DuplicateStrings">Rechazar la solicitud</string>
 
     <string name="confirm_title">Confirma tu aprobación</string>
     <string name="confirm_contact_check">Vas a responder la comprobación de contacto.</string>
@@ -37,7 +37,7 @@
     <string name="confirm_cancel">Cancelar</string>
 
     <string name="prompt_approve">Aprobar la solicitud</string>
-    <string name="prompt_decline">Rechazar la solicitud</string>
+    <string name="prompt_decline" tools:ignore="DuplicateStrings">Rechazar la solicitud</string>
     <string name="prompt_step">Paso %1$s de %2$s</string>
     <string name="progress_waiting">Esperando la autorización del dispositivo</string>
 
@@ -66,7 +66,7 @@
     <string name="signed_approved">Aprobaste esta solicitud</string>
     <string name="signed_declined">Rechazaste esta solicitud</string>
     <string name="signed_send">Respuesta firmada. Envíasela a quien la solicitó.</string>
-    <string name="signed_send_answer">Enviar la respuesta</string>
+    <string name="signed_send_answer" tools:ignore="DuplicateStrings">Enviar la respuesta</string>
     <string name="signed_done">Listo</string>
     <string name="back_to_requests">Volver a las solicitudes</string>
 
@@ -110,7 +110,7 @@
     <string name="inbox_outgoing">Comprobación de contacto para %1$s</string>
     <string name="inbox_outgoing_waiting">Esperando una respuesta</string>
     <string name="inbox_answer">Tu respuesta a %1$s</string>
-    <string name="inbox_review_request">Revisar la solicitud</string>
+    <string name="inbox_review_request" tools:ignore="DuplicateStrings">Revisar la solicitud</string>
     <string name="inbox_resend_request">Enviar la solicitud de nuevo</string>
     <string name="inbox_resend_answer">Enviar la respuesta de nuevo</string>
     <string name="inbox_end_session">Terminar la sesión</string>
@@ -122,7 +122,7 @@
     <string name="inbox_request_failed">Pact no pudo crear la solicitud. La sesión con %1$s terminó.</string>
 
     <string name="send_title_request">Enviar la solicitud</string>
-    <string name="send_title_answer">Enviar la respuesta</string>
+    <string name="send_title_answer" tools:ignore="DuplicateStrings">Enviar la respuesta</string>
     <string name="send_short_line">La otra app ve quién recibe tus datos de Pact.</string>
     <string name="send_candidate_line">Formato de prueba. Usa solo datos de prueba.</string>
     <string name="send_action">Compartir texto</string>
