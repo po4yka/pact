@@ -82,6 +82,12 @@
             "value" : "Подготовь запрос в ${applicationName}"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เตรียมคำขอใน ${applicationName}"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -181,6 +187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Заблокируй ${applicationName}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ล็อก ${applicationName}"
           }
         },
         "tr" : {
@@ -284,6 +296,12 @@
             "value" : "Заблокируй хранилище в ${applicationName}"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ล็อกห้องนิรภัยใน ${applicationName}"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открой ${applicationName}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิด ${applicationName}"
           }
         },
         "tr" : {

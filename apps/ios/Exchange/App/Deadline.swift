@@ -29,7 +29,9 @@ struct Deadline: View {
                 let remaining = RemainingTime(expiry: expiry, at: clock.date)
                 if remaining != .expired {
                     let end = Date(timeIntervalSince1970: Double(expiry))
-                    Text("Deadline \(end.formatted(date: .abbreviated, time: .shortened))")
+                    Text(
+                        "Deadline \(end.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, calendar: Calendar(identifier: .gregorian))))"
+                    )
                 }
                 switch remaining {
                 case .expired: Text("The deadline has passed.")

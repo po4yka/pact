@@ -93,7 +93,11 @@ struct VaultJournalView: View {
             LabeledContent {
                 Text(
                     Date(timeIntervalSince1970: TimeInterval(record.deadline)),
-                    format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                    format: Date.FormatStyle(
+                        date: .abbreviated,
+                        time: .shortened,
+                        calendar: Calendar(identifier: .gregorian)
+                    )
                 )
             } label: {
                 Text(vaultText("Deadline"))

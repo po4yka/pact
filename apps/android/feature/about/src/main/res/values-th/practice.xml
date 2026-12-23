@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">ฝึกหัด</string>
+    <string name="request_lesson">อ่านคำตอบ</string>
+    <string name="request_notice">ฝึกหัดเท่านั้น แบบฝึกหัดนี้ไม่ส่งคำขอ</string>
+    <string name="request_question">คุณสรุปอะไรได้</string>
+    <string name="contact_lesson">เปรียบเทียบรหัสสองชุด</string>
+    <string name="contact_notice">รหัสตัวอย่าง ไม่มีการเชื่อมโยงอุปกรณ์</string>
+    <string name="contact_instruction">เปรียบเทียบทีละคู่ เครื่องหมายช่วยให้คุณรู้ว่าอ่านถึงไหนเท่านั้น</string>
+    <string name="contact_same">ตรงกันทุกแถว</string>
+    <string name="contact_explain">เมื่อทำต่อหน้ากัน โทรศัพท์แต่ละเครื่องจะแสดงหนึ่งคอลัมน์ เปรียบเทียบแถวที่มีหมายเลขเดียวกัน หยุดหากมีอักขระใดต่างกัน</string>
+    <string name="contact_equal">ตรงกันทุกแถว การตรวจสอบจริงยังต้องให้คุณยืนยันว่าใครอยู่กับคุณ</string>
+    <string name="contact_difference">รหัสต่างกันในแถว %1$s หยุดการเปรียบเทียบ</string>
+    <string name="contact_row">แถว %1$s</string>
+    <string name="contact_retry">รหัสชุดใหม่</string>
+    <string name="lesson_correct">ถูกต้อง</string>
+    <string name="lesson_review">ดูคำอธิบาย</string>
+    <string name="lesson_next">ตัวอย่างถัดไป</string>
+    <string name="lesson_reset">เริ่มใหม่</string>
+    <string name="lesson_count">ตัวอย่าง %1$s จาก %2$s</string>
+    <string name="request_decline">อุปกรณ์ลงนามการปฏิเสธ ลายเซ็นทั้งสองถูกต้อง</string>
+    <string name="request_decline_why">ลายเซ็นแสดงว่าคีย์ของอุปกรณ์ใดลงนามคำตอบ อุปกรณ์ปฏิเสธคำขอ</string>
+    <string name="request_expired">เลยกำหนดเวลาก่อนที่คำตอบจะมาถึง</string>
+    <string name="request_expired_why">คำตอบที่มาช้ายืนยันคำขอนี้ไม่ได้ หากจำเป็นให้เริ่มการตรวจสอบใหม่</string>
+    <string name="request_invalid">ลายเซ็นไม่ตรงกับคีย์ที่คาดไว้</string>
+    <string name="request_invalid_why">คุณใช้คำตอบนี้เป็นหลักไม่ได้ ตรวจสอบคีย์ร่วมกันต่อหน้า</string>
+    <string name="request_unknown">แอปปิดก่อนที่จะตรวจสอบผลการส่งคำตอบได้</string>
+    <string name="request_unknown_why">ตรวจสอบสถานะที่บันทึกไว้ก่อนลองอีกครั้ง การถูกขัดจังหวะไม่ได้พิสูจน์ว่าการส่งล้มเหลว</string>
+    <string name="request_approve">อุปกรณ์ลงนามการอนุมัติ ลายเซ็นทั้งสองและการตรวจสอบกำหนดเวลาผ่าน</string>
+    <string name="request_approve_why">อุปกรณ์อนุมัติคำขอนี้ ซึ่งไม่ได้พิสูจน์ว่ามีการชำระเงินเกิดขึ้น</string>
+    <string name="approved">คำขอได้รับการอนุมัติ</string>
+    <string name="declined">คำขอถูกปฏิเสธ</string>
+    <string name="invalid">ตรวจสอบคำตอบไม่ได้</string>
+    <string name="expired">เลยกำหนดเวลาแล้ว</string>
+    <string name="unknown">ไม่ทราบผลลัพธ์</string>
+    <string name="requests_title">คำตอบตัวอย่าง</string>
+    <string name="contacts_title">รหัสตัวอย่าง</string>
+    <string name="lesson_your_answer">คำตอบของคุณ: %1$s</string>
+    <string name="lesson_correct_answer">คำตอบที่ถูกต้อง: %1$s</string>
+    <string name="contact_marked">ทำเครื่องหมายแล้ว %1$s จาก %2$s แถว</string>
+    <string name="contact_different">รหัสต่างกัน</string>
+    <string name="contact_which">แถวใดต่างกัน</string>
+    <string name="contact_back">กลับไปที่รหัส</string>
+</resources>

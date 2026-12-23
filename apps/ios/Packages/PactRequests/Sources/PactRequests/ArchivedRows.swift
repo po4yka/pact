@@ -68,7 +68,11 @@
                     Text(record.status.text(for: record.intent))
                     Text(
                         record.created,
-                        format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                        format: Date.FormatStyle(
+                            date: .abbreviated,
+                            time: .shortened,
+                            calendar: Calendar(identifier: .gregorian)
+                        )
                     )
                 }
             }

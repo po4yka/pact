@@ -97,8 +97,12 @@ extension ApprovalIntent {
         /// The day of the week and the time zone prevent a wrong day near midnight.
         static func local(_ text: String, locale: Locale, timeZone: TimeZone) -> String? {
             date(text)?.formatted(
-                Date.FormatStyle(locale: locale, timeZone: timeZone)
-                    .weekday(.wide).day().month(.wide).year().hour().minute().timeZone()
+                Date.FormatStyle(
+                    locale: locale,
+                    calendar: Calendar(identifier: .gregorian),
+                    timeZone: timeZone
+                )
+                .weekday(.wide).day().month(.wide).year().hour().minute().timeZone()
             )
         }
     }

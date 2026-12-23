@@ -82,6 +82,12 @@
             "value" : "%@, профиль не используется, %@"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, ไม่ได้ใช้ที่นี่, %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -181,6 +187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, профиль используется, %@"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, ใช้ที่นี่, %@"
           }
         },
         "tr" : {
@@ -284,6 +296,12 @@
             "value" : "Доказательство недействительно. Pact отклонил операцию."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หลักฐานไม่ถูกต้อง Pact ปฏิเสธการดำเนินการ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "О Pact"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เกี่ยวกับ Pact"
           }
         },
         "tr" : {
@@ -486,6 +510,12 @@
             "value" : "Вернуть половинки"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นำสองครึ่งกลับมา"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -585,6 +615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Кандидат"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวเลือกที่เสนอ (candidate)"
           }
         },
         "tr" : {
@@ -688,6 +724,12 @@
             "value" : "Криптографические профили"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรไฟล์การเข้ารหัสลับ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -787,6 +829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цифровые подписи"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลายเซ็นดิจิทัล"
           }
         },
         "tr" : {
@@ -890,6 +938,12 @@
             "value" : "Шифрование капсул"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การเข้ารหัสแคปซูล"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -989,6 +1043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Половинки раздвинуты"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สองครึ่งแยกอยู่"
           }
         },
         "tr" : {
@@ -1092,6 +1152,12 @@
             "value" : "Половинки совмещены"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สองครึ่งตรงแนว"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1191,6 +1257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используемый кандидат"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวเลือกที่เสนอซึ่งนำมาใช้แล้ว (candidate)"
           }
         },
         "tr" : {
@@ -1294,6 +1366,12 @@
             "value" : "Загрузка"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังโหลด"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1393,6 +1471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Раздвинуть половинки"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แยกสองครึ่งออกจากกัน"
           }
         },
         "tr" : {
@@ -1496,6 +1580,12 @@
             "value" : "Раздвигает половинки и возвращает их на место."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แยกสองครึ่งออกแล้วนำกลับมา"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1595,6 +1685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В этой версии не используется"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่ใช้ในเวอร์ชันนี้"
           }
         },
         "tr" : {
@@ -1698,6 +1794,12 @@
             "value" : "Pact не может показать данные"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact แสดงข้อมูลนี้ไม่ได้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1797,6 +1899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact не удалось подтвердить результат. Снова откройте данные и проверьте их состояние."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ยืนยันผลลัพธ์ไม่ได้ เปิดข้อมูลอีกครั้งเพื่อดูสถานะปัจจุบัน"
           }
         },
         "tr" : {
@@ -1900,6 +2008,12 @@
             "value" : "Pact не удалось прочитать или записать данные."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact อ่านหรือเขียนข้อมูลของตนไม่ได้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1999,6 +2113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Внутренняя ошибка Pact. Операция не дала результата."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact มีข้อผิดพลาดภายใน การดำเนินการไม่มีผลลัพธ์"
           }
         },
         "tr" : {
@@ -2102,6 +2222,12 @@
             "value" : "Pact заблокирован."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ล็อกอยู่"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2201,6 +2327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact шифрует данные хранилища на устройстве с помощью этого профиля-кандидата. Его формат проходит проверку."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ใช้ตัวเลือกที่เสนอนี้เพื่อเข้ารหัสข้อมูลห้องนิรภัยในเครื่อง รูปแบบของตัวเลือกนี้อยู่ระหว่างการตรวจทาน"
           }
         },
         "tr" : {
@@ -2304,6 +2436,12 @@
             "value" : "Профиль"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรไฟล์"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2403,6 +2541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выберите профиль"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เลือกโปรไฟล์"
           }
         },
         "tr" : {
@@ -2506,6 +2650,12 @@
             "value" : "Открывает профиль"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แสดงโปรไฟล์"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2605,6 +2755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разделённая печать Pact"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตราประทับ Pact แบบแยกส่วน"
           }
         },
         "tr" : {
@@ -2708,6 +2864,12 @@
             "value" : "Статус"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สถานะ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2807,6 +2969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коснитесь печати или потяните её в сторону."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะตราประทับหรือลากไปด้านข้าง"
           }
         },
         "tr" : {
@@ -2910,6 +3078,12 @@
             "value" : "Коснитесь печати, чтобы вернуть половинки."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะเพื่อนำสองครึ่งกลับมา"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3009,6 +3183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коснитесь печати, чтобы раздвинуть половинки."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะเพื่อแยกสองครึ่งออกจากกัน"
           }
         },
         "tr" : {
@@ -3112,6 +3292,12 @@
             "value" : "Технические сведения"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รายละเอียดทางเทคนิค"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3211,6 +3397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "По срезу и печати можно сверить две части договора. В Pact вы с контактом сверяете коды."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รอยตัดและตราประทับแสดงว่าสองครึ่งของข้อตกลงเข้ากันอย่างไร ใน Pact คุณกับผู้ติดต่อจะเปรียบเทียบรหัสกัน"
           }
         },
         "tr" : {
@@ -3314,6 +3506,12 @@
             "value" : "Неверный формат данных. Pact их отклонил."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลมีรูปแบบไม่ถูกต้อง Pact ปฏิเสธข้อมูลนี้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3413,6 +3611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Данные устарели. Pact отклонил операцию."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลไม่เป็นปัจจุบัน Pact ปฏิเสธการดำเนินการ"
           }
         },
         "tr" : {
@@ -3516,6 +3720,12 @@
             "value" : "Операция отменена."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การดำเนินการถูกยกเลิก"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3615,6 +3825,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Форматы этих профилей проходят проверку."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รูปแบบของโปรไฟล์เหล่านี้อยู่ระหว่างการตรวจทาน"
           }
         },
         "tr" : {
@@ -3718,6 +3934,12 @@
             "value" : "Устройство или эта версия Pact не поддерживает нужную функцию."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อุปกรณ์นี้หรือ Pact เวอร์ชันนี้ไม่มีความสามารถที่จำเป็น"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3817,6 +4039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Профиль проходит проверку. Эта версия Pact его не использует."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรไฟล์นี้อยู่ระหว่างการตรวจทาน Pact เวอร์ชันนี้ไม่ได้ใช้โปรไฟล์นี้"
           }
         },
         "tr" : {
@@ -3920,6 +4148,12 @@
             "value" : "Эта версия Pact не распознаёт профиль."
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact เวอร์ชันนี้ไม่รู้จักโปรไฟล์นี้"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4019,6 +4253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Повторить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลองอีกครั้ง"
           }
         },
         "tr" : {
@@ -4122,6 +4362,12 @@
             "value" : "Неизвестный профиль"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรไฟล์ที่ไม่รู้จัก"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4221,6 +4467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используется в этой версии"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช้ในเวอร์ชันนี้"
           }
         },
         "tr" : {
@@ -4324,6 +4576,12 @@
             "value" : "Шифрование хранилища"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การเข้ารหัสห้องนิรภัย"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4425,6 +4683,12 @@
             "value" : "Версия ядра Rust"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เวอร์ชันของแกน Rust"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4524,6 +4788,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версия ядра Rust, %@"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เวอร์ชันของแกน Rust, %@"
           }
         },
         "tr" : {

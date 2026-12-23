@@ -401,6 +401,7 @@ Amounts ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)):
 Dates and times:
 
 - A date uses the formatter of the platform with the language of the application and the region, the time zone, and the hour setting of the device. Thus an English screen does not show a month name of another language. The month is a word, never a number only: the medium or the long date style of CLDR. A numeric date such as `03/12/26` has a different order of the day and the month in different locales.
+- A date uses the Gregorian calendar, also when the device uses another calendar, for example the Buddhist calendar. Two people who compare a date on two phones thus read the same year, and Android and iOS agree.
 - A time uses the 12-hour or the 24-hour setting of the device.
 - The deadline of the deferred profile shows the date when the deadline is not today, for example "Answer by 4 Dec 2026, 14:05" ([§3.3](#33-operation-states)).
 - The remaining time of the interactive profile is in whole minutes, for example "The request ends in 4 minutes". It changes once in each minute. Under one minute, the text is "The request ends in less than 1 minute". Pact shows no countdown in seconds ([§6](#6-writing), item 4).
