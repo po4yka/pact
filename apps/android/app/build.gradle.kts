@@ -33,6 +33,7 @@ android {
                 "hi",
                 "in",
                 "it",
+                "iw",
                 "ja",
                 "ko",
                 "nl",

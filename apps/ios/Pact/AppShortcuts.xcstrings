@@ -58,6 +58,12 @@
             "value" : "Préparer une demande dans ${applicationName}"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכנת בקשה ב-${applicationName}"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -205,6 +211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verrouiller ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נעילת ${applicationName}"
           }
         },
         "hi" : {
@@ -356,6 +368,12 @@
             "value" : "Verrouiller le coffre dans ${applicationName}"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נעילת הכספת ב-${applicationName}"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -503,6 +521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתיחת ${applicationName}"
           }
         },
         "hi" : {

@@ -58,6 +58,12 @@
             "value" : "Fermer"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סגירה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -205,6 +211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Action annulée"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפעולה בוטלה"
           }
         },
         "hi" : {
@@ -356,6 +368,12 @@
             "value" : "Anna et Boris se sont rencontrés pour appairer leurs téléphones. Les bords d’un accord coupé en deux s’emboîtent. Les deux codes doivent correspondre sur les deux téléphones. Si un caractère diffère, arrêtez."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Anna ו-Boris נפגשו כדי לבצע צימוד בין הטלפונים שלהם. הקצוות של הסכם מפוצל מתאימים זה לזה. שני הקודים חייבים להתאים בשני הטלפונים. אם תו אחד שונה, יש לעצור."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -503,6 +521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna envoie une demande chiffrée au téléphone appairé de Boris. La demande indique le bénéficiaire, le montant et l’échéance de la réponse."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Anna שולחת בקשה מוצפנת לטלפון שקישרה ל-Boris. הבקשה מציינת את המוטב, את הסכום ואת המועד האחרון לתשובה."
           }
         },
         "hi" : {
@@ -654,6 +678,12 @@
             "value" : "Lors de la dernière vérification, Pact avait conservé la version %@ de la clé de destinataire."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בבדיקה האחרונה Pact שמר את גרסה ⁨%@⁩ של מפתח הנמען."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -801,6 +831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retour"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חזרה"
           }
         },
         "hi" : {
@@ -952,6 +988,12 @@
             "value" : "Les deux téléphones affichent le même code d’exemple. 2, 4, 7."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בשני הטלפונים מופיע אותו קוד לדוגמה. 2, 4, 7."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1099,6 +1141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Octets réservés aux demandes ouvertes"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בתים שנשמרו לבקשות פתוחות"
           }
         },
         "hi" : {
@@ -1250,6 +1298,12 @@
             "value" : "Annulée"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בוטל"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1397,6 +1451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le nettoyage conserve l’historique des décisions et ne libère pas de place pour de nouveaux enregistrements."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הניקוי שומר את היסטוריית ההחלטות ולא מפנה מקום לרשומות חדשות."
           }
         },
         "hi" : {
@@ -1548,6 +1608,12 @@
             "value" : "L’échange est désactivé dans la version publiée. Les profils de protocole doivent encore être approuvés."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החלפת הנתונים כבויה בגרסת ההפצה. פרופילי הפרוטוקול עדיין טעונים אישור."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1695,6 +1761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment vérifier une demande d’argent ? Cet exemple n’appaire aucun téléphone et n’envoie aucune demande."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "איך אפשר לבדוק בקשה לכסף? הדוגמה הזו לא מקשרת טלפונים ולא שולחת בקשות."
           }
         },
         "hi" : {
@@ -1846,6 +1918,12 @@
             "value" : "Dans cette version de test, vous pouvez configurer un coffre, appairer un contact et envoyer des demandes. Les exercices utilisent des données d’exemple. Ils n’appairent jamais de téléphones et n’envoient jamais de demandes."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בגרסת הניסיון הזו אפשר להגדיר כספת, לבצע צימוד עם איש קשר ולשלוח בקשות. התרגילים משתמשים בנתוני דוגמה. הם לא מקשרים טלפונים ולא שולחים בקשות."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1993,6 +2071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version de clé %@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גרסת מפתח ⁨%@⁩"
           }
         },
         "hi" : {
@@ -2144,6 +2228,12 @@
             "value" : "Pact chiffre les données enregistrées avec une nouvelle clé. Vos données restent. Vous ne pouvez pas revenir à l’ancienne clé."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact מצפין את הנתונים השמורים במפתח חדש. הנתונים נשארים. אי אפשר לחזור למפתח הקודם."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2291,6 +2381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrements"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רשומות"
           }
         },
         "hi" : {
@@ -2442,6 +2538,12 @@
             "value" : "Enregistrements réservés aux demandes ouvertes"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רשומות שנשמרו לבקשות פתוחות"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2589,6 +2691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renouveler la clé de chiffrement ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "להחליף את מפתח ההצפנה?"
           }
         },
         "hi" : {
@@ -2740,6 +2848,12 @@
             "value" : "Stockage, octets"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אחסון, בבתים"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2887,6 +3001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La réponse est non."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התשובה היא לא."
           }
         },
         "hi" : {
@@ -3038,6 +3158,12 @@
             "value" : "Annuler"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ביטול"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3185,6 +3311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modification non confirmée"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ידוע אם השינוי נשמר"
           }
         },
         "hi" : {
@@ -3336,6 +3468,12 @@
             "value" : "Changement de la clé de chiffrement"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתח ההצפנה מוחלף"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3483,6 +3621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Changement de la clé de destinataire"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתח הנמען מוחלף"
           }
         },
         "hi" : {
@@ -3634,6 +3778,12 @@
             "value" : "Vérifier de nouveau"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקה חוזרת"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3781,6 +3931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifier le stockage de la clé de destinataire"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקת אחסון מפתח הנמען"
           }
         },
         "hi" : {
@@ -3932,6 +4088,12 @@
             "value" : "Vérifiez la dernière modification"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקת השינוי האחרון"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4079,6 +4241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifiez les conditions et l’échéance. L’approbation ne vaut que pour cette demande. Elle ne permet pas d’exclure une fraude."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבדוק את התנאים ואת המועד האחרון. האישור חל רק על הבקשה הזו. הוא לא יכול לשלול הונאה."
           }
         },
         "hi" : {
@@ -4230,6 +4398,12 @@
             "value" : "Vérifiez votre code dans Réglages. Pact a besoin d’un code pour protéger le coffre sur cet appareil."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבדוק את קוד הגישה בהגדרות. Pact צריך קוד גישה כדי להגן על הכספת במכשיר הזה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4377,6 +4551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérification du stockage de la clé de destinataire"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקת אחסון מפתח הנמען"
           }
         },
         "hi" : {
@@ -4528,6 +4708,12 @@
             "value" : "Vérification du coffre"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקת הכספת"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4675,6 +4861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "משווים."
           }
         },
         "hi" : {
@@ -4826,6 +5018,12 @@
             "value" : "Poursuivre la configuration"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המשך ההגדרה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4973,6 +5171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poursuivez la configuration sur cet appareil."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להמשיך את ההגדרה במכשיר הזה."
           }
         },
         "hi" : {
@@ -5124,6 +5328,12 @@
             "value" : "Poursuite de la configuration"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המשך ההגדרה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5271,6 +5481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Créer un coffre"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יצירת כספת"
           }
         },
         "hi" : {
@@ -5422,6 +5638,12 @@
             "value" : "Création du coffre"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יצירת הכספת"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5569,6 +5791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Décidez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחליטים."
           }
         },
         "hi" : {
@@ -5720,6 +5948,12 @@
             "value" : "L’authentification de l’appareil est temporairement indisponible. Vérifiez de nouveau plus tard."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אימות המכשיר אינו זמין זמנית. יש לבדוק שוב מאוחר יותר."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5867,6 +6101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prise en charge de l’appareil"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תמיכת המכשיר"
           }
         },
         "hi" : {
@@ -6018,6 +6258,12 @@
             "value" : "Clé de chiffrement changée."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתח ההצפנה הוחלף."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6165,6 +6411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Des conditions exactes."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תנאים מדויקים."
           }
         },
         "hi" : {
@@ -6316,6 +6568,12 @@
             "value" : "Exemple · %lld sur %lld"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דוגמה · %1$lld מתוך %2$lld"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6463,6 +6721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une voix familière."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קול מוכר."
           }
         },
         "hi" : {
@@ -6614,6 +6878,12 @@
             "value" : "Famille"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "משפחה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6761,6 +7031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aller au coffre"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מעבר לכספת"
           }
         },
         "hi" : {
@@ -6912,6 +7188,12 @@
             "value" : "Retour haptique"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "משוב רטט"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7059,6 +7341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment fonctionne Pact"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "איך Pact עובד"
           }
         },
         "hi" : {
@@ -7210,6 +7498,12 @@
             "value" : "Dans Réglages, ouvrez « Face ID et code », puis activez un code."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בהגדרות, יש לפתוח ״Face ID & Passcode״ ולהפעיל קוד גישה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7357,6 +7651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dans Réglages, ouvrez « Touch ID et code », puis activez un code."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בהגדרות, יש לפתוח ״Touch ID & Passcode״ ולהפעיל קוד גישה."
           }
         },
         "hi" : {
@@ -7508,6 +7808,12 @@
             "value" : "Dans Réglages, activez un code pour l’appareil."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בהגדרות, יש להפעיל קוד גישה למכשיר."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7655,6 +7961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dans cette version, vous pouvez configurer un coffre sur votre téléphone. Les exercices utilisent des données d’exemple. Ils n’appairent jamais de téléphones et n’envoient jamais de demandes."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בגרסה הזו אפשר להגדיר כספת בטלפון. התרגילים משתמשים בנתוני דוגמה. הם לא מקשרים טלפונים ולא שולחים בקשות."
           }
         },
         "hi" : {
@@ -7806,6 +8118,12 @@
             "value" : "Clé pour les demandes reçues"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתח לבקשות נכנסות"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7953,6 +8271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tout commence"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "זה מתחיל"
           }
         },
         "hi" : {
@@ -8104,6 +8428,12 @@
             "value" : "Verrouiller le coffre"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נעילת הכספת"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8251,6 +8581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verrouiller le coffre abandonne le nom non enregistré."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נעילת הכספת מבטלת את השם שלא נשמר."
           }
         },
         "hi" : {
@@ -8402,6 +8738,12 @@
             "value" : "Rencontrez-vous."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נפגשים."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8549,6 +8891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mon coffre"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת שלי"
           }
         },
         "hi" : {
@@ -8700,6 +9048,12 @@
             "value" : "Scène suivante"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסצנה הבאה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8847,6 +9201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une demande."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בקשה אחת."
           }
         },
         "hi" : {
@@ -8998,6 +9358,12 @@
             "value" : "Ouvert sur cet appareil"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתיחה במכשיר הזה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9142,6 +9508,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "he" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -9296,6 +9668,12 @@
             "value" : "Pact ne peut pas accéder au coffre. Déverrouillez votre appareil et vérifiez de nouveau."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ל-Pact אין גישה לכספת. יש לבטל את נעילת המכשיר ולבדוק שוב."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9443,6 +9821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact ne peut pas lire ce format. Vérifiez de nouveau le coffre."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא יכול לקרוא את המבנה הזה. יש לבדוק את הכספת שוב."
           }
         },
         "hi" : {
@@ -9594,6 +9978,12 @@
             "value" : "Pact ne peut pas vérifier le coffre. Conservez les données et vérifiez de nouveau l’appareil."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא יכול לאמת את הכספת. אין למחוק את הנתונים. יש לבדוק את המכשיר שוב."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9741,6 +10131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact vérifie de nouveau à votre retour."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact יבדוק שוב אחרי החזרה."
           }
         },
         "hi" : {
@@ -9892,6 +10288,12 @@
             "value" : "Pact n’a pas pu terminer l’opération. Réessayez."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא הצליח להשלים את הפעולה. יש לנסות שוב."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10039,6 +10441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact stocke vos données chiffrées sur cet appareil."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact שומר את הנתונים המוצפנים שלך במכשיר הזה."
           }
         },
         "hi" : {
@@ -10190,6 +10598,12 @@
             "value" : "Pause"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השהיה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10337,6 +10751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personnel"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אישי"
           }
         },
         "hi" : {
@@ -10488,6 +10908,12 @@
             "value" : "Lecture"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפעלה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10635,6 +11061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Préférences"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "העדפות"
           }
         },
         "hi" : {
@@ -10786,6 +11218,12 @@
             "value" : "Lire une réponse d’exemple"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קריאת תשובה לדוגמה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10933,6 +11371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une vraie demande ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בקשה אמיתית?"
           }
         },
         "hi" : {
@@ -11084,6 +11528,12 @@
             "value" : "Clé de destinataire changée."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתח הנמען הוחלף."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11231,6 +11681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renouveler la clé de chiffrement"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החלפת מפתח ההצפנה"
           }
         },
         "hi" : {
@@ -11382,6 +11838,12 @@
             "value" : "Renouveler la clé"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החלפת המפתח"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11529,6 +11991,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renouveler la clé de destinataire"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החלפת מפתח הנמען"
           }
         },
         "hi" : {
@@ -11680,6 +12148,12 @@
             "value" : "Renouveler la clé de destinataire ?"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "להחליף את מפתח הנמען?"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11827,6 +12301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrer le nom"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שמירת השם"
           }
         },
         "hi" : {
@@ -11978,6 +12458,12 @@
             "value" : "Nom enregistré"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השם השמור"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12125,6 +12611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrement du nom"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שמירת השם"
           }
         },
         "hi" : {
@@ -12276,6 +12768,12 @@
             "value" : "Voir un exemple"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הצגת דוגמה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12423,6 +12921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Définissez un code pour l’appareil"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגדרת קוד גישה למכשיר"
           }
         },
         "hi" : {
@@ -12574,6 +13078,12 @@
             "value" : "La configuration est incomplète"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההגדרה לא הושלמה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12721,6 +13231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Authentification annulée"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכניסה בוטלה"
           }
         },
         "hi" : {
@@ -12872,6 +13388,12 @@
             "value" : "Réponse signée."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תשובה חתומה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13019,6 +13541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une personne dont la voix ressemble à celle de Boris appelle Anna et lui demande de transférer de l’argent. Anna raccroche. Comment vérifier qui a fait la demande ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מישהו שנשמע כמו Boris מתקשר ל-Anna ומבקש ממנה להעביר כסף. היא מנתקת. איך היא יכולה לבדוק מי ביקש?"
           }
         },
         "hi" : {
@@ -13170,6 +13698,12 @@
             "value" : "Données stockées"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נתונים שמורים"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13317,6 +13851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La modification est peut-être enregistrée. Déverrouillez le coffre pour la vérifier. Pact ne répétera pas la modification."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייתכן שהשינוי נשמר. יש לבטל את נעילת הכספת כדי לבדוק. Pact לא יחזור על השינוי."
           }
         },
         "hi" : {
@@ -13468,6 +14008,12 @@
             "value" : "La clé de chiffrement protège les données sur cet appareil. La changer conserve vos données enregistrées."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתח ההצפנה מגן על הנתונים במכשיר הזה. ההחלפה שלו שומרת על הנתונים השמורים."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13615,6 +14161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le numéro augmente quand vous changez la clé."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המספר עולה בכל החלפת מפתח."
           }
         },
         "hi" : {
@@ -13766,6 +14318,12 @@
             "value" : "L’ancienne clé ne peut recevoir des demandes que pendant 24 heures au maximum. Un redémarrage, une horloge incertaine ou un autre renouvellement met fin immédiatement à cette période. Ensuite, Pact ne peut plus ouvrir les demandes destinées à l’ancienne clé."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המפתח הקודם יכול רק לקבל בקשות, לכל היותר 24 שעות. הפעלה מחדש, שעון לא ודאי או החלפה נוספת מסיימים את התקופה הזו מיד. לאחר מכן Pact לא יכול לפתוח בקשות למפתח הקודם."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13913,6 +14471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La clé de destinataire ouvre les demandes reçues. Une clé distincte protège les données stockées."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתח הנמען פותח בקשות נכנסות. מפתח נפרד מגן על הנתונים השמורים."
           }
         },
         "hi" : {
@@ -14064,6 +14628,12 @@
             "value" : "Le nom enregistré a changé. Sélectionnez de nouveau un nom ou utilisez le nom enregistré."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השם השמור השתנה. יש לבחור שם שוב או להשתמש בשם השמור."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14211,6 +14781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le téléphone appairé de Boris a signé un refus pour cette demande. Anna n’envoie pas d’argent."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הטלפון ש-Anna קישרה ל-Boris חתם על סירוב לבקשה הזו. Anna לא שולחת כסף."
           }
         },
         "hi" : {
@@ -14362,6 +14938,12 @@
             "value" : "La clé de destinataire stockée correspond à ce coffre."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתח הנמען השמור תואם לכספת הזו."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14509,6 +15091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le coffre a changé. Déverrouillez-le de nouveau."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת השתנתה. יש לבטל שוב את הנעילה."
           }
         },
         "hi" : {
@@ -14660,6 +15248,12 @@
             "value" : "Le coffre est verrouillé. Vérifiez-le de nouveau pour le déverrouiller."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת נעולה. יש לבדוק אותה שוב כדי לבטל את הנעילה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14807,6 +15401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ces vérifications ne testent pas l’accès au coffre."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הבדיקות האלה לא בוחנות את הגישה לכספת."
           }
         },
         "hi" : {
@@ -14958,6 +15558,12 @@
             "value" : "Cet appareil n’a pas de matériel protégé pour les clés. Le coffre conserve ses clés dans le trousseau système."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "במכשיר הזה אין חומרה מוגנת למפתחות. הכספת שומרת את המפתחות שלה בצרור המפתחות של המערכת."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15105,6 +15711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cet appareil dispose d’un matériel protégé pour les clés. Les clés de signature nécessitent une vérification distincte."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "במכשיר הזה יש חומרה מוגנת למפתחות. מפתחות חתימה דורשים בדיקה נפרדת."
           }
         },
         "hi" : {
@@ -15256,6 +15868,12 @@
             "value" : "Ce nom vous aide à identifier le coffre sur cet appareil."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השם הזה עוזר לזהות את הכספת במכשיר הזה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15403,6 +16021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce réglage s’applique jusqu’au redémarrage de Pact."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההגדרה הזו חלה עד להפעלה מחדש של Pact."
           }
         },
         "hi" : {
@@ -15554,6 +16178,12 @@
             "value" : "Ce coffre utilise un ancien format. Mettez-le à niveau pour utiliser le journal. Après la mise à niveau, les anciennes versions de Pact ne peuvent plus l’ouvrir. La mise à niveau est irréversible."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת הזו במבנה קודם. יש לשדרג אותה כדי להשתמש ביומן. אחרי השדרוג, גרסאות ישנות יותר של Pact לא יוכלו לפתוח אותה. אי אפשר לבטל את השדרוג."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15701,6 +16331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce coffre utilise le format actuel. Le journal n’affiche que des enregistrements locaux. L’échange est désactivé dans la version publiée."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת הזו במבנה הנוכחי. היומן מציג רק רשומות מקומיות. החלפת הנתונים כבויה בגרסת ההפצה."
           }
         },
         "hi" : {
@@ -15852,6 +16488,12 @@
             "value" : "Pour voir le format du coffre, déverrouillez-le et ouvrez le Journal local. La préparation du journal met à niveau un coffre d’un ancien format."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כדי לראות את מבנה הכספת, יש לבטל את נעילת הכספת ולפתוח את היומן המקומי. הכנת היומן משדרגת כספת במבנה קודם."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15999,6 +16641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניסיון חוזר"
           }
         },
         "hi" : {
@@ -16150,6 +16798,12 @@
             "value" : "Essayez"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כדאי לנסות"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16297,6 +16951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Essayer des codes d’exemple"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניסיון עם קודים לדוגמה"
           }
         },
         "hi" : {
@@ -16448,6 +17108,12 @@
             "value" : "Déverrouiller le coffre"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ביטול נעילת הכספת"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16595,6 +17261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déverrouillage du coffre"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ביטול נעילת הכספת"
           }
         },
         "hi" : {
@@ -16746,6 +17418,12 @@
             "value" : "Modification non enregistrée"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שינוי שלא נשמר"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16893,6 +17571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisez l’authentification biométrique ou le code de l’appareil."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להשתמש באימות ביומטרי או בקוד הגישה של המכשיר."
           }
         },
         "hi" : {
@@ -17044,6 +17728,12 @@
             "value" : "Utiliser le nom enregistré"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שימוש בשם השמור"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17191,6 +17881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisez le code de l’appareil."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להשתמש בקוד הגישה של המכשיר."
           }
         },
         "hi" : {
@@ -17342,6 +18038,12 @@
             "value" : "Coffre"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כספת"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17489,6 +18191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coffre vérifié. Examinez les valeurs actuelles. Pact n’a pas répété la modification."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת נבדקה. יש לעיין בערכים הנוכחיים. Pact לא חזר על השינוי."
           }
         },
         "hi" : {
@@ -17640,6 +18348,12 @@
             "value" : "Coffre verrouillé"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת נעולה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17787,6 +18501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom du coffre"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם הכספת"
           }
         },
         "hi" : {
@@ -17938,6 +18658,12 @@
             "value" : "Nom du coffre enregistré."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם הכספת נשמר."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18085,6 +18811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coffre indisponible"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת אינה זמינה"
           }
         },
         "hi" : {
@@ -18236,6 +18968,12 @@
             "value" : "Et si la réponse"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ומה אם התשובה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18383,6 +19121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Travail"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עבודה"
           }
         },
         "hi" : {
@@ -18534,6 +19278,12 @@
             "value" : "Votre coffre local"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת המקומית שלך"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18681,6 +19431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre coffre est verrouillé. Vous pouvez réessayer quand vous voudrez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת שלך נעולה. אפשר לנסות שוב בכל עת."
           }
         },
         "hi" : {
@@ -18832,6 +19588,12 @@
             "value" : "en personne."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פנים אל פנים."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18979,6 +19741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "est oui ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היא כן?"
           }
         },
         "hi" : {
@@ -19130,6 +19898,12 @@
             "value" : "par vous-même."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בעצמך."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19277,6 +20051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Journal local"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יומן מקומי"
           }
         },
         "hi" : {
@@ -19428,6 +20208,12 @@
             "value" : "Non préparé"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא הוכן"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19575,6 +20361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Préparé"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוכן"
           }
         },
         "hi" : {
@@ -19726,6 +20518,12 @@
             "value" : "Journal local préparé."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היומן המקומי הוכן."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19873,6 +20671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun contact local."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין אנשי קשר מקומיים."
           }
         },
         "hi" : {
@@ -20024,6 +20828,12 @@
             "value" : "Préparez un journal privé pour les restrictions de contact et l’historique des demandes sur cet appareil."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכנת יומן פרטי להגבלות על אנשי קשר ולהיסטוריית בקשות במכשיר הזה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20171,6 +20981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Préparation du journal"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכנת היומן"
           }
         },
         "hi" : {
@@ -20322,6 +21138,12 @@
             "value" : "Préparer le journal"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכנת היומן"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20469,6 +21291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La mise à niveau n’importe pas les données d’essai et n’active pas l’échange public."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השדרוג לא מייבא נתוני ניסיון ולא מפעיל החלפת נתונים ציבורית."
           }
         },
         "hi" : {
@@ -20620,6 +21448,12 @@
             "value" : "Mettre à niveau ce coffre ?"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לשדרג את הכספת הזו?"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20767,6 +21601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mettre à niveau le coffre"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שדרוג הכספת"
           }
         },
         "hi" : {
@@ -20918,6 +21758,12 @@
             "value" : "Les anciennes versions de Pact n’ouvriront plus ce coffre."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גרסאות ישנות יותר של Pact לא יפתחו עוד את הכספת הזו."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21065,6 +21911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demande reçue"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בקשה שהתקבלה"
           }
         },
         "hi" : {
@@ -21216,6 +22068,12 @@
             "value" : "Demande envoyée"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בקשה שנשלחה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21363,6 +22221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échéance"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מועד אחרון"
           }
         },
         "hi" : {
@@ -21514,6 +22378,12 @@
             "value" : "Actif"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פעיל"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21661,6 +22531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suspendu"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מושהה"
           }
         },
         "hi" : {
@@ -21812,6 +22688,12 @@
             "value" : "Révoqué"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "האמון בוטל"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21959,6 +22841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En attente d’examen"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ממתין לעיון"
           }
         },
         "hi" : {
@@ -22110,6 +22998,12 @@
             "value" : "En attente d’une réponse"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ממתין לתשובה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22257,6 +23151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Approuvée"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אושר"
           }
         },
         "hi" : {
@@ -22408,6 +23308,12 @@
             "value" : "Refusée"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נדחה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22555,6 +23461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expirée"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פג תוקף"
           }
         },
         "hi" : {
@@ -22706,6 +23618,12 @@
             "value" : "Invalidée par un changement de confiance"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בוטל בגלל שינוי באמון"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22853,6 +23771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historique des accès"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היסטוריית גישה"
           }
         },
         "hi" : {
@@ -23004,6 +23928,12 @@
             "value" : "Un nouvel examen est nécessaire. Aucune réponse n’a été enregistrée."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נדרש עיון חדש. לא נשמרה תשובה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23151,6 +24081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attendez une réponse. Ne répétez pas la demande."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להמתין לתשובה. אין לחזור על הבקשה."
           }
         },
         "hi" : {
@@ -23302,6 +24238,12 @@
             "value" : "Une réponse a été enregistrée. Ne signez pas de nouveau. La remise n’est pas disponible ici."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נשמרה תשובה. אין לחתום שוב. המסירה אינה זמינה כאן."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23449,6 +24391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifiez le résultat enregistré."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבדוק את התוצאה השמורה."
           }
         },
         "hi" : {
@@ -23600,6 +24548,12 @@
             "value" : "Verrouillez et rouvrez le coffre pour vérifier l’état enregistré."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לנעול את הכספת ולפתוח אותה שוב כדי לבדוק את המצב השמור."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23747,6 +24701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Levez la restriction d’accès avant une nouvelle demande."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לפני בקשה חדשה יש להסיר את הגבלת הגישה."
           }
         },
         "hi" : {
@@ -23898,6 +24858,12 @@
             "value" : "Le journal est presque plein. Une nouvelle entrée risque de ne pas tenir."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היומן כמעט מלא. ייתכן שלא יהיה מקום לרשומה חדשה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24045,6 +25011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Octets pouvant être supprimés"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בתים שאפשר להסיר"
           }
         },
         "hi" : {
@@ -24196,6 +25168,12 @@
             "value" : "Capacité du journal"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קיבולת היומן"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24343,6 +25321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostics"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אבחון"
           }
         },
         "hi" : {
@@ -24494,6 +25478,12 @@
             "value" : "Vérifications de l’appareil"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקות המכשיר"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24641,6 +25631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partager le rapport de build"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שיתוף דוח הגרסה"
           }
         },
         "hi" : {
@@ -24792,6 +25788,12 @@
             "value" : "Pact n’a pas pu lire la version du cœur."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא הצליח לקרוא את גרסת הליבה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24939,6 +25941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rapport de build"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דוח גרסה"
           }
         },
         "hi" : {
@@ -25090,6 +26098,12 @@
             "value" : "Seul le texte de cette section est partagé. Les vérifications de l’appareil restent sur ce téléphone."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רק הטקסט בחלק הזה משותף. בדיקות המכשיר נשארות בטלפון הזה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25237,6 +26251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer les données des demandes et des réponses ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למחוק את נתוני הבקשות והתשובות?"
           }
         },
         "hi" : {
@@ -25388,6 +26408,12 @@
             "value" : "Supprimer les données des entrées closes"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחיקת נתוני הרשומות הסגורות"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25535,6 +26561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données de demandes et de réponses supprimées."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נתוני הבקשות והתשובות נמחקו."
           }
         },
         "hi" : {
@@ -25686,6 +26718,12 @@
             "value" : "Jours après l’échéance avant le nettoyage automatique"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ימים אחרי המועד האחרון לפני ניקוי אוטומטי"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25833,6 +26871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cette action supprime définitivement les données des demandes et des réponses des entrées closes, même récentes. Les opérations en attente et les réponses encore disponibles pour la remise sont conservées."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פעולה זו מסירה לצמיתות את נתוני הבקשות והתשובות של רשומות סגורות, גם של רשומות מהזמן האחרון. פעולות ממתינות ותשובות שעדיין זמינות למסירה נשמרות."
           }
         },
         "hi" : {
@@ -25984,6 +27028,12 @@
             "value" : "Un nom local ne vérifie pas ce contact."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם מקומי אינו מאמת את איש הקשר הזה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26131,6 +27181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un redémarrage ou un changement d’horloge peut fermer la fenêtre de temps plus tôt. Rouvrez le coffre pour vérifier l’état actuel."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפעלה מחדש או שינוי בשעון יכולים לסגור את חלון הזמן מוקדם. יש לפתוח שוב את הכספת כדי לבדוק את המצב הנוכחי."
           }
         },
         "hi" : {

@@ -59,6 +59,12 @@
             "value" : "Changement proposé"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוצע שינוי"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -206,6 +212,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parties du code lues : %lld sur %lld"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חלקי קוד שנקראו: %1$lld מתוך %2$lld"
           }
         },
         "hi" : {
@@ -358,6 +370,12 @@
             "value" : "Données de clé peut-être périmées"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייתכן שנתוני המפתחות אינם עדכניים"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -506,6 +524,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelles clés en attente de vérification"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתחות חדשים ממתינים לאימות"
           }
         },
         "hi" : {
@@ -658,6 +682,12 @@
             "value" : "Non vérifié"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא אומת"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -805,6 +835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact masque son contenu lorsque l’écran est enregistré, dupliqué ou partagé."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact מסתיר את התוכן שלו כשהמסך מוקלט, משוקף או משותף."
           }
         },
         "hi" : {
@@ -957,6 +993,12 @@
             "value" : "Suspendu sur cet appareil"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מושהה במכשיר הזה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1104,6 +1146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lecture du code"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קריאת הקוד"
           }
         },
         "hi" : {
@@ -1256,6 +1304,12 @@
             "value" : "Révoqué"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "האמון בוטל"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1404,6 +1458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifié en personne"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אומת פנים אל פנים"
           }
         },
         "hi" : {
