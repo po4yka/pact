@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">À propos de Pact</string>
+    <string name="about_core_version_label">Version du cœur Rust</string>
+    <string name="about_profiles_title">Profils cryptographiques</string>
+    <string name="about_profiles_note">Ces formats de profil sont en cours d’examen.</string>
+    <string name="about_loading">Chargement</string>
+    <string name="about_retry">Réessayer</string>
+
+    <string name="about_technical">Détails techniques</string>
+    <string name="profile_used">Utilisé dans cette version</string>
+    <string name="profile_unused">Non utilisé dans cette version</string>
+    <string name="profile_select">Sélectionnez un profil</string>
+    <string name="profile_back">Retour aux profils</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_status_label">État</string>
+    <string name="profile_unknown">Cette version de Pact ne connaît pas ce profil.</string>
+
+    <string name="profile_purpose_signature">Signatures numériques</string>
+    <string name="profile_purpose_capsule_encryption">Chiffrement des capsules</string>
+    <string name="profile_purpose_local_storage_encryption">Chiffrement du coffre</string>
+
+    <string name="profile_status_implemented_candidate">Candidat mis en œuvre</string>
+    <string name="profile_status_implemented_candidate_description">Pact utilise ce candidat pour chiffrer les données locales du coffre. Son format est en cours d’examen.</string>
+    <string name="profile_status_candidate">Candidat</string>
+    <string name="profile_status_candidate_description">Ce profil est en cours d’examen. Cette version de Pact ne l’utilise pas.</string>
+
+    <string name="error_unsupported_capability">Cet appareil ou cette version de Pact ne dispose pas de la capacité nécessaire.</string>
+    <string name="error_locked">Pact est verrouillé.</string>
+    <string name="error_cancelled">L’opération a été annulée.</string>
+    <string name="error_invalid_evidence">Une preuve n’est pas valide. Pact a rejeté l’opération.</string>
+    <string name="error_stale_state">Les données ne sont pas actuelles. Pact a rejeté l’opération.</string>
+    <string name="error_storage_failure">Pact n’a pas pu lire ou écrire ses données.</string>
+    <string name="error_malformed_input">Le format des données est incorrect. Pact les a rejetées.</string>
+    <string name="error_internal_failure">Pact a rencontré une erreur interne. L’opération n’a pas de résultat.</string>
+    <string name="error_outcome_unknown">Pact n’a pas pu confirmer le résultat. Rouvrez les données pour voir l’état actuel.</string>
+    <string name="about_token_label">Sceau Pact en deux moitiés</string>
+    <string name="about_token_open">Séparer les moitiés</string>
+    <string name="about_token_close">Rapprocher les moitiés</string>
+    <string name="about_token_apart">Séparées</string>
+    <string name="about_token_aligned">Alignées</string>
+    <string name="about_token_story">La découpe et le sceau montrent comment les deux moitiés d’un accord s’assemblent. Dans Pact, vous et votre contact comparez des codes.</string>
+    <string name="about_token_hint">Touchez le sceau ou faites-le glisser sur le côté.</string>
+    <string name="about_token_tap">Touchez le sceau pour séparer ou aligner les moitiés.</string>
+    <string name="diagnostics">Diagnostics</string>
+    <string name="diagnostics_policy">L’échange est désactivé dans la version publiée. Les profils de protocole doivent encore être approuvés.</string>
+    <string name="diagnostics_format">Déverrouillez le coffre et ouvrez le Journal local pour voir le format actuel. Mettez à niveau un coffre d’un format antérieur pour utiliser le journal.</string>
+    <string name="diagnostics_report">Rapport de build</string>
+    <string name="diagnostics_privacy">Seul ce rapport est partagé. Les vérifications de l’appareil restent sur ce téléphone.</string>
+    <string name="diagnostics_share">Partager le rapport de build</string>
+    <string name="diagnostics_close">Fermer</string>
+    <string name="diagnostics_unavailable">Pact n’a pas pu lire la version du cœur.</string>
+    <string name="diagnostics_share_failed">Pact n’a pas pu ouvrir le menu de partage.</string>
+</resources>

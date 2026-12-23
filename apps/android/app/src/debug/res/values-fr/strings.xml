@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Nouvelle demande</string>
+    <string name="camera_unavailable">Pact ne peut pas lire de codes avec l’appareil photo pour le moment. Fermez cet écran et réessayez, ou utilisez un fichier si cet écran le propose.</string>
+    <string name="welcome_practice_text">Dans cette version de test, vous pouvez configurer un coffre, appairer un contact et envoyer des demandes. Les exercices utilisent des données d’exemple. Ils n’appairent jamais de téléphones et n’envoient jamais de demandes.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Autoriser l’accès au coffre</string>
+    <string name="vault_prompt_subtitle">Utilisez vos données biométriques ou le code de l’appareil pour cette opération sur les clés.</string>
+    <string name="tab_vault">Coffre</string>
+    <string name="shortcut_open">Ouvrir Pact</string>
+    <string name="shortcut_lock_short">Verrouiller le coffre</string>
+    <string name="shortcut_lock_long">Verrouiller le coffre</string>
+    <string name="preview_payment">Aperçu d’une demande de paiement</string>
+    <string name="contacts_prompt_title">Ouvrir les contacts enregistrés</string>
+    <string name="tab_examples">Exemples</string>
+    <string name="tab_codes">Codes</string>
+    <string name="tab_settings">Réglages</string>
+    <string name="practice_contacts">Ouvrir les contacts</string>
+    <string name="practice_requests">Ouvrir les demandes</string>
+    <string name="settings_practice">Exercices</string>
+    <string name="settings_help">Aide</string>
+    <string name="practice_finish">Terminer l’exercice</string>
+    <string name="practice_codes">Comparer des codes d’exemple</string>
+    <string name="practice_replies">Lire une réponse d’exemple</string>
+    <string name="system_settings">Réglages système de Pact</string>
+    <string name="about_pact">À propos de Pact</string>
+    <string name="mode_trial">Mode d’essai. Ouvrez Contacts pour effectuer un appairage ou reprendre un échange de test.</string>
+    <string name="mode_local">Mode local. Essayez une réponse d’exemple. Vous pouvez prévisualiser des brouillons, mais pas les envoyer.</string>
+    <string name="import_lock">Définissez un verrouillage d’écran, puis rouvrez l’élément partagé.</string>
+    <string name="import_unavailable">Pact n’a pas pu ouvrir cet élément. Arrêtez l’enregistrement de l’écran s’il est actif, puis rouvrez l’élément.</string>
+    <string name="import_retry">Rouvrir</string>
+    <string name="import_close">Fermer</string>
+</resources>

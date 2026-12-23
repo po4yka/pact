@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="trust_state_verified">Vérifié en personne</string>
+    <string name="trust_state_unverified">Non vérifié</string>
+    <string name="trust_state_change_pending">Changement proposé</string>
+    <string name="trust_state_stale">Données de clé peut-être périmées</string>
+    <string name="trust_state_suspended">Suspendu sur cet appareil</string>
+    <string name="trust_state_revoked">Révoqué</string>
+    <string name="trust_state_recovery_pending">Nouvelles clés en attente de vérification</string>
+    <string name="scan_progress">Parties du code lues : %1$s sur %2$s</string>
+    <string name="scan_reading">Lecture du code</string>
+</resources>
