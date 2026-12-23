@@ -81,7 +81,11 @@ struct RequestHistory: View {
                         Text(record.status.text(for: record.intent))
                         Text(
                             record.created,
-                            format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                            format: Date.FormatStyle(
+                                date: .abbreviated,
+                                time: .shortened,
+                                calendar: Calendar(identifier: .gregorian)
+                            )
                         )
                         .font(.subheadline).monospacedDigit()
                     }
@@ -156,7 +160,14 @@ struct RemoteVerificationLabel: View {
             Text(requestsText("Remote · Contact checks only"))
             Text(remoteMethod(method))
             if let verifiedAt {
-                Text(verifiedAt, format: Date.FormatStyle(date: .abbreviated, time: .shortened))
+                Text(
+                    verifiedAt,
+                    format: Date.FormatStyle(
+                        date: .abbreviated,
+                        time: .shortened,
+                        calendar: Calendar(identifier: .gregorian)
+                    )
+                )
             }
         }
     }

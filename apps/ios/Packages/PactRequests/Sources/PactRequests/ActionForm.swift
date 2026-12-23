@@ -158,6 +158,7 @@
                 DatePicker(selection: $editor.date) {
                     Text(requestsText("Date and time"))
                 }
+                .environment(\.calendar, Calendar(identifier: .gregorian))
                 .accessibilityIdentifier("action.date")
             } footer: {
                 Text(

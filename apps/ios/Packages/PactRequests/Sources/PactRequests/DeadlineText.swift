@@ -61,7 +61,7 @@ struct DeadlineText: View {
             date: today ? .omitted : .abbreviated,
             time: .shortened,
             locale: locale,
-            calendar: calendar,
+            calendar: Calendar(identifier: .gregorian),
             timeZone: calendar.timeZone
         )
         return requestsText("Answer by \(expiresAt.formatted(style))")
