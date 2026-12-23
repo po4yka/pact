@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="review_title">Prüfung der Anfrage</string>
+    <string name="review_title" tools:ignore="DuplicateStrings">Anfrage prüfen</string>
     <string name="review_close">Anfrage schließen</string>
     <string name="review_question_contact_check">Das oben genannte Gerät bittet um eine Kontaktprüfung. Möchten Sie antworten?</string>
     <string name="review_question_claim">Haben Sie um diese Zahlung gebeten?</string>
@@ -109,7 +109,7 @@
     <string name="inbox_outgoing">Kontaktprüfung für %1$s</string>
     <string name="inbox_outgoing_waiting">Warten auf eine Antwort</string>
     <string name="inbox_answer">Ihre Antwort an %1$s</string>
-    <string name="inbox_review_request">Anfrage prüfen</string>
+    <string name="inbox_review_request" tools:ignore="DuplicateStrings">Anfrage prüfen</string>
     <string name="inbox_resend_request">Anfrage erneut senden</string>
     <string name="inbox_resend_answer">Antwort erneut senden</string>
     <string name="inbox_end_session">Sitzung beenden</string>
@@ -127,7 +127,7 @@
     <string name="send_action">Text teilen</string>
     <string name="send_explain_title">Vor dem Senden</string>
     <string name="send_explain_text">Die App, mit der Sie senden, kann sehen, dass Sie Pact-Daten senden und an wen. Die Nachricht kann sie nicht lesen. Das Unternehmen, das die App betreibt, kann diese Informationen speichern und an andere weitergeben.</string>
-    <string name="send_explain_continue">Fortfahren</string>
+    <string name="send_explain_continue" tools:ignore="DuplicateStrings">Weiter</string>
     <string name="requests_open_security_settings">Sicherheitseinstellungen öffnen</string>
     <string name="requests_set_lock_title">Displaysperre einrichten</string>
     <string name="requests_set_lock">Richten Sie in den Android-Einstellungen PIN, Muster oder Passwort ein. Pact prüft erneut, wenn Sie zurückkehren.</string>
@@ -334,7 +334,7 @@
     <string name="requests_recorded">Pact blendet diesen Bereich aus, während der Bildschirm aufgenommen wird. Beenden Sie die Aufnahme, um Kontakte und Anfragen zu nutzen.</string>
     <string name="consent_when">Datum und Uhrzeit</string>
     <string name="consent_choose_time">Datum und Uhrzeit wählen</string>
-    <string name="consent_next">Weiter</string>
+    <string name="consent_next" tools:ignore="DuplicateStrings">Weiter</string>
     <string name="consent_set_time">Uhrzeit festlegen</string>
     <string name="consent_at_local">Datum und Uhrzeit auf diesem Telefon</string>
     <string name="pairing_stop_title">Kopplung abbrechen?</string>
