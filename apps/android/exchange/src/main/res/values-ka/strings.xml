@@ -169,7 +169,7 @@
     <string name="admission_step_first">შეადარეთ საჯარო ბარათის სრული ანაბეჭდი</string>
     <string name="admission_step_setup">გაცვალეთ პირადი კავშირის მომზადების პაკეტები</string>
     <string name="admission_step_second">შეადარეთ პირადი კავშირის სრული ანაბეჭდი</string>
-    <string name="admission_step_proof">მიიღეთ ახალი მოწყობილობის ფლობის დადასტურებები</string>
+    <string name="admission_step_proof">მიიღეთ ახალი მოწყობილობისგან გასაღებების ფლობის დადასტურებები</string>
     <string name="admission_step_admission">დაუშვით ეს მოწყობილობა მხოლოდ კონტაქტის შემოწმებებისთვის</string>
     <string name="admission_step_notice">მიიღეთ შუამავლისგან ხელმოწერილი მოწყობილობის დაშვება</string>
     <string name="admission_step_ask_consent">ნება დართეთ შუამავალს ეს კონტაქტი დაშვებულ მოწყობილობას გაუზიაროს</string>

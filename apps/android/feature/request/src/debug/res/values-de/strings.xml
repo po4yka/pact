@@ -195,7 +195,7 @@
     <string name="remote_signal_file">Signal · Öffnen Sie den privaten Chat. Tippen Sie auf + und hängen Sie die gespeicherte Pact-Datei an.</string>
     <string name="remote_telegram_file">Telegram · Profil öffnen → … → Geheimen Chat starten. Speichern Sie die Datei und hängen Sie sie in diesem geheimen Chat an. Telegram allein zu wählen, wählt keinen geheimen Chat.</string>
     <string name="remote_imessage_file">iMessage · Nutzen Sie eine private iMessage-Unterhaltung auf einem Apple-Gerät. Brechen Sie ab, wenn sie zu SMS, MMS oder RCS wechselt.</string>
-    <string name="remote_fallback">Fehlt Pact im Menü, speichern Sie den Anhang. Kehren Sie zu Kontakte zurück, entsperren Sie und öffnen Sie die .pactinvite-Datei. Scannen Sie niemals ein weitergeleitetes QR-Bild.</string>
+    <string name="remote_fallback">Fehlt Pact im Menü, speichern Sie den Anhang. Kehren Sie zu Kontakte zurück, entsperren Sie die Kontakte und öffnen Sie die .pactinvite-Datei. Scannen Sie niemals ein weitergeleitetes QR-Bild.</string>
     <string name="remote_file_help">Datei senden oder öffnen</string>
     <string name="remote_invite_step">1/5 · Einladung</string>
     <string name="remote_reply_step">1/5 · Antwort</string>
@@ -216,7 +216,7 @@
     <string name="remote_open_answer">Antwort öffnen</string>
     <string name="remote_open_intro">Deren Vorstellung öffnen</string>
     <string name="remote_open_receipt">Deren Bestätigung öffnen</string>
-    <string name="remote_recovery">Wurde der vorherige Schritt verpasst?</string>
+    <string name="remote_recovery">Hat die andere Person den vorherigen Schritt verpasst?</string>
     <string name="remote_code1">Meinen Code 1 senden</string>
     <string name="remote_code2">Meinen Code 2 senden</string>
     <string name="remote_paste_button">Code einfügen</string>
@@ -225,7 +225,7 @@
     <string name="remote_own">Das ist Ihr Code. Bitten Sie um den anderen Code. Senden Sie nie einen erhaltenen Code zurück.</string>
     <string name="remote_own_file">Das ist Ihre Datei. Warten Sie auf die andere Datei.</string>
     <string name="remote_stop">Verifizierung fehlgeschlagen. Brechen Sie ab und wenden Sie sich auf unabhängigem Weg an die Person. Genehmigen Sie den Kontakt nicht.</string>
-    <string name="remote_file_error">Prüfen Sie Datei und Schritt. Entsperren Sie bei Bedarf erneut. Bitten Sie um den ursprünglichen Anhang.</string>
+    <string name="remote_file_error">Prüfen Sie Datei und Schritt. Entsperren Sie bei Bedarf die Kontakte erneut. Bitten Sie um den ursprünglichen Anhang.</string>
     <string name="remote_peer">Gerät und Fingerabdruck</string>
     <string name="remote_method">Verifizierungsmethode</string>
     <string name="remote_no_witness">Kein geeigneter Kontakt. Beide Personen müssen persönlich mit demselben bezeugenden Kontakt gekoppelt sein. Treffen Sie sich persönlich oder fahren Sie später fort.</string>

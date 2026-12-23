@@ -331,7 +331,7 @@
     <string name="loss_open">Buka Kontak</string>
     <string name="loss_locked">Buka kunci Kontak secara terpisah. Untuk arsip, buka Kelola perangkat dan pemulihan. Mengunci brankas tidak mencabut ponsel.</string>
     <string name="confirm_question">Apakah Anda meminta transfer ini?</string>
-    <string name="confirm_requested">Saya konfirmasi bahwa saya meminta %1$s</string>
+    <string name="confirm_requested">Saya mengonfirmasi bahwa saya meminta %1$s</string>
     <string name="book_open_requests">Buka permintaan</string>
     <string name="device_name">Nama ponsel ini</string>
     <string name="device_name_hint">Masukkan nama yang dikenali kontak Anda, misalnya “Pixel milik Anna”. Anda tidak dapat mengubahnya nanti.</string>

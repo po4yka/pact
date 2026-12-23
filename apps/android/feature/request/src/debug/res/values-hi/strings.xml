@@ -25,7 +25,7 @@
     <string name="device_steps">दोनों फ़ोन को आमने-सामने पेयर करें और दोनों कोड का मिलान करें। नए फ़ोन से प्रमाण भेजें। मुख्य फ़ोन पर लिंक पर हस्ताक्षर करें और उसे नए फ़ोन को वापस भेजें।</string>
     <string name="device_link">मुख्य फ़ोन: %1$s · %2$s\nदूसरा फ़ोन: %3$s · %4$s</string>
     <string name="device_resend">साइन किया गया लिंक फिर भेजें</string>
-    <string name="device_select">पहले संपर्क में अपना दूसरा फ़ोन चुनें।</string>
+    <string name="device_select">सबसे पहले “संपर्क” में अपना दूसरा फ़ोन चुनें।</string>
     <string name="device_proof">नया फ़ोन · प्रमाण बनाएँ</string>
     <string name="device_proof_confirm">डिवाइस “%1$s” को कुंजियों के दोनों जोड़ों पर नियंत्रण का प्रमाण दें? लिंक होने के बाद वह मुख्य फ़ोन आपके हाथ वाले इस फ़ोन पर पाबंदी लगा सकेगा या उसका भरोसा रद्द कर सकेगा। आगे तभी बढ़ें जब दोनों फ़ोन आपके हों। हर जोड़े के लिए दो प्रॉम्प्ट आएँगे।</string>
     <string name="device_proof_ready">यह प्रमाण अपने मुख्य फ़ोन पर भेजें। फ़ाइल में दोनों डिवाइस की पहचान होती है।</string>
@@ -42,7 +42,7 @@
     <string name="replace_source">वह फ़ोन जिसने यह आर्काइव बनाया</string>
     <string name="replace_new">नई डिवाइस आईडी</string>
     <string name="replace_old">हर संपर्क के साथ आमने-सामने फिर पेयर करें। अगर ये रिकॉर्ड किसी खोए हुए फ़ोन के हैं, तो हर संपर्क से उस फ़ोन को ब्लॉक करने के लिए भी कहें।</string>
-    <string name="replace_guide">अगर इमरजेंसी कॉपी प्रिंट की थी, तो संपर्क में सभी पेज स्कैन करें और डिवाइस आईडी का मिलान करें। नहीं तो अलग .pact रिवोकेशन फ़ाइल जाँचें। दोनों न हों तो हर संपर्क से खोए हुए फ़ोन को ब्लॉक करने के लिए कहें।</string>
+    <string name="replace_guide">अगर इमरजेंसी कॉपी प्रिंट की थी, तो “संपर्क” में सभी पेज स्कैन करें और डिवाइस आईडी का मिलान करें। नहीं तो अलग .pact रिवोकेशन फ़ाइल जाँचें। दोनों न हों तो हर संपर्क से खोए हुए फ़ोन को ब्लॉक करने के लिए कहें।</string>
     <string name="replace_pick">पुरानी रिवोकेशन फ़ाइल जाँचें</string>
     <string name="replace_mismatch">Pact यह सत्यापित नहीं कर सका कि यह फ़ाइल आर्काइव बनाने वाले फ़ोन की है।</string>
     <string name="replace_share">सत्यापित फ़ाइल शेयर करें</string>
@@ -121,12 +121,12 @@
     <string name="intro_action_answer">कुंजी जाँच का जवाब दें</string>
     <string name="intro_action_finish">यह डिवाइस जोड़ें</string>
     <string name="intro_error">यह परिचय सत्यापित नहीं हो सका। चुना हुआ फ़ोन, फ़ाइल और समय-सीमा जाँचें।</string>
-    <string name="intro_consent">मुख्य फ़ोन को आपका डिवाइस कार्ड इस लिंक किए गए फ़ोन से शेयर करने दें? कार्ड में आपका नाम, डिवाइस आईडी और सार्वजनिक कुंजियाँ होती हैं।</string>
-    <string name="intro_disclose">संपर्क सहमत है। अपने लिंक किए गए फ़ोन से सिर्फ़ इसी संपर्क का कार्ड शेयर करें?</string>
+    <string name="intro_consent">मुख्य फ़ोन को आपका डिवाइस कार्ड इस लिंक किए गए फ़ोन के साथ शेयर करने दें? कार्ड में आपका नाम, डिवाइस आईडी और सार्वजनिक कुंजियाँ होती हैं।</string>
+    <string name="intro_disclose">संपर्क सहमत है। सिर्फ़ इसी संपर्क का कार्ड अपने लिंक किए गए फ़ोन के साथ शेयर करें?</string>
     <string name="intro_offer">आपके मुख्य फ़ोन ने जिस संपर्क का परिचय कराया, उसे स्वीकार करें और सीधी कुंजी जाँच शुरू करें? इस प्रक्रिया में आमने-सामने मुलाकात नहीं हुई है।</string>
     <string name="intro_forward">अपने लिंक किए गए फ़ोन का साइन किया गया ऑफ़र इस संपर्क को भेजें?</string>
     <string name="intro_challenge">इस लिंक किए गए फ़ोन के साथ सीधी कुंजी जाँच शुरू करें? मुख्य फ़ोन इसकी जगह जवाब नहीं दे सकता।</string>
-    <string name="intro_answer">इस संपर्क की कुंजी जाँच का जवाब दें और उनसे अपनी कुंजी की पुष्टि करने के लिए कहें?</string>
+    <string name="intro_answer">इस संपर्क की कुंजी जाँच का जवाब दें और उनसे कहें कि वे अपनी कुंजी की पुष्टि करें?</string>
     <string name="intro_finish">सीधी कुंजी पुष्टि के बाद यह डिवाइस जोड़ें? इस परिचय में आमने-सामने मिलान शामिल नहीं है।</string>
     <string name="intro_to_contact">यह फ़ाइल सीधे नीचे वाले संपर्क को भेजें।</string>
     <string name="intro_to_primary">यह फ़ाइल मुख्य फ़ोन पर भेजें।</string>
@@ -193,7 +193,7 @@
     <string name="remote_signal_file">Signal · निजी चैट खोलें। + पर टैप करें और सेव की गई Pact फ़ाइल अटैच करें।</string>
     <string name="remote_telegram_file">Telegram · प्रोफ़ाइल → … → Start Secret Chat खोलें। फ़ाइल सेव करें और उसी सीक्रेट चैट में अटैच करें। सिर्फ़ Telegram चुनने से सीक्रेट चैट नहीं चुनी जाती।</string>
     <string name="remote_imessage_file">iMessage · Apple डिवाइस पर निजी iMessage बातचीत इस्तेमाल करें। वह SMS, MMS या RCS पर स्विच हो तो रुकें।</string>
-    <string name="remote_fallback">मेन्यू में Pact न हो तो अटैचमेंट सेव करें। संपर्क पर लौटें, अनलॉक करें और .pactinvite फ़ाइल खोलें। फ़ॉरवर्ड की गई QR इमेज कभी स्कैन न करें।</string>
+    <string name="remote_fallback">मेन्यू में Pact न हो तो अटैचमेंट सेव करें। “संपर्क” पर लौटें, अनलॉक करें और .pactinvite फ़ाइल खोलें। फ़ॉरवर्ड की गई QR इमेज कभी स्कैन न करें।</string>
     <string name="remote_file_help">फ़ाइल कैसे भेजें या खोलें</string>
     <string name="remote_invite_step">1/5 · निमंत्रण</string>
     <string name="remote_reply_step">1/5 · जवाब</string>
@@ -242,7 +242,7 @@
     <string name="paper_title">Pact  /  इमरजेंसी रिवोकेशन</string>
     <string name="paper_steps">“संपर्क” → “इमरजेंसी कॉपी स्कैन करें”। सभी पेज साथ और निजी रखें।</string>
     <string name="paper_warning">जिसके पास ये पेज हों, वह इस फ़ोन का साइन किया गया रिवोकेशन भेज सकता है। PDF ऑफ़लाइन सेव करें, भरोसेमंद प्रिंटर पर प्रिंट करें और कॉपी जाँचने के लिए सभी पेज स्कैन करें। इसे आर्काइव और रिकवरी कुंजी से अलग रखें।</string>
-    <string name="paper_saved">सभी पेज प्रिंट करें। संपर्क में “इमरजेंसी कॉपी स्कैन करें” चुनें और डिवाइस आईडी जाँचें। प्रिंट के बाद अस्थायी फ़ाइलें मिटाएँ।</string>
+    <string name="paper_saved">सभी पेज प्रिंट करें। “संपर्क” में “इमरजेंसी कॉपी स्कैन करें” चुनें और डिवाइस आईडी जाँचें। प्रिंट के बाद अस्थायी फ़ाइलें मिटाएँ।</string>
     <string name="paper_failed">इमरजेंसी कॉपी नहीं बन सकी। खाली स्टोरेज जाँचें और रिवोकेशन फिर एक्सपोर्ट करें।</string>
     <string name="paper_help">प्रिंट की गई कॉपी जाँचने या फ़ोन खोने की सूचना देने के लिए कॉपी के सभी कोड स्कैन करें। रिवोकेशन शेयर करना है या नहीं, यह फ़ैसला आपका है।</string>
     <string name="paper_scan">इमरजेंसी कॉपी स्कैन करें</string>
@@ -251,9 +251,9 @@
     <string name="policy_history">भरोसे का इतिहास और अनुमतियाँ</string>
     <string name="policy_linked">लिंक किए गए डिवाइस। हर फ़ोन की अपनी अनुमतियाँ रहती हैं।</string>
     <string name="policy_checks">सिर्फ़ संपर्क जाँच</string>
-    <string name="policy_full">मौजूदा पेयरिंग से मिली सभी कार्रवाइयों की अनुमति दें</string>
+    <string name="policy_full">मौजूदा पेयरिंग में अनुमत सभी कार्रवाइयों की अनुमति दें</string>
     <string name="policy_revoked">दूसरे फ़ोन का भरोसा हमेशा के लिए रद्द करें</string>
-    <string name="policy_state_full">मौजूदा पेयरिंग से मिली सभी कार्रवाइयाँ</string>
+    <string name="policy_state_full">मौजूदा पेयरिंग में अनुमत सभी कार्रवाइयाँ</string>
     <string name="policy_state_revoked">दूसरे फ़ोन का भरोसा हमेशा के लिए रद्द हुआ</string>
     <string name="policy_devices">मुख्य फ़ोन\n%1$s · %2$s\nदूसरा फ़ोन\n%3$s · %4$s</string>
     <string name="policy_current">नवीनतम लोकल वर्ज़न: %1$s। दूसरे फ़ोन पर नए बदलाव हो सकते हैं।</string>
@@ -315,8 +315,8 @@
     <string name="pending_remote">रिमोट सत्यापन जारी रखें। अपने संपर्क के साथ कोड जाँचें।</string>
     <string name="pending_rotation">इस डिवाइस के लिए कुंजी बदलाव जारी रखें।</string>
     <string name="pending_intro">अगले चरण से पहले सेव किया गया परिचय जाँचें।</string>
-    <string name="pending_trust">अनुरोध रुके हुए हैं। संपर्क में भरोसे का इतिहास जाँचें।</string>
-    <string name="pending_open">अनुरोध में खोलें</string>
+    <string name="pending_trust">अनुरोध रुके हुए हैं। “संपर्क” में भरोसे का इतिहास जाँचें।</string>
+    <string name="pending_open">“अनुरोध” में खोलें</string>
     <string name="remote_limit">आमने-सामने मिलने तक सिर्फ़ संपर्क जाँच।</string>
     <string name="confirm_create_proof">प्रमाण बनाएँ</string>
     <string name="confirm_share_revocation">रिवोकेशन शेयर करें</string>

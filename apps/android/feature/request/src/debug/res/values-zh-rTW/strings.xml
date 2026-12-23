@@ -67,7 +67,7 @@
     <string name="circle_outgoing">簽署前請檢查兩組指紋。此加密檔案會告訴收件者你選取了哪支手機。</string>
     <string name="circle_recipient">收件者</string>
     <string name="circle_sender">寄件者</string>
-    <string name="circle_subject">更新中的手機</string>
+    <string name="circle_subject">此更新涉及的手機</string>
     <string name="circle_open">開啟 .pactdevice 更新</string>
     <string name="circle_inspect">要檢查來自選取手機的檔案嗎？此步驟不會變更信任。\n%1$s</string>
     <string name="circle_ready">此 .pactdevice 檔案只傳送給選取的收件者。儲存或分享它不代表確認送達。</string>

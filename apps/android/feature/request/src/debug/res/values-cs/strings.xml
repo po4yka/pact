@@ -42,12 +42,12 @@
     <string name="replace_title">Nahradit ztracený telefon</string>
     <string name="replace_source">Telefon, na kterém vznikl tento archiv</string>
     <string name="replace_new">Nové ID zařízení</string>
-    <string name="replace_old">S každým kontaktem se znovu osobně spárujte. Pokud tyto záznamy pocházejí z telefonu, o který jste přišli, požádejte také každý kontakt, aby ho zablokoval.</string>
+    <string name="replace_old">S každým kontaktem se znovu osobně spárujte. Pokud tyto záznamy pocházejí ze ztraceného telefonu, požádejte také každý kontakt, aby ho zablokoval.</string>
     <string name="replace_guide">Pokud máte vytištěnou nouzovou kopii, naskenujte všechny stránky v Kontaktech a porovnejte ID zařízení. Jinak zkontrolujte samostatný odvolávací soubor .pact. Pokud chybí obojí, požádejte každý kontakt, aby ztracený telefon zablokoval.</string>
     <string name="replace_pick">Zkontrolovat starý odvolávací soubor</string>
     <string name="replace_mismatch">Pact nemohl tento soubor ověřit pro telefon, na kterém vznikl archiv.</string>
     <string name="replace_share">Sdílet ověřený soubor</string>
-    <string name="replace_warning">Soubor odpovídá starému telefonu. Pošlete ho jen kontaktům toho telefonu. Příjemce může tento telefon identifikovat a zablokovat. Kontakty, které jsou offline, musí soubor dostat a použít. Sdílení blokování nepotvrzuje.</string>
+    <string name="replace_warning">Soubor odpovídá starému telefonu. Pošlete ho jen kontaktům toho telefonu. Příjemce může starý telefon identifikovat a zablokovat. Kontakty, které jsou offline, musí soubor dostat a použít. Sdílení blokování nepotvrzuje.</string>
     <string name="replace_remaining">Kontakty k novému spárování</string>
     <string name="replace_compare">S každým kontaktem se sejděte osobně. Ukažte nové ID zařízení a porovnejte oba kódy na obou telefonech. Archiv nové párování ověřit nemůže.</string>
     <string name="replace_done">Žádné další kontakty z tohoto archivu už párovat nepotřebujete. Blokování starého telefonu to nepotvrzuje.</string>
@@ -73,7 +73,7 @@
     <string name="circle_ready">Pošlete tento soubor .pactdevice jen vybranému příjemci. Uložení ani sdílení nepotvrzuje doručení.</string>
     <string name="circle_time">Čas uvedený odesílatelem: %1$s. Soubor může být starý.</string>
     <string name="circle_inquiry">Odesílatel žádá o podepsané odvolání. Tato žádost nedokazuje nic o aktuálním stavu telefonu. Chcete-li odpovědět, zavřete toto zobrazení a přepošlete podepsané odvolání pro daný telefon, pokud ho máte.</string>
-    <string name="circle_warning">Odesílatel přeposlal odvolání podepsané níže uvedeným telefonem. Jeho použitím se tento telefon zablokuje a Pact se na tomto zařízení zamkne.</string>
+    <string name="circle_warning">Odesílatel přeposlal odvolání podepsané níže uvedeným telefonem. Jeho použitím se uvedený telefon zablokuje a Pact se na tomto zařízení zamkne.</string>
     <string name="circle_apply">Ověřit a zablokovat</string>
     <string name="circle_failed">Aktualizaci se nepodařilo ověřit. Na obou zařízeních zkontrolujte soubor, vybraný telefon a okruh.</string>
 
@@ -125,7 +125,7 @@
     <string name="intro_error">Toto představení se nepodařilo ověřit. Zkontrolujte vybraný telefon, soubor a časový limit.</string>
     <string name="intro_consent">Povolit hlavnímu telefonu sdílet vaši kartu zařízení s tímto propojeným telefonem? Karta obsahuje název a ID vašeho zařízení a veřejné klíče.</string>
     <string name="intro_disclose">Kontakt souhlasí. Sdílet s vaším propojeným telefonem jen kartu tohoto kontaktu?</string>
-    <string name="intro_offer">Přijmout kontakt představený vaším hlavním telefonem a zahájit přímou kontrolu klíčů? Tímto postupem neproběhlo osobní setkání.</string>
+    <string name="intro_offer">Přijmout kontakt představený vaším hlavním telefonem a zahájit přímou kontrolu klíčů? Při tomto postupu neproběhlo osobní setkání.</string>
     <string name="intro_forward">Poslat tomuto kontaktu podepsanou nabídku vašeho propojeného telefonu?</string>
     <string name="intro_challenge">Zahájit přímou kontrolu klíčů s tímto propojeným telefonem? Hlavní telefon za něj odpovědět nemůže.</string>
     <string name="intro_answer">Odpovědět na kontrolu klíčů od tohoto kontaktu a požádat o potvrzení jeho klíče?</string>
@@ -171,7 +171,7 @@
     <string name="remote_expires">Platí do</string>
     <string name="remote_save">Uložit tento soubor</string>
     <string name="remote_paste">Kód od druhé osoby</string>
-    <string name="remote_channel">Tento kód mám ze samostatného chatu, který byl ověřený už dříve</string>
+    <string name="remote_channel">Tento kód mám ze samostatného chatu, který mám ověřený už dříve</string>
     <string name="remote_check">Porovnat celý kód</string>
     <string name="remote_sign">Zkontrolovat a podepsat jen pro ověřování kontaktu</string>
     <string name="remote_witness">Požádat společný kontakt</string>
@@ -261,8 +261,8 @@
     <string name="policy_current">Nejnovější místní verze: %1$s. Ostatní telefony mohou mít novější změny.</string>
     <string name="policy_older">Už přijato. Tato verze je starší než současná politika.</string>
     <string name="policy_missing">Chybí doklady. Požádejte o verzi %1$s. Dokud se všechny mezery nezaplní, žádosti jsou pozastavené.</string>
-    <string name="policy_conflict">Verze si odporují. Zastavte se a ověřte obě zařízení osobně.</string>
-    <string name="policy_rollback">Možný návrat ke starší verzi. Zastavte se a ověřte historii u majitele.</string>
+    <string name="policy_conflict">Verze si odporují. Nepokračujte a ověřte obě zařízení osobně.</string>
+    <string name="policy_rollback">Možný návrat ke starší verzi. Nepokračujte a ověřte historii u majitele.</string>
     <string name="policy_blocked">Propojení zablokováno nebo odvoláno</string>
     <string name="policy_event">Verze %1$s · %2$s</string>
     <string name="policy_help">U verze 2 nejdřív použijte „Otevřít podepsané propojení“. Pozdější změny importujte zde. O chybějící verze požádejte majitele.</string>
@@ -307,7 +307,7 @@
     <string name="archive_invalid_digit">Používejte jen číslice 0–9 a malá písmena a–f.</string>
     <string name="archive_extra">Klíč je příliš dlouhý. Zadejte přesně 64 znaků.</string>
     <string name="pending_title">Pokračovat v uložených operacích</string>
-    <string name="pending_failure">Pact nemohl načíst uložené operace. Otevřete kontakty znovu a zkontrolujte je.</string>
+    <string name="pending_failure">Pact nemohl načíst uložené operace. Otevřete znovu kontakty a zopakujte kontrolu.</string>
     <string name="pending_empty">Žádné operace, ve kterých lze pokračovat.</string>
     <string name="pending_note">Otevřete uloženou operaci a zkontrolujte její aktuální stav. Pact nic neposílá automaticky.</string>
     <string name="pending_review">Než se rozhodnete, zkontrolujte uloženou žádost.</string>

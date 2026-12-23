@@ -136,7 +136,7 @@
     <string name="journal_retention">Automatisk rensning — %1$s dagar efter svarstidens slut. Byte som kan rensas — %2$s.</string>
     <string name="journal_near_limit">Journalen är nästan full. En ny förfrågan kanske inte får plats.</string>
     <string name="journal_clean">Granska rensningen</string>
-    <string name="journal_remove_warning">Radera data för förfrågningar och svar permanent för alla avslutade åtgärder, även nyliga? Svar som fortfarande kan levereras sparas. Poster och beslut finns kvar. Rensningen ger inte plats för nya poster.</string>
+    <string name="journal_remove_warning">Radera data för förfrågningar och svar permanent för alla avslutade åtgärder, även nyligen avslutade? Svar som fortfarande kan levereras sparas. Poster och beslut finns kvar. Rensningen ger inte plats för nya poster.</string>
     <string name="journal_cleaned">Rensningen är klar. Kontrollera ledigt utrymme.</string>
     <string name="journal_removed">Data för förfrågningar och svar raderades.</string>
     <string name="journal_remove">Radera data för avslutade poster</string>

@@ -107,7 +107,7 @@
     <string name="intro_title">Познайомити прив’язаний телефон</string>
     <string name="intro_guide">На основному телефоні виберіть прив’язаний телефон. На двох інших телефонах виберіть основний телефон. Обміняйтеся файлами впродовж п’яти хвилин. Перевірте кожен відбиток.</string>
     <string name="intro_choose">Основний телефон · Вибрати контакт</string>
-    <string name="intro_start">Попросити цей контакт поділитися карткою свого пристрою з прив’язаним телефоном? Контакт побачить зв’язок між вашими телефонами.</string>
+    <string name="intro_start">Попросити цей контакт поділитися карткою свого пристрою з прив’язаним телефоном? Контакт побачить, що ваші телефони прив’язані один до одного.</string>
     <string name="intro_open">Відкрити файл знайомства</string>
     <string name="intro_check">Перевірте файл для вибраного телефона. Перш ніж підписати, ви зможете переглянути наступний крок.</string>
     <string name="intro_resume">Продовжити знайомство</string>
@@ -174,7 +174,7 @@
     <string name="remote_channel">Цей код отримано з окремого чату, перевіреного раніше</string>
     <string name="remote_check">Порівняйте повний код</string>
     <string name="remote_sign">Перевірити й підписати лише для перевірок контакту</string>
-    <string name="remote_witness">Попросити спільний контакт</string>
+    <string name="remote_witness">Звернутися до спільного контакту</string>
     <string name="remote_help">Надішліть це прохання людині, яка особисто перевірила обидва пристрої. Попросіть відкрити його через «Познайомити двох людей» і надіслати підписаний файл вам обом.</string>
     <string name="remote_select">Виберіть свого свідка та відкрийте його підписаний файл</string>
     <string name="remote_assist">Познайомити двох людей</string>
@@ -186,7 +186,7 @@
     <string name="remote_failed">Не вдається перевірити цей крок. Перевірте файл, код і вибраний контакт. Якщо коди різні, зупиніться та зв’яжіться з людиною незалежним способом.</string>
     <string name="remote_short">Контакт на відстані</string>
     <string name="remote_resume">Продовжити обмін</string>
-    <string name="remote_plan">Виберіть два різні канали або попросіть спільний контакт. Pact не може перевірити чат чи доставку.</string>
+    <string name="remote_plan">Виберіть два різні канали або зверніться до спільного контакту. Pact не може перевірити чат чи доставку.</string>
     <string name="remote_files">Приватний чат для файлів</string>
     <string name="remote_checks">Раніше перевірений чат для кодів</string>
     <string name="remote_apple">У мене є окремий пристрій Apple</string>
@@ -195,7 +195,7 @@
     <string name="remote_signal_file">Signal · Відкрийте приватний чат. Торкніться + і вкладіть збережений файл Pact.</string>
     <string name="remote_telegram_file">Telegram · Відкрийте профіль → … → «Почати секретний чат». Збережіть файл і вкладіть його в цей секретний чат. Сам по собі вибір Telegram не вибирає секретний чат.</string>
     <string name="remote_imessage_file">iMessage · Користуйтеся приватною розмовою iMessage на пристрої Apple. Зупиніться, якщо вона переходить на SMS, MMS чи RCS.</string>
-    <string name="remote_fallback">Якщо Pact немає в меню, збережіть вкладення. Поверніться в «Контакти», відімкніть сховище та відкрийте файл .pactinvite. Ніколи не скануйте переслане зображення QR.</string>
+    <string name="remote_fallback">Якщо Pact немає в меню, збережіть вкладення. Поверніться в «Контакти», відімкніть їх і відкрийте файл .pactinvite. Ніколи не скануйте переслане зображення QR.</string>
     <string name="remote_file_help">Як надіслати чи відкрити файл</string>
     <string name="remote_invite_step">1/5 · Запрошення</string>
     <string name="remote_reply_step">1/5 · Відповідь</string>

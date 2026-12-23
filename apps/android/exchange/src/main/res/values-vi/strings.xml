@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Trao đổi thử nghiệm Pact</string>
     <string name="test_scope">Ghép đôi trực tiếp cho một lượt kiểm tra liên hệ thử nghiệm. Phiên này kết thúc khi bạn rời màn hình.</string>
-    <string name="transfer">Dùng máy chủ USB tin cậy để sao chép gói thử nghiệm. Pact không thể xác nhận việc chuyển đến hay thu lại các bản đã xuất.</string>
+    <string name="transfer">Dùng máy tính tin cậy nối qua USB để sao chép gói thử nghiệm. Pact không thể xác nhận việc chuyển đến hay thu lại các bản đã xuất.</string>
     <string name="requirements">Khi bắt đầu, khóa và đường truyền thử nghiệm trước đó bị thay thế. Két thử nghiệm cần được cho phép. Việc chấp thuận và cập nhật khóa dùng các khóa phần cứng riêng. Mỗi cặp chữ ký cần hai lần cho phép.</string>
     <string name="no_signing">Thiết bị này không thể bắt đầu thử nghiệm. ML-DSA-87 bằng phần cứng cần KeyMint 5 trở lên.</string>
     <string name="offer_confirmation">Đăng ký khóa Android Protected Confirmation. Người thử nghiệm kia sẽ nhận chứng chỉ chứng thực của khóa đó.</string>
@@ -131,7 +131,7 @@ Phạm vi — %2$s
     <string name="admission_receive">Đọc gói đến</string>
     <string name="admission_challenge">Gửi thử thách X-Wing trực tiếp của tôi</string>
     <string name="admission_verify">Ký và gửi lượt kiểm tra liên hệ thử nghiệm trực tiếp</string>
-    <string name="admission_decline">Ký lời từ chối gửi D2</string>
+    <string name="admission_decline">Ký lời từ chối dành cho D2</string>
     <string name="admission_export">Xuất lại gói đã lưu</string>
     <string name="admission_exported">Gói đã lưu sẵn sàng để sao chép.</string>
     <string name="admission_cancel">Hủy lượt kết nạp đã lưu</string>
@@ -187,9 +187,9 @@ Phạm vi — %2$s
     <string name="admission_step_review">D2 yêu cầu bạn xác nhận đã nhận lượt kiểm tra liên hệ thử nghiệm này. Không có khoản thanh toán nào được cho phép.</string>
     <string name="admission_step_waiting">Đọc phản hồi đã ký trên đường truyền mới</string>
     <string name="admission_step_done_broker">Đã hoàn tất thử nghiệm</string>
-    <string name="admission_step_done_contact">Bạn đã ký xác nhận gửi D2.</string>
+    <string name="admission_step_done_contact">Bạn đã ký xác nhận dành cho D2.</string>
     <string name="admission_step_done">Carol đã xác nhận lượt kiểm tra liên hệ thử nghiệm. Đã xác minh cả hai chữ ký.</string>
-    <string name="admission_step_declined_contact">Bạn đã ký lời từ chối gửi D2.</string>
+    <string name="admission_step_declined_contact">Bạn đã ký lời từ chối dành cho D2.</string>
     <string name="admission_step_declined">Carol đã từ chối lượt kiểm tra liên hệ thử nghiệm. Đã xác minh cả hai chữ ký.</string>
     <string name="admission_step_peer">%1$s (%2$s)</string>
     <string name="admission_step_candidate">%1$s. Bộ khóa D2 %2$s</string>

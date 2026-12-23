@@ -10,7 +10,7 @@
     <string name="no_confirmation">この端末ではAndroid Protected Confirmationを利用できません。</string>
     <string name="begin">テストペアリングのオファーを作成</string>
     <string name="mismatch">コードが一致しない。テストを終了</string>
-    <string name="show_update">コードが不一致。テストを終了</string>
+    <string name="show_update">連絡先の鍵の更新</string>
     <string name="hide_update">連絡先の鍵の更新を非表示</string>
     <string name="end_session">テストセッションを終了</string>
     <string name="working">現在の操作が終わるのを待っています。</string>
@@ -120,7 +120,7 @@
     <string name="admission_confirm_peer">1つ目のフィンガープリントが両方とも一致</string>
     <string name="admission_read_setup">暗号化された設定パケットを読み込む</string>
     <string name="admission_confirm_link">2つ目のフィンガープリントが両方とも一致</string>
-    <string name="admission_consent">D1が自分の連絡先データをD2と共有することを許可</string>
+    <string name="admission_consent">D1が私の連絡先データをD2と共有することを許可</string>
     <string name="admission_admit">このD2をテスト用連絡先確認のために受け入れる</string>
     <string name="admission_resend">保存したテスト用連絡先確認を再送</string>
     <string name="admission_retry">以前の受信パケットと完全に同じコピーを読み込む</string>

@@ -40,7 +40,7 @@
     <string name="vault_open">Apri su questo dispositivo</string>
     <string name="vault_default_name">La mia cassaforte</string>
     <string name="vault_draft">Nome non salvato</string>
-    <string name="vault_key_summary">Versione chiave %1$s</string>
+    <string name="vault_key_summary">Versione della chiave: %1$s</string>
     <string name="vault_back">Torna alla cassaforte</string>
     <string name="vault_haptics">Feedback aptico</string>
     <string name="vault_haptics_help">Valgono le impostazioni di Android. La tua scelta si azzera al riavvio di Pact.</string>
@@ -158,12 +158,12 @@
     <string name="journal_revoked">Revocato</string>
     <string name="journal_review">In attesa di esame</string>
     <string name="journal_pending">In attesa di risposta</string>
-    <string name="journal_approved">Approvata</string>
+    <string name="journal_approved">Richiesta approvata</string>
     <string name="journal_declined">Richiesta rifiutata</string>
     <string name="journal_cancelled">Richiesta annullata</string>
     <string name="journal_expired">Richiesta scaduta</string>
     <string name="journal_invalidated">Chiusa da una modifica della fiducia</string>
-    <string name="journal_check">Serve un esame prima di decidere.</string>
+    <string name="journal_check">Devi esaminare la richiesta prima di decidere.</string>
     <string name="journal_wait">Attendi una risposta.</string>
     <string name="journal_retry">Esiste una risposta salvata. La consegna richiede un nuovo controllo.</string>
     <string name="journal_inspect">Controlla l’esito salvato.</string>

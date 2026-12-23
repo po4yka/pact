@@ -5,7 +5,7 @@
     <string name="welcome_help">Cara kerja Pact</string>
     <string name="welcome_example">Bagaimana cara memeriksa permintaan uang? Contoh ini tidak memasangkan ponsel atau mengirim permintaan.</string>
     <string name="welcome_brand">Pact</string>
-    <string name="welcome_meet">Temui.</string>
+    <string name="welcome_meet">Bertemu.</string>
     <string name="welcome_compare">Bandingkan.</string>
     <string name="welcome_decide">Putuskan.</string>
     <string name="welcome_start">Lihat contoh</string>
@@ -117,8 +117,8 @@
     <string name="support_no_hardware">Perangkat ini tidak melaporkan adanya perangkat keras terlindung untuk kunci.</string>
     <string name="support_strongbox">Perangkat ini melaporkan adanya chip keamanan terpisah untuk kunci.</string>
     <string name="support_no_strongbox">Perangkat ini tidak melaporkan adanya chip keamanan terpisah. Dalam hal ini, Pact memerlukan perangkat keras terlindung di prosesor utama.</string>
-    <string name="support_mldsa">Perangkat keras terlindung perangkat ini mendukung kunci penandatanganan Pact.</string>
-    <string name="support_no_mldsa">Perangkat keras terlindung perangkat ini tidak mendukung kunci penandatanganan Pact. Brankas memeriksa kunci enkripsinya secara terpisah.</string>
+    <string name="support_mldsa">Perangkat keras terlindung pada perangkat ini mendukung kunci penandatanganan Pact.</string>
+    <string name="support_no_mldsa">Perangkat keras terlindung pada perangkat ini tidak mendukung kunci penandatanganan Pact. Brankas memeriksa kunci enkripsinya secara terpisah.</string>
     <string name="support_confirmation">Android dapat menampilkan konfirmasi di layar sistem terlindung.</string>
     <string name="support_no_confirmation">Android tidak dapat menampilkan konfirmasi di layar sistem terlindung.</string>
     <string name="support_limits">Ini kemampuan sistem. Pact memeriksa tiap kunci brankas sebelum dipakai. Jika perlindungan gagal, gunakan perangkat yang kompatibel.</string>

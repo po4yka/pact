@@ -718,7 +718,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Другой файл уже ожидает проверки. Завершите её или удалите файл, затем откройте новый."
+            "value" : "Другой файл уже ожидает проверки. Завершите проверку или уберите этот файл, затем откройте новый."
           }
         },
         "sv" : {
@@ -3010,7 +3010,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Продолжить"
+            "value" : "Продолжить сопряжение"
           }
         },
         "sv" : {
@@ -3290,7 +3290,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versión de la clave del dispositivo %@"
+            "value" : "Versión %@ de la clave del dispositivo"
           }
         },
         "fi" : {
@@ -3917,7 +3917,7 @@
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ცოცხალი მოთხოვნა, ღიაა მაქსიმუმ 5 წუთი"
+            "value" : "მოთხოვნა რეალურ დროში, ღიაა მაქსიმუმ 5 წუთი"
           }
         },
         "ko" : {
@@ -7683,7 +7683,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de una pérdida, guarda por separado un archivo cifrado y una revocación firmada. Guarda la clave del archivo cifrado en un tercer lugar."
+            "value" : "Antes de una pérdida, guarda por separado un archivo de respaldo cifrado y una revocación firmada. Guarda la clave del archivo de respaldo en un tercer lugar."
           }
         },
         "fi" : {
@@ -8143,7 +8143,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heb je de hoofdtelefoon nog, open dan Apparaten linken → Vertrouwensgeschiedenis om een gelinkte telefoon in te trekken. Deel de update alleen met contacten die beide telefoons kennen."
+            "value" : "Heb je de primaire telefoon nog, open dan Apparaten linken → Vertrouwensgeschiedenis om een gelinkte telefoon in te trekken. Deel de update alleen met contacten die beide telefoons kennen."
           }
         },
         "pl" : {
@@ -8698,7 +8698,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "두 휴대전화를 잠금 해제한 채 Pact를 화면 앞에 두세요. Bluetooth 접근을 확인한 뒤 새 코드로 다시 시작하세요."
+            "value" : "두 휴대전화를 잠금 해제한 채 Pact를 화면에 띄워 두세요. Bluetooth 접근을 확인한 뒤 새 코드로 다시 시작하세요."
           }
         },
         "ms" : {
@@ -9020,7 +9020,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite los globos en los ajustes de notificaciones."
+            "value" : "Permite los globos en la configuración de notificaciones."
           }
         },
         "fi" : {
@@ -9193,7 +9193,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halten Sie hier an. Zahlen Sie nicht und handeln Sie nicht aufgrund dieser Anfrage. Kontaktieren Sie diese Person auf einem Weg, den Sie bereits kennen."
+            "value" : "Brechen Sie hier ab. Zahlen Sie nicht und handeln Sie nicht aufgrund dieser Anfrage. Kontaktieren Sie diese Person auf einem Weg, den Sie bereits kennen."
           }
         },
         "el" : {
@@ -10244,7 +10244,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Link alleen je eigen telefoons. De hoofdtelefoon kan beperkingen ondertekenen of de gelinkte telefoon intrekken. Controleer eerst de ID."
+            "value" : "Link alleen je eigen telefoons. De primaire telefoon kan beperkingen ondertekenen of de gelinkte telefoon intrekken. Controleer eerst de ID."
           }
         },
         "pl" : {
@@ -10435,7 +10435,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleer eerst de hoofdtelefoon en daarna de gelinkte telefoon. De hoofdtelefoon kan de gelinkte telefoon beperken of intrekken. Je controleert elke update apart."
+            "value" : "Controleer eerst de primaire telefoon en daarna de gelinkte telefoon. De primaire telefoon kan de gelinkte telefoon beperken of intrekken. Je controleert elke update apart."
           }
         },
         "pl" : {
@@ -12810,7 +12810,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktualizace si odporují. Zastavte se a ověřte to u majitele."
+            "value" : "Aktualizace si odporují. Nepokračujte a ověřte to u majitele."
           }
         },
         "da" : {
@@ -13001,7 +13001,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Možný návrat ke starší verzi. Zastavte se a ověřte to u majitele."
+            "value" : "Možný návrat ke starší verzi. Nepokračujte a ověřte to u majitele."
           }
         },
         "da" : {
@@ -15264,7 +15264,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dùng tên ngắn hơn, chỉ cách một dấu cách và không có ký tự ẩn."
+            "value" : "Dùng tên ngắn hơn, các từ chỉ cách nhau một dấu cách và không có ký tự ẩn."
           }
         },
         "zh-Hans" : {
@@ -15646,7 +15646,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phiên bản đến %@"
+            "value" : "Phiên bản nhận được: %@"
           }
         },
         "zh-Hans" : {
@@ -16087,7 +16087,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recibir claves"
+            "value" : "Claves de recepción"
           }
         },
         "fi" : {
@@ -16177,7 +16177,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Receber chaves"
+            "value" : "Chaves de recebimento"
           }
         },
         "ro" : {
@@ -17209,7 +17209,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afslut først indkommende nøgleskift. Anmodninger er sat på pause, indtil du har udvekslet nøgler med hver kontakt. En ny ændring eller en tidligere nøgle pr. kontakt kan afslutte overlappet med det samme."
+            "value" : "Afslut først indkommende nøgleskift. Anmodninger sættes på pause, indtil du har udvekslet nøgler med hver kontakt. En ny ændring eller en tidligere nøgle pr. kontakt kan afslutte overlappet med det samme."
           }
         },
         "de" : {
@@ -20958,7 +20958,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR cerere"
+            "value" : "Codul QR al cererii"
           }
         },
         "ru" : {
@@ -21149,7 +21149,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR răspuns"
+            "value" : "Codul QR al răspunsului"
           }
         },
         "ru" : {
@@ -26133,7 +26133,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ลงนามการแนะนำอุปกรณ์ให้รู้จัก"
+            "value" : "ลงนามการอัปเดตความเชื่อถือ"
           }
         },
         "tr" : {
@@ -26401,7 +26401,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las solicitudes están en pausa. Abre Vincular dispositivos → Recibir claves y selecciona este teléfono para terminar el intercambio."
+            "value" : "Las solicitudes están en pausa. Abre Vincular dispositivos → Claves de recepción y selecciona este teléfono para terminar el intercambio."
           }
         },
         "fi" : {
@@ -26491,7 +26491,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As solicitações estão em pausa. Abra Vincular dispositivos → Receber chaves e selecione este celular para concluir a troca."
+            "value" : "As solicitações estão em pausa. Abra Vincular dispositivos → Chaves de recebimento e selecione este celular para concluir a troca."
           }
         },
         "ro" : {
@@ -27523,7 +27523,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dette skifter kun modtagernøglen for denne kontakt. Anmodninger er sat på pause, indtil udvekslingen er færdig. Tjek, at kontakten har modtaget dit seneste bevis, før du starter igen."
+            "value" : "Dette skifter kun modtagernøglen for denne kontakt. Anmodninger sættes på pause, indtil udvekslingen er færdig. Tjek, at kontakten har modtaget dit seneste bevis, før du starter igen."
           }
         },
         "de" : {
@@ -28186,7 +28186,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hantar tawaran kepada kenalan ini. Kemudian buka cabaran yang mereka pulangkan. Jika bukti terdahulu hilang, buka semula cabaran terdahulu mereka untuk menghantar bukti sekali lagi."
+            "value" : "Hantar tawaran kepada kenalan ini. Kemudian buka cabaran yang dipulangkan oleh kenalan itu. Jika bukti terdahulu hilang, buka semula cabaran terdahulu daripadanya untuk menghantar bukti sekali lagi."
           }
         },
         "nb" : {
@@ -28377,7 +28377,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pulangkan cabaran kepada kenalan ini. Kemudian buka bukti mereka untuk mengaktifkan kunci baharu."
+            "value" : "Pulangkan cabaran kepada kenalan ini. Kemudian buka bukti daripada kenalan itu untuk mengaktifkan kunci baharu."
           }
         },
         "nb" : {
@@ -30000,7 +30000,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "S každým kontaktem se znovu osobně spárujte. Pokud tyto záznamy pocházejí z telefonu, o který jste přišli, požádejte také každý kontakt, aby ho zablokoval."
+            "value" : "S každým kontaktem se znovu osobně spárujte. Pokud tyto záznamy pocházejí ze ztraceného telefonu, požádejte také každý kontakt, aby ho zablokoval."
           }
         },
         "da" : {
@@ -30221,7 +30221,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si una actualización quitó tus contactos, abre Archivo cifrado para ver sus nombres y decisiones anteriores. Vuelve a emparejar con cada contacto que no hayas bloqueado."
+            "value" : "Si una actualización quitó tus contactos, abre Archivo de respaldo cifrado para ver sus nombres y decisiones anteriores. Vuelve a emparejar con cada contacto que no hayas bloqueado."
           }
         },
         "fi" : {
@@ -30376,13 +30376,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يجب اختيار ملف إلغاء الثقة .pact الذي حفظته على حدة للهاتف القديم. وإذا فقدته، فيجب الطلب من كل جهة اتصال حظر ذلك الهاتف."
+            "value" : "يجب اختيار ملف إلغاء الثقة ⁦.pact⁩ الذي حفظته على حدة للهاتف القديم. وإذا فقدته، فيجب الطلب من كل جهة اتصال حظر ذلك الهاتف."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyberte odvolávací soubor .pact uložený zvlášť pro starý telefon. Pokud ho nemáte, požádejte každý kontakt, aby tento telefon zablokoval."
+            "value" : "Vyberte odvolávací soubor .pact uložený zvlášť pro starý telefon. Pokud ho nemáte, požádejte každý kontakt, aby starý telefon zablokoval."
           }
         },
         "da" : {
@@ -31146,7 +31146,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soubor odpovídá starému telefonu. Pošlete ho jen kontaktům starého telefonu. Příjemce může tento telefon identifikovat a zablokovat. Kontakty, které jsou offline, musí soubor dostat a použít. Sdílení blokování nepotvrzuje."
+            "value" : "Soubor odpovídá starému telefonu. Pošlete ho jen kontaktům starého telefonu. Příjemce může starý telefon identifikovat a zablokovat. Kontakty, které jsou offline, musí soubor dostat a použít. Sdílení blokování nepotvrzuje."
           }
         },
         "da" : {
@@ -31278,7 +31278,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Файл соответствует старому телефону. Отправляйте его только своим прежним контактам. Получатель сможет определить и заблокировать этот телефон. Контакты без связи должны получить и применить файл. Отправка не подтверждает блокировку."
+            "value" : "Файл соответствует старому телефону. Отправляйте его только своим прежним контактам. Получатель сможет определить и заблокировать тот телефон. Контакты без связи должны получить и применить файл. Отправка не подтверждает блокировку."
           }
         },
         "sv" : {
@@ -31296,7 +31296,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dosya eski telefonla eşleşiyor. Onu yalnızca eski telefonun kişilerine gönderin. Alıcı o telefonu tanıyıp engelleyebilir. Çevrimdışı kişilerin dosyayı alıp uygulaması gerekir. Paylaşmak, engellemeyi doğrulamaz."
+            "value" : "Dosya eski telefonla eşleşiyor. Onu yalnızca eski telefonun kişilerine gönderin. Alıcı o telefonu tanıyıp engelleyebilir. Çevrimdışı kişilerin dosyayı alıp uygulaması gerekir. Paylaşmak, telefonun engellendiğini teyit etmez."
           }
         },
         "uk" : {
@@ -31373,7 +31373,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muodosta pari uudelleen"
+            "value" : "Uudelleen pariliitettävät yhteyshenkilöt"
           }
         },
         "fr" : {
@@ -31564,7 +31564,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tapaa jokainen yhteyshenkilö kasvotusten. Näytä uusi laitetunnuksesi ja verratkaa molemmat koodit kummassakin puhelimessa. Arkisto ei voi varmentaa uutta pariliitosta."
+            "value" : "Tapaa jokainen yhteyshenkilö kasvotusten. Näytä uusi laitetunnuksesi ja verratkaa molempia koodeja kummassakin puhelimessa. Arkisto ei voi varmentaa uutta pariliitosta."
           }
         },
         "fr" : {
@@ -32042,7 +32042,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Представить связанный телефон"
+            "value" : "Познакомить со связанным телефоном"
           }
         },
         "sv" : {
@@ -32155,7 +32155,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मुख्य फ़ोन पर लिंक किया गया फ़ोन चुनें। बाकी दो फ़ोन पर मुख्य फ़ोन चुनें। पाँच मिनट के अंदर फ़ाइलें एक्सचेंज करें। हर फ़िंगरप्रिंट जाँचें। दूसरा फ़ोन चुना हो, तब भी “फिर शुरू करें” सेव किया गया परिचय खोलता है। शेयर करने से पहले प्राप्तकर्ता जाँचें।"
+            "value" : "मुख्य फ़ोन पर लिंक किया गया फ़ोन चुनें। बाकी दो फ़ोन पर मुख्य फ़ोन चुनें। पाँच मिनट के अंदर फ़ाइलें एक्सचेंज करें। हर फ़िंगरप्रिंट जाँचें। दूसरा फ़ोन चुना हो, तब भी “परिचय फिर शुरू करें” सेव किया गया परिचय खोलता है। शेयर करने से पहले प्राप्तकर्ता जाँचें।"
           }
         },
         "hu" : {
@@ -32167,7 +32167,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Di ponsel utama, pilih ponsel tertaut. Di dua ponsel lainnya, pilih ponsel utama. Tukarkan file dalam lima menit. Periksa tiap sidik jari. Lanjutkan akan membuka perkenalan tersimpan meskipun Anda memilih ponsel lain. Periksa penerima sebelum membagikan."
+            "value" : "Di ponsel utama, pilih ponsel tertaut. Di dua ponsel lainnya, pilih ponsel utama. Tukarkan file dalam lima menit. Periksa tiap sidik jari. Tombol “Lanjutkan perkenalan” akan membuka perkenalan tersimpan meskipun Anda memilih ponsel lain. Periksa penerima sebelum membagikan."
           }
         },
         "it" : {
@@ -32179,13 +32179,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "メインの端末では、連携した端末を選択してください。他の2台の端末では、メインの端末を選択してください。5分以内にファイルを交換してください。各フィンガープリントを確認してください。別の端末を選択していても、「再開」は保存した紹介を開きます。共有する前に受信者を確認してください。"
+            "value" : "メインの端末では、連携した端末を選択してください。他の2台の端末では、メインの端末を選択してください。5分以内にファイルを交換してください。各フィンガープリントを確認してください。別の端末を選択していても、「紹介を再開」は保存した紹介を開きます。共有する前に受信者を確認してください。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "მთავარ ტელეფონზე აირჩიეთ მიბმული ტელეფონი. დანარჩენ ორ ტელეფონზე აირჩიეთ მთავარი ტელეფონი. ფაილები ხუთი წუთის განმავლობაში გაცვალეთ. შეამოწმეთ ყველა ანაბეჭდი. „გაგრძელება“ შენახულ გაცნობას ხსნის მაშინაც, თუ სხვა ტელეფონი აირჩიეთ. გაზიარებამდე შეამოწმეთ მიმღები."
+            "value" : "მთავარ ტელეფონზე აირჩიეთ მიბმული ტელეფონი. დანარჩენ ორ ტელეფონზე აირჩიეთ მთავარი ტელეფონი. ფაილები ხუთი წუთის განმავლობაში გაცვალეთ. შეამოწმეთ ყველა ანაბეჭდი. „გაცნობის გაგრძელება“ შენახულ გაცნობას ხსნის მაშინაც, თუ სხვა ტელეფონი აირჩიეთ. გაზიარებამდე შეამოწმეთ მიმღები."
           }
         },
         "ko" : {
@@ -32197,7 +32197,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pada telefon utama, pilih telefon terpaut. Pada dua telefon yang lain, pilih telefon utama. Tukar fail dalam masa lima minit. Semak setiap cap jari. Sambung semula membuka perkenalan yang disimpan walaupun anda memilih telefon yang lain. Semak penerima sebelum berkongsi."
+            "value" : "Pada telefon utama, pilih telefon terpaut. Pada dua telefon yang lain, pilih telefon utama. Tukar fail dalam masa lima minit. Semak setiap cap jari. Butang “Sambung semula perkenalan” membuka perkenalan yang disimpan walaupun anda memilih telefon yang lain. Semak penerima sebelum berkongsi."
           }
         },
         "nb" : {
@@ -32209,13 +32209,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecteer op de hoofdtelefoon de gelinkte telefoon. Selecteer op de andere twee telefoons de hoofdtelefoon. Wissel de bestanden binnen vijf minuten uit. Controleer elke vingerafdruk. Hervatten opent de opgeslagen introductie, ook als je een andere telefoon hebt geselecteerd. Controleer de ontvanger voordat je deelt."
+            "value" : "Selecteer op de primaire telefoon de gelinkte telefoon. Selecteer op de andere twee telefoons de primaire telefoon. Wissel de bestanden binnen vijf minuten uit. Controleer elke vingerafdruk. Hervatten opent de opgeslagen introductie, ook als je een andere telefoon hebt geselecteerd. Controleer de ontvanger voordat je deelt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na telefonie głównym wybierz powiązany telefon. Na pozostałych dwóch telefonach wybierz telefon główny. Wymieńcie pliki w ciągu pięciu minut. Sprawdźcie każdy odcisk. Wznowienie otwiera zapisane przedstawienie, nawet jeśli wybrany jest inny telefon. Przed udostępnieniem sprawdź odbiorcę."
+            "value" : "Na telefonie głównym wybierz powiązany telefon. Na pozostałych dwóch telefonach wybierz telefon główny. Wymieńcie pliki w ciągu pięciu minut. Sprawdźcie każdy odcisk. Wznowienie otwiera zapisane przedstawienie urządzenia, nawet jeśli wybrany jest inny telefon. Przed udostępnieniem sprawdź odbiorcę."
           }
         },
         "pt-BR" : {
@@ -32245,7 +32245,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บนโทรศัพท์หลัก ให้เลือกโทรศัพท์ที่เชื่อมโยง บนอีกสองเครื่อง ให้เลือกโทรศัพท์หลัก แลกไฟล์ภายในห้านาที ตรวจสอบลายนิ้วมือคีย์ทุกรายการ การดำเนินการต่อจะเปิดการแนะนำให้รู้จักที่บันทึกไว้ แม้คุณเลือกโทรศัพท์เครื่องอื่น ตรวจสอบผู้รับก่อนแชร์"
+            "value" : "บนโทรศัพท์หลัก ให้เลือกโทรศัพท์ที่เชื่อมโยง บนอีกสองเครื่อง ให้เลือกโทรศัพท์หลัก แลกไฟล์ภายในห้านาที ตรวจสอบลายนิ้วมือคีย์ทุกรายการ ปุ่ม “ดำเนินการแนะนำให้รู้จักต่อ” จะเปิดการแนะนำให้รู้จักที่บันทึกไว้ แม้คุณเลือกโทรศัพท์เครื่องอื่น ตรวจสอบผู้รับก่อนแชร์"
           }
         },
         "tr" : {
@@ -32263,7 +32263,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trên điện thoại chính, chọn điện thoại đã liên kết. Trên hai điện thoại còn lại, chọn điện thoại chính. Trao đổi các tệp trong vòng năm phút. Kiểm tra từng mã băm. Tiếp tục sẽ mở lượt giới thiệu đã lưu kể cả khi bạn đã chọn điện thoại khác. Kiểm tra người nhận trước khi chia sẻ."
+            "value" : "Trên điện thoại chính, chọn điện thoại đã liên kết. Trên hai điện thoại còn lại, chọn điện thoại chính. Trao đổi các tệp trong vòng năm phút. Kiểm tra từng mã băm. Nút “Tiếp tục giới thiệu” mở lượt giới thiệu đã lưu kể cả khi bạn đã chọn điện thoại khác. Kiểm tra người nhận trước khi chia sẻ."
           }
         },
         "zh-Hans" : {
@@ -32275,7 +32275,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在主要手機上選取已連結的手機。在另外兩支手機上選取主要手機。五分鐘內交換檔案。檢查每一組指紋。即使你選取了其他手機，「繼續」仍會開啟已儲存的引介。分享前請檢查收件者。"
+            "value" : "在主要手機上選取已連結的手機。在另外兩支手機上選取主要手機。五分鐘內交換檔案。檢查每一組指紋。即使你選取了其他手機，「繼續引介」仍會開啟已儲存的引介。分享前請檢查收件者。"
           }
         }
       }
@@ -32400,7 +32400,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoofdtelefoon · Een contact kiezen"
+            "value" : "Primaire telefoon · Een contact kiezen"
           }
         },
         "pl" : {
@@ -32579,7 +32579,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minta kenalan ini berkongsi kad peranti mereka dengan telefon terpaut? Kenalan itu akan melihat pautan antara telefon anda."
+            "value" : "Minta kenalan ini berkongsi kad perantinya dengan telefon terpaut? Kenalan itu akan melihat pautan antara telefon anda."
           }
         },
         "nb" : {
@@ -32639,7 +32639,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попросити цей контакт поділитися карткою свого пристрою з прив’язаним телефоном? Контакт побачить зв’язок між вашими телефонами."
+            "value" : "Попросити цей контакт поділитися карткою свого пристрою з прив’язаним телефоном? Контакт побачить, що ваші телефони прив’язані один до одного."
           }
         },
         "vi" : {
@@ -32788,7 +32788,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz plik przedstawienia"
+            "value" : "Otwórz plik przedstawienia urządzenia"
           }
         },
         "pt-BR" : {
@@ -32979,7 +32979,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wznów przedstawienie"
+            "value" : "Wznów przedstawienie urządzenia"
           }
         },
         "pt-BR" : {
@@ -33170,7 +33170,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brak bieżącego przedstawienia. Zacznij od nowa, jeśli minęło pięć minut."
+            "value" : "Brak bieżącego przedstawienia urządzenia. Zacznij od nowa, jeśli minęło pięć minut."
           }
         },
         "pt-BR" : {
@@ -33361,7 +33361,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zakończ przedstawienie"
+            "value" : "Zakończ przedstawienie urządzenia"
           }
         },
         "pt-BR" : {
@@ -33934,7 +33934,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie udało się zweryfikować tego przedstawienia. Sprawdź wybrany telefon, plik i limit czasu."
+            "value" : "Nie udało się zweryfikować tego przedstawienia urządzenia. Sprawdź wybrany telefon, plik i limit czasu."
           }
         },
         "pt-BR" : {
@@ -34065,7 +34065,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मुख्य फ़ोन को आपका डिवाइस कार्ड इस लिंक किए गए फ़ोन से शेयर करने दें? कार्ड में आपका नाम, डिवाइस आईडी और सार्वजनिक कुंजियाँ होती हैं।"
+            "value" : "मुख्य फ़ोन को आपका डिवाइस कार्ड इस लिंक किए गए फ़ोन के साथ शेयर करने दें? कार्ड में आपका नाम, डिवाइस आईडी और सार्वजनिक कुंजियाँ होती हैं।"
           }
         },
         "hu" : {
@@ -34119,13 +34119,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De hoofdtelefoon toestaan je apparaatkaart met deze gelinkte telefoon te delen? De kaart bevat je naam, apparaat-ID en openbare sleutels."
+            "value" : "De primaire telefoon toestaan je apparaatkaart met deze gelinkte telefoon te delen? De kaart bevat je naam, apparaat-ID en openbare sleutels."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zezwolić telefonowi głównemu na udostępnienie Twojej karty urządzenia temu powiązanemu telefonowi? Karta zawiera Twoje imię, identyfikator urządzenia i klucze publiczne."
+            "value" : "Zezwolić telefonowi głównemu na udostępnienie Twojej karty urządzenia temu powiązanemu telefonowi? Karta zawiera nazwę Twojego urządzenia, jego identyfikator i klucze publiczne."
           }
         },
         "pt-BR" : {
@@ -34256,7 +34256,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "संपर्क सहमत है। अपने लिंक किए गए फ़ोन से सिर्फ़ इसी संपर्क का कार्ड शेयर करें?"
+            "value" : "संपर्क सहमत है। सिर्फ़ इसी संपर्क का कार्ड अपने लिंक किए गए फ़ोन के साथ शेयर करें?"
           }
         },
         "hu" : {
@@ -34393,7 +34393,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přijmout kontakt představený vaším hlavním telefonem a zahájit přímou kontrolu klíčů? Tímto postupem neproběhlo osobní setkání."
+            "value" : "Přijmout kontakt představený vaším hlavním telefonem a zahájit přímou kontrolu klíčů? Při tomto postupu neproběhlo osobní setkání."
           }
         },
         "da" : {
@@ -34501,7 +34501,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het door je hoofdtelefoon geïntroduceerde contact accepteren en een rechtstreekse sleutelcontrole starten? Via dit proces hebben jullie elkaar niet persoonlijk ontmoet."
+            "value" : "Het door je primaire telefoon geïntroduceerde contact accepteren en een rechtstreekse sleutelcontrole starten? Via dit proces hebben jullie elkaar niet persoonlijk ontmoet."
           }
         },
         "pl" : {
@@ -34537,7 +34537,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ยอมรับผู้ติดต่อที่โทรศัพท์หลักแนะนำให้รู้จัก และเริ่มการตรวจสอบคีย์โดยตรงหรือไม่ กระบวนการนี้ไม่ได้ทำให้คุณพบกันต่อหน้า"
+            "value" : "ยอมรับผู้ติดต่อที่โทรศัพท์หลักแนะนำให้รู้จัก และเริ่มการตรวจสอบคีย์โดยตรงหรือไม่ ในกระบวนการนี้ คุณยังไม่ได้พบกับผู้ติดต่อนี้ต่อหน้า"
           }
         },
         "tr" : {
@@ -34883,7 +34883,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een rechtstreekse sleutelcontrole met deze gelinkte telefoon starten? De hoofdtelefoon kan die niet namens de gelinkte telefoon beantwoorden."
+            "value" : "Een rechtstreekse sleutelcontrole met deze gelinkte telefoon starten? De primaire telefoon kan die niet namens de gelinkte telefoon beantwoorden."
           }
         },
         "pl" : {
@@ -35020,7 +35020,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इस संपर्क की कुंजी जाँच का जवाब दें और उनसे अपनी कुंजी की पुष्टि करने के लिए कहें?"
+            "value" : "इस संपर्क की कुंजी जाँच का जवाब दें और उनसे कहें कि वे अपनी कुंजी की पुष्टि करें?"
           }
         },
         "hu" : {
@@ -35062,13 +35062,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jawab semakan kunci kenalan ini dan minta mereka mengesahkan kunci mereka?"
+            "value" : "Jawab semakan kunci kenalan ini dan minta kenalan itu mengesahkan kuncinya?"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Svare på nøkkelkontrollen fra denne kontakten og be om at nøkkelen bekreftes?"
+            "value" : "Svare på nøkkelkontrollen fra denne kontakten og be kontakten om å bekrefte nøkkelen sin?"
           }
         },
         "nl" : {
@@ -35271,7 +35271,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodać to urządzenie po bezpośrednim potwierdzeniu klucza? To przedstawienie nie obejmuje porównania osobistego."
+            "value" : "Dodać to urządzenie po bezpośrednim potwierdzeniu klucza? To przedstawienie urządzenia nie obejmuje porównania osobistego."
           }
         },
         "pt-BR" : {
@@ -35647,7 +35647,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stuur dit bestand naar de hoofdtelefoon."
+            "value" : "Stuur dit bestand naar de primaire telefoon."
           }
         },
         "pl" : {
@@ -35999,7 +35999,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "連絡先を追加しました。この最後のファイルを連携した端末に送って、相手側の確認を完了してください。"
+            "value" : "連絡先を追加しました。この最後のファイルを連携した端末に送って、その端末側の確認を完了してください。"
           }
         },
         "ka" : {
@@ -36417,7 +36417,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapisz plik przedstawienia"
+            "value" : "Zapisz plik przedstawienia urządzenia"
           }
         },
         "pt-BR" : {
@@ -36608,7 +36608,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Udostępnij plik przedstawienia"
+            "value" : "Udostępnij plik przedstawienia urządzenia"
           }
         },
         "pt-BR" : {
@@ -39604,7 +39604,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपके मंज़ूरी देने पर यह डिवाइस आपके जवाब पर हस्ताक्षर करता है। डिवाइस “%@” के पास साइन किया गया जवाब रहता है और इसे दूसरे लोगों को दिखाया जा सकता है। वे लोग जाँच सकते हैं कि इस पर इसी डिवाइस ने हस्ताक्षर किए। Pact साइन किया गया जवाब वापस नहीं ले सकता। Pact यह तय नहीं करता कि साइन किए गए जवाब का कोई कानूनी असर है या नहीं।"
+            "value" : "आपके मंज़ूरी देने पर यह डिवाइस आपके जवाब पर हस्ताक्षर करता है। डिवाइस “%@” के पास साइन किया गया जवाब रहता है और वह इसे दूसरे लोगों को दिखा सकता है। वे लोग जाँच सकते हैं कि इस पर इसी डिवाइस ने हस्ताक्षर किए। Pact साइन किया गया जवाब वापस नहीं ले सकता। Pact यह तय नहीं करता कि साइन किए गए जवाब का कोई कानूनी असर है या नहीं।"
           }
         },
         "hu" : {
@@ -39700,7 +39700,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Onayladığınızda bu cihaz yanıtınızı imzalar. İmzalı yanıt %@ adlı cihazda saklanır ve başkalarına gösterilebilir. Bu kişiler yanıtı bu cihazın imzaladığını kontrol edebilir. Pact imzalı bir yanıtı geri alamaz. Pact imzalı bir yanıtın hukuki sonuç doğurup doğurmadığına karar vermez."
+            "value" : "Onayladığınızda bu cihaz yanıtınızı imzalar. %@, imzalı yanıtı saklar ve başkalarına gösterebilir. Bu kişiler yanıtı bu cihazın imzaladığını kontrol edebilir. Pact imzalı bir yanıtı geri alamaz. Pact imzalı bir yanıtın hukuki sonuç doğurup doğurmadığına karar vermez."
           }
         },
         "uk" : {
@@ -42386,7 +42386,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đang chờ thiết bị cho phép"
+            "value" : "Đang chờ xác thực trên thiết bị"
           }
         },
         "zh-Hans" : {
@@ -47262,7 +47262,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La risposta è alla tua richiesta attuale"
+            "value" : "La risposta corrisponde alla tua richiesta attuale"
           }
         },
         "ja" : {
@@ -47835,7 +47835,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La risposta non è alla tua richiesta attuale"
+            "value" : "La risposta non corrisponde alla tua richiesta attuale"
           }
         },
         "ja" : {
@@ -48116,7 +48116,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dữ liệu khóa là hiện hành"
+            "value" : "Dữ liệu khóa còn hiện hành"
           }
         },
         "zh-Hans" : {
@@ -49437,7 +49437,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Urządzenie odpowiedzi"
+            "value" : "Urządzenie odpowiadające"
           }
         },
         "pt-BR" : {
@@ -49467,7 +49467,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "อุปกรณ์ของคำตอบ"
+            "value" : "อุปกรณ์ที่ตอบ"
           }
         },
         "tr" : {
@@ -51430,7 +51430,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mødes personligt for at parre jeres telefoner."
+            "value" : "Mød hinanden personligt for at parre jeres telefoner."
           }
         },
         "de" : {
@@ -51526,7 +51526,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Møtes personlig for å parkoble telefonene."
+            "value" : "Møt hverandre personlig for å parkoble telefonene."
           }
         },
         "nl" : {
@@ -56957,7 +56957,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يجب إظهار هذا الرمز"
+            "value" : "إظهار هذا الرمز"
           }
         },
         "cs" : {
@@ -57548,7 +57548,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anderes Telefon hat ihn gescannt"
+            "value" : "Das andere Telefon hat ihn gescannt"
           }
         },
         "el" : {
@@ -58366,7 +58366,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact memerlukan kamera untuk memindai kode. Izinkan akses kamera di setelan Android."
+            "value" : "Pact memerlukan kamera untuk memindai kode. Izinkan akses kamera di Pengaturan."
           }
         },
         "it" : {
@@ -58557,7 +58557,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka setelan"
+            "value" : "Buka Pengaturan"
           }
         },
         "it" : {
@@ -58838,7 +58838,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Порівняйте код %lld з %lld"
+            "value" : "Порівняйте код (%lld з %lld)"
           }
         },
         "vi" : {
@@ -60258,7 +60258,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הטלפון הזה שמר את איש הקשר. יש להמתין עד שגם בטלפון השני יוסיפו אותך, ואז להקיש על סיום."
+            "value" : "הטלפון הזה שמר את איש הקשר. יש להמתין עד שגם בטלפון השני יוסיפו אותך, ואז להקיש על ״סיום״."
           }
         },
         "hi" : {
@@ -60622,7 +60622,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los códigos son distintos. No se guardó nada. Comiencen de nuevo cuando se reúnan en persona y escanea el código directamente del otro teléfono."
+            "value" : "Los códigos son distintos. No se guardó nada. Comiencen de nuevo cuando se reúnan en persona y escaneen el código directamente del otro teléfono."
           }
         },
         "fi" : {
@@ -61362,7 +61362,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bed %@ bekræfte at have bedt om denne overførsel."
+            "value" : "Spørg %@, om personen har bedt om denne overførsel."
           }
         },
         "de" : {
@@ -61404,7 +61404,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בקשה מהמכשיר ⁨%@⁩ לציין אם ההעברה הזו התבקשה ממנו."
+            "value" : "בקשה מהמכשיר ⁨%@⁩ לציין אם הוא ביקש את ההעברה הזו."
           }
         },
         "hi" : {
@@ -61452,13 +61452,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanya %@ sama ada mereka meminta pindahan ini."
+            "value" : "Tanya %@ sama ada dia meminta pindahan ini."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spør %@ om forespørselen om denne overføringen kom derfra."
+            "value" : "Spør %@ om det var vedkommende som ba om denne overføringen."
           }
         },
         "nl" : {
@@ -61488,7 +61488,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Спросите, запрашивал ли контакт «%@» этот перевод."
+            "value" : "Уточните у контакта «%@», действительно ли это его просьба о переводе."
           }
         },
         "sv" : {
@@ -63684,7 +63684,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poista valmiiden historia"
+            "value" : "Poista valmiiden pyyntöjen historia"
           }
         },
         "fr" : {
@@ -64956,7 +64956,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đến"
+            "value" : "Yêu cầu đến"
           }
         },
         "zh-Hans" : {
@@ -65147,7 +65147,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đi"
+            "value" : "Yêu cầu gửi đi"
           }
         },
         "zh-Hans" : {
@@ -66394,7 +66394,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Approvata"
+            "value" : "Richiesta approvata"
           }
         },
         "ja" : {
@@ -68125,7 +68125,7 @@
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "მეორე მოწყობილობა გაუქმებას არ მიიღებს."
+            "value" : "მეორე მოწყობილობას გაუქმების შესახებ შეტყობინება არ გაეგზავნება."
           }
         },
         "ko" : {
@@ -68817,7 +68817,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ergebnis unbekannt. Entsperren Sie und prüfen Sie den gespeicherten Stand."
+            "value" : "Ergebnis unbekannt. Entsperren Sie Kontakte und Anfragen. Prüfen Sie dann den gespeicherten Stand."
           }
         },
         "el" : {
@@ -70154,7 +70154,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entsperren Sie, um die Datei zu prüfen."
+            "value" : "Entsperren Sie Kontakte und Anfragen, um die Datei zu prüfen."
           }
         },
         "el" : {
@@ -70996,7 +70996,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "두 앱을 모두 열어 두세요. Android는 해당 코드를 스캔하세요. iPhone 두 대는 한쪽에 코드를 표시하고 다른 쪽에서 스캔하세요."
+            "value" : "두 앱을 모두 열어 두세요. 상대가 Android 휴대전화라면 그 휴대전화의 코드를 스캔하세요. iPhone 두 대라면 한쪽에 코드를 표시하고 다른 쪽에서 스캔하세요."
           }
         },
         "ms" : {
@@ -71682,7 +71682,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verbindung und Übertragung laufen…"
+            "value" : "Verbindung und Übertragung laufen …"
           }
         },
         "el" : {
@@ -74553,7 +74553,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιλεγμένη"
+            "value" : "Επιλεγμένο"
           }
         },
         "en" : {
@@ -75216,7 +75216,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoofdtelefoon · Bewijs openen"
+            "value" : "Primaire telefoon · Bewijs openen"
           }
         },
         "pl" : {
@@ -75598,7 +75598,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stuur het bewijs naar je hoofdtelefoon. Open daarna de ondertekende link ervan op de nieuwe telefoon."
+            "value" : "Stuur het bewijs naar je primaire telefoon. Open daarna de ondertekende link ervan op de nieuwe telefoon."
           }
         },
         "pl" : {
@@ -75789,7 +75789,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoofdtelefoon en gelinkte telefoon"
+            "value" : "Primaire telefoon en gelinkte telefoon"
           }
         },
         "pl" : {
@@ -77239,7 +77239,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archivo cifrado"
+            "value" : "Archivo de respaldo cifrado"
           }
         },
         "fi" : {
@@ -78003,7 +78003,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guardar el archivo cifrado"
+            "value" : "Guardar el archivo de respaldo cifrado"
           }
         },
         "fi" : {
@@ -78194,7 +78194,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crear un archivo cifrado"
+            "value" : "Crear un archivo de respaldo cifrado"
           }
         },
         "fi" : {
@@ -79149,7 +79149,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir un archivo cifrado"
+            "value" : "Abrir un archivo de respaldo cifrado"
           }
         },
         "fi" : {
@@ -79824,7 +79824,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тактильный отклик был включён."
+            "value" : "Тактильные сигналы были включены."
           }
         },
         "sv" : {
@@ -80015,7 +80015,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тактильный отклик был выключен."
+            "value" : "Тактильные сигналы были выключены."
           }
         },
         "sv" : {
@@ -80176,7 +80176,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bruk denne innstillingen til omstart"
+            "value" : "Bruk denne innstillingen frem til omstart"
           }
         },
         "nl" : {
@@ -80659,7 +80659,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benachrichtigungen zu Anfragen"
+            "value" : "Mitteilungen zu Anfragen"
           }
         },
         "el" : {
@@ -80785,7 +80785,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aviseringar om förfrågningar"
+            "value" : "Notiser om förfrågningar"
           }
         },
         "th" : {
@@ -81059,7 +81059,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir los ajustes de notificaciones"
+            "value" : "Abrir la configuración de notificaciones"
           }
         },
         "fi" : {
@@ -82229,7 +82229,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "पेयर किया गया iPhone चुनें। दोनों लोगों को iCloud चाहिए। हर दिशा वैकल्पिक है।"
+            "value" : "पेयर किया गया iPhone चुनें। दोनों लोगों को iCloud चाहिए। अलर्ट पाना और भेजना, दोनों वैकल्पिक हैं।"
           }
         },
         "hu" : {
@@ -82486,7 +82486,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Apple vê as contas, os horários e as marcas. Outros usuários do app podem ler as marcas públicas, os horários e o ID do criador. Eles poderiam enviar alertas indesejados."
+            "value" : "A Apple vê as contas, os horários e as etiquetas. Outros usuários do app podem ler as etiquetas públicas, os horários e o ID do criador. Eles poderiam enviar alertas indesejados."
           }
         },
         "ro" : {
@@ -88126,7 +88126,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprueba ambas huellas digitales con una fuente independiente. Tu respuesta registra tu decisión. No cambia la confianza."
+            "value" : "Comprueba ambas huellas digitales de clave con una fuente independiente. Tu respuesta registra tu decisión. No cambia la confianza."
           }
         },
         "fi" : {
@@ -90305,7 +90305,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voorstel tot toevoegen goedkeuren"
+            "value" : "Voorstel om een apparaat toe te voegen goedkeuren"
           }
         },
         "pl" : {
@@ -90496,7 +90496,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voorstel tot intrekken goedkeuren"
+            "value" : "Voorstel om een apparaat in te trekken goedkeuren"
           }
         },
         "pl" : {
@@ -91146,7 +91146,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فتح ملف .pactinvite"
+            "value" : "فتح ملف ⁦.pactinvite⁩"
           }
         },
         "cs" : {
@@ -91964,7 +91964,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שני המכשירים תואמים לאנשי הקשר שהוספו אצלך פנים אל פנים. יש לחתום רק אם את שני האנשים מוכרים לך והם ביקשו ממך להכיר ביניהם."
+            "value" : "שני המכשירים תואמים לאנשי הקשר שהוספו אצלך פנים אל פנים. יש לחתום רק אם שני האנשים מוכרים לך והם ביקשו ממך להכיר ביניהם."
           }
         },
         "hi" : {
@@ -92030,7 +92030,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oba urządzenia pasują do Twoich kontaktów zweryfikowanych osobiście. Podpisz tylko wtedy, gdy znasz obie osoby i masz od nich prośbę o przedstawienie."
+            "value" : "Oba urządzenia pasują do Twoich kontaktów zweryfikowanych osobiście. Podpisz tylko wtedy, gdy znasz obie osoby i obie poprosiły Cię o przedstawienie ich sobie."
           }
         },
         "pt-BR" : {
@@ -92221,7 +92221,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wyślij to podpisane przedstawienie obu osobom. Każda musi wybrać Ciebie jako świadka."
+            "value" : "Wyślij to podpisane przedstawienie urządzeń obu osobom. Każda musi wybrać Ciebie jako świadka."
           }
         },
         "pt-BR" : {
@@ -93062,7 +93062,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tento kód mám ze samostatného chatu, který byl ověřený už dříve"
+            "value" : "Tento kód mám ze samostatného chatu, který mám ověřený už dříve"
           }
         },
         "da" : {
@@ -93582,7 +93582,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Signera endast för kontaktkontroller"
+            "value" : "Kontrollera och signera endast för kontaktkontroller"
           }
         },
         "th" : {
@@ -93671,7 +93671,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pyydä apua tutulta"
+            "value" : "Pyydä apua yhteiseltä yhteyshenkilöltä"
           }
         },
         "fr" : {
@@ -93791,7 +93791,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попросити спільний контакт"
+            "value" : "Звернутися до спільного контакту"
           }
         },
         "vi" : {
@@ -93922,7 +93922,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hantar permintaan ini kepada seseorang yang telah menyemak kedua-dua peranti secara bersemuka. Minta mereka membukanya dengan “Perkenalkan dua orang” dan menghantar fail yang ditandatangani kepada anda berdua."
+            "value" : "Hantar permintaan ini kepada seseorang yang telah menyemak kedua-dua peranti secara bersemuka. Minta orang itu membukanya dengan “Perkenalkan dua orang” dan menghantar fail yang ditandatangani kepada anda berdua."
           }
         },
         "nb" : {
@@ -93946,7 +93946,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Envie esta solicitação a alguém que conferiu os dois dispositivos presencialmente. Peça que essa pessoa a abra com “Apresentar duas pessoas” e envie o arquivo assinado às duas pessoas."
+            "value" : "Envie esta solicitação a alguém que conferiu os dois dispositivos presencialmente. Peça que essa pessoa a abra com “Apresentar duas pessoas” e envie o arquivo assinado a vocês dois."
           }
         },
         "ro" : {
@@ -94113,7 +94113,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pilih saksi anda dan buka fail mereka yang ditandatangani"
+            "value" : "Pilih saksi anda dan buka failnya yang ditandatangani"
           }
         },
         "nb" : {
@@ -94513,7 +94513,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podpisz to przedstawienie"
+            "value" : "Podpisz to przedstawienie urządzeń"
           }
         },
         "pt-BR" : {
@@ -95295,7 +95295,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Устройство отправителя просит проверить связь. Ответить?"
+            "value" : "Устройство отправителя запрашивает проверку контакта. Ответить?"
           }
         },
         "sv" : {
@@ -98148,7 +98148,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solicitações abertas"
+            "value" : "Abrir solicitações"
           }
         },
         "ro" : {
@@ -98196,7 +98196,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "进行中的请求"
+            "value" : "打开请求"
           }
         },
         "zh-Hant" : {
@@ -98440,7 +98440,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dispositivos y ajustes"
+            "value" : "Dispositivos y configuración"
           }
         },
         "fi" : {
@@ -99562,7 +99562,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mødes personligt til to runder. I hver runde scanner I hinandens telefoner og sammenligner 16 rækker med otte tegn."
+            "value" : "Mød hinanden personligt til to runder. I hver runde scanner I hinandens telefoner og sammenligner 16 rækker med otte tegn."
           }
         },
         "de" : {
@@ -99658,7 +99658,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Møtes personlig og gjennomfør to runder. Skann hverandres telefoner i hver runde og sammenlign 16 rader med åtte tegn."
+            "value" : "Møt hverandre personlig og gjennomfør to runder. Skann hverandres telefoner i hver runde og sammenlign 16 rader med åtte tegn."
           }
         },
         "nl" : {
@@ -101281,7 +101281,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For eksempel 1200.50. Brug ikke tusindtalsseparator."
+            "value" : "For eksempel 1200,50. Brug ikke tusindtalsseparator."
           }
         },
         "de" : {
@@ -101317,7 +101317,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Par exemple, 1200.50. Sans séparateur de milliers."
+            "value" : "Par exemple, 1200,50. Sans séparateur de milliers."
           }
         },
         "he" : {
@@ -101395,7 +101395,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por exemplo, 1200.50. Não separe os milhares."
+            "value" : "Por exemplo, 1200,50. Não separe os milhares."
           }
         },
         "ro" : {
@@ -102022,7 +102022,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "普通請求"
+            "value" : "一般請求"
           }
         }
       }
@@ -103818,7 +103818,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nyissa meg az eszköz-összekapcsolásokat a bizalmi előzmények ellenőrzéséhez"
+            "value" : "Nyissa meg az „Eszközök összekapcsolása” részt a bizalmi előzmények ellenőrzéséhez"
           }
         },
         "id" : {
@@ -104445,7 +104445,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybierz telefon, aby wznowić przedstawienie"
+            "value" : "Wybierz telefon, aby wznowić przedstawienie urządzenia"
           }
         },
         "pt-BR" : {
@@ -105012,7 +105012,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verzoek controleren en opnieuw sturen"
+            "value" : "Verzoek controleren vóór het opnieuw sturen"
           }
         },
         "pl" : {
@@ -105203,7 +105203,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antwoord controleren en opnieuw sturen"
+            "value" : "Antwoord controleren vóór het opnieuw sturen"
           }
         },
         "pl" : {
@@ -105406,7 +105406,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aguardando uma resposta · Solicitações abertas"
+            "value" : "Aguardando uma resposta · Abrir solicitações"
           }
         },
         "ro" : {
@@ -105454,7 +105454,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在等待回复 · 进行中的请求"
+            "value" : "正在等待回复 · 打开请求"
           }
         },
         "zh-Hant" : {
@@ -105579,7 +105579,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bare kontaktkontroller er tilgjengelige. Møtes personlig for betalinger. En invitasjon varer i 24 timer. Del den privat. Den inneholder enhetsnavnet, ID-en og de offentlige nøklene dine. Private nøkler blir værende her."
+            "value" : "Bare kontaktkontroller er tilgjengelige. Møt hverandre personlig for betalinger. En invitasjon varer i 24 timer. Del den privat. Den inneholder enhetsnavnet, ID-en og de offentlige nøklene dine. Private nøkler blir værende her."
           }
         },
         "nl" : {
@@ -105937,13 +105937,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "確認済みのチャットは自分で開いてください。招待内のリンクは開かないでください。両方の確認には、この別のチャットを使ってください。そのようなチャットがない場合は、共通の証人を利用するか、後で続けてください。"
+            "value" : "検証済みのチャットは自分で開いてください。招待内のリンクは開かないでください。両方の確認には、この別のチャットを使ってください。そのようなチャットがない場合は、共通の証人を利用するか、後で続けてください。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "დამოწმებული ჩატი თავად გახსენით. მოწვევაში მოცემულ ბმულს ნუ გადახვალთ. ორივე შემოწმებისთვის ეს ცალკე ჩატი გამოიყენეთ. თუ ასეთი არ გაქვთ, გამოიყენეთ საერთო მოწმე ან მოგვიანებით გააგრძელეთ."
+            "value" : "დამოწმებული ჩატი თავად გახსენით. მოწვევაში მოცემულ ბმულზე ნუ გადახვალთ. ორივე შემოწმებისთვის ეს ცალკე ჩატი გამოიყენეთ. თუ ასეთი არ გაქვთ, გამოიყენეთ საერთო მოწმე ან მოგვიანებით გააგრძელეთ."
           }
         },
         "ko" : {
@@ -106785,7 +106785,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kiểm tra 1 trên 2. Mỗi người gửi mã Pact của riêng mình. Hai mã khác nhau. Dán toàn bộ tin nhắn bạn nhận được."
+            "value" : "Kiểm tra 1 trên 2. Mỗi người gửi mã Pact của riêng mình. Hai mã sẽ khác nhau. Dán toàn bộ tin nhắn bạn nhận được."
           }
         },
         "zh-Hans" : {
@@ -106928,7 +106928,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wróć do pierwotnego czatu z plikami. Każda osoba musi wysłać swoje przedstawienie i otworzyć plik drugiej osoby."
+            "value" : "Wróć do pierwotnego czatu z plikami. Każda osoba musi wysłać przedstawienie swojego urządzenia i otworzyć plik drugiej osoby."
           }
         },
         "pt-BR" : {
@@ -107202,7 +107202,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontakten afventer. Udveksl signerede bekræftelser i den oprindelige filchat. Begge skal åbne den andens bekræftelse."
+            "value" : "Kontakten afventer bekræftelse. Udveksl signerede bekræftelser i den oprindelige filchat. Begge skal åbne den andens bekræftelse."
           }
         },
         "de" : {
@@ -107244,7 +107244,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "איש הקשר ממתין. יש להחליף אישורים חתומים בצ׳אט הקבצים המקורי. שני הצדדים צריכים לפתוח את האישור של הצד השני."
+            "value" : "הוספת איש הקשר עדיין לא הושלמה. יש להחליף אישורים חתומים בצ׳אט הקבצים המקורי. שני הצדדים צריכים לפתוח את האישור של הצד השני."
           }
         },
         "hi" : {
@@ -107298,7 +107298,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontakten venter. Utveksle signerte bekreftelser i den opprinnelige filchatten. Begge personer må åpne den andres bekreftelse."
+            "value" : "Kontakten er ikke lagt til ennå. Utveksle signerte bekreftelser i den opprinnelige filchatten. Begge personer må åpne den andres bekreftelse."
           }
         },
         "nl" : {
@@ -107310,7 +107310,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontakt oczekuje. Wymieńcie się podpisanymi potwierdzeniami w pierwotnym czacie z plikami. Każda osoba musi otworzyć potwierdzenie drugiej osoby."
+            "value" : "Kontakt czeka na potwierdzenie. Wymieńcie się podpisanymi potwierdzeniami w pierwotnym czacie z plikami. Każda osoba musi otworzyć potwierdzenie drugiej osoby."
           }
         },
         "pt-BR" : {
@@ -107519,7 +107519,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У вас контакт сохранён только для проверки связи. Уточните, есть ли вы в контактах на другом телефоне."
+            "value" : "Этот человек сохранён на этом устройстве только для проверки контакта. Уточните, есть ли вы в контактах на другом телефоне."
           }
         },
         "sv" : {
@@ -108689,7 +108689,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виберіть два різні канали або попросіть спільний контакт. Pact не може перевірити чат чи доставку."
+            "value" : "Виберіть два різні канали або зверніться до спільного контакту. Pact не може перевірити чат чи доставку."
           }
         },
         "vi" : {
@@ -110437,7 +110437,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إذا لم يظهر Pact في القائمة، فيجب حفظ المرفق، ثم العودة إلى جهات الاتصال، وفتح القفل، وفتح ملف .pactinvite. لا يجوز مسح صورة QR معاد توجيهها."
+            "value" : "إذا لم يظهر Pact في القائمة، فيجب حفظ المرفق، ثم العودة إلى جهات الاتصال، وفتح القفل، وفتح ملف ⁦.pactinvite⁩. لا يجوز مسح صورة QR معاد توجيهها."
           }
         },
         "cs" : {
@@ -110455,7 +110455,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fehlt Pact im Menü, speichern Sie den Anhang. Kehren Sie zu Kontakte zurück, entsperren Sie und öffnen Sie die .pactinvite-Datei. Scannen Sie niemals ein weitergeleitetes QR-Bild."
+            "value" : "Fehlt Pact im Menü, speichern Sie den Anhang. Kehren Sie zu Kontakte zurück, entsperren Sie die Kontakte und öffnen Sie die .pactinvite-Datei. Scannen Sie niemals ein weitergeleitetes QR-Bild."
           }
         },
         "el" : {
@@ -110497,7 +110497,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मेन्यू में Pact न हो तो अटैचमेंट सेव करें। संपर्क पर लौटें, अनलॉक करें और .pactinvite फ़ाइल खोलें। फ़ॉरवर्ड की गई QR इमेज कभी स्कैन न करें।"
+            "value" : "मेन्यू में Pact न हो तो अटैचमेंट सेव करें। “संपर्क” पर लौटें, अनलॉक करें और .pactinvite फ़ाइल खोलें। फ़ॉरवर्ड की गई QR इमेज कभी स्कैन न करें।"
           }
         },
         "hu" : {
@@ -110527,7 +110527,7 @@
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "თუ Pact მენიუში არ ჩანს, შეინახეთ დანართი. დაბრუნდით „კონტაქტებში“, გახსენით საცავი და შემდეგ .pactinvite ფაილი. გადმოგზავნილი QR-გამოსახულება არასდროს დაასკანეროთ."
+            "value" : "თუ Pact მენიუში არ ჩანს, შეინახეთ დანართი. დაბრუნდით „კონტაქტებში“, გახსენით კონტაქტები და შემდეგ .pactinvite ფაილი. გადმოგზავნილი QR-გამოსახულება არასდროს დაასკანეროთ."
           }
         },
         "ko" : {
@@ -110599,7 +110599,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Якщо Pact немає в меню, збережіть вкладення. Поверніться в «Контакти», відімкніть сховище та відкрийте файл .pactinvite. Ніколи не скануйте переслане зображення QR."
+            "value" : "Якщо Pact немає в меню, збережіть вкладення. Поверніться в «Контакти», відімкніть їх і відкрийте файл .pactinvite. Ніколи не скануйте переслане зображення QR."
           }
         },
         "vi" : {
@@ -111512,7 +111512,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3/5 · Przedstawienie"
+            "value" : "3/5 · Przedstawienie urządzenia"
           }
         },
         "pt-BR" : {
@@ -112610,7 +112610,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Balasan saya sudah dibuka"
+            "value" : "Pihak lain sudah membuka balasan saya"
           }
         },
         "it" : {
@@ -112640,7 +112640,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mereka telah membuka balasan saya"
+            "value" : "Dia telah membuka balasan saya"
           }
         },
         "nb" : {
@@ -113231,7 +113231,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wyślij plik przedstawienia"
+            "value" : "Wyślij plik przedstawienia urządzenia"
           }
         },
         "pt-BR" : {
@@ -113804,7 +113804,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wyślij podpisane przedstawienie obu osobom"
+            "value" : "Wyślij podpisane przedstawienie urządzeń obu osobom"
           }
         },
         "pt-BR" : {
@@ -114168,7 +114168,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka perkenalan mereka"
+            "value" : "Buka perkenalannya"
           }
         },
         "nb" : {
@@ -114186,7 +114186,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz przedstawienie drugiej osoby"
+            "value" : "Otwórz przedstawienie urządzenia drugiej osoby"
           }
         },
         "pt-BR" : {
@@ -114359,7 +114359,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka pengesahan mereka"
+            "value" : "Buka pengesahannya"
           }
         },
         "nb" : {
@@ -114466,13 +114466,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wurde der vorherige Schritt verpasst?"
+            "value" : "Hat die andere Person den vorherigen Schritt verpasst?"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν έλαβε το προηγούμενο βήμα;"
+            "value" : "Το άλλο άτομο δεν έλαβε το προηγούμενο βήμα;"
           }
         },
         "en" : {
@@ -114550,7 +114550,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adakah mereka terlepas langkah sebelumnya?"
+            "value" : "Adakah dia terlepas langkah sebelumnya?"
           }
         },
         "nb" : {
@@ -115021,7 +115021,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يجب لصق الرسالة الكاملة التي تبدأ بـ pact-check1:"
+            "value" : "يجب لصق الرسالة الكاملة التي تبدأ بـ ⁦pact-check1:⁩"
           }
         },
         "cs" : {
@@ -115075,7 +115075,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש להדביק את ההודעה המלאה שמתחילה ב-pact-check1:"
+            "value" : "יש להדביק את ההודעה המלאה שמתחילה ב-pact-check1:‎"
           }
         },
         "hi" : {
@@ -115212,7 +115212,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يجب لصق الرسالة الكاملة التي تبدأ بـ pact-check2:"
+            "value" : "يجب لصق الرسالة الكاملة التي تبدأ بـ ⁦pact-check2:⁩"
           }
         },
         "cs" : {
@@ -115266,7 +115266,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש להדביק את ההודעה המלאה שמתחילה ב-pact-check2:"
+            "value" : "יש להדביק את ההודעה המלאה שמתחילה ב-pact-check2:‎"
           }
         },
         "hi" : {
@@ -116561,7 +116561,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen egnet kontakt. Begge personer skal have parret med det samme vidne personligt. Mødes personligt, eller fortsæt senere."
+            "value" : "Ingen egnet kontakt. Begge personer skal have parret med det samme vidne personligt. Mød hinanden personligt, eller fortsæt senere."
           }
         },
         "de" : {
@@ -116657,7 +116657,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen aktuell kontakt. Begge personer må ha parkoblet med det samme vitnet ved personlig møte. Møtes personlig eller fortsett senere."
+            "value" : "Ingen aktuell kontakt. Begge personer må ha parkoblet med det samme vitnet ved personlig møte. Møt hverandre personlig eller fortsett senere."
           }
         },
         "nl" : {
@@ -117875,7 +117875,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請確認聊天。Pact 無法驗證是否送達。"
+            "value" : "請查看聊天。Pact 無法驗證是否送達。"
           }
         }
       }
@@ -118531,7 +118531,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saya konfirmasi bahwa saya meminta"
+            "value" : "Saya mengonfirmasi bahwa saya meminta"
           }
         },
         "it" : {
@@ -119122,7 +119122,7 @@
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ტელეფონი დაკარგე"
+            "value" : "ტელეფონი დავკარგე"
           }
         },
         "ko" : {
@@ -119265,7 +119265,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lähetä toisella puhelimella tallennettu mitätöinti yhteyshenkilöillesi tai pyydä heitä estämään kadonnut puhelin. Jos puhelin on linkitetty, mitätöi se pääpuhelimen Luottamushistoriassa ja jaa päivitys yhteyshenkilöille, jotka tuntevat molemmat puhelimet."
+            "value" : "Lähetä tallennettu mitätöinti yhteyshenkilöillesi toiselta puhelimelta tai pyydä heitä estämään kadonnut puhelin. Jos puhelin on linkitetty, mitätöi se pääpuhelimen Luottamushistoriassa ja jaa päivitys yhteyshenkilöille, jotka tuntevat molemmat puhelimet."
           }
         },
         "fr" : {
@@ -119289,7 +119289,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Egy másik telefonról küldje el a mentett visszavonást a névjegyeinek, vagy kérje meg őket, hogy tiltsák le az elveszett telefont. Összekapcsolt telefon esetén vonja vissza az elsődleges telefon Bizalmi előzmények részében, és ossza meg a frissítést azokkal a névjegyekkel, akik mindkét telefont ismerik."
+            "value" : "Egy másik telefonról küldje el a mentett visszavonást a névjegyeinek, vagy kérje meg őket, hogy tiltsák le az elveszett telefont. Összekapcsolt telefon esetén azt az elsődleges telefonon vonja vissza a Bizalmi előzmények részben, és ossza meg a frissítést azokkal a névjegyekkel, akik mindkét telefont ismerik."
           }
         },
         "id" : {
@@ -119337,7 +119337,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stuur vanaf een andere telefoon de opgeslagen intrekking naar je contacten of vraag ze de verloren telefoon te blokkeren. Trek een gelinkte telefoon in via de Vertrouwensgeschiedenis op de hoofdtelefoon en deel de update met contacten die beide telefoons kennen."
+            "value" : "Stuur vanaf een andere telefoon de opgeslagen intrekking naar je contacten of vraag ze de verloren telefoon te blokkeren. Trek een gelinkte telefoon in via de Vertrouwensgeschiedenis op de primaire telefoon en deel de update met contacten die beide telefoons kennen."
           }
         },
         "pl" : {
@@ -119361,7 +119361,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "С другого телефона передайте контактам сохранённый код отзыва или попросите заблокировать потерянный телефон. Доверие к связанному телефону отзовите в истории доверия на основном. Передайте обновление тем, кто знает оба устройства."
+            "value" : "С другого телефона передайте контактам сохранённый код отзыва или попросите заблокировать потерянный телефон. Доверие к связанному телефону отзовите на основном телефоне в разделе «История доверия». Передайте обновление тем, кто знает оба устройства."
           }
         },
         "sv" : {
@@ -119641,7 +119641,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En este teléfono, guarda un archivo cifrado y una revocación firmada. Guarda los dos archivos y la clave del archivo cifrado en tres lugares distintos."
+            "value" : "En este teléfono, guarda un archivo de respaldo cifrado y una revocación firmada. Guarda los dos archivos y la clave del archivo de respaldo en tres lugares distintos."
           }
         },
         "fi" : {
@@ -120316,7 +120316,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно. Откройте сохранённые запросы и проверьте «Историю»."
+            "value" : "Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно. Откройте сохранённые запросы и проверьте раздел «История»."
           }
         },
         "sv" : {
@@ -120334,7 +120334,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact yanıtın kaydedilip kaydedilmediğini doğrulayamıyor. Yeniden karar vermeyin. Kayıtlı isteklerin kilidini açıp Geçmiş’i kontrol edin."
+            "value" : "Pact yanıtın kaydedilip kaydedilmediğini teyit edemiyor. Yeniden karar vermeyin. Kayıtlı isteklerin kilidini açıp Geçmiş’i kontrol edin."
           }
         },
         "uk" : {
@@ -121235,7 +121235,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telefon ini berjalan dalam mod setempat. Anda tidak boleh menggandingkan peranti, memulihkan kenalan atau menarik balik kepercayaan terhadap telefon di sini. Kunci peti besi hanya melindungi peti besi pada telefon ini."
+            "value" : "Telefon ini berjalan dalam mod setempat. Anda tidak boleh menggandingkan peranti, memulihkan kenalan atau menarik balik kepercayaan terhadap telefon di sini. Mengunci peti besi hanya melindungi peti besi pada telefon ini."
           }
         },
         "nb" : {
@@ -121301,7 +121301,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Điện thoại này đang chạy ở chế độ cục bộ. Bạn không thể ghép đôi thiết bị, khôi phục liên hệ hay thu hồi điện thoại tại đây. Khóa két chỉ bảo vệ két trên điện thoại này."
+            "value" : "Điện thoại này đang chạy ở chế độ cục bộ. Bạn không thể ghép đôi thiết bị, khôi phục liên hệ hay thu hồi điện thoại tại đây. Việc khóa két chỉ bảo vệ két trên điện thoại này."
           }
         },
         "zh-Hans" : {
@@ -121874,7 +121874,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở khóa Liên hệ riêng để dùng bản lưu trữ và công cụ thiết bị. Khóa két không thu hồi điện thoại."
+            "value" : "Mở khóa Liên hệ riêng để dùng bản lưu trữ và công cụ thiết bị. Việc khóa két không thu hồi điện thoại."
           }
         },
         "zh-Hans" : {
@@ -123676,7 +123676,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इस कुंजी के बिना कोई आर्काइव नहीं खोल सकता। Pact इसे दोबारा नहीं दिखा सकता।"
+            "value" : "इस कुंजी के बिना यह आर्काइव कोई भी नहीं खोल सकता। Pact इसे दोबारा नहीं दिखा सकता।"
           }
         },
         "hu" : {
@@ -124016,7 +124016,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geben Sie die 64 Zeichen ein. Verwenden Sie 0–9 und kleine a–f. Leerzeichen sind erlaubt."
+            "value" : "Geben Sie die 64 Zeichen ein. Verwenden Sie 0–9 und die Kleinbuchstaben a–f. Leerzeichen sind erlaubt."
           }
         },
         "el" : {
@@ -124207,7 +124207,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Schlüssel enthält ein ungültiges Zeichen. Verwenden Sie nur 0–9 und kleine a–f."
+            "value" : "Der Schlüssel enthält ein ungültiges Zeichen. Verwenden Sie nur 0–9 und die Kleinbuchstaben a–f."
           }
         },
         "el" : {
@@ -124577,7 +124577,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přidáváte zařízení „%@“ jako kontakt. Můžete si navzájem posílat ověření kontaktu, otázky k platbám a návrhy akcí. Každou odpověď je nutné potvrdit na telefonu, který odpovídá. Kontakt přidejte, jen po porovnání obou kódů s osobou, která je přímo před vámi."
+            "value" : "Přidáváte zařízení „%@“ jako kontakt. Můžete si navzájem posílat ověření kontaktu, otázky k platbám a návrhy akcí. Každou odpověď je nutné potvrdit na telefonu, který odpovídá. Kontakt přidejte jen po porovnání obou kódů s osobou, která je přímo před vámi."
           }
         },
         "da" : {
@@ -124762,7 +124762,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يطلب فحص جهة الاتصال من الهاتف الآخر تأكيد أنه لا يزال الهاتف الذي أقرنت معه. لا يحدد هوية الشخص الذي يحمله."
+            "value" : "يطلب فحص جهة الاتصال من الهاتف الآخر تأكيد أنه لا يزال الهاتف الذي أجريت الإقران معه. لا يحدد هوية الشخص الذي يحمله."
           }
         },
         "cs" : {
@@ -124780,7 +124780,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Kontaktprüfung bittet das andere Telefon zu bestätigen, dass es noch das Telefon ist, mit dem Sie gekoppelt haben. Sie identifiziert nicht die Person, die es in der Hand hält."
+            "value" : "Eine Kontaktprüfung bittet das andere Telefon zu bestätigen, dass es noch das Telefon ist, mit dem Sie sich gekoppelt haben. Sie identifiziert nicht die Person, die es in der Hand hält."
           }
         },
         "el" : {
@@ -124846,7 +124846,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "連絡先確認は、ペアリングした端末と同じ端末のままかどうかを、相手の端末に確認を求めます。端末を持っている人が誰かは特定しません。"
+            "value" : "連絡先確認では、ペアリングしたときと同じ端末のままであることを確認するよう、相手の端末に求めます。端末を持っている人が誰かは特定しません。"
           }
         },
         "ka" : {
@@ -126708,7 +126708,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demasiados intentos. Bloquea el dispositivo, desbloquéalo con su código e intenta de nuevo."
+            "value" : "Demasiados intentos. Bloquea la pantalla del dispositivo, desbloquéalo con su código e intenta de nuevo."
           }
         },
         "fi" : {
@@ -126750,7 +126750,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Troppi tentativi. Blocca il dispositivo, sbloccalo con il codice, poi riprova."
+            "value" : "Troppi tentativi. Blocca lo schermo del dispositivo, poi sbloccalo con il codice e riprova."
           }
         },
         "ja" : {
@@ -126798,13 +126798,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tentativas demais. Bloqueie o dispositivo, desbloqueie-o com o código dele e tente de novo."
+            "value" : "Tentativas demais. Bloqueie a tela do dispositivo, desbloqueie-o com o código dele e tente de novo."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prea multe încercări. Blochează dispozitivul, deblochează-l cu codul lui de acces, apoi încearcă din nou."
+            "value" : "Prea multe încercări. Blochează ecranul dispozitivului, deblochează dispozitivul cu codul lui de acces, apoi încearcă din nou."
           }
         },
         "ru" : {
@@ -127245,7 +127245,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "انقضى الموعد النهائي قبل أن يصبح الرد جاهزًا. يمكن طلب طلب جديد من صاحب الطلب."
+            "value" : "انقضى الموعد النهائي قبل أن يصبح الرد جاهزًا. يجب مطالبة صاحب الطلب بإرسال طلب جديد."
           }
         },
         "cs" : {
@@ -128093,7 +128093,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このメッセージには、この連絡先とのペアリングが指定されています。Pactはまだ送信者を確認していません。この確認では回答に署名しません。"
+            "value" : "このメッセージには、この連絡先とのペアリングが指定されています。Pactはまだ送信者を検証していません。この確認では回答に署名しません。"
           }
         },
         "ka" : {
@@ -128284,7 +128284,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このメッセージは、この電話のどの連絡先とも一致しません。古いメッセージか、別の電話宛ての可能性があります。Pactから新しいメッセージを送るよう、送信者に依頼してください。"
+            "value" : "このメッセージは、この端末のどの連絡先とも一致しません。古いメッセージか、別の端末宛ての可能性があります。Pactから新しいメッセージを送るよう、送信者に依頼してください。"
           }
         },
         "ka" : {
@@ -128326,7 +128326,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta mensagem não corresponde a nenhum contato neste telefone. Ela pode ser antiga ou ser para outro telefone. Peça ao remetente uma nova mensagem do Pact."
+            "value" : "Esta mensagem não corresponde a nenhum contato neste celular. Ela pode ser antiga ou ser para outro celular. Peça ao remetente uma nova mensagem do Pact."
           }
         },
         "ro" : {
@@ -128696,7 +128696,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwijderen van deze telefoon"
+            "value" : "Van deze telefoon verwijderen"
           }
         },
         "pl" : {
@@ -128821,7 +128821,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprimer cet appareil ?"
+            "value" : "Supprimer cet appareil ?"
           }
         },
         "he" : {
@@ -129000,7 +129000,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact elimina de este teléfono el dispositivo de abajo con sus solicitudes, su historial y su nombre local. El contacto no recibe ningún mensaje. Para volver a usar el dispositivo, quita también este teléfono en el otro dispositivo y vuelve a emparejar. Si el otro dispositivo no puede quitar este teléfono, no podrás volver a emparejar. Los registros de Archivo cifrado se conservan."
+            "value" : "Pact elimina de este teléfono el dispositivo de abajo con sus solicitudes, su historial y su nombre local. El contacto no recibe ningún mensaje. Para volver a usar el dispositivo, quita también este teléfono en el otro dispositivo y vuelve a emparejar. Si el otro dispositivo no puede quitar este teléfono, no podrás volver a emparejar. Los registros de Archivo de respaldo cifrado se conservan."
           }
         },
         "fi" : {
@@ -129084,7 +129084,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact usunie z tego telefonu poniższe urządzenie wraz z jego prośbami, historią i nazwą lokalną. Kontakt nie dostanie wiadomości. Aby znów używać urządzenia, usuń ten telefon także na drugim urządzeniu, a potem sparujcie się ponownie. Jeśli drugie urządzenie nie może usunąć tego telefonu, ponowne sparowanie nie będzie możliwe. Wpisy w „Zaszyfrowanym archiwum” pozostaną."
+            "value" : "Pact usunie z tego telefonu poniższe urządzenie wraz z jego prośbami, historią i nazwą lokalną. Kontakt nie dostanie wiadomości. Aby znów używać urządzenia, usuń ten telefon także na drugim urządzeniu, a potem sparujcie się ponownie. Jeśli drugie urządzenie nie może usunąć tego telefonu, ponowne sparowanie nie będzie możliwe. Wpisy w sekcji „Zaszyfrowane archiwum” pozostaną."
           }
         },
         "pt-BR" : {
@@ -129191,7 +129191,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact conserva este dispositivo porque un enlace entre dos teléfonos lo necesita."
+            "value" : "Pact conserva este dispositivo porque un vínculo entre dos teléfonos lo necesita."
           }
         },
         "fi" : {
@@ -129239,7 +129239,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2台の端末の連携に必要なため、Pactはこの端末の記録を保持します。"
+            "value" : "2台の端末の連携に必要なため、Pactは一覧のこの端末の記録を保持します。"
           }
         },
         "ka" : {
@@ -129269,7 +129269,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact bewaart dit apparaat omdat een koppeling tussen twee telefoons het nodig heeft."
+            "value" : "Pact bewaart dit apparaat omdat een link tussen twee telefoons het nodig heeft."
           }
         },
         "pl" : {
@@ -129293,7 +129293,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact хранит это устройство, потому что оно нужно для связи двух телефонов."
+            "value" : "Pact хранит это устройство, потому что оно нужно для привязки двух телефонов."
           }
         },
         "sv" : {
@@ -129317,7 +129317,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact зберігає цей пристрій, бо він потрібен для зв’язку двох телефонів."
+            "value" : "Pact зберігає цей пристрій, бо він потрібен для прив’язки двох телефонів."
           }
         },
         "vi" : {
@@ -129406,7 +129406,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact इस डिवाइस को रखता है क्योंकि इसे ऐप के पुराने वर्शन में ब्लॉक किया गया था।"
+            "value" : "Pact इस डिवाइस को रखता है क्योंकि इसे ऐप के पुराने वर्ज़न में ब्लॉक किया गया था।"
           }
         },
         "hu" : {
@@ -129430,7 +129430,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以前のバージョンのアプリでブロックされたため、Pactはこの端末の記録を保持します。"
+            "value" : "以前のバージョンのアプリでブロックされたため、Pactは一覧のこの端末の記録を保持します。"
           }
         },
         "ka" : {
@@ -129621,7 +129621,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "署名付きの取り消しがあるため、Pactはこの端末の記録を保持します。"
+            "value" : "署名付きの取り消しがあるため、Pactは一覧のこの端末の記録を保持します。"
           }
         },
         "ka" : {
@@ -129705,7 +129705,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact giữ thiết bị này vì có một lệnh thu hồi đã ký đối với nó."
+            "value" : "Pact giữ thiết bị này vì thiết bị này đã có bản thu hồi có chữ ký."
           }
         },
         "zh-Hans" : {
@@ -129764,7 +129764,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este teléfono rechazará las solicitudes y respuestas del dispositivo de abajo y cerrará las solicitudes abiertas con él. Para volver a usar el dispositivo, debes quitarlo de Dispositivos bloqueados y volver a emparejar. El contacto y los demás teléfonos no reciben ningún mensaje. No puedes quitar un dispositivo que forma parte de un enlace entre dos teléfonos."
+            "value" : "Este teléfono rechazará las solicitudes y respuestas del dispositivo de abajo y cerrará las solicitudes abiertas con él. Para volver a usar el dispositivo, debes quitarlo de Dispositivos bloqueados y volver a emparejar. El contacto y los demás teléfonos no reciben ningún mensaje. No puedes quitar un dispositivo que forma parte de un vínculo entre dos teléfonos."
           }
         },
         "fi" : {
@@ -129824,7 +129824,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 휴대전화는 아래 기기의 요청과 응답을 거부하고 해당 기기와의 열린 요청을 닫아요. 기기를 다시 사용하려면 차단한 기기에서 삭제하고 다시 페어링해야 해요. 연락처와 다른 휴대전화에는 메시지가 가지 않아요. 두 휴대전화의 연동에 포함된 기기는 삭제할 수 없어요."
+            "value" : "이 휴대전화는 아래 기기의 요청과 응답을 거부하고 해당 기기와의 열린 요청을 닫아요. 기기를 다시 사용하려면 ‘차단한 기기’ 목록에서 삭제하고 다시 페어링해야 해요. 연락처와 다른 휴대전화에는 메시지가 가지 않아요. 두 휴대전화의 연동에 포함된 기기는 삭제할 수 없어요."
           }
         },
         "ms" : {
@@ -129842,7 +129842,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deze telefoon weigert dan verzoeken en antwoorden van het apparaat hieronder en sluit openstaande verzoeken ermee. Wil je het apparaat weer gebruiken, dan moet je het uit Geblokkeerde apparaten verwijderen en opnieuw koppelen. Het contact en andere telefoons krijgen geen bericht. Je kunt een apparaat dat deel uitmaakt van een koppeling tussen twee telefoons niet verwijderen."
+            "value" : "Deze telefoon weigert dan verzoeken en antwoorden van het apparaat hieronder en sluit openstaande verzoeken ermee. Wil je het apparaat weer gebruiken, dan moet je het uit Geblokkeerde apparaten verwijderen en opnieuw koppelen. Het contact en andere telefoons krijgen geen bericht. Je kunt een apparaat dat deel uitmaakt van een link tussen twee telefoons niet verwijderen."
           }
         },
         "pl" : {
@@ -129866,7 +129866,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Этот телефон будет отклонять запросы и ответы от указанного ниже устройства и закроет открытые запросы с ним. Чтобы снова использовать устройство, нужно удалить его из раздела «Заблокированные устройства» и выполнить сопряжение заново. Контакт и другие телефоны не получат сообщения. Устройство, которое участвует в связи двух телефонов, удалить нельзя."
+            "value" : "Этот телефон будет отклонять запросы и ответы от указанного ниже устройства и закроет открытые запросы с ним. Чтобы снова использовать устройство, нужно удалить его из раздела «Заблокированные устройства» и выполнить сопряжение заново. Контакт и другие телефоны не получат сообщения. Устройство, которое участвует в привязке двух телефонов, удалить нельзя."
           }
         },
         "sv" : {
@@ -129890,7 +129890,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Цей телефон відхилятиме запити та відповіді від наведеного нижче пристрою й закриє відкриті запити з ним. Щоб знову користуватися пристроєм, потрібно видалити його з розділу «Заблоковані пристрої» і створити пару ще раз. Контакт та інші телефони не отримають повідомлення. Неможливо видалити пристрій, який є частиною зв’язку двох телефонів."
+            "value" : "Цей телефон відхилятиме запити та відповіді від наведеного нижче пристрою й закриє відкриті запити з ним. Щоб знову користуватися пристроєм, потрібно видалити його з розділу «Заблоковані пристрої» і створити пару ще раз. Контакт та інші телефони не отримають повідомлення. Неможливо видалити пристрій, який є частиною прив’язки двох телефонів."
           }
         },
         "vi" : {

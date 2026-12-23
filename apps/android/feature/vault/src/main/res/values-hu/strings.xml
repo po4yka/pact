@@ -116,7 +116,7 @@
     <string name="support_hardware">Ez az eszköz védett hardvert jelez a kulcsokhoz.</string>
     <string name="support_no_hardware">Ez az eszköz nem jelez védett hardvert a kulcsokhoz.</string>
     <string name="support_strongbox">Ez az eszköz külön biztonsági chipet jelez a kulcsokhoz.</string>
-    <string name="support_no_strongbox">Ez az eszköz nem jelez külön biztonsági chipet. Ilyenkor a Pactnak védett hardverre van szüksége a fő processzorban.</string>
+    <string name="support_no_strongbox">Ez az eszköz nem jelez külön biztonsági chipet. Ilyenkor a Pactnak védett hardverre van szüksége a főprocesszorban.</string>
     <string name="support_mldsa">Ennek az eszköznek a védett hardvere támogatja a Pact aláírókulcsait.</string>
     <string name="support_no_mldsa">Ennek az eszköznek a védett hardvere nem támogatja a Pact aláírókulcsait. A széf a titkosítási kulcsát külön ellenőrzi.</string>
     <string name="support_confirmation">Az Android meg tud jeleníteni megerősítést egy védett rendszerképernyőn.</string>

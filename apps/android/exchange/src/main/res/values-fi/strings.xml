@@ -110,7 +110,7 @@
     <string name="quorum_classic">Allekirjoita testiääni: P-256</string>
     <string name="quorum_quantum">Allekirjoita testiääni: ML-DSA-87</string>
     <string name="admission_setup">Lisää toinen testilaite</string>
-    <string name="admission_terms">D1 voi liittää D2:n yhteyshenkilön testitarkistukseen Carolin kanssa. D2 ei saa hallintaoikeuksia. Carolin on suostuttava ennen kuin D1 jakaa hänen yhteystietonsa D2:lle.</string>
+    <string name="admission_terms">D1 voi liittää laitteen D2 Carolin kanssa tehtävää yhteyshenkilön testitarkistusta varten. D2 ei saa hallintaoikeuksia. Carolin on suostuttava ennen kuin D1 jakaa hänen yhteystietonsa D2:lle.</string>
     <string name="admission_authorizations">Holvin tarkistuksia tätä päätöstä varten: %1$s. Pact tarkistaa komennon, valmistelee tiedoston ja tarkistaa viennin. Lisäksi valtuutat molemmat allekirjoitusavaimet.</string>
     <string name="admission_sequence">D1 tarkistaa ensin molemmat sormenjäljet Carolin ja sitten D2:n kanssa. D2 ja Carol vahvistavat omat X-Wing-avaimensa suoraan. Tehkää kokeilu loppuun viiden minuutin kuluessa sen aloittamisesta kullakin laitteella.</string>
     <string name="admission_broker">D1 · Nykyinen laite</string>
@@ -188,7 +188,7 @@
     <string name="admission_step_declined_contact">Allekirjoitit kieltäytymisen D2:lle.</string>
     <string name="admission_step_declined">Carol hylkäsi testitarkistuksen. Molemmat allekirjoitukset varmennettiin.</string>
     <string name="admission_step_peer">%1$s (%2$s)</string>
-    <string name="admission_step_candidate">%1$s. D2:n nippu %2$s</string>
+    <string name="admission_step_candidate">%1$s. D2:n avainnippu %2$s</string>
     <string name="admission_peer_contact">yhteyshenkilö</string>
     <string name="quorum_review_identity">Testi-identiteetin versio 1 → 2. Poista testien hyväksymisoikeus Äänestäjältä (%1$s). Molemmat hallintaoikeudet säilyvät. Kerääjän ja Äänestäjän on molempien allekirjoitettava. Mitään maksua ei valtuuteta.</string>
     <string name="quorum_review_relationship">Versio 1 → 2 vain suhteessa Välittäjään. Poista testien hyväksymisoikeus Äänestäjältä (%1$s). Molemmat hallintaoikeudet säilyvät. Kerääjän ja Äänestäjän on molempien allekirjoitettava. Mitään maksua ei valtuuteta.</string>

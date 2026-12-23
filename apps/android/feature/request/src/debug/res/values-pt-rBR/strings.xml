@@ -175,7 +175,7 @@
     <string name="remote_check">Comparar o código completo</string>
     <string name="remote_sign">Conferir e assinar somente para verificações de contato</string>
     <string name="remote_witness">Pedir a um contato em comum</string>
-    <string name="remote_help">Envie esta solicitação a alguém que conferiu os dois dispositivos presencialmente. Peça que essa pessoa a abra com “Apresentar duas pessoas” e envie o arquivo assinado às duas pessoas.</string>
+    <string name="remote_help">Envie esta solicitação a alguém que conferiu os dois dispositivos presencialmente. Peça que essa pessoa a abra com “Apresentar duas pessoas” e envie o arquivo assinado a vocês dois.</string>
     <string name="remote_select">Selecione sua testemunha e abra o arquivo assinado por ela</string>
     <string name="remote_assist">Apresentar duas pessoas</string>
     <string name="remote_endorse">Assinar esta apresentação</string>

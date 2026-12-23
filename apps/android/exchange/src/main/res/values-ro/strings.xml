@@ -189,7 +189,7 @@
     <string name="admission_step_declined_contact">Ai semnat un refuz pentru D2.</string>
     <string name="admission_step_declined">Carol a refuzat verificarea de contact de test. Ambele semnături au fost verificate.</string>
     <string name="admission_step_peer">%1$s (%2$s)</string>
-    <string name="admission_step_candidate">%1$s. Set D2 %2$s</string>
+    <string name="admission_step_candidate">%1$s. Set de chei D2 %2$s</string>
     <string name="admission_peer_contact">contact</string>
     <string name="quorum_review_identity">De la versiunea 1 la versiunea 2 pentru identitatea de test. Elimină permisiunea de aprobare de test de pe Votant (%1$s). Ambele permisiuni de administrare rămân. Colectorul și Votantul trebuie să semneze amândoi. Nu este autorizată nicio plată.</string>
     <string name="quorum_review_relationship">De la versiunea 1 la versiunea 2 doar pentru relația cu Releul. Elimină permisiunea de aprobare de test de pe Votant (%1$s). Ambele permisiuni de administrare rămân. Colectorul și Votantul trebuie să semneze amândoi. Nu este autorizată nicio plată.</string>

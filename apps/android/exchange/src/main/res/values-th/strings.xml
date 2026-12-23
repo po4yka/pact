@@ -50,7 +50,7 @@
     <string name="vault_subtitle">เปิดข้อมูลทดสอบที่ได้รับการปกป้องบนอุปกรณ์นี้</string>
     <string name="resend">ส่งออกคำตอบที่บันทึกไว้อีกครั้ง</string>
     <string name="rotate_key">เปลี่ยนคีย์ผู้รับทดสอบของฉัน</string>
-    <string name="rotate_warning">การดำเนินการนี้จะแทนที่คีย์ X-Wing ในเครื่องของคุณ คีย์ก่อนหน้าจะรับได้อีกไม่เกิน 24 ชั่วโมง การรีสตาร์ต นาฬิกาที่ไม่แน่นอน หรือการเปลี่ยนคีย์อีกครั้งจะทำให้ช่วงเวลานี้สิ้นสุดก่อนกำหนด</string>
+    <string name="rotate_warning">การดำเนินการนี้จะแทนที่คีย์ X-Wing ในเครื่องของคุณ คีย์ก่อนหน้าจะใช้รับได้เท่านั้น เป็นเวลาไม่เกิน 24 ชั่วโมง การรีสตาร์ต นาฬิกาที่ไม่แน่นอน หรือการเปลี่ยนคีย์อีกครั้งจะทำให้ช่วงเวลานี้สิ้นสุดก่อนกำหนด</string>
     <string name="rotate_waiting">หากต้องการทดสอบคำตอบที่ล่าช้า ให้คัดลอกคำขอก่อนและให้อีกฝ่ายส่งออกคำตอบ การเปลี่ยนคีย์จะนำคำขอออกจากโฟลเดอร์ส่งออก</string>
     <string name="update_saved_reply">การอ่านข้อเสนอคีย์จะนำคำตอบนี้ออกจากโฟลเดอร์ส่งออก ข้อเสนอคีย์ที่ตรวจสอบแล้วจะป้องกันไม่ให้ส่งออกคำตอบนี้อีก</string>
     <string name="update_during_review">การตรวจสอบข้อเสนอคีย์ใหม่จะปิดคำขอนี้ คุณจะตอบคำขอนี้ไม่ได้</string>
@@ -65,8 +65,8 @@
     <string name="copied_proof">ฉันคัดลอกหลักฐานแล้ว</string>
     <string name="proof_copied">อุปกรณ์นี้ยืนยันไม่ได้ว่าอีกฝ่ายยอมรับคีย์ใหม่แล้ว</string>
     <string name="accepted_key">อุปกรณ์นี้ตรวจสอบหลักฐานและบันทึกคีย์ผู้รับใหม่ของอีกฝ่ายแล้ว</string>
-    <string name="blocked_reply">คำตอบที่บันทึกไว้ส่งถึงคีย์ก่อนหน้า Pact ป้องกันไม่ให้ส่งออกอีก และเรียกคืนสำเนาก่อนหน้าไม่ได้</string>
-    <string name="wait_for_exported_reply">ตรวจสอบคำตอบที่ส่งออกก่อนอัปเดตคีย์ กำหนดเวลาเดิมยังมีผล</string>
+    <string name="blocked_reply">คำตอบที่บันทึกไว้ใช้คีย์ก่อนหน้าของผู้รับ Pact ป้องกันไม่ให้ส่งออกอีก และเรียกคืนสำเนาก่อนหน้าไม่ได้</string>
+    <string name="wait_for_exported_reply">ตรวจสอบคำตอบฉบับที่ส่งออกไว้ก่อนมีการอัปเดตคีย์ กำหนดเวลาเดิมยังมีผล</string>
     <string name="quorum_setup">ตั้งค่าการทดสอบควอรัมสี่อุปกรณ์</string>
     <string name="collector">ผู้รวบรวม</string>
     <string name="voter">ผู้โหวต</string>
@@ -179,7 +179,7 @@
     <string name="admission_step_reply">อ่านคำตอบโดยตรงของผู้ติดต่อ</string>
     <string name="admission_step_direct">แลกคำท้าและคำรับทราบ X-Wing โดยตรง</string>
     <string name="admission_step_active">ยืนยันเส้นทางตรงสำหรับการตรวจสอบผู้ติดต่อแบบทดสอบแล้ว</string>
-    <string name="admission_step_review">D2 ขอให้คุณยืนยันว่าได้รับการตรวจสอบผู้ติดต่อแบบทดสอบนี้ ไม่มีการอนุญาตการชำระเงินใด</string>
+    <string name="admission_step_review">D2 ขอให้คุณยืนยันว่าคุณได้รับคำขอตรวจสอบผู้ติดต่อแบบทดสอบนี้แล้ว ไม่มีการอนุญาตการชำระเงินใด</string>
     <string name="admission_step_waiting">อ่านคำตอบที่ลงนามแล้วบนเส้นทางใหม่</string>
     <string name="admission_step_done_broker">การทดลองเสร็จสิ้น</string>
     <string name="admission_step_done_contact">คุณลงนามการยืนยันสำหรับ D2 แล้ว</string>
@@ -187,7 +187,7 @@
     <string name="admission_step_declined_contact">คุณลงนามการปฏิเสธสำหรับ D2 แล้ว</string>
     <string name="admission_step_declined">Carol ปฏิเสธการตรวจสอบผู้ติดต่อแบบทดสอบ ตรวจสอบลายเซ็นทั้งสองแล้ว</string>
     <string name="admission_step_peer">%1$s (%2$s)</string>
-    <string name="admission_step_candidate">%1$s ชุดข้อมูลที่ %2$s ของ D2</string>
+    <string name="admission_step_candidate">%1$s ชุดคีย์ %2$s ของ D2</string>
     <string name="admission_peer_contact">ผู้ติดต่อ</string>
     <string name="quorum_review_identity">ตัวตนทดสอบจากเวอร์ชัน 1 เป็น 2 ถอนสิทธิ์อนุมัติแบบทดสอบจากผู้โหวต (%1$s) สิทธิ์จัดการทั้งสองยังคงอยู่ ผู้รวบรวมและผู้โหวตต้องลงนามทั้งคู่ ไม่มีการอนุญาตการชำระเงินใด</string>
     <string name="quorum_review_relationship">เฉพาะความสัมพันธ์กับผู้ส่งต่อ จากเวอร์ชัน 1 เป็น 2 ถอนสิทธิ์อนุมัติแบบทดสอบจากผู้โหวต (%1$s) สิทธิ์จัดการทั้งสองยังคงอยู่ ผู้รวบรวมและผู้โหวตต้องลงนามทั้งคู่ ไม่มีการอนุญาตการชำระเงินใด</string>

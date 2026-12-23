@@ -73,7 +73,7 @@
     <string name="circle_ready">Ezt a .pactdevice fájlt csak a kiválasztott címzettnek küldje el. A mentés vagy megosztás nem igazolja a kézbesítést.</string>
     <string name="circle_time">A feladó által jelzett időpont: %1$s. A fájl régi lehet.</string>
     <string name="circle_inquiry">A feladó aláírt visszavonást kér. Ez a kérés semmit sem bizonyít a telefon jelenlegi állapotáról. A válaszhoz zárja be ezt a nézetet, és ha megvan, továbbítsa az adott telefon aláírt visszavonását.</string>
-    <string name="circle_warning">A feladó az alábbi telefon által aláírt visszavonást továbbított. Az alkalmazása letiltja azt a telefont, és zárolja a Pactot ezen az eszközön.</string>
+    <string name="circle_warning">A feladó az alábbi telefon által aláírt visszavonást továbbított. Ha alkalmazza, az letiltja azt a telefont, és zárolja a Pactot ezen az eszközön.</string>
     <string name="circle_apply">Ellenőrzés és letiltás</string>
     <string name="circle_failed">A frissítést nem sikerült ellenőrizni. Ellenőrizze a fájlt, a kiválasztott telefont és a kört mindkét eszközön.</string>
 

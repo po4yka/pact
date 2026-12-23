@@ -150,7 +150,7 @@
     <string name="journal_no_operations">Không có thao tác đã lưu.</string>
     <string name="journal_all">Mọi liên hệ trong nhật ký</string>
     <string name="journal_in">Yêu cầu đến</string>
-    <string name="journal_out">Yêu cầu đi</string>
+    <string name="journal_out">Yêu cầu gửi đi</string>
     <string name="journal_deadline">Thời hạn — %1$s</string>
     <string name="journal_date_unknown">Không rõ ngày</string>
     <string name="journal_active">Đang hoạt động</string>

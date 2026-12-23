@@ -55,7 +55,7 @@
     <string name="failure_expired">O prazo passou antes de a resposta ficar pronta. Peça uma nova solicitação a quem solicitou.</string>
     <string name="failure_unknown_title">Resultado desconhecido</string>
     <string name="failure_unknown_session">O Pact não pode confirmar se a resposta foi salva. Não decida de novo.</string>
-    <string name="failure_unknown">O Pact não pode confirmar se a resposta foi salva. Não decida de novo. Confira o histórico da solicitação em Solicitações. Destranque-o se o Pact pedir.</string>
+    <string name="failure_unknown">O Pact não pode confirmar se a resposta foi salva. Não decida de novo. Confira o histórico de solicitações em Solicitações. Destranque-o se o Pact pedir.</string>
     <string name="failure_internal_title">O Pact não conseguiu assinar a resposta</string>
     <string name="failure_internal">O Pact teve um erro interno. Tente de novo. Se o erro se repetir, reinicie o Pact.</string>
     <string name="failure_no_answer">O Pact não enviou nenhuma resposta.</string>
@@ -199,7 +199,7 @@
     <string name="arrival_body">Esta mensagem indica seu emparelhamento com este contato. O Pact ainda não verificou o remetente. Esta conferência não assina uma resposta.</string>
     <string name="arrival_check">Conferir mensagem</string>
     <string name="arrival_unknown_title">Nenhum contato corresponde</string>
-    <string name="arrival_unknown">Esta mensagem não corresponde a nenhum contato neste telefone. Ela pode ser antiga ou ser para outro telefone. Peça ao remetente uma nova mensagem do Pact.</string>
+    <string name="arrival_unknown">Esta mensagem não corresponde a nenhum contato neste celular. Ela pode ser antiga ou ser para outro celular. Peça ao remetente uma nova mensagem do Pact.</string>
     <string name="book_request_failed">O Pact não conseguiu criar a solicitação. Confira o dispositivo selecionado e as solicitações atuais dele.</string>
     <string name="book_failed">O Pact não conseguiu confirmar a alteração. Abra os contatos salvos para conferir o estado atual.</string>
     <string name="book_revoked">O Pact bloqueou o dispositivo neste celular.</string>
@@ -297,7 +297,7 @@
     <string name="book_lock_title">Trancar contatos e solicitações?</string>
     <string name="book_choose">Selecionar dispositivo</string>
     <string name="book_count">Histórico de solicitações (%1$s)</string>
-    <string name="payment_hint_amount">Por exemplo, 1200.50. Não separe os milhares.</string>
+    <string name="payment_hint_amount">Por exemplo, 1200,50. Não separe os milhares.</string>
     <string name="payment_hint_account">Até 34 letras latinas e dígitos. Você pode incluir espaços.</string>
     <string name="payment_bad_amount">Confira o valor e as casas decimais desta moeda. Não separe os milhares.</string>
     <string name="payment_bad_currency">Digite um código de moeda aceito, em letras latinas maiúsculas.</string>
@@ -334,7 +334,7 @@
     <string name="loss_locked">Destranque Contatos separadamente. Para backups, abra Gerenciar dispositivos e recuperação. Trancar o cofre não revoga um celular.</string>
     <string name="confirm_question">Você solicitou esta transferência?</string>
     <string name="confirm_requested">Confirmo que solicitei %1$s</string>
-    <string name="book_open_requests">Solicitações abertas</string>
+    <string name="book_open_requests">Abrir solicitações</string>
     <string name="device_name">Nome deste celular</string>
     <string name="device_name_hint">Digite um nome que seus contatos reconheçam, por exemplo “Pixel de Anna”. Não é possível mudá-lo depois.</string>
     <string name="device_name_blank">Digite um nome.</string>

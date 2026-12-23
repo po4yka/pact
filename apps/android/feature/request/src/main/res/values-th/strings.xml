@@ -53,7 +53,7 @@
     <string name="failure_expired">เลยกำหนดเวลาก่อนที่คำตอบจะพร้อม ขอคำขอใหม่จากผู้ขอ</string>
     <string name="failure_unknown_title">ไม่ทราบผล</string>
     <string name="failure_unknown_session">Pact ยืนยันไม่ได้ว่าบันทึกคำตอบแล้วหรือไม่ อย่าตัดสินใจอีกครั้ง</string>
-    <string name="failure_unknown">Pact ยืนยันไม่ได้ว่าบันทึกคำตอบแล้วหรือไม่ อย่าตัดสินใจอีกครั้ง ตรวจสอบประวัติคำขอใน “คำขอ” ปลดล็อกหากมีการขอ</string>
+    <string name="failure_unknown">Pact ยืนยันไม่ได้ว่าบันทึกคำตอบแล้วหรือไม่ อย่าตัดสินใจอีกครั้ง ตรวจสอบประวัติคำขอใน “คำขอ” หากระบบขอให้ปลดล็อก ให้ปลดล็อก</string>
     <string name="failure_internal_title">Pact ลงนามคำตอบไม่ได้</string>
     <string name="failure_internal">Pact มีข้อผิดพลาดภายใน ลองอีกครั้ง หากยังเกิดซ้ำ ให้รีสตาร์ต Pact</string>
     <string name="failure_no_answer">Pact ไม่ได้ส่งคำตอบ</string>
@@ -89,7 +89,7 @@
     <string name="fact_display">Pact ตรวจสอบหลักฐานเพิ่มเติมของสิ่งที่อุปกรณ์แสดงแล้ว</string>
     <string name="fact_not_checked">Pact ไม่ได้ตรวจสอบสิ่งนี้</string>
     <string name="subject_contact_link">การเชื่อมโยงกับผู้ติดต่อ</string>
-    <string name="subject_owner">อุปกรณ์ของคำตอบ</string>
+    <string name="subject_owner">อุปกรณ์ที่ตอบ</string>
     <string name="subject_meaning">การตัดสินใจ</string>
     <string name="subject_fresh">ความเป็นปัจจุบัน</string>
     <string name="subject_keys">ข้อมูลคีย์</string>
@@ -271,7 +271,7 @@
     <string name="consent_revoke_result">อุปกรณ์ยินยอมต่อการเพิกถอนที่เสนอ ทั้งนี้ Pact ไม่ได้เพิกถอนอุปกรณ์</string>
     <string name="prompt_introduction">ลงนามการแนะนำอุปกรณ์</string>
     <string name="prompt_rotation">ลงนามการเปลี่ยนคีย์รับ</string>
-    <string name="prompt_update">ลงนามการแนะนำอุปกรณ์ให้รู้จัก</string>
+    <string name="prompt_update">ลงนามการอัปเดตความเชื่อถือ</string>
     <string name="fact_link_introduced">โทรศัพท์ที่เชื่อมโยงแนะนำผู้ติดต่อนี้ให้รู้จัก ไม่ได้เปรียบเทียบคีย์ต่อหน้า</string>
     <string name="prompt_remote">ยืนยันผู้ติดต่อระยะไกล</string>
     <string name="prompt_witness">ลงนามการแนะนำให้รู้จัก</string>

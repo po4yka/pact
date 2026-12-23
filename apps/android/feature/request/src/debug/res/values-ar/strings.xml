@@ -2,9 +2,9 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <string name="transfer_close">إغلاق</string>
-    <string name="transfer_open">فتح ملف .pact</string>
-    <string name="transfer_share">مشاركة ملف .pact</string>
-    <string name="transfer_save">حفظ ملف .pact</string>
+    <string name="transfer_open">فتح ملف \u2066.pact\u2069</string>
+    <string name="transfer_share">مشاركة ملف \u2066.pact\u2069</string>
+    <string name="transfer_save">حفظ ملف \u2066.pact\u2069</string>
     <string name="transfer_waiting">أرسل تطبيق آخر بيانات إلى Pact. يبحث Pact عن جهة الاتصال عند فتح البيانات.</string>
     <string name="transfer_shared">فتح البيانات المشاركة</string>
     <string name="transfer_error">تعذر نقل هذه البيانات أو التحقق منها. يجب فحص الملف والمحاولة مرة أخرى.</string>
@@ -36,13 +36,13 @@
     <string name="device_accept_confirm">يجب فحص المعرّفين كليهما. يمكن للهاتف الأساسي تقييد الهاتف الثاني أو إلغاء الثقة به نهائيًا عبر تحديثات موقّعة. ويجب على كل جهة اتصال التحقق من هذه التحديثات على حدة. هل يتم حفظ هذا الربط؟</string>
     <string name="device_accepted">تم التحقق من الربط الموقّع وحفظه.</string>
     <string name="device_failed">تعذر التحقق من الربط. يجب فحص الجهاز المحدد والإقران والملف.</string>
-    <string name="device_save">حفظ .pactdevice</string>
-    <string name="device_share">مشاركة .pactdevice</string>
+    <string name="device_save">حفظ \u2066.pactdevice\u2069</string>
+    <string name="device_share">مشاركة \u2066.pactdevice\u2069</string>
     <string name="replace_title">استبدال هاتف مفقود</string>
     <string name="replace_source">الهاتف الذي أنشأ هذا الأرشيف</string>
     <string name="replace_new">معرّف الجهاز الجديد</string>
     <string name="replace_old">يجب الإقران مرة أخرى حضوريًا مع كل جهة اتصال. إذا كانت هذه السجلات من هاتف فقدته، فيجب أيضًا الطلب من كل جهة اتصال حظر ذلك الهاتف.</string>
-    <string name="replace_guide">إذا كانت لديك نسخة طوارئ مطبوعة، فيجب مسح جميع الصفحات في جهات الاتصال ومقارنة معرّف الجهاز. وإلا فيجب فحص ملف إلغاء الثقة .pact المنفصل. وإذا فُقد الاثنان، فيجب الطلب من كل جهة اتصال حظر الهاتف المفقود.</string>
+    <string name="replace_guide">إذا كانت لديك نسخة طوارئ مطبوعة، فيجب مسح جميع الصفحات في جهات الاتصال ومقارنة معرّف الجهاز. وإلا فيجب فحص ملف إلغاء الثقة \u2066.pact\u2069 المنفصل. وإذا فُقد الاثنان، فيجب الطلب من كل جهة اتصال حظر الهاتف المفقود.</string>
     <string name="replace_pick">فحص ملف إلغاء الثقة القديم</string>
     <string name="replace_mismatch">تعذر على Pact التحقق من هذا الملف للهاتف الذي أنشأ الأرشيف.</string>
     <string name="replace_share">مشاركة الملف الذي تم التحقق منه</string>
@@ -67,9 +67,9 @@
     <string name="circle_recipient">المستلم</string>
     <string name="circle_sender">المرسِل</string>
     <string name="circle_subject">الهاتف في التحديث</string>
-    <string name="circle_open">فتح تحديث .pactdevice</string>
+    <string name="circle_open">فتح تحديث \u2066.pactdevice\u2069</string>
     <string name="circle_inspect">هل يتم فحص ملف من الهاتف المحدد؟ لا تغيّر هذه الخطوة الثقة.\n\u2068%1$s\u2069</string>
-    <string name="circle_ready">يجب إرسال ملف .pactdevice هذا إلى المستلم المحدد فقط. لا يؤكد حفظه أو مشاركته التسليم.</string>
+    <string name="circle_ready">يجب إرسال ملف \u2066.pactdevice\u2069 هذا إلى المستلم المحدد فقط. لا يؤكد حفظه أو مشاركته التسليم.</string>
     <string name="circle_time">الوقت الذي أبلغ عنه المرسِل: \u2068%1$s\u2069. قد يكون الملف قديمًا.</string>
     <string name="circle_inquiry">يطلب المرسِل إلغاء ثقة موقّعًا. لا يثبت هذا الطلب أي شيء عن الحالة الحالية للهاتف. للرد، يجب إغلاق هذا العرض وإعادة توجيه إلغاء الثقة الموقّع لذلك الهاتف إذا كان لديك.</string>
     <string name="circle_warning">أعاد المرسِل توجيه إلغاء ثقة موقّع من الهاتف أدناه. يؤدي تطبيقه إلى حظر ذلك الهاتف وقفل Pact على هذا الجهاز.</string>
@@ -149,7 +149,7 @@
     <string name="remote_title">إضافة جهة اتصال عن بُعد</string>
     <string name="remote_start">تتوفر فحوص جهة الاتصال فقط. للدفعات، يجب اللقاء حضوريًا. تستمر الدعوة 24 ساعة. يجب مشاركتها بشكل خاص. تحتوي على اسم جهازك ومعرّفه ومفاتيحه العامة. تبقى المفاتيح الخاصة هنا.</string>
     <string name="remote_create">إنشاء دعوة</string>
-    <string name="remote_open">فتح ملف .pactinvite</string>
+    <string name="remote_open">فتح ملف \u2066.pactinvite\u2069</string>
     <string name="remote_shared">مراجعة الملف المستلم</string>
     <string name="remote_guides">كيفية اختيار محادثة</string>
     <string name="remote_safety">يجب عليك بنفسك فتح المحادثة التي تم التحقق منها. لا يجوز اتباع رابط من الدعوة. تُستخدم هذه المحادثة المنفصلة للفحصين. وإذا لم تتوفر، يمكن الاستعانة بشاهد مشترك أو المتابعة لاحقًا.</string>
@@ -193,7 +193,7 @@
     <string name="remote_signal_file">\u200FSignal · يجب فتح المحادثة الخاصة، ثم الضغط على + وإرفاق ملف Pact المحفوظ.</string>
     <string name="remote_telegram_file">\u200FTelegram · يجب فتح الملف الشخصي ← … ← Start Secret Chat، ثم حفظ الملف وإرفاقه داخل تلك المحادثة السرية. اختيار Telegram وحده لا يختار محادثة سرية.</string>
     <string name="remote_imessage_file">\u200FiMessage · تُستخدم محادثة iMessage خاصة على جهاز Apple. يجب التوقف إذا تحولت إلى SMS أو MMS أو RCS.</string>
-    <string name="remote_fallback">إذا لم يظهر Pact في القائمة، فيجب حفظ المرفق، ثم العودة إلى جهات الاتصال، وفتح القفل، وفتح ملف .pactinvite. لا يجوز مسح صورة QR معاد توجيهها.</string>
+    <string name="remote_fallback">إذا لم يظهر Pact في القائمة، فيجب حفظ المرفق، ثم العودة إلى جهات الاتصال، وفتح القفل، وفتح ملف \u2066.pactinvite\u2069. لا يجوز مسح صورة QR معاد توجيهها.</string>
     <string name="remote_file_help">كيفية إرسال ملف أو فتحه</string>
     <string name="remote_invite_step">1/5 · الدعوة</string>
     <string name="remote_reply_step">1/5 · الرد</string>
@@ -218,8 +218,8 @@
     <string name="remote_code1">إرسال رمزي 1</string>
     <string name="remote_code2">إرسال رمزي 2</string>
     <string name="remote_paste_button">لصق الرمز</string>
-    <string name="remote_bad1">يجب لصق الرسالة الكاملة التي تبدأ بـ pact-check1:</string>
-    <string name="remote_bad2">يجب لصق الرسالة الكاملة التي تبدأ بـ pact-check2:</string>
+    <string name="remote_bad1">يجب لصق الرسالة الكاملة التي تبدأ بـ \u2066pact-check1:\u2069</string>
+    <string name="remote_bad2">يجب لصق الرسالة الكاملة التي تبدأ بـ \u2066pact-check2:\u2069</string>
     <string name="remote_own">هذا رمزك. يجب طلب الرمز الآخر. لا يجوز إعادة إرسال رمز مستلم.</string>
     <string name="remote_own_file">هذا ملفك. يجب انتظار الملف الآخر.</string>
     <string name="remote_stop">فشل التحقق. يجب التوقف والتواصل مع الشخص بشكل مستقل، وعدم الموافقة على جهة الاتصال.</string>
@@ -274,7 +274,7 @@
     <string name="policy_sign">هل يتم توقيع هذا التغيير؟ ينهي الطلبات المتأثرة. يجب إرسال الملف الموقّع إلى الهاتف الثاني وإلى كل جهة اتصال تعرف الهاتفين.</string>
     <string name="policy_remove">لا يمكن التراجع عن هذا الإجراء. ينهي الطلبات المتأثرة. يجب التوقيع فقط إذا كان هذا هو الهاتف المراد إلغاء الثقة به. يجب إرسال الملف إلى كل جهة اتصال تعرف الهاتفين.</string>
     <string name="generation_status">إصدار مفتاح الاستلام للجهاز \u2068%1$s\u2069 · جهات الاتصال المعلّقة: \u2068%2$s\u2069</string>
-    <string name="generation_overlap">قد يستلم المفتاح السابق رسائل غير منتهية الصلاحية لمدة تصل إلى 24 ساعة. يمكن لإعادة التشغيل أو لتغيير مفتاح آخر إنهاء هذه المدة مبكرًا.</string>
+    <string name="generation_overlap">قد يستلم المفتاح السابق رسائل غير منتهية الصلاحية لمدة تصل إلى 24 ساعة. يمكن لإعادة التشغيل أو لتغيير آخر للمفتاح إنهاء هذه المدة مبكرًا.</string>
     <string name="generation_steps">لكل جهة اتصال في الانتظار، يجب اختيار الجهاز، وإرسال العرض، وفتح التحدي، وإعادة الإثبات. يجب الاحتفاظ بالإثبات حتى تؤكد جهة الاتصال استلامه.</string>
     <string name="generation_start">تغيير المفتاح لجميع جهات الاتصال</string>
     <string name="generation_emergency">تغيير طارئ للمفتاح</string>

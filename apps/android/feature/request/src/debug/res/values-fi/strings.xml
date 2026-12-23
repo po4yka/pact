@@ -23,7 +23,7 @@
     <string name="radio_scan">Skannaa toisen Android-puhelimen Bluetooth-koodi.</string>
     <string name="radio_wait">Pidä molemmat sovellukset avoinna.</string>
     <string name="device_links">Linkitä omat laitteet</string>
-    <string name="device_steps">Muodostakaa pari puhelinten välille kasvotusten ja verratkaa molemmat koodit. Lähetä uudelta puhelimelta todiste. Allekirjoita linkitys pääpuhelimella ja palauta se uuteen puhelimeen.</string>
+    <string name="device_steps">Muodostakaa pari puhelinten välille kasvotusten ja verratkaa molempia koodeja. Lähetä uudelta puhelimelta todiste. Allekirjoita linkitys pääpuhelimella ja palauta se uuteen puhelimeen.</string>
     <string name="device_link">Pääpuhelin: %1$s · %2$s\nToinen puhelin: %3$s · %4$s</string>
     <string name="device_resend">Lähetä linkitys uudelleen</string>
     <string name="device_select">Valitse ensin toinen puhelimesi Yhteystiedoissa.</string>
@@ -48,8 +48,8 @@
     <string name="replace_mismatch">Pact ei voinut varmentaa tätä tiedostoa arkiston luoneen puhelimen osalta.</string>
     <string name="replace_share">Jaa varmennettu tiedosto</string>
     <string name="replace_warning">Tiedosto vastaa vanhaa puhelinta. Lähetä se vain kyseisen puhelimen yhteyshenkilöille. Vastaanottaja voi tunnistaa ja estää sen puhelimen. Offline-tilassa olevien yhteyshenkilöiden on saatava tiedosto ja otettava se käyttöön. Jakaminen ei vahvista estoa.</string>
-    <string name="replace_remaining">Muodosta pari uudelleen</string>
-    <string name="replace_compare">Tapaa jokainen yhteyshenkilö kasvotusten. Näytä uusi laitetunnuksesi ja verratkaa molemmat koodit kummassakin puhelimessa. Arkisto ei voi varmentaa uutta pariliitosta.</string>
+    <string name="replace_remaining">Uudelleen pariliitettävät yhteyshenkilöt</string>
+    <string name="replace_compare">Tapaa jokainen yhteyshenkilö kasvotusten. Näytä uusi laitetunnuksesi ja verratkaa molempia koodeja kummassakin puhelimessa. Arkisto ei voi varmentaa uutta pariliitosta.</string>
     <string name="replace_done">Tästä arkistosta ei ole enää yhteyshenkilöitä, joiden kanssa pitäisi muodostaa pari. Tämä ei vahvista, että vanha puhelin on estetty.</string>
     <string name="circle_title">Luottamuspiiri</string>
     <string name="circle_guide">Ota mukaan vain toisensa tuntevia ihmisiä. Määritä sama piiri jokaisessa puhelimessa. Puuttuva mitätöinti ei todista, että puhelimeen yhä luotetaan.</string>
@@ -174,7 +174,7 @@
     <string name="remote_channel">Sain tämän koodin erillisessä keskustelussa, jonka varmensin aiemmin</string>
     <string name="remote_check">Vertaa koko koodia</string>
     <string name="remote_sign">Tarkista ja allekirjoita vain tarkistuksia varten</string>
-    <string name="remote_witness">Pyydä apua tutulta</string>
+    <string name="remote_witness">Pyydä apua yhteiseltä yhteyshenkilöltä</string>
     <string name="remote_help">Lähetä tämä pyyntö henkilölle, joka on tarkistanut molemmat laitteet kasvotusten. Pyydä häntä avaamaan se toiminnolla ”Esittele kaksi henkilöä” ja lähettämään allekirjoitettu tiedosto teille molemmille.</string>
     <string name="remote_select">Valitse todistajasi ja avaa hänen allekirjoitettu tiedostonsa</string>
     <string name="remote_assist">Esittele kaksi henkilöä</string>
@@ -267,7 +267,7 @@
     <string name="policy_event">Versio %1$s · %2$s</string>
     <string name="policy_help">Version 2 kohdalla käytä ensin toimintoa ”Avaa allekirjoitettu linkitys”. Tuo myöhemmät muutokset täällä. Pyydä puuttuvat versiot omistajalta.</string>
     <string name="policy_import">Tarkista luottamuspäivitys</string>
-    <string name="policy_this">Tämä on toinen puhelin. Rajoitukset koskevat sen kaikkia yhteyshenkilöitä.</string>
+    <string name="policy_this">Tämä puhelin on linkityksen toinen puhelin, ei pääpuhelin. Rajoitukset koskevat sen kaikkia yhteyshenkilöitä.</string>
     <string name="policy_send">Tallenna tai jaa tämä versio</string>
     <string name="policy_share">Jaa vain niille, jotka jo tuntevat molemmat puhelimet. Heidän on tarkistettava jokainen tiedosto.</string>
     <string name="policy_failed">Muutosta ei voitu varmentaa. Tarkista molemmat laitteet, allekirjoitettu linkitys ja valittu tiedosto.</string>

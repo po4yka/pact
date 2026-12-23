@@ -1786,7 +1786,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सफ़ाई से फ़ैसलों का इतिहास बना रहता है और नए रिकॉर्ड के लिए जगह नहीं बनती।"
+            "value" : "सफ़ाई फ़ैसलों का इतिहास बनाए रखती है और नए रिकॉर्ड के लिए जगह नहीं बनाती।"
           }
         },
         "hu" : {
@@ -2568,7 +2568,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versione chiave %@"
+            "value" : "Versione della chiave: %@"
           }
         },
         "ja" : {
@@ -4174,7 +4174,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Değişiklik doğrulanmadı"
+            "value" : "Değişiklik teyit edilemedi"
           }
         },
         "uk" : {
@@ -7206,7 +7206,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Decide."
+            "value" : "Decideți."
           }
         },
         "ru" : {
@@ -9175,7 +9175,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "في الإعدادات، يجب فتح Face ID & Passcode وتفعيل رمز دخول."
+            "value" : "في الإعدادات، يجب فتح «Face ID ورمز الدخول» وتفعيل رمز دخول."
           }
         },
         "cs" : {
@@ -9277,13 +9277,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dalam Tetapan, buka Face ID & Passcode dan hidupkan kod laluan."
+            "value" : "Dalam Tetapan, buka Face ID & Kod Laluan dan hidupkan kod laluan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Innstillinger og slå på en kode under innstillingene for Face ID."
+            "value" : "Åpne Face ID og kode i Innstillinger, og slå på en kode."
           }
         },
         "nl" : {
@@ -9366,7 +9366,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "في الإعدادات، يجب فتح Touch ID & Passcode وتفعيل رمز دخول."
+            "value" : "في الإعدادات، يجب فتح «Touch ID ورمز الدخول» وتفعيل رمز دخول."
           }
         },
         "cs" : {
@@ -9468,13 +9468,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dalam Tetapan, buka Touch ID & Passcode dan hidupkan kod laluan."
+            "value" : "Dalam Tetapan, buka Touch ID & Kod Laluan dan hidupkan kod laluan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Innstillinger og slå på en kode under innstillingene for Touch ID."
+            "value" : "Åpne Touch ID og kode i Innstillinger, og slå på en kode."
           }
         },
         "nl" : {
@@ -10680,7 +10680,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khóa két sẽ bỏ tên chưa lưu."
+            "value" : "Việc khóa két sẽ bỏ tên chưa lưu."
           }
         },
         "zh-Hans" : {
@@ -10715,7 +10715,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mødes."
+            "value" : "Mød hinanden."
           }
         },
         "de" : {
@@ -10775,7 +10775,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Temui."
+            "value" : "Bertemu."
           }
         },
         "it" : {
@@ -10811,7 +10811,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Møtes."
+            "value" : "Møt."
           }
         },
         "nl" : {
@@ -12458,7 +12458,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact vuelve a comprobar cuando regresas."
+            "value" : "Pact vuelve a comprobar cuando regreses."
           }
         },
         "fi" : {
@@ -12548,7 +12548,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pact confere de novo quando você volta."
+            "value" : "O Pact confere de novo quando você voltar."
           }
         },
         "ro" : {
@@ -23411,7 +23411,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bagaimana jika balasan"
+            "value" : "Bagaimana jika balasannya"
           }
         },
         "nb" : {
@@ -24366,7 +24366,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ialah ya?"
+            "value" : "ya?"
           }
         },
         "nb" : {
@@ -28055,7 +28055,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкликано"
+            "value" : "Відкликаний"
           }
         },
         "vi" : {
@@ -28544,7 +28544,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Approvata"
+            "value" : "Richiesta approvata"
           }
         },
         "ja" : {
@@ -29081,7 +29081,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitätöitynyt luottamuksen muutoksen vuoksi"
+            "value" : "Suljettu luottamuksen muutoksen vuoksi"
           }
         },
         "fr" : {
@@ -29499,7 +29499,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serve un nuovo esame. Nessuna risposta è stata salvata."
+            "value" : "Devi esaminare di nuovo la richiesta. Nessuna risposta è stata salvata."
           }
         },
         "ja" : {
@@ -30436,7 +30436,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "नए अनुरोध से पहले ऐक्सेस की पाबंदी हल करें।"
+            "value" : "नए अनुरोध से पहले ऐक्सेस की पाबंदी दूर करें।"
           }
         },
         "hu" : {
@@ -33194,7 +33194,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Data för förfrågningar och svar raderas permanent för avslutade poster, även nyliga. Väntande åtgärder och svar som fortfarande kan levereras sparas."
+            "value" : "Data för förfrågningar och svar raderas permanent för avslutade poster, även nyligen avslutade. Väntande åtgärder och svar som fortfarande kan levereras sparas."
           }
         },
         "th" : {

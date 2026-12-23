@@ -20,7 +20,7 @@
     <string name="practice_finish">Terminer l’exercice</string>
     <string name="practice_codes">Comparer des codes d’exemple</string>
     <string name="practice_replies">Lire une réponse d’exemple</string>
-    <string name="system_settings">Réglages système de Pact</string>
+    <string name="system_settings">Paramètres système de Pact</string>
     <string name="about_pact">À propos de Pact</string>
     <string name="mode_trial">Mode d’essai. Ouvrez Contacts pour effectuer un appairage ou reprendre un échange de test.</string>
     <string name="mode_local">Mode local. Essayez une réponse d’exemple. Vous pouvez prévisualiser des brouillons, mais pas les envoyer.</string>

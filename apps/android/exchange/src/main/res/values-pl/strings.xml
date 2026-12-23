@@ -18,8 +18,8 @@
     <string name="read_offer">Odczytaj drugą ofertę</string>
     <string name="compare_codes">Porównajcie osobiście cały kod na obu urządzeniach. Zakończ sesję, jeśli różni się choć jeden znak.</string>
     <string name="match">Pełny kod jest zgodny na obu urządzeniach</string>
-    <string name="swap_introductions">Wymieńcie się przedstawieniami przez USB. Potem porównacie drugi kod.</string>
-    <string name="read_introduction">Odczytaj drugie przedstawienie</string>
+    <string name="swap_introductions">Wymieńcie się przedstawieniami urządzeń przez USB. Potem porównacie drugi kod.</string>
+    <string name="read_introduction">Odczytaj przedstawienie drugiego urządzenia</string>
     <string name="paired">Urządzenia sparowane na potrzeby tego testu. Wybierz, które urządzenie będzie prosić, a które odpowiadać.</string>
     <string name="request">Poproś o testowe sprawdzenie kontaktu</string>
     <string name="read_request">Przejrzyj przychodzącą prośbę testową</string>
@@ -87,7 +87,7 @@
     <string name="quorum_settings">To urządzenie: %1$s\nZakres — %2$s\n%3$s</string>
     <string name="share_roster">Przed kontynuowaniem skopiuj zawartość out na wszystkie trzy pozostałe urządzenia. W folderze in tego urządzenia umieszczaj po jednym pliku naraz. Odczytano %1$s z 3.</string>
     <string name="read_card">Odczytaj następną kartę</string>
-    <string name="next_intro">Odczytaj następne przedstawienie</string>
+    <string name="next_intro">Odczytaj przedstawienie następnego urządzenia</string>
     <string name="quorum_compare">Sprawdzenie %1$s z 2. Porównajcie osobiście cały kod na wszystkich czterech ekranach. Sprawdźcie każdą rolę, zakres i krąg. Zakończ test, jeśli cokolwiek się różni.</string>
     <string name="quorum_match">Wszystkie cztery kody i ustawienia są zgodne</string>
     <string name="propose_vote">Głosuj za usunięciem uprawnienia testowego</string>
@@ -112,7 +112,7 @@
     <string name="quorum_classic">Podpisz testowy głos kluczem P-256</string>
     <string name="quorum_quantum">Podpisz testowy głos kluczem ML-DSA-87</string>
     <string name="admission_setup">Dodaj drugie urządzenie testowe</string>
-    <string name="admission_terms">D1 może dopuścić D2 do testowego sprawdzenia kontaktu z urządzeniem Carol. D2 nie otrzymuje uprawnień zarządzania. Carol musi się zgodzić, zanim D1 udostępni D2 dane jej kontaktu.</string>
+    <string name="admission_terms">D1 może dopuścić D2 do testowego sprawdzenia kontaktu z urządzeniem Carol. D2 nie otrzymuje uprawnień zarządzania. Carol musi się zgodzić, zanim D1 udostępni D2 jej dane kontaktowe.</string>
     <string name="admission_authorizations">Kontrole sejfu dla tej decyzji: %1$s. Pact sprawdza polecenie, przygotowuje plik i sprawdza eksport. Autoryzujesz też oba klucze podpisu.</string>
     <string name="admission_sequence">D1 najpierw sprawdza oba odciski z urządzeniem Carol, a potem z D2. D2 i Carol bezpośrednio potwierdzają własne klucze X-Wing. Zakończcie próbę w ciągu pięciu minut od rozpoczęcia na każdym urządzeniu.</string>
     <string name="admission_broker">D1 · Obecne urządzenie</string>
@@ -123,7 +123,7 @@
     <string name="admission_confirm_peer">Oba pierwsze odciski są zgodne</string>
     <string name="admission_read_setup">Odczytaj zaszyfrowany pakiet konfiguracji</string>
     <string name="admission_confirm_link">Oba drugie odciski są zgodne</string>
-    <string name="admission_consent">Zezwól, aby D1 udostępnił urządzeniu D2 dane mojego kontaktu</string>
+    <string name="admission_consent">Zezwól, aby D1 udostępnił urządzeniu D2 moje dane kontaktowe</string>
     <string name="admission_admit">Dopuść to urządzenie D2 do testowych sprawdzeń kontaktu</string>
     <string name="admission_resend">Wyślij ponownie zapisane testowe sprawdzenie kontaktu</string>
     <string name="admission_retry">Odczytaj dokładną kopię wcześniejszego przychodzącego pakietu</string>
@@ -143,7 +143,7 @@
     <string name="admission_stale">Ten krok jest niedostępny. Wznów oczekujące dopuszczanie w ciągu pięciu minut, bez ponownego uruchamiania urządzenia. Przed ponownym rozpoczęciem anuluj zapisane dopuszczanie.</string>
     <string name="admission_classic">Podpisz krok dopuszczania urządzenia kluczem P-256</string>
     <string name="admission_quantum">Podpisz krok dopuszczania urządzenia kluczem ML-DSA-87</string>
-    <string name="pairing_steps">Porównajcie osobiście dwa kody: najpierw dla oferty, potem dla przedstawienia.</string>
+    <string name="pairing_steps">Porównajcie osobiście dwa kody: najpierw dla oferty, potem dla przedstawienia urządzenia.</string>
     <string name="transfer_files">Wymieńcie pliki przez USB</string>
     <string name="waiting_for_file">Oczekiwanie na plik</string>
     <string name="show_current_code">Pokaż bieżący kod</string>
@@ -178,7 +178,7 @@
     <string name="admission_step_permission">Odczytaj podpisaną zgodę kontaktu</string>
     <string name="admission_step_pins">Odczytaj wybrany kontakt od pośrednika</string>
     <string name="admission_step_submission">Odczytaj ofertę nowego urządzenia dla tego kontaktu</string>
-    <string name="admission_step_introduction">Odczytaj zaadresowane przedstawienie od pośrednika</string>
+    <string name="admission_step_introduction">Odczytaj zaadresowane przedstawienie urządzenia od pośrednika</string>
     <string name="admission_step_reply">Odczytaj bezpośrednią odpowiedź kontaktu</string>
     <string name="admission_step_direct">Wymieńcie się bezpośrednimi wyzwaniami X-Wing i potwierdzeniami</string>
     <string name="admission_step_active">Bezpośrednia trasa potwierdzona dla testowego sprawdzenia kontaktu</string>

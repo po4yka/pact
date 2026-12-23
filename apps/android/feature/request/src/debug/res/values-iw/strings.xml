@@ -28,7 +28,7 @@
     <string name="device_resend">שליחה חוזרת של הקישור החתום</string>
     <string name="device_select">יש לבחור קודם את הטלפון השני שלך באנשי הקשר.</string>
     <string name="device_proof">טלפון חדש · יצירת הוכחה</string>
-    <string name="device_proof_confirm">להוכיח שליטה למכשיר \u2068%1$s\u2069 שליטה בשני זוגות המפתחות? אחרי הקישור, הטלפון הראשי הזה יוכל להגביל את הטלפון שבידיך או לבטל את האמון בו. יש להמשיך רק אם שני הטלפונים שלך. צפויות שתי בקשות אישור לכל זוג.</string>
+    <string name="device_proof_confirm">להוכיח למכשיר \u2068%1$s\u2069 שליטה בשני זוגות המפתחות? אחרי הקישור, הטלפון הראשי הזה יוכל להגביל את הטלפון שבידיך או לבטל את האמון בו. יש להמשיך רק אם שני הטלפונים שלך. צפויות שתי בקשות אישור לכל זוג.</string>
     <string name="device_proof_ready">יש לשלוח את ההוכחה הזו לטלפון הראשי שלך. הקובץ מזהה את שני המכשירים.</string>
     <string name="device_admit">טלפון ראשי · פתיחת הוכחה</string>
     <string name="device_admit_confirm">לחתום על קישור למכשיר \u2068%1$s\u2069? יש לקשר רק טלפון שלך. לאחר מכן אפשר יהיה להגביל אותו או לבטל את האמון בו. כל איש קשר עדיין צריך לבצע צימוד בנפרד.</string>
@@ -163,9 +163,9 @@
     <string name="remote_introduction">יש לחזור לצ׳אט הקבצים המקורי. כל צד צריך לשלוח את ההיכרות שלו ולפתוח את הקובץ השני.</string>
     <string name="remote_second">בדיקה 2 מתוך 2. יש לשלוח את הקוד החדש שלך באותו צ׳אט מאומת. יש להדביק את הקוד החדש מהצד השני.</string>
     <string name="remote_confirm">יש לעיין בפרטי המכשיר והעד. שני המכשירים צריכים לחתום כדי לסיים.</string>
-    <string name="remote_receipt">איש הקשר ממתין. יש להחליף אישורים חתומים בצ׳אט הקבצים המקורי. שני הצדדים צריכים לפתוח את האישור של הצד השני.</string>
+    <string name="remote_receipt">הוספת איש הקשר עדיין לא הושלמה. יש להחליף אישורים חתומים בצ׳אט הקבצים המקורי. שני הצדדים צריכים לפתוח את האישור של הצד השני.</string>
     <string name="remote_saved">נשמר במכשיר הזה לבדיקות איש קשר בלבד. כדאי לשאול אם גם בצד השני שמרו אותך.</string>
-    <string name="remote_preview">שני המכשירים תואמים לאנשי הקשר שהוספו אצלך פנים אל פנים. יש לחתום רק אם את שני האנשים מוכרים לך והם ביקשו ממך להכיר ביניהם.</string>
+    <string name="remote_preview">שני המכשירים תואמים לאנשי הקשר שהוספו אצלך פנים אל פנים. יש לחתום רק אם שני האנשים מוכרים לך והם ביקשו ממך להכיר ביניהם.</string>
     <string name="remote_endorsed">יש לשלוח את ההיכרות החתומה הזו לשני הצדדים. כל אחד צריך לבחור אותך כעד.</string>
     <string name="remote_expired">תוקף ההזמנה פג. יש להתחיל מחדש.</string>
     <string name="remote_expires">בתוקף עד</string>
@@ -220,8 +220,8 @@
     <string name="remote_code1">שליחת קוד 1 שלי</string>
     <string name="remote_code2">שליחת קוד 2 שלי</string>
     <string name="remote_paste_button">הדבקת קוד</string>
-    <string name="remote_bad1">יש להדביק את ההודעה המלאה שמתחילה ב-pact-check1:</string>
-    <string name="remote_bad2">יש להדביק את ההודעה המלאה שמתחילה ב-pact-check2:</string>
+    <string name="remote_bad1">יש להדביק את ההודעה המלאה שמתחילה ב-pact-check1:\u200E</string>
+    <string name="remote_bad2">יש להדביק את ההודעה המלאה שמתחילה ב-pact-check2:\u200E</string>
     <string name="remote_own">זה הקוד שלך. יש לבקש את הקוד השני. אין לשלוח בחזרה קוד שהתקבל.</string>
     <string name="remote_own_file">זה הקובץ שלך. יש להמתין לקובץ השני.</string>
     <string name="remote_stop">האימות נכשל. יש לעצור וליצור קשר עם הצד השני בדרך עצמאית. אין לאשר את איש הקשר.</string>

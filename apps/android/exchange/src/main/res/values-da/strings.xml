@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
-    <string name="app_name">Pact testudveksling</string>
+    <string name="app_name">Pact-testudveksling</string>
     <string name="test_scope">Par personligt til et enkelt test-kontakttjek. Sessionen slutter, når du forlader skærmen.</string>
     <string name="transfer">Brug en betroet USB-vært til at kopiere testpakker. Pact kan ikke bekræfte levering eller kalde eksporterede kopier tilbage.</string>
     <string name="requirements">Når du starter, erstattes den tidligere testnøgle og de tidligere ruter. Testboksen kræver autorisation. Godkendelser og nøgleopdateringer bruger separate hardwarenøgler. Hvert signaturpar kræver to autorisationer.</string>
@@ -120,7 +120,7 @@
     <string name="admission_read_card">Læs den anden parts kort</string>
     <string name="admission_confirm_peer">Begge de første fingeraftryk er ens</string>
     <string name="admission_read_setup">Læs den krypterede opsætningspakke</string>
-    <string name="admission_confirm_link">Begge de næste fingeraftryk er ens</string>
+    <string name="admission_confirm_link">Begge fingeraftryk i anden runde er ens</string>
     <string name="admission_consent">Tillad, at D1 deler mine kontaktdata med D2</string>
     <string name="admission_admit">Optag denne D2 til test-kontakttjek</string>
     <string name="admission_resend">Send det gemte test-kontakttjek igen</string>

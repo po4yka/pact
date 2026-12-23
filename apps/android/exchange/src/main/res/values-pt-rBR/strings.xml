@@ -101,7 +101,7 @@
     <string name="event_applied">Os dois votos foram verificados e a versão 2 foi aplicada aqui.</string>
     <string name="event_duplicate">Evento duplicado. A política local não mudou de novo.</string>
     <string name="event_conflict">Eventos conflitantes. Novas operações estão bloqueadas. Encerre o teste nos quatro dispositivos.</string>
-    <string name="copy_event">Copie de out para %1$s antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia.</string>
+    <string name="copy_event">Copie de out para o %1$s antes da próxima operação. O Pact não pode confirmar a entrega nem recolher uma cópia.</string>
     <string name="separate_exports">Exporte separadamente para cada destinatário. A próxima exportação substitui out.</string>
     <string name="to_voter">Exportar para o Votante</string>
     <string name="to_relay">Exportar para o Repassador</string>

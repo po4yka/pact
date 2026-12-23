@@ -37,7 +37,7 @@
     <string name="requests_title">Voorbeeldantwoord</string>
     <string name="contacts_title">Voorbeeldcodes</string>
     <string name="lesson_your_answer">Jouw antwoord: %1$s</string>
-    <string name="lesson_correct_answer">Juiste antwoord: %1$s</string>
+    <string name="lesson_correct_answer">Het juiste antwoord: %1$s</string>
     <string name="contact_marked">Gemarkeerde rijen: %1$s van %2$s</string>
     <string name="contact_different">De codes verschillen</string>
     <string name="contact_which">Welke rij verschilt?</string>

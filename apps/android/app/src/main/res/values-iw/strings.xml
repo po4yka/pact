@@ -7,7 +7,7 @@
     <string name="tab_vault">כספת</string>
     <string name="shortcut_open">פתיחת Pact</string>
     <string name="shortcut_lock_short">נעילת הכספת</string>
-    <string name="shortcut_lock_long">לנעול את הכספת</string>
+    <string name="shortcut_lock_long">נעילת הכספת</string>
     <string name="preview_payment">תצוגה מקדימה של בקשת תשלום</string>
     <string name="contacts_prompt_title">פתיחת אנשי הקשר השמורים</string>
     <string name="tab_examples">דוגמאות</string>

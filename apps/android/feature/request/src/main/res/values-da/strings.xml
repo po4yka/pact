@@ -134,7 +134,7 @@
     <string name="requests_set_lock">Indstil en PIN-kode, et mønster eller en adgangskode i Androids indstillinger. Pact tjekker igen, når du vender tilbage.</string>
     <string name="pairing_close">Luk parringen</string>
     <string name="pairing_start_title">Par med en kontakt</string>
-    <string name="pairing_start_text">Mødes personligt. Hver telefon viser og scanner en QR-kode. Sammenlign derefter to koder. Hver kode har 16 rækker med 8 tegn.</string>
+    <string name="pairing_start_text">Mød hinanden personligt. Hver telefon viser og scanner en QR-kode. Sammenlign derefter to koder. Hver kode har 16 rækker med 8 tegn.</string>
     <string name="pairing_start_first">Start parring</string>
     <string name="pairing_show_title">Vis denne kode</string>
     <string name="pairing_show_text">Lad den anden telefon scanne koden fra din skærm. Send ikke et foto af den.</string>
@@ -296,7 +296,7 @@
     <string name="book_lock_title">Vil du låse kontakter og anmodninger?</string>
     <string name="book_choose">Vælg enhed</string>
     <string name="book_count">Anmodningshistorik (%1$s)</string>
-    <string name="payment_hint_amount">For eksempel 1200.50. Brug ikke tusindtalsseparator.</string>
+    <string name="payment_hint_amount">For eksempel 1200,50. Brug ikke tusindtalsseparator.</string>
     <string name="payment_hint_account">Op til 34 latinske bogstaver og cifre. Du må gerne bruge mellemrum.</string>
     <string name="payment_bad_amount">Tjek beløbet og antallet af decimaler for denne valuta. Brug ikke tusindtalsseparator.</string>
     <string name="payment_bad_currency">Indtast en understøttet valutakode med store latinske bogstaver.</string>

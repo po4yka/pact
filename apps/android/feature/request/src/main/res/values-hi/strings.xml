@@ -23,7 +23,7 @@
     <string name="key_data_not_current">कुंजी डेटा पुराना हो सकता है</string>
     <string name="key_data_not_current_detail">Pact को इस संपर्क का मौजूदा कुंजी डेटा नहीं मिल सका।</string>
     <string name="transfer_full_title">%1$s आपकी मंज़ूरी दूसरों को दिखा सकता है</string>
-    <string name="transfer_full_body">आपके मंज़ूरी देने पर यह डिवाइस आपके जवाब पर हस्ताक्षर करता है। डिवाइस “%1$s” के पास साइन किया गया जवाब रहता है और इसे दूसरे लोगों को दिखाया जा सकता है। वे लोग जाँच सकते हैं कि इस पर इसी डिवाइस ने हस्ताक्षर किए। Pact साइन किया गया जवाब वापस नहीं ले सकता। Pact यह तय नहीं करता कि साइन किए गए जवाब का कोई कानूनी असर है या नहीं।</string>
+    <string name="transfer_full_body">आपके मंज़ूरी देने पर यह डिवाइस आपके जवाब पर हस्ताक्षर करता है। डिवाइस “%1$s” के पास साइन किया गया जवाब रहता है और वह इसे दूसरे लोगों को दिखा सकता है। वे लोग जाँच सकते हैं कि इस पर इसी डिवाइस ने हस्ताक्षर किए। Pact साइन किया गया जवाब वापस नहीं ले सकता। Pact यह तय नहीं करता कि साइन किए गए जवाब का कोई कानूनी असर है या नहीं।</string>
     <string name="transfer_short">%1$s आपकी साइन की गई मंज़ूरी दूसरों को दिखा सकता है।</string>
     <string name="prompts_two">आपका डिवाइस 2 बार पुष्टि करने के लिए कहता है।</string>
     <string name="decision_approve_contact_check">संपर्क जाँच का जवाब दें</string>
@@ -51,7 +51,7 @@
     <string name="failure_expired">जवाब तैयार होने से पहले समय-सीमा बीत गई। अनुरोध करने वाले से नया अनुरोध माँगें।</string>
     <string name="failure_unknown_title">नतीजा पता नहीं</string>
     <string name="failure_unknown_session">Pact पुष्टि नहीं कर सकता कि जवाब सेव हुआ या नहीं। दोबारा फ़ैसला न करें।</string>
-    <string name="failure_unknown">Pact पुष्टि नहीं कर सकता कि जवाब सेव हुआ या नहीं। दोबारा फ़ैसला न करें। अनुरोध में अनुरोध का इतिहास जाँचें। पूछे जाने पर अनलॉक करें।</string>
+    <string name="failure_unknown">Pact पुष्टि नहीं कर सकता कि जवाब सेव हुआ या नहीं। दोबारा फ़ैसला न करें। “अनुरोध” में अनुरोध का इतिहास जाँचें। पूछे जाने पर अनलॉक करें।</string>
     <string name="failure_internal_title">Pact जवाब पर हस्ताक्षर नहीं कर सका</string>
     <string name="failure_internal">Pact में अंदरूनी गड़बड़ी हुई। फिर कोशिश करें। दोबारा हो तो Pact रीस्टार्ट करें।</string>
     <string name="failure_no_answer">Pact ने कोई जवाब नहीं भेजा।</string>
@@ -200,7 +200,7 @@
     <string name="blocked_remove">इस फ़ोन से हटाएँ</string>
     <string name="blocked_remove_body">इस फ़ोन से %1$s (%2$s), उसके अनुरोध, इतिहास और स्थानीय नाम हटाएँ? संपर्क को कोई संदेश नहीं मिलता। डिवाइस को फिर इस्तेमाल करने के लिए, दूसरे डिवाइस से भी यह फ़ोन हटाएँ, फिर दोबारा पेयर करें। अगर दूसरा डिवाइस इस फ़ोन को नहीं हटा सकता, तो आप फिर पेयर नहीं कर सकते। “एन्क्रिप्टेड आर्काइव” के रिकॉर्ड बने रहते हैं।</string>
     <string name="blocked_linked">Pact इस डिवाइस को रखता है क्योंकि दो फ़ोन के बीच के लिंक को इसकी ज़रूरत है।</string>
-    <string name="blocked_retired">Pact इस डिवाइस को रखता है क्योंकि इसे ऐप के पुराने वर्शन में ब्लॉक किया गया था।</string>
+    <string name="blocked_retired">Pact इस डिवाइस को रखता है क्योंकि इसे ऐप के पुराने वर्ज़न में ब्लॉक किया गया था।</string>
     <string name="blocked_signed">Pact इस डिवाइस को रखता है क्योंकि इसका भरोसा हस्ताक्षर के साथ रद्द किया गया है।</string>
     <string name="book_invalid">Pact रिवोकेशन की पुष्टि नहीं कर सका। कोड और संपर्क सूची जाँचें।</string>
     <string name="book_cancelled">इस फ़ोन पर अनुरोध रद्द हुआ।</string>
@@ -224,7 +224,7 @@
     <string name="history_invalid">कोई सत्यापित फ़ैसला नहीं</string>
     <string name="inbox_payment_from">डिवाइस “%1$s” से भुगतान का सवाल</string>
     <string name="inbox_request_to">डिवाइस “%1$s” के लिए अनुरोध</string>
-    <string name="book_rotation_pending">कुंजी बदलाव अधूरा है। संपर्क में “डिवाइस और रिकवरी प्रबंधित करें” → “प्राप्त करने की कुंजी बदलें” खोलें।</string>
+    <string name="book_rotation_pending">कुंजी बदलाव अधूरा है। “संपर्क” में “डिवाइस और रिकवरी प्रबंधित करें” → “प्राप्त करने की कुंजी बदलें” खोलें।</string>
     <string name="book_not_sendable">यह संदेश एक्सपायर हो गया या बदल गया। दोबारा भेजने से पहले संपर्क जाँचें।</string>
     <string name="prompt_device_proof">मंज़ूरी कुंजियों पर नियंत्रण का प्रमाण दें</string>
     <string name="prompt_management_proof">प्रबंधन कुंजियों पर नियंत्रण का प्रमाण दें</string>
@@ -275,7 +275,7 @@
     <string name="contact_person">आमने-सामने सत्यापित</string>
     <string name="contact_new">नया संपर्क</string>
     <string name="contact_introduced">लिंक किए गए फ़ोन ने परिचय कराया</string>
-    <string name="contact_paused">अनुरोध रुके हुए हैं। संपर्क में “डिवाइस और रिकवरी प्रबंधित करें” → “भरोसे का इतिहास और अनुमतियाँ” खोलें।</string>
+    <string name="contact_paused">अनुरोध रुके हुए हैं। “संपर्क” में “डिवाइस और रिकवरी प्रबंधित करें” → “भरोसे का इतिहास और अनुमतियाँ” खोलें।</string>
     <string name="contact_checks">डिवाइस नीति सिर्फ़ संपर्क जाँच की अनुमति देती है</string>
     <string name="send_handoff">चैट जाँचें। Pact डिलीवरी सत्यापित नहीं कर सकता।</string>
     <string name="device_reported">डिवाइस का नाम (खुद बताया हुआ)</string>

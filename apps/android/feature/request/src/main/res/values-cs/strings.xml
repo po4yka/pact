@@ -156,7 +156,7 @@
     <string name="pairing_compare_match">Kódy se shodují</string>
     <string name="pairing_compare_mismatch">Kódy se liší</string>
     <string name="pairing_confirm_title">Přidat tento kontakt?</string>
-    <string name="pairing_confirm_text">Přidáváte zařízení „%1$s“ jako kontakt. Můžete si navzájem posílat ověření kontaktu, otázky k platbám a návrhy akcí. Každou odpověď je nutné potvrdit na telefonu, který odpovídá. Kontakt přidejte, jen po porovnání obou kódů s osobou, která je přímo před vámi.</string>
+    <string name="pairing_confirm_text">Přidáváte zařízení „%1$s“ jako kontakt. Můžete si navzájem posílat ověření kontaktu, otázky k platbám a návrhy akcí. Každou odpověď je nutné potvrdit na telefonu, který odpovídá. Kontakt přidejte jen po porovnání obou kódů s osobou, která je přímo před vámi.</string>
     <string name="pairing_confirm_add">Přidat kontakt</string>
     <string name="pairing_waiting_title">Čeká se na dokončení</string>
     <string name="pairing_waiting_text">Tento telefon kontakt uložil. Počkejte, až si vás přidá i druhý telefon, a potom klepněte na Hotovo.</string>

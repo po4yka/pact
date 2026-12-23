@@ -186,7 +186,7 @@
     <string name="book_cancel_body">Dit apparaat wijst het antwoord dan af. Het andere apparaat kan het verzoek nog zien.</string>
     <string name="book_selected">Geselecteerd</string>
     <string name="book_revoke">Dit apparaat blokkeren</string>
-    <string name="book_revoke_body">%1$s (%2$s) en de openstaande verzoeken ervan op deze telefoon blokkeren? Wil je het apparaat weer gebruiken, dan moet je het uit Geblokkeerde apparaten verwijderen en opnieuw koppelen. Andere telefoons ontvangen deze wijziging niet. Je kunt een apparaat dat deel uitmaakt van een koppeling tussen twee telefoons niet verwijderen.</string>
+    <string name="book_revoke_body">%1$s (%2$s) en de openstaande verzoeken ervan op deze telefoon blokkeren? Wil je het apparaat weer gebruiken, dan moet je het uit Geblokkeerde apparaten verwijderen en opnieuw koppelen. Andere telefoons ontvangen deze wijziging niet. Je kunt een apparaat dat deel uitmaakt van een link tussen twee telefoons niet verwijderen.</string>
     <string name="book_history">Verzoekgeschiedenis</string>
     <string name="book_export">Een intrekkingscode voorbereiden</string>
     <string name="book_export_body">Bewaar de ondertekende code buiten deze telefoon. Verlies je de telefoon, geef de code dan aan je contacten. Iedereen met deze code kan dit apparaat intrekken.</string>
@@ -204,9 +204,9 @@
     <string name="book_revoked">Pact heeft het apparaat op deze telefoon geblokkeerd.</string>
     <string name="book_removed">Pact heeft het apparaat van deze telefoon verwijderd.</string>
     <string name="blocked_title">Geblokkeerde apparaten</string>
-    <string name="blocked_remove">Verwijderen van deze telefoon</string>
+    <string name="blocked_remove">Van deze telefoon verwijderen</string>
     <string name="blocked_remove_body">%1$s (%2$s) met de verzoeken, geschiedenis en lokale naam ervan van deze telefoon verwijderen? Het contact krijgt geen bericht. Wil je het apparaat weer gebruiken, verwijder deze telefoon dan ook op het andere apparaat en koppel daarna opnieuw. Als het andere apparaat deze telefoon niet kan verwijderen, kun je niet opnieuw koppelen. Gegevens in Versleuteld archief blijven bestaan.</string>
-    <string name="blocked_linked">Pact bewaart dit apparaat omdat een koppeling tussen twee telefoons het nodig heeft.</string>
+    <string name="blocked_linked">Pact bewaart dit apparaat omdat een link tussen twee telefoons het nodig heeft.</string>
     <string name="blocked_retired">Pact bewaart dit apparaat omdat het in een eerdere versie van de app is geblokkeerd.</string>
     <string name="blocked_signed">Pact bewaart dit apparaat omdat er een ondertekende intrekking voor is.</string>
     <string name="book_invalid">Pact kon de intrekking niet bevestigen. Controleer de code en de contactenlijst.</string>
@@ -327,7 +327,7 @@
     <string name="loss_replace">Ik heb een nieuwe telefoon</string>
     <string name="loss_replace_hint">Open op de nieuwe telefoon het archief voordat je koppelt. Het herstelt contacten, geschiedenis en voorkeuren, zonder actieve sleutels of vertrouwen. Koppel opnieuw persoonlijk.</string>
     <string name="loss_lost">Ik ben mijn telefoon kwijt</string>
-    <string name="loss_lost_hint">Stuur vanaf een andere telefoon de opgeslagen intrekking naar je contacten of vraag ze de verloren telefoon te blokkeren. Trek een gelinkte telefoon in via de Vertrouwensgeschiedenis op de hoofdtelefoon en deel de update met contacten die beide telefoons kennen.</string>
+    <string name="loss_lost_hint">Stuur vanaf een andere telefoon de opgeslagen intrekking naar je contacten of vraag ze de verloren telefoon te blokkeren. Trek een gelinkte telefoon in via de Vertrouwensgeschiedenis op de primaire telefoon en deel de update met contacten die beide telefoons kennen.</string>
     <string name="loss_local">Deze telefoon werkt in lokale modus. Je kunt hier geen apparaten koppelen, contacten herstellen of een telefoon intrekken. Een kluisvergrendeling beschermt alleen de kluis op deze telefoon.</string>
     <string name="loss_open">Contacten openen</string>
     <string name="loss_locked">Ontgrendel Contacten apart. Open “Apparaten en herstel beheren” voor archieven. Een kluisvergrendeling trekt geen telefoon in.</string>

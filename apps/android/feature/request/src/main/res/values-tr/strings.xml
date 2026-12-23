@@ -23,7 +23,7 @@
     <string name="key_data_not_current">Anahtar verisi güncel olmayabilir</string>
     <string name="key_data_not_current_detail">Pact bu kişinin güncel anahtar verisini alamadı.</string>
     <string name="transfer_full_title">%1$s, onayınızı başkalarına gösterebilir</string>
-    <string name="transfer_full_body">Onayladığınızda bu cihaz yanıtınızı imzalar. İmzalı yanıt %1$s adlı cihazda saklanır ve başkalarına gösterilebilir. Bu kişiler yanıtı bu cihazın imzaladığını kontrol edebilir. Pact imzalı bir yanıtı geri alamaz. Pact imzalı bir yanıtın hukuki sonuç doğurup doğurmadığına karar vermez.</string>
+    <string name="transfer_full_body">Onayladığınızda bu cihaz yanıtınızı imzalar. %1$s, imzalı yanıtı saklar ve başkalarına gösterebilir. Bu kişiler yanıtı bu cihazın imzaladığını kontrol edebilir. Pact imzalı bir yanıtı geri alamaz. Pact imzalı bir yanıtın hukuki sonuç doğurup doğurmadığına karar vermez.</string>
     <string name="transfer_short">%1$s, imzalı onayınızı başkalarına gösterebilir.</string>
     <string name="prompts_two">Cihazınız 2 kez teyit etmenizi ister.</string>
     <string name="decision_approve_contact_check">Kişi kontrolünü yanıtla</string>

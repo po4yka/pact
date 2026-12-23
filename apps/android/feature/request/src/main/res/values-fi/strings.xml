@@ -327,7 +327,7 @@
     <string name="loss_replace">Minulla on uusi puhelin</string>
     <string name="loss_replace_hint">Avaa uudessa puhelimessa arkisto ennen pariliitosta. Se palauttaa yhteyshenkilöt, historian ja asetukset ilman aktiivisia avaimia tai luottamusta. Muodostakaa parit uudelleen kasvotusten.</string>
     <string name="loss_lost">Puhelimeni on kadonnut</string>
-    <string name="loss_lost_hint">Lähetä toisella puhelimella tallennettu mitätöinti yhteyshenkilöillesi tai pyydä heitä estämään kadonnut puhelin. Jos puhelin on linkitetty, mitätöi se pääpuhelimen Luottamushistoriassa ja jaa päivitys yhteyshenkilöille, jotka tuntevat molemmat puhelimet.</string>
+    <string name="loss_lost_hint">Lähetä tallennettu mitätöinti yhteyshenkilöillesi toiselta puhelimelta tai pyydä heitä estämään kadonnut puhelin. Jos puhelin on linkitetty, mitätöi se pääpuhelimen Luottamushistoriassa ja jaa päivitys yhteyshenkilöille, jotka tuntevat molemmat puhelimet.</string>
     <string name="loss_local">Tämä puhelin toimii paikallisessa tilassa. Et voi muodostaa pareja, palauttaa yhteyshenkilöitä etkä mitätöidä puhelinta täällä. Holvin lukitus suojaa vain tämän puhelimen holvia.</string>
     <string name="loss_open">Avaa Yhteystiedot</string>
     <string name="loss_locked">Avaa Yhteystietojen lukitus erikseen. Arkistot löydät kohdasta Hallitse laitteita ja palautusta. Holvin lukitus ei mitätöi puhelinta.</string>

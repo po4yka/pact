@@ -2,13 +2,13 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <string name="text_locale">ja</string>
-    <string name="trust_state_verified">対面で確認済み</string>
-    <string name="trust_state_unverified">対面で検証済み</string>
-    <string name="trust_state_change_pending">未検証</string>
+    <string name="trust_state_verified">対面で検証済み</string>
+    <string name="trust_state_unverified">未検証</string>
+    <string name="trust_state_change_pending">変更の提案あり</string>
     <string name="trust_state_stale">鍵データが古い可能性があります</string>
     <string name="trust_state_suspended">この端末で一時停止中</string>
     <string name="trust_state_revoked">取り消し済み</string>
-    <string name="trust_state_recovery_pending">新しい鍵が確認待ちです</string>
+    <string name="trust_state_recovery_pending">新しい鍵が検証待ちです</string>
     <string name="scan_progress">読み取ったコードの部分：%1$s／%2$s</string>
     <string name="scan_reading">コードを読み取り中</string>
 </resources>

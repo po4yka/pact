@@ -163,7 +163,7 @@
     <string name="remote_introduction">Gå tilbage til den oprindelige filchat. Hver person skal sende sin introduktion og åbne den anden fil.</string>
     <string name="remote_second">Tjek 2 af 2. Send din nye kode i den samme verificerede chat. Indsæt den nye kode fra den anden person.</string>
     <string name="remote_confirm">Gennemgå enheden og vidnet. Begge enheder skal signere for at afslutte.</string>
-    <string name="remote_receipt">Kontakten afventer. Udveksl signerede bekræftelser i den oprindelige filchat. Begge skal åbne den andens bekræftelse.</string>
+    <string name="remote_receipt">Kontakten afventer bekræftelse. Udveksl signerede bekræftelser i den oprindelige filchat. Begge skal åbne den andens bekræftelse.</string>
     <string name="remote_saved">Gemt på denne enhed, kun til kontakttjek. Spørg, om den anden person også har gemt dig.</string>
     <string name="remote_preview">Begge enheder svarer til dine kontakter fra fysiske møder. Signér kun, hvis du kender begge personer, og de har bedt dig introducere dem.</string>
     <string name="remote_endorsed">Send denne signerede introduktion til begge personer. De skal hver især vælge dig som vidne.</string>
@@ -228,7 +228,7 @@
     <string name="remote_file_error">Tjek filen og trinnet. Lås op igen, hvis det er nødvendigt. Bed om den oprindelige vedhæftning.</string>
     <string name="remote_peer">Enhed og fingeraftryk</string>
     <string name="remote_method">Verificeringsmetode</string>
-    <string name="remote_no_witness">Ingen egnet kontakt. Begge personer skal have parret med det samme vidne personligt. Mødes personligt, eller fortsæt senere.</string>
+    <string name="remote_no_witness">Ingen egnet kontakt. Begge personer skal have parret med det samme vidne personligt. Mød hinanden personligt, eller fortsæt senere.</string>
     <string name="remote_until">Kan sendes igen indtil</string>
     <string name="remote_finish_body">Når du har lukket, kan du ikke sende denne bekræftelse igen fra Pact. Den gemte kontakt bliver på denne enhed.</string>
     <string name="remote_discard">Kassér den modtagne fil</string>

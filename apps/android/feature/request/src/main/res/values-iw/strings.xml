@@ -158,7 +158,7 @@
     <string name="pairing_confirm_text">פעולה זו מוסיפה את המכשיר ״\u2068%1$s\u2069״ כאיש קשר. אפשר יהיה לשלוח זה לזה בדיקות איש קשר, שאלות תשלום והצעות לפעולה. כל תשובה דורשת אישור בטלפון המשיב. יש להוסיף אותו רק אם השווית את שני הקודים עם האדם הזה כשהוא מולך.</string>
     <string name="pairing_confirm_add">הוספת איש הקשר</string>
     <string name="pairing_waiting_title">בהמתנה להשלמה</string>
-    <string name="pairing_waiting_text">הטלפון הזה שמר את איש הקשר. יש להמתין עד שגם בטלפון השני יוסיפו אותך, ואז להקיש על סיום.</string>
+    <string name="pairing_waiting_text">הטלפון הזה שמר את איש הקשר. יש להמתין עד שגם בטלפון השני יוסיפו אותך, ואז להקיש על ״סיום״.</string>
     <string name="pairing_stopped_title">הצימוד נעצר</string>
     <string name="pairing_stopped_mismatch">הקודים שונים. שום דבר לא נשמר. יש להתחיל מחדש כשנמצאים יחד, ולסרוק את הקוד ישירות מהטלפון השני.</string>
     <string name="pairing_stopped_code">אי אפשר להשתמש בקוד הזה. שום דבר לא נשמר. יש להתחיל מחדש ולסרוק את הקוד בטלפון השני.</string>
@@ -168,7 +168,7 @@
     <string name="prompt_revocation">חתימה על ביטול אמון במכשיר</string>
     <string name="payment_title">בדיקת בקשת תשלום</string>
     <string name="payment_local">תצוגה מקדימה מקומית בלבד. יש להשתמש בפרטי דוגמה. בגרסה הזו המכשיר לא יכול לשלוח בקשה או לחתום עליה.</string>
-    <string name="payment_question">בקשה מהמכשיר \u2068%1$s\u2069 לאשר שההעברה הזו התבקשה ממנו. Pact לא מעביר כסף. יש להשתמש בנתוני בדיקה בלבד.</string>
+    <string name="payment_question">בקשה מהמכשיר \u2068%1$s\u2069 לאשר שהוא ביקש את ההעברה הזו. Pact לא מעביר כסף. יש להשתמש בנתוני בדיקה בלבד.</string>
     <string name="payment_error">\u200FPact לא הצליח לבדוק את הפרטים. יש לעיין בטיוטה ולנסות שוב.</string>
     <string name="payment_currency">קוד מטבע (לדוגמה, GEL)</string>
     <string name="payment_sign">חתימה על שאלת התשלום</string>

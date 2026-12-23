@@ -184,7 +184,7 @@
     <string name="book_cancel">リクエストをキャンセル</string>
     <string name="book_cancel_body">この端末は回答を受け付けなくなります。相手の端末では、引き続きリクエストを表示できます。</string>
     <string name="book_selected">選択中</string>
-    <string name="book_revoke">この端末をブロック</string>
+    <string name="book_revoke">相手の端末をブロック</string>
     <string name="book_revoke_body">この端末で %1$s（%2$s）とその保留中のリクエストをブロックしますか。相手の端末をもう一度使うには、「ブロックした端末」から削除して、もう一度ペアリングする必要があります。他の端末にはこの変更は届きません。2台の端末の連携に含まれる端末は削除できません。</string>
     <string name="book_history">リクエスト履歴</string>
     <string name="book_export">取り消しコードを準備</string>
@@ -193,11 +193,11 @@
     <string name="book_import_body">クリップボードからコードを読み取って、署名を確認しますか。ブロックする前に端末を確認できます。</string>
     <string name="book_save">保管用にコードを共有</string>
     <string name="book_paste_rejected">Pactはこのメッセージを開けませんでした。選択した端末とメッセージを確認してください。</string>
-    <string name="arrival_title">このメッセージを確認しますか？</string>
-    <string name="arrival_body">このメッセージには、この連絡先とのペアリングが指定されています。Pactはまだ送信者を確認していません。この確認では回答に署名しません。</string>
+    <string name="arrival_title">このメッセージを確認しますか。</string>
+    <string name="arrival_body">このメッセージには、この連絡先とのペアリングが指定されています。Pactはまだ送信者を検証していません。この確認では回答に署名しません。</string>
     <string name="arrival_check">メッセージを確認</string>
     <string name="arrival_unknown_title">一致する連絡先がありません</string>
-    <string name="arrival_unknown">このメッセージは、この電話のどの連絡先とも一致しません。古いメッセージか、別の電話宛ての可能性があります。Pactから新しいメッセージを送るよう、送信者に依頼してください。</string>
+    <string name="arrival_unknown">このメッセージは、この端末のどの連絡先とも一致しません。古いメッセージか、別の端末宛ての可能性があります。Pactから新しいメッセージを送るよう、送信者に依頼してください。</string>
     <string name="book_request_failed">Pactはリクエストを作成できませんでした。選択した端末と、その現在のリクエストを確認してください。</string>
     <string name="book_failed">Pactは変更を確認できませんでした。保存した連絡先を開いて、現在の状態を確認してください。</string>
     <string name="book_revoked">Pactはこの端末で相手の端末をブロックしました。</string>
@@ -205,9 +205,9 @@
     <string name="blocked_title">ブロックした端末</string>
     <string name="blocked_remove">この端末から削除</string>
     <string name="blocked_remove_body">%1$s（%2$s）と、そのリクエスト、履歴、ローカル名をこの端末から削除しますか。連絡先にメッセージは届きません。相手の端末をもう一度使うには、相手の端末でもこの端末を削除してから、もう一度ペアリングしてください。相手の端末でこの端末を削除できない場合、もう一度ペアリングすることはできません。「暗号化アーカイブ」の記録は残ります。</string>
-    <string name="blocked_linked">2台の端末の連携に必要なため、Pactはこの端末の記録を保持します。</string>
-    <string name="blocked_retired">以前のバージョンのアプリでブロックされたため、Pactはこの端末の記録を保持します。</string>
-    <string name="blocked_signed">署名付きの取り消しがあるため、Pactはこの端末の記録を保持します。</string>
+    <string name="blocked_linked">2台の端末の連携に必要なため、Pactは一覧のこの端末の記録を保持します。</string>
+    <string name="blocked_retired">以前のバージョンのアプリでブロックされたため、Pactは一覧のこの端末の記録を保持します。</string>
+    <string name="blocked_signed">署名付きの取り消しがあるため、Pactは一覧のこの端末の記録を保持します。</string>
     <string name="book_invalid">Pactは取り消しを確認できませんでした。コードと連絡先一覧を確認してください。</string>
     <string name="book_cancelled">この端末でリクエストをキャンセルしました。</string>
     <string name="history_cleared">Pactは完了した項目を削除しました。</string>
@@ -278,7 +278,7 @@
     <string name="remote_status">遠隔・連絡先確認のみ・%1$s</string>
     <string name="remote_contact_check">遠隔・連絡先確認のみ</string>
     <string name="prompt_policy">端末の権限の変更に署名</string>
-    <string name="contact_person">対面で確認済み</string>
+    <string name="contact_person">対面で検証済み</string>
     <string name="contact_new">新しい連絡先</string>
     <string name="contact_introduced">連携した端末から紹介</string>
     <string name="contact_paused">リクエストは一時停止中です。「連絡先」で「端末と復旧を管理」→「信頼の履歴と権限」を開いてください。</string>
@@ -341,7 +341,7 @@
     <string name="result_request_title">あなたのリクエスト</string>
     <string name="pairing_interrupted">Pactがロックされたため、ペアリングを中止しました。新しい連絡先が一覧にない場合は、両方の端末でもう一度始めてください。</string>
     <string name="book_key_lost">復旧鍵を確認する前にPactがロックされました。鍵を保管していない場合、保存したアーカイブは誰にも開けません。新しいアーカイブを作成してください。</string>
-    <string name="inbox_contact_check_note">連絡先確認は、ペアリングした端末と同じ端末のままかどうかを、相手の端末に確認を求めます。端末を持っている人が誰かは特定しません。</string>
+    <string name="inbox_contact_check_note">連絡先確認では、ペアリングしたときと同じ端末のままであることを確認するよう、相手の端末に求めます。端末を持っている人が誰かは特定しません。</string>
     <string name="requests_recorded_title">画面収録中です</string>
     <string name="requests_recorded">画面の収録中、Pactはこの領域を非表示にします。連絡先とリクエストを使うには、収録を停止してください。</string>
     <string name="consent_when">日時</string>

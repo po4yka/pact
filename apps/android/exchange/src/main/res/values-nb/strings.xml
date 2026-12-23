@@ -86,7 +86,7 @@
     <string name="share_roster">Kopier mappen «out» til alle de tre andre enhetene før du fortsetter. Legg én fil om gangen fra en annen enhet i mappen «in» på denne enheten. Lest %1$s av 3.</string>
     <string name="read_card">Les neste kort</string>
     <string name="next_intro">Les neste introduksjon</string>
-    <string name="quorum_compare">Kontroll %1$s av 2. Møtes personlig og sammenlign hele koden på alle fire skjermene. Kontroller hver rolle, hvert omfang og hver krets. Avslutt testen hvis noe er forskjellig.</string>
+    <string name="quorum_compare">Kontroll %1$s av 2. Møt hverandre personlig og sammenlign hele koden på alle fire skjermene. Kontroller hver rolle, hvert omfang og hver krets. Avslutt testen hvis noe er forskjellig.</string>
     <string name="quorum_match">Alle fire koder og innstillinger er like</string>
     <string name="propose_vote">Stem for å fjerne testtillatelsen</string>
     <string name="confirm_vote">Kontroller enheten og omfanget. Begge stemmene kreves. Denne stemmen krever to autoriseringer. Avslutt testen hvis du er uenig.</string>

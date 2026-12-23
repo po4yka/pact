@@ -134,7 +134,7 @@
     <string name="requests_set_lock">Angi en PIN-kode, et mønster eller et passord i Android-innstillingene. Pact kontrollerer igjen når du kommer tilbake.</string>
     <string name="pairing_close">Lukk parkoblingen</string>
     <string name="pairing_start_title">Parkoble med en kontakt</string>
-    <string name="pairing_start_text">Møtes personlig. Hver telefon viser og skanner en QR-kode. Sammenlign deretter to koder. Hver kode har 16 rader med 8 tegn.</string>
+    <string name="pairing_start_text">Møt hverandre personlig. Hver telefon viser og skanner en QR-kode. Sammenlign deretter to koder. Hver kode har 16 rader med 8 tegn.</string>
     <string name="pairing_start_first">Start parkobling</string>
     <string name="pairing_show_title">Vis denne koden</string>
     <string name="pairing_show_text">La den andre telefonen skanne denne koden fra skjermen din. Ikke send et bilde av den.</string>
@@ -167,7 +167,7 @@
     <string name="prompt_revocation">Signer en tilbakekalling av enheten</string>
     <string name="payment_title">Kontroller en betalingsforespørsel</string>
     <string name="payment_local">Bare lokal forhåndsvisning. Bruk eksempeldetaljer. Denne enheten kan ikke sende eller signere en forespørsel i dette bygget.</string>
-    <string name="payment_question">Be %1$s om å bekrefte forespørselen om denne overføringen. Pact flytter ikke penger. Bruk bare testdata.</string>
+    <string name="payment_question">Be %1$s om å bekrefte at det var vedkommende som ba om denne overføringen. Pact flytter ikke penger. Bruk bare testdata.</string>
     <string name="payment_error">Pact kunne ikke kontrollere detaljene. Gå gjennom utkastet og prøv igjen.</string>
     <string name="payment_currency">Valutakode (for eksempel GEL)</string>
     <string name="payment_sign">Signer betalingsspørsmålet</string>
@@ -268,7 +268,7 @@
     <string name="consent_admit_from">Forslag om enhetsadgang fra %1$s</string>
     <string name="consent_revoke_from">Forslag om tilbakekalling av enhet fra %1$s</string>
     <string name="consent_family_result">Enheten godkjente den foreslåtte familiehandlingen. Dette viser ikke at den har skjedd.</string>
-    <string name="consent_admit_result">Enheten samtykket til det foreslåtte tillegget. Pact har ikke lagt til noen enhet.</string>
+    <string name="consent_admit_result">Enheten samtykket til forslaget om å legge til en enhet. Pact har ikke lagt til noen enhet.</string>
     <string name="consent_revoke_result">Enheten samtykket til den foreslåtte tilbakekallingen. Pact har ikke tilbakekalt noen enhet.</string>
     <string name="prompt_introduction">Signer en enhetsintroduksjon</string>
     <string name="prompt_rotation">Signer et bytte av mottaksnøkkel</string>

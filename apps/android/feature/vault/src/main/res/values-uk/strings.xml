@@ -155,7 +155,7 @@
     <string name="journal_date_unknown">Дата недоступна</string>
     <string name="journal_active">Активний</string>
     <string name="journal_suspended">Призупинений</string>
-    <string name="journal_revoked">Відкликано</string>
+    <string name="journal_revoked">Відкликаний</string>
     <string name="journal_review">Очікує перегляду</string>
     <string name="journal_pending">Очікує відповіді</string>
     <string name="journal_approved">Схвалено</string>

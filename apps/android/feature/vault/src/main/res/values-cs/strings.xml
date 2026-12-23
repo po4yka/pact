@@ -118,7 +118,7 @@
     <string name="support_strongbox">Toto zařízení uvádí samostatný bezpečnostní čip pro klíče.</string>
     <string name="support_no_strongbox">Toto zařízení neuvádí samostatný bezpečnostní čip. V tom případě Pact potřebuje chráněný hardware v hlavním procesoru.</string>
     <string name="support_mldsa">Chráněný hardware tohoto zařízení podporuje podpisové klíče aplikace Pact.</string>
-    <string name="support_no_mldsa">Chráněný hardware tohoto zařízení nepodporuje podpisové klíče aplikace Pact. Šifrovací klíč kontroluje trezor zvlášť.</string>
+    <string name="support_no_mldsa">Chráněný hardware tohoto zařízení nepodporuje podpisové klíče aplikace Pact. Trezor svůj šifrovací klíč kontroluje zvlášť.</string>
     <string name="support_confirmation">Android umí zobrazit potvrzení na chráněné systémové obrazovce.</string>
     <string name="support_no_confirmation">Android neumí zobrazit potvrzení na chráněné systémové obrazovce.</string>
     <string name="support_limits">Toto jsou systémové funkce. Pact každý klíč trezoru před použitím kontroluje. Pokud ochrana selže, použijte kompatibilní zařízení.</string>
@@ -133,7 +133,7 @@
     <string name="journal_unavailable">Informace z deníku nejsou k dispozici. Zamkněte trezor a otevřete ho znovu.</string>
     <string name="journal_count">Záznamy: %1$s z %2$s. Vyhrazeno pro odpovědi a odvolání: %3$s.</string>
     <string name="journal_size">Využité úložiště v bajtech: %1$s z %2$s. Vyhrazeno pro odpovědi a odvolání: %3$s.</string>
-    <string name="journal_retention">Automatické čištění, dny po lhůtě: %1$s. Bajty, které lze vyčistit: %2$s.</string>
+    <string name="journal_retention">Počet dní od lhůty do automatického čištění: %1$s. Bajty, které lze vyčistit: %2$s.</string>
     <string name="journal_near_limit">Deník je téměř plný. Nová žádost se nemusí vejít.</string>
     <string name="journal_clean">Zkontrolovat čištění</string>
     <string name="journal_remove_warning">Trvale smazat data žádostí a odpovědí u všech uzavřených operací, včetně nedávných? Odpovědi, které ještě lze doručit, zůstanou. Záznamy a rozhodnutí zůstanou. Čištění neuvolní místo pro nové záznamy.</string>

@@ -132,7 +132,7 @@
     <string name="intro_to_contact">このファイルを下の連絡先に直接送ってください。</string>
     <string name="intro_to_primary">このファイルをメインの端末に送ってください。</string>
     <string name="intro_to_link">このファイルを連携した端末に送ってください。</string>
-    <string name="intro_last">連絡先を追加しました。この最後のファイルを連携した端末に送って、相手側の確認を完了してください。</string>
+    <string name="intro_last">連絡先を追加しました。この最後のファイルを連携した端末に送って、その端末側の確認を完了してください。</string>
     <string name="intro_done">直接の鍵確認の後、連絡先を追加しました。</string>
     <string name="rotation_title">受信鍵を変更</string>
     <string name="rotation_start">鍵のオファーを作成</string>
@@ -153,7 +153,7 @@
     <string name="remote_open">.pactinviteファイルを開く</string>
     <string name="remote_shared">受け取ったファイルを確認</string>
     <string name="remote_guides">チャットの選び方</string>
-    <string name="remote_safety">確認済みのチャットは自分で開いてください。招待内のリンクは開かないでください。両方の確認には、この別のチャットを使ってください。そのようなチャットがない場合は、共通の証人を利用するか、後で続けてください。</string>
+    <string name="remote_safety">検証済みのチャットは自分で開いてください。招待内のリンクは開かないでください。両方の確認には、この別のチャットを使ってください。そのようなチャットがない場合は、共通の証人を利用するか、後で続けてください。</string>
     <string name="remote_signal">Signal・個人チャットを開きます。名前をタップして安全番号を確認してください。以前に検証した場合のみ、このチャットを使ってください。番号が変わっていたら中止してください。Signalの安全番号ではなく、Pactのメッセージを貼り付けてください。</string>
     <string name="remote_telegram">Telegram・このやり取りの前に鍵の画像を自分で検証した場合のみ、同じ端末で元のシークレットチャットを使ってください。新しいシークレットチャットやクラウドチャットは確認に使えません。</string>
     <string name="remote_imessage">iMessage・Apple端末で「メッセージ」→名前→Verify Contact（連絡先の確認）を開きます。双方がContact Key Verification（連絡先の鍵の確認）を有効にし、互いに検証済みである必要があります。警告が出た場合や、SMS、MMS、RCSに切り替わった場合は中止してください。</string>

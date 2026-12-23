@@ -261,7 +261,7 @@
     <string name="policy_older">이미 받았어요. 이 버전은 현재 정책보다 이전 버전이에요.</string>
     <string name="policy_missing">증거 누락. 버전 %1$s 항목을 요청하세요. 누락이 모두 해소될 때까지 요청이 일시 중지돼요.</string>
     <string name="policy_conflict">버전 충돌. 중단하고 두 기기를 직접 만나 확인하세요.</string>
-    <string name="policy_rollback">롤백 가능성. 중단하고 소유자와 기록을 확인하세요.</string>
+    <string name="policy_rollback">이전 상태로 되돌려졌을 수 있어요. 중단하고 소유자와 기록을 확인하세요.</string>
     <string name="policy_blocked">연동 차단됨 또는 철회됨</string>
     <string name="policy_event">버전 %1$s · %2$s</string>
     <string name="policy_help">버전 2의 경우 먼저 “서명된 연동 열기”를 사용하세요. 이후 변경은 여기에서 가져오세요. 누락된 버전은 소유자에게 요청하세요.</string>

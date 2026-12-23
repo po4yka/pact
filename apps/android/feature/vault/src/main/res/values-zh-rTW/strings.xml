@@ -91,7 +91,7 @@
     <string name="vault_recipient_generation">接收者金鑰版本 %1$s</string>
     <string name="vault_retiring_generation">上次檢查時，Pact 保留的接收者金鑰版本為 %1$s。</string>
     <string name="vault_rotate_recipient">輪替接收者金鑰</string>
-    <string name="vault_recipient_warning">在最長 24 小時內，Pact 只用先前的金鑰接收訊息。重新啟動、無法確定時鐘時間或再次輪替會立即結束此期間。之後 Pact 無法開啟給先前金鑰的訊息。</string>
+    <string name="vault_recipient_warning">在最長 24 小時內，Pact 保留先前的金鑰僅供接收訊息。重新啟動、無法確定時鐘時間或再次輪替會立即結束此期間。之後 Pact 無法開啟給先前金鑰的訊息。</string>
     <string name="vault_confirm_recipient">確認輪替接收者金鑰</string>
     <string name="vault_verify_seed">檢查接收者金鑰儲存</string>
     <string name="vault_seed_checked">儲存的接收者金鑰與此保險庫相符。</string>

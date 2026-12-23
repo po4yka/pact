@@ -82,7 +82,7 @@
     <string name="quorum_instructions">Wählen Sie auf jedem Gerät eine andere Rolle. Verwenden Sie auf allen vier denselben Bereich und dieselbe Kreiseinstellung.</string>
     <string name="quorum_disclosure">Die Weiterleitung teilt dem Lesegerät die Testidentität und deren Richtlinienänderung mit. Beim Start werden der bisherige Testschlüssel und die bisherigen Routen ersetzt. Lassen Sie diese Ansicht geöffnet.</string>
     <string name="start_quorum">Quorum-Test starten</string>
-    <string name="quorum_settings">Dieses Gerät ist %1$s\nBereich – %2$s\n%3$s</string>
+    <string name="quorum_settings">Rolle dieses Geräts: %1$s\nBereich – %2$s\n%3$s</string>
     <string name="share_roster">Kopieren Sie die Datei „out“ an alle drei Gegenseiten, bevor Sie fortfahren. Speichern Sie jeweils eine Gegenseiten-Datei auf diesem Gerät als Datei „in“. Gelesen: %1$s von 3.</string>
     <string name="read_card">Nächste Karte lesen</string>
     <string name="next_intro">Nächste Vorstellung lesen</string>
@@ -160,9 +160,9 @@
     <string name="authorization_timeout">Zeitüberschreitung bei der Autorisierung. Prüfen Sie den gespeicherten Stand, bevor Sie es erneut versuchen.</string>
     <string name="admission_interrupted">Die Autorisierung wurde angehalten. Entsperren Sie den Tresor, um eine gespeicherte Aufnahme fortzusetzen.</string>
     <string name="protected_display">Geschützte Anzeige prüfen</string>
-    <string name="check_vault">Befehl wird im Tresor geprüft…</string>
-    <string name="prepare_packet">Gespeichertes Paket wird vorbereitet…</string>
-    <string name="check_export">Export wird vor der lokalen Übergabe geprüft…</string>
+    <string name="check_vault">Befehl wird im Tresor geprüft …</string>
+    <string name="prepare_packet">Gespeichertes Paket wird vorbereitet …</string>
+    <string name="check_export">Export wird vor der lokalen Übergabe geprüft …</string>
     <string name="highlight_hint">Tippen Sie auf eine Gruppe, um sie beim Lesen hervorzuheben. Das bestätigt keine Übereinstimmung.</string>
     <string name="fingerprint_group">Gruppe %1$s von %2$s, %3$s</string>
     <string name="admission_step_card">Öffentliche Karten mit der angegebenen Gegenseite austauschen</string>

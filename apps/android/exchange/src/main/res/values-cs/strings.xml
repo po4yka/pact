@@ -192,7 +192,7 @@
     <string name="admission_step_peer">%1$s (%2$s)</string>
     <string name="admission_step_candidate">%1$s. Balíček D2 %2$s</string>
     <string name="admission_peer_contact">kontakt</string>
-    <string name="quorum_review_identity">Z verze 1 na verzi 2 pro zkušební identitu. Zařízení Hlasující (%1$s) se odebere oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje.</string>
-    <string name="quorum_review_relationship">Z verze 1 na verzi 2 jen pro vztah s rolí Přeposílač. Zařízení Hlasující (%1$s) se odebere oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje.</string>
+    <string name="quorum_review_identity">Z verze 1 na verzi 2 pro zkušební identitu. Zařízení s rolí Hlasující (%1$s) ztratí oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje.</string>
+    <string name="quorum_review_relationship">Z verze 1 na verzi 2 jen pro vztah s rolí Přeposílač. Zařízení s rolí Hlasující (%1$s) ztratí oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje.</string>
     <string name="request_review">Zkušební ověření kontaktu\nOd spárovaného zařízení %1$s\nPotvrďte přijetí této zkušební žádosti, nebo ji odmítněte. Žádná platba se neschvaluje.</string>
 </resources>

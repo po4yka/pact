@@ -128,7 +128,7 @@
     <string name="intro_offer">Godta kontakten som hovedtelefonen din introduserte, og starte en direkte nøkkelkontroll? Dere har ikke møttes personlig i denne prosessen.</string>
     <string name="intro_forward">Sende det signerte tilbudet fra den tilknyttede telefonen til denne kontakten?</string>
     <string name="intro_challenge">Starte en direkte nøkkelkontroll med denne tilknyttede telefonen? Hovedtelefonen kan ikke svare for den.</string>
-    <string name="intro_answer">Svare på nøkkelkontrollen fra denne kontakten og be om at nøkkelen bekreftes?</string>
+    <string name="intro_answer">Svare på nøkkelkontrollen fra denne kontakten og be kontakten om å bekrefte nøkkelen sin?</string>
     <string name="intro_finish">Legge til denne enheten etter direkte nøkkelbekreftelse? Denne introduksjonen omfatter ingen sammenligning ved personlig møte.</string>
     <string name="intro_to_contact">Send denne filen direkte til kontakten nedenfor.</string>
     <string name="intro_to_primary">Send denne filen til hovedtelefonen.</string>
@@ -149,7 +149,7 @@
     <string name="rotation_failure">Kunne ikke fullføre nøkkelbyttet. Kontroller enheten og filen, og åpne deretter det lagrede trinnet igjen.</string>
     <string name="rotation_deliver">Lagre eller del filen for nøkkelbytte</string>
     <string name="remote_title">Legg til en kontakt på avstand</string>
-    <string name="remote_start">Bare kontaktkontroller er tilgjengelige. Møtes personlig for betalinger. En invitasjon varer i 24 timer. Del den privat. Den inneholder enhetsnavnet, ID-en og de offentlige nøklene dine. Private nøkler blir værende her.</string>
+    <string name="remote_start">Bare kontaktkontroller er tilgjengelige. Møt hverandre personlig for betalinger. En invitasjon varer i 24 timer. Del den privat. Den inneholder enhetsnavnet, ID-en og de offentlige nøklene dine. Private nøkler blir værende her.</string>
     <string name="remote_create">Opprett invitasjon</string>
     <string name="remote_open">Åpne en .pactinvite-fil</string>
     <string name="remote_shared">Gå gjennom mottatt fil</string>
@@ -163,7 +163,7 @@
     <string name="remote_introduction">Gå tilbake til den opprinnelige filchatten. Hver person må sende sin introduksjon og åpne filen fra den andre.</string>
     <string name="remote_second">Kontroll 2 av 2. Send den nye koden din i den samme verifiserte chatten. Lim inn den nye koden fra den andre personen.</string>
     <string name="remote_confirm">Gå gjennom enheten og vitnet. Begge enhetene må signere for å fullføre.</string>
-    <string name="remote_receipt">Kontakten venter. Utveksle signerte bekreftelser i den opprinnelige filchatten. Begge personer må åpne den andres bekreftelse.</string>
+    <string name="remote_receipt">Kontakten er ikke lagt til ennå. Utveksle signerte bekreftelser i den opprinnelige filchatten. Begge personer må åpne den andres bekreftelse.</string>
     <string name="remote_saved">Lagret på denne enheten bare for kontaktkontroller. Spør om den andre personen også har lagret deg.</string>
     <string name="remote_preview">Begge enhetene samsvarer med kontaktene du verifiserte personlig. Signer bare hvis du kjenner begge personene og de har bedt deg om å introdusere dem.</string>
     <string name="remote_endorsed">Send denne signerte introduksjonen til begge personene. Hver av dem må velge deg som vitne.</string>
@@ -228,7 +228,7 @@
     <string name="remote_file_error">Kontroller filen og trinnet. Lås opp igjen ved behov. Be om det opprinnelige vedlegget.</string>
     <string name="remote_peer">Enhet og fingeravtrykk</string>
     <string name="remote_method">Verifiseringsmetode</string>
-    <string name="remote_no_witness">Ingen aktuell kontakt. Begge personer må ha parkoblet med det samme vitnet ved personlig møte. Møtes personlig eller fortsett senere.</string>
+    <string name="remote_no_witness">Ingen aktuell kontakt. Begge personer må ha parkoblet med det samme vitnet ved personlig møte. Møt hverandre personlig eller fortsett senere.</string>
     <string name="remote_until">Kan sendes på nytt frem til</string>
     <string name="remote_finish_body">Du kan ikke sende denne bekreftelsen fra Pact igjen etter at du har lukket utvekslingen. Den lagrede kontakten blir værende på denne enheten.</string>
     <string name="remote_discard">Forkast mottatt fil</string>

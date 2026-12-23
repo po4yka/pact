@@ -31,8 +31,8 @@
     <string name="welcome_reply_title">Balasan bertandatangan.</string>
     <string name="welcome_reply_focus">Jawapannya tidak.</string>
     <string name="welcome_reply_text">Telefon yang digandingkan Anna dengan Boris menandatangani penolakan bagi permintaan ini. Anna tidak menghantar wang.</string>
-    <string name="welcome_expiry_title">Bagaimana jika balasan</string>
-    <string name="welcome_expiry_focus">ialah ya?</string>
+    <string name="welcome_expiry_title">Bagaimana jika balasannya</string>
+    <string name="welcome_expiry_focus">ya?</string>
     <string name="welcome_expiry_text">Periksa terma dan tarikh akhir. Kelulusan hanya terpakai untuk permintaan itu. Ia tidak dapat menolak kemungkinan penipuan.</string>
     <string name="welcome_practice_title">Cuba</string>
     <string name="welcome_practice_focus">sendiri.</string>

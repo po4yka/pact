@@ -238,7 +238,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. D2:n nippu %2$@"
+            "value": "%1$@. D2:n avainnippu %2$@"
           }
         },
         "fr": {
@@ -328,7 +328,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Set D2 %2$@"
+            "value": "%1$@. Set de chei D2 %2$@"
           }
         },
         "ru": {
@@ -346,13 +346,13 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ ชุดข้อมูลที่ %2$@ ของ D2"
+            "value": "%1$@ ชุดคีย์ %2$@ ของ D2"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. D2 anahtar seti %2$@"
+            "value": "%1$@. D2 anahtar paketi %2$@"
           }
         },
         "uk": {
@@ -464,7 +464,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共通のサークルとは、中継役がテスト用アイデンティティと読み手を同じサークルに持つことです。"
+            "value": "共通のサークルとは、中継役がテスト用アイデンティティと読み手を同じサークルに入れていることです。"
           }
         },
         "ka": {
@@ -702,7 +702,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "После проверки предложения новый ключ заблокирует выгрузку ответа. Pact не может отозвать прежние копии."
+            "value": "После проверки предложения ключа повторная выгрузка этого ответа будет заблокирована. Pact не может отозвать прежние копии."
           }
         },
         "sv": {
@@ -1414,7 +1414,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exporteer na het hervatten het opgeslagen pakket. Kopieer out naar het bestand in van de beoogde ontvanger. Een lokale export geeft geen ontvangstbewijs."
+            "value": "Exporteer na het hervatten het opgeslagen pakket. Kopieer het bestand “out” naar het bestand “in” van de beoogde ontvanger. Een lokale export geeft geen ontvangstbewijs."
           }
         },
         "pl": {
@@ -1514,7 +1514,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ταιριάζουν και οι τέσσερις κωδικοί και ρυθμίσεις"
+            "value": "Ταιριάζουν και οι τέσσερις κωδικοί και οι ρυθμίσεις"
           }
         },
         "es-419": {
@@ -1752,7 +1752,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "D1が自分の連絡先情報をD2と共有することを許可"
+            "value": "D1が私の連絡先情報をD2と共有することを許可"
           }
         },
         "ka": {
@@ -1788,7 +1788,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zezwól, aby D1 udostępnił urządzeniu D2 dane mojego kontaktu"
+            "value": "Zezwól, aby D1 udostępnił urządzeniu D2 moje dane kontaktowe"
           }
         },
         "pt-BR": {
@@ -2560,7 +2560,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İzin %1$lld/%2$lld · %3$@"
+            "value": "Yetkilendirme %1$lld/%2$lld · %3$@"
           }
         },
         "uk": {
@@ -5556,7 +5556,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Befehl wird im Tresor geprüft…"
+            "value": "Befehl wird im Tresor geprüft …"
           }
         },
         "el": {
@@ -5740,7 +5740,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Export wird vor der lokalen Übergabe geprüft…"
+            "value": "Export wird vor der lokalen Übergabe geprüft …"
           }
         },
         "el": {
@@ -7492,7 +7492,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Porównajcie osobiście dwa kody: najpierw dla oferty, potem dla przedstawienia."
+            "value": "Porównajcie osobiście dwa kody: najpierw dla oferty, potem dla przedstawienia urządzenia."
           }
         },
         "pt-BR": {
@@ -8560,7 +8560,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "コードが不一致。テストを終了"
+            "value": "連絡先の鍵の更新"
           }
         },
         "ka": {
@@ -8958,7 +8958,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer out naar Verzamelaar vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
+            "value": "Kopieer het bestand “out” naar Verzamelaar vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
           }
         },
         "pl": {
@@ -9142,7 +9142,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer out naar Verzamelaar. Wacht op de volledige gebeurtenis. Zet die op dit apparaat in het bestand in."
+            "value": "Kopieer het bestand “out” naar Verzamelaar. Wacht op de volledige gebeurtenis. Zet die op dit apparaat in het bestand “in”."
           }
         },
         "pl": {
@@ -9326,7 +9326,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer out naar Lezer vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
+            "value": "Kopieer het bestand “out” naar Lezer vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
           }
         },
         "pl": {
@@ -9510,7 +9510,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer out naar Relais vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
+            "value": "Kopieer het bestand “out” naar Relais vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
           }
         },
         "pl": {
@@ -9694,7 +9694,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer out naar Stemmer vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
+            "value": "Kopieer het bestand “out” naar Stemmer vóór de volgende bewerking. Pact kan de aflevering niet bevestigen en een kopie niet terughalen."
           }
         },
         "pl": {
@@ -9878,7 +9878,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer out naar het bestand in van het andere apparaat. Zet het antwoord ervan in het bestand in van dit apparaat."
+            "value": "Kopieer het bestand “out” naar het bestand “in” van het andere apparaat. Zet het antwoord ervan in het bestand “in” van dit apparaat."
           }
         },
         "pl": {
@@ -10062,7 +10062,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer out naar het bestand in van het andere apparaat. Dit apparaat kan niet weten of het is aangekomen."
+            "value": "Kopieer het bestand “out” naar het bestand “in” van het andere apparaat. Dit apparaat kan niet weten of het is aangekomen."
           }
         },
         "pl": {
@@ -10234,7 +10234,7 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin cabaran daripada out kepada in mereka. Letakkan bukti mereka dalam in peranti ini."
+            "value": "Salin cabaran daripada out kepada in pihak lain itu. Letakkan bukti daripada pihak lain itu dalam in peranti ini."
           }
         },
         "nb": {
@@ -10246,7 +10246,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer de challenge van out naar het bestand in van de ander. Zet het bewijs van de ander in het bestand in van dit apparaat."
+            "value": "Kopieer de challenge uit het bestand “out” naar het bestand “in” van de ander. Zet het bewijs van de ander in het bestand “in” van dit apparaat."
           }
         },
         "pl": {
@@ -10418,7 +10418,7 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin cadangan kunci daripada out kepada in mereka. Letakkan cabaran mereka dalam in peranti ini."
+            "value": "Salin cadangan kunci daripada out kepada in pihak lain itu. Letakkan cabaran daripada pihak lain itu dalam in peranti ini."
           }
         },
         "nb": {
@@ -10430,7 +10430,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer het sleutelvoorstel van out naar het bestand in van de ander. Zet de challenge van de ander in het bestand in van dit apparaat."
+            "value": "Kopieer het sleutelvoorstel uit het bestand “out” naar het bestand “in” van de ander. Zet de challenge van de ander in het bestand “in” van dit apparaat."
           }
         },
         "pl": {
@@ -10602,19 +10602,19 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin bukti daripada out kepada in mereka. Minta mereka menentusahkannya. Pact tidak dapat mengesahkan penghantaran."
+            "value": "Salin bukti daripada out kepada in pihak lain itu. Minta pihak lain itu menentusahkannya. Pact tidak dapat mengesahkan penghantaran."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopier beviset fra mappen «out» til mappen «in» hos den andre. Be om at det verifiseres. Pact kan ikke bekrefte levering."
+            "value": "Kopier beviset fra mappen «out» til mappen «in» hos den andre. Be den andre om å verifisere det. Pact kan ikke bekrefte levering."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer het bewijs van out naar het bestand in van de ander. Vraag de ander het te verifiëren. Pact kan de aflevering niet bevestigen."
+            "value": "Kopieer het bewijs uit het bestand “out” naar het bestand “in” van de ander. Vraag de ander het te verifiëren. Pact kan de aflevering niet bevestigen."
           }
         },
         "pl": {
@@ -10656,7 +10656,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanıtı “out” dosyasından karşı tarafın “in” dosyasına kopyalayın. Doğrulamasını isteyin. Pact teslimatı doğrulayamaz."
+            "value": "Kanıtı “out” dosyasından karşı tarafın “in” dosyasına kopyalayın. Doğrulamasını isteyin. Pact teslimatı teyit edemez."
           }
         },
         "uk": {
@@ -10982,7 +10982,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer je kaart van out naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
+            "value": "Kopieer je kaart uit het bestand “out” naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand “in”."
           }
         },
         "pl": {
@@ -11166,13 +11166,13 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer je introductie van out naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
+            "value": "Kopieer je introductie uit het bestand “out” naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand “in”."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skopiuj swoje przedstawienie z folderu out na wszystkie trzy pozostałe urządzenia. W folderze in tego urządzenia umieszczaj po jednym pliku naraz."
+            "value": "Skopiuj przedstawienie swojego urządzenia z folderu out na wszystkie trzy pozostałe urządzenia. W folderze in tego urządzenia umieszczaj po jednym pliku naraz."
           }
         },
         "pt-BR": {
@@ -11938,7 +11938,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "D2 ขอให้คุณยืนยันว่าได้รับการตรวจสอบผู้ติดต่อแบบทดสอบนี้ ไม่มีการอนุญาตการชำระเงินใด"
+            "value": "D2 ขอให้คุณยืนยันว่าคุณได้รับคำขอตรวจสอบผู้ติดต่อแบบทดสอบนี้แล้ว ไม่มีการอนุญาตการชำระเงินใด"
           }
         },
         "tr": {
@@ -14846,13 +14846,13 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wissel de introductie uit via USB. Kopieer op elk apparaat out naar het bestand in van het andere apparaat."
+            "value": "Wissel de introductie uit via USB. Kopieer op elk apparaat het bestand “out” naar het bestand “in” van het andere apparaat."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wymieńcie się przedstawieniami przez USB. Na każdym urządzeniu skopiujcie zawartość out do folderu in drugiego urządzenia."
+            "value": "Wymieńcie się przedstawieniami urządzeń przez USB. Na każdym urządzeniu skopiujcie zawartość out do folderu in drugiego urządzenia."
           }
         },
         "pt-BR": {
@@ -14876,7 +14876,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utbyt presentationen via USB. Kopiera mappen out till mappen in på den andra enheten på varje enhet."
+            "value": "Utbyt presentationen via USB. Kopiera på varje enhet mappen out till mappen in på den andra enheten."
           }
         },
         "th": {
@@ -15030,7 +15030,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wissel het koppelaanbod uit via USB. Kopieer op elk apparaat out naar het bestand in van het andere apparaat."
+            "value": "Wissel het koppelaanbod uit via USB. Kopieer op elk apparaat het bestand “out” naar het bestand “in” van het andere apparaat."
           }
         },
         "pl": {
@@ -15060,7 +15060,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utbyt parkopplingserbjudandet via USB. Kopiera mappen out till mappen in på den andra enheten på varje enhet."
+            "value": "Utbyt parkopplingserbjudandet via USB. Kopiera på varje enhet mappen out till mappen in på den andra enheten."
           }
         },
         "th": {
@@ -15950,7 +15950,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exporteer apart voor elke ontvanger. De volgende export vervangt out."
+            "value": "Exporteer apart voor elke ontvanger. De volgende export vervangt het bestand “out”."
           }
         },
         "pl": {
@@ -16478,7 +16478,7 @@
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reader-თან გადამისამართება დაბლოკილია. საჭიროა იდენტობის არეალი და საერთო წრე Relay-სთან."
+            "value": "Reader-თან გადაგზავნა დაბლოკილია. საჭიროა იდენტობის არეალი და საერთო წრე Relay-სთან."
           }
         },
         "ko": {
@@ -17422,7 +17422,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Komt er een doorgestuurde gebeurtenis binnen, zet die dan op dit apparaat in het bestand in."
+            "value": "Komt er een doorgestuurde gebeurtenis binnen, zet die dan op dit apparaat in het bestand “in”."
           }
         },
         "pl": {
@@ -17630,7 +17630,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Если другой участник зарегистрировал ключ подтверждения Android, укажите ключ подписи APK со своего доверенного компьютера. При загрузке списка отзыва Google получит сетевой адрес этого устройства."
+            "value": "Если другой участник зарегистрировал ключ подтверждения Android, передайте со своего доверенного компьютера отпечаток сертификата подписи APK. При загрузке списка отзыва Google получит сетевой адрес этого устройства."
           }
         },
         "sv": {
@@ -17660,7 +17660,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nếu người thử nghiệm kia đã đăng ký khóa xác nhận Android, hãy cung cấp thông tin bên ký APK từ máy chủ tin cậy của chính bạn. Việc tải danh sách thu hồi chia sẻ địa chỉ mạng của thiết bị này với Google."
+            "value": "Nếu người thử nghiệm kia đã đăng ký khóa xác nhận Android, hãy cung cấp thông tin bên ký APK từ máy tính tin cậy của chính bạn. Việc tải danh sách thu hồi chia sẻ địa chỉ mạng của thiết bị này với Google."
           }
         },
         "zh-Hans": {
@@ -17784,7 +17784,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Møtes personlig og kontroller alle de fire rollene, omfanget og kretsen. Sammenlign hele kortkoden på alle fire skjermene. Avslutt testen hvis noe er forskjellig."
+            "value": "Møt hverandre personlig og kontroller alle de fire rollene, omfanget og kretsen. Sammenlign hele kortkoden på alle fire skjermene. Avslutt testen hvis noe er forskjellig."
           }
         },
         "nl": {
@@ -17968,7 +17968,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Møtes personlig og kontroller alle de fire rollene, omfanget og kretsen. Sammenlign hele introduksjonskoden på alle fire skjermene. Avslutt testen hvis noe er forskjellig."
+            "value": "Møt hverandre personlig og kontroller alle de fire rollene, omfanget og kretsen. Sammenlign hele introduksjonskoden på alle fire skjermene. Avslutt testen hvis noe er forskjellig."
           }
         },
         "nl": {
@@ -17980,7 +17980,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdźcie osobiście wszystkie cztery role, zakres i krąg. Porównajcie cały kod przedstawienia na wszystkich czterech ekranach. Zakończ test, jeśli cokolwiek się różni."
+            "value": "Sprawdźcie osobiście wszystkie cztery role, zakres i krąg. Porównajcie cały kod przedstawienia urządzenia na wszystkich czterech ekranach. Zakończ test, jeśli cokolwiek się różni."
           }
         },
         "pt-BR": {
@@ -18384,7 +18384,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test uygulamalarını açık tutun. Başlatmak önceki test anahtarını ve yollarını değiştirir. İmzalama iki izin gerektirebilir."
+            "value": "Test uygulamalarını açık tutun. Başlatmak önceki test anahtarını ve yollarını değiştirir. İmzalama iki yetkilendirme gerektirebilir."
           }
         },
         "uk": {
@@ -20828,7 +20828,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gespeichertes Paket wird vorbereitet…"
+            "value": "Gespeichertes Paket wird vorbereitet …"
           }
         },
         "el": {
@@ -21102,7 +21102,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zet op dit apparaat de volledige gebeurtenis van Verzamelaar in het bestand in."
+            "value": "Zet op dit apparaat de volledige gebeurtenis van Verzamelaar in het bestand “in”."
           }
         },
         "pl": {
@@ -21286,7 +21286,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zet op dit apparaat de versleutelde stem van Stemmer in het bestand in."
+            "value": "Zet op dit apparaat de versleutelde stem van Stemmer in het bestand “in”."
           }
         },
         "pl": {
@@ -21470,7 +21470,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zet op dit apparaat het antwoord dat vóór de update is geëxporteerd in het bestand in. De oorspronkelijke deadline geldt nog."
+            "value": "Zet op dit apparaat het antwoord dat vóór de update is geëxporteerd in het bestand “in”. De oorspronkelijke deadline geldt nog."
           }
         },
         "pl": {
@@ -21808,7 +21808,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "相手のファイル %lld／3を読み込む"
+            "value": "読み込み済みの相手のファイル：%lld／3"
           }
         },
         "ka": {
@@ -22212,7 +22212,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odczytaj następne przedstawienie"
+            "value": "Odczytaj przedstawienie następnego urządzenia"
           }
         },
         "pt-BR": {
@@ -22764,7 +22764,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odczytaj zaadresowane przedstawienie od pośrednika"
+            "value": "Odczytaj zaadresowane przedstawienie urządzenia od pośrednika"
           }
         },
         "pt-BR": {
@@ -23850,7 +23850,7 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Baca perkenalan mereka"
+            "value": "Baca perkenalan pihak lain"
           }
         },
         "nb": {
@@ -23868,7 +23868,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odczytaj przedstawienie drugiej strony"
+            "value": "Odczytaj przedstawienie urządzenia drugiej strony"
           }
         },
         "pt-BR": {
@@ -24034,7 +24034,7 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Baca tawaran mereka"
+            "value": "Baca tawaran pihak lain"
           }
         },
         "nb": {
@@ -24218,7 +24218,7 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Baca permintaan mereka"
+            "value": "Baca permintaan pihak lain"
           }
         },
         "nb": {
@@ -24658,7 +24658,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "读取代码"
+            "value": "正在读取代码"
           }
         },
         "zh-Hant": {
@@ -24728,7 +24728,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नए डिवाइस के पज़ेशन प्रमाण प्राप्त करें"
+            "value": "नए डिवाइस से कुंजियों पर नियंत्रण के प्रमाण प्राप्त करें"
           }
         },
         "hu": {
@@ -24758,7 +24758,7 @@
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "ახალი მოწყობილობის ფლობის დადასტურებების მიღება"
+            "value": "ახალი მოწყობილობისგან გასაღებების ფლობის დადასტურებების მიღება"
           }
         },
         "ko": {
@@ -27596,7 +27596,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ký lời từ chối gửi D2"
+            "value": "Ký lời từ chối dành cho D2"
           }
         },
         "zh-Hans": {
@@ -28338,7 +28338,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 ML-DSA-87 管理密钥对此测试签名。"
+            "value": "使用 ML-DSA-87 管理密钥为此测试签名。"
           }
         },
         "zh-Hant": {
@@ -28522,7 +28522,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 P-256 管理密钥对此测试签名。"
+            "value": "使用 P-256 管理密钥为此测试签名。"
           }
         },
         "zh-Hant": {
@@ -29886,7 +29886,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Névjegy-tesztellenőrzés\nFeladó párosított eszköz: %@\nIgazolja vissza, hogy megkapta ezt a tesztkérést, vagy utasítsa el. Semmilyen fizetés nincs engedélyezve."
+            "value": "Névjegy-tesztellenőrzés\nFeladó (párosított eszköz): %@\nIgazolja vissza, hogy megkapta ezt a tesztkérést, vagy utasítsa el. Semmilyen fizetés nincs engedélyezve."
           }
         },
         "id": {
@@ -33802,7 +33802,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इससे out बदल जाता है। पिछली X-Wing कुंजी से ज़्यादा से ज़्यादा 24 घंटे तक ही प्राप्त किया जा सकता है। रीस्टार्ट, अनिश्चित घड़ी या अगला कुंजी बदलाव इस अवधि को खत्म कर देता है। अनुरोध की समय-सीमा वही रहती है।"
+            "value": "इससे out बदल जाता है। पिछली X-Wing कुंजी अब सिर्फ़ प्राप्त करने के काम आती है, वह भी ज़्यादा से ज़्यादा 24 घंटे तक। रीस्टार्ट, अनिश्चित घड़ी या अगला कुंजी बदलाव इस अवधि को खत्म कर देता है। अनुरोध की समय-सीमा वही रहती है।"
           }
         },
         "hu": {
@@ -33856,7 +33856,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dit vervangt out. De vorige X-Wing-sleutel kan nog maximaal 24 uur ontvangen. Een herstart, een onzekere klok of een nieuwe rotatie beëindigt deze periode. De deadline van het verzoek blijft gelijk."
+            "value": "Dit vervangt het bestand “out”. De vorige X-Wing-sleutel kan nog maximaal 24 uur ontvangen. Een herstart, een onzekere klok of een nieuwe rotatie beëindigt deze periode. De deadline van het verzoek blijft gelijk."
           }
         },
         "pl": {
@@ -34242,7 +34242,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pentru a continua după o repornire, deblochează acest dispozitiv în aceeași sesiune de pornire, în cele cel mult cinci minute inițiale."
+            "value": "Pentru a continua după o repornire, deblochează acest dispozitiv în aceeași sesiune de pornire, în cele cinci minute inițiale."
           }
         },
         "ru": {
@@ -34396,7 +34396,7 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Untuk menguji balasan luar talian, simpan balasan mereka yang dieksport pada hos dipercayai sebelum anda menggantikan kunci."
+            "value": "Untuk menguji balasan luar talian, simpan balasan pihak lain yang dieksport pada hos dipercayai sebelum anda menggantikan kunci."
           }
         },
         "nb": {
@@ -34462,7 +34462,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Để thử phản hồi ngoại tuyến, trước khi đổi khóa, hãy lưu vào máy chủ tin cậy bản phản hồi mà bên kia đã xuất."
+            "value": "Để thử phản hồi ngoại tuyến, trước khi đổi khóa, hãy lưu vào máy tính tin cậy nối qua USB bản phản hồi mà bên kia đã xuất."
           }
         },
         "zh-Hans": {
@@ -34646,7 +34646,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chuyển tệp thử nghiệm qua máy chủ USB tin cậy. Máy chủ có thể giữ bản sao."
+            "value": "Chuyển tệp thử nghiệm qua một máy tính tin cậy nối qua USB. Máy tính đó có thể giữ bản sao."
           }
         },
         "zh-Hans": {
@@ -36604,7 +36604,7 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tentusahkan balasan mereka"
+            "value": "Tentusahkan balasan pihak lain"
           }
         },
         "nb": {
@@ -36882,7 +36882,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Z verze 1 na verzi 2 jen pro vztah s rolí Přeposílač. Zařízení Hlasující (%@) se odebere oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje."
+            "value": "Z verze 1 na verzi 2 jen pro vztah s rolí Přeposílač. Zařízení s rolí Hlasující (%@) ztratí oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje."
           }
         },
         "da": {
@@ -37032,7 +37032,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Версія 1 → 2 лише для стосунку з ретранслятором. Прибрати дозвіл на тестове схвалення в учасника голосування (%@). Обидва дозволи на керування залишаються. Збирач і учасник голосування мають підписати обидва. Жоден платіж не дозволяється."
+            "value": "Версія 1 → 2 лише для стосунку з ретранслятором. Прибрати дозвіл на тестове схвалення в учасника голосування (%@). Обидва дозволи на керування залишаються. Підписати мають обидва: збирач і учасник голосування. Жоден платіж не дозволяється."
           }
         },
         "vi": {
@@ -37066,7 +37066,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Z verze 1 na verzi 2 pro zkušební identitu. Zařízení Hlasující (%@) se odebere oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje."
+            "value": "Z verze 1 na verzi 2 pro zkušební identitu. Zařízení s rolí Hlasující (%@) ztratí oprávnění ke zkušebnímu schvalování. Obě oprávnění ke správě zůstávají. Podepsat musí Sběrač i Hlasující. Žádná platba se neschvaluje."
           }
         },
         "da": {
@@ -37216,7 +37216,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Версія 1 → 2 для тестової ідентичності. Прибрати дозвіл на тестове схвалення в учасника голосування (%@). Обидва дозволи на керування залишаються. Збирач і учасник голосування мають підписати обидва. Жоден платіж не дозволяється."
+            "value": "Версія 1 → 2 для тестової ідентичності. Прибрати дозвіл на тестове схвалення в учасника голосування (%@). Обидва дозволи на керування залишаються. Підписати мають обидва: збирач і учасник голосування. Жоден платіж не дозволяється."
           }
         },
         "vi": {
@@ -38034,7 +38034,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके मंज़ूरी देने पर यह डिवाइस आपके जवाब पर हस्ताक्षर करता है। साइन किया गया जवाब अनुरोध करने वाले के पास रहता है। यह जवाब दूसरे लोगों को दिखाया जा सकता है और वे जाँच सकते हैं कि इस पर इसी डिवाइस ने हस्ताक्षर किए। Pact साइन किया गया जवाब वापस नहीं ले सकता। Pact यह तय नहीं करता कि साइन किए गए जवाब का कोई कानूनी असर है या नहीं।"
+            "value": "आपके मंज़ूरी देने पर यह डिवाइस आपके जवाब पर हस्ताक्षर करता है। साइन किया गया जवाब अनुरोध करने वाले के पास रहता है। वह यह जवाब दूसरे लोगों को दिखा सकता है और वे जाँच सकते हैं कि इस पर इसी डिवाइस ने हस्ताक्षर किए। Pact साइन किया गया जवाब वापस नहीं ले सकता। Pact यह तय नहीं करता कि साइन किए गए जवाब का कोई कानूनी असर है या नहीं।"
           }
         },
         "hu": {
@@ -38076,7 +38076,7 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apabila anda meluluskan, peranti ini menandatangani jawapan anda. Orang yang meminta menyimpan jawapan yang ditandatangani. Mereka boleh menunjukkannya kepada orang lain, dan orang itu boleh menyemak bahawa peranti ini yang menandatanganinya. Pact tidak dapat menarik balik jawapan yang ditandatangani. Pact tidak memutuskan sama ada jawapan yang ditandatangani mempunyai kesan undang-undang."
+            "value": "Apabila anda meluluskan, peranti ini menandatangani jawapan anda. Orang yang meminta menyimpan jawapan yang ditandatangani. Dia boleh menunjukkannya kepada orang lain, dan orang itu boleh menyemak bahawa peranti ini yang menandatanganinya. Pact tidak dapat menarik balik jawapan yang ditandatangani. Pact tidak memutuskan sama ada jawapan yang ditandatangani mempunyai kesan undang-undang."
           }
         },
         "nb": {
@@ -38694,7 +38694,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bạn đã ký xác nhận gửi D2."
+            "value": "Bạn đã ký xác nhận dành cho D2."
           }
         },
         "zh-Hans": {
@@ -38878,7 +38878,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bạn đã ký lời từ chối gửi D2."
+            "value": "Bạn đã ký lời từ chối dành cho D2."
           }
         },
         "zh-Hans": {

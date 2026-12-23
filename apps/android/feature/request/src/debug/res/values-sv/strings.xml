@@ -173,7 +173,7 @@
     <string name="remote_paste">Koden från den andra personen</string>
     <string name="remote_channel">Jag fick koden i en separat chatt som jag har verifierat tidigare</string>
     <string name="remote_check">Jämför hela koden</string>
-    <string name="remote_sign">Signera endast för kontaktkontroller</string>
+    <string name="remote_sign">Kontrollera och signera endast för kontaktkontroller</string>
     <string name="remote_witness">Be en gemensam kontakt</string>
     <string name="remote_help">Skicka förfrågan till någon som har kontrollerat båda enheterna vid ett personligt möte. Be personen att öppna den med ”Presentera två personer” och skicka den signerade filen till er båda.</string>
     <string name="remote_select">Välj ditt vittne och öppna vittnets signerade fil</string>
@@ -276,7 +276,7 @@
     <string name="policy_sign">Signera ändringen? Den avslutar berörda förfrågningar. Skicka den signerade filen till den länkade telefonen och till varje kontakt som känner till båda telefonerna.</string>
     <string name="policy_remove">Detta kan inte ångras. Det avslutar berörda förfrågningar. Signera bara om det här är telefonen som ska återkallas. Skicka filen till varje kontakt som känner till båda telefonerna.</string>
     <string name="generation_status">Enhetens mottagningsnyckel, version %1$s · Väntande kontakter: %2$s</string>
-    <string name="generation_overlap">Den tidigare nyckeln kan ta emot meddelanden som inte har gått ut i upp till 24 timmar. En omstart eller ett nytt nyckelbyte kan avsluta perioden tidigare.</string>
+    <string name="generation_overlap">Den tidigare nyckeln kan i upp till 24 timmar ta emot meddelanden som inte har gått ut. En omstart eller ett nytt nyckelbyte kan avsluta perioden tidigare.</string>
     <string name="generation_steps">För varje väntande kontakt, välj enheten, skicka erbjudandet, öppna utmaningen och skicka tillbaka beviset. Spara beviset tills kontakten bekräftar att det har kommit fram.</string>
     <string name="generation_start">Byt nyckel för alla kontakter</string>
     <string name="generation_emergency">Nyckelbyte i nödfall</string>

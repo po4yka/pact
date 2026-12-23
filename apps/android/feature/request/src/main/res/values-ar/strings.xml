@@ -52,7 +52,7 @@
     <string name="failure_unavailable_title">التفويض غير متاح</string>
     <string name="failure_unavailable">لا يمكن لهذا الجهاز تأكيد هويتك الآن. يجب فحص قفل الشاشة والمقاييس الحيوية في إعدادات Android، ثم المحاولة مرة أخرى.</string>
     <string name="failure_expired_title" tools:ignore="DuplicateStrings">انتهت مهلة الطلب</string>
-    <string name="failure_expired">انقضى الموعد النهائي قبل أن يصبح الرد جاهزًا. يمكن طلب طلب جديد من صاحب الطلب.</string>
+    <string name="failure_expired">انقضى الموعد النهائي قبل أن يصبح الرد جاهزًا. يجب مطالبة صاحب الطلب بإرسال طلب جديد.</string>
     <string name="failure_unknown_title">النتيجة غير معروفة</string>
     <string name="failure_unknown_session">لا يمكن لـ Pact تأكيد ما إذا كان الرد قد حُفظ. لا يجوز اتخاذ القرار مرة أخرى.</string>
     <string name="failure_unknown">لا يمكن لـ Pact تأكيد ما إذا كان الرد قد حُفظ. لا يجوز اتخاذ القرار مرة أخرى. يجب فحص سجل الطلبات في الطلبات، وفتح قفله إذا طُلب ذلك.</string>
@@ -133,7 +133,7 @@
     <string name="pairing_start_title">الإقران بجهة اتصال</string>
     <string name="pairing_start_text">يجب اللقاء حضوريًا. يعرض كل هاتف رمز QR ويمسحه. ثم تتم مقارنة رمزين. يتكون كل رمز من 16 صفًا من 8 أحرف.</string>
     <string name="pairing_start_first">بدء الإقران</string>
-    <string name="pairing_show_title">يجب إظهار هذا الرمز</string>
+    <string name="pairing_show_title">إظهار هذا الرمز</string>
     <string name="pairing_show_text">يجب أن يمسح الهاتف الآخر هذا الرمز من شاشتك. لا يجوز إرسال صورة له.</string>
     <string name="pairing_show_scan">مسح الرمز الآخر</string>
     <string name="pairing_show_done">تم مسح الرمز بالهاتف الآخر</string>
@@ -339,7 +339,7 @@
     <string name="result_request_title">طلبك</string>
     <string name="pairing_interrupted">توقف الإقران لأن Pact قُفل. إذا لم تكن جهة الاتصال الجديدة في القائمة، فيجب البدء من جديد على الهاتفين كليهما.</string>
     <string name="book_key_lost">قُفل Pact قبل تأكيدك مفتاح الاستعادة. إذا لم يكن المفتاح مخزّنًا لديك، فلن يستطيع أحد فتح الأرشيف المحفوظ. يجب إنشاء أرشيف جديد.</string>
-    <string name="inbox_contact_check_note">يطلب فحص جهة الاتصال من الهاتف الآخر تأكيد أنه لا يزال الهاتف الذي أقرنت معه. لا يحدد هوية الشخص الذي يحمله.</string>
+    <string name="inbox_contact_check_note">يطلب فحص جهة الاتصال من الهاتف الآخر تأكيد أنه لا يزال الهاتف الذي أجريت الإقران معه. لا يحدد هوية الشخص الذي يحمله.</string>
     <string name="requests_recorded_title">تسجيل الشاشة قيد التشغيل</string>
     <string name="requests_recorded">يخفي Pact هذه المنطقة أثناء تسجيل الشاشة. يجب إيقاف التسجيل لاستخدام جهات اتصالك وطلباتك.</string>
     <string name="consent_when">التاريخ والوقت</string>

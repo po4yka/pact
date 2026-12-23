@@ -91,7 +91,7 @@
     <string name="archive_empty">Điện thoại này không có dữ liệu đã khôi phục.</string>
     <string name="archive_clear">Xóa dữ liệu đã khôi phục</string>
     <string name="archive_confirm_clear">Xóa toàn bộ liên hệ, cài đặt và lịch sử đã khôi phục khỏi điện thoại này? Các lần ghép đôi hiện tại và bản lưu trữ bên ngoài vẫn còn nguyên.</string>
-    <string name="archive_cleared">Đã xóa dữ liệu khôi phục.</string>
+    <string name="archive_cleared">Đã xóa dữ liệu đã khôi phục.</string>
     <string name="archive_haptics_on">Dùng cài đặt đã lưu trữ · Bật rung phản hồi</string>
     <string name="archive_haptics_off">Dùng cài đặt đã lưu trữ · Tắt rung phản hồi</string>
     <string name="archive_applied">Đã đặt rung phản hồi cho phiên này.</string>
@@ -159,7 +159,7 @@
     <string name="remote_telegram">Telegram · Dùng đúng cuộc trò chuyện bí mật ban đầu trên cùng thiết bị, chỉ khi bạn đã xác minh độc lập hình ảnh khóa trước lượt trao đổi này. Không dùng cuộc trò chuyện bí mật mới hay cuộc trò chuyện đám mây để kiểm tra.</string>
     <string name="remote_imessage">iMessage · Trên thiết bị Apple, mở Tin nhắn → tên → Xác minh liên hệ. Cả hai người phải đã bật Xác minh khóa liên hệ và đã xác minh nhau. Dừng nếu có cảnh báo hoặc chuyển sang SMS, MMS hay RCS.</string>
     <string name="remote_offer">Gửi lời mời. Mở phản hồi tại đây. Thiết bị này chưa được xác minh.</string>
-    <string name="remote_first">Kiểm tra 1 trên 2. Mỗi người gửi mã Pact của riêng mình. Hai mã khác nhau. Dán toàn bộ tin nhắn bạn nhận được.</string>
+    <string name="remote_first">Kiểm tra 1 trên 2. Mỗi người gửi mã Pact của riêng mình. Hai mã sẽ khác nhau. Dán toàn bộ tin nhắn bạn nhận được.</string>
     <string name="remote_introduction">Quay lại cuộc trò chuyện gửi tệp ban đầu. Mỗi người phải gửi bản giới thiệu của mình và mở tệp của người kia.</string>
     <string name="remote_second">Kiểm tra 2 trên 2. Gửi mã mới của bạn trong cùng cuộc trò chuyện đã xác minh. Dán mã mới của người kia.</string>
     <string name="remote_confirm">Xem lại thiết bị và người làm chứng. Cả hai thiết bị phải ký để hoàn tất.</string>

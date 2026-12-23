@@ -103,7 +103,7 @@
     <string name="notice_enable">Activer les notifications de demandes</string>
     <string name="notice_manage">Gérer les notifications de demandes</string>
     <string name="notice_explain">Pact peut afficher une notification lorsqu’il vérifie et enregistre une nouvelle demande sur ce téléphone. La notification ne contient aucun détail.</string>
-    <string name="notice_blocked">Les notifications sont désactivées. Vous pouvez les autoriser dans les réglages Android.</string>
+    <string name="notice_blocked">Les notifications sont désactivées. Vous pouvez les autoriser dans les paramètres Android.</string>
     <string name="intro_title">Mettre en relation un téléphone lié</string>
     <string name="intro_guide">Sur le téléphone principal, sélectionnez le téléphone lié. Sur les deux autres téléphones, sélectionnez le téléphone principal. Échangez les fichiers dans les cinq minutes. Vérifiez chaque empreinte.</string>
     <string name="intro_choose">Téléphone principal · Choisir un contact</string>

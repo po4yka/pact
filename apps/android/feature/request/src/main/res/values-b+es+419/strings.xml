@@ -55,7 +55,7 @@
     <string name="failure_expired">La fecha límite pasó antes de que la respuesta estuviera lista. Pide a quien hizo la solicitud una nueva.</string>
     <string name="failure_unknown_title">Resultado desconocido</string>
     <string name="failure_unknown_session">Pact no puede confirmar si la respuesta se guardó. No decidas de nuevo.</string>
-    <string name="failure_unknown">Pact no puede confirmar si la respuesta se guardó. No decidas de nuevo. Revisa el historial de la solicitud en Solicitudes. Desbloquéalo si se te pide.</string>
+    <string name="failure_unknown">Pact no puede confirmar si la respuesta se guardó. No decidas de nuevo. Revisa el historial de solicitudes en Solicitudes. Desbloquéalo si se te pide.</string>
     <string name="failure_internal_title">Pact no pudo firmar la respuesta</string>
     <string name="failure_internal">Pact tuvo un error interno. Intenta de nuevo. Si se repite, reinicia Pact.</string>
     <string name="failure_no_answer">Pact no envió ninguna respuesta.</string>
@@ -132,7 +132,7 @@
     <string name="send_explain_continue">Continuar</string>
     <string name="requests_open_security_settings">Abrir la configuración de seguridad</string>
     <string name="requests_set_lock_title">Configura un bloqueo de pantalla</string>
-    <string name="requests_set_lock">Configura un PIN, patrón o contraseña en la configuración de Android. Pact vuelve a comprobar cuando regresas.</string>
+    <string name="requests_set_lock">Configura un PIN, patrón o contraseña en la configuración de Android. Pact vuelve a comprobar cuando regreses.</string>
     <string name="pairing_close">Cerrar el emparejamiento</string>
     <string name="pairing_start_title">Emparejar con un contacto</string>
     <string name="pairing_start_text">Reúnanse en persona. Cada teléfono muestra y escanea un código QR. Después comparen dos códigos. Cada código tiene 16 filas de 8 caracteres.</string>
@@ -160,7 +160,7 @@
     <string name="pairing_waiting_title">Esperando que se complete</string>
     <string name="pairing_waiting_text">Este teléfono guardó el contacto. Espera a que el otro teléfono también te agregue y toca Listo.</string>
     <string name="pairing_stopped_title">El emparejamiento se detuvo</string>
-    <string name="pairing_stopped_mismatch">Los códigos son distintos. No se guardó nada. Comiencen de nuevo cuando se reúnan en persona y escanea el código directamente del otro teléfono.</string>
+    <string name="pairing_stopped_mismatch">Los códigos son distintos. No se guardó nada. Comiencen de nuevo cuando se reúnan en persona y escaneen el código directamente del otro teléfono.</string>
     <string name="pairing_stopped_code">Este código no se puede usar. No se guardó nada. Comienza de nuevo y escanea el código del otro teléfono.</string>
     <string name="pairing_stopped_failure">Pact no pudo terminar el emparejamiento. No se guardó nada. Comienza de nuevo.</string>
     <string name="pairing_stopped_again">Comenzar de nuevo</string>
@@ -187,7 +187,7 @@
     <string name="book_cancel_body">Este dispositivo no aceptará la respuesta. El otro dispositivo todavía puede ver la solicitud.</string>
     <string name="book_selected">Seleccionado</string>
     <string name="book_revoke">Bloquear este dispositivo</string>
-    <string name="book_revoke_body">¿Bloquear %1$s (%2$s) y sus solicitudes pendientes en este teléfono? Para volver a usar el dispositivo, debes quitarlo de Dispositivos bloqueados y volver a emparejar. Otros teléfonos no recibirán este cambio. No puedes quitar un dispositivo que forma parte de un enlace entre dos teléfonos.</string>
+    <string name="book_revoke_body">¿Bloquear %1$s (%2$s) y sus solicitudes pendientes en este teléfono? Para volver a usar el dispositivo, debes quitarlo de Dispositivos bloqueados y volver a emparejar. Otros teléfonos no recibirán este cambio. No puedes quitar un dispositivo que forma parte de un vínculo entre dos teléfonos.</string>
     <string name="book_history">Historial de solicitudes</string>
     <string name="book_export">Preparar un código de revocación</string>
     <string name="book_export_body">Guarda el código firmado fuera de este teléfono. Si pierdes el teléfono, entrega el código a tus contactos. Cualquier persona que tenga este código puede revocar este dispositivo.</string>
@@ -206,8 +206,8 @@
     <string name="book_removed">Pact quitó el dispositivo de este teléfono.</string>
     <string name="blocked_title">Dispositivos bloqueados</string>
     <string name="blocked_remove">Quitar de este teléfono</string>
-    <string name="blocked_remove_body">¿Quitar %1$s (%2$s) con sus solicitudes, su historial y su nombre local de este teléfono? El contacto no recibe ningún mensaje. Para volver a usar el dispositivo, quita también este teléfono en el otro dispositivo y vuelve a emparejar. Si el otro dispositivo no puede quitar este teléfono, no podrás volver a emparejar. Los registros de Archivo cifrado se conservan.</string>
-    <string name="blocked_linked">Pact conserva este dispositivo porque un enlace entre dos teléfonos lo necesita.</string>
+    <string name="blocked_remove_body">¿Quitar %1$s (%2$s) con sus solicitudes, su historial y su nombre local de este teléfono? El contacto no recibe ningún mensaje. Para volver a usar el dispositivo, quita también este teléfono en el otro dispositivo y vuelve a emparejar. Si el otro dispositivo no puede quitar este teléfono, no podrás volver a emparejar. Los registros del archivo de respaldo cifrado se conservan.</string>
+    <string name="blocked_linked">Pact conserva este dispositivo porque un vínculo entre dos teléfonos lo necesita.</string>
     <string name="blocked_retired">Pact conserva este dispositivo porque se bloqueó en una versión anterior de la app.</string>
     <string name="blocked_signed">Pact conserva este dispositivo porque tiene una revocación firmada.</string>
     <string name="book_invalid">Pact no pudo confirmar la revocación. Comprueba el código y la lista de contactos.</string>
@@ -324,7 +324,7 @@
     <string name="history_missing">No se pudo identificar esta solicitud. No firmes de nuevo. Revisa el historial de abajo.</string>
     <string name="loss_title">Si pierdes tu teléfono</string>
     <string name="loss_prepare">Prepárate con anticipación</string>
-    <string name="loss_prepare_hint">En este teléfono, guarda un archivo cifrado y una revocación firmada. Guarda los dos archivos y la clave del archivo cifrado en tres lugares distintos.</string>
+    <string name="loss_prepare_hint">En este teléfono, guarda un archivo de respaldo cifrado y una revocación firmada. Guarda los dos archivos y la clave del archivo de respaldo en tres lugares distintos.</string>
     <string name="loss_replace">Tengo un teléfono nuevo</string>
     <string name="loss_replace_hint">En el teléfono nuevo, abre el archivo de respaldo antes de emparejar. Restaura los contactos, el historial y las preferencias, sin claves activas ni confianza. Vuelve a emparejar en persona.</string>
     <string name="loss_lost">Perdí mi teléfono</string>

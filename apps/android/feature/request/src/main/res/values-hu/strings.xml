@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="review_title" tools:ignore="DuplicateStrings">Kérés áttekintése</string>
-    <string name="review_close">Kérés lezárása</string>
+    <string name="review_close">Kérés bezárása</string>
     <string name="review_question_contact_check">A fenti eszköz névjegy-ellenőrzést kér. Válaszol rá?</string>
     <string name="review_question_claim">Ön kérte ezt a fizetést?</string>
     <string name="review_terms_title">Feltételek</string>
@@ -327,7 +327,7 @@
     <string name="loss_replace">Új telefonom van</string>
     <string name="loss_replace_hint">Az új telefonon a párosítás előtt nyissa meg az archívumot. Visszaállítja a névjegyeket, az előzményeket és a beállításokat, aktív kulcsok és bizalom nélkül. Párosítson újra személyesen.</string>
     <string name="loss_lost">Elveszett a telefonom</string>
-    <string name="loss_lost_hint">Egy másik telefonról küldje el a mentett visszavonást a névjegyeinek, vagy kérje meg őket, hogy tiltsák le az elveszett telefont. Összekapcsolt telefon esetén vonja vissza az elsődleges telefon Bizalmi előzmények részében, és ossza meg a frissítést azokkal a névjegyekkel, akik mindkét telefont ismerik.</string>
+    <string name="loss_lost_hint">Egy másik telefonról küldje el a mentett visszavonást a névjegyeinek, vagy kérje meg őket, hogy tiltsák le az elveszett telefont. Összekapcsolt telefon esetén azt az elsődleges telefonon vonja vissza a „Bizalmi előzmények és jogosultságok” részben, és ossza meg a frissítést azokkal a névjegyekkel, akik mindkét telefont ismerik.</string>
     <string name="loss_local">Ez a telefon helyi módban működik. Itt nem párosíthat eszközöket, nem állíthat vissza névjegyeket, és nem vonhat vissza telefont. A széf zárolása csak a telefonon lévő széfet védi.</string>
     <string name="loss_open">Névjegyek megnyitása</string>
     <string name="loss_locked">A Névjegyeket külön oldja fel. Archívumokhoz nyissa meg az Eszközök és helyreállítás kezelése részt. A széf zárolása nem von vissza telefont.</string>

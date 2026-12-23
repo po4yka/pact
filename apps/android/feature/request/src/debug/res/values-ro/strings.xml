@@ -28,7 +28,7 @@
     <string name="device_resend">Trimite din nou legătura semnată</string>
     <string name="device_select">Selectează mai întâi celălalt telefon al tău în Contacte.</string>
     <string name="device_proof">Telefon nou · Creează dovada</string>
-    <string name="device_proof_confirm">Dovedești controlul asupra ambelor perechi de chei către dispozitivul %1$s? După legare, acel telefon principal va putea restricționa sau revoca telefonul pe care îl ții în mână. Continuă doar dacă ambele telefoane îți aparțin. Vor apărea două solicitări pentru fiecare pereche.</string>
+    <string name="device_proof_confirm">Dovedești față de dispozitivul %1$s că deții controlul asupra ambelor perechi de chei? După legare, acel telefon principal va putea restricționa sau revoca telefonul pe care îl ții în mână. Continuă doar dacă ambele telefoane îți aparțin. Vor apărea două solicitări pentru fiecare pereche.</string>
     <string name="device_proof_ready">Trimite această dovadă pe telefonul principal. Fișierul identifică ambele dispozitive.</string>
     <string name="device_admit">Telefonul principal · Deschide dovada</string>
     <string name="device_admit_confirm">Semnezi o legătură cu dispozitivul %1$s? Leagă doar un telefon al tău. Apoi îl poți restricționa sau revoca. Fiecare contact trebuie totuși să facă asocierea separat.</string>

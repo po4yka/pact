@@ -166,7 +166,7 @@
     <string name="prompt_revocation">Tandatangani penarikan balik kepercayaan terhadap peranti</string>
     <string name="payment_title">Semak permintaan bayaran</string>
     <string name="payment_local">Pratonton setempat sahaja. Gunakan butiran contoh. Peranti ini tidak boleh menghantar atau menandatangani permintaan dalam binaan ini.</string>
-    <string name="payment_question">Minta %1$s mengesahkan bahawa mereka meminta pindahan ini. Pact tidak memindahkan wang. Gunakan data ujian sahaja.</string>
+    <string name="payment_question">Minta %1$s mengesahkan bahawa dia meminta pindahan ini. Pact tidak memindahkan wang. Gunakan data ujian sahaja.</string>
     <string name="payment_error">Pact tidak dapat menyemak butiran. Semak draf dan cuba lagi.</string>
     <string name="payment_currency">Kod mata wang (contohnya, GEL)</string>
     <string name="payment_sign">Tandatangani soalan bayaran</string>
@@ -299,9 +299,9 @@
     <string name="payment_hint_account">Sehingga 34 huruf Latin dan digit. Anda boleh memasukkan ruang.</string>
     <string name="payment_bad_amount">Periksa jumlah dan tempat perpuluhan bagi mata wang ini. Jangan asingkan ribuan.</string>
     <string name="payment_bad_currency">Masukkan kod mata wang yang disokong dalam huruf besar Latin.</string>
-    <string name="payment_bad_beneficiary">Masukkan nama penerima bayaran yang sah. Periksa jika terdapat aksara tersembunyi.</string>
+    <string name="payment_bad_beneficiary">Masukkan nama penerima bayaran yang sah. Periksa sama ada terdapat aksara tersembunyi.</string>
     <string name="payment_bad_account">Masukkan 1 hingga 34 huruf Latin dan digit.</string>
-    <string name="payment_bad_purpose">Masukkan tujuan. Periksa jika terdapat aksara tersembunyi.</string>
+    <string name="payment_bad_purpose">Masukkan tujuan. Periksa sama ada terdapat aksara tersembunyi.</string>
     <string name="directory_ordinary">Permintaan standard</string>
     <string name="directory_checks">Semakan kenalan sahaja</string>
     <string name="directory_paused">Permintaan dijeda</string>
@@ -327,7 +327,7 @@
     <string name="loss_replace_hint">Pada telefon baharu, buka arkib sebelum bergandingan. Ia memulihkan kenalan, sejarah dan keutamaan, tanpa kunci aktif atau kepercayaan. Bergandingan semula secara bersemuka.</string>
     <string name="loss_lost">Telefon saya hilang</string>
     <string name="loss_lost_hint">Pada telefon lain, hantar penarikan balik yang disimpan kepada kenalan anda atau minta mereka menyekat telefon yang hilang. Bagi telefon terpaut, tarik balik kepercayaannya dalam Sejarah kepercayaan pada telefon utama dan kongsi kemas kini dengan kenalan yang mengenali kedua-dua telefon.</string>
-    <string name="loss_local">Telefon ini berjalan dalam mod setempat. Anda tidak boleh menggandingkan peranti, memulihkan kenalan atau menarik balik kepercayaan terhadap telefon di sini. Kunci peti besi hanya melindungi peti besi pada telefon ini.</string>
+    <string name="loss_local">Telefon ini berjalan dalam mod setempat. Anda tidak boleh menggandingkan peranti, memulihkan kenalan atau menarik balik kepercayaan terhadap telefon di sini. Mengunci peti besi hanya melindungi peti besi pada telefon ini.</string>
     <string name="loss_open">Buka Kenalan</string>
     <string name="loss_locked">Buka kunci Kenalan secara berasingan. Untuk arkib, buka Urus peranti dan pemulihan. Mengunci peti besi tidak menarik balik kepercayaan terhadap telefon.</string>
     <string name="confirm_question">Adakah anda meminta pindahan ini?</string>

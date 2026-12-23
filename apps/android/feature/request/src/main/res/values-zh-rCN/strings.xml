@@ -325,7 +325,7 @@
     <string name="loss_locked">请单独解锁“联系人”。如需使用归档，请打开“管理设备和恢复”。锁定保险库并不会撤销手机。</string>
     <string name="confirm_question">是你请求了这笔转账吗？</string>
     <string name="confirm_requested">我确认我请求了 %1$s</string>
-    <string name="book_open_requests">进行中的请求</string>
+    <string name="book_open_requests">打开请求</string>
     <string name="device_name">这部手机的名称</string>
     <string name="device_name_hint">输入联系人能认出的名称，例如“Anna 的 Pixel”。之后无法更改。</string>
     <string name="device_name_blank">请输入名称。</string>

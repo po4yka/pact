@@ -81,10 +81,10 @@
     <string name="fact_meaning_claim">Il dispositivo ha confermato la richiesta di pagamento. Questo non è un pagamento.</string>
     <string name="fact_meaning_declined">Il dispositivo ha rifiutato la richiesta</string>
     <string name="fact_meaning_unknown">Pact non è riuscito a leggere la decisione della risposta</string>
-    <string name="fact_fresh_current">La risposta è alla tua richiesta attuale</string>
+    <string name="fact_fresh_current">La risposta corrisponde alla tua richiesta attuale</string>
     <string name="fact_fresh_delay">La risposta è arrivata %1$s dopo la richiesta. L’attualità dipende dall’orologio di questo dispositivo.</string>
     <string name="fact_fresh_check">È necessario un nuovo controllo</string>
-    <string name="fact_fresh_failed">La risposta non è alla tua richiesta attuale</string>
+    <string name="fact_fresh_failed">La risposta non corrisponde alla tua richiesta attuale</string>
     <string name="fact_keys_current">I dati delle chiavi sono attuali</string>
     <string name="fact_keys_failed">I dati delle chiavi non sono attuali</string>
     <string name="fact_display_failed">Impossibile verificare la prova di ciò che è stato mostrato</string>
@@ -182,7 +182,7 @@
     <string name="book_check_history">Sblocca e controlla la cronologia</string>
     <string name="book_open">Apri i contatti salvati</string>
     <string name="book_abandon">Chiudi senza rispondere</string>
-    <string name="book_abandon_body">Vuoi chiudere questo esame su questo telefono? Non potrai rispondere più tardi. L’altra persona non riceverà alcuna decisione.</string>
+    <string name="book_abandon_body">Vuoi chiudere l’esame della richiesta su questo telefono? Non potrai rispondere più tardi. L’altra persona non riceverà alcuna decisione.</string>
     <string name="book_cancel">Annulla richiesta</string>
     <string name="book_cancel_body">Questo dispositivo respingerà la risposta. L’altro dispositivo può ancora vedere la richiesta.</string>
     <string name="book_selected">Selezionato</string>

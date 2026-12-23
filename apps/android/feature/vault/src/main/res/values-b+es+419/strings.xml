@@ -107,12 +107,12 @@
     <string name="support_check">Mostrar datos del dispositivo</string>
     <string name="support_hide">Ocultar datos del dispositivo</string>
     <string name="support_unknown">Pact no pudo comprobar este dispositivo. Intenta de nuevo más tarde.</string>
-    <string name="support_set_lock">Configura un PIN, patrón o contraseña en la configuración de Android. Pact vuelve a comprobar cuando regresas.</string>
+    <string name="support_set_lock">Configura un PIN, patrón o contraseña en la configuración de Android. Pact vuelve a comprobar cuando regreses.</string>
     <string name="support_strong">Usa la biometría o tu bloqueo de pantalla.</string>
     <string name="support_credential">Usa tu PIN, patrón o contraseña.</string>
     <string name="support_update">Instala la actualización de seguridad de Android para usar la autenticación biométrica.</string>
     <string name="support_retry">La autenticación no está disponible por ahora. Desbloquea este dispositivo e intenta de nuevo más tarde.</string>
-    <string name="support_auth_unavailable">Revisa los ajustes de bloqueo de pantalla y biometría de este dispositivo.</string>
+    <string name="support_auth_unavailable">Revisa la configuración de bloqueo de pantalla y biometría de este dispositivo.</string>
     <string name="support_hardware">Este dispositivo informa que tiene hardware protegido para claves.</string>
     <string name="support_no_hardware">Este dispositivo no informa que tenga hardware protegido para claves.</string>
     <string name="support_strongbox">Este dispositivo informa que tiene un chip de seguridad aparte para claves.</string>

@@ -35,7 +35,7 @@
     <string name="prompt_approve">Chấp thuận yêu cầu</string>
     <string name="prompt_decline" tools:ignore="DuplicateStrings">Từ chối yêu cầu</string>
     <string name="prompt_step">Bước %1$s trên %2$s</string>
-    <string name="progress_waiting">Đang chờ thiết bị cho phép</string>
+    <string name="progress_waiting">Đang chờ xác thực trên thiết bị</string>
     <string name="failure_cancelled_title">Đã hủy xác thực</string>
     <string name="failure_cancelled">Lời nhắc của hệ thống đã bị hủy. Thử lại khi bạn sẵn sàng.</string>
     <string name="failure_failed_title">Xác thực không thành công</string>
@@ -78,7 +78,7 @@
     <string name="fact_fresh_delay">Phản hồi đến %1$s sau yêu cầu. Độ mới phụ thuộc vào đồng hồ của thiết bị này.</string>
     <string name="fact_fresh_check">Cần kiểm tra lại</string>
     <string name="fact_fresh_failed">Phản hồi không dành cho yêu cầu hiện tại của bạn</string>
-    <string name="fact_keys_current">Dữ liệu khóa là hiện hành</string>
+    <string name="fact_keys_current">Dữ liệu khóa còn hiện hành</string>
     <string name="fact_keys_failed">Dữ liệu khóa không còn hiện hành</string>
     <string name="fact_display_failed">Không xác minh được bằng chứng về nội dung đã hiển thị</string>
     <string name="fact_display">Pact đã xác minh thêm một bằng chứng về nội dung thiết bị đã hiển thị</string>
@@ -200,7 +200,7 @@
     <string name="blocked_remove_body">Xóa %1$s (%2$s) cùng các yêu cầu, lịch sử và tên cục bộ của thiết bị này khỏi điện thoại này? Liên hệ đó không nhận được thông báo. Để dùng lại thiết bị, hãy xóa cả điện thoại này trên thiết bị kia, rồi ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Các bản ghi trong Bản lưu trữ mã hóa vẫn còn.</string>
     <string name="blocked_linked">Pact giữ thiết bị này vì một liên kết giữa hai điện thoại cần đến nó.</string>
     <string name="blocked_retired">Pact giữ thiết bị này vì nó đã bị chặn trong một phiên bản trước của ứng dụng.</string>
-    <string name="blocked_signed">Pact giữ thiết bị này vì có một lệnh thu hồi đã ký đối với nó.</string>
+    <string name="blocked_signed">Pact giữ thiết bị này vì thiết bị này đã có bản thu hồi có chữ ký.</string>
     <string name="book_invalid">Pact không xác nhận được việc thu hồi. Kiểm tra mã và danh sách liên hệ.</string>
     <string name="book_cancelled">Đã hủy yêu cầu trên điện thoại này.</string>
     <string name="history_cleared">Pact đã xóa các mục đã hoàn tất.</string>
@@ -310,7 +310,7 @@
     <string name="alias_name">Biệt danh riêng</string>
     <string name="alias_label">Biệt danh riêng — %1$s</string>
     <string name="alias_hint">Chỉ trên điện thoại này. Xóa trống ô này để bỏ biệt danh.</string>
-    <string name="alias_invalid">Dùng tên ngắn hơn, chỉ cách một dấu cách và không có ký tự ẩn.</string>
+    <string name="alias_invalid">Dùng tên ngắn hơn, các từ chỉ cách nhau một dấu cách và không có ký tự ẩn.</string>
     <string name="alias_clear">Bỏ biệt danh</string>
     <string name="alias_save">Lưu biệt danh</string>
     <string name="history_exact">Yêu cầu cần kiểm tra</string>
@@ -322,9 +322,9 @@
     <string name="loss_replace_hint">Trên điện thoại mới, mở bản lưu trữ trước khi ghép đôi. Nó khôi phục liên hệ, lịch sử và tùy chọn, không có khóa hay trạng thái tin cậy đang hoạt động. Hãy gặp trực tiếp để ghép đôi lại.</string>
     <string name="loss_lost">Tôi bị mất điện thoại</string>
     <string name="loss_lost_hint">Trên một điện thoại khác, gửi bản thu hồi đã lưu cho các liên hệ hoặc đề nghị họ chặn điện thoại bị mất. Với điện thoại đã liên kết, thu hồi nó trong Lịch sử tin cậy trên điện thoại chính và chia sẻ bản cập nhật với các liên hệ biết cả hai điện thoại.</string>
-    <string name="loss_local">Điện thoại này đang chạy ở chế độ cục bộ. Bạn không thể ghép đôi thiết bị, khôi phục liên hệ hay thu hồi điện thoại tại đây. Khóa két chỉ bảo vệ két trên điện thoại này.</string>
+    <string name="loss_local">Điện thoại này đang chạy ở chế độ cục bộ. Bạn không thể ghép đôi thiết bị, khôi phục liên hệ hay thu hồi điện thoại tại đây. Việc khóa két chỉ bảo vệ két trên điện thoại này.</string>
     <string name="loss_open">Mở Liên hệ</string>
-    <string name="loss_locked">Mở khóa Liên hệ riêng. Với bản lưu trữ, mở Quản lý thiết bị và khôi phục. Khóa két không thu hồi điện thoại.</string>
+    <string name="loss_locked">Mở khóa Liên hệ riêng. Với bản lưu trữ, mở Quản lý thiết bị và khôi phục. Việc khóa két không thu hồi điện thoại.</string>
     <string name="confirm_question">Có phải bạn đã yêu cầu chuyển khoản này không?</string>
     <string name="confirm_requested">Tôi xác nhận đã yêu cầu %1$s</string>
     <string name="book_open_requests">Mở yêu cầu</string>

@@ -192,5 +192,5 @@
     <string name="admission_peer_contact">névjegy</string>
     <string name="quorum_review_identity">A tesztidentitás 1. verziójáról a 2. verzióra. A teszt-jóváhagyási jogosultság elvétele a Szavazótól (%1$s). Mindkét kezelési jogosultság megmarad. A Gyűjtőnek és a Szavazónak is alá kell írnia. Semmilyen fizetés nincs engedélyezve.</string>
     <string name="quorum_review_relationship">1. verzióról a 2. verzióra, csak a Továbbítóval fennálló kapcsolatban. A teszt-jóváhagyási jogosultság elvétele a Szavazótól (%1$s). Mindkét kezelési jogosultság megmarad. A Gyűjtőnek és a Szavazónak is alá kell írnia. Semmilyen fizetés nincs engedélyezve.</string>
-    <string name="request_review">Névjegy-tesztellenőrzés\nFeladó párosított eszköz: %1$s\nIgazolja vissza, hogy megkapta ezt a tesztkérést, vagy utasítsa el. Semmilyen fizetés nincs engedélyezve.</string>
+    <string name="request_review">Névjegy-tesztellenőrzés\nFeladó (párosított eszköz): %1$s\nIgazolja vissza, hogy megkapta ezt a tesztkérést, vagy utasítsa el. Semmilyen fizetés nincs engedélyezve.</string>
 </resources>

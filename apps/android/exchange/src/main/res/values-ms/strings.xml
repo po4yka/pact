@@ -31,7 +31,7 @@
         <item quantity="other">Permintaan tamat dalam %1$s minit.</item>
     </plurals>
     <string name="read_reply">Semak jawapan yang masuk</string>
-    <string name="transferable">Orang yang meminta boleh menunjukkan kelulusan anda kepada orang lain.\n\nApabila anda meluluskan, peranti ini menandatangani jawapan anda. Orang yang meminta menyimpan jawapan yang ditandatangani. Mereka boleh menunjukkannya kepada orang lain, dan orang itu boleh menyemak bahawa peranti ini yang menandatanganinya. Pact tidak dapat menarik balik jawapan yang ditandatangani. Pact tidak memutuskan sama ada jawapan yang ditandatangani mempunyai kesan undang-undang.</string>
+    <string name="transferable">Orang yang meminta boleh menunjukkan kelulusan anda kepada orang lain.\n\nApabila anda meluluskan, peranti ini menandatangani jawapan anda. Orang yang meminta menyimpan jawapan yang ditandatangani. Dia boleh menunjukkannya kepada orang lain, dan orang itu boleh menyemak bahawa peranti ini yang menandatanganinya. Pact tidak dapat menarik balik jawapan yang ditandatangani. Pact tidak memutuskan sama ada jawapan yang ditandatangani mempunyai kesan undang-undang.</string>
     <string name="approve">Sahkan semakan kenalan ujian ini</string>
     <string name="decline">Tolak semakan kenalan ujian ini</string>
     <string name="reply_ready">Pindahkan jawapan ujian anda yang ditandatangani melalui USB sebelum tarikh akhir.</string>

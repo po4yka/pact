@@ -107,7 +107,7 @@
     <string name="intro_title">Perkenalkan telefon terpaut</string>
     <string name="intro_guide">Pada telefon utama, pilih telefon terpaut. Pada dua telefon yang lain, pilih telefon utama. Tukar fail dalam masa lima minit. Semak setiap cap jari.</string>
     <string name="intro_choose">Telefon utama · Pilih kenalan</string>
-    <string name="intro_start">Minta kenalan ini berkongsi kad peranti mereka dengan telefon terpaut? Kenalan itu akan melihat pautan antara telefon anda.</string>
+    <string name="intro_start">Minta kenalan ini berkongsi kad perantinya dengan telefon terpaut? Kenalan itu akan melihat pautan antara telefon anda.</string>
     <string name="intro_open">Buka fail perkenalan</string>
     <string name="intro_check">Semak fail bagi telefon yang dipilih. Anda boleh menyemak langkah seterusnya sebelum menandatangani.</string>
     <string name="intro_resume">Sambung semula perkenalan</string>
@@ -128,7 +128,7 @@
     <string name="intro_offer">Terima kenalan yang diperkenalkan oleh telefon utama anda dan mulakan semakan kunci terus? Anda belum bertemu secara bersemuka melalui proses ini.</string>
     <string name="intro_forward">Hantar tawaran yang ditandatangani oleh telefon terpaut anda kepada kenalan ini?</string>
     <string name="intro_challenge">Mulakan semakan kunci terus dengan telefon terpaut ini? Telefon utama tidak boleh menjawab bagi pihaknya.</string>
-    <string name="intro_answer">Jawab semakan kunci kenalan ini dan minta mereka mengesahkan kunci mereka?</string>
+    <string name="intro_answer">Jawab semakan kunci kenalan ini dan minta kenalan itu mengesahkan kuncinya?</string>
     <string name="intro_finish">Tambah peranti ini selepas pengesahan kunci terus? Perkenalan ini tidak termasuk perbandingan secara bersemuka.</string>
     <string name="intro_to_contact">Hantar fail ini terus kepada kenalan di bawah.</string>
     <string name="intro_to_primary">Hantar fail ini kepada telefon utama.</string>
@@ -141,8 +141,8 @@
     <string name="rotation_start_note">Tandatangani tawaran kunci untuk kenalan ini? Perubahan untuk semua kenalan menggunakan versi kunci baharu yang sama. Hantar bukti untuk menyelesaikannya. Pastikan bukti terdahulu telah sampai sebelum anda bermula semula.</string>
     <string name="rotation_open_note">Semak cap jari peranti dahulu. Menerima tawaran membatalkan permintaan terbuka dan menghentikan penghantaran balasan yang disimpan. Anda mungkin perlu menandatangani langkah seterusnya.</string>
     <string name="rotation_idle">Cipta tawaran atau buka tawaran daripada kenalan ini. Tukar fail hanya dengan peranti di bawah.</string>
-    <string name="rotation_offer">Hantar tawaran kepada kenalan ini. Kemudian buka cabaran yang mereka pulangkan. Jika bukti terdahulu hilang, buka semula cabaran terdahulu mereka untuk menghantar bukti sekali lagi.</string>
-    <string name="rotation_challenge">Pulangkan cabaran kepada kenalan ini. Kemudian buka bukti mereka untuk mengaktifkan kunci baharu.</string>
+    <string name="rotation_offer">Hantar tawaran kepada kenalan ini. Kemudian buka cabaran yang dipulangkan oleh kenalan itu. Jika bukti terdahulu hilang, buka semula cabaran terdahulu daripadanya untuk menghantar bukti sekali lagi.</string>
+    <string name="rotation_challenge">Pulangkan cabaran kepada kenalan ini. Kemudian buka bukti daripada kenalan itu untuk mengaktifkan kunci baharu.</string>
     <string name="rotation_retry">Penghantaran kepada kunci lama telah berhenti. Buka tawaran yang sama sekali lagi untuk menandatangani cabaran.</string>
     <string name="rotation_proof">Hantar bukti ini kepada kenalan untuk melengkapkan perubahan. Jika anda memulihkan bukti terdahulu, buka semula peranti untuk menyambung tawaran terkini.</string>
     <string name="rotation_complete">Bukti ditentusahkan. Permintaan baharu kepada kenalan ini menggunakan kunci baharu.</string>
@@ -175,8 +175,8 @@
     <string name="remote_check">Bandingkan kod penuh</string>
     <string name="remote_sign">Semak dan tandatangani untuk semakan kenalan sahaja</string>
     <string name="remote_witness">Tanya kenalan bersama</string>
-    <string name="remote_help">Hantar permintaan ini kepada seseorang yang telah menyemak kedua-dua peranti secara bersemuka. Minta mereka membukanya dengan “Perkenalkan dua orang” dan menghantar fail yang ditandatangani kepada anda berdua.</string>
-    <string name="remote_select">Pilih saksi anda dan buka fail mereka yang ditandatangani</string>
+    <string name="remote_help">Hantar permintaan ini kepada seseorang yang telah menyemak kedua-dua peranti secara bersemuka. Minta orang itu membukanya dengan “Perkenalkan dua orang” dan menghantar fail yang ditandatangani kepada anda berdua.</string>
+    <string name="remote_select">Pilih saksi anda dan buka failnya yang ditandatangani</string>
     <string name="remote_assist">Perkenalkan dua orang</string>
     <string name="remote_endorse">Tandatangani perkenalan ini</string>
     <string name="remote_cancel">Batalkan jemputan</string>
@@ -206,7 +206,7 @@
     <string name="remote_plan_step">Pilih saluran</string>
     <string name="remote_saved_step">Disimpan di sini</string>
     <string name="remote_reply">Hantar balasan dalam sembang peribadi yang sama dengan jemputan. Teruskan apabila orang yang satu lagi telah membukanya.</string>
-    <string name="remote_ready">Mereka telah membuka balasan saya</string>
+    <string name="remote_ready">Dia telah membuka balasan saya</string>
     <string name="remote_send_offer">Hantar jemputan</string>
     <string name="remote_send_answer">Hantar balasan</string>
     <string name="remote_send_intro">Hantar fail perkenalan</string>
@@ -214,9 +214,9 @@
     <string name="remote_resend">Hantar semula pengesahan</string>
     <string name="remote_send_witness">Hantar perkenalan yang ditandatangani kepada kedua-dua orang</string>
     <string name="remote_open_answer">Buka balasan</string>
-    <string name="remote_open_intro">Buka perkenalan mereka</string>
-    <string name="remote_open_receipt">Buka pengesahan mereka</string>
-    <string name="remote_recovery">Adakah mereka terlepas langkah sebelumnya?</string>
+    <string name="remote_open_intro">Buka perkenalannya</string>
+    <string name="remote_open_receipt">Buka pengesahannya</string>
+    <string name="remote_recovery">Adakah dia terlepas langkah sebelumnya?</string>
     <string name="remote_code1">Hantar kod 1 saya</string>
     <string name="remote_code2">Hantar kod 2 saya</string>
     <string name="remote_paste_button">Tampal kod</string>

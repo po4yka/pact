@@ -92,7 +92,7 @@
     <string name="fact_display">Pact zweryfikował dodatkowy dowód tego, co pokazało urządzenie</string>
     <string name="fact_not_checked">Pact tego nie sprawdził</string>
     <string name="subject_contact_link">Powiązanie z kontaktem</string>
-    <string name="subject_owner">Urządzenie odpowiedzi</string>
+    <string name="subject_owner">Urządzenie odpowiadające</string>
     <string name="subject_meaning">Decyzja</string>
     <string name="subject_fresh">Aktualność</string>
     <string name="subject_keys">Dane kluczy</string>
@@ -183,7 +183,7 @@
     <string name="book_check_history">Odblokuj i sprawdź historię</string>
     <string name="book_open">Otwórz zapisane kontakty</string>
     <string name="book_abandon">Zamknij bez odpowiedzi</string>
-    <string name="book_abandon_body">Zamknąć ten przegląd na tym telefonie? Nie będzie można odpowiedzieć później. Druga osoba nie otrzyma decyzji.</string>
+    <string name="book_abandon_body">Zamknąć przeglądanie tej prośby na tym telefonie? Nie będzie można odpowiedzieć później. Druga osoba nie otrzyma decyzji.</string>
     <string name="book_cancel">Anuluj prośbę</string>
     <string name="book_cancel_body">To urządzenie odrzuci odpowiedź. Drugie urządzenie nadal może widzieć prośbę.</string>
     <string name="book_selected">Wybrano</string>
@@ -207,7 +207,7 @@
     <string name="book_removed">Pact usunął urządzenie z tego telefonu.</string>
     <string name="blocked_title">Zablokowane urządzenia</string>
     <string name="blocked_remove">Usuń z tego telefonu</string>
-    <string name="blocked_remove_body">Usunąć z tego telefonu urządzenie %1$s (%2$s) wraz z jego prośbami, historią i nazwą lokalną? Kontakt nie dostanie wiadomości. Aby znów używać urządzenia, usuń ten telefon także na drugim urządzeniu, a potem sparujcie się ponownie. Jeśli drugie urządzenie nie może usunąć tego telefonu, ponowne sparowanie nie będzie możliwe. Wpisy w „Zaszyfrowanym archiwum” pozostaną.</string>
+    <string name="blocked_remove_body">Usunąć z tego telefonu urządzenie %1$s (%2$s) wraz z jego prośbami, historią i nazwą lokalną? Kontakt nie dostanie wiadomości. Aby znów używać urządzenia, usuń ten telefon także na drugim urządzeniu, a potem sparujcie się ponownie. Jeśli drugie urządzenie nie może usunąć tego telefonu, ponowne sparowanie nie będzie możliwe. Wpisy w sekcji „Zaszyfrowane archiwum” pozostaną.</string>
     <string name="blocked_linked">Pact zachowuje to urządzenie, ponieważ wymaga go powiązanie dwóch telefonów.</string>
     <string name="blocked_retired">Pact zachowuje to urządzenie, ponieważ zablokowano je we wcześniejszej wersji aplikacji.</string>
     <string name="blocked_signed">Pact zachowuje to urządzenie, ponieważ istnieje dla niego podpisane cofnięcie zaufania.</string>
@@ -277,7 +277,7 @@
     <string name="prompt_update">Podpisz aktualizację zaufania</string>
     <string name="fact_link_introduced">Kontakt przedstawiony przez powiązany telefon. Kluczy nie porównano osobiście.</string>
     <string name="prompt_remote">Potwierdź kontakt zdalny</string>
-    <string name="prompt_witness">Podpisz przedstawienie</string>
+    <string name="prompt_witness">Podpisz przedstawienie urządzeń</string>
     <string name="remote_status">Zdalny · Tylko sprawdzenia kontaktu · %1$s</string>
     <string name="remote_contact_check">Zdalny · Tylko sprawdzenia kontaktu</string>
     <string name="prompt_policy">Podpisz zmianę uprawnień urządzenia</string>

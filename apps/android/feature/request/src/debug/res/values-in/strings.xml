@@ -206,7 +206,7 @@
     <string name="remote_plan_step">Pilih saluran</string>
     <string name="remote_saved_step">Tersimpan di sini</string>
     <string name="remote_reply">Kirim balasan di obrolan privat yang sama dengan undangan. Lanjutkan setelah orang tersebut membukanya.</string>
-    <string name="remote_ready">Balasan saya sudah dibuka</string>
+    <string name="remote_ready">Pihak lain sudah membuka balasan saya</string>
     <string name="remote_send_offer">Kirim undangan</string>
     <string name="remote_send_answer">Kirim balasan</string>
     <string name="remote_send_intro">Kirim file perkenalan</string>

@@ -259,7 +259,7 @@
     <string name="consent_keys_question">你同意請求者在指定的地點和時間將鑰匙交給這個人嗎？</string>
     <string name="consent_admit_question">你同意新增此裝置及其金鑰嗎？</string>
     <string name="consent_revoke_question">你同意撤銷此裝置及其金鑰嗎？</string>
-    <string name="consent_collect_approve">核准接</string>
+    <string name="consent_collect_approve">核准接小孩</string>
     <string name="consent_keys_approve">核准鑰匙交付</string>
     <string name="consent_admit_approve">同意新增此裝置</string>
     <string name="consent_revoke_approve">同意撤銷此裝置</string>
@@ -283,7 +283,7 @@
     <string name="contact_introduced">由已連結的手機引介</string>
     <string name="contact_paused">請求已暫停。請在「聯絡人」中開啟「管理裝置和復原」→「信任紀錄和權限」。</string>
     <string name="contact_checks">裝置政策僅允許聯絡人查核</string>
-    <string name="send_handoff">請確認聊天。Pact 無法驗證是否送達。</string>
+    <string name="send_handoff">請查看聊天。Pact 無法驗證是否送達。</string>
     <string name="device_reported">裝置名稱（自行填報）</string>
     <string name="device_fingerprint">裝置指紋</string>
     <string name="request_origin">請求來自</string>
