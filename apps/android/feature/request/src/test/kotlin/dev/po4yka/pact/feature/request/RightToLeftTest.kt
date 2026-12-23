@@ -29,8 +29,8 @@ import org.robolectric.annotation.GraphicsMode
 private const val SHOTS = "src/test/screenshots"
 
 /**
- * A payment review on a device in a right-to-left language without texts (Urdu). The manifest of
- * a library test does not support RTL and the dialog window reads its flag, so the test sets it.
+ * A payment review on a device in a right-to-left language without texts (Urdu). The manifest of a
+ * library test does not support RTL and the dialog window reads its flag, so the test sets it.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
