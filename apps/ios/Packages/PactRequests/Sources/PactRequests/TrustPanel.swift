@@ -89,7 +89,7 @@
                 } footer: {
                     Text(
                         requestsText(
-                            "Updates travel by file. Send them only to contacts who know both phones. Open version 2 as a signed link. An offline phone can miss later changes."
+                            "Updates travel by file. Send them only to contacts who know both phones. Each recipient must first open version 2, the signed device link. An offline phone can miss later changes."
                         )
                     )
                 }

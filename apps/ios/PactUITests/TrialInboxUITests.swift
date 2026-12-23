@@ -323,7 +323,7 @@ extension TrialInboxUITests {
     func testTheMeasuredClippedExclusionRejectsClippedText() {
         let window = CGRect(x: 0, y: 0, width: 440, height: 956)
         let noContact =
-            "Создайте пару с контактом при личной встрече, чтобы отправлять и получать запросы."
+            "Выполните сопряжение с контактом при личной встрече, чтобы отправлять и получать запросы."
         let format = "Формат сообщения — кандидат."
         let noContactFrame = CGRect(x: 20, y: 151, width: 400, height: 78.33)
         let formatFrame = CGRect(x: 20, y: 245.33, width: 400, height: 32)
@@ -356,8 +356,8 @@ extension TrialInboxUITests {
     func testTheNoteExclusionRejectsARowThatLosesALine() {
         let window = CGRect(x: 0, y: 0, width: 440, height: 956)
         let note =
-            "Проверка связи просит другой телефон подтвердить, что это тот же телефон, "
-            + "с которым вы создали пару. Она не определяет, кто держит телефон в руках."
+            "При проверке связи другой телефон должен подтвердить, что это тот же телефон, "
+            + "с которым выполнено сопряжение. Она не определяет, кто держит телефон в руках."
         let holds: (CGRect) -> Bool = { frame in
             Self.holdsText(
                 note,
@@ -486,7 +486,7 @@ extension TrialInboxUITests {
         XCTAssertEqual(
             notice,
             configuration.russian
-                ? "Приложение видит, кому вы отправляете данные Pact."
+                ? "Стороннее приложение видит, кому вы отправляете данные Pact."
                 : "The other app sees who receives your Pact data."
         )
     }

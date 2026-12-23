@@ -19,7 +19,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         tapButton(
             app,
             configuration.russian
-                ? "Разблокировать контакты и запросы" : "Unlock contacts and requests"
+                ? "Открыть контакты и запросы" : "Unlock contacts and requests"
         )
         return app
     }
@@ -51,7 +51,10 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
 
     @MainActor
     private func pair(_ app: XCUIApplication, _ configuration: FlowConfiguration) {
-        tapButton(app, configuration.russian ? "Создать пару с контактом" : "Pair with a contact")
+        tapButton(
+            app,
+            configuration.russian ? "Выполнить сопряжение с контактом" : "Pair with a contact"
+        )
         typeDeviceName(app)
         tap(app, "pairing.start")
         for _ in 1...2 {

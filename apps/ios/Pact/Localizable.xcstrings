@@ -13,7 +13,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сверьте пары. Связь не создаётся."
+            "value" : "Сверьте пары. Сопряжение не выполняется."
           }
         }
       }
@@ -336,7 +336,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пробный режим. Откройте «Контакты», чтобы связать телефоны или продолжить тестовый обмен."
+            "value" : "Пробный режим. Откройте «Контакты», чтобы выполнить сопряжение или продолжить тестовый обмен."
           }
         }
       }
@@ -404,7 +404,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открыть запросы в Pact для выбора контакта."
+            "value" : "Открывает запросы в Pact для выбора контакта."
           }
         }
       }
@@ -1021,19 +1021,19 @@
         }
       }
     },
-    "The signatures confirm who signed the reply. The decision was to decline." : {
+    "The signatures show which device keys signed the reply. The device declined the request." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The signatures confirm who signed the reply. The decision was to decline."
+            "value" : "The signatures show which device keys signed the reply. The device declined the request."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подписи подтверждают, кто подписал ответ. Устройство отклонило запрос."
+            "value" : "Подписи показывают, ключами какого устройства подписан ответ. Устройство отклонило запрос."
           }
         }
       }
@@ -1305,7 +1305,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тренировка. Связь не создаётся."
+            "value" : "Тренировка. Сопряжение не выполняется."
           }
         }
       }
