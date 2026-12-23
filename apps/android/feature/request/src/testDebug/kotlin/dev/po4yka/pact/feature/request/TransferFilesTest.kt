@@ -56,9 +56,19 @@ class TransferFilesTest {
                 text.putExtra(Intent.EXTRA_TEXT, "pact1:" + "a".repeat(CapsuleText.MAX_LENGTH)),
             ),
         )
+        val message = CapsuleText.message("Pact message", "pact1:AQ")
+        assertEquals(
+            message,
+            readSharedTransfer(text.putExtra(Intent.EXTRA_TEXT, message))?.text,
+        )
         assertEquals(
             "pact1:AQ",
             readSharedTransfer(text.putExtra(Intent.EXTRA_TEXT, "pact1:AQ"))?.text,
+        )
+        val ambiguous = "pact1:AQ pact1:AQ"
+        assertEquals(
+            ambiguous,
+            readSharedTransfer(text.putExtra(Intent.EXTRA_TEXT, ambiguous))?.text,
         )
     }
 

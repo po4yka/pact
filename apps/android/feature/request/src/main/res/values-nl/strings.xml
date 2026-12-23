@@ -125,6 +125,7 @@
     <string name="send_short_line">De andere app ziet wie je Pact-gegevens ontvangt.</string>
     <string name="send_candidate_line">Proefindeling. Gebruik alleen testgegevens.</string>
     <string name="send_action">Tekst delen</string>
+    <string name="send_message_note">Dit is een Pact-bericht. Kopieer de hele tekst en plak die in de Pact-app om het bericht te openen.</string>
     <string name="send_explain_title">Voordat je verstuurt</string>
     <string name="send_explain_text">De app waarmee je verstuurt, kan zien dat je Pact-gegevens stuurt, en aan wie. De app kan het bericht niet lezen. Het bedrijf achter de app kan deze informatie bewaren en aan anderen geven.</string>
     <string name="send_explain_continue">Doorgaan</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">De code van het klembord lezen en de handtekeningen controleren? Je kunt het apparaat bekijken voordat je het blokkeert.</string>
     <string name="book_save">Code delen om te bewaren</string>
     <string name="book_paste_rejected">Pact kon dit bericht niet openen. Controleer het geselecteerde apparaat en het bericht.</string>
+    <string name="arrival_title">Dit bericht controleren?</string>
+    <string name="arrival_body">Dit bericht noemt je koppeling met dit contact. Pact heeft de afzender nog niet geverifieerd. Met deze controle wordt geen antwoord ondertekend.</string>
+    <string name="arrival_check">Bericht controleren</string>
+    <string name="arrival_unknown_title">Geen contact gevonden</string>
+    <string name="arrival_unknown">Dit bericht hoort bij geen enkel contact op deze telefoon. Misschien is het oud of bedoeld voor een andere telefoon. Vraag de afzender om een nieuw bericht uit Pact.</string>
     <string name="book_request_failed">Pact kon het verzoek niet maken. Controleer het geselecteerde apparaat en de huidige verzoeken ervan.</string>
     <string name="book_failed">Pact kon de wijziging niet bevestigen. Open opgeslagen contacten om de huidige status te controleren.</string>
     <string name="book_revoked">Pact heeft het apparaat op deze telefoon geblokkeerd.</string>

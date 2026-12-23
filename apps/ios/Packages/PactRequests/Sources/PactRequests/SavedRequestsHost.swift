@@ -39,6 +39,7 @@ public struct SavedRequestsHost: View {
         }
         #if DEBUG
             .environment(\.nearbyScanner, scanner)
+            .modifier(SenderLookup(directory: model, showRequests: showRequests))
         #endif
         .fullScreenCover(
             isPresented: Binding(
@@ -195,6 +196,7 @@ private struct DirectoryScreen: View {
         .modifier(RevocationConfirmation(model: model, preview: $preview))
         .highlightsNewContact(model, $highlighted, isActive: showRequests == nil)
         #if DEBUG
+            .modifier(SenderNoticeScroll(directory: model))
             .onChange(of: model.pairing == nil) { search = DirectorySearch() }
             .sheet(isPresented: $archive) {
                 if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }

@@ -83640,6 +83640,381 @@
         }
       }
     },
+    "This is a Pact message. To open it, copy the whole text and paste it in the Pact app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه رسالة Pact. لفتحها، يجب نسخ النص كاملًا ولصقه في تطبيق Pact."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies ist eine Pact-Nachricht. Kopieren Sie zum Öffnen den ganzen Text und fügen Sie ihn in der Pact-App ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is a Pact message. To open it, copy the whole text and paste it in the Pact app."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este es un mensaje de Pact. Para abrirlo, copia todo el texto y pégalo en la app Pact."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ceci est un message Pact. Pour l’ouvrir, copiez tout le texte et collez-le dans l’application Pact."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह Pact का संदेश है। इसे खोलने के लिए पूरा टेक्स्ट कॉपी करें और Pact ऐप में पेस्ट करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ini adalah pesan Pact. Untuk membukanya, salin seluruh teks dan tempelkan di aplikasi Pact."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo è un messaggio di Pact. Per aprirlo, copia tutto il testo e incollalo nell’app Pact."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これはPactのメッセージです。開くには、テキスト全体をコピーしてPactアプリに貼り付けてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 메시지예요. 열려면 전체 텍스트를 복사해 Pact 앱에 붙여넣으세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit is een Pact-bericht. Kopieer de hele tekst en plak die in de Pact-app om het bericht te openen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To jest wiadomość Pact. Aby ją otworzyć, skopiuj cały tekst i wklej go w aplikacji Pact."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta é uma mensagem do Pact. Para abrir, copie todo o texto e cole no app Pact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это сообщение Pact. Чтобы открыть его, скопируйте весь текст и вставьте в приложении Pact."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นี่คือข้อความของ Pact หากต้องการเปิด ให้คัดลอกข้อความทั้งหมดแล้ววางในแอป Pact"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu bir Pact mesajıdır. Açmak için metnin tamamını kopyalayıp Pact uygulamasına yapıştırın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це повідомлення Pact. Щоб відкрити його, скопіюйте весь текст і вставте в застосунок Pact."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây là tin nhắn Pact. Để mở, hãy sao chép toàn bộ văn bản và dán vào ứng dụng Pact."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是一条 Pact 消息。要打开它，请复制全部文本，然后粘贴到 Pact 应用中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是一則 Pact 訊息。若要開啟，請複製全部文字，再貼到 Pact App 中。"
+          }
+        }
+      }
+    },
+    "This message names your pairing with this contact. Pact has not verified the sender yet. This check does not sign an answer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشير هذه الرسالة إلى إقرانك بجهة الاتصال هذه. لم يتحقق Pact من المرسِل بعد. لا يؤدي هذا الفحص إلى توقيع رد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Nachricht nennt Ihre Kopplung mit diesem Kontakt. Pact hat den Absender noch nicht geprüft. Diese Prüfung signiert keine Antwort."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This message names your pairing with this contact. Pact has not verified the sender yet. This check does not sign an answer."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este mensaje indica tu emparejamiento con este contacto. Pact todavía no verificó al remitente. Esta comprobación no firma una respuesta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce message indique votre appairage avec ce contact. Pact n’a pas encore vérifié l’expéditeur. Cette vérification ne signe aucune réponse."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस संदेश में इस संपर्क के साथ आपकी पेयरिंग का उल्लेख है। Pact ने अभी भेजने वाले को सत्यापित नहीं किया है। इस जाँच से किसी जवाब पर हस्ताक्षर नहीं होता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesan ini menyebut pemasangan Anda dengan kontak ini. Pact belum memverifikasi pengirimnya. Pemeriksaan ini tidak menandatangani jawaban."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo messaggio indica il tuo abbinamento con questo contatto. Pact non ha ancora verificato il mittente. Questo controllo non firma una risposta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このメッセージには、この連絡先とのペアリングが指定されています。Pactはまだ送信者を確認していません。この確認では回答に署名しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 메시지에는 이 연락처와의 페어링이 지정되어 있어요. Pact는 아직 보낸 사람을 확인하지 않았어요. 이 확인으로 응답에 서명하지는 않아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit bericht noemt je koppeling met dit contact. Pact heeft de afzender nog niet geverifieerd. Met deze controle wordt geen antwoord ondertekend."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta wiadomość wskazuje parowanie z tym kontaktem. Pact jeszcze nie zweryfikował nadawcy. To sprawdzenie nie podpisuje odpowiedzi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta mensagem indica seu emparelhamento com este contato. O Pact ainda não verificou o remetente. Esta conferência não assina uma resposta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В сообщении указано ваше сопряжение с этим контактом. Pact ещё не проверил отправителя. Эта проверка не подписывает ответ."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อความนี้ระบุการจับคู่ของคุณกับผู้ติดต่อรายนี้ Pact ยังไม่ได้ตรวจสอบผู้ส่ง การตรวจสอบนี้ไม่ได้ลงนามคำตอบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu mesaj, bu kişiyle eşleşmenizi belirtiyor. Pact göndereni henüz doğrulamadı. Bu kontrol bir yanıtı imzalamaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У повідомленні вказано вашу пару з цим контактом. Pact ще не перевірив відправника. Ця перевірка не підписує відповідь."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tin nhắn này nêu lần ghép đôi của bạn với liên hệ này. Pact chưa xác minh người gửi. Thao tác kiểm tra này không ký câu trả lời."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此消息指明了你与此联系人的配对。Pact 尚未验证发送者。此检查不会对答复签名。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此訊息指明了你與此聯絡人的配對。Pact 尚未驗證傳送者。此檢查不會簽署回覆。"
+          }
+        }
+      }
+    },
+    "This message does not match a contact on this phone. It can be old, or it can be for another phone. Ask the sender for a new message from Pact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تطابق هذه الرسالة أي جهة اتصال على هذا الهاتف. قد تكون قديمة أو مخصصة لهاتف آخر. يجب طلب رسالة Pact جديدة من المرسِل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Nachricht passt zu keinem Kontakt auf diesem Telefon. Sie ist möglicherweise alt oder für ein anderes Telefon bestimmt. Bitten Sie den Absender um eine neue Nachricht aus Pact."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This message does not match a contact on this phone. It can be old, or it can be for another phone. Ask the sender for a new message from Pact."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este mensaje no coincide con ningún contacto de este teléfono. Puede ser antiguo o para otro teléfono. Pide al remitente un mensaje nuevo desde Pact."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce message ne correspond à aucun contact sur ce téléphone. Il est peut-être ancien ou destiné à un autre téléphone. Demandez à l’expéditeur un nouveau message depuis Pact."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह संदेश इस फ़ोन के किसी संपर्क से मेल नहीं खाता। यह पुराना हो सकता है या किसी दूसरे फ़ोन के लिए हो सकता है। भेजने वाले से Pact से नया संदेश भेजने को कहें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesan ini tidak cocok dengan kontak mana pun di ponsel ini. Pesan ini mungkin sudah lama atau ditujukan untuk ponsel lain. Minta pengirim mengirim pesan baru dari Pact."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo messaggio non corrisponde a un contatto su questo telefono. Può essere vecchio o destinato a un altro telefono. Chiedi al mittente un nuovo messaggio da Pact."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このメッセージは、この電話のどの連絡先とも一致しません。古いメッセージか、別の電話宛ての可能性があります。Pactから新しいメッセージを送るよう、送信者に依頼してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 메시지는 이 휴대전화의 연락처와 일치하지 않아요. 오래된 메시지이거나 다른 휴대전화로 보낸 메시지일 수 있어요. 보낸 사람에게 Pact에서 새 메시지를 보내 달라고 하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit bericht hoort bij geen enkel contact op deze telefoon. Misschien is het oud of bedoeld voor een andere telefoon. Vraag de afzender om een nieuw bericht uit Pact."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta wiadomość nie pasuje do żadnego kontaktu na tym telefonie. Może być stara lub przeznaczona dla innego telefonu. Poproś nadawcę o nową wiadomość z Pact."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta mensagem não corresponde a nenhum contato neste telefone. Ela pode ser antiga ou ser para outro telefone. Peça ao remetente uma nova mensagem do Pact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщение не подходит ни к одному контакту на этом телефоне. Возможно, оно устарело или предназначено для другого телефона. Попросите отправителя прислать новое сообщение из Pact."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อความนี้ไม่ตรงกับผู้ติดต่อใดในโทรศัพท์เครื่องนี้ อาจเป็นข้อความเก่าหรือเป็นข้อความสำหรับโทรศัพท์เครื่องอื่น ขอให้ผู้ส่งส่งข้อความใหม่จาก Pact"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu mesaj, bu telefondaki hiçbir kişiyle eşleşmiyor. Eski olabilir veya başka bir telefon için olabilir. Gönderenden Pact ile yeni bir mesaj göndermesini isteyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це повідомлення не відповідає жодному контакту на цьому телефоні. Можливо, воно застаріле або призначене для іншого телефона. Попросіть відправника надіслати нове повідомлення з Pact."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tin nhắn này không khớp với liên hệ nào trên điện thoại này. Tin nhắn có thể đã cũ hoặc dành cho điện thoại khác. Hãy đề nghị người gửi gửi tin nhắn mới từ Pact."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此消息与这部手机上的任何联系人都不匹配。它可能是旧消息，或者是发给另一部手机的。请让发送者从 Pact 发送一条新消息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此訊息與這支手機上的任何聯絡人都不相符。它可能是舊訊息，或是要傳給另一支手機的訊息。請傳送者從 Pact 傳送新的訊息。"
+          }
+        }
+      }
+    },
     "Blocked devices" : {
       "extractionState" : "manual",
       "localizations" : {

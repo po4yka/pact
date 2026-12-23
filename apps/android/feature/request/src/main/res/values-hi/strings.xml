@@ -118,6 +118,7 @@
     <string name="send_short_line">दूसरा ऐप देखता है कि आपका Pact डेटा किसे मिलता है।</string>
     <string name="send_candidate_line">ट्रायल फ़ॉर्मैट। सिर्फ़ टेस्ट डेटा इस्तेमाल करें।</string>
     <string name="send_action">टेक्स्ट शेयर करें</string>
+    <string name="send_message_note">यह Pact का संदेश है। इसे खोलने के लिए पूरा टेक्स्ट कॉपी करें और Pact ऐप में पेस्ट करें।</string>
     <string name="send_explain_title">भेजने से पहले</string>
     <string name="send_explain_text">भेजने के लिए इस्तेमाल होने वाला ऐप देख सकता है कि Pact डेटा भेजा जा रहा है और किसे। वह संदेश नहीं पढ़ सकता। ऐप चलाने वाली कंपनी यह जानकारी रख सकती है और दूसरों को दे सकती है।</string>
     <string name="send_explain_continue">जारी रखें</string>
@@ -186,6 +187,11 @@
     <string name="book_import_body">क्लिपबोर्ड से कोड पढ़ें और उसके हस्ताक्षर जाँचें? ब्लॉक करने से पहले डिवाइस देखा जा सकता है।</string>
     <string name="book_save">सुरक्षित रखने के लिए कोड शेयर करें</string>
     <string name="book_paste_rejected">Pact यह संदेश नहीं खोल सका। चुना हुआ डिवाइस और संदेश जाँचें।</string>
+    <string name="arrival_title">यह संदेश जाँचें?</string>
+    <string name="arrival_body">इस संदेश में इस संपर्क के साथ आपकी पेयरिंग का उल्लेख है। Pact ने अभी भेजने वाले को सत्यापित नहीं किया है। इस जाँच से किसी जवाब पर हस्ताक्षर नहीं होता।</string>
+    <string name="arrival_check">संदेश जाँचें</string>
+    <string name="arrival_unknown_title">कोई मिलता-जुलता संपर्क नहीं</string>
+    <string name="arrival_unknown">यह संदेश इस फ़ोन के किसी संपर्क से मेल नहीं खाता। यह पुराना हो सकता है या किसी दूसरे फ़ोन के लिए हो सकता है। भेजने वाले से Pact से नया संदेश भेजने को कहें।</string>
     <string name="book_request_failed">Pact अनुरोध नहीं बना सका। चुना हुआ डिवाइस और उसके मौजूदा अनुरोध जाँचें।</string>
     <string name="book_failed">Pact बदलाव की पुष्टि नहीं कर सका। मौजूदा स्थिति जाँचने के लिए सेव किए गए संपर्क खोलें।</string>
     <string name="book_revoked">Pact ने इस फ़ोन पर डिवाइस को ब्लॉक किया।</string>

@@ -124,6 +124,7 @@
     <string name="send_short_line">Aplikasi lain dapat melihat siapa yang menerima data Pact Anda.</string>
     <string name="send_candidate_line">Format uji coba. Gunakan hanya data uji.</string>
     <string name="send_action">Bagikan teks</string>
+    <string name="send_message_note">Ini adalah pesan Pact. Untuk membukanya, salin seluruh teks dan tempelkan di aplikasi Pact.</string>
     <string name="send_explain_title">Sebelum Anda mengirim</string>
     <string name="send_explain_text">Aplikasi yang Anda pakai untuk mengirim dapat melihat bahwa Anda mengirim data Pact, dan kepada siapa. Aplikasi itu tidak dapat membaca pesannya. Perusahaan yang menjalankan aplikasi itu dapat menyimpan informasi ini dan memberikannya kepada pihak lain.</string>
     <string name="send_explain_continue">Lanjutkan</string>
@@ -192,6 +193,11 @@
     <string name="book_import_body">Baca kode dari papan klip dan periksa tanda tangannya? Anda dapat meninjau perangkat sebelum memblokirnya.</string>
     <string name="book_save">Bagikan kode untuk disimpan</string>
     <string name="book_paste_rejected">Pact tidak dapat membuka pesan ini. Periksa perangkat yang dipilih dan pesannya.</string>
+    <string name="arrival_title">Periksa pesan ini?</string>
+    <string name="arrival_body">Pesan ini menyebut pemasangan Anda dengan kontak ini. Pact belum memverifikasi pengirimnya. Pemeriksaan ini tidak menandatangani jawaban.</string>
+    <string name="arrival_check">Periksa pesan</string>
+    <string name="arrival_unknown_title">Tidak ada kontak yang cocok</string>
+    <string name="arrival_unknown">Pesan ini tidak cocok dengan kontak mana pun di ponsel ini. Pesan ini mungkin sudah lama atau ditujukan untuk ponsel lain. Minta pengirim mengirim pesan baru dari Pact.</string>
     <string name="book_request_failed">Pact tidak dapat membuat permintaan. Periksa perangkat yang dipilih dan permintaannya saat ini.</string>
     <string name="book_failed">Pact tidak dapat mengonfirmasi perubahan. Buka kontak tersimpan untuk memeriksa status saat ini.</string>
     <string name="book_revoked">Pact memblokir perangkat di ponsel ini.</string>

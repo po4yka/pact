@@ -126,6 +126,7 @@
     <string name="send_short_line">La otra app ve quién recibe tus datos de Pact.</string>
     <string name="send_candidate_line">Formato de prueba. Usa solo datos de prueba.</string>
     <string name="send_action">Compartir texto</string>
+    <string name="send_message_note">Este es un mensaje de Pact. Para abrirlo, copia todo el texto y pégalo en la app Pact.</string>
     <string name="send_explain_title">Antes de enviar</string>
     <string name="send_explain_text">La app que uses para enviar puede ver que envías datos de Pact y a quién. No puede leer el mensaje. La empresa que opera la app puede conservar esta información y entregarla a otros.</string>
     <string name="send_explain_continue">Continuar</string>
@@ -194,6 +195,11 @@
     <string name="book_import_body">¿Leer el código del portapapeles y comprobar sus firmas? Puedes revisar el dispositivo antes de bloquearlo.</string>
     <string name="book_save">Compartir el código para guardarlo</string>
     <string name="book_paste_rejected">Pact no pudo abrir este mensaje. Comprueba el dispositivo seleccionado y el mensaje.</string>
+    <string name="arrival_title">¿Comprobar este mensaje?</string>
+    <string name="arrival_body">Este mensaje indica tu emparejamiento con este contacto. Pact todavía no verificó al remitente. Esta comprobación no firma una respuesta.</string>
+    <string name="arrival_check">Comprobar mensaje</string>
+    <string name="arrival_unknown_title">Ningún contacto coincide</string>
+    <string name="arrival_unknown">Este mensaje no coincide con ningún contacto de este teléfono. Puede ser antiguo o para otro teléfono. Pide al remitente un mensaje nuevo desde Pact.</string>
     <string name="book_request_failed">Pact no pudo crear la solicitud. Comprueba el dispositivo seleccionado y sus solicitudes actuales.</string>
     <string name="book_failed">Pact no pudo confirmar el cambio. Abre los contactos guardados para revisar el estado actual.</string>
     <string name="book_revoked">Pact bloqueó el dispositivo en este teléfono.</string>

@@ -26,6 +26,11 @@
             var records: [JournalRecord] = []
             /// The packet of each deferred request. Without it, the call fails.
             var packet: Data?
+            /// The contact that the route of each capsule names.
+            var sender: Data?
+            /// The capsules that the user checked.
+            var reviewed: [Data] = []
+            var tasks: [RecoveryTask] = []
             /// The next portable calls fail.
             var fails = false
         }
@@ -44,13 +49,24 @@
         func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot {
             state.withLock {
                 $0.actions.append(action)
+                if case .select(let id) = action, $0.selected?.contact.id != id,
+                    let contact = $0.contacts.first(where: { $0.id == id })
+                {
+                    $0.selected = ResumedContact(
+                        contact: contact,
+                        pending: false,
+                        outgoing: nil,
+                        review: nil,
+                        reply: nil
+                    )
+                }
                 return JournalSnapshot(
                     contacts: $0.contacts,
                     hasIdentity: $0.hasIdentity,
                     records: $0.records,
                     selected: $0.selected,
                     pausedRelationship: nil,
-                    recoveryTasks: [],
+                    recoveryTasks: $0.tasks,
                     revocation: nil,
                     revocationPreview: nil
                 )
@@ -64,6 +80,7 @@
         ) async throws -> PortableResult {
             if state.withLock({ $0.fails }) { throw ApprovalError.internalFailure }
             switch action {
+            case .sender: return .sender(state.withLock { $0.sender })
             case .circle: return .circle([])
             case .trustHistory: return .trustHistory([])
             case .restore, .remote:
@@ -114,6 +131,7 @@
         func hasContact() async -> Bool { state.withLock { $0.selected != nil } }
         func request() async throws(RequestFailure) -> Data { throw RequestFailure() }
         func review(capsule: Data) async throws(RequestFailure) -> ApprovalReview {
+            state.withLock { $0.reviewed.append(capsule) }
             throw RequestFailure()
         }
         func accept(reply: Data) async throws(RequestFailure) -> ApprovalOutcome {

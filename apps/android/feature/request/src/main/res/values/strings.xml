@@ -125,6 +125,7 @@
     <string name="send_short_line">The other app sees who receives your Pact data.</string>
     <string name="send_candidate_line">Trial format. Use test data only.</string>
     <string name="send_action">Share text</string>
+    <string name="send_message_note">This is a Pact message. To open it, copy the whole text and paste it in the Pact app.</string>
     <string name="send_explain_title">Before you send</string>
     <string name="send_explain_text">The app that you send with can see that you send Pact data, and to whom. It cannot read the message. The company that runs the app can keep this information and give it to others.</string>
     <string name="send_explain_continue">Continue</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">Read the code from the clipboard and check its signatures? You can review the device before blocking it.</string>
     <string name="book_save">Share code for safekeeping</string>
     <string name="book_paste_rejected">Pact could not open this message. Check the selected device and the message.</string>
+    <string name="arrival_title">Check this message?</string>
+    <string name="arrival_body">This message names your pairing with this contact. Pact has not verified the sender yet. This check does not sign an answer.</string>
+    <string name="arrival_check">Check message</string>
+    <string name="arrival_unknown_title">No matching contact</string>
+    <string name="arrival_unknown">This message does not match a contact on this phone. It can be old, or it can be for another phone. Ask the sender for a new message from Pact.</string>
     <string name="book_request_failed">Pact could not create the request. Check the selected device and its current requests.</string>
     <string name="book_failed">Pact could not confirm the change. Open saved contacts to check the current state.</string>
     <string name="book_revoked">Pact blocked the device on this phone.</string>

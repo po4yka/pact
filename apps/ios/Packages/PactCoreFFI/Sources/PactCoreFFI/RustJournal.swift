@@ -78,6 +78,8 @@
                 return try .notificationTag(
                     exchange.notificationTag(relationshipId: id, code: code, pendingPacket: packet)
                 )
+            case .sender(let packet):
+                return try .sender(exchange.deliveryContact(packet: packet))
             case .remote(let command, let input, let channel, let witness):
                 guard let signer else { throw TrialError.Unavailable }
                 let name = command == .create || command == .open ? deviceName : channel

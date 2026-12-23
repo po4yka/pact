@@ -5,10 +5,8 @@
     <string name="transfer_open">Mở tệp .pact</string>
     <string name="transfer_share">Chia sẻ tệp .pact</string>
     <string name="transfer_save">Lưu tệp .pact</string>
-    <string name="transfer_waiting">Một ứng dụng khác đã gửi dữ liệu tới Pact. Chọn liên hệ của yêu cầu hoặc phản hồi trước khi mở.</string>
+    <string name="transfer_waiting">Một ứng dụng khác đã gửi dữ liệu tới Pact. Pact tìm liên hệ khi bạn mở dữ liệu đó.</string>
     <string name="transfer_shared">Mở dữ liệu được chia sẻ</string>
-    <string name="transfer_check">Kiểm tra dữ liệu này với thiết bị đã chọn %1$s? Thao tác này không ký câu trả lời.</string>
-    <string name="transfer_select">Chọn liên hệ trước, rồi mở lại tệp.</string>
     <string name="transfer_error">Không chuyển hoặc xác minh được dữ liệu này. Kiểm tra tệp rồi thử lại.</string>
     <string name="transfer_saved">Đã lưu tệp.</string>
     <string name="transfer_block">Kiểm tra bản thu hồi có chữ ký và hiện thiết bị đã lưu khớp với nó?</string>
@@ -328,7 +326,6 @@
     <string name="confirm_create_proof">Tạo bằng chứng</string>
     <string name="confirm_share_revocation">Chia sẻ bản thu hồi</string>
     <string name="confirm_check_revocation">Kiểm tra bản thu hồi</string>
-    <string name="confirm_check_packet">Kiểm tra dữ liệu</string>
     <string name="confirm_sign_link">Ký liên kết</string>
     <string name="confirm_check_file">Kiểm tra tệp</string>
     <string name="confirm_accept_file">Chấp nhận tệp</string>

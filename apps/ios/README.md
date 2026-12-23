@@ -152,7 +152,7 @@ See [practice tests](PactUITests/PracticeUITests.swift), [saved contacts](PactUI
 
 ### Files and nearby transfers in trial builds
 
-On the send screen, share a `.pact` attachment or save it in Files. The same options are available for a signed revocation. A revocation is public. Keep it safe. Open a file in Pact from the system menu or the saved directory. Select the paired device to verify a request or reply. A signed revocation needs separate confirmation. Pact finds the affected device from the signed event. Opening a file alone cannot unlock the journal, approve a request or apply a revocation.
+On the send screen, share a `.pact` attachment or save it in Files. The same options are available for a signed revocation. A revocation is public. Keep it safe. Open a file in Pact from the system menu or the saved directory. For a request or reply, Pact finds the saved contact by the [route of the capsule](../../docs/adr/0051-delivery-hints.md) and shows it. Check the contact, then start the verification. The paste button of the directory does the same for a copied message. A signed revocation needs separate confirmation. Pact finds the affected device from the signed event. Opening a file alone cannot unlock the journal, approve a request or apply a revocation.
 
 For a request or answer, select **Show QR codes** on the send screen. On the other phone, select the sending device in **Requests**. Use **Scan reply QR** for an outstanding request or **Scan request QR** for a new request. Keep the camera on the animation until the scan finishes. Use **Restart scan** to clear partial data. Verify the displayed terms or result. A scan cannot approve a request.
 

@@ -122,6 +122,7 @@
     <string name="send_short_line">يرى التطبيق الآخر من يستلم بيانات Pact الخاصة بك.</string>
     <string name="send_candidate_line">صيغة تجريبية. يجب استخدام بيانات اختبار فقط.</string>
     <string name="send_action">مشاركة النص</string>
+    <string name="send_message_note">هذه رسالة Pact. لفتحها، يجب نسخ النص كاملًا ولصقه في تطبيق Pact.</string>
     <string name="send_explain_title">قبل الإرسال</string>
     <string name="send_explain_text">يمكن للتطبيق المستخدم في الإرسال أن يرى إرسالك بيانات Pact، ومن يستلمها. لا يمكنه قراءة الرسالة. يمكن للشركة المشغّلة للتطبيق الاحتفاظ بهذه المعلومات وتقديمها لآخرين.</string>
     <string name="send_explain_continue">متابعة</string>
@@ -190,6 +191,11 @@
     <string name="book_import_body">هل تتم قراءة الرمز من الحافظة وفحص توقيعاته؟ يمكنك مراجعة الجهاز قبل حظره.</string>
     <string name="book_save">مشاركة الرمز للاحتفاظ به</string>
     <string name="book_paste_rejected">تعذر على Pact فتح هذه الرسالة. يجب فحص الجهاز المحدد والرسالة.</string>
+    <string name="arrival_title">هل يتم فحص هذه الرسالة؟</string>
+    <string name="arrival_body">تشير هذه الرسالة إلى إقرانك بجهة الاتصال هذه. لم يتحقق Pact من المرسِل بعد. لا يؤدي هذا الفحص إلى توقيع رد.</string>
+    <string name="arrival_check">فحص الرسالة</string>
+    <string name="arrival_unknown_title">لا توجد جهة اتصال مطابقة</string>
+    <string name="arrival_unknown">لا تطابق هذه الرسالة أي جهة اتصال على هذا الهاتف. قد تكون قديمة أو مخصصة لهاتف آخر. يجب طلب رسالة Pact جديدة من المرسِل.</string>
     <string name="book_request_failed">تعذر على Pact إنشاء الطلب. يجب فحص الجهاز المحدد وطلباته الحالية.</string>
     <string name="book_failed">تعذر على Pact تأكيد التغيير. يجب فتح جهات الاتصال المحفوظة لفحص الحالة الحالية.</string>
     <string name="book_revoked">حظر Pact الجهاز على هذا الهاتف.</string>

@@ -124,6 +124,9 @@ public interface SavedDevices {
     /** Returns null and clears the selection while a receive key change pauses requests. */
     public suspend fun select(contact: SavedContact): ResumedContact?
 
+    /** The active contact whose route the capsule names. This hint proves nothing. */
+    public suspend fun sender(capsule: ByteArray): SavedContact? = null
+
     public suspend fun setAlias(contact: SavedContact, alias: String?)
 
     public suspend fun beginPairing()

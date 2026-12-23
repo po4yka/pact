@@ -25,6 +25,7 @@ mod capsule;
 mod circle;
 pub use circle::{TrialCircleMember, TrialCircleStatus, TrialTrustUpdate};
 mod deferred;
+mod delivery;
 mod devices;
 mod emergency;
 pub use emergency::{TrialEmergency, trial_read_emergency};

@@ -187,14 +187,22 @@ private fun ReceiveFiles(
     var received by remember { mutableStateOf<TransferPacket?>(null) }
     var notice by remember { mutableStateOf<Int?>(null) }
     val failed = { notice = R.string.transfer_error }
+    fun open(packet: TransferPacket, taken: () -> Unit = {}) {
+        if (packet.revocation) {
+            taken()
+            received = packet
+        } else {
+            var started = false
+            model.withSelection(book) { started = model.openArrival(packet.packet, taken) }
+            if (!started) failed()
+        }
+    }
     fun receive(value: IncomingTransfer) {
         scope.launch {
             attemptTransfer(failed) {
                 val file = context.packetFile(value)
                 if (value === input && value !== latest) return@attemptTransfer
-                val packet = decodeFile(file)
-                if (value === input && (packet.revocation || book.selected != null)) consumed()
-                received = packet
+                open(decodeFile(file)) { if (value === input) consumed() }
             }
         }
     }
@@ -205,9 +213,15 @@ private fun ReceiveFiles(
     }
     TransferButton(R.string.transfer_open, documentPicker() { receive(IncomingTransfer(it, null)) })
     TransferNotice(notice) { notice = null }
-    if (book.selected != null) ReceiveQr(model, radio) { received = TransferPacket(it, false) }
-    RadioActions(radio, null) { received = decodeFile(it) }
-    received?.let { packet -> ConfirmPacket(model, book, packet) { received = null } }
+    if (book.selected == null) {
+        TransferButton(R.string.inbox_action_paste) {
+            model.withSelection(book) { model.paste(readClipboardText(context)) }
+        }
+    } else {
+        ReceiveQr(model, radio) { open(TransferPacket(it, false)) }
+    }
+    RadioActions(radio, null) { open(decodeFile(it)) }
+    received?.let { packet -> ConfirmRevocation(model, book, packet) { received = null } }
 }
 
 private suspend fun Context.packetFile(value: IncomingTransfer): ByteArray {
@@ -218,38 +232,21 @@ private suspend fun Context.packetFile(value: IncomingTransfer): ByteArray {
 }
 
 @Composable
-private fun ConfirmPacket(
+private fun ConfirmRevocation(
     model: InboxModel,
     book: ContactBook,
     packet: TransferPacket,
     clear: () -> Unit,
 ) {
-    val selected = book.selected
-    when {
-        packet.revocation ->
-            TransferConfirm(
-                R.string.confirm_check_revocation,
-                stringResource(R.string.transfer_block),
-                {
-                    clear()
-                    model.withSelection(book) {
-                        model.previewRevocation(packet.packet)
-                    }
-                },
-                clear,
-            )
-        selected == null -> TransferNotice(R.string.transfer_select, clear)
-        else ->
-            TransferConfirm(
-                R.string.confirm_check_packet,
-                stringResource(R.string.transfer_check, selected.label),
-                {
-                    clear()
-                    model.withSelection(book) { model.receivePacket(packet.packet) }
-                },
-                clear,
-            )
-    }
+    TransferConfirm(
+        R.string.confirm_check_revocation,
+        stringResource(R.string.transfer_block),
+        {
+            clear()
+            model.withSelection(book) { model.previewRevocation(packet.packet) }
+        },
+        clear,
+    )
 }
 
 @Composable

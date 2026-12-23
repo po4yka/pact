@@ -6,10 +6,8 @@
     <string name="transfer_open">.pactファイルを開く</string>
     <string name="transfer_share">.pactファイルを共有</string>
     <string name="transfer_save">.pactファイルを保存</string>
-    <string name="transfer_waiting">別のアプリがPactにデータを送りました。リクエストや回答の場合は、開く前に連絡先を選択してください。</string>
+    <string name="transfer_waiting">別のアプリがPactにデータを送りました。データを開くと、Pactが連絡先を探します。</string>
     <string name="transfer_shared">共有されたデータを開く</string>
-    <string name="transfer_check">このデータを、選択した端末 %1$s と照らして確認しますか。回答への署名は行いません。</string>
-    <string name="transfer_select">先に連絡先を選択してから、ファイルをもう一度開いてください。</string>
     <string name="transfer_error">このデータを転送または検証できませんでした。ファイルを確認して、もう一度お試しください。</string>
     <string name="transfer_saved">ファイルを保存しました。</string>
     <string name="transfer_block">署名付きの取り消しを確認して、一致する保存済みの端末を表示しますか。</string>
@@ -324,7 +322,6 @@
     <string name="confirm_create_proof">証明を作成</string>
     <string name="confirm_share_revocation">取り消しを共有</string>
     <string name="confirm_check_revocation">取り消しを確認</string>
-    <string name="confirm_check_packet">データを確認</string>
     <string name="confirm_sign_link">連携に署名</string>
     <string name="confirm_check_file">ファイルを確認</string>
     <string name="confirm_accept_file">ファイルを受け付ける</string>

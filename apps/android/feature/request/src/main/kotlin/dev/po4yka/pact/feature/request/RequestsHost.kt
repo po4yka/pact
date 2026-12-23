@@ -144,6 +144,8 @@ private fun InboxRoute(
     val filter = remember(book) { DirectoryFilter() }
     val target by model.revocation.collectAsState()
     target?.let { RevocationDialog(it, model) }
+    val arrival by model.arrival.collectAsState()
+    arrival?.let { ArrivalDialog(it, model) }
     val list = rememberLazyListState()
     NewContactArrival(book, list)
     val kept = if (book == null) null else retainRetainedValuesStoreRegistry()
@@ -299,7 +301,7 @@ private fun SendRoute(
         send = {
             model.deliver(screen) {
                 model.markCarrierExplained()
-                shareText(context, it)
+                shareCapsule(context, it)
             }
         },
         close = model::back,

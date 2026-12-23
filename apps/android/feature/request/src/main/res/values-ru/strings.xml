@@ -127,6 +127,7 @@
     <string name="send_short_line">Стороннее приложение видит, кому вы отправляете данные Pact.</string>
     <string name="send_candidate_line">Пробный формат. Используйте только тестовые данные.</string>
     <string name="send_action">Поделиться текстом</string>
+    <string name="send_message_note">Это сообщение Pact. Чтобы открыть его, скопируйте весь текст и вставьте в приложении Pact.</string>
     <string name="send_explain_title">Перед отправкой</string>
     <string name="send_explain_text">Приложение, через которое вы отправляете, видит, что вы отправляете данные Pact и кому. Прочитать сообщение оно не может. Компания, которая управляет приложением, может хранить эти сведения и передавать их другим.</string>
     <string name="send_explain_continue">Продолжить</string>
@@ -195,6 +196,11 @@
     <string name="book_import_body">Прочитать код из буфера обмена и проверить подписи? Перед блокировкой вы увидите данные устройства.</string>
     <string name="book_save">Передать код на хранение</string>
     <string name="book_paste_rejected">Pact не удалось открыть сообщение. Проверьте выбранное устройство и сообщение.</string>
+    <string name="arrival_title">Проверить это сообщение?</string>
+    <string name="arrival_body">В сообщении указано ваше сопряжение с этим контактом. Pact ещё не проверил отправителя. Эта проверка не подписывает ответ.</string>
+    <string name="arrival_check">Проверить сообщение</string>
+    <string name="arrival_unknown_title">Контакт не найден</string>
+    <string name="arrival_unknown">Сообщение не подходит ни к одному контакту на этом телефоне. Возможно, оно устарело или предназначено для другого телефона. Попросите отправителя прислать новое сообщение из Pact.</string>
     <string name="book_request_failed">Pact не удалось создать запрос. Проверьте выбранное устройство и его текущие запросы.</string>
     <string name="book_failed">Pact не смог подтвердить изменение. Откройте сохранённые контакты и проверьте их состояние.</string>
     <string name="book_revoked">Pact заблокировал устройство на этом телефоне.</string>

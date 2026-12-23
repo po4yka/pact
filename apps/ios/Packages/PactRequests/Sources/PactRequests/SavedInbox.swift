@@ -63,7 +63,14 @@ public final class SavedInbox {
         /// True while the recovery key of a new archive is on the screen.
         var archiveKeyPending = false
         var invitation: Data? { didSet { if invitation == nil { fileWaiting = false } } }
-        var pending: TrialTransfer? { didSet { if pending == nil { fileWaiting = false } } }
+        var pending: TrialTransfer? {
+            didSet {
+                senderMatch = nil
+                if pending == nil { fileWaiting = false }
+            }
+        }
+        /// The result of the route lookup for the waiting capsule.
+        var senderMatch: SenderMatch?
         var invalidFile = false
         var readingFile = false
         var transferGeneration: Int { generation }
@@ -237,16 +244,6 @@ public final class SavedInbox {
         !busy && pairing == nil && (inbox?.canSwitch ?? true)
     }
 
-    var needsRefresh: Bool {
-        guard let inbox else { return false }
-        return inbox.journalChanged || !inbox.hasContact
-    }
-
-    func refreshDirectory() async {
-        guard snapshot != nil, needsRefresh, canSwitch else { return }
-        await update(.list)
-    }
-
     func update(_ action: JournalAction) async {
         guard canSwitch else { return }
         let start = generation
@@ -388,6 +385,16 @@ extension SavedInbox {
             case .capture: requestsText("Pact locked because the screen was recorded or shared.")
             }
         }
+    }
+
+    var needsRefresh: Bool {
+        guard let inbox else { return false }
+        return inbox.journalChanged || !inbox.hasContact
+    }
+
+    func refreshDirectory() async {
+        guard snapshot != nil, needsRefresh, canSwitch else { return }
+        await update(.list)
     }
 
     /// The new contact on the first call only. The list can appear again, for example after a tab

@@ -117,6 +117,7 @@
     <string name="send_short_line">Ứng dụng kia thấy được ai nhận dữ liệu Pact của bạn.</string>
     <string name="send_candidate_line">Định dạng dùng thử. Chỉ dùng dữ liệu thử nghiệm.</string>
     <string name="send_action">Chia sẻ văn bản</string>
+    <string name="send_message_note">Đây là tin nhắn Pact. Để mở, hãy sao chép toàn bộ văn bản và dán vào ứng dụng Pact.</string>
     <string name="send_explain_title">Trước khi bạn gửi</string>
     <string name="send_explain_text">Ứng dụng bạn dùng để gửi thấy được rằng bạn gửi dữ liệu Pact và gửi cho ai. Ứng dụng đó không đọc được nội dung. Công ty vận hành ứng dụng có thể giữ thông tin này và đưa cho bên khác.</string>
     <string name="send_explain_continue">Tiếp tục</string>
@@ -185,6 +186,11 @@
     <string name="book_import_body">Đọc mã từ bảng nhớ tạm và kiểm tra chữ ký? Bạn có thể xem lại thiết bị trước khi chặn.</string>
     <string name="book_save">Chia sẻ mã để cất giữ</string>
     <string name="book_paste_rejected">Pact không mở được tin nhắn này. Kiểm tra thiết bị đã chọn và tin nhắn.</string>
+    <string name="arrival_title">Kiểm tra tin nhắn này?</string>
+    <string name="arrival_body">Tin nhắn này nêu lần ghép đôi của bạn với liên hệ này. Pact chưa xác minh người gửi. Thao tác kiểm tra này không ký câu trả lời.</string>
+    <string name="arrival_check">Kiểm tra tin nhắn</string>
+    <string name="arrival_unknown_title">Không có liên hệ phù hợp</string>
+    <string name="arrival_unknown">Tin nhắn này không khớp với liên hệ nào trên điện thoại này. Tin nhắn có thể đã cũ hoặc dành cho điện thoại khác. Hãy đề nghị người gửi gửi tin nhắn mới từ Pact.</string>
     <string name="book_request_failed">Pact không tạo được yêu cầu. Kiểm tra thiết bị đã chọn và các yêu cầu hiện tại của nó.</string>
     <string name="book_failed">Pact không xác nhận được thay đổi. Mở liên hệ đã lưu để kiểm tra trạng thái hiện tại.</string>
     <string name="book_revoked">Pact đã chặn thiết bị trên điện thoại này.</string>

@@ -5,10 +5,8 @@
     <string name="transfer_open">فتح ملف .pact</string>
     <string name="transfer_share">مشاركة ملف .pact</string>
     <string name="transfer_save">حفظ ملف .pact</string>
-    <string name="transfer_waiting">أرسل تطبيق آخر بيانات إلى Pact. يجب اختيار جهة الاتصال الخاصة بطلب أو رد قبل فتحها.</string>
+    <string name="transfer_waiting">أرسل تطبيق آخر بيانات إلى Pact. يبحث Pact عن جهة الاتصال عند فتح البيانات.</string>
     <string name="transfer_shared">فتح البيانات المشاركة</string>
-    <string name="transfer_check">هل يتم فحص هذه البيانات مقابل الجهاز المحدد \u2068%1$s\u2069؟ لا يؤدي هذا إلى توقيع رد.</string>
-    <string name="transfer_select">يجب اختيار جهة الاتصال أولًا، ثم فتح الملف مرة أخرى.</string>
     <string name="transfer_error">تعذر نقل هذه البيانات أو التحقق منها. يجب فحص الملف والمحاولة مرة أخرى.</string>
     <string name="transfer_saved">تم حفظ الملف.</string>
     <string name="transfer_block">هل يتم فحص إلغاء الثقة الموقّع وعرض الجهاز المحفوظ المطابق؟</string>
@@ -323,7 +321,6 @@
     <string name="confirm_create_proof">إنشاء الإثبات</string>
     <string name="confirm_share_revocation">مشاركة إلغاء الثقة</string>
     <string name="confirm_check_revocation">فحص إلغاء الثقة</string>
-    <string name="confirm_check_packet">فحص البيانات</string>
     <string name="confirm_sign_link">توقيع الربط</string>
     <string name="confirm_check_file">فحص الملف</string>
     <string name="confirm_accept_file">قبول الملف</string>

@@ -124,6 +124,7 @@
     <string name="send_short_line">แอปอีกแอปจะเห็นว่าใครได้รับข้อมูล Pact ของคุณ</string>
     <string name="send_candidate_line">รูปแบบทดลอง ใช้ข้อมูลทดสอบเท่านั้น</string>
     <string name="send_action">แชร์ข้อความ</string>
+    <string name="send_message_note">นี่คือข้อความของ Pact หากต้องการเปิด ให้คัดลอกข้อความทั้งหมดแล้ววางในแอป Pact</string>
     <string name="send_explain_title">ก่อนส่ง</string>
     <string name="send_explain_text">แอปที่คุณใช้ส่งจะเห็นว่าคุณส่งข้อมูล Pact และส่งให้ใคร แต่อ่านข้อความไม่ได้ บริษัทผู้ให้บริการแอปเก็บข้อมูลนี้และส่งต่อให้ผู้อื่นได้</string>
     <string name="send_explain_continue">ดำเนินการต่อ</string>
@@ -192,6 +193,11 @@
     <string name="book_import_body">ต้องการอ่านรหัสจากคลิปบอร์ดและตรวจสอบลายเซ็นหรือไม่ คุณตรวจดูอุปกรณ์ได้ก่อนบล็อก</string>
     <string name="book_save">แชร์รหัสเพื่อเก็บรักษา</string>
     <string name="book_paste_rejected">Pact เปิดข้อความนี้ไม่ได้ ตรวจสอบอุปกรณ์ที่เลือกและข้อความ</string>
+    <string name="arrival_title">ต้องการตรวจสอบข้อความนี้หรือไม่</string>
+    <string name="arrival_body">ข้อความนี้ระบุการจับคู่ของคุณกับผู้ติดต่อรายนี้ Pact ยังไม่ได้ตรวจสอบผู้ส่ง การตรวจสอบนี้ไม่ได้ลงนามคำตอบ</string>
+    <string name="arrival_check">ตรวจสอบข้อความ</string>
+    <string name="arrival_unknown_title">ไม่พบผู้ติดต่อที่ตรงกัน</string>
+    <string name="arrival_unknown">ข้อความนี้ไม่ตรงกับผู้ติดต่อใดในโทรศัพท์เครื่องนี้ อาจเป็นข้อความเก่าหรือเป็นข้อความสำหรับโทรศัพท์เครื่องอื่น ขอให้ผู้ส่งส่งข้อความใหม่จาก Pact</string>
     <string name="book_request_failed">Pact สร้างคำขอไม่ได้ ตรวจสอบอุปกรณ์ที่เลือกและคำขอปัจจุบันของอุปกรณ์นั้น</string>
     <string name="book_failed">Pact ยืนยันการเปลี่ยนแปลงไม่ได้ เปิดผู้ติดต่อที่บันทึกไว้เพื่อตรวจสอบสถานะปัจจุบัน</string>
     <string name="book_revoked">Pact บล็อกอุปกรณ์บนโทรศัพท์เครื่องนี้แล้ว</string>

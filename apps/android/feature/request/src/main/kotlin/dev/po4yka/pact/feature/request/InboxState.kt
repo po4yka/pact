@@ -42,6 +42,9 @@ enum class InboxMessage {
     Restored,
     NotSendable,
     RotationPending,
+
+    /** A received capsule names a contact whose requests the trust policy pauses. */
+    ContactPaused,
     PairingInterrupted,
     RecoveryKeyLost,
 }

@@ -22,6 +22,9 @@ internal class ContactBook(
     val saved: ImmutableList<SavedDevice> = persistentListOf(),
 )
 
+/** A received capsule and the contact that its route names, or null when no route matches. */
+internal class Arrival(val capsule: ByteArray, val contact: SavedContact?)
+
 internal val SavedContact.label: String
     get() = "${isolated(name)} · $deviceId"
 

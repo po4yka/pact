@@ -6,10 +6,8 @@
     <string name="transfer_open">เปิดไฟล์ .pact</string>
     <string name="transfer_share">แชร์ไฟล์ .pact</string>
     <string name="transfer_save">บันทึกไฟล์ .pact</string>
-    <string name="transfer_waiting">แอปอื่นส่งข้อมูลมายัง Pact เลือกผู้ติดต่อของคำขอหรือคำตอบก่อนเปิด</string>
+    <string name="transfer_waiting">แอปอื่นส่งข้อมูลมายัง Pact เมื่อคุณเปิดข้อมูล Pact จะค้นหาผู้ติดต่อ</string>
     <string name="transfer_shared">เปิดข้อมูลที่แชร์มา</string>
-    <string name="transfer_check">ต้องการตรวจสอบข้อมูลนี้กับอุปกรณ์ที่เลือก %1$s หรือไม่ การตรวจสอบนี้ไม่ได้ลงนามคำตอบ</string>
-    <string name="transfer_select">เลือกผู้ติดต่อก่อน แล้วเปิดไฟล์อีกครั้ง</string>
     <string name="transfer_error">ถ่ายโอนหรือตรวจสอบข้อมูลนี้ไม่ได้ ตรวจสอบไฟล์แล้วลองอีกครั้ง</string>
     <string name="transfer_saved">บันทึกไฟล์แล้ว</string>
     <string name="transfer_block">ต้องการตรวจสอบการเพิกถอนที่ลงนามแล้ว และแสดงอุปกรณ์ที่ตรงกันซึ่งบันทึกไว้หรือไม่</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">สร้างหลักฐาน</string>
     <string name="confirm_share_revocation">แชร์การเพิกถอน</string>
     <string name="confirm_check_revocation">ตรวจสอบการเพิกถอน</string>
-    <string name="confirm_check_packet">ตรวจสอบข้อมูล</string>
     <string name="confirm_sign_link">ลงนามการเชื่อมโยง</string>
     <string name="confirm_check_file">ตรวจสอบไฟล์</string>
     <string name="confirm_accept_file">ยอมรับไฟล์</string>

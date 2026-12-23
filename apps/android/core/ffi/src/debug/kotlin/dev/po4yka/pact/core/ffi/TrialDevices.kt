@@ -23,6 +23,11 @@ internal fun TrialExchange.savedContacts(): ImmutableList<SavedContact> {
         .toImmutableList()
 }
 
+internal fun TrialExchange.sender(capsule: ByteArray): SavedContact? =
+    deliveryContact(capsule)?.let { id ->
+        savedContacts().singleOrNull { it.id().contentEquals(id) }
+    }
+
 internal fun TrialSavedDevice.toModel(): SavedDevice =
     SavedDevice(
         relationshipId,

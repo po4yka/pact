@@ -127,6 +127,7 @@
     <string name="send_short_line">Ta druga aplikacja widzi, kto otrzymuje Twoje dane Pact.</string>
     <string name="send_candidate_line">Format próbny. Używaj tylko danych testowych.</string>
     <string name="send_action">Udostępnij tekst</string>
+    <string name="send_message_note">To jest wiadomość Pact. Aby ją otworzyć, skopiuj cały tekst i wklej go w aplikacji Pact.</string>
     <string name="send_explain_title">Zanim wyślesz</string>
     <string name="send_explain_text">Aplikacja, której użyjesz do wysłania, widzi, że wysyłasz dane Pact i do kogo. Nie może odczytać wiadomości. Firma prowadząca aplikację może przechowywać te informacje i przekazywać je innym.</string>
     <string name="send_explain_continue">Kontynuuj</string>
@@ -195,6 +196,11 @@
     <string name="book_import_body">Odczytać kod ze schowka i sprawdzić jego podpisy? Przed zablokowaniem można przejrzeć urządzenie.</string>
     <string name="book_save">Udostępnij kod do przechowania</string>
     <string name="book_paste_rejected">Pact nie mógł otworzyć tej wiadomości. Sprawdź wybrane urządzenie i wiadomość.</string>
+    <string name="arrival_title">Sprawdzić tę wiadomość?</string>
+    <string name="arrival_body">Ta wiadomość wskazuje parowanie z tym kontaktem. Pact jeszcze nie zweryfikował nadawcy. To sprawdzenie nie podpisuje odpowiedzi.</string>
+    <string name="arrival_check">Sprawdź wiadomość</string>
+    <string name="arrival_unknown_title">Brak pasującego kontaktu</string>
+    <string name="arrival_unknown">Ta wiadomość nie pasuje do żadnego kontaktu na tym telefonie. Może być stara lub przeznaczona dla innego telefonu. Poproś nadawcę o nową wiadomość z Pact.</string>
     <string name="book_request_failed">Pact nie mógł utworzyć prośby. Sprawdź wybrane urządzenie i jego bieżące prośby.</string>
     <string name="book_failed">Pact nie mógł potwierdzić zmiany. Otwórz zapisane kontakty, aby sprawdzić obecny stan.</string>
     <string name="book_revoked">Pact zablokował urządzenie na tym telefonie.</string>

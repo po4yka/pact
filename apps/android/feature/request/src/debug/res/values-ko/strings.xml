@@ -6,10 +6,8 @@
     <string name="transfer_open">.pact 파일 열기</string>
     <string name="transfer_share">.pact 파일 공유</string>
     <string name="transfer_save">.pact 파일 저장</string>
-    <string name="transfer_waiting">다른 앱이 Pact에 데이터를 보냈어요. 열기 전에 요청이나 응답에 사용할 연락처를 선택하세요.</string>
+    <string name="transfer_waiting">다른 앱이 Pact에 데이터를 보냈어요. 데이터를 열면 Pact가 연락처를 찾아요.</string>
     <string name="transfer_shared">공유받은 데이터 열기</string>
-    <string name="transfer_check">선택한 기기 %1$s 기준으로 이 데이터를 확인할까요? 응답에 서명하지는 않아요.</string>
-    <string name="transfer_select">먼저 연락처를 선택한 다음 파일을 다시 여세요.</string>
     <string name="transfer_error">데이터를 전송하거나 확인하지 못했어요. 파일을 확인하고 다시 시도하세요.</string>
     <string name="transfer_saved">파일을 저장했어요.</string>
     <string name="transfer_block">서명된 철회를 확인하고 일치하는 저장된 기기를 표시할까요?</string>
@@ -324,7 +322,6 @@
     <string name="confirm_create_proof">증명 만들기</string>
     <string name="confirm_share_revocation">철회 공유</string>
     <string name="confirm_check_revocation">철회 확인</string>
-    <string name="confirm_check_packet">데이터 확인</string>
     <string name="confirm_sign_link">연동 서명</string>
     <string name="confirm_check_file">파일 확인</string>
     <string name="confirm_accept_file">파일 수락</string>
