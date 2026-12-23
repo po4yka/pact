@@ -10,6 +10,12 @@
             "value" : "%@, Not used here, %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@、ここでは未使用、%@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +31,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, Used here, %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@、ここで使用、%@"
           }
         },
         "ru" : {
@@ -44,6 +56,12 @@
             "value" : "A proof is not valid. Pact rejected the operation."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "証明が無効です。Pactは操作を受け付けませんでした。"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,6 +77,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "About Pact"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactについて"
           }
         },
         "ru" : {
@@ -78,6 +102,12 @@
             "value" : "Bring the halves back"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半分ずつを戻す"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -93,6 +123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "候補"
           }
         },
         "ru" : {
@@ -112,6 +148,12 @@
             "value" : "Cryptographic profiles"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号プロファイル"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -127,6 +169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digital signatures"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デジタル署名"
           }
         },
         "ru" : {
@@ -146,6 +194,12 @@
             "value" : "Encryption of capsules"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カプセルの暗号化"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -161,6 +215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Halves apart"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半分ずつが分かれています"
           }
         },
         "ru" : {
@@ -180,6 +240,12 @@
             "value" : "Halves aligned"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半分ずつがそろっています"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -195,6 +261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Implemented candidate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実装済みの候補"
           }
         },
         "ru" : {
@@ -214,6 +286,12 @@
             "value" : "Loading"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込み中"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -229,6 +307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move the halves apart"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半分ずつを離す"
           }
         },
         "ru" : {
@@ -248,6 +332,12 @@
             "value" : "Moves the halves apart and back."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半分ずつを離して戻します。"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -263,6 +353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not used in this version"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンでは未使用"
           }
         },
         "ru" : {
@@ -282,6 +378,12 @@
             "value" : "Pact cannot show this data"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactはこのデータを表示できません"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -297,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact could not confirm the result. Open the data again to see the current state."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactは結果を確認できませんでした。現在の状態を確認するには、データをもう一度開いてください。"
           }
         },
         "ru" : {
@@ -316,6 +424,12 @@
             "value" : "Pact could not read or write its data."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactはデータを読み書きできませんでした。"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -331,6 +445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact had an internal error. The operation has no result."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactで内部エラーが発生しました。この操作の結果はありません。"
           }
         },
         "ru" : {
@@ -350,6 +470,12 @@
             "value" : "Pact is locked."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactはロックされています。"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -365,6 +491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact uses this candidate to encrypt local vault data. Its format is under review."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactはこの候補を使って、端末内の保管庫データを暗号化します。この形式はレビュー中です。"
           }
         },
         "ru" : {
@@ -384,6 +516,12 @@
             "value" : "Profile"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロファイル"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -399,6 +537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select a profile"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロファイルを選択"
           }
         },
         "ru" : {
@@ -418,6 +562,12 @@
             "value" : "Shows the profile"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロファイルを表示します"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -433,6 +583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Split Pact seal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2つに分かれたPactの印"
           }
         },
         "ru" : {
@@ -452,6 +608,12 @@
             "value" : "Status"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステータス"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -467,6 +629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap the seal or drag it sideways."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "印をタップするか、横にドラッグしてください。"
           }
         },
         "ru" : {
@@ -486,6 +654,12 @@
             "value" : "Tap to bring the halves back."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タップすると半分ずつが戻ります。"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -501,6 +675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap to move the halves apart."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タップすると半分ずつが離れます。"
           }
         },
         "ru" : {
@@ -520,6 +700,12 @@
             "value" : "Technical details"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "技術的な詳細"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -535,6 +721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The cut and the seal show how the two halves of an agreement fit together. In Pact, you and your contact compare codes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切れ目と印は、合意の2つの半分がどう組み合わさるかを表します。Pactでは、あなたと連絡先がコードを照合します。"
           }
         },
         "ru" : {
@@ -554,6 +746,12 @@
             "value" : "The data has an incorrect format. Pact rejected it."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "データの形式が正しくありません。Pactは受け付けませんでした。"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -569,6 +767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The data is not current. Pact rejected the operation."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "データが最新ではありません。Pactは操作を受け付けませんでした。"
           }
         },
         "ru" : {
@@ -588,6 +792,12 @@
             "value" : "The operation was canceled."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "操作はキャンセルされました。"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -603,6 +813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "These profile formats are under review."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのプロファイル形式はレビュー中です。"
           }
         },
         "ru" : {
@@ -622,6 +838,12 @@
             "value" : "This device or this version of Pact does not have the necessary capability."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末またはこのバージョンのPactには、必要な機能がありません。"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -637,6 +859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This profile is under review. This version of Pact does not use it."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このプロファイルはレビュー中です。このバージョンのPactでは使用していません。"
           }
         },
         "ru" : {
@@ -656,6 +884,12 @@
             "value" : "This version of Pact does not know this profile."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンのPactは、このプロファイルに対応していません。"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -671,6 +905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try again"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度試す"
           }
         },
         "ru" : {
@@ -690,6 +930,12 @@
             "value" : "Unknown profile"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不明なプロファイル"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -705,6 +951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Used in this version"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンで使用"
           }
         },
         "ru" : {
@@ -724,6 +976,12 @@
             "value" : "Vault encryption"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保管庫の暗号化"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -741,6 +999,12 @@
             "value" : "Version of the Rust core"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rustコアのバージョン"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -756,6 +1020,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version of the Rust core, %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rustコアのバージョン、%@"
           }
         },
         "ru" : {

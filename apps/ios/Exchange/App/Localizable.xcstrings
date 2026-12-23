@@ -3,6 +3,12 @@
   "strings": {
     "A common circle means Relay has the test identity and Reader in the same circle.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共通のサークルとは、中継役がテスト用アイデンティティと読み手を同じサークルに持つことです。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -13,6 +19,12 @@
     },
     "A verified key proposal blocks further exports of this reply. Pact cannot recall earlier copies.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検証された鍵の提案があると、この回答はそれ以上書き出せません。Pactは以前のコピーを回収できません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -23,6 +35,12 @@
     },
     "A verified key proposal closes this request. You cannot sign an answer after that.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検証された鍵の提案があると、このリクエストは閉じます。その後は回答に署名できません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -33,6 +51,12 @@
     },
     "Admit D2 for test contact checks": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト用連絡先確認のためにD2を受け入れる"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -43,6 +67,12 @@
     },
     "After a resume, export the saved packet. Copy out to the intended peer’s in. A local export gives no receipt.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再開後、保存したパケットを書き出してください。outを対象の相手のinにコピーします。端末内の書き出しでは受け取りの確認はできません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -53,6 +83,12 @@
     },
     "All four codes and settings match": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4つのコードと設定がすべて一致"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -63,6 +99,12 @@
     },
     "Allow D1 to share my contact details with D2": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1が自分の連絡先情報をD2と共有することを許可"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -73,6 +115,12 @@
     },
     "Android trusted display proof verified.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AndroidのTrusted Displayの証明を検証しました。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -83,6 +131,12 @@
     },
     "Ask for a contact check": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連絡先確認を依頼"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -93,6 +147,12 @@
     },
     "Authorization %lld of %lld · %@": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認可 %lld／%lld・%@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -103,6 +163,12 @@
     },
     "Authorization stopped. Unlock the vault to resume a saved admission.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認可が中断されました。保存した受け入れを再開するには、保管庫のロックを解除してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -113,6 +179,12 @@
     },
     "Authorization timed out. Check the saved state before you try again.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認可がタイムアウトしました。もう一度試す前に、保存された状態を確認してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -123,6 +195,12 @@
     },
     "Authorization was canceled. The test ended.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認可がキャンセルされました。テストは終了しました。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -133,6 +211,12 @@
     },
     "Authorize a Pact test key operation.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pactのテスト鍵操作を認可します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -143,6 +227,12 @@
     },
     "Authorize the Stage B vault operation.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage B保管庫の操作を認可します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -153,6 +243,12 @@
     },
     "Both signatures matched the keys from this session.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方の署名がこのセッションの鍵と一致しました。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -163,6 +259,12 @@
     },
     "Cancel": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -173,6 +275,12 @@
     },
     "Cancel admission on this device": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末の受け入れをキャンセル"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -183,6 +291,12 @@
     },
     "Carol · Contact": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol・連絡先"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -193,6 +307,12 @@
     },
     "Check challenge and sign proof": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャレンジを確認して証明に署名"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -203,6 +323,12 @@
     },
     "Check proposal and sign challenge": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提案を確認してチャレンジに署名"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -213,6 +339,12 @@
     },
     "Check the device and scope. Both votes are needed. End the test if you disagree.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末と範囲を確認してください。両方の投票が必要です。同意しない場合は、テストを終了してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +355,12 @@
     },
     "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末のパスコードと、Secure EnclaveのP-256およびML-DSA-87対応を確認してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -233,6 +371,12 @@
     },
     "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87. The test ended.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末のパスコードと、Secure EnclaveのP-256およびML-DSA-87対応を確認してください。テストは終了しました。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -243,6 +387,12 @@
     },
     "Checking the command in the vault…": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保管庫でコマンドを確認中…"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -253,6 +403,12 @@
     },
     "Checking the export before local handoff…": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末内で受け渡す前に書き出しを確認中…"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -263,6 +419,12 @@
     },
     "Code parts read: %lld of %lld": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取ったコードの部分：%lld／%lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -273,6 +435,12 @@
     },
     "Codes differ. End test": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードが一致しない。テストを終了"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -283,6 +451,12 @@
     },
     "Collector": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "収集役"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -293,6 +467,12 @@
     },
     "Common circle at Relay": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中継役に共通のサークルあり"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -303,6 +483,12 @@
     },
     "Compare every character on both screens in person. Cancel the admission if anything differs.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方の画面のすべての文字を対面で照合してください。違いがあれば受け入れをキャンセルしてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -313,6 +499,12 @@
     },
     "Compare every character on both screens in person. End the test if anything differs.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方の画面のすべての文字を対面で照合してください。違いがあればテストを終了してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -323,6 +515,12 @@
     },
     "Compare two codes in person, first for the offer and then for the introduction.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初にオファー、次に紹介データの順で、2つのコードを対面で照合します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -333,6 +531,12 @@
     },
     "Comparison 1 of 2 · Public data": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照合 1／2・公開データ"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -343,6 +547,12 @@
     },
     "Comparison 2 of 2 · Encrypted data": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照合 2／2・暗号化データ"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -353,6 +563,12 @@
     },
     "Confirm test contact check": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト用連絡先確認を承認"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -363,6 +579,12 @@
     },
     "Conflicting events. Further operations are blocked. End the test on all devices.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベントが矛盾しています。以降の操作はブロックされます。すべての端末でテストを終了してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -373,6 +595,12 @@
     },
     "Contact check": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連絡先確認"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -383,6 +611,12 @@
     },
     "Contact key update": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードが不一致。テストを終了"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -393,6 +627,12 @@
     },
     "Continue the test": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストを続ける"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -403,6 +643,12 @@
     },
     "Copy out to %@ before the next operation. Pact cannot confirm delivery or recall a copy.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次の操作の前に、outを%@にコピーしてください。Pactは配信の確認やコピーの回収はできません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -413,6 +659,12 @@
     },
     "Copy out to Collector. Wait for the complete event. Put it in this device’s in.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "outを収集役にコピーしてください。完全なイベントをお待ちください。それをこの端末のinに入れてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -423,6 +675,12 @@
     },
     "Copy out to the other device’s in. Put its reply in this device’s in.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "outをもう一方の端末のinにコピーしてください。その端末の回答をこの端末のinに入れてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -433,6 +691,12 @@
     },
     "Copy out to the other device’s in. This device cannot tell if it arrived.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "outをもう一方の端末のinにコピーしてください。届いたかどうかは、この端末ではわかりません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -443,6 +707,12 @@
     },
     "Copy the challenge from out to their in. Put their proof in this device’s in.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "outのチャレンジを相手のinにコピーしてください。相手の証明をこの端末のinに入れてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -453,6 +723,12 @@
     },
     "Copy the key proposal from out to their in. Put their challenge in this device’s in.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "outの鍵の提案を相手のinにコピーしてください。相手のチャレンジをこの端末のinに入れてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -463,6 +739,12 @@
     },
     "Copy the proof from out to their in. Ask them to verify it. Pact cannot confirm delivery.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "outの証明を相手のinにコピーしてください。相手に検証を依頼してください。Pactは配信を確認できません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -473,6 +755,12 @@
     },
     "Copy the required file to this device by USB, then try again.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必要なファイルをUSBでこの端末にコピーしてから、もう一度お試しください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -483,6 +771,12 @@
     },
     "Copy your %@ from out to all three peers. Put one peer’s file at a time in this device’s in.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "outから自分の%@を3台の相手すべてにコピーしてください。相手のファイルを1つずつこの端末のinに入れてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -493,6 +787,12 @@
     },
     "D1 sets up separate links with Carol and D2. D2 can use the admitted link for a test contact check. It receives no management permission.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1は、CarolとD2のそれぞれと別々の接続を設定します。D2は、受け入れられた接続をテスト用連絡先確認に使えます。管理権限は与えられません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -503,6 +803,12 @@
     },
     "D1 will introduce your device and its verified keys to D2. D2 and this device must then confirm their own keys directly.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1は、あなたの端末とその検証済みの鍵をD2に紹介します。その後、D2とこの端末は、自分たちの鍵を直接確認する必要があります。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -513,6 +819,12 @@
     },
     "D1 · Existing device": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1・既存の端末"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -523,6 +835,12 @@
     },
     "D2 can exchange test contact checks with the selected contact after direct key confirmation. D2 receives no management authority.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接の鍵確認の後、D2は選択した連絡先とテスト用連絡先確認を交換できます。D2に管理権限は与えられません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -533,6 +851,12 @@
     },
     "D2 · New device": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2・新しい端末"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -543,6 +867,12 @@
     },
     "Deadline %@": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "期限：%@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -553,6 +883,12 @@
     },
     "Decline test contact check": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト用連絡先確認を拒否"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -563,6 +899,12 @@
     },
     "Development test. Compare devices in person. This test cannot approve a payment.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発用テストです。端末を対面で照合してください。このテストで支払いを承認することはできません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -573,6 +915,12 @@
     },
     "Discard admission": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受け入れを破棄"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -583,6 +931,12 @@
     },
     "Discard this device’s saved admission?": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末に保存された受け入れを破棄しますか。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -593,6 +947,12 @@
     },
     "Duplicate event. The local policy did not change again.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重複したイベントです。この端末のポリシーは再度変更されていません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -603,6 +963,12 @@
     },
     "End test": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストを終了"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -613,6 +979,12 @@
     },
     "End the test?": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストを終了しますか。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -623,6 +995,12 @@
     },
     "Exchange files by USB": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USBでファイルを交換"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -633,6 +1011,12 @@
     },
     "Exchange the %@ by USB. On each device, copy out to the other device’s in.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USBで%@を交換してください。各端末で、outをもう一方の端末のinにコピーします。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -643,6 +1027,12 @@
     },
     "Export for Relay": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中継役向けに書き出す"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -653,6 +1043,12 @@
     },
     "Export for Voter": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投票役向けに書き出す"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -663,6 +1059,12 @@
     },
     "Export saved packet again": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存したパケットをもう一度書き出す"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -673,6 +1075,12 @@
     },
     "Export saved reply again": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存した回答をもう一度書き出す"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -683,6 +1091,12 @@
     },
     "Export separately for each recipient. The next export replaces out.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受取先ごとに別々に書き出してください。次の書き出しでoutは置き換わります。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -693,6 +1107,12 @@
     },
     "Fetch Google list and check Android key": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Googleのリストを取得してAndroidの鍵を確認"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -703,6 +1123,12 @@
     },
     "Forward to Reader": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み手に転送"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -713,6 +1139,12 @@
     },
     "Forwarding to Reader is blocked. It requires identity scope and a common circle at Relay.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み手への転送はブロックされています。アイデンティティの範囲と、中継役での共通サークルが必要です。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -723,6 +1155,12 @@
     },
     "Group %lld of %lld, %@": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グループ %lld／%lld、%@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -733,6 +1171,12 @@
     },
     "I compared the full card code with my peer": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カードのコード全体を相手と照合しました"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -743,6 +1187,12 @@
     },
     "I compared the full setup code with my peer": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定のコード全体を相手と照合しました"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -753,6 +1203,12 @@
     },
     "I copied the proof": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "証明をコピーしました"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -763,6 +1219,12 @@
     },
     "If a forwarded event arrives, put it in this device’s in.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "転送されたイベントが届いたら、この端末のinに入れてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -773,6 +1235,12 @@
     },
     "If the other tester registered an Android confirmation key, supply the APK signer from your own trusted host. Fetching the revocation list shares this device’s network address with Google.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手のテスターがAndroidの確認鍵を登録した場合は、自分の信頼できるホストからAPK署名者を指定してください。失効リストを取得すると、この端末のネットワークアドレスがGoogleに伝わります。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -783,6 +1251,12 @@
     },
     "In person, check all four roles, scope and circle. Compare the entire %@ code on all four screens. End the test if anything differs.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対面で、4つすべての役割、範囲、サークルを確認してください。4台すべての画面で%@のコード全体を照合してください。違いがあればテストを終了してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -793,6 +1267,12 @@
     },
     "Keep admission": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受け入れを保持"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -803,6 +1283,12 @@
     },
     "Keep the test apps open. Starting replaces the previous test key and routes. Signing can require two authorizations.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストアプリを開いたままにしてください。開始すると、以前のテスト用の鍵と経路が置き換わります。署名には認可が2回必要な場合があります。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -813,6 +1299,12 @@
     },
     "Lock admission on this device": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末の受け入れをロック"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -823,6 +1315,12 @@
     },
     "No": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいえ"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -833,6 +1331,12 @@
     },
     "No trusted display proof.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trusted Displayの証明はありません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -843,6 +1347,12 @@
     },
     "One device asks for a test contact check. The other reads the encrypted request.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一方の端末がテスト用連絡先確認を依頼します。もう一方の端末が暗号化されたリクエストを読み込みます。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -853,6 +1363,12 @@
     },
     "One test policy change. Collector and Voter belong to the same test identity. Version 2 removes test approval permission from Voter for the whole identity.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト用のポリシー変更は1件です。収集役と投票役は同じテスト用アイデンティティに属します。バージョン2では、アイデンティティ全体で、投票役からテストの承認権限が削除されます。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -863,6 +1379,12 @@
     },
     "One test policy change. Collector and Voter belong to the same test identity. Version 2 removes test approval permission from Voter only for the relationship with Relay.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト用のポリシー変更は1件です。収集役と投票役は同じテスト用アイデンティティに属します。バージョン2では、中継役との関係でのみ、投票役からテストの承認権限が削除されます。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -873,6 +1395,12 @@
     },
     "One vote cannot change the policy.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1票ではポリシーを変更できません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -883,6 +1411,12 @@
     },
     "Pact": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -893,6 +1427,12 @@
     },
     "Pact Test": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -903,6 +1443,12 @@
     },
     "Pact hides its content while the screen is recorded, mirrored, or shared.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面の収録、ミラーリング、共有の間、Pactは内容を非表示にします。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -913,6 +1459,12 @@
     },
     "Pact rejected the exchange. Start a new test with all participants.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pactはやり取りを受け付けませんでした。すべての参加者と新しいテストを始めてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -923,6 +1475,12 @@
     },
     "Pact rejected this operation. Check the device, role and input file before you resume.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pactはこの操作を受け付けませんでした。再開する前に、端末、役割、入力ファイルを確認してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -933,6 +1491,12 @@
     },
     "Paired device": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングした端末"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -943,6 +1507,12 @@
     },
     "Preparing the saved packet…": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存するパケットを準備中…"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -953,6 +1523,12 @@
     },
     "Put Collector’s complete event in this device’s in.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "収集役の完全なイベントを、この端末のinに入れてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -963,6 +1539,12 @@
     },
     "Put Voter’s encrypted vote in this device’s in.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投票役の暗号化された投票を、この端末のinに入れてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -973,6 +1555,12 @@
     },
     "Put the reply exported before the update in this device’s in. The original deadline still applies.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新前に書き出された回答を、この端末のinに入れてください。当初の期限は引き続き適用されます。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -983,6 +1571,12 @@
     },
     "Quorum": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定足数"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -993,6 +1587,12 @@
     },
     "Read %lld of 3 peer files": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手のファイル %lld／3を読み込む"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1003,6 +1603,12 @@
     },
     "Read next %@": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次の%@を読み込む"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1013,6 +1619,12 @@
     },
     "Read peer’s encrypted setup": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手の暗号化された設定を読み込む"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1023,6 +1635,12 @@
     },
     "Read peer’s public card": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手の公開カードを読み込む"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1033,6 +1651,12 @@
     },
     "Read their introduction": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手の紹介データを読み込む"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1043,6 +1667,12 @@
     },
     "Read their offer": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手のオファーを読み込む"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1053,6 +1683,12 @@
     },
     "Read their request": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手のリクエストを読み込む"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1063,6 +1699,12 @@
     },
     "Reader": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み手"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1073,6 +1715,12 @@
     },
     "Reading code": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを読み取り中"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1083,6 +1731,12 @@
     },
     "Recipients can keep and show the signed votes. Pact cannot recall a copy.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受信者は署名付きの投票を保持し、他の人に見せることができます。Pactはコピーを回収できません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1093,6 +1747,12 @@
     },
     "Reissue the saved reply to this input file": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存した回答をこの入力ファイル向けに再発行"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1103,6 +1763,12 @@
     },
     "Relationship with Relay": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中継役との関係"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1113,6 +1779,12 @@
     },
     "Relay": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中継役"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1123,6 +1795,12 @@
     },
     "Relay has a common circle": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中継役に共通のサークルあり"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1133,6 +1811,12 @@
     },
     "Reopen the admission vault to check the saved step before another transfer.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次の転送の前に、受け入れ保管庫をもう一度開いて、保存した手順を確認してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1143,6 +1827,12 @@
     },
     "Resend the saved test contact check": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存したテスト用連絡先確認を再送"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1153,6 +1843,12 @@
     },
     "Resume from vault": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保管庫から再開"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1163,6 +1859,12 @@
     },
     "Rotate and sign proposal": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新して提案に署名"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1173,6 +1875,12 @@
     },
     "Scope": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1183,6 +1891,12 @@
     },
     "Second device": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2台目の端末"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1193,6 +1907,12 @@
     },
     "Send direct X-Wing challenge": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接のX-Wingチャレンジを送信"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1203,6 +1923,12 @@
     },
     "Show the current code": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のコードを表示"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1213,6 +1939,12 @@
     },
     "Sign a decline for D2": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2への拒否に署名"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1223,6 +1955,12 @@
     },
     "Sign a test contact check for Carol": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carol向けのテスト用連絡先確認に署名"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1233,6 +1971,12 @@
     },
     "Sign this Pact test with ML-DSA-87.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ML-DSA-87でこのPactテストに署名します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1243,6 +1987,12 @@
     },
     "Sign this Pact test with P-256.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P-256でこのPactテストに署名します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1253,6 +2003,12 @@
     },
     "Sign this test with the ML-DSA-87 management key.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ML-DSA-87の管理鍵でこのテストに署名します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1263,6 +2019,12 @@
     },
     "Sign this test with the P-256 management key.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P-256の管理鍵でこのテストに署名します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1273,6 +2035,12 @@
     },
     "Signed a confirmation of the test contact check": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト用連絡先確認の承認に署名しました"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1283,6 +2051,12 @@
     },
     "Signed a decline": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒否に署名しました"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1293,6 +2067,12 @@
     },
     "Start admission as %@": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@として受け入れを開始"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1303,6 +2083,12 @@
     },
     "Start pairing": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングを開始"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1313,6 +2099,12 @@
     },
     "Start quorum test": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定足数テストを開始"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1323,6 +2115,12 @@
     },
     "Tap a group to highlight it while you read. This does not confirm a match.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グループをタップすると、読む間ハイライト表示されます。これは一致の確認ではありません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1333,6 +2131,12 @@
     },
     "Test": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1343,6 +2147,12 @@
     },
     "The change may be saved. This session ended. End the test on all devices and pair again.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更は保存された可能性があります。このセッションは終了しました。すべての端末でテストを終了し、もう一度ペアリングしてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1353,6 +2163,12 @@
     },
     "The code is unavailable. End this test.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを利用できません。このテストを終了してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1363,6 +2179,12 @@
     },
     "The deadline has passed.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "期限が過ぎました。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1373,6 +2195,12 @@
     },
     "The full code matches on both devices": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方の端末でコード全体が一致"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1383,6 +2211,12 @@
     },
     "The operation failed. Start a new test.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作に失敗しました。新しいテストを始めてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1393,6 +2227,12 @@
     },
     "The paired device confirmed the test contact check": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングした端末がテスト用連絡先確認を承認しました"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1403,6 +2243,12 @@
     },
     "The paired device declined the test contact check": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングした端末がテスト用連絡先確認を拒否しました"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1413,6 +2259,12 @@
     },
     "The person who asked can show your approval to others": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "質問した人は、あなたの承認を他の人に見せることができます"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1423,6 +2275,12 @@
     },
     "The reply arrived within five minutes.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回答は5分以内に届きました。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1433,6 +2291,12 @@
     },
     "The request ends in %lld minutes.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リクエストはあと%lld分で終了します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1443,6 +2307,12 @@
     },
     "The request ends in 1 minute.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リクエストはあと1分で終了します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1453,6 +2323,12 @@
     },
     "The request ends in less than 1 minute.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リクエストは1分以内に終了します。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1463,6 +2339,12 @@
     },
     "The request or session is no longer current. Start another test.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このリクエストまたはセッションは現在のものではなくなりました。別のテストを始めてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1473,6 +2355,12 @@
     },
     "The test could not get fresh revocation data from Google. The session ended.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストはGoogleから最新の失効データを取得できませんでした。セッションは終了しました。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1483,6 +2371,12 @@
     },
     "The test could not read or write a protected file. Check the files and start again.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストは保護されたファイルを読み書きできませんでした。ファイルを確認して、もう一度始めてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1493,6 +2387,12 @@
     },
     "The unfinished exchange ends. Everyone in the test must then start again.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完了のやり取りは終了します。テストの参加者全員がもう一度始める必要があります。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1503,6 +2403,12 @@
     },
     "This device": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1513,6 +2419,12 @@
     },
     "This ends local recovery and repeat exports. Packets already copied to other devices remain there.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これにより、端末内の復旧と再書き出しは終了します。他の端末にコピー済みのパケットは、そこに残ります。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1523,6 +2435,12 @@
     },
     "This replaces out. The previous X-Wing key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "outは置き換わります。以前のX-Wing鍵で受信できるのは最長24時間です。再起動、時計が不確かな場合、または次の鍵更新があると、この期間は終了します。リクエストの期限は変わりません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1533,6 +2451,12 @@
     },
     "This step is no longer available. Resume a pending admission before its original deadline, or cancel it before starting again.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この手順は利用できなくなりました。保留中の受け入れは当初の期限前に再開するか、もう一度始める前にキャンセルしてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1543,6 +2467,12 @@
     },
     "To continue after a restart, unlock this device on the same boot within the original five minutes.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再起動後に続けるには、同じ起動中の当初の5分以内に、この端末のロックを解除してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1553,6 +2483,12 @@
     },
     "To test an offline reply, save their exported reply on the trusted host before you rotate.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフラインの回答をテストするには、鍵を更新する前に、相手が書き出した回答を信頼できるホストに保存してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1563,6 +2499,12 @@
     },
     "Transfer test files through a trusted USB host. The host can keep copies.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストファイルは、信頼できるUSBホストを介して転送してください。ホストはコピーを保持できます。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1573,6 +2515,12 @@
     },
     "Updated the contact key. Pact cannot export the saved reply again or recall an earlier copy.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連絡先の鍵を更新しました。Pactは保存した回答を再び書き出すことも、以前のコピーを回収することもできません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1583,6 +2531,12 @@
     },
     "Updated the contact key. This request is closed. End this test on both devices and pair again.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連絡先の鍵を更新しました。このリクエストは閉じられました。両方の端末でこのテストを終了し、もう一度ペアリングしてください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1593,6 +2547,12 @@
     },
     "Use four devices. Give each a different role. Choose the same scope and circle on all four.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4台の端末を使います。それぞれに異なる役割を割り当ててください。4台すべてで同じ範囲とサークルを選んでください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1603,6 +2563,12 @@
     },
     "Vault checks for this decision: %lld. Pact checks the command, prepares the file and checks the export. You also authorize both signing keys.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この判断に必要な保管庫の確認回数：%lld。Pactはコマンドを確認し、ファイルを準備して、書き出しを確認します。両方の署名鍵も認可してください。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1613,6 +2579,12 @@
     },
     "Verified both votes and applied version 2 here.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方の投票を検証し、ここにバージョン2を適用しました。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1623,6 +2595,12 @@
     },
     "Verify and apply event": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベントを検証して適用"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1633,6 +2611,12 @@
     },
     "Verify another copy": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のコピーを検証"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1643,6 +2627,12 @@
     },
     "Verify incoming packet": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受信パケットを検証"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1653,6 +2643,12 @@
     },
     "Verify proof and update contact key": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "証明を検証して連絡先の鍵を更新"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1663,6 +2659,12 @@
     },
     "Verify their reply": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手の回答を検証"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1673,6 +2675,12 @@
     },
     "Verify vote and apply event": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投票を検証してイベントを適用"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1683,6 +2691,12 @@
     },
     "Vote to remove test permission": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト権限の削除に投票"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1693,6 +2707,12 @@
     },
     "Voter": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投票役"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1703,6 +2723,12 @@
     },
     "Waiting for a file": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルを待っています"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1713,6 +2739,12 @@
     },
     "Waiting for the operation": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作を待っています"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1723,6 +2755,12 @@
     },
     "When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "承認すると、この端末があなたの回答に署名します。質問した人は署名付きの回答を保持します。その人はそれを他の人に見せることができ、見た人はこの端末が署名したことを確認できます。Pactは署名付きの回答を取り戻せません。署名付きの回答に法的効力があるかどうかを、Pactは判断しません。"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1733,6 +2771,12 @@
     },
     "Whole test identity": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト用アイデンティティ全体"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1743,6 +2787,12 @@
     },
     "Yes": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "はい"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1753,6 +2803,12 @@
     },
     "card": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カード"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1763,6 +2819,12 @@
     },
     "introduction": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "紹介データ"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1773,6 +2835,12 @@
     },
     "pairing offer": {
       "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングのオファー"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",

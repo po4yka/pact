@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Pactについて</string>
+    <string name="about_core_version_label">Rustコアのバージョン</string>
+    <string name="about_profiles_title">暗号プロファイル</string>
+    <string name="about_profiles_note">これらのプロファイル形式はレビュー中です。</string>
+    <string name="about_loading">読み込み中</string>
+    <string name="about_retry">もう一度試す</string>
+
+    <string name="about_technical">技術的な詳細</string>
+    <string name="profile_used">このバージョンで使用</string>
+    <string name="profile_unused">このバージョンでは未使用</string>
+    <string name="profile_select">プロファイルを選択</string>
+    <string name="profile_back">プロファイル一覧に戻る</string>
+    <string name="profile_title">プロファイル</string>
+    <string name="profile_status_label">ステータス</string>
+    <string name="profile_unknown">このバージョンのPactは、このプロファイルに対応していません。</string>
+
+    <string name="profile_purpose_signature">デジタル署名</string>
+    <string name="profile_purpose_capsule_encryption">カプセルの暗号化</string>
+    <string name="profile_purpose_local_storage_encryption">保管庫の暗号化</string>
+
+    <string name="profile_status_implemented_candidate">実装済みの候補</string>
+    <string name="profile_status_implemented_candidate_description">Pactはこの候補を使って、端末内の保管庫データを暗号化します。この形式はレビュー中です。</string>
+    <string name="profile_status_candidate">候補</string>
+    <string name="profile_status_candidate_description">このプロファイルはレビュー中です。このバージョンのPactでは使用していません。</string>
+
+    <string name="error_unsupported_capability">この端末またはこのバージョンのPactには、必要な機能がありません。</string>
+    <string name="error_locked">Pactはロックされています。</string>
+    <string name="error_cancelled">操作はキャンセルされました。</string>
+    <string name="error_invalid_evidence">証明が無効です。Pactは操作を受け付けませんでした。</string>
+    <string name="error_stale_state">データが最新ではありません。Pactは操作を受け付けませんでした。</string>
+    <string name="error_storage_failure">Pactはデータを読み書きできませんでした。</string>
+    <string name="error_malformed_input">データの形式が正しくありません。Pactは受け付けませんでした。</string>
+    <string name="error_internal_failure">Pactで内部エラーが発生しました。この操作の結果はありません。</string>
+    <string name="error_outcome_unknown">Pactは結果を確認できませんでした。現在の状態を確認するには、データをもう一度開いてください。</string>
+    <string name="about_token_label">2つに分かれたPactの印</string>
+    <string name="about_token_open">半分ずつに分ける</string>
+    <string name="about_token_close">半分ずつを合わせる</string>
+    <string name="about_token_apart">分かれています</string>
+    <string name="about_token_aligned">そろっています</string>
+    <string name="about_token_story">切れ目と印は、合意の2つの半分がどう組み合わさるかを表します。Pactでは、あなたと連絡先がコードを照合します。</string>
+    <string name="about_token_hint">印をタップするか、横にドラッグしてください。</string>
+    <string name="about_token_tap">印をタップすると、半分ずつを分けたりそろえたりできます。</string>
+    <string name="diagnostics">診断</string>
+    <string name="diagnostics_policy">リリース版ではやり取り機能はオフです。プロトコルプロファイルはまだ承認が必要です。</string>
+    <string name="diagnostics_format">現在の形式を確認するには、保管庫のロックを解除して「ローカル記録」を開いてください。以前の形式の保管庫で記録を使うには、保管庫をアップグレードしてください。</string>
+    <string name="diagnostics_report">ビルドレポート</string>
+    <string name="diagnostics_privacy">共有されるのはこのレポートだけです。端末の確認結果はこの端末に残ります。</string>
+    <string name="diagnostics_share">ビルドレポートを共有</string>
+    <string name="diagnostics_close">閉じる</string>
+    <string name="diagnostics_unavailable">Pactはコアのバージョンを読み取れませんでした。</string>
+    <string name="diagnostics_share_failed">Pactは共有メニューを開けませんでした。</string>
+</resources>
