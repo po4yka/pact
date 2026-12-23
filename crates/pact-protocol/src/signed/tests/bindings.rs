@@ -14,7 +14,7 @@ use crate::{Decision, SignedRequest, VerifiedRequest};
 
 const DOMAIN: &[u8] = b"Pact/ProtectedConfirmation/1";
 
-fn now() -> crate::binding::LocalTime {
+pub(super) fn now() -> crate::binding::LocalTime {
     crate::binding::LocalTime {
         utc: object().request.issued_at,
         elapsed: pact_types::MonotonicTime::from_origin(core::time::Duration::from_secs(77)),

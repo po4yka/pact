@@ -373,6 +373,7 @@ fn each_limit_fits_into_the_limit_around_it() {
 }
 
 mod bindings;
+mod vectors;
 
 #[test]
 fn accepts_the_first_trust_state_version() {
