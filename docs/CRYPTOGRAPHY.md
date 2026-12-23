@@ -416,7 +416,7 @@ A component key of a composite signing bundle signs only `ToBeSigned` objects of
 
 The main trial exchange pins [version 1](../crates/pact-trial/src/identity.rs) and [checks for a matching head](../crates/pact-trial/src/pair.rs). A [circle report](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can carry a signed self-revocation. It cannot establish that the recipient has all events.
 
-The [introduction](../crates/pact-trial/src/introduction/wire.rs) and [circle](../crates/pact-trial/src/circle.rs) procedures in the main trial use separate management statements with the labels `Pact/Trial/Introduction/1` and `Pact/Trial/Circle/1`. The [remote pairing](adr/0046-remote-contacts.md) signs a third statement with the label `Pact/RemoteConfirm/1`, also with the approval keys. The witness of an invitation signs the file with its management keys. These experimental inputs are outside the candidate `ToBeSigned` registry. They do not satisfy the production signing rule above.
+The [introduction](../crates/pact-trial/src/introduction/wire.rs) and [circle](../crates/pact-trial/src/circle.rs) procedures in the main trial use separate management statements with the labels `Pact/Trial/Introduction/1` and `Pact/Trial/Circle/1`. The [remote pairing](adr/0046-remote-contacts.md) signs a third statement with the label `Pact/Trial/RemoteConfirm/1`, also with the approval keys. The witness of an invitation signs the file with its management keys. These experimental inputs are outside the candidate `ToBeSigned` registry. They do not satisfy the production signing rule above.
 
 Hash of the request reference:
 
@@ -473,7 +473,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 | `Pact/VoiceKey/1` | Research: derivation of the pairwise voice key | [§13.2](#132-model) |
 | `Pact/VoiceCode/1` | Research: voice code | [§13.2](#132-model) |
 
-The debug trial also uses `Pact/RemoteConfirm/1`, `Pact/Remote/ContactCheck/1`, `Pact/Compare/1`, `Pact/Invite/1`, `Pact/Emergency/1`, `Pact/BLE/1`, `Pact/BLE/Service/1` and the labels that start with `Pact/Trial/`. They are not part of the candidate protocol. [Decision 1](adr/0049-protocol-freeze.md#decisions) moves the trial content under production labels to trial labels. The code does not do this yet.
+The debug trial and Stage B use labels that start with `Pact/Trial/`. They are not part of the candidate protocol ([decision 1](adr/0049-protocol-freeze.md#decisions)). The exceptions are `Pact/ProtectedConfirmation/1` and the labels of the shared test vault: their content is the same as in this table. Only the Cargo feature `trial` compiles the trial label of a signed request, and the release check rejects that feature.
 
 The candidate manifest uses a separate derived key with the label `Pact/VaultManifest/1`. The [record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) specifies the derivation, authenticated headers, and rollback limits.
 

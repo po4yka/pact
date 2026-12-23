@@ -56,13 +56,13 @@ fn revocation_bytes(
 ) -> Result<Vec<u8>, ErrorCategory> {
     let mut event = Writer::default();
     event.array(2)?;
-    event.text("Pact/TrustEvent/1")?;
+    event.text("Pact/Trial/TrustEvent/1")?;
     event.array(2)?;
     event.uint(1)?;
     event.bytes(bundle)?;
     let mut w = Writer::default();
     w.array(11)?;
-    w.text("Pact/SignedObject/1")?;
+    w.text("Pact/Trial/SignedObject/1")?;
     for value in [1, 1, 4, 1] {
         w.uint(value)?;
     }
@@ -147,7 +147,7 @@ mod tests {
     fn public_revocation_framing_requires_the_exact_endorsement() -> Result<(), ErrorCategory> {
         let message = revocation_bytes(&[1; 64], &[2; 32], &[3; 64])?;
         check_revocation_input(&message)?;
-        for index in [0, 2, 23, 130, 180, 210, message.len().saturating_sub(1)] {
+        for index in [0, 2, 30, 137, 187, 217, message.len().saturating_sub(1)] {
             let mut altered = message.clone();
             *altered
                 .get_mut(index)

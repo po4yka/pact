@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -39,9 +40,9 @@ import kotlinx.coroutines.launch
 internal fun DeviceActions(model: InboxModel, book: ContactBook) {
     val devices = model.persistent as? DeviceEnrollment ?: return
     if (!book.hasIdentity) return
-    val operation = remember { DirectoryOperation(model, book) }
-    var links by remember { mutableStateOf<List<DeviceAssociation>?>(null) }
-    var output by remember { mutableStateOf<DeviceDocument?>(null) }
+    val operation = retain { DirectoryOperation(model, book) }
+    var links by retain { mutableStateOf<List<DeviceAssociation>?>(null) }
+    var output by retain { mutableStateOf<DeviceDocument?>(null) }
     fun show() {
         operation.run(R.string.device_failed) { links = devices.deviceLinks() }
     }

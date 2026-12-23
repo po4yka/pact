@@ -44,7 +44,8 @@
     <string name="replace_title">Substituir um celular perdido</string>
     <string name="replace_source">Celular que criou este backup</string>
     <string name="replace_new">ID do novo dispositivo</string>
-    <string name="replace_old">Este backup não tem cartão de dispositivo. Peça a cada contato que bloqueie seu celular antigo e emparelhe de novo presencialmente.</string>
+    <string name="replace_old">Emparelhe de novo presencialmente com cada contato. Se estes registros vierem de um celular que você perdeu, peça também a cada contato que bloqueie aquele celular.</string>
+    <string name="archive_updated">Se uma atualização removeu seus contatos, abra “Gerenciar dispositivos e recuperação” e depois “Dados recuperados” para ver os nomes deles e as decisões antigas. Emparelhe de novo com cada contato que você não bloqueou.</string>
     <string name="replace_guide">Se você imprimiu uma cópia de emergência, escaneie todas as páginas em Contatos e compare o ID do dispositivo. Caso contrário, confira o arquivo de revogação .pact separado. Se não tiver nenhum dos dois, peça a cada contato que bloqueie o celular perdido.</string>
     <string name="replace_pick">Conferir o arquivo de revogação antigo</string>
     <string name="replace_mismatch">O Pact não conseguiu verificar este arquivo para o celular que criou o backup.</string>

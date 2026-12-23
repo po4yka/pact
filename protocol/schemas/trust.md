@@ -99,7 +99,9 @@ In version 1 the array has exactly one entry: the bundle hash of the device that
 
 ## Difference from the current code
 
-| Path | `Pact/TrustEvent/1` | `Pact/TrustState/1` |
+The code of the trial and Stage B uses the labels `Pact/Trial/TrustEvent/1` and `Pact/Trial/TrustState/1`. The content under them is different from this registry:
+
+| Path | Trust event | Trust state |
 | --- | --- | --- |
 | This registry | `[core of 8, evidence]` | `[version, policy_hash, relationship, devices]`, four values for each device, in order of the device ID |
 | [Stage B quorum](../../tools/compatibility/approval-exchange/QUORUM.md) and the [trial device link](../../crates/pact-trial/src/devices/event.rs) | The same form | The same form, but the devices are in role order |
@@ -108,4 +110,4 @@ In version 1 the array has exactly one entry: the bundle hash of the device that
 
 The meaning also differs: in Stage B, the approval value 1 permits only test contact checks. Here it permits all intent types.
 
-Different content under one label is not permitted in a frozen profile. [Decision 1](../../docs/adr/0049-protocol-freeze.md#decisions) moves the trial content to trial labels.
+Different content under one label is not permitted in a frozen profile. Thus the trial content has its own labels ([decision 1](../../docs/adr/0049-protocol-freeze.md#decisions)).

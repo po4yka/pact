@@ -22,7 +22,7 @@ fn historical(journal: &Journal, fields: u64, version: u64) -> super::Result<Sec
     let pin = &journal.pins[0];
     let mut w = Writer::with_cleanup(Zeroize::zeroize);
     w.array(fields)?;
-    w.uint(version)?;
+    w.uint(version.saturating_add(8))?;
     w.bytes(&profile.card)?;
     w.bytes(profile.seed.as_slice())?;
     w.uint(0)?;
@@ -111,6 +111,21 @@ fn check_layout(phone: &Phone, fields: u64, version: u64) {
     assert_eq!(row.relationship_id, journal.pins[0].id);
     assert!(row.incoming);
     assert!(phone.store.load().unwrap() == *original);
+    check_upgrade(phone);
+}
+
+/// Upgrades a copy with production labels, then puts the journal back.
+fn check_upgrade(phone: &Phone) {
+    let original = phone.store.load().unwrap();
+    age(phone);
+    let opened = phone.open();
+    let recovered = opened.recovered_data().unwrap();
+    assert_eq!(recovered.contacts.len(), 1);
+    assert_eq!(opened.contacts().unwrap().len(), 0);
+    assert_eq!(opened.circle_members().unwrap().len(), 0);
+    assert_eq!(opened.trust_history().unwrap().len(), 0);
+    assert_eq!(phone.open().contacts().unwrap().len(), 0);
+    *phone.store.bytes.lock().unwrap() = original;
 }
 
 #[test]
@@ -145,11 +160,133 @@ fn historical_journal_layouts_keep_history_and_replay_state_across_extensions() 
     check_layout(&a, 12, 4);
     assert_eq!(remote(TrialRemoteAction::Resume).packet, invite.packet);
     remote(TrialRemoteAction::Close);
-    assert!(a.store.load().unwrap().starts_with(&[0x8b, 3]));
+    assert!(a.store.load().unwrap().starts_with(&[0x8b, 11]));
     a.open().start_device_rotation(false).unwrap();
     check_layout(&a, 13, 5);
 
     extend_to_trust_history(&a);
+}
+
+/// Puts back the version that the journal had with production labels.
+fn age(phone: &Phone) -> Vec<u8> {
+    let mut bytes = phone.store.load().unwrap();
+    bytes[1] = bytes[1].checked_sub(8).unwrap();
+    phone.store.bytes.lock().unwrap().clone_from(&bytes);
+    bytes
+}
+
+#[test]
+fn journal_with_production_labels_keeps_history_but_no_active_contact() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let id = a.link(&b).unwrap();
+    let blocked = a.link(&c).unwrap();
+    a.open().revoke(blocked).unwrap();
+    let packet = b.selected(&id).request(TrialIntent::ContactCheck).unwrap();
+    a.selected(&id).review(packet.clone()).unwrap();
+    let before = a.open().history().unwrap().len();
+    let proof = b.open().device_proof(id.clone(), b.native()).unwrap();
+    a.open()
+        .admit_device(id.clone(), proof, a.native())
+        .unwrap();
+    let old_card = Journal::read(Zeroizing::new(age(&a)))
+        .unwrap()
+        .profile
+        .unwrap()
+        .card;
+
+    let opened = a.open();
+    assert!(opened.has_identity().unwrap());
+    assert_eq!(opened.contacts().unwrap().len(), 0);
+    assert_eq!(opened.history().unwrap().len(), 0);
+    assert!(opened.replacement_plan().unwrap().is_none());
+    let recovered = opened.recovered_data().unwrap();
+    assert_eq!(recovered.haptics, None);
+    assert_eq!(recovered.contacts.len(), 2);
+    assert_eq!(recovered.contacts.iter().filter(|c| c.revoked).count(), 1);
+    assert_eq!(recovered.history.len(), before);
+    assert!(recovered.history.iter().all(|row| !row.status.open()));
+    let saved = a.store.load().unwrap();
+    assert!(saved.starts_with(&[0x89, 10]));
+    let journal = Journal::read(Zeroizing::new(saved.clone())).unwrap();
+    assert!(journal.profile.as_ref().unwrap().card != old_card);
+    assert!(a.open().select(id.clone()).is_err());
+    assert!(a.store.load().unwrap() == saved);
+}
+
+#[test]
+fn failed_upgrade_write_keeps_the_old_journal_for_the_next_start() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    a.link(&b).unwrap();
+    let old = age(&a);
+    a.store.fail.store(true, Ordering::SeqCst);
+    assert!(a.open().contacts().is_err());
+    assert!(a.store.load().unwrap() == old);
+    a.store.fail.store(false, Ordering::SeqCst);
+    assert_eq!(a.open().recovered_data().unwrap().contacts.len(), 1);
+}
+
+#[test]
+fn upgrade_keeps_a_block_and_permits_new_pairing_and_key_changes() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let id = a.link(&b).unwrap();
+    let blocked = a.link(&c).unwrap();
+    a.open().revoke(blocked).unwrap();
+    let packet = b.selected(&id).request(TrialIntent::ContactCheck).unwrap();
+    age(&a);
+    age(&c);
+    assert!(a.link(&c).is_err());
+    assert_eq!(a.open().contacts().unwrap().len(), 0);
+
+    age(&b);
+    let id = a.link(&b).unwrap();
+    assert!(a.selected(&id).review(packet).is_err());
+    super::rotation::rotate(&a, &b, &id);
+    super::rotation::rotate(&b, &a, &id);
+    a.open().start_device_rotation(true).unwrap();
+    super::rotation::rotate(&a, &b, &id);
+    let packet = b.selected(&id).request(TrialIntent::ContactCheck).unwrap();
+    a.selected(&id).review(packet).unwrap();
+}
+
+#[test]
+fn upgrade_of_a_full_journal_drops_only_the_oldest_decisions() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let packet = b.selected(&id).request(TrialIntent::ContactCheck).unwrap();
+    a.selected(&id).review(packet).unwrap();
+    let mut journal = Journal::read(Zeroizing::new(a.store.load().unwrap())).unwrap();
+    let row = journal.rows[0].clone();
+    journal.rows = (1..=4095)
+        .map(|created_millis| {
+            let mut row = row.clone();
+            row.created_millis = created_millis;
+            row
+        })
+        .collect();
+    *a.store.bytes.lock().unwrap() = journal.encode().unwrap().to_vec();
+    age(&a);
+    let recovered = a.open().recovered_data().unwrap();
+    assert_eq!(recovered.history.len(), 4095);
+
+    journal.restored = Journal::read(Zeroizing::new(a.store.load().unwrap()))
+        .unwrap()
+        .restored;
+    *a.store.bytes.lock().unwrap() = journal.encode().unwrap().to_vec();
+    age(&a);
+    let recovered = a.open().recovered_data().unwrap();
+    assert_eq!(recovered.contacts.len(), 1);
+    assert!((3_800..4_096).contains(&recovered.history.len()));
+    assert_eq!(recovered.history[0].created_millis, 4095);
+}
+
+#[test]
+fn empty_journal_with_production_labels_opens_without_restored_data() {
+    let a = Phone::new(1);
+    a.open().offer(name("Alice")).unwrap();
+    age(&a);
+    let opened = a.open();
+    assert!(opened.has_identity().unwrap());
+    assert_eq!(opened.recovered_data().unwrap().contacts.len(), 0);
 }
 
 fn extend_to_trust_history(a: &Phone) {
@@ -170,7 +307,18 @@ fn extend_to_trust_history(a: &Phone) {
     assert_eq!(a.open().trust_history().unwrap()[0].version, 2);
     change().unwrap();
     let current = a.store.load().unwrap();
-    assert!(current.starts_with(&[0x8e, 6]));
+    assert!(current.starts_with(&[0x8e, 14]));
+    check_upgrade(a);
+    let id = a.open().contacts().unwrap()[0].relationship_id.clone();
+    let alias = |text: Option<&str>| {
+        a.open()
+            .set_contact_alias(id.clone(), text.map(Into::into))
+            .unwrap();
+    };
+    alias(Some("Private"));
+    assert!(a.store.load().unwrap().starts_with(&[0x8f, 15]));
+    check_upgrade(a);
+    alias(None);
     assert_eq!(a.open().trust_history().unwrap()[0].version, 3);
     assert_eq!(a.open().device_rotation().unwrap().generation, 2);
     assert_eq!(a.open().circle_members().unwrap().len(), 1);
