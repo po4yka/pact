@@ -30,10 +30,7 @@ extension ExchangeTests {
         let reviews = try devices.map { try $0.quorumConfirm() }
         let review = try #require(reviews.first)
         #expect(reviews.allSatisfy { $0 == review })
-        #expect(review.contains("Remove test approval permission from Voter"))
-        #expect(
-            review.contains(identity ? "the test identity" : "only the relationship with Relay")
-        )
+        #expect(review.scope == (identity ? .identity : .relationship))
 
         #expect(try collector.quorumVote() == nil)
         let vote = try #require(try voter.quorumVote())

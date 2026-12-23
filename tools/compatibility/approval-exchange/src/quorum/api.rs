@@ -39,7 +39,7 @@ impl Exchange {
     pub fn quorum_intro(&self, packet: Vec<u8>) -> Result<Option<String>> {
         self.trial(|q, _| q.roster.inspect(self, &packet))
     }
-    pub fn quorum_confirm(&self) -> Result<String> {
+    pub fn quorum_confirm(&self) -> Result<QuorumReview> {
         self.trial(|q, _| q.confirm(self))
     }
     pub fn quorum_vote(&self) -> Result<Option<Vec<u8>>> {
