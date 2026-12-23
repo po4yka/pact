@@ -11,6 +11,12 @@
             "value" : "Change proposed"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경 제안됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26,6 +32,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code parts read: %lld of %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "읽은 코드 조각: %2$lld개 중 %1$lld개"
           }
         },
         "ru" : {
@@ -46,6 +58,12 @@
             "value" : "Key data may be out of date"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키 데이터가 오래됐을 수 있음"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62,6 +80,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New keys waiting for verification"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 키 확인 대기"
           }
         },
         "ru" : {
@@ -82,6 +106,12 @@
             "value" : "Not verified"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인 안 됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -97,6 +127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact hides its content while the screen is recorded, mirrored, or shared."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화면을 녹화, 미러링 또는 공유하는 동안 Pact는 내용을 숨겨요."
           }
         },
         "ru" : {
@@ -117,6 +153,12 @@
             "value" : "Paused on this device"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에서 일시 중지됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -132,6 +174,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reading code"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코드 읽는 중"
           }
         },
         "ru" : {
@@ -152,6 +200,12 @@
             "value" : "Revoked"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "철회됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -168,6 +222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verified in person"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 만나 확인됨"
           }
         },
         "ru" : {

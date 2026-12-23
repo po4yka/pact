@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="trust_state_verified">직접 만나 확인됨</string>
+    <string name="trust_state_unverified">확인 안 됨</string>
+    <string name="trust_state_change_pending">변경 제안됨</string>
+    <string name="trust_state_stale">키 데이터가 오래됐을 수 있음</string>
+    <string name="trust_state_suspended">이 기기에서 일시 중지됨</string>
+    <string name="trust_state_revoked">철회됨</string>
+    <string name="trust_state_recovery_pending">새 키 확인 대기</string>
+    <string name="scan_progress">읽은 코드 조각: %2$s개 중 %1$s개</string>
+    <string name="scan_reading">코드 읽는 중</string>
+</resources>

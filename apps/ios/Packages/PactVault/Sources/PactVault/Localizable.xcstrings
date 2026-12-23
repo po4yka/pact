@@ -10,6 +10,12 @@
             "value" : "Close"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "닫기"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +31,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Action canceled"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작업 취소됨"
           }
         },
         "ru" : {
@@ -44,6 +56,12 @@
             "value" : "Anna and Boris met to link their phones. The edges of a split agreement fit together. Both codes must match on both phones. If one character differs, stop."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna와 Boris는 만나서 휴대전화를 페어링했어요. 나눠 가진 약정서의 가장자리가 서로 맞아요. 두 코드는 두 휴대전화에서 모두 일치해야 해요. 한 글자라도 다르면 중단하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,6 +77,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna sends an encrypted request to the phone she linked with Boris. It names the recipient, the amount and the deadline for a reply."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna는 전에 Boris의 것으로 페어링한 휴대전화에 암호화된 요청을 보내요. 요청에는 받는 사람, 금액, 응답 기한이 적혀 있어요."
           }
         },
         "ru" : {
@@ -78,6 +102,12 @@
             "value" : "At the last check, Pact retained recipient key version %@."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 확인 때 Pact는 수신 키 버전 %@도 보관하고 있었어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -93,6 +123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뒤로"
           }
         },
         "ru" : {
@@ -112,6 +148,12 @@
             "value" : "Both phones show the same sample code. 2, 4, 7."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 휴대전화에 같은 예시 코드가 표시돼요. 2, 4, 7."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -127,6 +169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes kept for open requests"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "열린 요청용으로 보관 중인 바이트"
           }
         },
         "ru" : {
@@ -146,6 +194,12 @@
             "value" : "Canceled"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -161,6 +215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cleanup keeps the history of decisions and does not make room for new records."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정리해도 결정 내역은 남고, 새 기록을 위한 공간은 생기지 않아요."
           }
         },
         "ru" : {
@@ -180,6 +240,12 @@
             "value" : "Exchange is off in the release version. The protocol profiles still need approval."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "출시 버전에서는 교환이 꺼져 있어요. 프로토콜 프로필은 아직 승인이 필요해요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -195,6 +261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "How can you check a request for money? This example does not link phones or send requests."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "돈을 보내 달라는 요청은 어떻게 확인할 수 있을까요? 이 예시는 휴대전화를 페어링하거나 요청을 보내지 않아요."
           }
         },
         "ru" : {
@@ -214,6 +286,12 @@
             "value" : "In this test version, you can set up a vault, pair with a contact and send requests. The exercises use sample data. They never link phones or send requests."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 테스트 버전에서는 보관함을 설정하고, 연락처와 페어링하고, 요청을 보낼 수 있어요. 연습에는 예시 데이터를 사용해요. 연습에서는 휴대전화를 페어링하거나 요청을 보내지 않아요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -229,6 +307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Key version %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키 버전 %@"
           }
         },
         "ru" : {
@@ -248,6 +332,12 @@
             "value" : "Pact encrypts the saved data with a new key. Your data stays. You cannot return to the previous key."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 저장된 데이터를 새 키로 암호화해요. 데이터는 그대로 남아요. 이전 키로 되돌릴 수 없어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -263,6 +353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Records"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록"
           }
         },
         "ru" : {
@@ -282,6 +378,12 @@
             "value" : "Records kept for open requests"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "열린 요청용으로 보관 중인 기록"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -297,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotate the encryption key?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화 키를 교체할까요?"
           }
         },
         "ru" : {
@@ -316,6 +424,12 @@
             "value" : "Storage, bytes"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장 공간(바이트)"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -331,6 +445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The answer is no."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대답은 ‘아니요’."
           }
         },
         "ru" : {
@@ -350,6 +470,12 @@
             "value" : "Cancel"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -365,6 +491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change not confirmed"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경 확인 안 됨"
           }
         },
         "ru" : {
@@ -384,6 +516,12 @@
             "value" : "Changing the encryption key"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화 키 변경 중"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -399,6 +537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Changing the recipient key"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 키 변경 중"
           }
         },
         "ru" : {
@@ -418,6 +562,12 @@
             "value" : "Check again"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 확인"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -433,6 +583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check recipient key storage"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 키 저장 상태 확인"
           }
         },
         "ru" : {
@@ -452,6 +608,12 @@
             "value" : "Check the last change"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 변경 확인"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -467,6 +629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check the terms and the deadline. Approval applies only to that request. It cannot rule out fraud."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조건과 기한을 확인하세요. 승인은 해당 요청에만 적용돼요. 사기 가능성을 배제하지는 못해요."
           }
         },
         "ru" : {
@@ -486,6 +654,12 @@
             "value" : "Check your passcode in Settings. Pact needs a passcode to protect the vault on this device."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 암호를 확인하세요. 이 기기의 보관함을 보호하려면 암호가 필요해요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -501,6 +675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Checking recipient key storage"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 키 저장소 확인 중"
           }
         },
         "ru" : {
@@ -520,6 +700,12 @@
             "value" : "Checking vault"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 확인 중"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -535,6 +721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compare."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교."
           }
         },
         "ru" : {
@@ -554,6 +746,12 @@
             "value" : "Continue setup"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 계속"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -569,6 +767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue setup on this device."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에서 설정을 계속하세요."
           }
         },
         "ru" : {
@@ -588,6 +792,12 @@
             "value" : "Continuing setup"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 계속하는 중"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -603,6 +813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create vault"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 만들기"
           }
         },
         "ru" : {
@@ -622,6 +838,12 @@
             "value" : "Creating vault"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 만드는 중"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -637,6 +859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Decide."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결정."
           }
         },
         "ru" : {
@@ -656,6 +884,12 @@
             "value" : "Device authentication is temporarily unavailable. Check again later."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 인증을 일시적으로 사용할 수 없어요. 나중에 다시 확인하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -671,6 +905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Device support"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 지원"
           }
         },
         "ru" : {
@@ -690,6 +930,12 @@
             "value" : "Encryption key changed."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화 키가 변경됐어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -705,6 +951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exact terms."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정확한 조건."
           }
         },
         "ru" : {
@@ -724,6 +976,12 @@
             "value" : "Example · %lld of %lld"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 · %lld/%lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -739,6 +997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Familiar voice."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "익숙한 목소리."
           }
         },
         "ru" : {
@@ -758,6 +1022,12 @@
             "value" : "Family"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가족"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -773,6 +1043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Go to vault"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함으로 이동"
           }
         },
         "ru" : {
@@ -792,6 +1068,12 @@
             "value" : "Haptic feedback"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "햅틱 피드백"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -807,6 +1089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "How Pact works"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 작동 방식"
           }
         },
         "ru" : {
@@ -826,6 +1114,12 @@
             "value" : "In Settings, open Face ID & Passcode and turn on a passcode."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 ‘Face ID 및 암호’를 열고 암호를 켜세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -841,6 +1135,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Settings, open Touch ID & Passcode and turn on a passcode."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 ‘Touch ID 및 암호’를 열고 암호를 켜세요."
           }
         },
         "ru" : {
@@ -860,6 +1160,12 @@
             "value" : "In Settings, turn on a device passcode."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 기기 암호를 켜세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -875,6 +1181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In this version, you can set up a vault on your phone. The exercises use sample data. They never link phones or send requests."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 버전에서는 휴대전화에 보관함을 설정할 수 있어요. 연습에는 예시 데이터를 사용해요. 휴대전화를 페어링하거나 요청을 보내지 않아요."
           }
         },
         "ru" : {
@@ -894,6 +1206,12 @@
             "value" : "Key for incoming requests"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "들어오는 요청용 키"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -909,6 +1227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "It starts"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작은"
           }
         },
         "ru" : {
@@ -928,6 +1252,12 @@
             "value" : "Lock vault"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 잠금"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -943,6 +1273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Locking the vault discards the unsaved name."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함을 잠그면 저장하지 않은 이름이 삭제돼요."
           }
         },
         "ru" : {
@@ -962,6 +1298,12 @@
             "value" : "Meet."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "만남."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -977,6 +1319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "My vault"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 보관함"
           }
         },
         "ru" : {
@@ -996,6 +1344,12 @@
             "value" : "Next scene"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 장면"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1011,6 +1365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "One request."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청 하나."
           }
         },
         "ru" : {
@@ -1030,6 +1390,12 @@
             "value" : "Open on this device"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에서 열림"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1042,6 +1408,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -1064,6 +1436,12 @@
             "value" : "Pact cannot access the vault. Unlock your device and check again."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 보관함에 접근할 수 없어요. 기기를 잠금 해제하고 다시 확인하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1079,6 +1457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact cannot read this format. Check the vault again."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 이 형식을 읽을 수 없어요. 보관함을 다시 확인하세요."
           }
         },
         "ru" : {
@@ -1098,6 +1482,12 @@
             "value" : "Pact cannot verify the vault. Keep the data and check the device again."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 보관함을 확인할 수 없어요. 데이터를 유지하고 기기를 다시 확인하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1113,6 +1503,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact checks again when you return."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "돌아오면 Pact가 다시 확인해요."
           }
         },
         "ru" : {
@@ -1132,6 +1528,12 @@
             "value" : "Pact could not complete the operation. Try again."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 작업을 완료하지 못했어요. 다시 시도하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1147,6 +1549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact stores your encrypted data on this device."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact는 암호화한 데이터를 이 기기에 저장해요."
           }
         },
         "ru" : {
@@ -1166,6 +1574,12 @@
             "value" : "Pause"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일시 중지"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personal"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인"
           }
         },
         "ru" : {
@@ -1200,6 +1620,12 @@
             "value" : "Play"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재생"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1215,6 +1641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preferences"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "환경설정"
           }
         },
         "ru" : {
@@ -1234,6 +1666,12 @@
             "value" : "Read a sample reply"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 응답 읽기"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1249,6 +1687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Real request?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진짜 요청일까요?"
           }
         },
         "ru" : {
@@ -1268,6 +1712,12 @@
             "value" : "Recipient key changed."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 키가 변경됐어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1283,6 +1733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotate encryption key"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화 키 교체"
           }
         },
         "ru" : {
@@ -1302,6 +1758,12 @@
             "value" : "Rotate key"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키 교체"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1317,6 +1779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotate recipient key"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 키 교체"
           }
         },
         "ru" : {
@@ -1336,6 +1804,12 @@
             "value" : "Rotate the recipient key?"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 키를 교체할까요?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1351,6 +1825,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save name"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름 저장"
           }
         },
         "ru" : {
@@ -1370,6 +1850,12 @@
             "value" : "Saved name"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 이름"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1385,6 +1871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saving name"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름 저장 중"
           }
         },
         "ru" : {
@@ -1404,6 +1896,12 @@
             "value" : "See an example"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 보기"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1419,6 +1917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Set a device passcode"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 암호 설정"
           }
         },
         "ru" : {
@@ -1438,6 +1942,12 @@
             "value" : "Setup is incomplete"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정이 완료되지 않음"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1453,6 +1963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sign-in canceled"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인증 취소됨"
           }
         },
         "ru" : {
@@ -1472,6 +1988,12 @@
             "value" : "Signed reply."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명된 응답."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1487,6 +2009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Someone who sounds like Boris calls Anna and asks her to transfer money. She hangs up. How can she check who made the request?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boris와 목소리가 비슷한 사람이 Anna에게 전화해 돈을 보내 달라고 해요. Anna는 전화를 끊어요. 누가 요청했는지 어떻게 확인할 수 있을까요?"
           }
         },
         "ru" : {
@@ -1506,6 +2034,12 @@
             "value" : "Stored data"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 데이터"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1521,6 +2055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The change may be saved. Unlock the vault to check it. Pact will not repeat the change."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경 사항이 저장됐을 수 있어요. 보관함을 잠금 해제해 확인하세요. Pact는 변경을 반복하지 않아요."
           }
         },
         "ru" : {
@@ -1540,6 +2080,12 @@
             "value" : "The encryption key protects data on this device. Changing it keeps your saved data."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화 키는 이 기기의 데이터를 보호해요. 키를 바꿔도 저장한 데이터는 남아요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1555,6 +2101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The number increases when you change the key."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키를 변경하면 숫자가 올라가요."
           }
         },
         "ru" : {
@@ -1574,6 +2126,12 @@
             "value" : "The previous key can only receive requests for up to 24 hours. A restart, an uncertain clock or another rotation ends this period immediately. After that, Pact cannot open requests for the previous key."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 키는 최대 24시간 동안 요청을 받는 데만 쓸 수 있어요. 다시 시작하거나, 시계가 불확실하거나, 키를 한 번 더 교체하면 이 기간은 바로 끝나요. 그 뒤에는 Pact가 이전 키로 온 요청을 열 수 없어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1589,6 +2147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The recipient key opens incoming requests. A separate key protects stored data."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 키는 받은 요청을 여는 데 써요. 저장된 데이터는 별도의 키가 보호해요."
           }
         },
         "ru" : {
@@ -1608,6 +2172,12 @@
             "value" : "The saved name changed. Select a name again or use the saved name."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 이름이 바뀌었어요. 이름을 다시 선택하거나 저장된 이름을 사용하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1623,6 +2193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The phone Anna linked to Boris signed a refusal for this request. Anna sends no money."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna가 Boris의 것으로 페어링한 휴대전화가 이 요청에 대한 거절에 서명했어요. Anna는 돈을 보내지 않아요."
           }
         },
         "ru" : {
@@ -1642,6 +2218,12 @@
             "value" : "The stored recipient key matches this vault."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 수신 키가 이 보관함과 일치해요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1657,6 +2239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The vault changed. Unlock it again."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함이 변경됐어요. 다시 잠금 해제하세요."
           }
         },
         "ru" : {
@@ -1676,6 +2264,12 @@
             "value" : "The vault is locked. Check it again to unlock it."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함이 잠겨 있어요. 잠금 해제하려면 다시 확인하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1691,6 +2285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "These checks do not test access to the vault."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 점검은 보관함 접근을 시험하지 않아요."
           }
         },
         "ru" : {
@@ -1710,6 +2310,12 @@
             "value" : "This device has no protected hardware for keys. The vault keeps its keys in the system keychain."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에는 키를 위한 보호 하드웨어가 없어요. 보관함은 키를 시스템 키체인에 보관해요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1725,6 +2331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This device has protected hardware for keys. Signing keys need a separate check."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에는 키를 위한 보호 하드웨어가 있어요. 서명 키는 별도 확인이 필요해요."
           }
         },
         "ru" : {
@@ -1744,6 +2356,12 @@
             "value" : "This name helps you identify the vault on this device."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 이름은 이 기기의 보관함을 알아보는 데 써요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1759,6 +2377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This setting applies until you restart Pact."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 설정은 Pact를 다시 시작할 때까지 적용돼요."
           }
         },
         "ru" : {
@@ -1778,6 +2402,12 @@
             "value" : "This vault uses an earlier format. Upgrade it to use the journal. After the upgrade, older versions of Pact cannot open it. You cannot undo the upgrade."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 보관함은 이전 형식을 사용해요. 기록장을 사용하려면 업그레이드하세요. 업그레이드 후에는 이전 버전의 Pact에서 열 수 없어요. 업그레이드는 되돌릴 수 없어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1793,6 +2423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This vault uses the current format. The journal shows only local records. Exchange is off in the release version."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 보관함은 현재 형식을 사용해요. 기록장에는 로컬 기록만 표시돼요. 출시 버전에서는 교환이 꺼져 있어요."
           }
         },
         "ru" : {
@@ -1812,6 +2448,12 @@
             "value" : "To see the vault format, unlock the vault and open Local journal. Preparing the journal upgrades a vault in an earlier format."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 형식을 보려면 보관함을 잠금 해제하고 ‘로컬 기록장’을 여세요. 기록장을 준비하면 이전 형식의 보관함이 업그레이드돼요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1827,6 +2469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try again"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 시도"
           }
         },
         "ru" : {
@@ -1846,6 +2494,12 @@
             "value" : "Try it"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1861,6 +2515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try sample codes"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 코드 사용해 보기"
           }
         },
         "ru" : {
@@ -1880,6 +2540,12 @@
             "value" : "Unlock vault"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 잠금 해제"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1895,6 +2561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unlocking vault"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 잠금 해제 중"
           }
         },
         "ru" : {
@@ -1914,6 +2586,12 @@
             "value" : "Unsaved change"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장 안 된 변경 사항"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1929,6 +2607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use biometric authentication or your device passcode."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생체 인증이나 기기 암호를 사용하세요."
           }
         },
         "ru" : {
@@ -1948,6 +2632,12 @@
             "value" : "Use saved name"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 이름 사용"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1963,6 +2653,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use your device passcode."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 암호를 사용하세요."
           }
         },
         "ru" : {
@@ -1982,6 +2678,12 @@
             "value" : "Vault"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1997,6 +2699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vault checked. Review the current values. Pact did not repeat the change."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함을 확인했어요. 현재 값을 검토하세요. Pact는 변경을 반복하지 않았어요."
           }
         },
         "ru" : {
@@ -2016,6 +2724,12 @@
             "value" : "Vault locked"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 잠김"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2031,6 +2745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vault name"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 이름"
           }
         },
         "ru" : {
@@ -2050,6 +2770,12 @@
             "value" : "Vault name saved."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 이름을 저장했어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2065,6 +2791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vault unavailable"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함을 사용할 수 없음"
           }
         },
         "ru" : {
@@ -2084,6 +2816,12 @@
             "value" : "What if the reply"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "응답이"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2099,6 +2837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Work"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업무"
           }
         },
         "ru" : {
@@ -2118,6 +2862,12 @@
             "value" : "Your local vault"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 보관함"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2133,6 +2883,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your vault is locked. You can try again when you are ready."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함이 잠겨 있어요. 준비되면 다시 시도할 수 있어요."
           }
         },
         "ru" : {
@@ -2152,6 +2908,12 @@
             "value" : "in person."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 만나서."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2167,6 +2929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "is yes?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘예’라면?"
           }
         },
         "ru" : {
@@ -2186,6 +2954,12 @@
             "value" : "yourself."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해 보세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2201,6 +2975,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Local journal"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 기록장"
           }
         },
         "ru" : {
@@ -2220,6 +3000,12 @@
             "value" : "Not prepared"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비 안 됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2235,6 +3021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prepared"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비됨"
           }
         },
         "ru" : {
@@ -2254,6 +3046,12 @@
             "value" : "Local journal prepared."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 기록장을 준비했어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2269,6 +3067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No local contacts."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 연락처가 없어요."
           }
         },
         "ru" : {
@@ -2288,6 +3092,12 @@
             "value" : "Prepare a private journal for contact restrictions and request history on this device."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연락처 제한과 요청 기록을 위한 비공개 기록장을 이 기기에 준비하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2303,6 +3113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparing journal"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록장 준비 중"
           }
         },
         "ru" : {
@@ -2322,6 +3138,12 @@
             "value" : "Prepare journal"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록장 준비"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2337,6 +3159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The upgrade does not import trial data or enable public exchange."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업그레이드해도 시험 데이터를 가져오거나 공개 교환을 켜지 않아요."
           }
         },
         "ru" : {
@@ -2356,6 +3184,12 @@
             "value" : "Upgrade this vault?"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 보관함을 업그레이드할까요?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2371,6 +3205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upgrade vault"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 업그레이드"
           }
         },
         "ru" : {
@@ -2390,6 +3230,12 @@
             "value" : "Older versions of Pact will no longer open this vault."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 버전의 Pact에서는 이 보관함을 더 이상 열 수 없어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2405,6 +3251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Received request"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "받은 요청"
           }
         },
         "ru" : {
@@ -2424,6 +3276,12 @@
             "value" : "Sent request"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보낸 요청"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2439,6 +3297,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deadline"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기한"
           }
         },
         "ru" : {
@@ -2458,6 +3322,12 @@
             "value" : "Active"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "활성"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2473,6 +3343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suspended"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일시 중지됨"
           }
         },
         "ru" : {
@@ -2492,6 +3368,12 @@
             "value" : "Revoked"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "철회됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2507,6 +3389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Awaiting review"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검토 대기"
           }
         },
         "ru" : {
@@ -2526,6 +3414,12 @@
             "value" : "Awaiting reply"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "응답 대기"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2541,6 +3435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Approved"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "승인됨"
           }
         },
         "ru" : {
@@ -2560,6 +3460,12 @@
             "value" : "Declined"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "거절됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2575,6 +3481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expired"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기한 만료"
           }
         },
         "ru" : {
@@ -2594,6 +3506,12 @@
             "value" : "Invalidated by a trust change"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신뢰 변경으로 무효화됨"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2609,6 +3527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Access history"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "접근 내역"
           }
         },
         "ru" : {
@@ -2628,6 +3552,12 @@
             "value" : "A new review is required. No answer has been saved."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새로 검토해야 해요. 저장된 응답은 없어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2643,6 +3573,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wait for an answer. Do not repeat the request."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "응답을 기다리세요. 요청을 반복하지 마세요."
           }
         },
         "ru" : {
@@ -2662,6 +3598,12 @@
             "value" : "An answer was saved. Do not sign again. Delivery is unavailable here."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "응답이 저장됐어요. 다시 서명하지 마세요. 여기서는 전달할 수 없어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2677,6 +3619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check the saved result."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 결과를 확인하세요."
           }
         },
         "ru" : {
@@ -2696,6 +3644,12 @@
             "value" : "Lock and reopen the vault to check the saved state."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함을 잠갔다가 다시 열어 저장된 상태를 확인하세요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2711,6 +3665,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resolve the access restriction before a new request."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 요청 전에 접근 제한을 해결하세요."
           }
         },
         "ru" : {
@@ -2730,6 +3690,12 @@
             "value" : "The journal is almost full. A new entry may not fit."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록장이 거의 가득 찼어요. 새 항목이 들어가지 않을 수 있어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2745,6 +3711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes eligible for removal"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삭제할 수 있는 바이트"
           }
         },
         "ru" : {
@@ -2764,6 +3736,12 @@
             "value" : "Journal capacity"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록장 용량"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2779,6 +3757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostics"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진단"
           }
         },
         "ru" : {
@@ -2798,6 +3782,12 @@
             "value" : "Device checks"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 점검"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2813,6 +3803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share build report"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빌드 보고서 공유"
           }
         },
         "ru" : {
@@ -2832,6 +3828,12 @@
             "value" : "Pact could not read the core version."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 코어 버전을 읽을 수 없었어요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2847,6 +3849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Build report"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빌드 보고서"
           }
         },
         "ru" : {
@@ -2866,6 +3874,12 @@
             "value" : "Only the text in this section is shared. Device checks stay on this phone."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 섹션의 텍스트만 공유돼요. 기기 점검 결과는 이 휴대전화에 남아요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2881,6 +3895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete request and reply data?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청 및 응답 데이터를 삭제할까요?"
           }
         },
         "ru" : {
@@ -2900,6 +3920,12 @@
             "value" : "Delete data of closed entries"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종료된 항목의 데이터 삭제"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2915,6 +3941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Request and reply data deleted."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청 및 응답 데이터를 삭제했어요."
           }
         },
         "ru" : {
@@ -2934,6 +3966,12 @@
             "value" : "Days after deadline before automatic cleanup"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 정리까지 기한 후 일수"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2949,6 +3987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This permanently removes request and reply data for closed entries, even recent ones. Pending operations and replies still available for delivery are kept."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 항목을 포함해 종료된 항목의 요청 및 응답 데이터가 영구 삭제돼요. 대기 중인 작업과 아직 전달할 수 있는 응답은 보관돼요."
           }
         },
         "ru" : {
@@ -2968,6 +4012,12 @@
             "value" : "A local name does not verify this contact."
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 이름은 이 연락처를 확인해 주지 않아요."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2983,6 +4033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A restart or a clock change can close the time window early. Reopen the vault to check the current state."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 시작하거나 시계를 바꾸면 허용 시간이 일찍 끝날 수 있어요. 보관함을 다시 열어 현재 상태를 확인하세요."
           }
         },
         "ru" : {

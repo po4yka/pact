@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">직접 만나 키를 확인했어요</string>
+    <string name="preview_fact_device">Boris의 허용된 기기에서 온 응답이에요</string>
+    <string name="preview_fact_request">이 송금 정보가 담긴 요청이 확인됐어요</string>
+    <string name="preview_fact_fresh">현재 요청에 대한 응답이에요</string>
+    <string name="preview_fact_check">새로 확인해야 해요</string>
+    <string name="preview_fact_check_detail">Pact가 이 연락처의 현재 키 데이터를 가져오지 못했어요.</string>
+
+    <string name="preview_section_terms">조건</string>
+    <string name="preview_section_result">결과</string>
+    <string name="preview_term_amount">금액</string>
+    <string name="preview_term_payee">받는 사람</string>
+    <string name="preview_term_account">계좌</string>
+    <string name="preview_term_purpose">용도</string>
+    <string name="preview_term_answer_by">응답 기한</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">12월 임대료, 2층 아파트</string>
+    <string name="preview_value_answer_by">2026년 12월 2일 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Boris의 Pixel</string>
+</resources>

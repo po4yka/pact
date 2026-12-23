@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">보관함 접근 인증</string>
+    <string name="vault_prompt_subtitle">이 키 작업에는 생체 인식이나 기기 인증 정보를 사용하세요.</string>
+    <string name="tab_vault">보관함</string>
+    <string name="shortcut_open">Pact 열기</string>
+    <string name="shortcut_lock_short">보관함 잠금</string>
+    <string name="shortcut_lock_long">보관함 잠금</string>
+    <string name="preview_payment">송금 요청 미리보기</string>
+    <string name="contacts_prompt_title">저장된 연락처 열기</string>
+    <string name="tab_examples">예시</string>
+    <string name="tab_codes">코드</string>
+    <string name="tab_settings">설정</string>
+    <string name="practice_contacts">연락처 열기</string>
+    <string name="practice_requests">요청 열기</string>
+    <string name="settings_practice">연습</string>
+    <string name="settings_help">도움말</string>
+    <string name="practice_finish">연습 종료</string>
+    <string name="practice_codes">예시 코드 비교</string>
+    <string name="practice_replies">예시 응답 읽기</string>
+    <string name="system_settings">Pact의 시스템 설정</string>
+    <string name="about_pact">Pact 정보</string>
+    <string name="mode_trial">시험 모드예요. 페어링하거나 테스트 교환을 재개하려면 ‘연락처’를 여세요.</string>
+    <string name="mode_local">로컬 모드예요. 예시 응답을 사용해 보세요. 초안은 미리 볼 수 있지만 보낼 수는 없어요.</string>
+    <string name="import_lock">화면 잠금을 설정한 후 공유 항목을 다시 여세요.</string>
+    <string name="import_unavailable">Pact가 이 항목을 열 수 없었어요. 화면 녹화 중이면 중지한 후 항목을 다시 여세요.</string>
+    <string name="import_retry">다시 열기</string>
+    <string name="import_close">닫기</string>
+</resources>
