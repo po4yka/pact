@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Nuova richiesta</string>
+    <string name="camera_unavailable">Pact ora non riesce a leggere i codici con la fotocamera. Chiudi questa schermata e riprova, oppure usa un file se questa schermata lo consente.</string>
+    <string name="welcome_practice_text">In questa versione di test puoi configurare una cassaforte, fare l’abbinamento con un contatto e inviare richieste. Gli esercizi usano dati di esempio. Non collegano mai telefoni e non inviano richieste.</string>
+</resources>

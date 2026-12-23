@@ -145,8 +145,8 @@
     <string name="waiting_for_file">正在等待文件</string>
     <string name="show_current_code">显示当前代码</string>
     <string name="code_unavailable">代码不可用。结束此测试。</string>
-    <string name="first_code">比对 1/2 · 公开数据</string>
-    <string name="second_code">比对 2/2 · 加密数据</string>
+    <string name="first_code">第 1 项比对，共 2 项 · 公开数据</string>
+    <string name="second_code">第 2 项比对，共 2 项 · 加密数据</string>
     <string name="contact_approved">已配对设备确认了测试联系人核查</string>
     <string name="contact_declined">已配对设备拒绝了测试联系人核查</string>
     <string name="paired_device">已配对设备\n%1$s</string>
