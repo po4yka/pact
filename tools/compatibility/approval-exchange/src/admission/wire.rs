@@ -45,7 +45,7 @@ struct Address {
 fn object(sender: &Card, address: &Address, kind: u64, body: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
     let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
     w.array(11)?;
-    w.text("Pact/SignedObject/1")?;
+    w.text("Pact/Trial/SignedObject/1")?;
     for n in [1, 1, kind, 1] {
         w.uint(n)?;
     }

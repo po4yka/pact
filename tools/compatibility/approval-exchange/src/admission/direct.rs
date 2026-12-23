@@ -104,7 +104,7 @@ impl State {
                 let now = flight.now(self)?;
                 let request = pair.request(now)?;
                 self.deadline = Some(deadline::Window::start(request.request.expires_at, now)?);
-                let msg = request.to_be_signed()?;
+                let msg = request.trial_to_be_signed()?;
                 let content = self.sign_check(flight, &msg)?;
                 pair.bind(&content, true, flight.now(self)?)?;
                 self.output = self.seal(remote, true, &content)?;

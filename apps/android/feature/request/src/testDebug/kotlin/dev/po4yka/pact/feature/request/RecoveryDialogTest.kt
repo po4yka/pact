@@ -55,7 +55,7 @@ class RecoveryDialogTest {
             }
         }
         compose
-            .onNodeWithText("This archive has no device card.", substring = true)
+            .onNodeWithText("Pair again in person with each contact.", substring = true)
             .assertIsDisplayed()
         compose.onNodeWithText("Check the old revocation file").assertDoesNotExist()
         compose.onNodeWithText("Pair with a contact").performClick()

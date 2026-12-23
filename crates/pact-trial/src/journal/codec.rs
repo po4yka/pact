@@ -56,7 +56,7 @@ impl Journal {
             return Err(Rejected);
         }
         let mut r = Reader::new(&original);
-        let version = read_layout(&mut r)?;
+        let (version, old_labels) = read_layout(&mut r)?;
         let profile = Profile {
             card: r.bytes(8192)?.to_vec(),
             seed: Zeroizing::new(r.fixed()?),
@@ -65,15 +65,10 @@ impl Journal {
         let mut journal = Self {
             profile: Some(profile),
             approved: flag(&mut r)?,
+            old_labels,
             ..Self::default()
         };
-        for _ in 0..r.array_in(0..=MAX_PINS)? {
-            let pin = Pin::read(&mut r, version)?;
-            if journal.pins.iter().any(|p| p.id == pin.id) {
-                return Err(Rejected);
-            }
-            journal.pins.push(pin);
-        }
+        journal.read_pins(&mut r, version)?;
         for _ in 0..r.array_in(0..=MAX_ROWS)? {
             journal
                 .rows
@@ -84,6 +79,13 @@ impl Journal {
             if !journal.seen.insert((r.fixed()?, r.fixed()?)) {
                 return Err(Rejected);
             }
+        }
+        if old_labels {
+            if version >= 2 {
+                journal.read_old_extension(&mut r)?;
+            }
+            journal.original = original;
+            return Ok(journal);
         }
         journal.read_extra(&mut r, version)?;
         r.finish()?;
@@ -130,6 +132,29 @@ impl Journal {
         for _ in 0..r.array_in(0..=32)? {
             self.save_link(r.bytes(crate::devices::MAX_NOTICE)?.to_vec(), true)?;
         }
+        self.read_restored(r)
+    }
+
+    fn read_pins(&mut self, r: &mut Reader<'_>, version: u64) -> Result<()> {
+        for _ in 0..r.array_in(0..=MAX_PINS)? {
+            let pin = Pin::read(r, version)?;
+            if self.pins.iter().any(|p| p.id == pin.id) {
+                return Err(Rejected);
+            }
+            self.pins.push(pin);
+        }
+        Ok(())
+    }
+
+    /// Skips the device links: their signatures use production labels.
+    fn read_old_extension(&mut self, r: &mut Reader<'_>) -> Result<()> {
+        for _ in 0..r.array_in(0..=32)? {
+            r.bytes(crate::devices::MAX_NOTICE)?;
+        }
+        self.read_restored(r)
+    }
+
+    fn read_restored(&mut self, r: &mut Reader<'_>) -> Result<()> {
         let restored = r.bytes(LIMIT)?;
         if !restored.is_empty() {
             crate::archive::validate(restored)?;
@@ -186,7 +211,7 @@ impl Journal {
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
         let (fields, version) = self.layout();
         w.array(fields)?;
-        w.uint(version)?;
+        w.uint(version.saturating_add(TRIAL_LABELS))?;
         w.bytes(&profile.card)?;
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;
@@ -356,7 +381,11 @@ impl TrialHistory {
     }
 }
 
-fn read_layout(r: &mut Reader<'_>) -> Result<u64> {
+/// Added to the layout version since the signatures use only trial labels.
+const TRIAL_LABELS: u64 = 8;
+
+/// Returns the layout version and true for a journal with production labels.
+fn read_layout(r: &mut Reader<'_>) -> Result<(u64, bool)> {
     let version = match r.array_in(7..=15)? {
         7 => 1,
         9 => 2,
@@ -367,6 +396,9 @@ fn read_layout(r: &mut Reader<'_>) -> Result<u64> {
         15 => 7,
         _ => return Err(Rejected),
     };
-    r.require(version)?;
-    Ok(version)
+    match r.uint()? {
+        found if found == version => Ok((version, true)),
+        found if found == version.saturating_add(TRIAL_LABELS) => Ok((version, false)),
+        _ => Err(Rejected),
+    }
 }

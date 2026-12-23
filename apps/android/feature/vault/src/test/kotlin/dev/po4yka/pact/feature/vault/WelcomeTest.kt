@@ -7,6 +7,7 @@ import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
@@ -63,6 +64,31 @@ class WelcomeTest {
         assertNull(empty.copy(operation = VaultOperation.CHECK).welcome(page))
         assertNull(empty.copy(error = PactErrorCategory.STORAGE_FAILURE).welcome(page))
         assertNull(empty.copy(needsReconciliation = true).welcome(page))
+    }
+
+    @Test
+    fun onlyTheFirstVaultCheckCoversTheVaultScreen() {
+        val state = mutableStateOf(VaultUiState())
+        val guide = WelcomeGuide()
+        var covered = false
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                WelcomeOrVault(guide, state.value, WelcomeActions({}, { covered = it })) {
+                    Text("Vault screen")
+                }
+            }
+        }
+        compose.onNodeWithText("Vault screen").assertDoesNotExist()
+        compose.runOnIdle { assertTrue(covered) }
+        state.value = VaultUiState(entry = VaultEntry.CREATE)
+        compose.onNodeWithText("Vault screen").assertDoesNotExist()
+        state.value = VaultUiState()
+        compose.onNodeWithText("Vault screen").assertDoesNotExist()
+        state.value = VaultUiState(entry = VaultEntry.UNLOCK)
+        compose.onNodeWithText("Vault screen").assertIsDisplayed()
+        state.value = VaultUiState()
+        compose.onNodeWithText("Vault screen").assertIsDisplayed()
+        compose.runOnIdle { assertTrue(!covered) }
     }
 
     private fun show(dark: Boolean = false, mode: String? = null) {

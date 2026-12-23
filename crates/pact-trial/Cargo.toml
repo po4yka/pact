@@ -19,7 +19,7 @@ pact-trust.workspace = true
 pact-types.workspace = true
 pact-codec.workspace = true
 pact-crypto.workspace = true
-pact-protocol.workspace = true
+pact-protocol = { workspace = true, features = ["trial"] }
 uniffi.workspace = true
 zeroize.workspace = true
 

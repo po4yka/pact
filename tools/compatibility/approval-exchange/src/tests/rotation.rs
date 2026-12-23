@@ -198,7 +198,7 @@ fn exchange(end: End) {
         .unwrap();
 
     let time = crate::session::now(&a.session, [1; 32]).unwrap();
-    let request = pair.request(time).unwrap().to_be_signed().unwrap();
+    let request = pair.request(time).unwrap().trial_to_be_signed().unwrap();
     let mut bound = pair.bind(&signed(&a, &request), true, time).unwrap();
     let pins = pair.reply_pins(false);
     let message = pins

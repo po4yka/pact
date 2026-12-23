@@ -4583,31 +4583,60 @@
         }
       }
     },
-    "This archive has no device card. Ask each contact to block your old phone and pair again in person." : {
+    "Pair again in person with each contact. If these records come from a phone that you lost, also ask each contact to block that phone." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This archive has no device card. Ask each contact to block your old phone and pair again in person."
+            "value" : "Pair again in person with each contact. If these records come from a phone that you lost, also ask each contact to block that phone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questo archivio non ha una scheda dispositivo. Chiedi a ogni contatto di bloccare il tuo vecchio telefono e rifai l’abbinamento di persona."
+            "value" : "Rifai l’abbinamento di persona con ogni contatto. Se questi record provengono da un telefono che hai perso, chiedi anche a ogni contatto di bloccare quel telefono."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 아카이브에는 기기 카드가 없어요. 각 연락처에게 이전 휴대전화를 차단하고 직접 만나 다시 페어링해 달라고 요청하세요."
+            "value" : "직접 만나 각 연락처와 다시 페어링하세요. 이 기록이 잃어버린 휴대전화에서 온 것이라면, 각 연락처에게 그 휴대전화를 차단해 달라고도 요청하세요."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В этом архиве нет карточки устройства. Попросите каждого контакта заблокировать старый телефон и выполните сопряжение заново при личной встрече."
+            "value" : "Снова выполните сопряжение с каждым контактом при личной встрече. Если эти записи с потерянного телефона, также попросите каждого контакта заблокировать тот телефон."
+          }
+        }
+      }
+    },
+    "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se un aggiornamento ha rimosso i tuoi contatti, apri “Archivio cifrato” per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 후 연락처가 사라졌다면 ‘암호화한 아카이브’를 열어 이름과 이전 결정을 확인하세요. 차단하지 않은 각 연락처와 다시 페어링하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если после обновления контакты исчезли, откройте раздел «Зашифрованный архив»: там сохранились их имена и прежние решения. Снова выполните сопряжение с каждым контактом, которого вы не блокировали."
           }
         }
       }

@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -46,9 +47,9 @@ internal fun RemoteActions(
     directory: Boolean,
 ) {
     val session = model.persistent as? RemotePairing ?: return
-    val operation = remember(model, book) { DirectoryOperation(model, book) }
+    val operation = retain(model, book) { DirectoryOperation(model, book) }
     val exchange =
-        remember(operation) {
+        retain(operation) {
             RemoteExchange(operation, session) { book.hasIdentity || model.deviceName.accept() }
         }
     val state = exchange.state
@@ -156,7 +157,7 @@ private fun RemoteDetails(state: RemoteProgress) {
     if (state.peer.isNotEmpty() && state.stage !in listOf("second", "preview", "confirm")) {
         var expanded by remember { mutableStateOf(false) }
         TransferButton(R.string.remote_peer) { expanded = !expanded }
-        if (expanded) Text(state.peer)
+        if (expanded) Text(state.peer, Modifier.sensitiveData())
     }
     if (state.stage in listOf("saved", "receipt"))
         Text(stringResource(R.string.remote_method) + " · " + remoteMethodLabel(state.method))
@@ -182,13 +183,13 @@ private fun RemoteConfirmation(exchange: RemoteExchange, state: RemoteProgress) 
             }
         }
         "confirm" -> {
-            Text(state.peer)
+            Text(state.peer, Modifier.sensitiveData())
             Text(stringResource(R.string.remote_method) + " · " + remoteMethodLabel(state.method))
             Text(stringResource(R.string.remote_contact_check))
             RemotePrimary(R.string.remote_sign) { exchange.run(RemoteCommand.SIGN) }
         }
         "preview" -> {
-            Text(state.peer)
+            Text(state.peer, Modifier.sensitiveData())
             RemotePrimary(R.string.remote_endorse, action = exchange::endorse)
         }
     }

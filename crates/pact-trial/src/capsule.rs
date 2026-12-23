@@ -130,7 +130,7 @@ pub(crate) fn decrypt(
 fn info(route: &Route) -> Result<[u8; 64]> {
     let mut w = Writer::default();
     w.array(4)?;
-    w.text("Pact/HPKE/1")?;
+    w.text("Pact/Trial/HPKE/1")?;
     w.uint(2)?;
     w.bytes(route.bundle.as_bytes())?;
     w.uint(route.generation)?;

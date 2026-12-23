@@ -27,7 +27,7 @@ impl Event {
         let body = Zeroizing::new(w.finish());
         let mut w = Writer::default();
         w.array(2)?;
-        w.text("Pact/TrustEvent/1")?;
+        w.text("Pact/Trial/TrustEvent/1")?;
         let mut item = Zeroizing::new(w.finish());
         item.extend_from_slice(&body);
         Ok(Self {
@@ -70,7 +70,7 @@ impl Event {
         };
         let mut w = Writer::default();
         w.array(11)?;
-        w.text("Pact/SignedObject/1")?;
+        w.text("Pact/Trial/SignedObject/1")?;
         for n in [1, 1, 4, 1] {
             w.uint(n)?;
         }

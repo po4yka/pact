@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -241,7 +242,7 @@ private fun RadioContent(
     stopped: (Int) -> Unit,
     scanned: (String) -> Unit,
 ) {
-    Column {
+    Column(Modifier.keepScreenOn()) {
         when {
             !session.central && key != null -> {
                 Text(stringResource(R.string.radio_display))

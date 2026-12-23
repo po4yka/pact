@@ -18,7 +18,7 @@ In the "Evidence" column, "vector" means a row in [protocol/vectors](../vectors/
 | Reflection of a request to its author | The binding checks sender, recipient and relationship against pinned values | [Binding tests](../../crates/pact-protocol/src/signed/tests/bindings.rs) for substituted routes and pins | No shared vector of a complete reflected exchange |
 | Relay of a real request to another person | The object names the responder member and the relationship. The screen shows the terms | Vectors `different recipient` and `different relationship` | A person can still be persuaded by other means |
 | Late answer | A signed deadline and a freshness value | Vector `deadline at the issue time`, binding tests for expiry | The deadline depends on the clock of the device |
-| Message of the trial in production | Separate labels and new keys | None. The trial uses production labels now | Implement [decision 1](../../docs/adr/0049-protocol-freeze.md#decisions) |
+| Message of the trial in production | Separate labels and new keys | Test that a trial signature and a release signature never verify for each other | New keys in the first production installation |
 
 ## Attacks on pairing
 

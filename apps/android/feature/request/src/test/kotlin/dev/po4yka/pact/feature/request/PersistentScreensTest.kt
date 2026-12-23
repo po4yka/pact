@@ -201,9 +201,11 @@ class PersistentScreensTest {
     @Test
     fun aGroupedAccountIsCheckedAndSentWithoutSpaces() {
         val accounts = mutableListOf<String>()
+        val editor = PaymentEditor()
         compose.setContent {
             Themed {
                 PaymentScreen(
+                    editor,
                     preview = {
                         accounts += it.account
                         CLAIM
