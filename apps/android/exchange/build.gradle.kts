@@ -20,9 +20,10 @@ android {
         localeFilters +=
             listOf(
                 "en",
+                "fr",
                 "it",
                 "ru",
-                "fr",
+                "b+es+419",
             )
     }
     packaging.jniLibs.excludes += "**/libpact_ffi.so"
