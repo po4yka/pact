@@ -145,8 +145,8 @@
     <string name="waiting_for_file">파일 대기 중</string>
     <string name="show_current_code">현재 코드 표시</string>
     <string name="code_unavailable">코드를 사용할 수 없어요. 이 테스트를 종료하세요.</string>
-    <string name="first_code">비교 1/2 · 공개 데이터</string>
-    <string name="second_code">비교 2/2 · 암호화된 데이터</string>
+    <string name="first_code">첫 번째 비교(총 2개) · 공개 데이터</string>
+    <string name="second_code">두 번째 비교(총 2개) · 암호화된 데이터</string>
     <string name="contact_approved">페어링한 기기가 테스트 연락 확인을 승인했어요</string>
     <string name="contact_declined">페어링한 기기가 테스트 연락 확인을 거절했어요</string>
     <string name="paired_device">페어링한 기기\n%1$s</string>
