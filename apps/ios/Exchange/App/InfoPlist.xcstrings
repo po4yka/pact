@@ -9,6 +9,12 @@
             "value": "Pact Test"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -23,6 +29,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test uses Face ID or your passcode to sign a test message on this device."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test utilise Face ID ou votre code pour signer un message de test sur cet appareil."
           }
         },
         "ru": {

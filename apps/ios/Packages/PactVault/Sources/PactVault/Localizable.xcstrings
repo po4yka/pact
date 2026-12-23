@@ -10,6 +10,12 @@
             "value" : "Close"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +31,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Action canceled"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Action annulée"
           }
         },
         "ru" : {
@@ -44,6 +56,12 @@
             "value" : "Anna and Boris met to link their phones. The edges of a split agreement fit together. Both codes must match on both phones. If one character differs, stop."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna et Boris se sont rencontrés pour appairer leurs téléphones. Les bords d’un accord coupé en deux s’emboîtent. Les deux codes doivent correspondre sur les deux téléphones. Si un caractère diffère, arrêtez."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,6 +77,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anna sends an encrypted request to the phone she linked with Boris. It names the recipient, the amount and the deadline for a reply."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna envoie une demande chiffrée au téléphone appairé de Boris. La demande indique le bénéficiaire, le montant et l’échéance de la réponse."
           }
         },
         "ru" : {
@@ -78,6 +102,12 @@
             "value" : "At the last check, Pact retained recipient key version %@."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lors de la dernière vérification, Pact avait conservé la version %@ de la clé de destinataire."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -93,6 +123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
           }
         },
         "ru" : {
@@ -112,6 +148,12 @@
             "value" : "Both phones show the same sample code. 2, 4, 7."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les deux téléphones affichent le même code d’exemple. 2, 4, 7."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -127,6 +169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bytes kept for open requests"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Octets réservés aux demandes ouvertes"
           }
         },
         "ru" : {
@@ -146,6 +194,12 @@
             "value" : "Canceled"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulée"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -161,6 +215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cleanup keeps the history of decisions and does not make room for new records."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nettoyage conserve l’historique des décisions et ne libère pas de place pour de nouveaux enregistrements."
           }
         },
         "ru" : {
@@ -180,6 +240,12 @@
             "value" : "Exchange is off in the release version. The protocol profiles still need approval."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’échange est désactivé dans la version publiée. Les profils de protocole doivent encore être approuvés."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -195,6 +261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "How can you check a request for money? This example does not link phones or send requests."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment vérifier une demande d’argent ? Cet exemple n’appaire aucun téléphone et n’envoie aucune demande."
           }
         },
         "ru" : {
@@ -214,6 +286,12 @@
             "value" : "In this test version, you can set up a vault, pair with a contact and send requests. The exercises use sample data. They never link phones or send requests."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans cette version de test, vous pouvez configurer un coffre, appairer un contact et envoyer des demandes. Les exercices utilisent des données d’exemple. Ils n’appairent jamais de téléphones et n’envoient jamais de demandes."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -229,6 +307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Key version %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version de clé %@"
           }
         },
         "ru" : {
@@ -248,6 +332,12 @@
             "value" : "Pact encrypts the saved data with a new key. Your data stays. You cannot return to the previous key."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact chiffre les données enregistrées avec une nouvelle clé. Vos données restent. Vous ne pouvez pas revenir à l’ancienne clé."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -263,6 +353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Records"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrements"
           }
         },
         "ru" : {
@@ -282,6 +378,12 @@
             "value" : "Records kept for open requests"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrements réservés aux demandes ouvertes"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -297,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotate the encryption key?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renouveler la clé de chiffrement ?"
           }
         },
         "ru" : {
@@ -316,6 +424,12 @@
             "value" : "Storage, bytes"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stockage, octets"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -331,6 +445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The answer is no."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse est non."
           }
         },
         "ru" : {
@@ -350,6 +470,12 @@
             "value" : "Cancel"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -365,6 +491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change not confirmed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modification non confirmée"
           }
         },
         "ru" : {
@@ -384,6 +516,12 @@
             "value" : "Changing the encryption key"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changement de la clé de chiffrement"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -399,6 +537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Changing the recipient key"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changement de la clé de destinataire"
           }
         },
         "ru" : {
@@ -418,6 +562,12 @@
             "value" : "Check again"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier de nouveau"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -433,6 +583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check recipient key storage"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier le stockage de la clé de destinataire"
           }
         },
         "ru" : {
@@ -452,6 +608,12 @@
             "value" : "Check the last change"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez la dernière modification"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -467,6 +629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check the terms and the deadline. Approval applies only to that request. It cannot rule out fraud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez les conditions et l’échéance. L’approbation ne vaut que pour cette demande. Elle ne permet pas d’exclure une fraude."
           }
         },
         "ru" : {
@@ -486,6 +654,12 @@
             "value" : "Check your passcode in Settings. Pact needs a passcode to protect the vault on this device."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez votre code dans Réglages. Pact a besoin d’un code pour protéger le coffre sur cet appareil."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -501,6 +675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Checking recipient key storage"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification du stockage de la clé de destinataire"
           }
         },
         "ru" : {
@@ -520,6 +700,12 @@
             "value" : "Checking vault"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification du coffre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -535,6 +721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compare."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparez."
           }
         },
         "ru" : {
@@ -554,6 +746,12 @@
             "value" : "Continue setup"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poursuivre la configuration"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -569,6 +767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue setup on this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poursuivez la configuration sur cet appareil."
           }
         },
         "ru" : {
@@ -588,6 +792,12 @@
             "value" : "Continuing setup"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poursuite de la configuration"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -603,6 +813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create vault"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer un coffre"
           }
         },
         "ru" : {
@@ -622,6 +838,12 @@
             "value" : "Creating vault"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Création du coffre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -637,6 +859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Decide."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Décidez."
           }
         },
         "ru" : {
@@ -656,6 +884,12 @@
             "value" : "Device authentication is temporarily unavailable. Check again later."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’authentification de l’appareil est temporairement indisponible. Vérifiez de nouveau plus tard."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -671,6 +905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Device support"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prise en charge de l’appareil"
           }
         },
         "ru" : {
@@ -690,6 +930,12 @@
             "value" : "Encryption key changed."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé de chiffrement changée."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -705,6 +951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exact terms."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des conditions exactes."
           }
         },
         "ru" : {
@@ -724,6 +976,12 @@
             "value" : "Example · %lld of %lld"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemple · %lld sur %lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -739,6 +997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Familiar voice."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une voix familière."
           }
         },
         "ru" : {
@@ -758,6 +1022,12 @@
             "value" : "Family"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Famille"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -773,6 +1043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Go to vault"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller au coffre"
           }
         },
         "ru" : {
@@ -792,6 +1068,12 @@
             "value" : "Haptic feedback"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour haptique"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -807,6 +1089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "How Pact works"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment fonctionne Pact"
           }
         },
         "ru" : {
@@ -826,6 +1114,12 @@
             "value" : "In Settings, open Face ID & Passcode and turn on a passcode."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans Réglages, ouvrez « Face ID et code », puis activez un code."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -841,6 +1135,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Settings, open Touch ID & Passcode and turn on a passcode."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans Réglages, ouvrez « Touch ID et code », puis activez un code."
           }
         },
         "ru" : {
@@ -860,6 +1160,12 @@
             "value" : "In Settings, turn on a device passcode."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans Réglages, activez un code pour l’appareil."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -875,6 +1181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In this version, you can set up a vault on your phone. The exercises use sample data. They never link phones or send requests."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans cette version, vous pouvez configurer un coffre sur votre téléphone. Les exercices utilisent des données d’exemple. Ils n’appairent jamais de téléphones et n’envoient jamais de demandes."
           }
         },
         "ru" : {
@@ -894,6 +1206,12 @@
             "value" : "Key for incoming requests"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé pour les demandes reçues"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -909,6 +1227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "It starts"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout commence"
           }
         },
         "ru" : {
@@ -928,6 +1252,12 @@
             "value" : "Lock vault"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouiller le coffre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -943,6 +1273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Locking the vault discards the unsaved name."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouiller le coffre abandonne le nom non enregistré."
           }
         },
         "ru" : {
@@ -962,6 +1298,12 @@
             "value" : "Meet."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rencontrez-vous."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -977,6 +1319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "My vault"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon coffre"
           }
         },
         "ru" : {
@@ -996,6 +1344,12 @@
             "value" : "Next scene"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scène suivante"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1011,6 +1365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "One request."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une demande."
           }
         },
         "ru" : {
@@ -1030,6 +1390,12 @@
             "value" : "Open on this device"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvert sur cet appareil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1042,6 +1408,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact"
@@ -1064,6 +1436,12 @@
             "value" : "Pact cannot access the vault. Unlock your device and check again."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne peut pas accéder au coffre. Déverrouillez votre appareil et vérifiez de nouveau."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1079,6 +1457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact cannot read this format. Check the vault again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne peut pas lire ce format. Vérifiez de nouveau le coffre."
           }
         },
         "ru" : {
@@ -1098,6 +1482,12 @@
             "value" : "Pact cannot verify the vault. Keep the data and check the device again."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne peut pas vérifier le coffre. Conservez les données et vérifiez de nouveau l’appareil."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1113,6 +1503,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact checks again when you return."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact vérifie de nouveau à votre retour."
           }
         },
         "ru" : {
@@ -1132,6 +1528,12 @@
             "value" : "Pact could not complete the operation. Try again."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact n’a pas pu terminer l’opération. Réessayez."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1149,6 +1551,12 @@
             "value" : "Pact stores your encrypted data on this device."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact stocke vos données chiffrées sur cet appareil."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1161,6 +1569,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause"
@@ -1183,6 +1597,12 @@
             "value" : "Personal"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnel"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1198,6 +1618,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Play"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture"
           }
         },
         "ru" : {
@@ -1217,6 +1643,12 @@
             "value" : "Preferences"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préférences"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1232,6 +1664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Read a sample reply"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire une réponse d’exemple"
           }
         },
         "ru" : {
@@ -1251,6 +1689,12 @@
             "value" : "Real request?"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une vraie demande ?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1266,6 +1710,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recipient key changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé de destinataire changée."
           }
         },
         "ru" : {
@@ -1285,6 +1735,12 @@
             "value" : "Rotate encryption key"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renouveler la clé de chiffrement"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1300,6 +1756,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotate key"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renouveler la clé"
           }
         },
         "ru" : {
@@ -1319,6 +1781,12 @@
             "value" : "Rotate recipient key"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renouveler la clé de destinataire"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1334,6 +1802,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotate the recipient key?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renouveler la clé de destinataire ?"
           }
         },
         "ru" : {
@@ -1353,6 +1827,12 @@
             "value" : "Save name"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer le nom"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1368,6 +1848,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saved name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom enregistré"
           }
         },
         "ru" : {
@@ -1387,6 +1873,12 @@
             "value" : "Saving name"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrement du nom"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1402,6 +1894,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "See an example"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir un exemple"
           }
         },
         "ru" : {
@@ -1421,6 +1919,12 @@
             "value" : "Set a device passcode"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définissez un code pour l’appareil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1436,6 +1940,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Setup is incomplete"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La configuration est incomplète"
           }
         },
         "ru" : {
@@ -1455,6 +1965,12 @@
             "value" : "Sign-in canceled"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authentification annulée"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1470,6 +1986,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signed reply."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse signée."
           }
         },
         "ru" : {
@@ -1489,6 +2011,12 @@
             "value" : "Someone who sounds like Boris calls Anna and asks her to transfer money. She hangs up. How can she check who made the request?"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une personne dont la voix ressemble à celle de Boris appelle Anna et lui demande de transférer de l’argent. Anna raccroche. Comment vérifier qui a fait la demande ?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1504,6 +2032,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stored data"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données stockées"
           }
         },
         "ru" : {
@@ -1523,6 +2057,12 @@
             "value" : "The change may be saved. Unlock the vault to check it. Pact will not repeat the change."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La modification est peut-être enregistrée. Déverrouillez le coffre pour la vérifier. Pact ne répétera pas la modification."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1538,6 +2078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The encryption key protects data on this device. Changing it keeps your saved data."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clé de chiffrement protège les données sur cet appareil. La changer conserve vos données enregistrées."
           }
         },
         "ru" : {
@@ -1557,6 +2103,12 @@
             "value" : "The number increases when you change the key."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le numéro augmente quand vous changez la clé."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1572,6 +2124,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The previous key can only receive requests for up to 24 hours. A restart, an uncertain clock or another rotation ends this period immediately. After that, Pact cannot open requests for the previous key."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ancienne clé ne peut recevoir des demandes que pendant 24 heures au maximum. Un redémarrage, une horloge incertaine ou un autre renouvellement met fin immédiatement à cette période. Ensuite, Pact ne peut plus ouvrir les demandes destinées à l’ancienne clé."
           }
         },
         "ru" : {
@@ -1591,6 +2149,12 @@
             "value" : "The recipient key opens incoming requests. A separate key protects stored data."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clé de destinataire ouvre les demandes reçues. Une clé distincte protège les données stockées."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1606,6 +2170,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The saved name changed. Select a name again or use the saved name."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nom enregistré a changé. Sélectionnez de nouveau un nom ou utilisez le nom enregistré."
           }
         },
         "ru" : {
@@ -1625,6 +2195,12 @@
             "value" : "The phone Anna linked to Boris signed a refusal for this request. Anna sends no money."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le téléphone appairé de Boris a signé un refus pour cette demande. Anna n’envoie pas d’argent."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1640,6 +2216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The stored recipient key matches this vault."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clé de destinataire stockée correspond à ce coffre."
           }
         },
         "ru" : {
@@ -1659,6 +2241,12 @@
             "value" : "The vault changed. Unlock it again."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le coffre a changé. Déverrouillez-le de nouveau."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1674,6 +2262,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The vault is locked. Check it again to unlock it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le coffre est verrouillé. Vérifiez-le de nouveau pour le déverrouiller."
           }
         },
         "ru" : {
@@ -1693,6 +2287,12 @@
             "value" : "These checks do not test access to the vault."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces vérifications ne testent pas l’accès au coffre."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1708,6 +2308,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This device has no protected hardware for keys. The vault keeps its keys in the system keychain."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil n’a pas de matériel protégé pour les clés. Le coffre conserve ses clés dans le trousseau système."
           }
         },
         "ru" : {
@@ -1727,6 +2333,12 @@
             "value" : "This device has protected hardware for keys. Signing keys need a separate check."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil dispose d’un matériel protégé pour les clés. Les clés de signature nécessitent une vérification distincte."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1742,6 +2354,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This name helps you identify the vault on this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce nom vous aide à identifier le coffre sur cet appareil."
           }
         },
         "ru" : {
@@ -1761,6 +2379,12 @@
             "value" : "This setting applies until you restart Pact."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce réglage s’applique jusqu’au redémarrage de Pact."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1776,6 +2400,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This vault uses an earlier format. Upgrade it to use the journal. After the upgrade, older versions of Pact cannot open it. You cannot undo the upgrade."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce coffre utilise un ancien format. Mettez-le à niveau pour utiliser le journal. Après la mise à niveau, les anciennes versions de Pact ne peuvent plus l’ouvrir. La mise à niveau est irréversible."
           }
         },
         "ru" : {
@@ -1795,6 +2425,12 @@
             "value" : "This vault uses the current format. The journal shows only local records. Exchange is off in the release version."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce coffre utilise le format actuel. Le journal n’affiche que des enregistrements locaux. L’échange est désactivé dans la version publiée."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1810,6 +2446,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "To see the vault format, unlock the vault and open Local journal. Preparing the journal upgrades a vault in an earlier format."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour voir le format du coffre, déverrouillez-le et ouvrez le Journal local. La préparation du journal met à niveau un coffre d’un ancien format."
           }
         },
         "ru" : {
@@ -1829,6 +2471,12 @@
             "value" : "Try again"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1844,6 +2492,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try it"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essayez"
           }
         },
         "ru" : {
@@ -1863,6 +2517,12 @@
             "value" : "Try sample codes"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essayer des codes d’exemple"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1878,6 +2538,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unlock vault"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déverrouiller le coffre"
           }
         },
         "ru" : {
@@ -1897,6 +2563,12 @@
             "value" : "Unlocking vault"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déverrouillage du coffre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1912,6 +2584,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unsaved change"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modification non enregistrée"
           }
         },
         "ru" : {
@@ -1931,6 +2609,12 @@
             "value" : "Use biometric authentication or your device passcode."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez l’authentification biométrique ou le code de l’appareil."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1946,6 +2630,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use saved name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser le nom enregistré"
           }
         },
         "ru" : {
@@ -1965,6 +2655,12 @@
             "value" : "Use your device passcode."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez le code de l’appareil."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1980,6 +2676,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vault"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffre"
           }
         },
         "ru" : {
@@ -1999,6 +2701,12 @@
             "value" : "Vault checked. Review the current values. Pact did not repeat the change."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffre vérifié. Examinez les valeurs actuelles. Pact n’a pas répété la modification."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2014,6 +2722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vault locked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffre verrouillé"
           }
         },
         "ru" : {
@@ -2033,6 +2747,12 @@
             "value" : "Vault name"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du coffre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2048,6 +2768,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vault name saved."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du coffre enregistré."
           }
         },
         "ru" : {
@@ -2067,6 +2793,12 @@
             "value" : "Vault unavailable"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffre indisponible"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2082,6 +2814,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What if the reply"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et si la réponse"
           }
         },
         "ru" : {
@@ -2101,6 +2839,12 @@
             "value" : "Work"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travail"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2116,6 +2860,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your local vault"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre coffre local"
           }
         },
         "ru" : {
@@ -2135,6 +2885,12 @@
             "value" : "Your vault is locked. You can try again when you are ready."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre coffre est verrouillé. Vous pouvez réessayer quand vous voudrez."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2150,6 +2906,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "in person."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "en personne."
           }
         },
         "ru" : {
@@ -2169,6 +2931,12 @@
             "value" : "is yes?"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "est oui ?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2184,6 +2952,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "yourself."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "par vous-même."
           }
         },
         "ru" : {
@@ -2203,6 +2977,12 @@
             "value" : "Local journal"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal local"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2218,6 +2998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not prepared"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non préparé"
           }
         },
         "ru" : {
@@ -2237,6 +3023,12 @@
             "value" : "Prepared"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparé"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2252,6 +3044,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Local journal prepared."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal local préparé."
           }
         },
         "ru" : {
@@ -2271,6 +3069,12 @@
             "value" : "No local contacts."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun contact local."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2286,6 +3090,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prepare a private journal for contact restrictions and request history on this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparez un journal privé pour les restrictions de contact et l’historique des demandes sur cet appareil."
           }
         },
         "ru" : {
@@ -2305,6 +3115,12 @@
             "value" : "Preparing journal"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparation du journal"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2320,6 +3136,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prepare journal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparer le journal"
           }
         },
         "ru" : {
@@ -2339,6 +3161,12 @@
             "value" : "The upgrade does not import trial data or enable public exchange."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mise à niveau n’importe pas les données d’essai et n’active pas l’échange public."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2354,6 +3182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upgrade this vault?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à niveau ce coffre ?"
           }
         },
         "ru" : {
@@ -2373,6 +3207,12 @@
             "value" : "Upgrade vault"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à niveau le coffre"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2388,6 +3228,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Older versions of Pact will no longer open this vault."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les anciennes versions de Pact n’ouvriront plus ce coffre."
           }
         },
         "ru" : {
@@ -2407,6 +3253,12 @@
             "value" : "Received request"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demande reçue"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2422,6 +3274,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sent request"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demande envoyée"
           }
         },
         "ru" : {
@@ -2441,6 +3299,12 @@
             "value" : "Deadline"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échéance"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2456,6 +3320,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Active"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actif"
           }
         },
         "ru" : {
@@ -2475,6 +3345,12 @@
             "value" : "Suspended"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suspendu"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2490,6 +3366,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revoked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révoqué"
           }
         },
         "ru" : {
@@ -2509,6 +3391,12 @@
             "value" : "Awaiting review"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente d’examen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2524,6 +3412,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Awaiting reply"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente d’une réponse"
           }
         },
         "ru" : {
@@ -2543,6 +3437,12 @@
             "value" : "Approved"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approuvée"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2558,6 +3458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Declined"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refusée"
           }
         },
         "ru" : {
@@ -2577,6 +3483,12 @@
             "value" : "Expired"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expirée"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2592,6 +3504,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Invalidated by a trust change"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalidée par un changement de confiance"
           }
         },
         "ru" : {
@@ -2611,6 +3529,12 @@
             "value" : "Access history"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historique des accès"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2626,6 +3550,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A new review is required. No answer has been saved."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un nouvel examen est nécessaire. Aucune réponse n’a été enregistrée."
           }
         },
         "ru" : {
@@ -2645,6 +3575,12 @@
             "value" : "Wait for an answer. Do not repeat the request."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attendez une réponse. Ne répétez pas la demande."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2660,6 +3596,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "An answer was saved. Do not sign again. Delivery is unavailable here."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une réponse a été enregistrée. Ne signez pas de nouveau. La remise n’est pas disponible ici."
           }
         },
         "ru" : {
@@ -2679,6 +3621,12 @@
             "value" : "Check the saved result."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez le résultat enregistré."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2694,6 +3642,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lock and reopen the vault to check the saved state."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouillez et rouvrez le coffre pour vérifier l’état enregistré."
           }
         },
         "ru" : {
@@ -2713,6 +3667,12 @@
             "value" : "Resolve the access restriction before a new request."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levez la restriction d’accès avant une nouvelle demande."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2728,6 +3688,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The journal is almost full. A new entry may not fit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le journal est presque plein. Une nouvelle entrée risque de ne pas tenir."
           }
         },
         "ru" : {
@@ -2747,6 +3713,12 @@
             "value" : "Bytes eligible for removal"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Octets pouvant être supprimés"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2764,6 +3736,12 @@
             "value" : "Journal capacity"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacité du journal"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2776,6 +3754,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostics"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostics"
@@ -2798,6 +3782,12 @@
             "value" : "Device checks"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifications de l’appareil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2813,6 +3803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share build report"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager le rapport de build"
           }
         },
         "ru" : {
@@ -2832,6 +3828,12 @@
             "value" : "Pact could not read the core version."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact n’a pas pu lire la version du cœur."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2847,6 +3849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Build report"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapport de build"
           }
         },
         "ru" : {
@@ -2866,6 +3874,12 @@
             "value" : "Only the text in this section is shared. Device checks stay on this phone."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seul le texte de cette section est partagé. Les vérifications de l’appareil restent sur ce téléphone."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2881,6 +3895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete request and reply data?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer les données des demandes et des réponses ?"
           }
         },
         "ru" : {
@@ -2900,6 +3920,12 @@
             "value" : "Delete data of closed entries"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer les données des entrées closes"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2915,6 +3941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Request and reply data deleted."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données de demandes et de réponses supprimées."
           }
         },
         "ru" : {
@@ -2934,6 +3966,12 @@
             "value" : "Days after deadline before automatic cleanup"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jours après l’échéance avant le nettoyage automatique"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2949,6 +3987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This permanently removes request and reply data for closed entries, even recent ones. Pending operations and replies still available for delivery are kept."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette action supprime définitivement les données des demandes et des réponses des entrées closes, même récentes. Les opérations en attente et les réponses encore disponibles pour la remise sont conservées."
           }
         },
         "ru" : {
@@ -2968,6 +4012,12 @@
             "value" : "A local name does not verify this contact."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un nom local ne vérifie pas ce contact."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2983,6 +4033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A restart or a clock change can close the time window early. Reopen the vault to check the current state."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un redémarrage ou un changement d’horloge peut fermer la fenêtre de temps plus tôt. Rouvrez le coffre pour vérifier l’état actuel."
           }
         },
         "ru" : {
