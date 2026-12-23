@@ -32,6 +32,21 @@
     "\\bnon\\s+(?:si\\s+può|è\\s+possibile)\\s+(?:violare|hackerare|falsificare|contraffare)\\b",
     "\\bnon\\s+(?:può|possono)\\s+essere\\s+(?:violat|hackerat|falsificat|contraffatt)[aeio]\\b"
   ],
+  "es-419": [
+    "\\b(?:inquebrantable|irrompible|inhackeable|impenetrable)s?\\b",
+    "\\ba\\s+prueba\\s+de\\s+(?:la\\s+)?(?:(?:computadoras|computación|ataques)\\s+)?cuántic",
+    "\\bcuánticamente\\s+segur[oa]",
+    "\\bsegur[oa]s?\\s+(?:contra|ante|frente\\s+a)\\s+(?:l[ao]s?\\s+)?(?:computadoras|computación|ataques)\\s+cuántic",
+    "\\b(?:el\\s+fraude|una?\\s+intrusión|un\\s+ataque|la\\s+falsificación|los\\s+(?:fraudes|ataques)|las\\s+(?:intrusiones|falsificaciones))\\s+(?:es|son)\\s+imposibles?\\b",
+    "\\b(?:100\\s*%|completamente|totalmente|perfectamente|absolutamente)\\s+segur[oa]s?\\b",
+    "\\bsegur[oa]s?\\s+al\\s+100\\s*%",
+    "\\bseguridad\\s+(?:absoluta|total|garantizada)\\b",
+    "\\b(?:grado|nivel)\\s+militar\\b",
+    "\\bla\\s+transferencia\\s+es\\s+segura\\b",
+    "\\bimposible\\s+(?:de\\s+)?(?:hackear|romper|falsificar)\\b",
+    "\\bno\\s+se\\s+pueden?\\s+(?:hackear|romper|falsificar)\\b",
+    "\\bno\\s+pueden?\\s+(?:ser\\s+(?:hackead|rot|falsificad)[oa]s?|(?:hackear|romper|falsificar)se)\\b"
+  ],
   "ko": [
     "(?:뚫을|뚫릴|깰|깨질|깨뜨릴|깨트릴|부술)\\s*수(?:가|는|도|조차)?\\s*없|뚫리지\\s*않(?!았|도록|게|으려|는지)|(?:암호화?|보안|보호)(?:가|는|이|은)?\\s*(?:절대\\s*)?(?:깨|부서)지지\\s*않(?!았|도록|게|으려|는지)|(?:깨|부서)지지\\s*않는\\s*(?:암호|보안|보호)",
     "해킹(?:이|은|을|도)?\\s*(?:절대\\s*)?(?:(?:할|될|당할)\\s*수(?:가|는|도|조차)?\\s*없|불가(?!피)|(?:되|당하)지\\s*않(?!았|도록|게|으려|는지)|하지\\s*못(?!했|하게|하도록))",
