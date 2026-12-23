@@ -34,7 +34,7 @@ Select **Settings** → **About Pact** to see how Pact uses each profile.
 
 - In local mode, the second and third destinations are **Examples** and **Codes**. In the trial they are **Requests** and **Contacts**. Open each trial destination without a screen lock. The selected tab and the heading must agree. Access still requires the lock.
 - Check the payment confirmation in Russian at 320 and 390 dp with a font scale of 2. The payee appears first. Scroll to the account and purpose. Check the scroll indicator and both actions.
-- Check the request and reply rows in the inbox. **Send request again** and **Send reply again** must identify the saved item.
+- Check the request and reply rows in the inbox. **Send this request** and **Send this answer** must identify the saved item.
 
 See the [navigation tests](app/src/test/kotlin/dev/po4yka/pact/TaskScreenNavigationTest.kt), [review tests](feature/request/src/test/kotlin/dev/po4yka/pact/feature/request/ReviewScreenTest.kt) and [benchmark limitations](../../docs/PERFORMANCE.md#android-selector-compatibility).
 

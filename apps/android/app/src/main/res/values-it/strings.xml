@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Autorizza l’accesso alla cassaforte</string>
-    <string name="vault_prompt_subtitle">Usa la biometria o la credenziale del dispositivo per questa operazione sulla chiave.</string>
+    <string name="vault_prompt_subtitle">Usa la biometria o il blocco schermo per continuare.</string>
     <string name="tab_vault">Cassaforte</string>
     <string name="shortcut_open">Apri Pact</string>
     <string name="shortcut_lock_short">Blocca cassaforte</string>

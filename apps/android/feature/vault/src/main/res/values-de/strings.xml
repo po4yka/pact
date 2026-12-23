@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Empfangsschlüssel wird gewechselt …</string>
     <string name="vault_rotated_recipient">Empfangsschlüssel gewechselt.</string>
     <string name="vault_recipient_title">Empfangsschlüssel erneuern?</string>
-    <string name="vault_intro">Diese Version von Pact speichert verschlüsselte Daten auf diesem Gerät.</string>
+    <string name="vault_intro">Diese Version von Pact speichert verschlüsselte Daten auf diesem Gerät. Wenn Sie die Displaysperre entfernen, auch nur kurz, sind die Tresordaten und gespeicherten Kontakte verloren und können nicht wiederhergestellt werden.</string>
     <string name="vault_checking">Tresor wird geprüft …</string>
     <string name="vault_retry">Erneut prüfen</string>
     <string name="vault_open_security_settings">Sicherheitseinstellungen öffnen</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Erneuerung des Empfangsschlüssels bestätigen</string>
     <string name="vault_verify_seed">Speicherung des Empfangsschlüssels prüfen</string>
     <string name="vault_seed_checked">Der gespeicherte Empfangsschlüssel passt zu diesem Tresor.</string>
-    <string name="vault_unsupported">Android konnte den erforderlichen Schlüsselschutz oder die Authentifizierung nicht bereitstellen. Prüfen Sie unten die Geräteunterstützung.</string>
+    <string name="vault_unsupported">Android konnte den erforderlichen Schlüsselschutz oder die Authentifizierung nicht bereitstellen. Wählen Sie unten „Gerätedetails anzeigen“.</string>
     <string name="vault_locked">Der Tresor ist gesperrt. Prüfen Sie ihn erneut, um ihn zu entsperren.</string>
     <string name="vault_cancelled">Der Tresor ist gesperrt. Sie können es erneut versuchen, wenn Sie bereit sind.</string>
     <string name="vault_invalid">Pact kann den Tresor nicht verifizieren. Behalten Sie die Daten und prüfen Sie das Gerät erneut.</string>
     <string name="vault_stale">Der Tresor wurde geändert. Entsperren Sie ihn erneut.</string>
-    <string name="vault_storage">Pact kann nicht auf den Tresor zugreifen. Prüfen Sie Ihre Geräteeinstellungen und versuchen Sie es erneut.</string>
+    <string name="vault_storage">Pact kann nicht auf den Tresor zugreifen. Entsperren Sie dieses Gerät und prüfen Sie erneut. Wenn Sie die Displaysperre nach dem Erstellen des Tresors entfernt haben, können seine Daten nicht wiederhergestellt werden. Nur in diesem Fall löschen Sie für einen Neuanfang in den Android-Einstellungen den Speicher von Pact. Dabei werden alle Pact-Daten auf diesem Telefon gelöscht.</string>
     <string name="vault_malformed">Pact kann dieses Format nicht lesen. Prüfen Sie den Tresor erneut.</string>
     <string name="vault_internal">Pact konnte den Vorgang nicht abschließen. Versuchen Sie es erneut.</string>
     <string name="vault_outcome_unknown">Die Änderung ist möglicherweise gespeichert. Prüfen und entsperren Sie den Tresor, um den aktuellen Stand zu sehen. Pact wiederholt die Änderung nicht.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Automatische Bereinigung – %1$s Tage nach der Frist. Bereinigbare Bytes – %2$s.</string>
     <string name="journal_near_limit">Das Journal ist fast voll. Eine neue Anfrage passt eventuell nicht mehr hinein.</string>
     <string name="journal_clean">Bereinigung prüfen</string>
-    <string name="journal_remove_warning">Anfrage- und Antwortdaten aller geschlossenen Vorgänge, auch neuerer, dauerhaft löschen? Noch zustellbare Antworten bleiben erhalten. Einträge und Entscheidungen bleiben bestehen. Die Bereinigung schafft keinen Platz für neue Einträge.</string>
+    <string name="journal_remove_warning">Anfrage- und Antwortdaten aller geschlossenen Vorgänge, auch neuerer, dauerhaft löschen? Noch zustellbare Antworten bleiben erhalten. Einträge und Entscheidungen bleiben bestehen. Die Bereinigung kann Speicher freigeben, verringert aber nicht die Anzahl der Einträge.</string>
     <string name="journal_cleaned">Bereinigung abgeschlossen. Prüfen Sie die verfügbare Kapazität.</string>
     <string name="journal_removed">Anfrage- und Antwortdaten gelöscht.</string>
     <string name="journal_remove">Daten geschlossener Einträge löschen</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Durch eine Vertrauensänderung geschlossen</string>
     <string name="journal_check">Vor einer Entscheidung ist eine Prüfung erforderlich.</string>
     <string name="journal_wait">Warten Sie auf eine Antwort.</string>
-    <string name="journal_retry">Eine gespeicherte Antwort ist vorhanden. Die Zustellung erfordert eine neue Prüfung.</string>
+    <string name="journal_retry">Eine Antwort ist gespeichert. Signieren Sie nicht erneut. Sie können sie von dieser Ansicht aus nicht senden.</string>
     <string name="journal_inspect">Prüfen Sie das gespeicherte Ergebnis.</string>
     <string name="journal_none">Keine weitere Aktion.</string>
     <string name="journal_reopen">Sperren Sie den Tresor und öffnen Sie ihn erneut, bevor Sie fortfahren.</string>

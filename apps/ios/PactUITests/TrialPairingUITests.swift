@@ -167,7 +167,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     func testTheMeasuredExclusionKeepsRealClipping() {
         let window = CGRect(x: 0, y: 0, width: 440, height: 956)
         let text =
-            "Коды различаются. Ничего не сохранено. Начните заново при встрече и сканируйте код прямо с другого телефона."
+            "Коды различаются. На этом телефоне ничего не сохранено. Остановите сопряжение и на другом телефоне. Начните заново, когда будете рядом, и сканируйте код прямо с его экрана."
         let font: UIFont = .preferredFont(
             forTextStyle: .body,
             compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)

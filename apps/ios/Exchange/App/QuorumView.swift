@@ -77,11 +77,11 @@ struct QuorumView: View {
         case .voted:
             Text("One vote cannot change the policy.")
             if trial.role == .collector {
-                Text("Put Voter’s encrypted vote in this device’s in.")
+                Text("Put Voter’s encrypted vote on this device as the “in” file.")
                 button("Verify vote and apply event", .collect)
             } else {
                 Text(
-                    "Copy out to Collector. Wait for the complete event. Put it in this device’s in."
+                    "Copy the “out” file to Collector. Wait for the complete event. Put it on this device as the “in” file."
                 )
                 button("Verify and apply event", .apply)
             }
@@ -113,12 +113,12 @@ struct QuorumView: View {
                 model.run(.quorum(trial, .vote), generation: current)
             }
         case .relay:
-            Text("Put Collector’s complete event in this device’s in.")
+            Text("Put Collector’s complete event on this device as the “in” file.")
             button("Verify and apply event", .apply)
         case .reader:
             if !trial.commonCircle || trial.scope == .relationship { noForwarding }
             if trial.scope == .identity {
-                Text("If a forwarded event arrives, put it in this device’s in.")
+                Text("If a forwarded event arrives, put it on this device as the “in” file.")
                 button("Verify and apply event", .apply)
             }
         }
@@ -128,7 +128,7 @@ struct QuorumView: View {
     private var afterEvent: some View {
         switch trial.role {
         case .collector:
-            Text("Export separately for each recipient. The next export replaces out.")
+            Text("Export separately for each recipient. The next export replaces the “out” file.")
             button("Export for Voter", .send(.voter))
             button("Export for Relay", .send(.relay))
         case .relay:

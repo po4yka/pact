@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Autorisér adgang til boksen</string>
-    <string name="vault_prompt_subtitle">Brug din biometri eller enhedens skærmlås til denne nøglehandling.</string>
+    <string name="vault_prompt_subtitle">Brug biometri eller din skærmlås for at fortsætte.</string>
     <string name="tab_vault">Boks</string>
     <string name="shortcut_open">Åbn Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lås boksen</string>

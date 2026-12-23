@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">वॉल्ट का ऐक्सेस अधिकृत करें</string>
-    <string name="vault_prompt_subtitle">इस कुंजी कार्रवाई के लिए अपना बायोमेट्रिक या डिवाइस क्रेडेंशियल इस्तेमाल करें।</string>
+    <string name="vault_prompt_subtitle">जारी रखने के लिए अपना बायोमेट्रिक या स्क्रीन लॉक इस्तेमाल करें।</string>
     <string name="tab_vault">वॉल्ट</string>
     <string name="shortcut_open">Pact खोलें</string>
     <string name="shortcut_lock_short">वॉल्ट लॉक करें</string>

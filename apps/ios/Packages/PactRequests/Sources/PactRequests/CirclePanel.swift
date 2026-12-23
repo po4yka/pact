@@ -174,7 +174,7 @@
                         pending = CircleDecision(
                             command: .report(contact.id, subject.id),
                             message: requestsText(
-                                "Sign an encrypted update for the first phone about the second. Check both fingerprints."
+                                "Sign an encrypted update for the phone listed first below, about the phone listed second. Check both fingerprints."
                             ),
                             detail: contact.label + "\n\n" + subject.label,
                             label: action
@@ -210,7 +210,7 @@
                     pending = CircleDecision(
                         command: .applyReport(sender.id, view.subject.id, bytes),
                         message: requestsText(
-                            "Block the second phone using its own signed revocation? The first phone forwarded the file."
+                            "Block the phone listed second below, using its own signed revocation? The phone listed first sent you the file. You cannot undo this."
                         ),
                         detail: sender.label + "\n\n" + view.subject.label + "\n"
                             + view.issued.formatted(

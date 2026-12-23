@@ -166,7 +166,7 @@ In **Contacts**, open **Link devices** to [introduce a linked phone](../../docs/
 
 After a restore, open **Contacts** → **Encrypted archive**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
 
-Open **Link devices** → **Receive keys** to change the receive key for all contacts. Finish outstanding requests first. A planned change cannot start until each incoming key challenge has its proof. Select **Change key for all contacts**, then select each waiting phone. Exchange an offer, challenge and proof. Send the proof even if the contact leaves the waiting list. New contacts also need the current key. The previous generation can remain available for less than 24 hours on the same boot. **Close previous routes now** stops old traffic immediately and requires a new exchange with each contact.
+Open **Link devices** → **Receive keys** to change the receive key for all contacts. Finish outstanding requests first. A planned change cannot start until each incoming key challenge has its proof. Select **Change key for all contacts**, then select each waiting phone. Exchange an offer, challenge and proof. Send the proof even if the contact leaves the waiting list. New contacts also need the current key. The previous generation can remain available for less than 24 hours on the same boot. **Stop previous keys now** stops old traffic immediately and requires a new exchange with each contact.
 
 ### Second device and archive in trial builds
 

@@ -49,7 +49,7 @@ struct SentStatus<Again: View>: View {
     }
 
     private var waiting: some View {
-        Text(requestsText("Waiting for an answer"))
+        Text(requestsText("No answer yet. When you get it, paste it or open its file in Requests."))
             .font(.subheadline)
             .foregroundStyle(Color(uiColor: .label))
             .fixedSize(horizontal: false, vertical: true)

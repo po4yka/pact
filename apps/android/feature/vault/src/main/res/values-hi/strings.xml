@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">प्राप्तकर्ता कुंजी बदली जा रही है…</string>
     <string name="vault_rotated_recipient">प्राप्तकर्ता कुंजी बदल गई।</string>
     <string name="vault_recipient_title">प्राप्तकर्ता कुंजी बदलें?</string>
-    <string name="vault_intro">Pact का यह वर्ज़न एन्क्रिप्टेड डेटा इसी डिवाइस पर रखता है।</string>
+    <string name="vault_intro">Pact का यह वर्ज़न एन्क्रिप्टेड डेटा इसी डिवाइस पर रखता है। अगर आप स्क्रीन लॉक हटाते हैं, थोड़े समय के लिए भी, तो वॉल्ट का डेटा और सेव किए गए संपर्क खो जाते हैं और वापस नहीं मिल सकते।</string>
     <string name="vault_checking">वॉल्ट जाँचा जा रहा है…</string>
     <string name="vault_retry">फिर जाँचें</string>
     <string name="vault_open_security_settings">सुरक्षा सेटिंग खोलें</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">प्राप्तकर्ता कुंजी बदलने की पुष्टि करें</string>
     <string name="vault_verify_seed">प्राप्तकर्ता कुंजी का स्टोरेज जाँचें</string>
     <string name="vault_seed_checked">स्टोर की गई प्राप्तकर्ता कुंजी इस वॉल्ट से मेल खाती है।</string>
-    <string name="vault_unsupported">Android ज़रूरी कुंजी सुरक्षा या ऑथेंटिकेशन नहीं दे सका। नीचे डिवाइस सपोर्ट जाँचें।</string>
+    <string name="vault_unsupported">Android ज़रूरी कुंजी सुरक्षा या ऑथेंटिकेशन नहीं दे सका। नीचे “डिवाइस का विवरण दिखाएँ” चुनें।</string>
     <string name="vault_locked">वॉल्ट लॉक है। अनलॉक करने के लिए फिर जाँचें।</string>
     <string name="vault_cancelled">वॉल्ट लॉक है। तैयार होने पर फिर कोशिश करें।</string>
     <string name="vault_invalid">Pact वॉल्ट सत्यापित नहीं कर सकता। डेटा रखें और डिवाइस फिर जाँचें।</string>
     <string name="vault_stale">वॉल्ट बदल गया है। उसे फिर अनलॉक करें।</string>
-    <string name="vault_storage">Pact वॉल्ट तक नहीं पहुँच सकता। डिवाइस की सेटिंग जाँचें और फिर कोशिश करें।</string>
+    <string name="vault_storage">Pact वॉल्ट तक नहीं पहुँच सकता। यह डिवाइस अनलॉक करें और फिर जाँचें। अगर आपने वॉल्ट बनाने के बाद स्क्रीन लॉक हटाया था, तो उसका डेटा वापस नहीं मिल सकता। सिर्फ़ उसी स्थिति में, फिर से शुरू करने के लिए, Android की सेटिंग में Pact का स्टोरेज साफ़ करें। इससे इस फ़ोन पर Pact का सारा डेटा मिट जाता है।</string>
     <string name="vault_malformed">Pact यह फ़ॉर्मैट नहीं पढ़ सकता। वॉल्ट फिर जाँचें।</string>
     <string name="vault_internal">Pact कार्रवाई पूरी नहीं कर सका। फिर कोशिश करें।</string>
     <string name="vault_outcome_unknown">हो सकता है कि बदलाव सेव हो गया हो। वॉल्ट जाँचें और मौजूदा स्थिति देखने के लिए उसे अनलॉक करें। Pact बदलाव को दोहराएगा नहीं।</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">अपने-आप सफ़ाई — समय-सीमा के %1$s दिन बाद। सफ़ाई के लिए उपलब्ध बाइट — %2$s।</string>
     <string name="journal_near_limit">जर्नल लगभग भर गया है। हो सकता है कि नया अनुरोध न समाए।</string>
     <string name="journal_clean">सफ़ाई की समीक्षा करें</string>
-    <string name="journal_remove_warning">सभी बंद कार्रवाइयों का, हाल वालों का भी, अनुरोध और जवाब का डेटा हमेशा के लिए मिटाएँ? डिलीवरी के लिए उपलब्ध जवाब रखे जाते हैं। रिकॉर्ड और फ़ैसले बने रहते हैं। सफ़ाई से नए रिकॉर्ड के लिए जगह नहीं बनती।</string>
+    <string name="journal_remove_warning">सभी बंद कार्रवाइयों का, हाल वालों का भी, अनुरोध और जवाब का डेटा हमेशा के लिए मिटाएँ? डिलीवरी के लिए उपलब्ध जवाब रखे जाते हैं। रिकॉर्ड और फ़ैसले बने रहते हैं। सफ़ाई से स्टोरेज खाली हो सकता है, लेकिन रिकॉर्ड की संख्या कम नहीं होती।</string>
     <string name="journal_cleaned">सफ़ाई पूरी हुई। उपलब्ध क्षमता जाँचें।</string>
     <string name="journal_removed">अनुरोध और जवाब का डेटा मिट गया।</string>
     <string name="journal_remove">बंद प्रविष्टियों का डेटा मिटाएँ</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">भरोसे के बदलाव से बंद हुआ</string>
     <string name="journal_check">फ़ैसले से पहले समीक्षा ज़रूरी है।</string>
     <string name="journal_wait">जवाब का इंतज़ार करें।</string>
-    <string name="journal_retry">सेव किया गया जवाब मौजूद है। डिलीवरी के लिए नई जाँच ज़रूरी है।</string>
+    <string name="journal_retry">एक जवाब सेव है। दोबारा हस्ताक्षर न करें। आप इसे इस स्क्रीन से नहीं भेज सकते।</string>
     <string name="journal_inspect">सेव किया गया नतीजा जाँचें।</string>
     <string name="journal_none">आगे कोई कार्रवाई नहीं।</string>
     <string name="journal_reopen">आगे बढ़ने से पहले वॉल्ट लॉक करके दोबारा खोलें।</string>

@@ -13,13 +13,13 @@ nonisolated enum Role: CaseIterable, Sendable {
     var copyOutNotice: LocalizedStringKey {
         switch self {
         case .collector:
-            "Copy out to Collector before the next operation. Pact cannot confirm delivery or recall a copy."
+            "Copy the “out” file to Collector before the next operation. Pact cannot confirm delivery or recall a copy."
         case .voter:
-            "Copy out to Voter before the next operation. Pact cannot confirm delivery or recall a copy."
+            "Copy the “out” file to Voter before the next operation. Pact cannot confirm delivery or recall a copy."
         case .relay:
-            "Copy out to Relay before the next operation. Pact cannot confirm delivery or recall a copy."
+            "Copy the “out” file to Relay before the next operation. Pact cannot confirm delivery or recall a copy."
         case .reader:
-            "Copy out to Reader before the next operation. Pact cannot confirm delivery or recall a copy."
+            "Copy the “out” file to Reader before the next operation. Pact cannot confirm delivery or recall a copy."
         }
     }
 
@@ -74,9 +74,9 @@ nonisolated enum Round: Sendable {
     var copyToPeers: LocalizedStringKey {
         switch self {
         case .card:
-            "Copy your card from out to all three peers. Put one peer’s file at a time in this device’s in."
+            "Copy your card from the “out” file to all three peers. Put one peer’s file at a time on this device as the “in” file."
         case .introduction:
-            "Copy your introduction from out to all three peers. Put one peer’s file at a time in this device’s in."
+            "Copy your introduction from the “out” file to all three peers. Put one peer’s file at a time on this device as the “in” file."
         }
     }
 

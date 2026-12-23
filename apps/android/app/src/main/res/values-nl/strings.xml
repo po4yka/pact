@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Toegang tot de kluis autoriseren</string>
-    <string name="vault_prompt_subtitle">Gebruik voor deze sleutelbewerking je biometrie of de schermvergrendeling van het apparaat.</string>
+    <string name="vault_prompt_subtitle">Gebruik je biometrie of schermvergrendeling om door te gaan.</string>
     <string name="tab_vault">Kluis</string>
     <string name="shortcut_open">Pact openen</string>
     <string name="shortcut_lock_short">Kluis vergrendelen</string>

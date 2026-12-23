@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">მიმღები გასაღები იცვლება…</string>
     <string name="vault_rotated_recipient">მიმღები გასაღები შეიცვალა.</string>
     <string name="vault_recipient_title">შევცვალო მიმღები გასაღები?</string>
-    <string name="vault_intro">Pact-ის ეს ვერსია დაშიფრულ მონაცემებს ამ მოწყობილობაზე ინახავს.</string>
+    <string name="vault_intro">Pact-ის ეს ვერსია დაშიფრულ მონაცემებს ამ მოწყობილობაზე ინახავს. თუ ეკრანის ჩაკეტვას მოხსნით, თუნდაც მცირე ხნით, საცავის მონაცემები და შენახული კონტაქტები დაიკარგება და მათი აღდგენა შეუძლებელია.</string>
     <string name="vault_checking">საცავი მოწმდება…</string>
     <string name="vault_retry">ხელახლა შემოწმება</string>
     <string name="vault_open_security_settings">უსაფრთხოების პარამეტრების გახსნა</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">მიმღები გასაღების შეცვლის დადასტურება</string>
     <string name="vault_verify_seed">შენახული მიმღები გასაღების შემოწმება</string>
     <string name="vault_seed_checked">შენახული მიმღები გასაღები ამ საცავს ემთხვევა.</string>
-    <string name="vault_unsupported">Android-მა გასაღების საჭირო დაცვა ან ავთენტიფიკაცია ვერ უზრუნველყო. ქვემოთ შეამოწმეთ მოწყობილობის მხარდაჭერა.</string>
+    <string name="vault_unsupported">Android-მა გასაღების საჭირო დაცვა ან ავთენტიფიკაცია ვერ უზრუნველყო. ქვემოთ აირჩიეთ „მოწყობილობის დეტალების ჩვენება“.</string>
     <string name="vault_locked">საცავი ჩაკეტილია. გასახსნელად ხელახლა შეამოწმეთ.</string>
     <string name="vault_cancelled">საცავი ჩაკეტილია. როცა მზად იქნებით, ხელახლა სცადეთ.</string>
     <string name="vault_invalid">Pact საცავს ვერ ამოწმებს. შეინახეთ მონაცემები და მოწყობილობა ხელახლა შეამოწმეთ.</string>
     <string name="vault_stale">საცავი შეიცვალა. ხელახლა გახსენით.</string>
-    <string name="vault_storage">Pact-ს საცავზე წვდომა არ აქვს. შეამოწმეთ მოწყობილობის პარამეტრები და სცადეთ ხელახლა.</string>
+    <string name="vault_storage">Pact-ს საცავზე წვდომა არ აქვს. განბლოკეთ ეს მოწყობილობა და ხელახლა შეამოწმეთ. თუ საცავის შექმნის შემდეგ ეკრანის ჩაკეტვა მოხსენით, მისი მონაცემების აღდგენა შეუძლებელია. მხოლოდ ამ შემთხვევაში, თავიდან დასაწყებად, Android-ის პარამეტრებში გაასუფთავეთ Pact-ის მეხსიერება. ეს ამ ტელეფონზე Pact-ის ყველა მონაცემს წაშლის.</string>
     <string name="vault_malformed">Pact ამ ფორმატს ვერ კითხულობს. ხელახლა შეამოწმეთ საცავი.</string>
     <string name="vault_internal">Pact-მა ოპერაცია ვერ დაასრულა. სცადეთ ხელახლა.</string>
     <string name="vault_outcome_unknown">ცვლილება შესაძლოა შენახული იყოს. მიმდინარე მდგომარეობის სანახავად შეამოწმეთ და გახსენით საცავი. Pact ცვლილებას არ გაიმეორებს.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">ავტომატური გასუფთავება — ვადიდან %1$s დღის შემდეგ. გასასუფთავებლად ხელმისაწვდომი ბაიტები — %2$s.</string>
     <string name="journal_near_limit">ჟურნალი თითქმის სავსეა. ახალი მოთხოვნა შესაძლოა არ ჩაეტიოს.</string>
     <string name="journal_clean">გასუფთავების განხილვა</string>
-    <string name="journal_remove_warning">სამუდამოდ წავშალო ყველა დახურული ოპერაციის მოთხოვნისა და პასუხის მონაცემები, ბოლოდროინდელი ოპერაციების ჩათვლით? ჯერ კიდევ მისაწოდებელი პასუხები ინახება. ჩანაწერები და გადაწყვეტილებები რჩება. გასუფთავება ახალი ჩანაწერებისთვის ადგილს არ ათავისუფლებს.</string>
+    <string name="journal_remove_warning">სამუდამოდ წავშალო ყველა დახურული ოპერაციის მოთხოვნისა და პასუხის მონაცემები, ბოლოდროინდელი ოპერაციების ჩათვლით? ჯერ კიდევ მისაწოდებელი პასუხები ინახება. ჩანაწერები და გადაწყვეტილებები რჩება. გასუფთავებამ შეიძლება მეხსიერება გაათავისუფლოს, მაგრამ ჩანაწერების რაოდენობას არ ამცირებს.</string>
     <string name="journal_cleaned">გასუფთავება დასრულდა. შეამოწმეთ თავისუფალი ტევადობა.</string>
     <string name="journal_removed">მოთხოვნისა და პასუხის მონაცემები წაიშალა.</string>
     <string name="journal_remove">დახურული ჩანაწერების მონაცემების წაშლა</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">დახურულია ნდობის ცვლილების გამო</string>
     <string name="journal_check">გადაწყვეტილებამდე საჭიროა განხილვა.</string>
     <string name="journal_wait">დაელოდეთ პასუხს.</string>
-    <string name="journal_retry">შენახული პასუხი არსებობს. მიწოდებას ახალი შემოწმება სჭირდება.</string>
+    <string name="journal_retry">პასუხი შენახულია. ხელახლა ხელი არ მოაწეროთ. ამ ეკრანიდან მისი გაგზავნა შეუძლებელია.</string>
     <string name="journal_inspect">შეამოწმეთ შენახული შედეგი.</string>
     <string name="journal_none">შემდგომი მოქმედება არ არის.</string>
     <string name="journal_reopen">გაგრძელებამდე ჩაკეტეთ და ხელახლა გახსენით საცავი.</string>

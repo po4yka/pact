@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">საცავზე წვდომის ავტორიზაცია</string>
-    <string name="vault_prompt_subtitle">ამ გასაღების ოპერაციისთვის გამოიყენეთ ბიომეტრია ან მოწყობილობის ავტორიზაციის მონაცემი.</string>
+    <string name="vault_prompt_subtitle">გასაგრძელებლად გამოიყენეთ ბიომეტრია ან ეკრანის ჩაკეტვა.</string>
     <string name="tab_vault">საცავი</string>
     <string name="shortcut_open">Pact-ის გახსნა</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">საცავის ჩაკეტვა</string>

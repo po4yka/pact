@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Menukar kunci penerima…</string>
     <string name="vault_rotated_recipient">Kunci penerima telah ditukar.</string>
     <string name="vault_recipient_title">Gantikan kunci penerima?</string>
-    <string name="vault_intro">Versi Pact ini menyimpan data yang disulitkan pada peranti ini.</string>
+    <string name="vault_intro">Versi Pact ini menyimpan data yang disulitkan pada peranti ini. Jika anda membuang kunci skrin, walaupun untuk seketika, data peti besi dan kenalan yang disimpan akan hilang dan tidak dapat dipulihkan.</string>
     <string name="vault_checking">Menyemak peti besi…</string>
     <string name="vault_retry">Semak sekali lagi</string>
     <string name="vault_open_security_settings">Buka tetapan keselamatan</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Sahkan penggantian kunci penerima</string>
     <string name="vault_verify_seed">Periksa storan kunci penerima</string>
     <string name="vault_seed_checked">Kunci penerima yang disimpan sepadan dengan peti besi ini.</string>
-    <string name="vault_unsupported">Android tidak dapat menyediakan perlindungan kunci atau pengesahan yang diperlukan. Periksa sokongan peranti di bawah.</string>
+    <string name="vault_unsupported">Android tidak dapat menyediakan perlindungan kunci atau pengesahan yang diperlukan. Pilih “Tunjukkan butiran peranti” di bawah.</string>
     <string name="vault_locked">Peti besi dikunci. Semak sekali lagi untuk membuka kuncinya.</string>
     <string name="vault_cancelled">Peti besi dikunci. Anda boleh cuba lagi apabila anda sedia.</string>
     <string name="vault_invalid">Pact tidak dapat menentusahkan peti besi. Kekalkan data itu dan periksa peranti sekali lagi.</string>
     <string name="vault_stale">Peti besi telah berubah. Buka kuncinya semula.</string>
-    <string name="vault_storage">Pact tidak dapat mengakses peti besi. Periksa tetapan peranti anda dan cuba lagi.</string>
+    <string name="vault_storage">Pact tidak dapat mengakses peti besi. Buka kunci peranti ini dan semak sekali lagi. Jika anda membuang kunci skrin selepas mencipta peti besi, data di dalamnya tidak dapat dipulihkan. Hanya dalam kes itu, untuk bermula semula, kosongkan storan Pact dalam Tetapan Android. Tindakan ini memadamkan semua data Pact pada telefon ini.</string>
     <string name="vault_malformed">Pact tidak dapat membaca format ini. Periksa peti besi sekali lagi.</string>
     <string name="vault_internal">Pact tidak dapat melengkapkan operasi. Cuba lagi.</string>
     <string name="vault_outcome_unknown">Perubahan mungkin telah disimpan. Periksa peti besi dan buka kuncinya untuk melihat keadaan semasa. Pact tidak akan mengulangi perubahan.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Pembersihan automatik — %1$s hari selepas tarikh akhir. Bait tersedia untuk pembersihan — %2$s.</string>
     <string name="journal_near_limit">Jurnal hampir penuh. Permintaan baharu mungkin tidak muat.</string>
     <string name="journal_clean">Semak pembersihan</string>
-    <string name="journal_remove_warning">Padam secara kekal data permintaan dan balasan bagi semua operasi yang ditutup, termasuk yang terkini? Balasan yang masih tersedia untuk dihantar akan disimpan. Rekod dan keputusan kekal. Pembersihan tidak membuka ruang untuk rekod baharu.</string>
+    <string name="journal_remove_warning">Padam secara kekal data permintaan dan balasan bagi semua operasi yang ditutup, termasuk yang terkini? Balasan yang masih tersedia untuk dihantar akan disimpan. Rekod dan keputusan kekal. Pembersihan boleh mengosongkan storan, tetapi tidak mengurangkan bilangan rekod.</string>
     <string name="journal_cleaned">Pembersihan selesai. Periksa kapasiti yang tersedia.</string>
     <string name="journal_removed">Data permintaan dan balasan telah dipadamkan.</string>
     <string name="journal_remove">Padam data entri yang ditutup</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Ditutup oleh perubahan kepercayaan</string>
     <string name="journal_check">Semakan diperlukan sebelum keputusan.</string>
     <string name="journal_wait">Tunggu jawapan.</string>
-    <string name="journal_retry">Terdapat balasan yang disimpan. Penghantaran memerlukan semakan baharu.</string>
+    <string name="journal_retry">Jawapan telah disimpan. Jangan tandatangani semula. Anda tidak boleh menghantarnya dari skrin ini.</string>
     <string name="journal_inspect">Periksa hasil yang disimpan.</string>
     <string name="journal_none">Tiada tindakan lanjut.</string>
     <string name="journal_reopen">Kunci dan buka semula peti besi sebelum meneruskan.</string>

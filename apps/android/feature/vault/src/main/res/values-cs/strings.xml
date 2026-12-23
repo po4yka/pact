@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Výměna klíče příjemce…</string>
     <string name="vault_rotated_recipient">Klíč příjemce je vyměněn.</string>
     <string name="vault_recipient_title">Vyměnit klíč příjemce?</string>
-    <string name="vault_intro">Tato verze aplikace Pact ukládá šifrovaná data v tomto zařízení.</string>
+    <string name="vault_intro">Tato verze aplikace Pact ukládá šifrovaná data v tomto zařízení. Pokud odstraníte zámek obrazovky, i jen na krátkou dobu, data trezoru a uložené kontakty budou ztraceny a nelze je obnovit.</string>
     <string name="vault_checking">Kontrola trezoru…</string>
     <string name="vault_retry">Zkontrolovat znovu</string>
     <string name="vault_open_security_settings">Otevřít nastavení zabezpečení</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Potvrdit výměnu klíče příjemce</string>
     <string name="vault_verify_seed">Zkontrolovat uložení klíče příjemce</string>
     <string name="vault_seed_checked">Uložený klíč příjemce odpovídá tomuto trezoru.</string>
-    <string name="vault_unsupported">Android nedokázal zajistit potřebnou ochranu klíče nebo ověření. Níže zkontrolujte podporu zařízení.</string>
+    <string name="vault_unsupported">Android nedokázal zajistit potřebnou ochranu klíče nebo ověření. Níže vyberte „Zobrazit údaje o zařízení“.</string>
     <string name="vault_locked">Trezor je zamčený. Chcete-li ho odemknout, zkontrolujte ho znovu.</string>
     <string name="vault_cancelled">Trezor je zamčený. Můžete to zkusit znovu.</string>
     <string name="vault_invalid">Pact nemůže trezor ověřit. Data nemažte a zařízení zkontrolujte znovu.</string>
     <string name="vault_stale">Trezor se změnil. Odemkněte ho znovu.</string>
-    <string name="vault_storage">Pact nemá přístup k trezoru. Zkontrolujte nastavení zařízení a zkuste to znovu.</string>
+    <string name="vault_storage">Pact nemá přístup k trezoru. Odemkněte toto zařízení a zkontrolujte to znovu. Pokud jste po vytvoření trezoru odstranili zámek obrazovky, jeho data nelze obnovit. Jen v takovém případě začnete znovu tak, že v nastavení Androidu vymažete úložiště aplikace Pact. Tím se smažou všechna data aplikace Pact v tomto telefonu.</string>
     <string name="vault_malformed">Pact tento formát nedokáže přečíst. Zkontrolujte trezor znovu.</string>
     <string name="vault_internal">Pact nemohl operaci dokončit. Zkuste to znovu.</string>
     <string name="vault_outcome_unknown">Změna se možná uložila. Zkontrolujte trezor a odemknutím zobrazte aktuální stav. Pact změnu nezopakuje.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Počet dní od lhůty do automatického čištění: %1$s. Bajty, které lze vyčistit: %2$s.</string>
     <string name="journal_near_limit">Deník je téměř plný. Nová žádost se nemusí vejít.</string>
     <string name="journal_clean">Zkontrolovat čištění</string>
-    <string name="journal_remove_warning">Trvale smazat data žádostí a odpovědí u všech uzavřených operací, včetně nedávných? Odpovědi, které ještě lze doručit, zůstanou. Záznamy a rozhodnutí zůstanou. Čištění neuvolní místo pro nové záznamy.</string>
+    <string name="journal_remove_warning">Trvale smazat data žádostí a odpovědí u všech uzavřených operací, včetně nedávných? Odpovědi, které ještě lze doručit, zůstanou. Záznamy a rozhodnutí zůstanou. Čištění může uvolnit úložiště, ale nesníží počet záznamů.</string>
     <string name="journal_cleaned">Čištění je dokončeno. Zkontrolujte volnou kapacitu.</string>
     <string name="journal_removed">Data žádostí a odpovědí jsou smazána.</string>
     <string name="journal_remove">Smazat data uzavřených záznamů</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Uzavřeno změnou důvěry</string>
     <string name="journal_check">Před rozhodnutím je nutná kontrola.</string>
     <string name="journal_wait">Počkejte na odpověď.</string>
-    <string name="journal_retry">Uložená odpověď existuje. Doručení vyžaduje nové ověření.</string>
+    <string name="journal_retry">Odpověď je uložená. Znovu nepodepisujte. Z této obrazovky ji nelze odeslat.</string>
     <string name="journal_inspect">Zkontrolujte uložený výsledek.</string>
     <string name="journal_none">Žádná další akce.</string>
     <string name="journal_reopen">Než budete pokračovat, zamkněte trezor a otevřete ho znovu.</string>

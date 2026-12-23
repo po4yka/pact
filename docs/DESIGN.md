@@ -247,7 +247,7 @@ Confirmation of a decision (decision of the owner, 3 December 2026):
 2. **Decline and the other decisions.** The system authorization prompt follows the press directly. Pact shows no confirmation step, so that a decline stays fast when a caller puts pressure on the user.
 3. **No other step.** Pact adds no further confirmation step to a decision ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 
-In the inbox, use **Send request again** for an outgoing request and **Send reply again** for a saved reply. Name the same object in the accessibility label. Reuse the saved packet. A new request is a separate action.
+In the inbox, use **Send this request** for an outgoing request and **Send this answer** for a saved reply. Name the same object in the accessibility label. Reuse the saved packet. A new request is a separate action.
 
 Keep all digits and the currency inside the button background at each text size. On iOS, use a separate line for the amount. In the Android transfer dialog, show the payee first and indicate the scroll position when the terms do not fit.
 

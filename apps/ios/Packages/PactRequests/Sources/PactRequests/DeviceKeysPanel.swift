@@ -35,7 +35,7 @@
                     contacts(progress)
                     Section {
                         Button(requestsText("Change key for all contacts")) { ask(false) }
-                        Button(requestsText("Close previous routes now"), role: .destructive) {
+                        Button(requestsText("Stop previous keys now"), role: .destructive) {
                             ask(true)
                         }
                     }
@@ -61,7 +61,7 @@
                             "All contacts will need new key exchanges. Existing requests and saved replies will stop immediately."
                         )
                         : requestsText(
-                            "Finish incoming key changes first. Requests pause until you exchange keys with each contact. Another change or a previous per-contact key can end the overlap immediately."
+                            "Finish incoming key changes first. Requests pause until you exchange keys with each contact. Another change or an earlier key made for one contact can stop old keys immediately."
                         )
                 )
             }

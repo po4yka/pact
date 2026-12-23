@@ -161,7 +161,7 @@ class InboxScreenTest {
         compose.onNodeWithText("Contact check from Paired device").assertIsDisplayed()
         compose.onNodeWithText("The request ends in 4 minutes").assertIsDisplayed()
         compose.onNodeWithText("Contact check for Paired device").assertIsDisplayed()
-        compose.onNodeWithText("Waiting for an answer").assertIsDisplayed()
+        compose.onNodeWithText("No answer yet. When you get it, paste it or open its file in Requests.").assertIsDisplayed()
         compose.onNodeWithText("Your answer to Paired device").assertIsDisplayed()
         assertEquals(0, compose.onAllNodesWithTextCount("Send a contact check"))
         compose.onRoot().assertAccessible()
@@ -173,7 +173,7 @@ class InboxScreenTest {
     fun theRussianRowsInTheDarkTheme() {
         show(FULL, "Сопряжённое устройство", dark = true)
         compose.onNodeWithText("Проверка связи от: Сопряжённое устройство").assertIsDisplayed()
-        compose.onNodeWithText("Ожидание ответа").assertIsDisplayed()
+        compose.onNodeWithText("Ответа пока нет. Когда получите его, вставьте его или откройте файл в разделе «Запросы».").assertIsDisplayed()
         compose.onNodeWithText("Ваш ответ для: Сопряжённое устройство").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/inbox_rows_ru_dark.png")
@@ -191,7 +191,7 @@ class InboxScreenTest {
     @Test
     fun aPasteErrorShowsTheMessageAboveTheRows() {
         show(CONTACT.copy(message = InboxMessage.NothingUsable), "Paired device")
-        compose.onNodeWithText("The clipboard has no Pact request or answer.").assertIsDisplayed()
+        compose.onNodeWithText("The clipboard has no Pact request or answer. If it is a revocation code, open Contacts and tap “Check a revocation code”.").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/inbox_paste_error.png")
     }

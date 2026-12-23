@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Autorizujte přístup k trezoru</string>
-    <string name="vault_prompt_subtitle">Pro tuto operaci s klíčem použijte biometrické údaje nebo zámek obrazovky.</string>
+    <string name="vault_prompt_subtitle">Chcete-li pokračovat, použijte biometrické údaje nebo zámek obrazovky.</string>
     <string name="tab_vault">Trezor</string>
     <string name="shortcut_open">Otevřít Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Zamknout trezor</string>

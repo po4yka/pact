@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Benarkan akses peti besi</string>
-    <string name="vault_prompt_subtitle">Gunakan biometrik atau bukti kelayakan peranti anda untuk operasi kunci ini.</string>
+    <string name="vault_prompt_subtitle">Gunakan biometrik atau kunci skrin anda untuk meneruskan.</string>
     <string name="tab_vault">Peti besi</string>
     <string name="shortcut_open">Buka Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Kunci peti besi</string>

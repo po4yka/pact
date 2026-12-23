@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">อนุญาตการเข้าถึงห้องนิรภัย</string>
-    <string name="vault_prompt_subtitle">ใช้ไบโอเมตริกหรือการล็อกหน้าจอของอุปกรณ์สำหรับการดำเนินการกับคีย์นี้</string>
+    <string name="vault_prompt_subtitle">ใช้ไบโอเมตริกหรือการล็อกหน้าจอเพื่อดำเนินการต่อ</string>
     <string name="tab_vault">ห้องนิรภัย</string>
     <string name="shortcut_open">เปิด Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">ล็อกห้องนิรภัย</string>

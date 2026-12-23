@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Bytter mottakernøkkel …</string>
     <string name="vault_rotated_recipient">Mottakernøkkelen er byttet.</string>
     <string name="vault_recipient_title">Bytte mottakernøkkelen?</string>
-    <string name="vault_intro">Denne versjonen av Pact lagrer krypterte data på denne enheten.</string>
+    <string name="vault_intro">Denne versjonen av Pact lagrer krypterte data på denne enheten. Hvis du fjerner skjermlåsen, selv for en kort stund, går hvelvdataene og lagrede kontakter tapt og kan ikke gjenopprettes.</string>
     <string name="vault_checking">Kontrollerer hvelvet …</string>
     <string name="vault_retry">Kontroller igjen</string>
     <string name="vault_open_security_settings">Åpne sikkerhetsinnstillingene</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Bekreft bytte av mottakernøkkel</string>
     <string name="vault_verify_seed">Kontroller lagringen av mottakernøkkelen</string>
     <string name="vault_seed_checked">Den lagrede mottakernøkkelen samsvarer med dette hvelvet.</string>
-    <string name="vault_unsupported">Android kunne ikke gi den nødvendige nøkkelbeskyttelsen eller autentiseringen. Kontroller enhetsstøtten nedenfor.</string>
+    <string name="vault_unsupported">Android kunne ikke gi den nødvendige nøkkelbeskyttelsen eller autentiseringen. Velg «Vis enhetsdetaljer» nedenfor.</string>
     <string name="vault_locked">Hvelvet er låst. Kontroller det igjen for å låse det opp.</string>
     <string name="vault_cancelled">Hvelvet er låst. Du kan prøve igjen når du er klar.</string>
     <string name="vault_invalid">Pact kan ikke verifisere hvelvet. Behold dataene og kontroller enheten på nytt.</string>
     <string name="vault_stale">Hvelvet er endret. Lås det opp på nytt.</string>
-    <string name="vault_storage">Pact får ikke tilgang til hvelvet. Kontroller enhetsinnstillingene og prøv igjen.</string>
+    <string name="vault_storage">Pact får ikke tilgang til hvelvet. Lås opp denne enheten og kontroller igjen. Hvis du fjernet skjermlåsen etter at du opprettet hvelvet, kan dataene i det ikke gjenopprettes. Bare i det tilfellet kan du starte på nytt ved å tømme lagringen til Pact i Android-innstillingene. Da slettes alle Pact-data på denne telefonen.</string>
     <string name="vault_malformed">Pact kan ikke lese dette formatet. Kontroller hvelvet igjen.</string>
     <string name="vault_internal">Pact kunne ikke fullføre operasjonen. Prøv igjen.</string>
     <string name="vault_outcome_unknown">Endringen kan være lagret. Kontroller hvelvet og lås det opp for å se gjeldende tilstand. Pact gjentar ikke endringen.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Automatisk opprydding: %1$s dager etter fristen. Byte som kan ryddes: %2$s.</string>
     <string name="journal_near_limit">Loggen er nesten full. Det er kanskje ikke plass til en ny forespørsel.</string>
     <string name="journal_clean">Gå gjennom oppryddingen</string>
-    <string name="journal_remove_warning">Slette data om forespørsler og svar permanent for alle lukkede operasjoner, også de nyeste? Svar som fortsatt kan leveres, beholdes. Oppføringer og avgjørelser blir værende. Oppryddingen gir ikke plass til nye oppføringer.</string>
+    <string name="journal_remove_warning">Slette data om forespørsler og svar permanent for alle lukkede operasjoner, også de nyeste? Svar som fortsatt kan leveres, beholdes. Oppføringer og avgjørelser blir værende. Oppryddingen kan frigjøre lagringsplass, men den reduserer ikke antallet oppføringer.</string>
     <string name="journal_cleaned">Oppryddingen er fullført. Kontroller ledig kapasitet.</string>
     <string name="journal_removed">Data om forespørsler og svar er slettet.</string>
     <string name="journal_remove">Slett data i lukkede oppføringer</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Lukket på grunn av en tillitsendring</string>
     <string name="journal_check">Forespørselen må gås gjennom før en avgjørelse.</string>
     <string name="journal_wait">Vent på svar.</string>
-    <string name="journal_retry">Et lagret svar finnes. Levering krever en ny kontroll.</string>
+    <string name="journal_retry">Et svar er lagret. Ikke signer på nytt. Du kan ikke sende det fra denne skjermen.</string>
     <string name="journal_inspect">Kontroller det lagrede utfallet.</string>
     <string name="journal_none">Ingen flere handlinger.</string>
     <string name="journal_reopen">Lås og åpne hvelvet på nytt før du fortsetter.</string>

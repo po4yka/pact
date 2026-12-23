@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Autorizar o acesso ao cofre</string>
-    <string name="vault_prompt_subtitle">Use sua biometria ou a credencial do dispositivo para esta operação de chave.</string>
+    <string name="vault_prompt_subtitle">Use sua biometria ou o bloqueio de tela para continuar.</string>
     <string name="tab_vault">Cofre</string>
     <string name="shortcut_open">Abrir o Pact</string>
     <string name="shortcut_lock_short">Trancar cofre</string>

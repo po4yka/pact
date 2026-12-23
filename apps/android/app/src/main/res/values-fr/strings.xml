@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">Autoriser l’accès au coffre</string>
-    <string name="vault_prompt_subtitle">Utilisez vos données biométriques ou le code de l’appareil pour cette opération sur les clés.</string>
+    <string name="vault_prompt_subtitle">Utilisez vos données biométriques ou le verrouillage de l’écran pour continuer.</string>
     <string name="tab_vault">Coffre</string>
     <string name="shortcut_open">Ouvrir Pact</string>
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Verrouiller le coffre</string>

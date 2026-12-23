@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Pact</string>
     <string name="vault_prompt_title">保管庫へのアクセスを認可</string>
-    <string name="vault_prompt_subtitle">この鍵操作には、生体認証または端末の認証情報を使ってください。</string>
+    <string name="vault_prompt_subtitle">続行するには、生体認証または画面ロックを使ってください。</string>
     <string name="tab_vault">保管庫</string>
     <string name="shortcut_open">Pactを開く</string>
     <string name="shortcut_lock_short">保管庫をロック</string>

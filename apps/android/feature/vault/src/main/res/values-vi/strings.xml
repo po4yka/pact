@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Đang đổi khóa người nhận…</string>
     <string name="vault_rotated_recipient">Đã đổi khóa người nhận.</string>
     <string name="vault_recipient_title">Đổi khóa người nhận?</string>
-    <string name="vault_intro">Phiên bản Pact này lưu dữ liệu mã hóa trên thiết bị này.</string>
+    <string name="vault_intro">Phiên bản Pact này lưu dữ liệu mã hóa trên thiết bị này. Nếu bạn gỡ khóa màn hình, dù chỉ trong thời gian ngắn, dữ liệu trong két và các liên hệ đã lưu sẽ bị mất và không thể khôi phục.</string>
     <string name="vault_checking">Đang kiểm tra két…</string>
     <string name="vault_retry">Kiểm tra lại</string>
     <string name="vault_open_security_settings">Mở cài đặt bảo mật</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Xác nhận đổi khóa người nhận</string>
     <string name="vault_verify_seed">Kiểm tra nơi lưu khóa người nhận</string>
     <string name="vault_seed_checked">Khóa người nhận đã lưu khớp với két này.</string>
-    <string name="vault_unsupported">Android không cung cấp được mức bảo vệ khóa hoặc xác thực cần thiết. Kiểm tra khả năng hỗ trợ của thiết bị bên dưới.</string>
+    <string name="vault_unsupported">Android không cung cấp được mức bảo vệ khóa hoặc xác thực cần thiết. Chọn “Hiện chi tiết thiết bị” bên dưới.</string>
     <string name="vault_locked">Két đang khóa. Kiểm tra lại để mở khóa.</string>
     <string name="vault_cancelled">Két đang khóa. Bạn có thể thử lại khi sẵn sàng.</string>
     <string name="vault_invalid">Pact không xác minh được két. Giữ dữ liệu và kiểm tra lại thiết bị.</string>
     <string name="vault_stale">Két đã thay đổi. Hãy mở khóa lại.</string>
-    <string name="vault_storage">Pact không truy cập được két. Kiểm tra cài đặt thiết bị và thử lại.</string>
+    <string name="vault_storage">Pact không truy cập được két. Mở khóa thiết bị này và kiểm tra lại. Nếu bạn đã gỡ khóa màn hình sau khi tạo két, không thể khôi phục dữ liệu trong két. Chỉ trong trường hợp đó, để bắt đầu lại, hãy xóa bộ nhớ của Pact trong Cài đặt Android. Thao tác này xóa toàn bộ dữ liệu Pact trên điện thoại này.</string>
     <string name="vault_malformed">Pact không đọc được định dạng này. Kiểm tra lại két.</string>
     <string name="vault_internal">Pact không hoàn tất được thao tác. Hãy thử lại.</string>
     <string name="vault_outcome_unknown">Thay đổi có thể đã được lưu. Kiểm tra két và mở khóa để xem trạng thái hiện tại. Pact sẽ không lặp lại thay đổi.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Tự động dọn — %1$s ngày sau thời hạn. Số byte có thể dọn — %2$s.</string>
     <string name="journal_near_limit">Nhật ký gần đầy. Yêu cầu mới có thể không còn chỗ.</string>
     <string name="journal_clean">Xem lại việc dọn</string>
-    <string name="journal_remove_warning">Xóa vĩnh viễn dữ liệu yêu cầu và phản hồi của mọi thao tác đã đóng, kể cả thao tác gần đây? Các phản hồi còn chờ gửi được giữ lại. Bản ghi và quyết định vẫn còn. Việc dọn không tạo chỗ cho bản ghi mới.</string>
+    <string name="journal_remove_warning">Xóa vĩnh viễn dữ liệu yêu cầu và phản hồi của mọi thao tác đã đóng, kể cả thao tác gần đây? Các phản hồi còn chờ gửi được giữ lại. Bản ghi và quyết định vẫn còn. Việc dọn có thể giải phóng dung lượng lưu trữ, nhưng không làm giảm số bản ghi.</string>
     <string name="journal_cleaned">Đã dọn xong. Kiểm tra dung lượng còn lại.</string>
     <string name="journal_removed">Đã xóa dữ liệu yêu cầu và phản hồi.</string>
     <string name="journal_remove">Xóa dữ liệu của mục đã đóng</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Bị đóng do thay đổi tin cậy</string>
     <string name="journal_check">Cần xem lại trước khi quyết định.</string>
     <string name="journal_wait">Chờ câu trả lời.</string>
-    <string name="journal_retry">Có một phản hồi đã lưu. Gửi đi cần một lần kiểm tra mới.</string>
+    <string name="journal_retry">Đã lưu một câu trả lời. Đừng ký lại. Bạn không thể gửi từ màn hình này.</string>
     <string name="journal_inspect">Kiểm tra kết quả đã lưu.</string>
     <string name="journal_none">Không cần làm gì thêm.</string>
     <string name="journal_reopen">Khóa rồi mở lại két trước khi tiếp tục.</string>

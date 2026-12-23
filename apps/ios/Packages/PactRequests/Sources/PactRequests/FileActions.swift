@@ -131,7 +131,11 @@
             .accessibilityIdentifier("directory.paste")
             Text(requestsText("Paste from a message"))
             if nothingPasted {
-                Text(requestsText("The clipboard has no Pact request or answer."))
+                Text(
+                    requestsText(
+                        "The clipboard has no Pact request or answer. If it is a revocation code, use the paste button under “Lost device” in Contacts."
+                    )
+                )
             }
         }
 

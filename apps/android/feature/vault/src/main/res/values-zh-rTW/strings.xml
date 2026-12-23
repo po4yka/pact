@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">正在變更接收者金鑰…</string>
     <string name="vault_rotated_recipient">接收者金鑰已變更。</string>
     <string name="vault_recipient_title">要輪替接收者金鑰嗎？</string>
-    <string name="vault_intro">此版本的 Pact 將加密資料儲存在此裝置上。</string>
+    <string name="vault_intro">此版本的 Pact 將加密資料儲存在此裝置上。如果你移除螢幕鎖定，即使只是很短的時間，保險庫資料和已儲存的聯絡人也會遺失且無法復原。</string>
     <string name="vault_checking">正在檢查保險庫…</string>
     <string name="vault_retry">再次檢查</string>
     <string name="vault_open_security_settings">開啟安全性設定</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">確認輪替接收者金鑰</string>
     <string name="vault_verify_seed">檢查接收者金鑰儲存</string>
     <string name="vault_seed_checked">儲存的接收者金鑰與此保險庫相符。</string>
-    <string name="vault_unsupported">Android 無法提供所需的金鑰保護或驗證。請查看下方的裝置支援情況。</string>
+    <string name="vault_unsupported">Android 無法提供所需的金鑰保護或驗證。請選取下方的「顯示裝置詳細資料」。</string>
     <string name="vault_locked">保險庫已鎖定。重新檢查即可解鎖。</string>
     <string name="vault_cancelled">保險庫已鎖定。準備好後可以再試一次。</string>
     <string name="vault_invalid">Pact 無法驗證保險庫。請保留資料並再次檢查裝置。</string>
     <string name="vault_stale">保險庫有變更。請重新解鎖。</string>
-    <string name="vault_storage">Pact 無法存取保險庫。請檢查裝置設定後再試一次。</string>
+    <string name="vault_storage">Pact 無法存取保險庫。請解鎖此裝置後再次檢查。如果你在建立保險庫後曾移除螢幕鎖定，其中的資料將無法復原。僅在這種情況下，如要重新開始，請在 Android 設定中清除 Pact 的儲存空間。這會刪除此手機上的所有 Pact 資料。</string>
     <string name="vault_malformed">Pact 無法讀取此格式。請重新檢查保險庫。</string>
     <string name="vault_internal">Pact 無法完成作業。請再試一次。</string>
     <string name="vault_outcome_unknown">變更可能已儲存。請檢查保險庫並解鎖以查看目前狀態。Pact 不會重複執行變更。</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">自動清理：期限後 %1$s 天。可清理的位元組數：%2$s。</string>
     <string name="journal_near_limit">日誌即將滿了。新的請求可能放不下。</string>
     <string name="journal_clean">檢視清理內容</string>
-    <string name="journal_remove_warning">要永久刪除所有已結束作業（包括近期作業）的請求和回覆資料嗎？仍可傳遞的回覆會保留。紀錄和決定會保留。清理不會騰出新紀錄的空間。</string>
+    <string name="journal_remove_warning">要永久刪除所有已結束作業（包括近期作業）的請求和回覆資料嗎？仍可傳遞的回覆會保留。紀錄和決定會保留。清理可以釋出儲存空間，但不會減少紀錄筆數。</string>
     <string name="journal_cleaned">清理完成。請查看可用容量。</string>
     <string name="journal_removed">已刪除請求和回覆資料。</string>
     <string name="journal_remove">刪除已結束項目的資料</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">因信任變更而關閉</string>
     <string name="journal_check">決定前需要先檢視。</string>
     <string name="journal_wait">等待回覆。</string>
-    <string name="journal_retry">有已儲存的回覆。傳遞前需要重新查核。</string>
+    <string name="journal_retry">回覆已儲存。請勿再次簽署。無法從此畫面傳送。</string>
     <string name="journal_inspect">查看已儲存的結果。</string>
     <string name="journal_none">無需進一步操作。</string>
     <string name="journal_reopen">繼續前請鎖定保險庫後重新開啟。</string>

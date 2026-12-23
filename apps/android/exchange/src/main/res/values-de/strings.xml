@@ -4,7 +4,7 @@
     <string name="app_name">Pact-Testaustausch</string>
     <string name="test_scope">Koppeln Sie sich persönlich für eine Test-Kontaktprüfung. Diese Sitzung endet, wenn Sie die Ansicht verlassen.</string>
     <string name="transfer">Kopieren Sie Testpakete über einen vertrauenswürdigen USB-Host. Pact kann die Zustellung nicht bestätigen und exportierte Kopien nicht zurückrufen.</string>
-    <string name="requirements">Beim Start werden der bisherige Testschlüssel und die bisherigen Routen ersetzt. Der Testtresor erfordert eine Autorisierung. Genehmigungen und Schlüsselaktualisierungen verwenden getrennte Hardwareschlüssel. Jedes Signaturpaar erfordert zwei Autorisierungen.</string>
+    <string name="requirements">Beim Start werden der bisherige Testschlüssel und die bisherigen Verbindungen ersetzt. Der Testtresor erfordert eine Autorisierung. Genehmigungen und Schlüsselaktualisierungen verwenden getrennte Hardwareschlüssel. Jedes Signaturpaar erfordert zwei Autorisierungen.</string>
     <string name="no_signing">Dieses Gerät kann den Test nicht starten. Hardwarebasiertes ML-DSA-87 erfordert KeyMint 5 oder neuer.</string>
     <string name="offer_confirmation">Registrieren Sie einen Schlüssel für Android Protected Confirmation. Die andere Testperson erhält dessen Attestierungszertifikate.</string>
     <string name="no_confirmation">Android Protected Confirmation ist auf diesem Gerät nicht verfügbar.</string>
@@ -47,11 +47,11 @@
     <string name="no_input">Das eingehende Paket fehlt. Kopieren Sie es per USB und versuchen Sie es erneut.</string>
     <string name="manage_classic">Test-Schlüsselaktualisierung mit P-256 signieren</string>
     <string name="manage_quantum">Test-Schlüsselaktualisierung mit ML-DSA-87 signieren</string>
-    <string name="vault_title">Stage-B-Tresor autorisieren</string>
+    <string name="vault_title">Testtresor autorisieren</string>
     <string name="vault_subtitle">Geschützte Testdaten auf diesem Gerät öffnen.</string>
     <string name="resend">Gespeicherte Antwort erneut exportieren</string>
     <string name="rotate_key">Meinen Test-Empfangsschlüssel erneuern</string>
-    <string name="rotate_warning">Dadurch wird Ihr lokaler X-Wing-Schlüssel ersetzt. Der vorherige Schlüssel kann nur noch bis zu 24 Stunden empfangen. Ein Neustart, eine unsichere Uhrzeit oder eine weitere Erneuerung beendet diesen Zeitraum vorzeitig.</string>
+    <string name="rotate_warning">Dadurch wird Ihr lokaler X-Wing-Schlüssel ersetzt. Der vorherige Schlüssel kann nur noch bis zu 24 Stunden Nachrichten empfangen. Ein Neustart, eine unsichere Uhrzeit oder eine weitere Erneuerung beendet diesen Zeitraum vorzeitig.</string>
     <string name="rotate_waiting">Um eine verzögerte Antwort zu testen, kopieren Sie zuerst die Anfrage und lassen Sie die Gegenseite die Antwort exportieren. Die Erneuerung entfernt die Anfrage aus dem Exportordner.</string>
     <string name="update_saved_reply">Das Lesen eines Schlüsselangebots entfernt diese Antwort aus dem Exportordner. Ein verifiziertes Schlüsselangebot verhindert weitere Exporte dieser Antwort.</string>
     <string name="update_during_review">Die Prüfung eines neuen Schlüsselangebots schließt diese Anfrage. Sie können sie dann nicht mehr beantworten.</string>
@@ -80,7 +80,7 @@
     <string name="circle_no">Kein gemeinsamer Kreis beim Relaisgerät</string>
     <string name="quorum_terms">Eine Teständerung. Sammelgerät und Abstimmungsgerät sind Geräte derselben Testidentität. Version 2 entzieht dem Abstimmungsgerät, dem zweiten Gerät, im gewählten Bereich die Berechtigung für Testgenehmigungen. Es wird keine Zahlung autorisiert.</string>
     <string name="quorum_instructions">Wählen Sie auf jedem Gerät eine andere Rolle. Verwenden Sie auf allen vier denselben Bereich und dieselbe Kreiseinstellung.</string>
-    <string name="quorum_disclosure">Die Weiterleitung teilt dem Lesegerät die Testidentität und deren Richtlinienänderung mit. Beim Start werden der bisherige Testschlüssel und die bisherigen Routen ersetzt. Lassen Sie diese Ansicht geöffnet.</string>
+    <string name="quorum_disclosure">Die Weiterleitung teilt dem Lesegerät die Testidentität und deren Richtlinienänderung mit. Beim Start werden der bisherige Testschlüssel und die bisherigen Verbindungen ersetzt. Lassen Sie diese Ansicht geöffnet.</string>
     <string name="start_quorum">Quorum-Test starten</string>
     <string name="quorum_settings">Rolle dieses Geräts: %1$s\nBereich – %2$s\n%3$s</string>
     <string name="share_roster">Kopieren Sie die Datei „out“ an alle drei Gegenseiten, bevor Sie fortfahren. Speichern Sie jeweils eine Gegenseiten-Datei auf diesem Gerät als Datei „in“. Gelesen: %1$s von 3.</string>

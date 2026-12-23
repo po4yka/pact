@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">Se schimbă cheia de destinatar…</string>
     <string name="vault_rotated_recipient">Cheia de destinatar a fost schimbată.</string>
     <string name="vault_recipient_title">Rotești cheia de destinatar?</string>
-    <string name="vault_intro">Această versiune Pact stochează date criptate pe acest dispozitiv.</string>
+    <string name="vault_intro">Această versiune Pact stochează date criptate pe acest dispozitiv. Dacă elimini blocarea ecranului, chiar și pentru scurt timp, datele seifului și contactele salvate se pierd și nu pot fi recuperate.</string>
     <string name="vault_checking">Se verifică seiful…</string>
     <string name="vault_retry">Verifică din nou</string>
     <string name="vault_open_security_settings">Deschide setările de securitate</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">Confirmă rotația cheii de destinatar</string>
     <string name="vault_verify_seed">Verifică stocarea cheii de destinatar</string>
     <string name="vault_seed_checked">Cheia de destinatar stocată corespunde acestui seif.</string>
-    <string name="vault_unsupported">Android nu a putut asigura protecția sau autentificarea necesară pentru cheie. Verifică mai jos suportul dispozitivului.</string>
+    <string name="vault_unsupported">Android nu a putut asigura protecția sau autentificarea necesară pentru cheie. Selectează „Arată detaliile dispozitivului” mai jos.</string>
     <string name="vault_locked">Seiful este încuiat. Verifică-l din nou pentru a-l descuia.</string>
     <string name="vault_cancelled">Seiful este încuiat. Poți încerca din nou când dorești.</string>
     <string name="vault_invalid">Pact nu poate verifica seiful. Păstrează datele și verifică din nou dispozitivul.</string>
     <string name="vault_stale">Seiful s-a schimbat. Descuie-l din nou.</string>
-    <string name="vault_storage">Pact nu poate accesa seiful. Verifică setările dispozitivului și încearcă din nou.</string>
+    <string name="vault_storage">Pact nu poate accesa seiful. Deblochează acest dispozitiv și verifică din nou. Dacă ai eliminat blocarea ecranului după ce ai creat seiful, datele lui nu pot fi recuperate. Numai în acest caz, ca să începi din nou, șterge spațiul de stocare al Pact în setările Android. Aceasta șterge toate datele Pact de pe acest telefon.</string>
     <string name="vault_malformed">Pact nu poate citi acest format. Verifică din nou seiful.</string>
     <string name="vault_internal">Pact nu a putut finaliza operațiunea. Încearcă din nou.</string>
     <string name="vault_outcome_unknown">Este posibil ca modificarea să fie salvată. Verifică seiful și descuie-l pentru a vedea starea curentă. Pact nu va repeta modificarea.</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">Curățare automată — zile după termen: %1$s. Octeți disponibili pentru curățare — %2$s.</string>
     <string name="journal_near_limit">Jurnalul este aproape plin. Este posibil ca o cerere nouă să nu încapă.</string>
     <string name="journal_clean">Revizuiește curățarea</string>
-    <string name="journal_remove_warning">Ștergi definitiv datele cererilor și răspunsurilor pentru toate operațiunile închise, inclusiv cele recente? Răspunsurile încă disponibile pentru livrare sunt păstrate. Înregistrările și deciziile rămân. Curățarea nu face loc pentru înregistrări noi.</string>
+    <string name="journal_remove_warning">Ștergi definitiv datele cererilor și răspunsurilor pentru toate operațiunile închise, inclusiv cele recente? Răspunsurile încă disponibile pentru livrare sunt păstrate. Înregistrările și deciziile rămân. Curățarea poate elibera spațiu de stocare, dar nu reduce numărul de înregistrări.</string>
     <string name="journal_cleaned">Curățare încheiată. Verifică spațiul disponibil.</string>
     <string name="journal_removed">Datele cererilor și răspunsurilor au fost șterse.</string>
     <string name="journal_remove">Șterge datele intrărilor închise</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">Închisă de o modificare a încrederii</string>
     <string name="journal_check">Este necesară revizuirea înaintea unei decizii.</string>
     <string name="journal_wait">Așteaptă un răspuns.</string>
-    <string name="journal_retry">Există un răspuns salvat. Livrarea necesită o verificare nouă.</string>
+    <string name="journal_retry">Un răspuns este salvat. Nu semna din nou. Nu îl poți trimite din acest ecran.</string>
     <string name="journal_inspect">Verifică rezultatul salvat.</string>
     <string name="journal_none">Nicio altă acțiune.</string>
     <string name="journal_reopen">Încuie și redeschide seiful înainte de a continua.</string>

@@ -92,7 +92,7 @@ struct PairingScanStep: View {
     private var scanText: some View {
         Text(
             requestsText(
-                "Scan the code directly from the screen of the other phone, not from a photo or a forwarded image."
+                "Scan the code directly from the screen of the other phone, not from a photo or a forwarded image. If both phones show the camera, tap “Show my code” on one of them."
             )
         )
         .accessibilityIdentifier("pairing.text")

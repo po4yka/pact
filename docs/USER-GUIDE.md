@@ -11,7 +11,7 @@ Use test data only. Pact checks whether a device that you trust signed an answer
 | Try Pact on one phone | In a release build, open **Codes** to compare sample codes or **Examples** to check a sample reply. The payment preview checks a draft locally. These exercises create no trusted contact or signed request. |
 | Exchange a test request | Use the main app on two phones with compatible trial builds. On Android, use a debug build. On iPhone, use a debug build with the trial framework. The separate Stage B test app uses a different procedure. |
 
-For an exchange, set a screen lock on both phones. The device must support the signing keys. The local **Vault** and the saved contacts have separate locks. The guide and **Settings** show the build mode. In **Settings**, you can change haptic feedback for this run or open **About Pact**.
+For an exchange, set a screen lock on both phones. If you turn off the device passcode on iPhone or remove the screen lock on Android, even for a short time, the vault data, saved contacts and signing keys are lost and cannot be recovered. The device must support the signing keys. The local **Vault** and the saved contacts have separate locks. The guide and **Settings** show the build mode. In **Settings**, you can change haptic feedback for this run or open **About Pact**.
 
 ## Try Pact without a contact
 
@@ -61,21 +61,21 @@ A remote contact can exchange contact checks only. To enable other requests, fin
 
 ## Find a contact and resume work
 
-Unlock saved contacts. Search by device name, fingerprint or private alias. Filter the list by the requests that each device can receive. A paused device needs attention before you can use it again.
+Unlock saved contacts. Search by device name, fingerprint or local name. Filter the list by the requests that each device can receive. A paused device needs attention before you can use it again.
 
 If Pact locks after a screenshot, a screen recording or five minutes in the background, the lock screen of the directory tells you the reason. Unlock to continue. A change of screen orientation, theme or text size does not lock Pact.
 
-Check the pairing method in the contact list. Compare the original name and fingerprint before you select a device. Select **Open requests** on the correct phone to open its inbox. Open the details to set a private alias if two names look similar. Use a short name with single spaces. The alias stays in the local trial journal. It does not change the signed name, permissions or fingerprint. Clear the alias to remove it. When you block the device, Pact also removes the alias.
+Check the pairing method in the contact list. Compare the original name and fingerprint before you select a device. Select **Open requests** on the correct phone to open its inbox. Open the details to set a local name if two names look similar. Use a short name with single spaces. The local name stays in the local trial journal. It does not change the signed name, permissions or fingerprint. Clear the field to remove the local name. When you block the device, Pact also removes the local name.
 
 ### Remove or unblock a device
 
 A blocked device leaves the contact list and moves to **Blocked devices** in **Contacts**. There is no direct unblock action. If you blocked a device by mistake, select **Remove from this phone** there. Do the same with your phone on the other device. Then [pair again in person](#pair-two-phones-in-person).
 
-To delete a contact that you did not block, open its details and select **Remove from this phone**. Removal deletes the device with its requests, history and alias on this phone. It ends open requests. The other person gets no message. **Encrypted archive** and exported files can still contain the old records. Each phone keeps up to 64 devices, and blocked devices count until you remove them.
+To delete a contact that you did not block, open its details and select **Remove from this phone**. Removal deletes the device with its requests, history and local name on this phone. It ends open requests. The other person gets no message. **Encrypted archive** and exported files can still contain the old records. Each phone keeps up to 64 devices, and blocked devices count until you remove them.
 
 Pact does not remove a device with a signed revocation, because the record keeps that device out. It also keeps a device that is part of a [link between two phones](#link-your-phones), and a device that you blocked before an update replaced your contacts. The other phone follows the same rules. If it cannot remove your phone, you cannot pair again.
 
-Check the list of saved operations after a restart. Open an item to review the request, check an available reply or continue a device procedure. A saved reply does not prove delivery. Use **Send request again** or **Send reply again** only if the other person needs the original packet and Pact still permits the transfer. Pact offers the saved packet for transfer. The original deadline still applies. If the old route can only receive a reply, wait for that reply. Cancelling on your phone does not cancel a review on another phone.
+Check the list of saved operations after a restart. Open an item to review the request, check an available reply or continue a device procedure. A saved reply does not prove delivery. Use **Send this request** or **Send this answer** only if the other person needs the original packet and Pact still permits the transfer. Pact offers the saved packet for transfer. The original deadline still applies. If the old route can only receive a reply, wait for that reply. Cancelling on your phone does not cancel a review on another phone.
 
 If the result of a decision is unknown, do not sign again. For saved requests, select **Back to requests**, then **Unlock and check history**. Pact shows the matching entry when it can identify one incoming request. If it cannot, it shows a warning and the available history. Check the device, request and time. If you cannot find the result, do not assume that Pact saved or sent the answer.
 
@@ -84,10 +84,10 @@ If the result of a decision is unknown, do not sign again. For saved requests, s
 1. Open **Requests**, unlock the saved contacts and select the other phone. Each contact can have one open request. Select the contact again after a lock to resume.
 2. Select **Send a contact check**. It asks the other phone to confirm that it is still the phone that you paired with. It does not identify the person who holds the phone. Check the recipient, complete the system prompts and send the message. Signing and delivery are separate steps.
 3. On the other phone, open **Requests** and [import the message](#transfer-a-request-or-reply). Open the incoming request. Check the sender, how you met, the deadline and all terms. Decline an unexpected request.
-4. If you approve, check the terms again and confirm. For a payment question, scroll through all the terms. Check the payee and account even when the amount looks correct. If you decline, the phone goes directly to authorization. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
+4. If you approve, check the terms again and confirm. For a payment request, scroll through all the terms. Check the payee and account even when the amount looks correct. If you decline, the phone goes directly to authorization. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
 5. On the first phone, the open request shows the time that is left. After the deadline, you cannot send the request again. Open the same contact and import the reply. Read **Result**. Check the device, decision, freshness and key data. A signed refusal is a decision. An invalid or expired reply gives no approval. If the details differ or a warning remains, stop and call the person on a known number.
 
-The usual deadline is five minutes. For a contact check, you can select **Send a 24-hour contact check**. For a payment question, select **Allow 24 hours to reply** before signing. A delayed result depends on the phone clock. Check the delay before you rely on it. A reply cannot extend the deadline.
+The usual deadline is five minutes. For a contact check, you can select **Send a 24-hour contact check**. For a payment request, select **Allow 24 hours to reply** before signing. A delayed result depends on the phone clock. Check the delay before you rely on it. A reply cannot extend the deadline.
 
 ### Other questions
 
@@ -106,7 +106,7 @@ Family and device proposals always have a five-minute window. A future date in a
 - **File.** Share or save a `.pact` file. Open it in Pact on the receiving phone. A file of the same type can contain a public signed revocation. If Pact asks to apply a revocation when you expect a request, discard the file. After you confirm a revocation, Pact looks for a matching device card in the saved contacts. The signed event determines which device to block, regardless of the current selection.
 - **Bluetooth.** Select send on one phone and receive on the other. Show the Bluetooth code on Android and scan it on iPhone. With two phones on the same platform, either phone can show it. Keep the code private and both apps open. If the transfer stops, start again with a new code.
 
-Pact finds the saved contact for a pasted message or an opened file and shows the name and the fingerprint. This step does not verify the sender. Check the contact, then select **Verify file with this device** on iPhone or **Check message** on Android. If you paste a message while its contact is open, Pact checks the message at once. If no contact matches, ask the sender for a new message.
+Pact finds the saved contact for a pasted message or an opened file and shows the name and the fingerprint. This step does not verify the sender. Check the contact, then select **Check message**. If you paste a message while its contact is open, Pact checks the message at once. If no contact matches, ask the sender for a new message.
 
 A messenger can see who exchanged a message and when. Keep signed answers private. A recipient can share them with others. Cancelling a request stops acceptance on your phone. It cannot recall a copy you sent. If you close a request that you received without an answer, the other person gets no reply. You cannot open that request again. History keeps a record.
 
@@ -145,20 +145,20 @@ After pairing, keep three items in separate safe places away from your phone. Us
 | Item | How to make it | Why to keep it separate |
 | --- | --- | --- |
 | Signed revocation for this phone | Select **Create a revocation for this device** on iPhone or **Prepare a revocation code** on Android. Sign and save the `.pact` file. | Anyone with this file can cause contacts to revoke this phone. The archive does not contain the file. |
-| Encrypted archive | On iPhone, open **Encrypted archive** and create an archive. On Android, select **Export encrypted archive**. Save the `.pactarchive` file. | It contains historical data. It cannot restore signing keys, pending requests or permissions. |
+| Encrypted archive | On iPhone, open **Encrypted archive** and create an archive. On Android, open **Manage devices and recovery** and select **Export encrypted archive**. Save the `.pactarchive` file. | It contains historical data. It cannot restore signing keys, pending requests or permissions. |
 | Recovery key | Write down all 64 characters before you close the export screen. You can use another app to store the key. If Pact locks before you store it, create a new archive. | Anyone with both the key and the archive can read the data. |
 
 ### Keep and check a paper copy
 
 1. Create the signed revocation for this phone. Select **Save printable emergency copy** on iPhone or **Save emergency QR codes as a PDF** on Android. Anyone with the pages can distribute the revocation.
 2. Use a trusted printer. Keep all pages together. Remove temporary files and store the paper separately from the archive and its key.
-3. Open **Contacts** on another trial phone. Unlock the directory and select **Scan emergency copy**. No pairing is needed. Scan all codes from one set. Compare the verified device identifier with a trusted record. For a test, stop here.
+3. Open **Contacts** on another trial phone. Unlock the directory. On Android, select **Manage devices and recovery** first. Select **Scan emergency copy**. No pairing is needed. Scan all codes from one set. Compare the verified device identifier with a trusted record. For a test, stop here.
 4. After loss, share the recovered revocation only if the identifier matches. Each recipient must check and apply the event. The paper cannot restore data or authorize a replacement.
 
 ### Replace a lost phone
 
 1. Tell your contacts about the loss through a known channel. If you cannot supply the signed revocation, ask them to block the old phone locally. In **Contacts**, check the name and identifier of the lost phone. On iPhone, open **Contact details and history** and select **Block device**. On Android, open **Details** and select **Block this device**. Confirm only for that phone.
-2. On a fresh installation, open the saved contacts **before you pair**. Select **Encrypted archive** then **Open encrypted archive** on iPhone or **Restore archive** on Android. Select the file, enter the key and confirm. On iPhone Duo, keep the same display open while you enter the key. Changing displays can clear the field. Pact creates a new identity. Reopen **Contacts** and authenticate. Select **Encrypted archive** on iPhone or **Recovered data** on Android to see the historical records and the replacement steps.
+2. On a fresh installation, open the saved contacts **before you pair**. Select **Encrypted archive** then **Open encrypted archive** on iPhone or **Manage devices and recovery** → **Restore archive** on Android. Select the file, enter the key and confirm. On iPhone Duo, keep the same display open while you enter the key. Changing displays can clear the field. Pact creates a new identity. Reopen **Contacts** and authenticate. Select **Encrypted archive** on iPhone or **Manage devices and recovery** → **Recovered data** on Android to see the historical records and the replacement steps.
 3. If the archive contains the old device card, compare the old and new device identifiers under **Replace a lost phone**. Select **Check the old revocation file** and open the separate `.pact` file. Share the verified file with the old phone's contacts. Each contact must receive, verify and apply it. Older archives without a device card cannot guide this check.
 4. Pair again in person. If you have no usable archive, you can still pair the new phone in person. The list of contacts to pair again cannot tell you who blocked the old phone.
 
@@ -166,7 +166,7 @@ After pairing, keep three items in separate safe places away from your phone. Us
 
 ### Link your phones
 
-Pair the two phones you own in person. In **Contacts**, open **Link devices** on iPhone or **Link my devices** on Android. On Android, select the other phone before you open the menu. On iPhone, select it inside the menu.
+Pair the two phones you own in person. In **Contacts**, open **Link devices** on iPhone, or **Manage devices and recovery** → **Link my devices** on Android. On Android, select the other phone before you open the menu. On iPhone, select it inside the menu.
 
 1. On the new phone, select **New phone · Create proof**. Authorize the proof and send the `.pactdevice` file to your primary phone.
 2. On the primary phone, select **Primary phone · Open proof**. Check the new phone's fingerprint, sign the link and return the signed file.
@@ -174,14 +174,14 @@ Pair the two phones you own in person. In **Contacts**, open **Link devices** on
 
 ### Manage the linked phone
 
-1. Open **Link devices** → **Trust history** on iPhone or **Link my devices** → **Trust history and permissions** on Android. Check both device identifiers. The primary phone can restrict the secondary to contact checks, allow requests on existing pairings again or permanently revoke the secondary. A change can end open requests. Sign only the intended change.
+1. Open **Link devices** → **Trust history** on iPhone or **Manage devices and recovery** → **Trust history and permissions** on Android. Check both device identifiers. The primary phone can restrict the secondary to contact checks, allow requests on existing pairings again or permanently revoke the secondary. A change can end open requests. Sign only the intended change.
 2. Send the signed file to each contact that knows both phones. For a change of permissions, also send it to the secondary. Ask the primary phone to send a missing change again from history. Either linked phone can send the original link again. Other contacts can read the history but cannot export it. The file reveals an association between devices.
 3. Each recipient must first accept the signed link, version 2. For later versions, select **Open a trust update** on iPhone or **Check a trust update** on Android. Check both phones and the change before you confirm. If a version is missing, ask for the indicated version. Check later saved changes too. They can take effect when the gap closes.
 4. For a conflict or possible rollback, stop and verify the history with the owner through an independent channel. A consistent local history cannot prove that the owner has sent every change. A local block affects only this installation. If you blocked a lost secondary on the primary, you can still sign the permanent revocation from history.
 
 ### Introduce one contact to the linked phone
 
-The primary phone must have paired with the contact in person. On the primary phone select the linked phone. On the other two phones select the primary phone. As in [Link your phones](#link-your-phones), make this selection before opening the menu on Android or inside the menu on iPhone. Choose **Introduce a linked phone**. Check the recipient and fingerprint for each file. Complete the exchange within five minutes.
+The primary phone must have paired with the contact in person. On the primary phone select the linked phone. On the other two phones select the primary phone. As in [Link your phones](#link-your-phones), make this selection before opening the menu on Android or inside the menu on iPhone. Choose **Introduce a linked phone**. On Android, it is under **Manage devices and recovery**. Check the recipient and fingerprint for each file. Complete the exchange within five minutes.
 
 1. On the primary phone, choose one contact and send the request for consent. The contact returns consent to share their name, device identifier and public keys with the linked phone.
 2. Send the contact's card to the linked phone. Return its offer to the primary phone, then forward the offer to the contact.
@@ -191,19 +191,19 @@ The primary phone must have paired with the contact in person. On the primary ph
 
 ### Share a revocation
 
-Open **Trust circle** in **Contacts**. Add only contacts who know one another. Both sides must include the other participant and the phone in question. Select **Exchange updates with the selected phone**, then choose the other member whose status you want to check. Ask for a revocation or forward a signed revocation that you have. Share the file only with the intended recipient. This reveals an association between phones.
+Open **Trust circle** in **Contacts** (on Android, open **Manage devices and recovery** first). Add only contacts who know one another. Both sides must include the other participant and the phone in question. Select **Exchange updates with the selected phone**, then choose the other member whose status you want to check. Ask for a revocation or forward a signed revocation that you have. Share the file only with the intended recipient. This reveals an association between phones.
 
 The recipient opens the update from the selected sender, checks the affected phone and decides whether to apply the revocation. A local block cannot serve as a signed revocation. A missing event gives no assurance that the phone is still trusted. Removing a member cannot recall files.
 
 ### Change a receive key
 
-Finish outstanding requests first. On iPhone, select the contact in **Link devices**, then select **Change receive key**. On Android, open **Link my devices**, select **Change receive key**, then select the contact. Check the fingerprint. Create and send an offer. The contact opens it and returns a challenge. Open the challenge and send the proof back. The contact opens the proof to finish.
+Finish outstanding requests first. On iPhone, select the contact in **Link devices**, then select **Change receive key**. On Android, open **Manage devices and recovery** → **Change receive key**, then select the contact. Check the fingerprint. Create and send an offer. The contact opens it and returns a challenge. Open the challenge and send the proof back. The contact opens the proof to finish.
 
 When the other phone accepts the offer, it cancels open requests for that contact and stops sending saved replies. It cannot recall a reply that has already left the phone. If requests pause, reopen the key change for that contact. Send the saved file again or reopen the same offer if Pact asks for it. Check that the contact got the proof before you start another change. You can still send requests to other contacts.
 
 ### Change the receive key for all contacts
 
-Finish outstanding requests and incoming key changes before a planned change. On iPhone, select **Link devices** → **Receive keys**. On Android, select **Link my devices** → **Change receive key**. Choose the change for all contacts. For an emergency, select **Close previous routes now** on iPhone or **Emergency key change** on Android. Emergency closure ends open exchanges without a grace period.
+Finish outstanding requests and incoming key changes before a planned change. On iPhone, select **Link devices** → **Receive keys**. On Android, select **Manage devices and recovery** → **Change receive key**. Choose the change for all contacts. For an emergency, select **Stop previous keys now** on iPhone or **Emergency key change** on Android. Emergency closure ends open exchanges without a grace period.
 
 Complete the offer, challenge and proof separately with each waiting contact. If you are waiting for a reply after a planned change, you can still scan or open it before the cutoff and the original deadline. You can also cancel the request. You cannot send its old file again. Deliver the proof even after a phone leaves the waiting list. Use the same steps for new contacts after a device-wide change. Complete the change on one phone before changing the other. If both phones discard the old route before the exchange, they can lose the channel.
 

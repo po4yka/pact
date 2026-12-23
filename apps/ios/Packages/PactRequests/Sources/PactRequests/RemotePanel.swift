@@ -139,7 +139,7 @@
                 Text(
                     editor.error
                         ?? requestsText(
-                            "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
+                            "Cannot verify this step. Check the file, step, and selected contact. If the code from the other person does not pass the check, stop and contact them independently."
                         )
                 ),
                 isPresented: Binding(
@@ -386,7 +386,7 @@
             )
             guard case .remote(let next) = await model.portable(action, reason: reason) else {
                 editor.error = requestsText(
-                    "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
+                    "Cannot verify this step. Check the file, step, and selected contact. If the code from the other person does not pass the check, stop and contact them independently."
                 )
                 return
             }

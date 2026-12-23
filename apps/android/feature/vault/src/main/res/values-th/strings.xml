@@ -68,7 +68,7 @@
     <string name="vault_rotating_recipient">กำลังเปลี่ยนคีย์ผู้รับ…</string>
     <string name="vault_rotated_recipient">เปลี่ยนคีย์ผู้รับแล้ว</string>
     <string name="vault_recipient_title">เปลี่ยนคีย์ผู้รับหรือไม่</string>
-    <string name="vault_intro">Pact เวอร์ชันนี้จัดเก็บข้อมูลที่เข้ารหัสไว้บนอุปกรณ์นี้</string>
+    <string name="vault_intro">Pact เวอร์ชันนี้จัดเก็บข้อมูลที่เข้ารหัสไว้บนอุปกรณ์นี้ หากคุณนำการล็อกหน้าจอออก แม้เพียงชั่วครู่ ข้อมูลในห้องนิรภัยและผู้ติดต่อที่บันทึกไว้จะสูญหายและกู้คืนไม่ได้</string>
     <string name="vault_checking">กำลังตรวจสอบห้องนิรภัย…</string>
     <string name="vault_retry">ตรวจสอบอีกครั้ง</string>
     <string name="vault_open_security_settings">เปิดการตั้งค่าความปลอดภัย</string>
@@ -95,12 +95,12 @@
     <string name="vault_confirm_recipient">ยืนยันการเปลี่ยนคีย์ผู้รับ</string>
     <string name="vault_verify_seed">ตรวจสอบที่เก็บคีย์ผู้รับ</string>
     <string name="vault_seed_checked">คีย์ผู้รับที่จัดเก็บไว้ตรงกับห้องนิรภัยนี้</string>
-    <string name="vault_unsupported">Android จัดให้มีการปกป้องคีย์หรือการยืนยันตัวตนที่จำเป็นไม่ได้ ตรวจสอบการรองรับของอุปกรณ์ด้านล่าง</string>
+    <string name="vault_unsupported">Android จัดให้มีการปกป้องคีย์หรือการยืนยันตัวตนที่จำเป็นไม่ได้ เลือก “แสดงรายละเอียดอุปกรณ์” ด้านล่าง</string>
     <string name="vault_locked">ห้องนิรภัยล็อกอยู่ ตรวจสอบอีกครั้งเพื่อปลดล็อก</string>
     <string name="vault_cancelled">ห้องนิรภัยล็อกอยู่ คุณลองอีกครั้งได้เมื่อพร้อม</string>
     <string name="vault_invalid">Pact ตรวจสอบห้องนิรภัยไม่ได้ เก็บข้อมูลไว้แล้วตรวจสอบอุปกรณ์อีกครั้ง</string>
     <string name="vault_stale">ห้องนิรภัยเปลี่ยนไปแล้ว ปลดล็อกอีกครั้ง</string>
-    <string name="vault_storage">Pact เข้าถึงห้องนิรภัยไม่ได้ ตรวจสอบการตั้งค่าของอุปกรณ์แล้วลองอีกครั้ง</string>
+    <string name="vault_storage">Pact เข้าถึงห้องนิรภัยไม่ได้ ปลดล็อกอุปกรณ์นี้แล้วตรวจสอบอีกครั้ง หากคุณนำการล็อกหน้าจอออกหลังจากที่สร้างห้องนิรภัย ข้อมูลในห้องนิรภัยจะกู้คืนไม่ได้ เฉพาะในกรณีนั้น หากต้องการเริ่มใหม่ ให้ล้างพื้นที่เก็บข้อมูลของ Pact ในการตั้งค่า Android การดำเนินการนี้จะลบข้อมูล Pact ทั้งหมดบนโทรศัพท์เครื่องนี้</string>
     <string name="vault_malformed">Pact อ่านรูปแบบนี้ไม่ได้ ตรวจสอบห้องนิรภัยอีกครั้ง</string>
     <string name="vault_internal">Pact ดำเนินการให้เสร็จไม่ได้ ลองอีกครั้ง</string>
     <string name="vault_outcome_unknown">การเปลี่ยนแปลงอาจถูกบันทึกแล้ว ตรวจสอบห้องนิรภัยและปลดล็อกเพื่อดูสถานะปัจจุบัน Pact จะไม่ทำการเปลี่ยนแปลงซ้ำ</string>
@@ -136,7 +136,7 @@
     <string name="journal_retention">การล้างข้อมูลอัตโนมัติ — %1$s วันหลังกำหนดเวลา · ไบต์ที่ล้างได้ — %2$s</string>
     <string name="journal_near_limit">สมุดบันทึกใกล้เต็ม คำขอใหม่อาจใส่ไม่ได้</string>
     <string name="journal_clean">ตรวจดูการล้างข้อมูล</string>
-    <string name="journal_remove_warning">ลบข้อมูลคำขอและคำตอบของการดำเนินการที่ปิดแล้วทั้งหมด รวมถึงรายการล่าสุด อย่างถาวรหรือไม่ คำตอบที่ยังส่งได้จะเก็บไว้ ระเบียนและการตัดสินใจยังคงอยู่ การล้างข้อมูลไม่ได้เพิ่มที่ว่างสำหรับระเบียนใหม่</string>
+    <string name="journal_remove_warning">ลบข้อมูลคำขอและคำตอบของการดำเนินการที่ปิดแล้วทั้งหมด รวมถึงรายการล่าสุด อย่างถาวรหรือไม่ คำตอบที่ยังส่งได้จะเก็บไว้ ระเบียนและการตัดสินใจยังคงอยู่ การล้างข้อมูลอาจเพิ่มพื้นที่เก็บข้อมูลว่างได้ แต่ไม่ทำให้จำนวนระเบียนลดลง</string>
     <string name="journal_cleaned">ล้างข้อมูลเสร็จแล้ว ตรวจสอบความจุที่ว่าง</string>
     <string name="journal_removed">ลบข้อมูลคำขอและคำตอบแล้ว</string>
     <string name="journal_remove">ลบข้อมูลของรายการที่ปิดแล้ว</string>
@@ -165,7 +165,7 @@
     <string name="journal_invalidated">ปิดโดยการเปลี่ยนความเชื่อถือ</string>
     <string name="journal_check">ต้องตรวจดูก่อนตัดสินใจ</string>
     <string name="journal_wait" tools:ignore="DuplicateStrings">รอคำตอบ</string>
-    <string name="journal_retry">มีคำตอบที่บันทึกไว้ การส่งต้องตรวจสอบใหม่</string>
+    <string name="journal_retry">บันทึกคำตอบแล้ว อย่าลงนามอีกครั้ง คุณส่งคำตอบจากหน้าจอนี้ไม่ได้</string>
     <string name="journal_inspect">ตรวจสอบผลที่บันทึกไว้</string>
     <string name="journal_none">ไม่มีการดำเนินการเพิ่มเติม</string>
     <string name="journal_reopen">ล็อกแล้วเปิดห้องนิรภัยอีกครั้งก่อนดำเนินการต่อ</string>

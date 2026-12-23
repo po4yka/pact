@@ -165,7 +165,7 @@
                             "This message names your pairing with this contact. Pact has not verified the sender yet. This check does not sign an answer."
                         )
                     )
-                    Button(requestsText("Verify file with this device")) {
+                    Button(requestsText("Check message")) {
                         Task { await directory.verify(inbox) }
                     }
                     .accessibilityIdentifier("inbox.verifyFile")
