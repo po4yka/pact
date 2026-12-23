@@ -66,7 +66,8 @@ internal fun SceneMeter(
             MeterPart(ink, manual, Modifier.weight(1f)) {
                 when {
                     item < index -> 1f
-                    item == index -> (playback.ticks / SCENE_TICKS.toFloat()).coerceAtLeast(MIN_FILL)
+                    item == index ->
+                        (playback.ticks / SCENE_TICKS.toFloat()).coerceAtLeast(MIN_FILL)
                     else -> 0f
                 }
             }
