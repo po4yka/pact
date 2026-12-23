@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">เกี่ยวกับ Pact</string>
+    <string name="about_core_version_label">เวอร์ชันของแกน Rust</string>
+    <string name="about_profiles_title">โปรไฟล์การเข้ารหัสลับ</string>
+    <string name="about_profiles_note">รูปแบบของโปรไฟล์เหล่านี้อยู่ระหว่างการตรวจทาน</string>
+    <string name="about_loading">กำลังโหลด</string>
+    <string name="about_retry">ลองอีกครั้ง</string>
+
+    <string name="about_technical">รายละเอียดทางเทคนิค</string>
+    <string name="profile_used">ใช้ในเวอร์ชันนี้</string>
+    <string name="profile_unused">ไม่ใช้ในเวอร์ชันนี้</string>
+    <string name="profile_select">เลือกโปรไฟล์</string>
+    <string name="profile_back">กลับไปที่โปรไฟล์</string>
+    <string name="profile_title">โปรไฟล์</string>
+    <string name="profile_status_label">สถานะ</string>
+    <string name="profile_unknown">Pact เวอร์ชันนี้ไม่รู้จักโปรไฟล์นี้</string>
+
+    <string name="profile_purpose_signature">ลายเซ็นดิจิทัล</string>
+    <string name="profile_purpose_capsule_encryption">การเข้ารหัสแคปซูล</string>
+    <string name="profile_purpose_local_storage_encryption">การเข้ารหัสห้องนิรภัย</string>
+
+    <string name="profile_status_implemented_candidate">ตัวเลือกที่เสนอซึ่งนำมาใช้แล้ว (candidate)</string>
+    <string name="profile_status_implemented_candidate_description">Pact ใช้ตัวเลือกที่เสนอนี้เพื่อเข้ารหัสข้อมูลห้องนิรภัยในเครื่อง รูปแบบของตัวเลือกนี้อยู่ระหว่างการตรวจทาน</string>
+    <string name="profile_status_candidate">ตัวเลือกที่เสนอ (candidate)</string>
+    <string name="profile_status_candidate_description">โปรไฟล์นี้อยู่ระหว่างการตรวจทาน Pact เวอร์ชันนี้ไม่ได้ใช้โปรไฟล์นี้</string>
+
+    <string name="error_unsupported_capability">อุปกรณ์นี้หรือ Pact เวอร์ชันนี้ไม่มีความสามารถที่จำเป็น</string>
+    <string name="error_locked">Pact ล็อกอยู่</string>
+    <string name="error_cancelled">การดำเนินการถูกยกเลิก</string>
+    <string name="error_invalid_evidence">หลักฐานไม่ถูกต้อง Pact ปฏิเสธการดำเนินการ</string>
+    <string name="error_stale_state">ข้อมูลไม่เป็นปัจจุบัน Pact ปฏิเสธการดำเนินการ</string>
+    <string name="error_storage_failure">Pact อ่านหรือเขียนข้อมูลของตนไม่ได้</string>
+    <string name="error_malformed_input">ข้อมูลมีรูปแบบไม่ถูกต้อง Pact ปฏิเสธข้อมูลนี้</string>
+    <string name="error_internal_failure">Pact มีข้อผิดพลาดภายใน การดำเนินการไม่มีผลลัพธ์</string>
+    <string name="error_outcome_unknown">Pact ยืนยันผลลัพธ์ไม่ได้ เปิดข้อมูลอีกครั้งเพื่อดูสถานะปัจจุบัน</string>
+    <string name="about_token_label">ตราประทับ Pact แบบแยกส่วน</string>
+    <string name="about_token_open">แยกสองครึ่ง</string>
+    <string name="about_token_close">ประกบสองครึ่ง</string>
+    <string name="about_token_apart">แยกอยู่</string>
+    <string name="about_token_aligned">ตรงแนว</string>
+    <string name="about_token_story">รอยตัดและตราประทับแสดงว่าสองครึ่งของข้อตกลงเข้ากันอย่างไร ใน Pact คุณกับผู้ติดต่อจะเปรียบเทียบรหัสกัน</string>
+    <string name="about_token_hint">แตะตราประทับหรือลากไปด้านข้าง</string>
+    <string name="about_token_tap">แตะตราประทับเพื่อแยกหรือจัดสองครึ่งให้ตรงแนว</string>
+    <string name="diagnostics">การวินิจฉัย</string>
+    <string name="diagnostics_policy">การแลกเปลี่ยนปิดอยู่ในรุ่นเผยแพร่ โปรไฟล์โปรโตคอลยังต้องได้รับอนุมัติ</string>
+    <string name="diagnostics_format">ปลดล็อกห้องนิรภัยแล้วเปิด “สมุดบันทึกในเครื่อง” เพื่อดูรูปแบบปัจจุบัน อัปเกรดห้องนิรภัยที่ใช้รูปแบบเก่าเพื่อใช้สมุดบันทึก</string>
+    <string name="diagnostics_report">รายงานข้อมูลบิลด์</string>
+    <string name="diagnostics_privacy">แชร์เฉพาะรายงานนี้เท่านั้น การตรวจสอบอุปกรณ์ยังอยู่ในโทรศัพท์เครื่องนี้</string>
+    <string name="diagnostics_share">แชร์รายงานข้อมูลบิลด์</string>
+    <string name="diagnostics_close">ปิด</string>
+    <string name="diagnostics_unavailable">Pact อ่านเวอร์ชันของแกนไม่ได้</string>
+    <string name="diagnostics_share_failed">Pact เปิดเมนูแชร์ไม่ได้</string>
+</resources>
