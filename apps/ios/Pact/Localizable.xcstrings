@@ -49,7 +49,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vergelijk elk paar. Er worden geen apparaten gelinkt."
+            "value" : "Vergelijk elk paar. Er worden geen apparaten gekoppeld."
           }
         },
         "pt-BR" : {
@@ -2207,7 +2207,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Over"
+            "value" : "Over Pact"
           }
         },
         "pt-BR" : {
@@ -3203,7 +3203,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kluis sluiten"
+            "value" : "Kluis vergrendelen"
           }
         },
         "pt-BR" : {
@@ -5444,7 +5444,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Persoonlijk toont elke telefoon één kolom. Vergelijk rijen met hetzelfde nummer. Stop als een teken verschilt."
+            "value" : "Bij een persoonlijke controle toont elke telefoon één kolom. Vergelijk rijen met hetzelfde nummer. Stop als een teken verschilt."
           }
         },
         "pt-BR" : {
@@ -6357,7 +6357,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alleen oefenen. Er worden geen apparaten gelinkt."
+            "value" : "Alleen oefenen. Er worden geen apparaten gekoppeld."
           }
         },
         "pt-BR" : {

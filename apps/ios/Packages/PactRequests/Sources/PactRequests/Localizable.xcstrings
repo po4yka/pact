@@ -1460,7 +1460,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versie van de apparaatsleutel %@"
+            "value" : "Versie van de apparaatsleutel: %@"
           }
         },
         "pt-BR" : {
@@ -3701,7 +3701,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telefoonverlies voorbereiden of ervan herstellen"
+            "value" : "Voorbereiden op of herstellen na telefoonverlies"
           }
         },
         "pt-BR" : {
@@ -4199,7 +4199,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dit koppelen stoppen?"
+            "value" : "Koppelen stoppen?"
           }
         },
         "pt-BR" : {
@@ -4780,7 +4780,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dit raakt de tweede telefoon en kan openstaande verzoeken sluiten. Intrekken is permanent. Stuur de ondertekende update alleen naar contacten die beide telefoons kennen."
+            "value" : "Dit heeft gevolgen voor de tweede telefoon en kan openstaande verzoeken sluiten. Intrekken is permanent. Stuur de ondertekende update alleen naar contacten die beide telefoons kennen."
           }
         },
         "pt-BR" : {
@@ -6938,7 +6938,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleer beide ID’s en de wijziging voor de gelinkte telefoon. Een gat dichten kan latere opgeslagen updates hieronder activeren. Openstaande verzoeken kunnen sluiten."
+            "value" : "Controleer beide ID’s en de wijziging voor de gelinkte telefoon. Een gat dichten kan latere opgeslagen updates hieronder activeren. Openstaande verzoeken kunnen worden gesloten."
           }
         },
         "pt-BR" : {
@@ -7602,7 +7602,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rond eerst binnenkomende sleutelwijzigingen af. Verzoeken pauzeren tot je met elk contact sleutels hebt uitgewisseld. Een nieuwe wijziging of een vorige sleutel per contact kan de overlap direct beëindigen."
+            "value" : "Rond eerst binnenkomende sleutelwijzigingen af. Verzoeken worden gepauzeerd tot je met elk contact sleutels hebt uitgewisseld. Een nieuwe wijziging of een vorige sleutel per contact kan de overlap direct beëindigen."
           }
         },
         "pt-BR" : {
@@ -10341,7 +10341,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stoppen met het delen van updates voor dit apparaat? Je kunt een geblokkeerde telefoon niet opnieuw toevoegen."
+            "value" : "Stoppen met het delen van updates over dit apparaat? Je kunt een geblokkeerde telefoon niet opnieuw toevoegen."
           }
         },
         "pt-BR" : {
@@ -10424,7 +10424,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Updates over dit apparaat in je kring toestaan? Een update kan onthullen wie wie kent. Er wordt niets automatisch verstuurd."
+            "value" : "Updates over dit apparaat in je kring toestaan? Een update kan onthullen welke mensen elkaar kennen. Er wordt niets automatisch verstuurd."
           }
         },
         "pt-BR" : {
@@ -10590,7 +10590,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De afzender vroeg om een ontbrekende intrekking. Stuur een update voor het apparaat hieronder als je de ondertekende gebeurtenis ervan hebt."
+            "value" : "De afzender vroeg om een ontbrekende intrekking. Stuur een update over het apparaat hieronder als je de ondertekende gebeurtenis ervan hebt."
           }
         },
         "pt-BR" : {
@@ -12084,7 +12084,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dit wijzigt de ontvangstsleutel alleen voor dit contact. Verzoeken pauzeren tot de uitwisseling klaar is. Controleer voordat je opnieuw begint of het contact je laatste bewijs heeft ontvangen."
+            "value" : "Dit wijzigt de ontvangstsleutel alleen voor dit contact. Verzoeken worden gepauzeerd tot de uitwisseling klaar is. Controleer voordat je opnieuw begint of het contact je laatste bewijs heeft ontvangen."
           }
         },
         "pt-BR" : {
@@ -15238,7 +15238,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een rechtstreekse sleutelcontrole met deze gelinkte telefoon starten? De hoofdtelefoon kan er niet namens die telefoon op antwoorden."
+            "value" : "Een rechtstreekse sleutelcontrole met deze gelinkte telefoon starten? De hoofdtelefoon kan die niet namens de gelinkte telefoon beantwoorden."
           }
         },
         "pt-BR" : {
@@ -15404,7 +15404,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dit apparaat toevoegen na rechtstreekse bevestiging van de sleutel? Deze introductie bevat geen vergelijking in levenden lijve."
+            "value" : "Dit apparaat toevoegen na rechtstreekse bevestiging van de sleutel? Deze introductie bevat geen persoonlijke vergelijking."
           }
         },
         "pt-BR" : {
@@ -17562,7 +17562,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je apparaat vraagt je 2 keer te bevestigen."
+            "value" : "Je apparaat vraagt je 2 keer om bevestiging."
           }
         },
         "pt-BR" : {
@@ -18724,7 +18724,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisatie duurde te lang"
+            "value" : "Tijdslimiet voor autorisatie verstreken"
           }
         },
         "pt-BR" : {
@@ -19056,7 +19056,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisatie is geblokkeerd"
+            "value" : "Autorisatie is vergrendeld"
           }
         },
         "pt-BR" : {
@@ -21459,7 +21459,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Link met het contact"
+            "value" : "Koppeling met het contact"
           }
         },
         "pt-BR" : {
@@ -24613,7 +24613,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koppelen sluiten"
+            "value" : "Koppelscherm sluiten"
           }
         },
         "pt-BR" : {
@@ -36150,7 +36150,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen meldingen meer ontvangen"
+            "value" : "Ontvangen van meldingen stoppen"
           }
         },
         "pt-BR" : {
@@ -36316,7 +36316,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen meldingen meer sturen"
+            "value" : "Sturen van meldingen stoppen"
           }
         },
         "pt-BR" : {
@@ -38391,7 +38391,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleer beide vingerafdrukken met een onafhankelijke bron. Je antwoord legt je beslissing vast. Het wijzigt het vertrouwen niet."
+            "value" : "Vergelijk beide vingerafdrukken met een onafhankelijke bron. Je antwoord legt je beslissing vast. Het wijzigt het vertrouwen niet."
           }
         },
         "pt-BR" : {
@@ -38474,7 +38474,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Om goedkeuring vragen van"
+            "value" : "Goedkeuring vragen aan"
           }
         },
         "pt-BR" : {
@@ -39304,7 +39304,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het voorstel om een apparaat toe te voegen goedkeuren"
+            "value" : "Voorstel tot toevoegen goedkeuren"
           }
         },
         "pt-BR" : {
@@ -39387,7 +39387,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het voorstel om een apparaat in te trekken goedkeuren"
+            "value" : "Voorstel tot intrekken goedkeuren"
           }
         },
         "pt-BR" : {
@@ -39802,7 +39802,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een chat kiezen"
+            "value" : "Hoe kies je een chat?"
           }
         },
         "pt-BR" : {
@@ -40051,7 +40051,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beide apparaten komen overeen met contacten die je persoonlijk hebt ontmoet. Onderteken alleen als je beide personen kent en ze je hebben gevraagd hen te introduceren."
+            "value" : "Beide apparaten komen overeen met contacten met wie je persoonlijk hebt gekoppeld. Onderteken alleen als je beide personen kent en ze je hebben gevraagd hen te introduceren."
           }
         },
         "pt-BR" : {
@@ -42790,7 +42790,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koppel met een contact voordat je je eerste verzoek stuurt."
+            "value" : "Koppel met een contact voordat je een eerste verzoek stuurt."
           }
         },
         "pt-BR" : {
@@ -45695,7 +45695,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verzoek controleren voordat je het opnieuw stuurt"
+            "value" : "Verzoek controleren en opnieuw sturen"
           }
         },
         "pt-BR" : {
@@ -45778,7 +45778,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antwoord controleren voordat je het opnieuw stuurt"
+            "value" : "Antwoord controleren en opnieuw sturen"
           }
         },
         "pt-BR" : {
@@ -45861,7 +45861,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wacht op antwoord · Open verzoeken"
+            "value" : "Wacht op antwoord · Verzoeken openen"
           }
         },
         "pt-BR" : {
@@ -45944,7 +45944,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alleen contactcontroles zijn beschikbaar. Ontmoet elkaar voor betalingen. Een uitnodiging is 24 uur geldig. Deel die privé. Ze bevat je apparaatnaam, ID en openbare sleutels. Privésleutels blijven hier."
+            "value" : "Alleen contactcontroles zijn beschikbaar. Ontmoet elkaar persoonlijk voor betalingen. Een uitnodiging is 24 uur geldig. Deel die privé. De uitnodiging bevat je apparaatnaam, ID en openbare sleutels. Privésleutels blijven hier."
           }
         },
         "pt-BR" : {
@@ -47853,7 +47853,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Signal · Open de privéchat. Tik op + en voeg het opgeslagen Pact-bestand bij."
+            "value" : "Signal · Open de privéchat. Tik op + en voeg het opgeslagen Pact-bestand toe als bijlage."
           }
         },
         "pt-BR" : {
@@ -47936,7 +47936,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telegram · Open het profiel → … → Geheime chat starten. Sla het bestand op en voeg het bij in die geheime chat. Alleen Telegram kiezen kiest geen geheime chat."
+            "value" : "Telegram · Open het profiel → … → Geheime chat starten. Sla het bestand op en voeg het in die geheime chat toe als bijlage. Als je alleen Telegram kiest, kies je nog geen geheime chat."
           }
         },
         "pt-BR" : {
@@ -48185,7 +48185,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een bestand versturen of openen"
+            "value" : "Hoe verstuur of open je een bestand?"
           }
         },
         "pt-BR" : {
@@ -49513,7 +49513,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ondertekende introductie naar beide personen sturen"
+            "value" : "Ondertekende introductie naar beiden sturen"
           }
         },
         "pt-BR" : {
@@ -50758,7 +50758,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen geschikt contact. Beide personen moeten persoonlijk met dezelfde getuige hebben gekoppeld. Ontmoet elkaar of ga later verder."
+            "value" : "Geen geschikt contact. Beide personen moeten persoonlijk met dezelfde getuige hebben gekoppeld. Ontmoet elkaar persoonlijk of ga later verder."
           }
         },
         "pt-BR" : {
@@ -51837,7 +51837,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mijn telefoon is verloren"
+            "value" : "Ik ben mijn telefoon kwijt"
           }
         },
         "pt-BR" : {
@@ -53912,7 +53912,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schrijf deze sleutel op en bewaar hem apart van het bestand. Pact kan hem niet opnieuw tonen. Als Pact vergrendelt voordat je de sleutel hebt bewaard, maak dan een nieuw archief."
+            "value" : "Schrijf deze sleutel op en bewaar hem apart van het bestand. Pact kan hem niet opnieuw tonen. Als Pact wordt vergrendeld voordat je de sleutel hebt bewaard, maak dan een nieuw archief."
           }
         },
         "pt-BR" : {

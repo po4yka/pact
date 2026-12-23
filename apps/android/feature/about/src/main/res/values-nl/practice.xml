@@ -6,10 +6,10 @@
     <string name="request_notice">Alleen oefenen. Deze oefening stuurt geen verzoeken.</string>
     <string name="request_question">Wat kun je concluderen?</string>
     <string name="contact_lesson">Twee codes vergelijken</string>
-    <string name="contact_notice">Voorbeeldcodes. Er worden geen apparaten gelinkt.</string>
+    <string name="contact_notice">Voorbeeldcodes. Er worden geen apparaten gekoppeld.</string>
     <string name="contact_instruction">Vergelijk elk paar. Markeringen helpen alleen om je plaats bij te houden.</string>
     <string name="contact_same">Alle rijen komen overeen</string>
-    <string name="contact_explain">Persoonlijk toont elke telefoon één kolom. Vergelijk rijen met hetzelfde nummer. Stop als een teken verschilt.</string>
+    <string name="contact_explain">Bij een persoonlijke controle toont elke telefoon één kolom. Vergelijk rijen met hetzelfde nummer. Stop als een teken verschilt.</string>
     <string name="contact_equal">Alle rijen komen overeen. Bij een echte controle bevestig je ook wie er bij je is.</string>
     <string name="contact_difference">De codes verschillen in rij %1$s. Stop de vergelijking.</string>
     <string name="contact_row">Rij %1$s</string>

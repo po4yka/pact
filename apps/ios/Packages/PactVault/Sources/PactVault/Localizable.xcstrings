@@ -215,7 +215,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anna en Boris kwamen samen om hun telefoons te linken. De randen van een gespleten afspraak passen in elkaar. Beide codes moeten op beide telefoons overeenkomen. Verschilt er één teken, stop dan."
+            "value" : "Anna en Boris ontmoetten elkaar om hun telefoons te koppelen. De randen van een in tweeën gedeelde afspraak passen in elkaar. Beide codes moeten op beide telefoons overeenkomen. Verschilt er één teken, stop dan."
           }
         },
         "pt-BR" : {
@@ -298,7 +298,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anna stuurt een versleuteld verzoek naar de telefoon die ze met Boris heeft gelinkt. Het noemt de ontvanger, het bedrag en de deadline voor een antwoord."
+            "value" : "Anna stuurt een versleuteld verzoek naar de telefoon die ze aan Boris heeft gekoppeld. Het noemt de ontvanger, het bedrag en de deadline voor een antwoord."
           }
         },
         "pt-BR" : {
@@ -381,7 +381,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bij de laatste controle had Pact versie %@ van de ontvangersleutel behouden."
+            "value" : "Bij de laatste controle bewaarde Pact versie %@ van de ontvangersleutel nog."
           }
         },
         "pt-BR" : {
@@ -962,7 +962,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoe kun je een verzoek om geld controleren? Dit voorbeeld linkt geen telefoons en stuurt geen verzoeken."
+            "value" : "Hoe kun je een verzoek om geld controleren? Dit voorbeeld koppelt geen telefoons en stuurt geen verzoeken."
           }
         },
         "pt-BR" : {
@@ -1045,7 +1045,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In deze testversie kun je een kluis instellen, koppelen met een contact en verzoeken sturen. De oefeningen gebruiken voorbeeldgegevens. Ze linken nooit telefoons en sturen nooit verzoeken."
+            "value" : "In deze testversie kun je een kluis instellen, koppelen met een contact en verzoeken sturen. De oefeningen gebruiken voorbeeldgegevens. Ze koppelen nooit telefoons en sturen nooit verzoeken."
           }
         },
         "pt-BR" : {
@@ -3203,7 +3203,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verificatie van het apparaat is tijdelijk niet beschikbaar. Controleer het later opnieuw."
+            "value" : "Authenticatie op dit apparaat is tijdelijk niet beschikbaar. Controleer het later opnieuw."
           }
         },
         "pt-BR" : {
@@ -4282,7 +4282,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In deze versie kun je een kluis op je telefoon instellen. De oefeningen gebruiken voorbeeldgegevens. Ze linken nooit telefoons en sturen nooit verzoeken."
+            "value" : "In deze versie kun je een kluis op je telefoon instellen. De oefeningen gebruiken voorbeeldgegevens. Ze koppelen nooit telefoons en sturen nooit verzoeken."
           }
         },
         "pt-BR" : {
@@ -4531,7 +4531,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kluis sluiten"
+            "value" : "Kluis vergrendelen"
           }
         },
         "pt-BR" : {
@@ -4697,7 +4697,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ontmoet."
+            "value" : "Ontmoet elkaar."
           }
         },
         "pt-BR" : {
@@ -7934,7 +7934,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De telefoon die Anna met Boris heeft gelinkt, heeft een weigering voor dit verzoek ondertekend. Anna maakt geen geld over."
+            "value" : "De telefoon die Anna aan Boris heeft gekoppeld, heeft een weigering voor dit verzoek ondertekend. Anna maakt geen geld over."
           }
         },
         "pt-BR" : {
@@ -8847,7 +8847,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ontgrendel de kluis en open Lokaal journaal om de indeling van de kluis te zien. Het journaal voorbereiden upgradet een kluis met een eerdere indeling."
+            "value" : "Ontgrendel de kluis en open Lokaal journaal om de indeling van de kluis te zien. Als je het journaal voorbereidt, krijgt een kluis met een eerdere indeling een upgrade."
           }
         },
         "pt-BR" : {

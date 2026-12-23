@@ -662,7 +662,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle vier codes en instellingen komen overeen"
+            "value": "Alle vier de codes en instellingen komen overeen"
           }
         },
         "pt-BR": {
@@ -1194,7 +1194,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Autorisatie duurde te lang. Controleer de opgeslagen status voordat je het opnieuw probeert."
+            "value": "De tijdslimiet voor autorisatie is verstreken. Controleer de opgeslagen status voordat je het opnieuw probeert."
           }
         },
         "pt-BR": {
@@ -1270,7 +1270,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Autorisatie is geannuleerd. De test is beëindigd."
+            "value": "De autorisatie is geannuleerd. De test is beëindigd."
           }
         },
         "pt-BR": {
@@ -2182,7 +2182,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controleer de toegangscode van het apparaat en de ondersteuning van Secure Enclave voor P-256 en ML-DSA-87."
+            "value": "Controleer de toegangscode van het apparaat en de ondersteuning van de Secure Enclave voor P-256 en ML-DSA-87."
           }
         },
         "pt-BR": {
@@ -2258,7 +2258,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controleer de toegangscode van het apparaat en de ondersteuning van Secure Enclave voor P-256 en ML-DSA-87. De test is beëindigd."
+            "value": "Controleer de toegangscode van het apparaat en de ondersteuning van de Secure Enclave voor P-256 en ML-DSA-87. De test is beëindigd."
           }
         },
         "pt-BR": {
@@ -4538,7 +4538,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer je kaart van out naar alle drie anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
+            "value": "Kopieer je kaart van out naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
           }
         },
         "pt-BR": {
@@ -4614,7 +4614,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer je introductie van out naar alle drie anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
+            "value": "Kopieer je introductie van out naar alle drie de anderen. Zet op dit apparaat de bestanden van de anderen één voor één in het bestand in."
           }
         },
         "pt-BR": {
@@ -6058,7 +6058,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Openbare kaarten uitwisselen met de aangegeven persoon"
+            "value": "Openbare kaarten uitwisselen met het aangegeven apparaat"
           }
         },
         "pt-BR": {
@@ -6970,7 +6970,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ik heb de volledige kaartcode vergeleken met de ander"
+            "value": "Ik heb de volledige kaartcode samen met de ander vergeleken"
           }
         },
         "pt-BR": {
@@ -7046,7 +7046,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ik heb de volledige configuratiecode vergeleken met de ander"
+            "value": "Ik heb de volledige configuratiecode samen met de ander vergeleken"
           }
         },
         "pt-BR": {
@@ -7350,7 +7350,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controleer persoonlijk alle vier rollen, het bereik en de kring. Vergelijk de hele kaartcode op alle vier schermen. Beëindig de test als iets verschilt."
+            "value": "Controleer persoonlijk alle vier de rollen, het bereik en de kring. Vergelijk de hele kaartcode op alle vier de schermen. Beëindig de test als iets verschilt."
           }
         },
         "pt-BR": {
@@ -7426,7 +7426,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controleer persoonlijk alle vier rollen, het bereik en de kring. Vergelijk de hele introductiecode op alle vier schermen. Beëindig de test als iets verschilt."
+            "value": "Controleer persoonlijk alle vier de rollen, het bereik en de kring. Vergelijk de hele introductiecode op alle vier de schermen. Beëindig de test als iets verschilt."
           }
         },
         "pt-BR": {
