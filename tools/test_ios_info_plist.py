@@ -31,6 +31,7 @@ from pathlib import Path
 
 from check_claims import SWIFT_LITERAL
 from test_ios_entitlements import CONFIGURATION, app_configurations
+from test_mobile_localization import LANGUAGES
 
 ROOT = Path(__file__).resolve().parent.parent
 IOS = ROOT / "apps" / "ios"
@@ -307,8 +308,8 @@ class InfoPlistTest(unittest.TestCase):
                 with self.subTest(configuration=name, key=key):
                     self.assertIn(key, strings)
                     localizations = strings[key].get("localizations", {})
-                    self.assertEqual(sorted(localizations), ["en", "ru"])
-                    for language in ("en", "ru"):
+                    self.assertEqual(sorted(localizations), sorted(LANGUAGES))
+                    for language in LANGUAGES:
                         unit = localizations.get(language, {}).get("stringUnit", {})
                         self.assertEqual(unit.get("state"), "translated", language)
                         self.assertIsInstance(unit.get("value"), str, language)

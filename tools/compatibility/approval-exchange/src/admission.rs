@@ -23,8 +23,8 @@ mod direct;
 mod setup;
 mod state;
 mod wire;
-pub use state::{AdmissionAction, AdmissionRole, AdmissionView};
-use state::{AdmissionAction as Action, AdmissionRole as Role, Delivery, State, Step};
+pub use state::{AdmissionAction, AdmissionRole, AdmissionStep, AdmissionView};
+use state::{AdmissionAction as Action, AdmissionRole as Role, Delivery, State};
 use wire::Pin;
 const MAX: usize = 70_000;
 fn fresh() -> Result<[u8; 32]> {
@@ -136,7 +136,7 @@ impl Exchange {
             let mut state = State::new(role, generation, card);
             state.output = state.card_file()?;
             self.write_admission(&state, None, &[])?;
-            let view = self.admission_state()?.0.view(self.language)?;
+            let view = self.admission_state()?.0.view()?;
             *self.admission_card.lock().map_err(|_| Rejected)? =
                 Some(digest(&state.cards[state.role as usize]));
             Ok(view)
@@ -166,7 +166,7 @@ impl Exchange {
                 return Err(Stale);
             }
             flight.revalidate(&mut s)?;
-            let view = s.view(self.language)?;
+            let view = s.view()?;
             *self.admission_card.lock().map_err(|_| Rejected)? = Some(local.hash);
             Ok(view)
         })
@@ -210,7 +210,10 @@ impl Exchange {
                 | Action::ConfirmLink => s.setup(self, action, &input)?,
                 _ if matches!(
                     s.step,
-                    Step::Direct | Step::Active | Step::Waiting | Step::Review
+                    AdmissionStep::Direct
+                        | AdmissionStep::Active
+                        | AdmissionStep::Waiting
+                        | AdmissionStep::Review
                 ) =>
                 {
                     s.direct(&mut flight, action, &input)?
@@ -221,11 +224,11 @@ impl Exchange {
                 && !s.output.is_empty()
                 && matches!(
                     (preceding, action),
-                    (Step::First, Action::ConfirmPeer)
-                        | (Step::Second, Action::ConfirmLink)
-                        | (Step::AskConsent, Action::Consent)
-                        | (Step::Admission, Action::Admit)
-                        | (Step::Review, Action::Verify | Action::Decline)
+                    (AdmissionStep::First, Action::ConfirmPeer)
+                        | (AdmissionStep::Second, Action::ConfirmLink)
+                        | (AdmissionStep::AskConsent, Action::Consent)
+                        | (AdmissionStep::Admission, Action::Admit)
+                        | (AdmissionStep::Review, Action::Verify | Action::Decline)
                 )
                 && let Some(prior) = s.history.last_mut()
             {

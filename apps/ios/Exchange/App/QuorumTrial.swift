@@ -2,12 +2,26 @@
 
 import ExchangeBindings
 import Foundation
+import SwiftUI
 
 nonisolated enum Role: CaseIterable, Sendable {
     case collector
     case voter
     case relay
     case reader
+
+    var copyOutNotice: LocalizedStringKey {
+        switch self {
+        case .collector:
+            "Copy out to Collector before the next operation. Pact cannot confirm delivery or recall a copy."
+        case .voter:
+            "Copy out to Voter before the next operation. Pact cannot confirm delivery or recall a copy."
+        case .relay:
+            "Copy out to Relay before the next operation. Pact cannot confirm delivery or recall a copy."
+        case .reader:
+            "Copy out to Reader before the next operation. Pact cannot confirm delivery or recall a copy."
+        }
+    }
 
     var name: String {
         switch self {
@@ -56,13 +70,31 @@ nonisolated struct QuorumTrial: Equatable, Sendable {
 nonisolated enum Round: Sendable {
     case card, introduction
 
-    var name: String {
+    /// Whole sentences: a translation cannot correct a sentence that receives a word.
+    var copyToPeers: LocalizedStringKey {
         switch self {
-        case .card: String(localized: "card")
-        case .introduction: String(localized: "introduction")
+        case .card:
+            "Copy your card from out to all three peers. Put one peer’s file at a time in this device’s in."
+        case .introduction:
+            "Copy your introduction from out to all three peers. Put one peer’s file at a time in this device’s in."
         }
     }
 
+    var readNext: LocalizedStringKey {
+        switch self {
+        case .card: "Read next card"
+        case .introduction: "Read next introduction"
+        }
+    }
+
+    var compareCodes: LocalizedStringKey {
+        switch self {
+        case .card:
+            "In person, check all four roles, scope and circle. Compare the entire card code on all four screens. End the test if anything differs."
+        case .introduction:
+            "In person, check all four roles, scope and circle. Compare the entire introduction code on all four screens. End the test if anything differs."
+        }
+    }
 }
 
 nonisolated enum QuorumStep: Equatable, Sendable {
@@ -86,4 +118,21 @@ nonisolated enum QuorumAction: Sendable {
     case match(Round)
     case vote, collect, apply
     case send(Role)
+}
+
+extension QuorumReview {
+    nonisolated var terms: String {
+        switch scope {
+        case .identity:
+            String(
+                localized:
+                    "Version 1 to 2 for the test identity. Remove test approval permission from Voter (\(voter)). Both management permissions remain. Collector and Voter must both sign. No payment is authorized."
+            )
+        case .relationship:
+            String(
+                localized:
+                    "Version 1 to 2 for only the relationship with Relay. Remove test approval permission from Voter (\(voter)). Both management permissions remain. Collector and Voter must both sign. No payment is authorized."
+            )
+        }
+    }
 }

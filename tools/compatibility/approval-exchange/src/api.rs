@@ -48,22 +48,6 @@ impl From<ErrorCategory> for ExchangeError {
     }
 }
 
-/// A presentation preference for the local review. It never changes signed bytes.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
-pub enum ExchangeLanguage {
-    English,
-    Russian,
-}
-
-impl ExchangeLanguage {
-    pub(crate) fn choose<'a>(self, english: &'a str, russian: &'a str) -> &'a str {
-        match self {
-            Self::English => english,
-            Self::Russian => russian,
-        }
-    }
-}
-
 pub(crate) type Result<T> = std::result::Result<T, ExchangeError>;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
@@ -130,7 +114,6 @@ pub trait ExchangeNative: Send + Sync {
 pub struct Exchange {
     native: Box<dyn ExchangeNative>,
     pub(crate) vault: Arc<pact_vault::Vault>,
-    pub(crate) language: ExchangeLanguage,
     closed: AtomicBool,
     pub(crate) admission_serial: AtomicU64,
     pub(crate) admission_flight: Mutex<Option<([u8; 64], u64)>>,
@@ -168,7 +151,6 @@ impl Exchange {
             session: Mutex::new(Some(Box::new(Session::new(directory)?))),
             native,
             vault,
-            language: ExchangeLanguage::English,
             closed: AtomicBool::new(false),
             admission_card: Mutex::new(None),
             admission_serial: AtomicU64::new(0),
@@ -266,13 +248,8 @@ impl Exchange {
         native: Box<dyn ExchangeNative>,
         directory: String,
         vault: Arc<pact_ffi::VaultController>,
-        language: ExchangeLanguage,
     ) -> Result<Self> {
-        guard(|| {
-            let mut session = Self::foreground(native, directory, vault.foreground())?;
-            session.language = language;
-            Ok(session)
-        })
+        guard(|| Self::foreground(native, directory, vault.foreground()))
     }
 
     pub fn lock(&self) {

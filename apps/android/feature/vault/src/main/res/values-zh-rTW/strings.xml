@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-
 <resources>
     <string name="vault_title">保險庫</string>
     <string name="welcome_help">Pact 的運作方式</string>
