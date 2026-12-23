@@ -404,6 +404,58 @@ extension PracticeUITests {
         guide.tap()
     }
 
+    /// True when `label` is one of the two Russian lines that the text-clipped check reports,
+    /// while the screenshot shows each one in full, and `frame` holds it on one line. The label
+    /// of the preview has an icon and a gap, 29 points, before its text and is 44 points high.
+    nonisolated static func holdsMeasuredLine(
+        _ label: String,
+        in frame: CGRect,
+        window: CGRect
+    ) -> Bool {
+        let holds = { (inset: CGFloat, padding: CGFloat, style: UIFont.TextStyle) in
+            TrialInboxUITests.holdsText(
+                label,
+                in: frame,
+                window: window,
+                largeText: false,
+                inset: inset,
+                padding: padding,
+                style: style
+            )
+        }
+        switch label {
+        case "Посмотреть черновик запроса о переводе": return holds(14.5, 11.5, .body)
+        case "Тренировка. Сопряжение не выполняется.": return holds(0, 0, .subheadline)
+        default: return false
+        }
+    }
+
+    /// The negative probe of ``holdsMeasuredLine(_:in:window:)``: the frames of the audit reports
+    /// hold their lines, and a narrower frame, a frame out of the window or another text does not
+    /// pass.
+    func testTheMeasuredLinesRejectClippedText() {
+        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
+        let reported = [
+            (
+                "Посмотреть черновик запроса о переводе",
+                CGRect(x: 32, y: 620.33, width: 370.67, height: 44)
+            ),
+            (
+                "Тренировка. Сопряжение не выполняется.",
+                CGRect(x: 16, y: 132, width: 305.34, height: 18)
+            ),
+        ]
+        for (label, frame) in reported {
+            let holds = { Self.holdsMeasuredLine($0, in: $1, window: window) }
+            XCTAssertTrue(holds(label, frame), label)
+            var narrow = frame
+            narrow.size.width -= 4
+            XCTAssertFalse(holds(label, narrow), label)
+            XCTAssertFalse(holds(label, frame.offsetBy(dx: 300, dy: 0)), label)
+            XCTAssertFalse(holds("Новые коды", frame), label)
+        }
+    }
+
     /// Runs the full audit. The text-clipped check measures a wrapped text at its own frame width,
     /// so it can report a text in the feedback that the screen shows in full. The feedback element
     /// combines these texts, and the test reads its full label. The check ignores a text only if
@@ -416,6 +468,10 @@ extension PracticeUITests {
                 return false
             }
             let text = element.label
+            if Self.holdsMeasuredLine(text, in: element.frame, window: app.windows.firstMatch.frame)
+            {
+                return true
+            }
             let frame = feedback.frame.insetBy(dx: -1, dy: -1)
             return !text.isEmpty && label.contains(text) && frame.contains(element.frame)
         }

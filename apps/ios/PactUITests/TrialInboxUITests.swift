@@ -230,7 +230,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     static let contactCheckNote = "inbox.contactCheckNote"
 
     /// The padding above and below the text of the note in its row. On iOS 27.2
-    /// the row is 81.67 pt high and its 3 footnote lines are 54 pt high.
+    /// the row is 99.67 pt high and its 4 footnote lines are 72 pt high.
     static let noteRowPadding: CGFloat = 13.5
 
     /// The horizontal inset of the text in its footer frame, on each side.
@@ -368,7 +368,7 @@ extension TrialInboxUITests {
                 style: .footnote
             )
         }
-        let frame = CGRect(x: 20, y: 308, width: 400, height: 81.67)
+        let frame = CGRect(x: 20, y: 308, width: 400, height: 99.67)
         XCTAssertTrue(holds(frame))
         var short = frame
         short.size.height -= 18

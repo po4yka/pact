@@ -69,7 +69,10 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         }
         capture(app, name: "pairing-\(step)-\(configuration.name)")
         try auditInClearView(app) { issue in
-            Self.isMeasuredClippedReport(
+            if issue.element == nil {
+                return self.isPairingHintReport(issue, app, step, configuration)
+            }
+            return Self.isMeasuredClippedReport(
                 issue,
                 app: app,
                 configuration: configuration,
@@ -115,10 +118,10 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         inset: CGFloat
     ) -> Bool {
         guard issue.auditType == .textClipped, let element = issue.element else { return false }
-        let hint = element.identifier == "pairing.compare.hint"
+        let subheadline = ["pairing.compare.hint", "deviceName.note"].contains(element.identifier)
         let measuredRussian =
             configuration.russian && !configuration.largeText
-            && (hint || element.identifier == "pairing.camera.unsupported")
+            && (subheadline || element.identifier == "pairing.camera.unsupported")
         guard measuredClippedTexts.contains(element.identifier) || measuredRussian else {
             return false
         }
@@ -128,7 +131,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             window: app.windows.firstMatch.frame,
             largeText: configuration.largeText,
             inset: inset,
-            style: hint ? .subheadline : .body
+            style: subheadline ? .subheadline : .body
         )
     }
 
@@ -494,5 +497,28 @@ extension TrialPairingUITests {
         tap(app, "pairing.confirm.action")
         XCTAssertTrue(element(app, "pairing.waiting.done").waitForExistence(timeout: Self.timeout))
         app.terminate()
+    }
+}
+
+extension TrialPairingUITests {
+    /// In Russian, the audit of the empty inbox reports "Text clipped" without an element. The
+    /// report is for the pairing hint: with a hint of one line and the same button, the audit has
+    /// no report. The check ignores it only if the frame of the hint holds the text in full.
+    @MainActor
+    fileprivate func isPairingHintReport(
+        _ issue: XCUIAccessibilityAuditIssue,
+        _ app: XCUIApplication,
+        _ step: String,
+        _ configuration: FlowConfiguration
+    ) -> Bool {
+        let hint = element(app, "inbox.noContact")
+        return step == "inbox" && issue.auditType == .textClipped
+            && configuration.russian && !configuration.largeText && hint.exists
+            && TrialInboxUITests.holdsText(
+                hint.label,
+                in: hint.frame,
+                window: app.windows.firstMatch.frame,
+                largeText: false
+            )
     }
 }
