@@ -2,9 +2,10 @@
 
 #if DEBUG
     import Foundation
-    import PactCoreFFI
+    import Synchronization
     import Testing
 
+    @testable import PactCoreFFI
     @testable import PactRequests
 
     /// The route of a capsule selects a contact, but only the user starts the check (ADR-051).
