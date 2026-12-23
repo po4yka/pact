@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">გასაღებები პირისპირ შემოწმდა</string>
+    <string name="preview_fact_device">პასუხი ბორისის ნებადართული მოწყობილობიდანაა</string>
+    <string name="preview_fact_request">მოთხოვნა ამ საგადახდო რეკვიზიტებით დადასტურებულია</string>
+    <string name="preview_fact_fresh">პასუხი თქვენს მიმდინარე მოთხოვნას ეხება</string>
+    <string name="preview_fact_check">საჭიროა ახალი შემოწმება</string>
+    <string name="preview_fact_check_detail">Pact-მა ამ კონტაქტის გასაღების აქტუალური მონაცემები ვერ მიიღო.</string>
+
+    <string name="preview_section_terms">პირობები</string>
+    <string name="preview_section_result">შედეგი</string>
+    <string name="preview_term_amount">თანხა</string>
+    <string name="preview_term_payee">მიმღები</string>
+    <string name="preview_term_account">ანგარიში</string>
+    <string name="preview_term_purpose">დანიშნულება</string>
+    <string name="preview_term_answer_by">პასუხის ვადა</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">ბორის ივანოვი</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">დეკემბრის ქირა, ბინა მეორე სართულზე</string>
+    <string name="preview_value_answer_by">2 დეკემბერი 2026, 14:05</string>
+
+    <string name="preview_contact_name">ბორისი</string>
+    <string name="preview_contact_device">ბორისის Pixel</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">אימות לגישה לכספת</string>
+    <string name="vault_prompt_subtitle">יש להשתמש בזיהוי הביומטרי או בפרטי הנעילה של המכשיר לפעולת המפתח הזו.</string>
+    <string name="tab_vault">כספת</string>
+    <string name="shortcut_open">פתיחת Pact</string>
+    <string name="shortcut_lock_short">נעילת הכספת</string>
+    <string name="shortcut_lock_long">לנעול את הכספת</string>
+    <string name="preview_payment">תצוגה מקדימה של בקשת תשלום</string>
+    <string name="contacts_prompt_title">פתיחת אנשי הקשר השמורים</string>
+    <string name="tab_examples">דוגמאות</string>
+    <string name="tab_codes">קודים</string>
+    <string name="tab_settings">הגדרות</string>
+    <string name="practice_contacts">פתיחת אנשי הקשר</string>
+    <string name="practice_requests">פתיחת הבקשות</string>
+    <string name="settings_practice">תרגול</string>
+    <string name="settings_help">עזרה</string>
+    <string name="practice_finish">סיום התרגול</string>
+    <string name="practice_codes">השוואת קודים לדוגמה</string>
+    <string name="practice_replies">קריאת תשובה לדוגמה</string>
+    <string name="system_settings">הגדרות המערכת עבור Pact</string>
+    <string name="about_pact">אודות Pact</string>
+    <string name="mode_trial">מצב ניסיון. יש לפתוח את אנשי הקשר כדי לבצע צימוד או להמשיך החלפת נתונים לבדיקה.</string>
+    <string name="mode_local">מצב מקומי. אפשר לנסות תשובה לדוגמה. אפשר לצפות בטיוטות, אך לא לשלוח אותן.</string>
+    <string name="import_lock">יש להגדיר נעילת מסך ואז לפתוח שוב את הפריט ששותף.</string>
+    <string name="import_unavailable">\u200FPact לא הצליח לפתוח את הפריט הזה. אם מתבצעת הקלטת מסך, יש לעצור אותה ואז לפתוח שוב את הפריט.</string>
+    <string name="import_retry">פתיחה מחדש</string>
+    <string name="import_close">סגירה</string>
+</resources>

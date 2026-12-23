@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Valtuuta holvin käyttö</string>
+    <string name="vault_prompt_subtitle">Käytä biometriikkaa tai laitteen tunnistetietoa tähän avaintoimintoon.</string>
+    <string name="tab_vault">Holvi</string>
+    <string name="shortcut_open">Avaa Pact</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lukitse holvi</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Lukitse holvi</string>
+    <string name="preview_payment">Esikatsele maksupyyntöä</string>
+    <string name="contacts_prompt_title">Avaa tallennetut yhteyshenkilöt</string>
+    <string name="tab_examples">Esimerkit</string>
+    <string name="tab_codes">Koodit</string>
+    <string name="tab_settings">Asetukset</string>
+    <string name="practice_contacts">Avaa yhteyshenkilöt</string>
+    <string name="practice_requests">Avaa pyynnöt</string>
+    <string name="settings_practice">Harjoittelu</string>
+    <string name="settings_help">Ohje</string>
+    <string name="practice_finish">Lopeta harjoittelu</string>
+    <string name="practice_codes">Vertaa esimerkkikoodeja</string>
+    <string name="practice_replies">Lue esimerkkivastaus</string>
+    <string name="system_settings">Pactin järjestelmäasetukset</string>
+    <string name="about_pact">Tietoja Pactista</string>
+    <string name="mode_trial">Kokeilutila. Avaa Yhteystiedot, niin voit muodostaa parin tai jatkaa testivaihtoa.</string>
+    <string name="mode_local">Paikallinen tila. Kokeile esimerkkivastausta. Voit esikatsella luonnoksia, mutta et lähettää niitä.</string>
+    <string name="import_lock">Määritä näytön lukitus ja avaa sitten jaettu kohde uudelleen.</string>
+    <string name="import_unavailable">Pact ei voinut avata tätä kohdetta. Lopeta näytön tallennus, jos se on käynnissä, ja avaa kohde sitten uudelleen.</string>
+    <string name="import_retry">Avaa uudelleen</string>
+    <string name="import_close">Sulje</string>
+</resources>

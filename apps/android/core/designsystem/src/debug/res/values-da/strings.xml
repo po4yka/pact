@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">Nøglerne blev verificeret personligt</string>
+    <string name="preview_fact_device">Svaret kommer fra den tilladte enhed hos Boris</string>
+    <string name="preview_fact_request">Anmodningen med disse betalingsoplysninger er bekræftet</string>
+    <string name="preview_fact_fresh">Svaret gælder din aktuelle anmodning</string>
+    <string name="preview_fact_check">Et nyt tjek er nødvendigt</string>
+    <string name="preview_fact_check_detail">Pact kunne ikke hente denne kontakts aktuelle nøgledata.</string>
+
+    <string name="preview_section_terms">Vilkår</string>
+    <string name="preview_section_result">Resultat</string>
+    <string name="preview_term_amount">Beløb</string>
+    <string name="preview_term_payee">Modtager</string>
+    <string name="preview_term_account">Konto</string>
+    <string name="preview_term_purpose">Formål</string>
+    <string name="preview_term_answer_by">Svar senest</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Husleje for december, lejligheden på anden sal</string>
+    <string name="preview_value_answer_by">2. december 2026 kl. 14.05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Boris’ Pixel</string>
+</resources>

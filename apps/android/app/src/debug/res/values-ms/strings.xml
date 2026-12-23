@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Permintaan baharu</string>
+    <string name="camera_unavailable">Pact tidak dapat membaca kod dengan kamera sekarang. Tutup skrin ini dan cuba lagi, atau gunakan fail jika skrin ini menawarkannya.</string>
+    <string name="welcome_practice_text">Dalam versi ujian ini, anda boleh menyediakan peti besi, bergandingan dengan kenalan dan menghantar permintaan. Latihan menggunakan data contoh. Latihan tidak pernah memautkan telefon atau menghantar permintaan.</string>
+</resources>

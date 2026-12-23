@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Tietoja Pactista</string>
+    <string name="about_core_version_label">Rust-ytimen versio</string>
+    <string name="about_profiles_title">Kryptografiset profiilit</string>
+    <string name="about_profiles_note">Nämä profiilimuodot ovat tarkasteltavina.</string>
+    <string name="about_loading">Ladataan</string>
+    <string name="about_retry">Yritä uudelleen</string>
+
+    <string name="about_technical">Tekniset tiedot</string>
+    <string name="profile_used">Käytössä tässä versiossa</string>
+    <string name="profile_unused">Ei käytössä tässä versiossa</string>
+    <string name="profile_select">Valitse profiili</string>
+    <string name="profile_back">Takaisin profiileihin</string>
+    <string name="profile_title">Profiili</string>
+    <string name="profile_status_label">Tila</string>
+    <string name="profile_unknown">Tämä Pactin versio ei tunne tätä profiilia.</string>
+
+    <string name="profile_purpose_signature">Digitaaliset allekirjoitukset</string>
+    <string name="profile_purpose_capsule_encryption">Kapseleiden salaus</string>
+    <string name="profile_purpose_local_storage_encryption">Holvin salaus</string>
+
+    <string name="profile_status_implemented_candidate">Toteutettu ehdokas</string>
+    <string name="profile_status_implemented_candidate_description">Pact salaa paikalliset holvitiedot tällä ehdokkaalla. Sen muoto on tarkasteltavana.</string>
+    <string name="profile_status_candidate">Ehdokas</string>
+    <string name="profile_status_candidate_description">Tämä profiili on tarkasteltavana. Tämä Pactin versio ei käytä sitä.</string>
+
+    <string name="error_unsupported_capability">Tällä laitteella tai tällä Pactin versiolla ei ole tarvittavaa ominaisuutta.</string>
+    <string name="error_locked">Pact on lukittu.</string>
+    <string name="error_cancelled">Toiminto peruutettiin.</string>
+    <string name="error_invalid_evidence">Todiste ei kelpaa. Pact torjui toiminnon.</string>
+    <string name="error_stale_state">Tiedot eivät ole ajan tasalla. Pact torjui toiminnon.</string>
+    <string name="error_storage_failure">Pact ei voinut lukea tai kirjoittaa tietojaan.</string>
+    <string name="error_malformed_input">Tietojen muoto on virheellinen. Pact torjui ne.</string>
+    <string name="error_internal_failure">Pactissa tapahtui sisäinen virhe. Toiminnolla ei ole tulosta.</string>
+    <string name="error_outcome_unknown">Pact ei voinut vahvistaa tulosta. Näet nykyisen tilan, kun avaat tiedot uudelleen.</string>
+    <string name="about_token_label">Jaettu Pact-sinetti</string>
+    <string name="about_token_open">Erota puolikkaat</string>
+    <string name="about_token_close">Yhdistä puolikkaat</string>
+    <string name="about_token_apart">Erillään</string>
+    <string name="about_token_aligned">Kohdakkain</string>
+    <string name="about_token_story">Leikkaus ja sinetti näyttävät, miten sopimuksen kaksi puolikasta sopivat yhteen. Pactissa sinä ja yhteyshenkilösi vertaatte koodeja.</string>
+    <string name="about_token_hint">Napauta sinettiä tai vedä sitä sivulle.</string>
+    <string name="about_token_tap">Napauta sinettiä, niin puolikkaat erkanevat tai asettuvat kohdakkain.</string>
+    <string name="diagnostics">Diagnostiikka</string>
+    <string name="diagnostics_policy">Vaihto ei ole käytössä julkaisuversiossa. Protokollaprofiilit odottavat vielä hyväksyntää.</string>
+    <string name="diagnostics_format">Avaa holvin lukitus ja avaa Paikallinen loki, niin näet nykyisen muodon. Jos holvin muoto on aiempi, päivitä holvi, niin voit käyttää lokia.</string>
+    <string name="diagnostics_report">Koontiversion raportti</string>
+    <string name="diagnostics_privacy">Vain tämä raportti jaetaan. Laitteen tarkistukset pysyvät tässä puhelimessa.</string>
+    <string name="diagnostics_share">Jaa koontiversion raportti</string>
+    <string name="diagnostics_close">Sulje</string>
+    <string name="diagnostics_unavailable">Pact ei voinut lukea ytimen versiota.</string>
+    <string name="diagnostics_share_failed">Pact ei voinut avata jakovalikkoa.</string>
+</resources>

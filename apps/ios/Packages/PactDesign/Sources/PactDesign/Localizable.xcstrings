@@ -11,10 +11,28 @@
             "value" : "تغيير مقترح"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navržena změna"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ændring foreslået"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Änderung vorgeschlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προτάθηκε αλλαγή"
           }
         },
         "en" : {
@@ -29,16 +47,34 @@
             "value" : "Cambio propuesto"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muutosta ehdotettu"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Changement proposé"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוצע שינוי"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "बदलाव प्रस्तावित"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Módosítási javaslat"
           }
         },
         "id" : {
@@ -59,10 +95,28 @@
             "value" : "未検証"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შემოთავაზებულია ცვლილება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "변경 제안됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan dicadangkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endring foreslått"
           }
         },
         "nl" : {
@@ -83,10 +137,22 @@
             "value" : "Alteração proposta"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificare propusă"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Предложено изменение"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändring föreslagen"
           }
         },
         "th" : {
@@ -136,10 +202,28 @@
             "value" : "أجزاء الرمز المقروءة: %lld من %lld"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načtené části kódu: %1$lld z %2$lld"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læste kodedele: %lld af %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gelesene Codeteile: %lld von %lld"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μέρη κωδικού που διαβάστηκαν: %lld από %lld"
           }
         },
         "en" : {
@@ -154,16 +238,34 @@
             "value" : "Partes del código leídas: %lld de %lld"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luettuja koodin osia: %lld / %lld"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parties du code lues : %lld sur %lld"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חלקי קוד שנקראו: %1$lld מתוך %2$lld"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "कोड के पढ़े गए हिस्से: %2$lld में से %1$lld"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beolvasott kódrészek: %lld/%lld"
           }
         },
         "id" : {
@@ -184,10 +286,28 @@
             "value" : "読み取ったコードの部分：%lld／%lld"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "წაკითხულია კოდის ნაწილები: %lld / %lld"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "읽은 코드 조각: %2$lld개 중 %1$lld개"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bahagian kod dibaca: %lld daripada %lld"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodedeler lest: %lld av %lld"
           }
         },
         "nl" : {
@@ -208,10 +328,22 @@
             "value" : "Partes do código lidas: %lld de %lld"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Părți de cod citite: %lld din %lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Считано частей кода: %1$lld из %2$lld"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lästa koddelar: %lld av %lld"
           }
         },
         "th" : {
@@ -262,10 +394,28 @@
             "value" : "قد تكون بيانات المفاتيح قديمة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Údaje o klíčích mohou být zastaralé"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøgledata kan være forældede"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schlüsseldaten eventuell veraltet"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ίσως τα δεδομένα κλειδιών είναι παλιά"
           }
         },
         "en" : {
@@ -280,16 +430,34 @@
             "value" : "Los datos de claves pueden estar desactualizados"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaintiedot voivat olla vanhentuneet"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données de clé peut-être périmées"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייתכן שנתוני המפתחות אינם עדכניים"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "कुंजी डेटा पुराना हो सकता है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kulcsadatok elavultak lehetnek"
           }
         },
         "id" : {
@@ -310,10 +478,28 @@
             "value" : "鍵データが古い可能性があります"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღების მონაცემები შესაძლოა მოძველებული იყოს"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "키 데이터가 오래됐을 수 있음"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data kunci mungkin sudah lapuk"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøkkeldata kan være utdatert"
           }
         },
         "nl" : {
@@ -334,10 +520,22 @@
             "value" : "Os dados das chaves podem estar desatualizados"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele despre chei pot fi învechite"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Данные ключей могли устареть"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyckeldata kan vara inaktuella"
           }
         },
         "th" : {
@@ -388,10 +586,28 @@
             "value" : "مفاتيح جديدة بانتظار التحقق"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nové klíče čekají na ověření"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye nøgler afventer verificering"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neue Schlüssel warten auf Verifizierung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Νέα κλειδιά σε αναμονή επαλήθευσης"
           }
         },
         "en" : {
@@ -406,16 +622,34 @@
             "value" : "Claves nuevas en espera de verificación"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uudet avaimet odottavat varmennusta"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelles clés en attente de vérification"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתחות חדשים ממתינים לאימות"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "नई कुंजियों का सत्यापन बाकी"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az új kulcsok ellenőrzésre várnak"
           }
         },
         "id" : {
@@ -436,10 +670,28 @@
             "value" : "新しい鍵が確認待ちです"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ახალი გასაღებები შემოწმებას ელოდება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "새 키 확인 대기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci baharu menunggu penentusahan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye nøkler venter på verifisering"
           }
         },
         "nl" : {
@@ -460,10 +712,22 @@
             "value" : "Novas chaves aguardando verificação"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chei noi care așteaptă verificarea"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новые ключи ждут проверки"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nya nycklar väntar på verifiering"
           }
         },
         "th" : {
@@ -514,10 +778,28 @@
             "value" : "لم يتم التحقق"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neověřeno"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke verificeret"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht verifiziert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν έχει επαληθευτεί"
           }
         },
         "en" : {
@@ -532,16 +814,34 @@
             "value" : "Sin verificar"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei varmennettu"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non vérifié"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא אומת"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "सत्यापित नहीं"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem ellenőrzött"
           }
         },
         "id" : {
@@ -562,10 +862,28 @@
             "value" : "対面で検証済み"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეუმოწმებელი"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "확인 안 됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum ditentusahkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke verifisert"
           }
         },
         "nl" : {
@@ -586,10 +904,22 @@
             "value" : "Sem verificação"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neverificat"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не проверено"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inte verifierad"
           }
         },
         "th" : {
@@ -639,10 +969,28 @@
             "value" : "يخفي Pact محتواه أثناء تسجيل الشاشة أو عكسها أو مشاركتها."
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Během nahrávání, zrcadlení nebo sdílení obrazovky Pact svůj obsah skrývá."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skjuler sit indhold, mens skærmen optages, spejles eller deles."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact blendet seine Inhalte aus, während der Bildschirm aufgenommen, gespiegelt oder geteilt wird."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact κρύβει το περιεχόμενό του όσο γίνεται εγγραφή, κατοπτρισμός ή κοινή χρήση της οθόνης."
           }
         },
         "en" : {
@@ -657,16 +1005,34 @@
             "value" : "Pact oculta su contenido mientras se graba, se duplica o se comparte la pantalla."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact piilottaa sisältönsä, kun näyttöä tallennetaan, peilataan tai jaetaan."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact masque son contenu lorsque l’écran est enregistré, dupliqué ou partagé."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact מסתיר את התוכן שלו כשהמסך מוקלט, משוקף או משותף."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्क्रीन रिकॉर्ड, मिरर या शेयर होते समय Pact अपनी सामग्री छिपाता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact elrejti a tartalmát, amíg a képernyőt rögzítik, tükrözik vagy megosztják."
           }
         },
         "id" : {
@@ -687,10 +1053,28 @@
             "value" : "画面の収録、ミラーリング、共有の間、Pactは内容を非表示にします。"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact შიგთავსს მალავს, როცა ეკრანი იწერება, დუბლირდება ან ზიარდება."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "화면을 녹화, 미러링 또는 공유하는 동안 Pact는 내용을 숨겨요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menyembunyikan kandungannya semasa skrin dirakam, dicerminkan atau dikongsi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skjuler innholdet mens skjermen tas opp, speiles eller deles."
           }
         },
         "nl" : {
@@ -711,10 +1095,22 @@
             "value" : "O Pact oculta o conteúdo enquanto a tela está sendo gravada, espelhada ou compartilhada."
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact își ascunde conținutul cât timp ecranul este înregistrat, oglindit sau partajat."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact скрывает содержимое во время записи, дублирования или трансляции экрана."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact döljer sitt innehåll medan skärmen spelas in, speglas eller delas."
           }
         },
         "th" : {
@@ -765,10 +1161,28 @@
             "value" : "موقوف مؤقتًا على هذا الجهاز"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na tomto zařízení pozastaveno"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sat på pause på denne enhed"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auf diesem Gerät pausiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σε παύση σε αυτή τη συσκευή"
           }
         },
         "en" : {
@@ -783,16 +1197,34 @@
             "value" : "En pausa en este dispositivo"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskeytetty tällä laitteella"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suspendu sur cet appareil"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מושהה במכשיר הזה"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "इस डिवाइस पर रोका गया"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ezen az eszközön szüneteltetve"
           }
         },
         "id" : {
@@ -813,10 +1245,28 @@
             "value" : "この端末で一時停止中"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეჩერებულია ამ მოწყობილობაზე"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기에서 일시 중지됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijeda pada peranti ini"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satt på pause på denne enheten"
           }
         },
         "nl" : {
@@ -837,10 +1287,22 @@
             "value" : "Em pausa neste dispositivo"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În pauză pe acest dispozitiv"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приостановлено на этом устройстве"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausad på den här enheten"
           }
         },
         "th" : {
@@ -890,10 +1352,28 @@
             "value" : "جارٍ قراءة الرمز"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čtení kódu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læser koden"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code wird gelesen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανάγνωση κωδικού"
           }
         },
         "en" : {
@@ -908,16 +1388,34 @@
             "value" : "Leyendo el código"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luetaan koodia"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lecture du code"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קריאת הקוד"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "कोड पढ़ा जा रहा है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kód beolvasása"
           }
         },
         "id" : {
@@ -938,10 +1436,28 @@
             "value" : "コードを読み取り中"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "კოდი იკითხება"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "코드 읽는 중"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membaca kod"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leser kode"
           }
         },
         "nl" : {
@@ -962,10 +1478,22 @@
             "value" : "Lendo código"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se citește codul"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Считывание кода"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läser koden"
           }
         },
         "th" : {
@@ -1016,10 +1544,28 @@
             "value" : "الثقة ملغاة"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odvoláno"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbagekaldt"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Widerrufen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανακλήθηκε"
           }
         },
         "en" : {
@@ -1034,16 +1580,34 @@
             "value" : "Confianza revocada"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitätöity"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Révoqué"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "האמון בוטל"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "भरोसा रद्द"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visszavonva"
           }
         },
         "id" : {
@@ -1064,10 +1628,28 @@
             "value" : "取り消し済み"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნდობა გაუქმებულია"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "철회됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kepercayaan ditarik balik"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbakekalt"
           }
         },
         "nl" : {
@@ -1088,10 +1670,22 @@
             "value" : "Revogado"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revocat"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Доверие отозвано"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Återkallad"
           }
         },
         "th" : {
@@ -1142,10 +1736,28 @@
             "value" : "تم التحقق حضوريًا"
           }
         },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřeno osobně"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificeret personligt"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Persönlich verifiziert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επαληθεύτηκε διά ζώσης"
           }
         },
         "en" : {
@@ -1160,16 +1772,34 @@
             "value" : "Verificado en persona"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varmennettu kasvotusten"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifié en personne"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אומת פנים אל פנים"
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "आमने-सामने सत्यापित"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Személyesen ellenőrizve"
           }
         },
         "id" : {
@@ -1190,10 +1820,28 @@
             "value" : "対面で確認済み"
           }
         },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პირისპირ შემოწმებული"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "직접 만나 확인됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditentusahkan secara bersemuka"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifisert ved personlig møte"
           }
         },
         "nl" : {
@@ -1214,10 +1862,22 @@
             "value" : "Verificado presencialmente"
           }
         },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificat în persoană"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сверено при личной встрече"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifierad vid personligt möte"
           }
         },
         "th" : {

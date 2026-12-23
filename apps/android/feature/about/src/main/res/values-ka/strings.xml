@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">Pact-ის შესახებ</string>
+    <string name="about_core_version_label">Rust-ის ბირთვის ვერსია</string>
+    <string name="about_profiles_title">კრიპტოგრაფიული პროფილები</string>
+    <string name="about_profiles_note">ამ პროფილების ფორმატები განხილვის პროცესშია.</string>
+    <string name="about_loading">იტვირთება</string>
+    <string name="about_retry">ხელახლა ცდა</string>
+
+    <string name="about_technical">ტექნიკური დეტალები</string>
+    <string name="profile_used">გამოიყენება ამ ვერსიაში</string>
+    <string name="profile_unused">არ გამოიყენება ამ ვერსიაში</string>
+    <string name="profile_select">აირჩიეთ პროფილი</string>
+    <string name="profile_back">პროფილებზე დაბრუნება</string>
+    <string name="profile_title">პროფილი</string>
+    <string name="profile_status_label">სტატუსი</string>
+    <string name="profile_unknown">Pact-ის ეს ვერსია ამ პროფილს არ იცნობს.</string>
+
+    <string name="profile_purpose_signature">ციფრული ხელმოწერები</string>
+    <string name="profile_purpose_capsule_encryption">კაფსულების დაშიფვრა</string>
+    <string name="profile_purpose_local_storage_encryption">საცავის დაშიფვრა</string>
+
+    <string name="profile_status_implemented_candidate">რეალიზებული კანდიდატი</string>
+    <string name="profile_status_implemented_candidate_description">Pact ამ კანდიდატს საცავის ლოკალური მონაცემების დასაშიფრად იყენებს. მისი ფორმატი განხილვის პროცესშია.</string>
+    <string name="profile_status_candidate">კანდიდატი</string>
+    <string name="profile_status_candidate_description">ეს პროფილი განხილვის პროცესშია. Pact-ის ეს ვერსია მას არ იყენებს.</string>
+
+    <string name="error_unsupported_capability">ამ მოწყობილობას ან Pact-ის ამ ვერსიას საჭირო შესაძლებლობა არ აქვს.</string>
+    <string name="error_locked">Pact ჩაკეტილია.</string>
+    <string name="error_cancelled">ოპერაცია გაუქმდა.</string>
+    <string name="error_invalid_evidence">დადასტურება არასწორია. Pact-მა ოპერაცია უარყო.</string>
+    <string name="error_stale_state">მონაცემები აქტუალური არ არის. Pact-მა ოპერაცია უარყო.</string>
+    <string name="error_storage_failure">Pact-მა თავისი მონაცემები ვერ წაიკითხა ან ვერ ჩაწერა.</string>
+    <string name="error_malformed_input">მონაცემებს არასწორი ფორმატი აქვს. Pact-მა ისინი უარყო.</string>
+    <string name="error_internal_failure">Pact-ში შიდა შეცდომა მოხდა. ოპერაციას შედეგი არ აქვს.</string>
+    <string name="error_outcome_unknown">Pact-მა შედეგი ვერ დაადასტურა. მიმდინარე მდგომარეობის სანახავად მონაცემები ხელახლა გახსენით.</string>
+    <string name="about_token_label">Pact-ის გაყოფილი ბეჭედი</string>
+    <string name="about_token_open">ნახევრების გაშორება</string>
+    <string name="about_token_close">ნახევრების შეერთება</string>
+    <string name="about_token_apart">გაშორებულია</string>
+    <string name="about_token_aligned">შეერთებულია</string>
+    <string name="about_token_story">ჭრილი და ბეჭედი აჩვენებს, როგორ ერგება ერთმანეთს შეთანხმების ორი ნახევარი. Pact-ში თქვენ და თქვენი კონტაქტი კოდებს ადარებთ.</string>
+    <string name="about_token_hint">შეეხეთ ბეჭედს ან გაათრიეთ გვერდზე.</string>
+    <string name="about_token_tap">შეეხეთ ბეჭედს ნახევრების გასაშორებლად ან შესაერთებლად.</string>
+    <string name="diagnostics">დიაგნოსტიკა</string>
+    <string name="diagnostics_policy">გამოშვებულ ვერსიაში გაცვლა გამორთულია. პროტოკოლის პროფილები ჯერ კიდევ საჭიროებს დამტკიცებას.</string>
+    <string name="diagnostics_format">მიმდინარე ფორმატის სანახავად გახსენით საცავი, შემდეგ კი „ლოკალური ჟურნალი“. ჟურნალის გამოსაყენებლად ძველი ფორმატის საცავი განაახლეთ.</string>
+    <string name="diagnostics_report">ანაწყობის ანგარიში</string>
+    <string name="diagnostics_privacy">ზიარდება მხოლოდ ეს ანგარიში. მოწყობილობის შემოწმებები ამ ტელეფონში რჩება.</string>
+    <string name="diagnostics_share">ანაწყობის ანგარიშის გაზიარება</string>
+    <string name="diagnostics_close">დახურვა</string>
+    <string name="diagnostics_unavailable">Pact-მა ბირთვის ვერსია ვერ წაიკითხა.</string>
+    <string name="diagnostics_share_failed">Pact-მა გაზიარების მენიუ ვერ გახსნა.</string>
+</resources>

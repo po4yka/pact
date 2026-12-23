@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">he</string>
+    <string name="trust_state_verified">אומת פנים אל פנים</string>
+    <string name="trust_state_unverified">לא אומת</string>
+    <string name="trust_state_change_pending">הוצע שינוי</string>
+    <string name="trust_state_stale">ייתכן שנתוני המפתחות אינם עדכניים</string>
+    <string name="trust_state_suspended">מושהה במכשיר הזה</string>
+    <string name="trust_state_revoked">האמון בוטל</string>
+    <string name="trust_state_recovery_pending">מפתחות חדשים ממתינים לאימות</string>
+    <string name="scan_progress">חלקי קוד שנקראו: \u2068%1$s\u2069 מתוך \u2068%2$s\u2069</string>
+    <string name="scan_reading">קריאת הקוד</string>
+</resources>

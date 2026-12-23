@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">אודות Pact</string>
+    <string name="about_core_version_label">גרסת הליבה של Rust</string>
+    <string name="about_profiles_title">פרופילים קריפטוגרפיים</string>
+    <string name="about_profiles_note">מבני הפרופילים האלה נמצאים בבחינה.</string>
+    <string name="about_loading">בטעינה</string>
+    <string name="about_retry">ניסיון חוזר</string>
+
+    <string name="about_technical">פרטים טכניים</string>
+    <string name="profile_used">בשימוש בגרסה הזו</string>
+    <string name="profile_unused">לא בשימוש בגרסה הזו</string>
+    <string name="profile_select">בחירת פרופיל</string>
+    <string name="profile_back">חזרה לפרופילים</string>
+    <string name="profile_title">פרופיל</string>
+    <string name="profile_status_label">מצב</string>
+    <string name="profile_unknown">הגרסה הזו של Pact לא מכירה את הפרופיל הזה.</string>
+
+    <string name="profile_purpose_signature">חתימות דיגיטליות</string>
+    <string name="profile_purpose_capsule_encryption">הצפנת קפסולות</string>
+    <string name="profile_purpose_local_storage_encryption">הצפנת הכספת</string>
+
+    <string name="profile_status_implemented_candidate">מועמד שיושם</string>
+    <string name="profile_status_implemented_candidate_description">\u200FPact משתמש במועמד הזה כדי להצפין את נתוני הכספת המקומיים. המבנה שלו נמצא בבחינה.</string>
+    <string name="profile_status_candidate">מועמד</string>
+    <string name="profile_status_candidate_description">הפרופיל הזה נמצא בבחינה. הגרסה הזו של Pact לא משתמשת בו.</string>
+
+    <string name="error_unsupported_capability">למכשיר הזה או לגרסה הזו של Pact אין את היכולת הנדרשת.</string>
+    <string name="error_locked">\u200FPact נעול.</string>
+    <string name="error_cancelled">הפעולה בוטלה.</string>
+    <string name="error_invalid_evidence">הוכחה אינה תקינה. Pact דחה את הפעולה.</string>
+    <string name="error_stale_state">הנתונים אינם עדכניים. Pact דחה את הפעולה.</string>
+    <string name="error_storage_failure">\u200FPact לא הצליח לקרוא או לכתוב את הנתונים שלו.</string>
+    <string name="error_malformed_input">הנתונים במבנה שגוי. Pact דחה אותם.</string>
+    <string name="error_internal_failure">אירעה ב-Pact שגיאה פנימית. לפעולה אין תוצאה.</string>
+    <string name="error_outcome_unknown">\u200FPact לא הצליח לאשר את התוצאה. יש לפתוח שוב את הנתונים כדי לראות את המצב הנוכחי.</string>
+    <string name="about_token_label">חותם Pact מפוצל</string>
+    <string name="about_token_open">הפרדת החצאים</string>
+    <string name="about_token_close">חיבור החצאים</string>
+    <string name="about_token_apart">מופרדים</string>
+    <string name="about_token_aligned">מיושרים</string>
+    <string name="about_token_story">החיתוך והחותם מראים איך שני חצאים של הסכם מתאימים זה לזה. ב-Pact, משווים קודים עם איש הקשר.</string>
+    <string name="about_token_hint">אפשר להקיש על החותם או לגרור אותו הצידה.</string>
+    <string name="about_token_tap">הקשה על החותם מפרידה את החצאים או מיישרת אותם.</string>
+    <string name="diagnostics">אבחון</string>
+    <string name="diagnostics_policy">החלפת הנתונים כבויה בגרסת ההפצה. פרופילי הפרוטוקול עדיין טעונים אישור.</string>
+    <string name="diagnostics_format">יש לבטל את נעילת הכספת ולפתוח את היומן המקומי כדי לראות את המבנה הנוכחי. כדי להשתמש ביומן, יש לשדרג כספת במבנה קודם.</string>
+    <string name="diagnostics_report">דוח גרסה</string>
+    <string name="diagnostics_privacy">רק הדוח הזה משותף. בדיקות המכשיר נשארות בטלפון הזה.</string>
+    <string name="diagnostics_share">שיתוף דוח הגרסה</string>
+    <string name="diagnostics_close">סגירה</string>
+    <string name="diagnostics_unavailable">\u200FPact לא הצליח לקרוא את גרסת הליבה.</string>
+    <string name="diagnostics_share_failed">\u200FPact לא הצליח לפתוח את תפריט השיתוף.</string>
+</resources>

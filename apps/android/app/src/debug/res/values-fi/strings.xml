@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Uusi pyyntö</string>
+    <string name="camera_unavailable">Pact ei voi nyt lukea koodeja kameralla. Sulje tämä näkymä ja yritä uudelleen, tai käytä tiedostoa, jos tämä näkymä tarjoaa sen.</string>
+    <string name="welcome_practice_text">Tässä testiversiossa voit määrittää holvin, muodostaa parin yhteyshenkilön kanssa ja lähettää pyyntöjä. Harjoitukset käyttävät esimerkkitietoja. Ne eivät koskaan muodosta paria puhelinten välille eivätkä lähetä pyyntöjä.</string>
+</resources>

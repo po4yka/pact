@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Övning</string>
+    <string name="request_lesson">Läs ett svar</string>
+    <string name="request_notice">Endast övning. Övningen skickar inga förfrågningar.</string>
+    <string name="request_question">Vilken slutsats kan du dra?</string>
+    <string name="contact_lesson">Jämför två koder</string>
+    <string name="contact_notice">Exempelkoder. Inga enheter parkopplas.</string>
+    <string name="contact_instruction">Jämför varje par. Markeringarna hjälper dig bara att hålla reda på var du är.</string>
+    <string name="contact_same">Alla rader stämmer överens</string>
+    <string name="contact_explain">När ni träffas visar varje telefon en kolumn. Jämför raderna med samma nummer. Avbryt om något tecken skiljer sig.</string>
+    <string name="contact_equal">Alla rader stämmer överens. En riktig kontroll kräver också att du bekräftar vem som är med dig.</string>
+    <string name="contact_difference">Koderna skiljer sig åt på rad %1$s. Avbryt jämförelsen.</string>
+    <string name="contact_row">Rad %1$s</string>
+    <string name="contact_retry">Nya koder</string>
+    <string name="lesson_correct">Rätt</string>
+    <string name="lesson_review">Läs förklaringen</string>
+    <string name="lesson_next">Nästa exempel</string>
+    <string name="lesson_reset">Börja om</string>
+    <string name="lesson_count">Exempel %1$s av %2$s</string>
+    <string name="request_decline">Enheten signerade ett nej. Båda signaturerna är giltiga.</string>
+    <string name="request_decline_why">Signaturerna visar vilka enhetsnycklar som signerade svaret. Enheten avböjde förfrågan.</string>
+    <string name="request_expired">Svarstiden gick ut innan svaret kom.</string>
+    <string name="request_expired_why">Ett sent svar kan inte bekräfta förfrågan. Starta en ny kontroll vid behov.</string>
+    <string name="request_invalid">En signatur stämmer inte med den förväntade nyckeln.</string>
+    <string name="request_invalid_why">Du kan inte lita på svaret. Kontrollera nycklarna tillsammans på plats.</string>
+    <string name="request_unknown">Appen stängdes innan den kunde verifiera om svaret skickades.</string>
+    <string name="request_unknown_why">Kontrollera det sparade tillståndet innan du försöker igen. Ett avbrott bevisar inte att sändningen misslyckades.</string>
+    <string name="request_approve">Enheten signerade ett godkännande. Båda signaturerna är giltiga och svaret kom inom svarstiden.</string>
+    <string name="request_approve_why">Enheten godkände förfrågan. Det bevisar inte att en betalning har skett.</string>
+    <string name="approved">Förfrågan godkänd</string>
+    <string name="declined">Förfrågan avböjd</string>
+    <string name="invalid">Svaret kunde inte verifieras</string>
+    <string name="expired">Svarstiden gick ut</string>
+    <string name="unknown">Okänt utfall</string>
+    <string name="requests_title">Exempelsvar</string>
+    <string name="contacts_title">Exempelkoder</string>
+    <string name="lesson_your_answer">Ditt svar: %1$s</string>
+    <string name="lesson_correct_answer">Rätt svar: %1$s</string>
+    <string name="contact_marked">Markerade rader: %1$s av %2$s</string>
+    <string name="contact_different">Koderna är olika</string>
+    <string name="contact_which">Vilken rad skiljer sig?</string>
+    <string name="contact_back">Tillbaka till koderna</string>
+</resources>

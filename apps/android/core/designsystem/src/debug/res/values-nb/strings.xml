@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">Nøklene ble verifisert ved personlig møte</string>
+    <string name="preview_fact_device">Svaret kommer fra den tillatte enheten til Boris</string>
+    <string name="preview_fact_request">Forespørselen med disse betalingsopplysningene er bekreftet</string>
+    <string name="preview_fact_fresh">Svaret gjelder din nåværende forespørsel</string>
+    <string name="preview_fact_check">En ny kontroll er nødvendig</string>
+    <string name="preview_fact_check_detail">Pact kunne ikke hente de nåværende nøkkeldataene for denne kontakten.</string>
+
+    <string name="preview_section_terms">Vilkår</string>
+    <string name="preview_section_result">Resultat</string>
+    <string name="preview_term_amount">Beløp</string>
+    <string name="preview_term_payee">Mottaker</string>
+    <string name="preview_term_account">Konto</string>
+    <string name="preview_term_purpose">Formål</string>
+    <string name="preview_term_answer_by">Svar innen</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Leie for desember, leiligheten i andre etasje</string>
+    <string name="preview_value_answer_by">2. desember 2026, 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Pixel til Boris</string>
+</resources>

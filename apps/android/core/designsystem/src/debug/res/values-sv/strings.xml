@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">Nycklarna verifierades vid ett personligt möte</string>
+    <string name="preview_fact_device">Svaret kommer från Boris tillåtna enhet</string>
+    <string name="preview_fact_request">Förfrågan med de här betalningsuppgifterna är bekräftad</string>
+    <string name="preview_fact_fresh">Svaret gäller din aktuella förfrågan</string>
+    <string name="preview_fact_check">En ny kontroll behövs</string>
+    <string name="preview_fact_check_detail">Pact kunde inte hämta kontaktens aktuella nyckeldata.</string>
+
+    <string name="preview_section_terms">Villkor</string>
+    <string name="preview_section_result">Resultat</string>
+    <string name="preview_term_amount">Belopp</string>
+    <string name="preview_term_payee">Mottagare</string>
+    <string name="preview_term_account">Konto</string>
+    <string name="preview_term_purpose">Ändamål</string>
+    <string name="preview_term_answer_by">Svara senast</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Hyra för december, lägenheten på andra våningen</string>
+    <string name="preview_value_answer_by">2 december 2026 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Boris Pixel-telefon</string>
+</resources>

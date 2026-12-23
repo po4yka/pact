@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">Cheile au fost verificate în persoană</string>
+    <string name="preview_fact_device">Răspunsul provine de la dispozitivul permis al lui Boris</string>
+    <string name="preview_fact_request">Cererea cu aceste detalii de plată este confirmată</string>
+    <string name="preview_fact_fresh">Răspunsul este la cererea ta curentă</string>
+    <string name="preview_fact_check">Este necesară o verificare nouă</string>
+    <string name="preview_fact_check_detail">Pact nu a putut obține datele curente despre cheile acestui contact.</string>
+
+    <string name="preview_section_terms">Condiții</string>
+    <string name="preview_section_result">Rezultat</string>
+    <string name="preview_term_amount">Sumă</string>
+    <string name="preview_term_payee">Beneficiar</string>
+    <string name="preview_term_account">Cont</string>
+    <string name="preview_term_purpose">Scop</string>
+    <string name="preview_term_answer_by">Răspunde până la</string>
+    <string name="preview_value_amount">500,00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Chiria pentru decembrie, apartamentul de la etajul doi</string>
+    <string name="preview_value_answer_by">2 decembrie 2026, 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Pixelul lui Boris</string>
+</resources>

@@ -29,7 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 private const val SHOTS = "src/test/screenshots"
 
 /**
- * A payment review on a device in a right-to-left language without texts (Hebrew). The manifest of
+ * A payment review on a device in a right-to-left language without texts (Urdu). The manifest of
  * a library test does not support RTL and the dialog window reads its flag, so the test sets it.
  */
 @RunWith(AndroidJUnit4::class)
@@ -69,7 +69,7 @@ class RightToLeftTest {
     }
 
     @Test
-    @Config(qualifiers = "iw-rIL-ldrtl-w390dp-h1200dp-xhdpi")
+    @Config(qualifiers = "ur-rPK-ldrtl-w390dp-h1200dp-xhdpi")
     fun theReviewKeepsTheTermsAndTheEnglishDate() {
         show(DecisionState.Reviewing)
         compose.onNodeWithText("Answer by Dec 17, 2026", substring = true).assertIsDisplayed()
@@ -77,7 +77,7 @@ class RightToLeftTest {
     }
 
     @Test
-    @Config(qualifiers = "iw-rIL-ldrtl-w390dp-h480dp-xhdpi")
+    @Config(qualifiers = "ur-rPK-ldrtl-w390dp-h480dp-xhdpi")
     fun theConfirmationKeepsTheTermsAndTheScrollBarBesideThem() {
         show(DecisionState.Confirming)
         compose

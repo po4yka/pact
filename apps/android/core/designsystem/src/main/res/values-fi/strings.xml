@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">fi</string>
+    <string name="trust_state_verified">Varmennettu kasvotusten</string>
+    <string name="trust_state_unverified">Ei varmennettu</string>
+    <string name="trust_state_change_pending">Muutosta ehdotettu</string>
+    <string name="trust_state_stale">Avaintiedot voivat olla vanhentuneet</string>
+    <string name="trust_state_suspended">Keskeytetty tällä laitteella</string>
+    <string name="trust_state_revoked">Mitätöity</string>
+    <string name="trust_state_recovery_pending">Uudet avaimet odottavat varmennusta</string>
+    <string name="scan_progress">Luettuja koodin osia: %1$s / %2$s</string>
+    <string name="scan_reading">Luetaan koodia</string>
+</resources>

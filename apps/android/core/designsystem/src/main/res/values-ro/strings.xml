@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">ro</string>
+    <string name="trust_state_verified">Verificat în persoană</string>
+    <string name="trust_state_unverified">Neverificat</string>
+    <string name="trust_state_change_pending">Modificare propusă</string>
+    <string name="trust_state_stale">Datele despre chei pot fi învechite</string>
+    <string name="trust_state_suspended">În pauză pe acest dispozitiv</string>
+    <string name="trust_state_revoked">Revocat</string>
+    <string name="trust_state_recovery_pending">Chei noi care așteaptă verificarea</string>
+    <string name="scan_progress">Părți de cod citite: %1$s din %2$s</string>
+    <string name="scan_reading">Se citește codul</string>
+</resources>

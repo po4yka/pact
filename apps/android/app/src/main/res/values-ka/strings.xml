@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">საცავზე წვდომის ავტორიზაცია</string>
+    <string name="vault_prompt_subtitle">ამ გასაღების ოპერაციისთვის გამოიყენეთ ბიომეტრია ან მოწყობილობის ავტორიზაციის მონაცემი.</string>
+    <string name="tab_vault">საცავი</string>
+    <string name="shortcut_open">Pact-ის გახსნა</string>
+    <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">საცავის ჩაკეტვა</string>
+    <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">საცავის ჩაკეტვა</string>
+    <string name="preview_payment">გადახდის მოთხოვნის გადახედვა</string>
+    <string name="contacts_prompt_title">შენახული კონტაქტების გახსნა</string>
+    <string name="tab_examples">მაგალითები</string>
+    <string name="tab_codes">კოდები</string>
+    <string name="tab_settings">პარამეტრები</string>
+    <string name="practice_contacts">კონტაქტების გახსნა</string>
+    <string name="practice_requests">მოთხოვნების გახსნა</string>
+    <string name="settings_practice">სავარჯიშო</string>
+    <string name="settings_help">დახმარება</string>
+    <string name="practice_finish">სავარჯიშოს დასრულება</string>
+    <string name="practice_codes">ნიმუშის კოდების შედარება</string>
+    <string name="practice_replies">ნიმუშის პასუხის წაკითხვა</string>
+    <string name="system_settings">Pact-ის სისტემური პარამეტრები</string>
+    <string name="about_pact">Pact-ის შესახებ</string>
+    <string name="mode_trial">სატესტო რეჟიმი. გახსენით „კონტაქტები“ დასაწყვილებლად ან სატესტო გაცვლის გასაგრძელებლად.</string>
+    <string name="mode_local">ლოკალური რეჟიმი. სცადეთ ნიმუშის პასუხი. მონახაზების გადახედვა შეგიძლიათ, მაგრამ გაგზავნა შეუძლებელია.</string>
+    <string name="import_lock">დააყენეთ ეკრანის ჩაკეტვა და გაზიარებული ელემენტი ხელახლა გახსენით.</string>
+    <string name="import_unavailable">Pact-მა ეს ელემენტი ვერ გახსნა. თუ ეკრანის ჩაწერა ჩართულია, შეწყვიტეთ და ელემენტი ხელახლა გახსენით.</string>
+    <string name="import_retry">ხელახლა გახსნა</string>
+    <string name="import_close">დახურვა</string>
+</resources>
