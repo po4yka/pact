@@ -126,6 +126,7 @@
     <string name="send_short_line">Cealaltă aplicație vede cine primește datele tale Pact.</string>
     <string name="send_candidate_line">Format de probă. Folosește doar date de test.</string>
     <string name="send_action">Partajează textul</string>
+    <string name="send_message_note">Acesta este un mesaj Pact. Pentru a-l deschide, copiază tot textul și lipește-l în aplicația Pact.</string>
     <string name="send_explain_title">Înainte de a trimite</string>
     <string name="send_explain_text">Aplicația cu care trimiți poate vedea că trimiți date Pact și către cine. Ea nu poate citi mesajul. Compania care operează aplicația poate păstra aceste informații și le poate da altora.</string>
     <string name="send_explain_continue">Continuă</string>
@@ -194,6 +195,11 @@
     <string name="book_import_body">Citești codul din clipboard și îi verifici semnăturile? Poți revizui dispozitivul înainte de a-l bloca.</string>
     <string name="book_save">Partajează codul pentru păstrare</string>
     <string name="book_paste_rejected">Pact nu a putut deschide acest mesaj. Verifică dispozitivul selectat și mesajul.</string>
+    <string name="arrival_title">Verifici acest mesaj?</string>
+    <string name="arrival_body">Acest mesaj indică asocierea ta cu acest contact. Pact nu a verificat încă expeditorul. Verificarea mesajului nu semnează niciun răspuns.</string>
+    <string name="arrival_check">Verifică mesajul</string>
+    <string name="arrival_unknown_title">Niciun contact corespunzător</string>
+    <string name="arrival_unknown">Acest mesaj nu corespunde niciunui contact de pe acest telefon. Poate fi vechi sau poate fi destinat altui telefon. Cere-i expeditorului un mesaj nou din Pact.</string>
     <string name="book_request_failed">Pact nu a putut crea cererea. Verifică dispozitivul selectat și cererile lui curente.</string>
     <string name="book_failed">Pact nu a putut confirma modificarea. Deschide contactele salvate pentru a verifica starea curentă.</string>
     <string name="book_revoked">Pact a blocat dispozitivul pe acest telefon.</string>

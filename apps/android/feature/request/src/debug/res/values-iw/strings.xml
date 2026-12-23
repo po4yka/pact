@@ -6,10 +6,8 @@
     <string name="transfer_open">פתיחת קובץ \u200E.pact</string>
     <string name="transfer_share">שיתוף קובץ \u200E.pact</string>
     <string name="transfer_save">שמירת קובץ \u200E.pact</string>
-    <string name="transfer_waiting">יישום אחר שלח נתונים ל-Pact. לפני הפתיחה יש לבחור את איש הקשר לבקשה או לתשובה.</string>
+    <string name="transfer_waiting">יישום אחר שלח נתונים ל-Pact. Pact מחפש את איש הקשר כשפותחים את הנתונים.</string>
     <string name="transfer_shared">פתיחת הנתונים ששותפו</string>
-    <string name="transfer_check">לבדוק את הנתונים האלה מול המכשיר שנבחר, \u2068%1$s\u2069? הבדיקה אינה חותמת על תשובה.</string>
-    <string name="transfer_select">יש לבחור קודם את איש הקשר ואז לפתוח שוב את הקובץ.</string>
     <string name="transfer_error">לא ניתן היה להעביר או לאמת את הנתונים האלה. יש לבדוק את הקובץ ולנסות שוב.</string>
     <string name="transfer_saved">הקובץ נשמר.</string>
     <string name="transfer_block">לבדוק את ביטול האמון החתום ולהציג את המכשיר השמור התואם?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">יצירת הוכחה</string>
     <string name="confirm_share_revocation">שיתוף ביטול האמון</string>
     <string name="confirm_check_revocation">בדיקת ביטול האמון</string>
-    <string name="confirm_check_packet">בדיקת הנתונים</string>
     <string name="confirm_sign_link">חתימה על הקישור</string>
     <string name="confirm_check_file">בדיקת הקובץ</string>
     <string name="confirm_accept_file">הסכמה לקובץ</string>

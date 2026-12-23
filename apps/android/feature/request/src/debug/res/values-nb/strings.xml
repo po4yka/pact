@@ -6,10 +6,8 @@
     <string name="transfer_open">Åpne en .pact-fil</string>
     <string name="transfer_share">Del en .pact-fil</string>
     <string name="transfer_save">Lagre en .pact-fil</string>
-    <string name="transfer_waiting">En annen app sendte data til Pact. Velg kontakten for en forespørsel eller et svar før du åpner det.</string>
+    <string name="transfer_waiting">En annen app sendte data til Pact. Pact leter etter kontakten når du åpner dataene.</string>
     <string name="transfer_shared">Åpne delte data</string>
-    <string name="transfer_check">Kontrollere disse dataene mot den valgte enheten %1$s? Dette signerer ikke noe svar.</string>
-    <string name="transfer_select">Velg kontakten først, og åpne deretter filen igjen.</string>
     <string name="transfer_error">Kunne ikke overføre eller verifisere disse dataene. Kontroller filen og prøv igjen.</string>
     <string name="transfer_saved">Filen er lagret.</string>
     <string name="transfer_block">Kontrollere den signerte tilbakekallingen og vise den tilsvarende lagrede enheten?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Lag bevis</string>
     <string name="confirm_share_revocation">Del tilbakekalling</string>
     <string name="confirm_check_revocation">Kontroller tilbakekallingen</string>
-    <string name="confirm_check_packet">Kontroller data</string>
     <string name="confirm_sign_link">Signer tilknytningen</string>
     <string name="confirm_check_file">Kontroller filen</string>
     <string name="confirm_accept_file">Godta filen</string>

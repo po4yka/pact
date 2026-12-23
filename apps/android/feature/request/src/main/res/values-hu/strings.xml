@@ -125,6 +125,7 @@
     <string name="send_short_line">A másik alkalmazás látja, ki kapja a Pact-adatait.</string>
     <string name="send_candidate_line">Próbaformátum. Csak tesztadatokat használjon.</string>
     <string name="send_action">Szöveg megosztása</string>
+    <string name="send_message_note">Ez egy Pact-üzenet. A megnyitásához másolja ki a teljes szöveget, és illessze be a Pact alkalmazásba.</string>
     <string name="send_explain_title">Küldés előtt</string>
     <string name="send_explain_text">A küldéshez használt alkalmazás látja, hogy Ön Pact-adatot küld, és kinek. Az üzenetet nem tudja elolvasni. Az alkalmazást működtető cég megőrizheti ezt az információt, és átadhatja másoknak.</string>
     <string name="send_explain_continue">Folytatás</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">Beolvassa a kódot a vágólapról, és ellenőrzi az aláírásait? A letiltás előtt áttekintheti az eszközt.</string>
     <string name="book_save">Kód megosztása megőrzésre</string>
     <string name="book_paste_rejected">A Pact nem tudta megnyitni ezt az üzenetet. Ellenőrizze a kiválasztott eszközt és az üzenetet.</string>
+    <string name="arrival_title">Ellenőrzi ezt az üzenetet?</string>
+    <string name="arrival_body">Ez az üzenet az Ön és e névjegy párosítását azonosítja. A Pact még nem igazolta a feladót. Ez az ellenőrzés nem ír alá választ.</string>
+    <string name="arrival_check">Üzenet ellenőrzése</string>
+    <string name="arrival_unknown_title">Nincs egyező névjegy</string>
+    <string name="arrival_unknown">Ez az üzenet ezen a telefonon egyik névjeggyel sem egyezik. Lehet, hogy régi, vagy egy másik telefonnak szól. Kérjen a feladótól új üzenetet a Pactból.</string>
     <string name="book_request_failed">A Pact nem tudta létrehozni a kérést. Ellenőrizze a kiválasztott eszközt és a jelenlegi kéréseit.</string>
     <string name="book_failed">A Pact nem tudta megerősíteni a módosítást. Nyissa meg a mentett névjegyeket az aktuális állapot ellenőrzéséhez.</string>
     <string name="book_revoked">A Pact letiltotta az eszközt ezen a telefonon.</string>

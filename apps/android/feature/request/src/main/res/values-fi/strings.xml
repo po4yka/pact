@@ -125,6 +125,7 @@
     <string name="send_short_line">Toinen sovellus näkee, kuka saa Pact-tietosi.</string>
     <string name="send_candidate_line">Kokeilumuoto. Käytä vain testitietoja.</string>
     <string name="send_action">Jaa teksti</string>
+    <string name="send_message_note">Tämä on Pact-viesti. Avaa se kopioimalla koko teksti ja liittämällä se Pact-sovellukseen.</string>
     <string name="send_explain_title">Ennen kuin lähetät</string>
     <string name="send_explain_text">Sovellus, jolla lähetät, näkee, että lähetät Pact-tietoja ja kenelle. Se ei voi lukea viestiä. Sovellusta ylläpitävä yritys voi säilyttää nämä tiedot ja antaa niitä muille.</string>
     <string name="send_explain_continue">Jatka</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">Luetaanko koodi leikepöydältä ja tarkistetaan sen allekirjoitukset? Voit tarkastella laitetta ennen sen estämistä.</string>
     <string name="book_save">Jaa koodi talteen</string>
     <string name="book_paste_rejected">Pact ei voinut avata tätä viestiä. Tarkista valittu laite ja viesti.</string>
+    <string name="arrival_title">Tarkistetaanko tämä viesti?</string>
+    <string name="arrival_body">Tämä viesti yksilöi pariliitoksesi tämän yhteyshenkilön kanssa. Pact ei ole vielä varmentanut lähettäjää. Tämä tarkistus ei allekirjoita vastausta.</string>
+    <string name="arrival_check">Tarkista viesti</string>
+    <string name="arrival_unknown_title">Vastaavaa yhteyshenkilöä ei ole</string>
+    <string name="arrival_unknown">Tämä viesti ei vastaa mitään tämän puhelimen yhteyshenkilöä. Se voi olla vanha tai tarkoitettu toiselle puhelimelle. Pyydä lähettäjältä uusi viesti Pactista.</string>
     <string name="book_request_failed">Pact ei voinut luoda pyyntöä. Tarkista valittu laite ja sen nykyiset pyynnöt.</string>
     <string name="book_failed">Pact ei voinut vahvistaa muutosta. Avaa tallennetut yhteyshenkilöt ja tarkista nykyinen tila.</string>
     <string name="book_revoked">Pact esti laitteen tässä puhelimessa.</string>

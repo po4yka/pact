@@ -6,10 +6,8 @@
     <string name="transfer_open">Deschide un fișier .pact</string>
     <string name="transfer_share">Partajează un fișier .pact</string>
     <string name="transfer_save">Salvează un fișier .pact</string>
-    <string name="transfer_waiting">Altă aplicație a trimis date către Pact. Selectează contactul pentru o cerere sau un răspuns înainte de a le deschide.</string>
+    <string name="transfer_waiting">Altă aplicație a trimis date către Pact. Pact caută contactul atunci când deschizi datele.</string>
     <string name="transfer_shared">Deschide datele partajate</string>
-    <string name="transfer_check">Verifici dacă aceste date corespund dispozitivului selectat %1$s? Acest lucru nu semnează un răspuns.</string>
-    <string name="transfer_select">Selectează mai întâi contactul, apoi deschide din nou fișierul.</string>
     <string name="transfer_error">Datele nu au putut fi transferate sau verificate. Verifică fișierul și încearcă din nou.</string>
     <string name="transfer_saved">Fișier salvat.</string>
     <string name="transfer_block">Verifici revocarea semnată și afișezi dispozitivul salvat corespunzător?</string>
@@ -325,7 +323,6 @@
     <string name="confirm_create_proof">Creează dovada</string>
     <string name="confirm_share_revocation">Partajează revocarea</string>
     <string name="confirm_check_revocation">Verifică revocarea</string>
-    <string name="confirm_check_packet">Verifică datele</string>
     <string name="confirm_sign_link">Semnează legătura</string>
     <string name="confirm_check_file">Verifică fișierul</string>
     <string name="confirm_accept_file">Acceptă fișierul</string>

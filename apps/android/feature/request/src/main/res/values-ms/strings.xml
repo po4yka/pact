@@ -124,6 +124,7 @@
     <string name="send_short_line">Aplikasi yang digunakan untuk menghantar dapat melihat siapa yang menerima data Pact anda.</string>
     <string name="send_candidate_line">Format percubaan. Gunakan data ujian sahaja.</string>
     <string name="send_action">Kongsi teks</string>
+    <string name="send_message_note">Ini ialah mesej Pact. Untuk membukanya, salin seluruh teks dan tampal dalam aplikasi Pact.</string>
     <string name="send_explain_title">Sebelum anda menghantar</string>
     <string name="send_explain_text">Aplikasi yang anda gunakan untuk menghantar boleh melihat bahawa anda menghantar data Pact, dan kepada siapa. Ia tidak boleh membaca mesej itu. Syarikat yang mengendalikan aplikasi itu boleh menyimpan maklumat ini dan memberikannya kepada orang lain.</string>
     <string name="send_explain_continue">Teruskan</string>
@@ -192,6 +193,11 @@
     <string name="book_import_body">Baca kod daripada papan keratan dan semak tandatangannya? Anda boleh menyemak peranti sebelum menyekatnya.</string>
     <string name="book_save">Kongsi kod untuk simpanan</string>
     <string name="book_paste_rejected">Pact tidak dapat membuka mesej ini. Periksa peranti yang dipilih dan mesej itu.</string>
+    <string name="arrival_title">Semak mesej ini?</string>
+    <string name="arrival_body">Mesej ini mengenal pasti gandingan anda dengan kenalan ini. Pact belum menentusahkan pengirim. Semakan ini tidak menandatangani jawapan.</string>
+    <string name="arrival_check">Semak mesej</string>
+    <string name="arrival_unknown_title">Tiada kenalan yang sepadan</string>
+    <string name="arrival_unknown">Mesej ini tidak sepadan dengan mana-mana kenalan pada telefon ini. Mesej ini mungkin sudah lama, atau mungkin untuk telefon lain. Minta pengirim menghantar mesej baharu daripada Pact.</string>
     <string name="book_request_failed">Pact tidak dapat mencipta permintaan. Periksa peranti yang dipilih dan permintaan semasanya.</string>
     <string name="book_failed">Pact tidak dapat mengesahkan perubahan. Buka kenalan yang disimpan untuk menyemak keadaan semasa.</string>
     <string name="book_revoked">Pact telah menyekat peranti pada telefon ini.</string>

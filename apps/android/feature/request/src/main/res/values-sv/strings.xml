@@ -125,6 +125,7 @@
     <string name="send_short_line">Den andra appen ser vem som får dina Pact-data.</string>
     <string name="send_candidate_line">Testformat. Använd bara testdata.</string>
     <string name="send_action">Dela texten</string>
+    <string name="send_message_note">Det här är ett Pact-meddelande. Öppna det genom att kopiera hela texten och klistra in den i appen Pact.</string>
     <string name="send_explain_title">Innan du skickar</string>
     <string name="send_explain_text">Appen du skickar med kan se att du skickar Pact-data och till vem. Den kan inte läsa meddelandet. Företaget bakom appen kan spara informationen och lämna den till andra.</string>
     <string name="send_explain_continue">Fortsätt</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">Läsa koden från urklipp och kontrollera dess signaturer? Du kan granska enheten innan du blockerar den.</string>
     <string name="book_save">Dela koden för förvaring</string>
     <string name="book_paste_rejected">Pact kunde inte öppna meddelandet. Kontrollera den valda enheten och meddelandet.</string>
+    <string name="arrival_title">Kontrollera det här meddelandet?</string>
+    <string name="arrival_body">Meddelandet hänvisar till din parkoppling med den här kontakten. Pact har ännu inte verifierat avsändaren. Den här kontrollen signerar inget svar.</string>
+    <string name="arrival_check">Kontrollera meddelandet</string>
+    <string name="arrival_unknown_title">Ingen matchande kontakt</string>
+    <string name="arrival_unknown">Meddelandet matchar ingen kontakt på den här telefonen. Det kan vara gammalt eller avsett för en annan telefon. Be avsändaren om ett nytt meddelande från Pact.</string>
     <string name="book_request_failed">Pact kunde inte skapa förfrågan. Kontrollera den valda enheten och dess aktuella förfrågningar.</string>
     <string name="book_failed">Pact kunde inte bekräfta ändringen. Öppna sparade kontakter för att kontrollera det aktuella tillståndet.</string>
     <string name="book_revoked">Pact blockerade enheten på den här telefonen.</string>

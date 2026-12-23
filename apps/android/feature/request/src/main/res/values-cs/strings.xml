@@ -127,6 +127,7 @@
     <string name="send_short_line">Druhá aplikace vidí, kdo dostane vaše data z aplikace Pact.</string>
     <string name="send_candidate_line">Zkušební formát. Používejte jen zkušební data.</string>
     <string name="send_action">Sdílet text</string>
+    <string name="send_message_note">Toto je zpráva aplikace Pact. Chcete-li ji otevřít, zkopírujte celý text a vložte ho do aplikace Pact.</string>
     <string name="send_explain_title">Před odesláním</string>
     <string name="send_explain_text">Aplikace, kterou zprávu posíláte, vidí, že posíláte data aplikace Pact a komu. Zprávu přečíst nemůže. Společnost, která aplikaci provozuje, si tyto informace může ponechat a předat je dalším.</string>
     <string name="send_explain_continue">Pokračovat</string>
@@ -195,6 +196,11 @@
     <string name="book_import_body">Načíst kód ze schránky a zkontrolovat jeho podpisy? Než zařízení zablokujete, můžete ho zkontrolovat.</string>
     <string name="book_save">Sdílet kód k úschově</string>
     <string name="book_paste_rejected">Pact nemohl tuto zprávu otevřít. Zkontrolujte vybrané zařízení a zprávu.</string>
+    <string name="arrival_title">Zkontrolovat tuto zprávu?</string>
+    <string name="arrival_body">Tato zpráva odkazuje na vaše spárování s tímto kontaktem. Pact zatím neověřil odesílatele. Touto kontrolou se nepodepisuje žádná odpověď.</string>
+    <string name="arrival_check">Zkontrolovat zprávu</string>
+    <string name="arrival_unknown_title">Žádný odpovídající kontakt</string>
+    <string name="arrival_unknown">Tato zpráva neodpovídá žádnému kontaktu na tomto telefonu. Může být stará nebo může být určena pro jiný telefon. Požádejte odesílatele o novou zprávu z aplikace Pact.</string>
     <string name="book_request_failed">Pact nemohl žádost vytvořit. Zkontrolujte vybrané zařízení a jeho aktuální žádosti.</string>
     <string name="book_failed">Pact nemohl změnu potvrdit. Otevřete uložené kontakty a zkontrolujte aktuální stav.</string>
     <string name="book_revoked">Pact zařízení na tomto telefonu zablokoval.</string>

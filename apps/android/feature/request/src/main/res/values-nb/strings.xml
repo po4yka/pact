@@ -125,6 +125,7 @@
     <string name="send_short_line">Den andre appen ser hvem som mottar Pact-dataene dine.</string>
     <string name="send_candidate_line">Prøveformat. Bruk bare testdata.</string>
     <string name="send_action">Del tekst</string>
+    <string name="send_message_note">Dette er en Pact-melding. Du åpner den ved å kopiere hele teksten og lime den inn i Pact-appen.</string>
     <string name="send_explain_title">Før du sender</string>
     <string name="send_explain_text">Appen du sender med, kan se at du sender Pact-data, og til hvem. Den kan ikke lese meldingen. Selskapet bak appen kan beholde denne informasjonen og gi den til andre.</string>
     <string name="send_explain_continue">Fortsett</string>
@@ -193,6 +194,11 @@
     <string name="book_import_body">Lese koden fra utklippstavlen og kontrollere signaturene i den? Du kan se gjennom enheten før du blokkerer den.</string>
     <string name="book_save">Del koden for oppbevaring</string>
     <string name="book_paste_rejected">Pact kunne ikke åpne denne meldingen. Kontroller den valgte enheten og meldingen.</string>
+    <string name="arrival_title">Kontrollere denne meldingen?</string>
+    <string name="arrival_body">Meldingen viser til parkoblingen din med denne kontakten. Pact har ikke verifisert avsenderen ennå. Denne kontrollen signerer ikke noe svar.</string>
+    <string name="arrival_check">Kontroller meldingen</string>
+    <string name="arrival_unknown_title">Ingen samsvarende kontakt</string>
+    <string name="arrival_unknown">Meldingen samsvarer ikke med noen kontakt på denne telefonen. Den kan være gammel, eller den kan være til en annen telefon. Be avsenderen om en ny melding fra Pact.</string>
     <string name="book_request_failed">Pact kunne ikke opprette forespørselen. Kontroller den valgte enheten og de gjeldende forespørslene til den.</string>
     <string name="book_failed">Pact kunne ikke bekrefte endringen. Åpne lagrede kontakter for å kontrollere gjeldende tilstand.</string>
     <string name="book_revoked">Pact blokkerte enheten på denne telefonen.</string>
