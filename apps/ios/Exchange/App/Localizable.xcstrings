@@ -7598,7 +7598,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vertailu 1 kahdesta · Julkiset tiedot"
+            "value": "Vertailu 1 / 2 · Julkiset tiedot"
           }
         },
         "fr": {
@@ -7782,7 +7782,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vertailu 2 kahdesta · Salatut tiedot"
+            "value": "Vertailu 2 / 2 · Salatut tiedot"
           }
         },
         "fr": {

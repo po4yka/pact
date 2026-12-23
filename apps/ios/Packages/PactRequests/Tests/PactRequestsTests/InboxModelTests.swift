@@ -212,7 +212,7 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(!model.hasContact)
     }
 
-    @Test(arguments: [nil, "", "hello", "pact1:", "see pact1:AQID"])
+    @Test(arguments: [nil, "", "hello", "pact1:", "see:pact1:AQID"])
     func aTextWithoutThePrefixGivesTheMessageAndCallsNothing(text: String?) async {
         let model = await ready()
         await model.paste(text)
