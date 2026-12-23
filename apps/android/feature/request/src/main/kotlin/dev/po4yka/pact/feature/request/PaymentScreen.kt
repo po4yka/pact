@@ -45,9 +45,7 @@ import kotlinx.coroutines.launch
 internal class PaymentPreview(val draft: PaymentInput, val terms: RequestTerms.ClaimConfirmation)
 
 /** A late keyboard change invalidates both the pending check and any visible terms. */
-internal class PaymentEditor(
-    private val diagnose: suspend (PaymentInput) -> PaymentField?,
-) {
+internal class PaymentEditor {
     var invalid by mutableStateOf<PaymentField?>(null)
         private set
 
@@ -72,7 +70,10 @@ internal class PaymentEditor(
         input = value
     }
 
-    suspend fun check(preview: suspend (PaymentInput) -> RequestTerms.ClaimConfirmation) {
+    suspend fun check(
+        diagnose: suspend (PaymentInput) -> PaymentField?,
+        preview: suspend (PaymentInput) -> RequestTerms.ClaimConfirmation,
+    ) {
         if (waiting) return
         waiting = true
         val draft = input
@@ -98,19 +99,31 @@ internal class PaymentEditor(
     }
 }
 
-/** Only an exchange with a selected peer can supply a signing action. */
+/** The local preview of a payment. Its draft ends with the screen. */
 @Composable
 fun PaymentScreen(
     preview: suspend (PaymentInput) -> RequestTerms.ClaimConfirmation,
     diagnose: suspend (PaymentInput) -> PaymentField?,
     close: () -> Unit,
     modifier: Modifier = Modifier,
+) {
+    PaymentScreen(remember { PaymentEditor() }, preview, diagnose, close, modifier)
+}
+
+/** Only an exchange with a selected peer can supply a signing action. */
+@Composable
+internal fun PaymentScreen(
+    editor: PaymentEditor,
+    preview: suspend (PaymentInput) -> RequestTerms.ClaimConfirmation,
+    diagnose: suspend (PaymentInput) -> PaymentField?,
+    close: () -> Unit,
+    modifier: Modifier = Modifier,
     contact: String? = null,
+    sending: Boolean = false,
     send: ((PaymentInput, Boolean) -> Unit)? = null,
 ) {
     val scope = rememberCoroutineScope()
-    val editor = remember(contact) { PaymentEditor(diagnose) }
-    val check: () -> Unit = { scope.launch { editor.check(preview) } }
+    val check: () -> Unit = { scope.launch { editor.check(diagnose, preview) } }
     RequestScaffold(stringResource(R.string.payment_title), close, modifier) { padding ->
         val result = editor.checked
         LazyColumn(
@@ -122,7 +135,7 @@ fun PaymentScreen(
             if (result == null) {
                 paymentDraft(editor, check)
             } else {
-                paymentActions(result, contact, send, editor)
+                paymentActions(result, contact, sending, send, editor)
             }
         }
     }
@@ -162,6 +175,7 @@ private fun LazyListScope.paymentDraft(
 private fun LazyListScope.paymentActions(
     result: PaymentPreview,
     contact: String?,
+    sending: Boolean,
     send: ((PaymentInput, Boolean) -> Unit)?,
     editor: PaymentEditor,
 ) {
@@ -169,9 +183,15 @@ private fun LazyListScope.paymentActions(
     if (send != null && contact != null) {
         item {
             ListItem(
-                trailingContent = { Switch(editor.deferred, onCheckedChange = null) },
+                trailingContent = {
+                    Switch(editor.deferred, onCheckedChange = null, enabled = !sending)
+                },
                 modifier =
-                    Modifier.toggleable(editor.deferred, role = Role.Switch) {
+                    Modifier.toggleable(
+                        editor.deferred,
+                        enabled = !sending,
+                        role = Role.Switch,
+                    ) {
                         editor.deferred = it
                     },
             ) {
@@ -184,13 +204,18 @@ private fun LazyListScope.paymentActions(
             Button(
                 { if (editor.checked === result) send(result.draft, editor.deferred) },
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                enabled = !sending,
             ) {
                 Text(stringResource(R.string.payment_sign))
             }
         }
     }
     item {
-        TextButton({ editor.edit(editor.input) }, Modifier.fillMaxWidth()) {
+        TextButton(
+            { editor.edit(editor.input) },
+            Modifier.fillMaxWidth(),
+            enabled = !sending,
+        ) {
             Text(stringResource(R.string.payment_edit))
         }
     }

@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -23,8 +23,8 @@ import kotlinx.collections.immutable.ImmutableList
 @Composable
 internal fun RecoveryActions(model: InboxModel, book: ContactBook) {
     val journal = model.persistent as? RecoveryJournal ?: return
-    val operation = remember(model, book) { DirectoryOperation(model, book) }
-    var tasks by remember(book) { mutableStateOf<ImmutableList<RecoveryTask>?>(null) }
+    val operation = retain(model, book) { DirectoryOperation(model, book) }
+    var tasks by retain(book) { mutableStateOf<ImmutableList<RecoveryTask>?>(null) }
     TransferButton(R.string.pending_title) {
         operation.run(R.string.pending_failure) { tasks = journal.recoveryTasks(book.devices) }
     }
@@ -73,7 +73,7 @@ private fun RecoveryItem(
             Text(stringResource(R.string.pending_trust), Modifier.sensitiveData())
         task.action == RecoveryAction.Introduction || task.action == RecoveryAction.Rotation -> {
             val devices = model.persistent as? DeviceEnrollment ?: return
-            var output by remember { mutableStateOf<DeviceDocument?>(null) }
+            var output by retain { mutableStateOf<DeviceDocument?>(null) }
             if (task.action == RecoveryAction.Introduction)
                 IntroductionActions(book, devices, operation) { output = it }
             else if (contact != null)

@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -119,7 +120,12 @@ internal fun CameraSettingsDialog(close: () -> Unit, failed: () -> Unit) {
     val context = LocalContext.current
     AlertDialog(
         onDismissRequest = close,
-        text = { Text(stringResource(R.string.pairing_camera_denied)) },
+        text = {
+            Text(
+                stringResource(R.string.pairing_camera_denied),
+                Modifier.verticalScroll(rememberScrollState()),
+            )
+        },
         confirmButton = {
             ProtectWindow()
             TransferButton(R.string.pairing_camera_settings) {
@@ -204,7 +210,9 @@ private fun PacketDialog(action: Int, close: () -> Unit, content: @Composable ()
     AlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(action)) },
-        text = { Column(Modifier.verticalScroll(rememberScrollState())) { content() } },
+        text = {
+            Column(Modifier.keepScreenOn().verticalScroll(rememberScrollState())) { content() }
+        },
         confirmButton = {
             ProtectWindow()
             TransferButton(R.string.transfer_close, close)

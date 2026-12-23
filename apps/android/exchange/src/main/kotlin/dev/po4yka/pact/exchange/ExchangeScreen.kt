@@ -32,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -62,7 +63,8 @@ internal fun ExchangeScreen(
     showCurrentCode: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Surface(modifier.fillMaxSize()) {
+    val active = screen.stage in BOTH_PHONES || screen.update != null || screen.busy
+    Surface(modifier.fillMaxSize().then(if (active) Modifier.keepScreenOn() else Modifier)) {
         Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
             var setup by remember(screen.stage) { mutableStateOf(Setup.CONTACT) }
             val scroll = rememberScrollState()
@@ -185,6 +187,19 @@ private fun Start(supported: Boolean, start: (Boolean) -> Unit) {
         }
     }
 }
+
+/** The user looks at two phones and does not touch this one, so the screen must stay on. */
+private val BOTH_PHONES =
+    setOf(
+        Stage.QUORUM,
+        Stage.ADMISSION,
+        Stage.OFFER,
+        Stage.FIRST_MATCH,
+        Stage.INTRODUCTION,
+        Stage.SECOND_MATCH,
+        Stage.REQUEST,
+        Stage.RESPONSE,
+    )
 
 @Composable
 private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {

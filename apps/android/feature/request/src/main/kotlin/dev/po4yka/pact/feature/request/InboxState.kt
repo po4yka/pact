@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.retain.RetainedValuesStoreRegistry
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.ResponseResult
@@ -57,6 +58,8 @@ data class InboxState(
     val answer: Boolean = false,
     /** The message of the last action, or null. */
     val message: InboxMessage? = null,
+    /** Each action adds one. The same message after a second action is thus a new message. */
+    internal val action: Int = 0,
     /** A request on a retired route can only receive an answer. */
     val receiveOnly: Boolean = false,
     val historyCount: Int? = null,
@@ -70,10 +73,20 @@ sealed interface RequestRoute {
     /** The inbox. */
     data object Inbox : RequestRoute
 
-    class Proposal(val contact: SavedContact, val devices: ImmutableList<SavedContact>) :
-        RequestRoute
+    /** The route keeps the draft of [editor] through a new activity. No draft goes to disk. */
+    class Proposal
+    internal constructor(
+        val contact: SavedContact,
+        val devices: ImmutableList<SavedContact>,
+        internal val editor: ConsentEditor = ConsentEditor(),
+    ) : RequestRoute
 
-    class Payment(val contact: SavedContact) : RequestRoute
+    /** The route keeps the draft of [editor] through a new activity. No draft goes to disk. */
+    class Payment
+    internal constructor(
+        val contact: SavedContact,
+        internal val editor: PaymentEditor = PaymentEditor(),
+    ) : RequestRoute
 
     class History(
         val records: ImmutableList<RequestRecord>,
@@ -117,5 +130,6 @@ internal class SavedActions(
     val canPair: Boolean,
     val directory: Boolean,
     val tools: TransferSlots?,
+    val kept: RetainedValuesStoreRegistry? = null,
     val openRequests: (() -> Unit)? = null,
 )

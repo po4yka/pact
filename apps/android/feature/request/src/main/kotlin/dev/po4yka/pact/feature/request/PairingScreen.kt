@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -129,7 +130,8 @@ fun PairingScreen(
             Modifier.fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(16.dp)
+                .then(if (state.step.usesBothPhones) Modifier.keepScreenOn() else Modifier),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             when (val step = state.step) {
@@ -178,6 +180,19 @@ private fun PairingTopBar(step: PairingStep, close: (() -> Unit)?) {
         },
     )
 }
+
+/** The user looks at two phones and does not touch this one, so the screen must stay on. */
+private val PairingStep.usesBothPhones: Boolean
+    get() =
+        when (this) {
+            is PairingStep.Show,
+            is PairingStep.Scan,
+            is PairingStep.Compare,
+            is PairingStep.Confirm -> true
+            PairingStep.Start,
+            PairingStep.Waiting,
+            is PairingStep.Stopped -> false
+        }
 
 private fun PairingStep.comparedCode(): PairingCode =
     when (this) {
@@ -275,7 +290,7 @@ private fun ConfirmDialog(deviceName: String, actions: PairingActions) {
         text = {
             Text(
                 stringResource(R.string.pairing_confirm_text, deviceName),
-                Modifier.sensitiveData(),
+                Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
             )
         },
         confirmButton = {

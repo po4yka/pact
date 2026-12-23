@@ -11,11 +11,17 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.po4yka.pact.core.ffi.DeviceEnrollment
 import dev.po4yka.pact.core.ffi.DeviceRotation
+import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RotationPhase
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -41,6 +47,28 @@ class RotationActionsTest {
         assertFalse(started)
         compose.onNode(hasText("Create a key offer") and hasAnyAncestor(isDialog())).performClick()
         assertTrue(started)
+    }
+
+    @Test
+    fun aFailedStepKeepsTheSavedStepOnTheScreen() = runTest {
+        val peer = Directory().first
+        val saved = DeviceRotation(RotationPhase.Challenge, byteArrayOf(1))
+        val devices =
+            object : DeviceEnrollment by unexpected<DeviceEnrollment>() {
+                override suspend fun currentRotation(contact: SavedContact) = saved
+
+                override suspend fun startRotation(contact: SavedContact) =
+                    throw RequestException(RequestFailure.Rejected)
+
+                override suspend fun advanceRotation(contact: SavedContact, packet: ByteArray) =
+                    throw RequestException(RequestFailure.Rejected)
+            }
+        val selection = RotationSelection(devices)
+        selection.select(peer)
+        assertTrue(runCatching { selection.start(peer) }.isFailure)
+        assertSame(saved, selection.step)
+        assertTrue(runCatching { selection.advance(peer, byteArrayOf(2)) }.isFailure)
+        assertSame(saved, selection.step)
     }
 
     @Test

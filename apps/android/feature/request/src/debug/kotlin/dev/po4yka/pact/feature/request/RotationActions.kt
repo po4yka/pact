@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -21,7 +22,8 @@ import dev.po4yka.pact.core.ffi.DeviceRotation
 import dev.po4yka.pact.core.ffi.RotationPhase
 import dev.po4yka.pact.core.ffi.SavedContact
 
-private class RotationSelection(private val devices: DeviceEnrollment) {
+/** A failed step throws before it replaces [step], so the saved step stays on the screen. */
+internal class RotationSelection(private val devices: DeviceEnrollment) {
     var contact by mutableStateOf<SavedContact?>(null)
         private set
 
@@ -39,12 +41,10 @@ private class RotationSelection(private val devices: DeviceEnrollment) {
     }
 
     suspend fun start(peer: SavedContact) {
-        step = null
         step = devices.startRotation(peer)
     }
 
     suspend fun advance(peer: SavedContact, packet: ByteArray) {
-        step = null
         step = devices.advanceRotation(peer, packet)
     }
 }
@@ -57,8 +57,8 @@ internal fun RotationActions(
     resume: SavedContact? = null,
     output: (DeviceDocument) -> Unit,
 ) {
-    var generation by remember(book) { mutableStateOf<DeviceGeneration?>(null) }
-    val selection = remember(book, devices) { RotationSelection(devices) }
+    var generation by retain(book) { mutableStateOf<DeviceGeneration?>(null) }
+    val selection = retain(book, devices) { RotationSelection(devices) }
     TransferButton(R.string.rotation_title) {
         selection.clear()
         if (generation != null) generation = null
@@ -78,8 +78,9 @@ internal fun RotationActions(
         if (resume == null) {
             GenerationControls(keys.generation, keys.count, keys.overlap) { emergency ->
                 operation.run(R.string.rotation_failure) {
+                    val next = devices.startDeviceRotation(emergency)
                     selection.clear()
-                    generation = devices.startDeviceRotation(emergency)
+                    generation = next
                 }
             }
             RotationTargets(book, keys) { contact ->

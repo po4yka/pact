@@ -16,9 +16,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -83,7 +83,8 @@ internal fun ConsentScreen(
     model: InboxModel,
     modifier: Modifier = Modifier,
 ) {
-    val editor = remember(route) { ConsentEditor() }
+    val editor = route.editor
+    val sending by model.sending.collectAsState()
     RequestScaffold(stringResource(R.string.consent_title), model::back, modifier) { padding ->
         val result = editor.checked
         val draft = editor.draft
@@ -100,7 +101,7 @@ internal fun ConsentScreen(
             }
             when {
                 result != null ->
-                    consentPreview(editor, result) { model.drafts.sendConsent(route, it) }
+                    consentPreview(editor, result, sending) { model.drafts.sendConsent(route, it) }
                 draft == null -> proposalChoices(editor)
                 else ->
                     proposalInput(route, editor, draft) { device ->
@@ -209,6 +210,7 @@ private fun ActionFields(input: Consent.Family, enabled: Boolean, edit: (Consent
 private fun LazyListScope.consentPreview(
     editor: ConsentEditor,
     result: Consent,
+    sending: Boolean,
     send: (Consent) -> Unit,
 ) {
     terms(result)
@@ -217,12 +219,17 @@ private fun LazyListScope.consentPreview(
         Button(
             { if (editor.checked === result) send(result) },
             Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            enabled = !sending,
         ) {
             Text(stringResource(R.string.prompt_request))
         }
     }
     item {
-        TextButton({ editor.edit(editor.draft) }, Modifier.fillMaxWidth()) {
+        TextButton(
+            { editor.edit(editor.draft) },
+            Modifier.fillMaxWidth(),
+            enabled = !sending,
+        ) {
             Text(stringResource(R.string.payment_edit))
         }
     }

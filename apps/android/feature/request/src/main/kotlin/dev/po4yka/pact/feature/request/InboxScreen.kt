@@ -27,6 +27,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.retain.retain
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -72,6 +77,12 @@ fun InboxScreen(
     saved: LazyListScope.() -> Unit = {},
 ) {
     val context = LocalContext.current
+    val current = state.message?.let { it to state.action }
+    var shown by retain { mutableStateOf<Pair<InboxMessage, Int>?>(null) }
+    LaunchedEffect(current) {
+        if (current != null && current != shown) list.scrollToItem(0)
+        shown = current
+    }
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,

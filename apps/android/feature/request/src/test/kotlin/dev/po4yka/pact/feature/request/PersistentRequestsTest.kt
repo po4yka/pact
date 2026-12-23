@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.DeviceChange
+import dev.po4yka.pact.core.ffi.PaymentField
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RequestException
@@ -177,20 +178,23 @@ class PersistentRequestsTest {
 
     @Test
     fun aLateEditDiscardsThePreviewAndAnOldError() = runTest {
-        val editor = PaymentEditor { error("Unexpected diagnosis for a changed draft") }
+        val editor = PaymentEditor()
+        val diagnose: suspend (PaymentInput) -> PaymentField? = {
+            error("Unexpected diagnosis for a changed draft")
+        }
         val initial = PaymentInput("500", "GEL", "Dana", "Ab010012", "Rent")
         editor.edit(initial)
-        editor.check {
+        editor.check(diagnose) {
             editor.edit(initial.copy(amount = "501"))
             CLAIM
         }
         assertNull(editor.checked)
-        editor.check {
+        editor.check(diagnose) {
             editor.edit(initial)
             throw RequestException(RequestFailure.Rejected)
         }
         assertFalse(editor.error)
-        editor.check { CLAIM }
+        editor.check(diagnose) { CLAIM }
         assertEquals(initial, editor.checked?.draft)
         editor.edit(initial.copy(beneficiary = "Other"))
         assertNull(editor.checked)
