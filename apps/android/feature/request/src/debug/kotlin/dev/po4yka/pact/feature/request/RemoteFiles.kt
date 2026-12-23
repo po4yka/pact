@@ -12,8 +12,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RemoteCommand
 import dev.po4yka.pact.core.ffi.RemoteProgress
 import dev.po4yka.pact.core.ffi.SavedContact
@@ -118,7 +120,11 @@ private fun WitnessSelection(
     else {
         RemotePrimary(R.string.remote_witness, action = share)
         Text(stringResource(R.string.remote_select))
-        known.forEach { contact -> TextButton({ select(contact) }) { Text(contact.label) } }
+        known.forEach { contact ->
+            TextButton({ select(contact) }, Modifier.sensitiveData()) {
+                Text(contact.label, Modifier.sensitiveData())
+            }
+        }
     }
 }
 

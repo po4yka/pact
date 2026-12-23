@@ -9,7 +9,7 @@ use pact_types::{
     TrustStateVersion,
 };
 
-use super::{PinnedSigningBundle, SignedRequest, TrustHead};
+use super::{LABEL, PinnedSigningBundle, SignedRequest, TrustHead};
 use crate::request::tests::{CONTACT_CHECK, hex, request};
 use crate::request::{ApprovalRequest, Intent};
 
@@ -150,7 +150,7 @@ fn signatures(message: &[u8]) -> (Vec<u8>, Vec<u8>) {
 #[test]
 fn encodes_and_decodes_the_positive_vector() {
     assert_eq!(object().to_be_signed().unwrap(), hex(VECTOR));
-    assert_eq!(SignedRequest::decode(&hex(VECTOR)), Ok(object()));
+    assert_eq!(SignedRequest::decode(&hex(VECTOR), LABEL), Ok(object()));
 }
 
 #[test]
@@ -188,7 +188,7 @@ fn rejects_another_bundle_or_signature() {
         invalid
     );
     let changed = with(9, head(5));
-    assert!(SignedRequest::decode(&changed).is_ok());
+    assert!(SignedRequest::decode(&changed, LABEL).is_ok());
     assert_eq!(
         SignedRequest::verify(&changed, &classic, &post_quantum, &pinned),
         invalid
@@ -232,7 +232,7 @@ fn rejects_another_sender_or_a_changed_body() {
 fn assert_malformed(cases: Vec<(&str, Vec<u8>)>) {
     for (name, bytes) in cases {
         assert_eq!(
-            SignedRequest::decode(&bytes),
+            SignedRequest::decode(&bytes, LABEL),
             Err(ErrorCategory::MalformedInput),
             "{name}"
         );
@@ -377,6 +377,30 @@ mod vectors;
 
 #[test]
 fn accepts_the_first_trust_state_version() {
-    let first = SignedRequest::decode(&with(9, head(1))).unwrap();
+    let first = SignedRequest::decode(&with(9, head(1)), LABEL).unwrap();
     assert_eq!(first.sender_trust_head.version.get(), 1);
+}
+
+#[cfg(feature = "trial")]
+#[test]
+fn trial_and_release_signatures_never_verify_for_each_other() {
+    let key = |purpose| bundle(SENDER, purpose, BUNDLE);
+    let release = key(KeyPurpose::ApprovalSigning);
+    let trial = PinnedSigningBundle::trial(
+        release.device,
+        release.hash,
+        release.purpose,
+        release.key.clone(),
+    );
+    let ours = object().trial_to_be_signed().unwrap();
+    let theirs = object().to_be_signed().unwrap();
+    assert_ne!(ours, theirs);
+    for (bytes, good, bad) in [(&ours, &trial, &release), (&theirs, &release, &trial)] {
+        let (classic, post_quantum) = signatures(bytes);
+        assert!(SignedRequest::verify(bytes, &classic, &post_quantum, good).is_ok());
+        assert_eq!(
+            SignedRequest::verify(bytes, &classic, &post_quantum, bad).unwrap_err(),
+            ErrorCategory::MalformedInput
+        );
+    }
 }

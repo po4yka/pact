@@ -44,7 +44,7 @@
     <string name="replace_title">Reemplazar un teléfono perdido</string>
     <string name="replace_source">Teléfono que creó este archivo de respaldo</string>
     <string name="replace_new">ID del dispositivo nuevo</string>
-    <string name="replace_old">Este archivo de respaldo no tiene tarjeta de dispositivo. Pide a cada contacto que bloquee tu teléfono anterior y que vuelva a emparejar contigo en persona.</string>
+    <string name="replace_old">Vuelve a emparejar en persona con cada contacto. Si estos registros provienen de un teléfono que perdiste, pide además a cada contacto que bloquee ese teléfono.</string>
     <string name="replace_guide">Si imprimiste una copia de emergencia, escanea todas las páginas en Contactos y compara el ID del dispositivo. Si no, revisa el archivo de revocación .pact aparte. Si faltan ambos, pide a cada contacto que bloquee el teléfono perdido.</string>
     <string name="replace_pick">Comprobar el archivo de revocación del teléfono anterior</string>
     <string name="replace_mismatch">Pact no pudo verificar este archivo para el teléfono que creó el archivo de respaldo.</string>
@@ -89,6 +89,7 @@
     <string name="archive_digits">%1$s de 64 caracteres. Usa 0–9 y a–f. Puedes incluir espacios.</string>
     <string name="archive_records">Datos recuperados</string>
     <string name="archive_history">Estos registros históricos no pueden verificar un dispositivo ni autorizar una solicitud. Vuelve a emparejar en persona.</string>
+    <string name="archive_updated">Si una actualización quitó tus contactos, abre “Administrar dispositivos y recuperación” y después “Datos recuperados” para ver sus nombres y decisiones anteriores. Vuelve a emparejar con cada contacto que no hayas bloqueado.</string>
     <string name="archive_empty">No hay datos recuperados en este teléfono.</string>
     <string name="archive_clear">Eliminar los datos recuperados</string>
     <string name="archive_confirm_clear">¿Eliminar de este teléfono todos los contactos, ajustes e historial recuperados? Los emparejamientos actuales y los archivos de respaldo externos quedan intactos.</string>

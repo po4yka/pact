@@ -9,10 +9,11 @@ pub use replacement::TrialReplacement;
 
 use crate::{
     TrialError::{Cancelled, InternalFailure, OutcomeUnknown, Rejected, Stale},
-    TrialExchange, TrialHistory,
+    TrialExchange, TrialHistory, capsule,
     error::Result,
     exchange::guard,
-    journal::{Journal, reading},
+    identity::Card,
+    journal::{Journal, Profile, reading},
     name,
     signer::local_time,
 };
@@ -123,6 +124,42 @@ pub(crate) fn expire(journal: &mut Journal, now: u64) -> Result<()> {
         }
     }
     Ok(())
+}
+
+/// Replaces a journal that has signatures with production labels. No contact,
+/// key route or signature stays active, but a blocked device stays blocked.
+/// The contacts and decisions become restored data. The next transaction
+/// commits the result over the old bytes.
+pub(crate) fn retire(
+    mut old: Journal,
+    keys: &crate::TrialPublicKeys,
+    management: &crate::TrialPublicKeys,
+) -> Result<Journal> {
+    for row in old.rows.iter_mut().filter(|row| row.status.open()) {
+        row.status = crate::TrialStatus::Cancelled;
+    }
+    let card = Card::read(&old.profile.as_ref().ok_or(Rejected)?.card)?;
+    let mut records = restored(&old)?;
+    records.retire(&old)?;
+    let mut pins = std::mem::take(&mut old.pins);
+    pins.retain(|pin| pin.revoked);
+    for pin in &mut pins {
+        pin.evidence.clear();
+    }
+    let reserved = pins.len().saturating_add(1).saturating_mul(20_000);
+    let seed = capsule::generate()?;
+    let (_, public) = capsule::derive(&seed);
+    Ok(Journal {
+        profile: Some(Profile {
+            card: Card::make(keys, management, &public, &card.name)?,
+            seed,
+        }),
+        pins,
+        approved: old.approved,
+        restored: records.fit(crate::journal::LIMIT.saturating_sub(reserved))?,
+        original: std::mem::take(&mut old.original),
+        ..Journal::default()
+    })
 }
 
 #[uniffi::export]

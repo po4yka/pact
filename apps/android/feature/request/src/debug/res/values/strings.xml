@@ -44,7 +44,7 @@
     <string name="replace_title">Replace a lost phone</string>
     <string name="replace_source">Phone that created this archive</string>
     <string name="replace_new">New device ID</string>
-    <string name="replace_old">This archive has no device card. Ask each contact to block your old phone and pair again in person.</string>
+    <string name="replace_old">Pair again in person with each contact. If these records come from a phone that you lost, also ask each contact to block that phone.</string>
     <string name="replace_guide">If you printed an emergency copy, scan all pages in Contacts and compare the device ID. Otherwise check the separate .pact revocation file. If both are missing, ask each contact to block the lost phone.</string>
     <string name="replace_pick">Check the old revocation file</string>
     <string name="replace_mismatch">Pact could not verify this file for the phone that created the archive.</string>
@@ -89,6 +89,7 @@
     <string name="archive_digits">%1$s of 64 characters. Use 0–9 and a–f. You can include spaces.</string>
     <string name="archive_records">Recovered data</string>
     <string name="archive_history">These historical records cannot verify a device or authorize a request. Pair again in person.</string>
+    <string name="archive_updated">If an update removed your contacts, open “Manage devices and recovery”, then “Recovered data”, to see their names and old decisions. Pair again with each contact that you did not block.</string>
     <string name="archive_empty">No recovered data on this phone.</string>
     <string name="archive_clear">Delete recovered data</string>
     <string name="archive_confirm_clear">Delete all recovered contacts, settings and history from this phone? Current pairings and external archives will stay intact.</string>

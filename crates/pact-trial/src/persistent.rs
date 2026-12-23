@@ -199,14 +199,14 @@ impl TrialExchange {
                 return Err(Rejected);
             }
             exchange.boot = *digest(boot.as_bytes()).first_chunk().ok_or(Rejected)?;
-            let journal = Journal::read(Zeroizing::new(store.load()?))?;
+            let mut journal = Journal::read(Zeroizing::new(store.load()?))?;
             if let Some(profile) = &journal.profile {
-                let mut pairing = Pairing::default();
-                pairing.attach(
-                    profile,
-                    &exchange.callback(|n| n.keys())?,
-                    &exchange.callback(|n| n.management_keys())?,
-                )?;
+                let keys = exchange.callback(|n| n.keys())?;
+                let management = exchange.callback(|n| n.management_keys())?;
+                Pairing::default().attach(profile, &keys, &management)?;
+                if journal.old_labels {
+                    journal = crate::archive::retire(journal, &keys, &management)?;
+                }
             }
             let session = exchange
                 .session

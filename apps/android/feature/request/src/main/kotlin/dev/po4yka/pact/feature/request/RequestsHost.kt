@@ -10,6 +10,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.retain.RetainedEffect
+import androidx.compose.runtime.retain.retainRetainedValuesStoreRegistry
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -52,7 +54,10 @@ fun RequestsHost(
     val report by rememberUpdatedState(onTask)
     val task = route.isTask
     val pairing = if (qrMatrix != null && scanner != null) PairingSlots(qrMatrix, scanner) else null
-    LaunchedEffect(Unit) { model.refresh() }
+    RetainedEffect(model) {
+        model.refresh()
+        onRetire {}
+    }
     LaunchedEffect(task) { report(task) }
     DisposableEffect(Unit) { onDispose { report(false) } }
     when (val current = route) {
@@ -141,6 +146,7 @@ private fun InboxRoute(
     target?.let { RevocationDialog(it, model) }
     val list = rememberLazyListState()
     NewContactArrival(book, list)
+    val kept = if (book == null) null else retainRetainedValuesStoreRegistry()
     InboxScreen(
         state,
         book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
@@ -157,7 +163,7 @@ private fun InboxRoute(
                 model,
                 book,
                 state,
-                SavedActions(canPair, directory, tools, openRequests),
+                SavedActions(canPair, directory, tools, kept, openRequests),
                 filter,
             )
     }
@@ -264,12 +270,15 @@ private fun PaymentRoute(
     modifier: Modifier = Modifier,
 ) {
     val session = checkNotNull(model.persistent)
+    val sending by model.sending.collectAsState()
     PaymentScreen(
+        screen.editor,
         preview = session::preview,
         diagnose = session::diagnosePayment,
         close = model::back,
         modifier = modifier,
         contact = screen.contact.label,
+        sending = sending,
         send = { draft, deferred -> model.drafts.sendPayment(screen, draft, deferred) },
     )
 }
