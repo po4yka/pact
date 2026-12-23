@@ -10,6 +10,12 @@
             "value" : "Pact scans QR codes for pairing, nearby transfers, requests, replies and emergency copies."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact escanea códigos QR para emparejamientos, transferencias cercanas, solicitudes, respuestas y copias de emergencia."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33,6 +39,12 @@
             "value" : "Pact uses Face ID or your passcode to open its data on this device."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact usa Face ID o tu código para abrir sus datos en este dispositivo."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -54,6 +66,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact uses Bluetooth to transfer a file between nearby phones while both apps are open."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact usa Bluetooth para transferir un archivo entre teléfonos cercanos mientras ambas apps están abiertas."
           }
         },
         "it" : {
