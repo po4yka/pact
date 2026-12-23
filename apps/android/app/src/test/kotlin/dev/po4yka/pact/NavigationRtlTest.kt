@@ -29,8 +29,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The navigation suite in a right-to-left locale (Arabic) for each width class of docs/DESIGN.md
- * §9.1. The app has no Arabic texts, so the labels are the English texts.
+ * The navigation suite in a right-to-left locale without texts (Hebrew) for each width class of
+ * docs/DESIGN.md §9.1, so the labels are the English texts. One test covers the Arabic texts.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -44,19 +44,29 @@ class NavigationRtlTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    @Config(qualifiers = "ar-ldrtl-w360dp-h800dp")
+    @Config(qualifiers = "iw-ldrtl-w360dp-h800dp")
     fun compactWidthShowsTheBarFromRightToLeft() =
         checkRtl("bar", NavigationSuiteType.NavigationBar)
 
     @Test
-    @Config(qualifiers = "ar-ldrtl-w673dp-h841dp")
+    @Config(qualifiers = "iw-ldrtl-w673dp-h841dp")
     fun mediumWidthShowsTheRailAtTheRightEdge() =
         checkRtl("medium_rail", NavigationSuiteType.NavigationRail)
 
     @Test
-    @Config(qualifiers = "ar-ldrtl-w1280dp-h800dp-xhdpi")
+    @Config(qualifiers = "iw-ldrtl-w1280dp-h800dp-xhdpi")
     fun expandedWidthShowsTheRailAtTheRightEdge() =
         checkRtl("expanded_rail", NavigationSuiteType.NavigationRail)
+
+    @Test
+    @Config(qualifiers = "ar-ldrtl-w360dp-h800dp")
+    fun theArabicLabelsNameTheTabs() {
+        compose.setContent {
+            PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} }
+        }
+        compose.onNode(hasText("الطلبات") and hasClickAction()).assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+    }
 
     private fun checkRtl(file: String, suite: NavigationSuiteType) {
         var direction: LayoutDirection? = null

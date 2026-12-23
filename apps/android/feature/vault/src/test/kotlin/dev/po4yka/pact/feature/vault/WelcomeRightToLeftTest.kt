@@ -27,7 +27,7 @@ class WelcomeRightToLeftTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    @Config(qualifiers = "ar-ldrtl-w390dp-h880dp")
+    @Config(qualifiers = "iw-ldrtl-w390dp-h880dp")
     fun theSealAndTheScenesShareOneEdge() {
         compose.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {

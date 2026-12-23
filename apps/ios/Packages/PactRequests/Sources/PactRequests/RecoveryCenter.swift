@@ -2,6 +2,7 @@
 
 #if DEBUG
     import PactCoreFFI
+    import PactDesign
     import SwiftUI
 
     struct RecoveryCenter: View {
@@ -29,7 +30,9 @@
                             let policy = blocked[index]
                             VStack(alignment: .leading) {
                                 Text(verbatim: policy.secondaryName)
-                                Text(verbatim: policy.secondaryID).font(.caption.monospaced())
+                                Text(verbatim: policy.secondaryID.inValueOrder()).font(
+                                    .caption.monospaced()
+                                )
                                 Text(policy.assessment)
                                 Button(
                                     requestsText("Open device links to check trust history"),
@@ -60,7 +63,9 @@
                 if let contact = snapshot.contacts.first(where: { $0.id == task.relationship }) {
                     VStack(alignment: .leading) {
                         Text(verbatim: contact.name).font(.headline)
-                        Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                        Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                            .caption.monospaced()
+                        )
                         if model.trust.paused(contact) {
                             Button(
                                 requestsText("Open device links to check trust history"),

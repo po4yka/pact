@@ -32,7 +32,7 @@
             case .current: requestsText("Consistent with the updates on this phone")
             case .older: requestsText("Older update. The saved version takes precedence.")
             case .missing:
-                requestsText("Updates missing. Ask for version \((version + 1).formatted()).")
+                requestsText("Updates missing. Ask for version \(String(version + 1)).")
             case .conflict: requestsText("Conflicting updates. Stop and check with the owner.")
             case .rollback: requestsText("Possible rollback. Stop and check with the owner.")
             case .blocked: requestsText("Device link blocked")
@@ -159,7 +159,7 @@
                 if record.localSecondary {
                     Text(requestsText("This policy applies to this phone."))
                 }
-                Text(requestsText("Last consecutive version \(record.version.formatted())"))
+                Text(requestsText("Last consecutive version \(String(record.version))"))
                 ForEach(record.availableChanges, id: \.rawValue) { value in
                     Button(value.title, role: value == .revoked ? .destructive : nil) {
                         change = TrustChoice(record: record, permission: value)
@@ -168,7 +168,7 @@
                 ForEach(record.events.indices, id: \.self) { index in
                     let event = record.events[index]
                     let label = VStack(alignment: .leading) {
-                        Text(requestsText("Version \(event.version.formatted())"))
+                        Text(requestsText("Version \(String(event.version))"))
                         Text(event.permission.title)
                     }
                     if event.packet.isEmpty {
@@ -190,13 +190,13 @@
 
         private func confirmation(_ record: TrustHistory, _ event: TrustEvent) -> some View {
             let details = record.queuedEvents(in: records).map {
-                $0.version.formatted() + " · " + String(localized: $0.permission.title)
+                String($0.version) + " · " + String(localized: $0.permission.title)
             }
             let lines =
                 [
                     record.participants, String(localized: record.assessment),
                     String(
-                        localized: requestsText("Incoming version \(event.version.formatted())")
+                        localized: requestsText("Incoming version \(String(event.version))")
                     ),
                     String(localized: event.permission.title),
                 ] + details

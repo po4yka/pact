@@ -209,7 +209,7 @@ struct InboxScreen: View {
                     #if DEBUG
                         ContactTrustLabel(contact: selected, trust: directory.trust)
                     #endif
-                    Text(verbatim: selected.fingerprint).font(.caption.monospaced())
+                    Text(verbatim: selected.fingerprint.inValueOrder()).font(.caption.monospaced())
                 }
                 if model.outgoing || model.incoming != nil {
                     Button(model.cancelAction, role: .destructive) { cancelling = true }

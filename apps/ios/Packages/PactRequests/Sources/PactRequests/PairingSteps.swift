@@ -235,7 +235,7 @@ struct PairingRowLabel: View {
     }
 
     private var groupText: some View {
-        Text(verbatim: group)
+        Text(verbatim: group.inValueOrder())
             .font(Self.groupFont)
             .lineLimit(1)
             .minimumScaleFactor(0.5)

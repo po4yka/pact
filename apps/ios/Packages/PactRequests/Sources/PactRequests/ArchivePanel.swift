@@ -157,7 +157,7 @@
             Section {
                 Text(requestsText("Phone that created this archive"))
                 Text(verbatim: plan.sourceName)
-                Text(verbatim: plan.sourceID).font(.caption.monospaced())
+                Text(verbatim: plan.sourceID.inValueOrder()).font(.caption.monospaced())
                 Text(
                     requestsText(
                         "Select the .pact revocation file you saved separately for the old phone. If you lost it, ask each contact to block that phone."
@@ -191,7 +191,7 @@
             records: ArchivedData
         ) -> some View {
             Text(requestsText("New device ID"))
-            Text(verbatim: plan.replacementID).font(.caption.monospaced())
+            Text(verbatim: plan.replacementID.inValueOrder()).font(.caption.monospaced())
             if plan.remainingIDs.isEmpty {
                 Text(
                     requestsText(

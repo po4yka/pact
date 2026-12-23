@@ -3,6 +3,7 @@
 #if DEBUG
     import Foundation
     import PactCoreFFI
+    import PactDesign
     import SwiftUI
 
     /// The restored records: unverified and read-only.
@@ -37,7 +38,9 @@
                         let contact = data.contacts[index]
                         VStack(alignment: .leading) {
                             Text(verbatim: contact.name)
-                            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                            Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                                .caption.monospaced()
+                            )
                             if contact.revoked { Text(requestsText("Device revoked")) }
                         }
                     }
@@ -55,7 +58,7 @@
 
         private func archivedRecord(_ record: JournalRecord) -> some View {
             DisclosureGroup {
-                Text(verbatim: record.fingerprint).font(.caption.monospaced())
+                Text(verbatim: record.fingerprint.inValueOrder()).font(.caption.monospaced())
                 Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
                 if let intent = record.status.title(for: record.intent) {
                     Text(intent)
@@ -68,7 +71,11 @@
                     Text(record.status.text(for: record.intent))
                     Text(
                         record.created,
-                        format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                        format: Date.FormatStyle(
+                            date: .abbreviated,
+                            time: .shortened,
+                            locale: .current.latinDigits
+                        )
                     )
                 }
             }

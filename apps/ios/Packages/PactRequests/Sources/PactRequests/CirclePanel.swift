@@ -131,7 +131,7 @@
         private func identity(_ member: CircleMember) -> some View {
             VStack(alignment: .leading) {
                 Text(verbatim: member.name)
-                Text(verbatim: member.fingerprint).font(.caption.monospaced())
+                Text(verbatim: member.fingerprint.inValueOrder()).font(.caption.monospaced())
             }
         }
 
@@ -148,7 +148,11 @@
                     identity(report.subject)
                     Text(
                         report.issued,
-                        format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                        format: Date.FormatStyle(
+                            date: .abbreviated,
+                            time: .shortened,
+                            locale: .current.latinDigits
+                        )
                     )
                 }
                 if let output {
@@ -208,7 +212,13 @@
                             "Block the second phone using its own signed revocation? The first phone forwarded the file."
                         ),
                         detail: sender.label + "\n\n" + view.subject.label + "\n"
-                            + view.issued.formatted(),
+                            + view.issued.formatted(
+                                Date.FormatStyle(
+                                    date: .numeric,
+                                    time: .shortened,
+                                    locale: .current.latinDigits
+                                )
+                            ),
                         label: requestsText("Verify and block"),
                         destructive: true
                     )

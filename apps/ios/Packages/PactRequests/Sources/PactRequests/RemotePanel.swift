@@ -333,7 +333,11 @@
                 LabeledContent {
                     Text(
                         state.expires,
-                        format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                        format: Date.FormatStyle(
+                            date: .abbreviated,
+                            time: .shortened,
+                            locale: .current.latinDigits
+                        )
                     )
                 } label: {
                     Text(

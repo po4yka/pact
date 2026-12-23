@@ -111,7 +111,9 @@
                     } label: {
                         VStack(alignment: .leading) {
                             Text(verbatim: contact.name)
-                            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                            Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                                .caption.monospaced()
+                            )
                         }
                     }
                     .accessibilityAddTraits(selected == contact ? .isSelected : [])

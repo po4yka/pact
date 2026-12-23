@@ -372,6 +372,8 @@ Languages:
 - The main and the Exchange applications include each of these languages. Use String Catalogs in each iOS bundle and one resource folder for each language on Android. The system lists the languages in its per-app language settings: from the localizations of the bundle on iOS, and from the generated locale configuration on Android. Translate labels, accessibility hints, and prompt reasons. Keep identifiers and the critical values from Rust unchanged.
 - A layout SHOULD use the leading and trailing edges, not left and right, so that a right-to-left language needs no layout change.
 - On a device in a right-to-left language without a translation, the layout mirrors and the text stays in English. The text gives its own direction, not the layout, so that the parts of a critical value and the punctuation of a sentence keep their order. Numbers and dates use the language of the text. A name with right-to-left letters is in a bidirectional isolate when other text is on the same line.
+- A right-to-left translation keeps its direction in the text itself. A text that starts with a Latin word or with a value starts with a right-to-left mark (U+200F). Each inserted string is in a first-strong isolate (U+2068, U+2069). On iOS, a code, a fingerprint, an identifier or a value of a request that is a text of its own is in the same isolate (`inValueOrder`).
+- Numbers and dates use the digits 0 to 9 in every language, because a person compares them on two phones.
 
 The text that a system confirmation prompt signs stays in English ([confirmation.rs](../crates/pact-protocol/src/confirmation.rs)), because the signature covers it.
 
