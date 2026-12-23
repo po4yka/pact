@@ -95,7 +95,7 @@ jobs:
     name: ios-${{ matrix.check }}
     needs: framework
     runs-on: xcode-27
-    timeout-minutes: ${{ (matrix.check == 'stage' || matrix.check == 'lint') && 45 || 75 }}
+    timeout-minutes: ${{ (matrix.check == 'stage' || matrix.check == 'lint') && 45 || 120 }}
     permissions:
       contents: read
     strategy:
