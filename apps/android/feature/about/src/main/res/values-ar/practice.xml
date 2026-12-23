@@ -10,7 +10,7 @@
     <string name="contact_instruction">يجب مقارنة كل زوج. تساعد العلامات على معرفة الموضع فقط.</string>
     <string name="contact_same">كل الصفوف متطابقة</string>
     <string name="contact_explain">حضوريًا، يعرض كل هاتف عمودًا واحدًا. يجب مقارنة الصفوف التي تحمل الرقم نفسه، والتوقف إذا اختلف أي حرف.</string>
-    <string name="contact_equal">كل الصفوف متطابقة. يتطلب الفحص الحقيقي أيضًا أن تتأكد من هوية من معك.</string>
+    <string name="contact_equal">كل الصفوف متطابقة. يتطلب الفحص الحقيقي أيضًا تأكدك من هوية من معك.</string>
     <string name="contact_difference">الرمزان مختلفان في الصف \u2068%1$s\u2069. يجب إيقاف المقارنة.</string>
     <string name="contact_row">الصف \u2068%1$s\u2069</string>
     <string name="contact_retry">رموز جديدة</string>
@@ -20,7 +20,7 @@
     <string name="lesson_reset">البدء من جديد</string>
     <string name="lesson_count">المثال \u2068%1$s\u2069 من \u2068%2$s\u2069</string>
     <string name="request_decline">وقّع الجهاز رفضًا. التوقيعان كلاهما صالحان.</string>
-    <string name="request_decline_why">تُظهر التوقيعات مفاتيح الأجهزة التي وقّعت الرد. رفض الجهاز الطلب.</string>
+    <string name="request_decline_why">يُظهر التوقيعان مفاتيح الجهاز التي وقّعت الرد. رفض الجهاز الطلب.</string>
     <string name="request_expired">انقضى الموعد النهائي قبل وصول الرد.</string>
     <string name="request_expired_why">لا يمكن لرد متأخر تأكيد هذا الطلب. يمكن بدء فحص جديد عند الحاجة.</string>
     <string name="request_invalid">أحد التوقيعين لا يطابق المفتاح المتوقع.</string>

@@ -28,7 +28,7 @@
     <string name="deadline_passed">انقضى الموعد النهائي.</string>
     <string name="deadline_soon">ينتهي الطلب خلال أقل من دقيقة.</string>
     <plurals name="deadline_minutes">
-        <item quantity="zero">ينتهي الطلب خلال أقل من \u2068%1$s\u2069 دقيقة.</item>
+        <item quantity="zero">ينتهي الطلب خلال \u2068%1$s\u2069 دقيقة.</item>
         <item quantity="one">ينتهي الطلب خلال دقيقة واحدة.</item>
         <item quantity="two">ينتهي الطلب خلال دقيقتين (\u2068%1$s\u2069).</item>
         <item quantity="few">ينتهي الطلب خلال \u2068%1$s\u2069 دقائق.</item>
@@ -92,7 +92,7 @@
     <string name="next_intro">قراءة التعريف التالي</string>
     <string name="quorum_compare">الفحص \u2068%1$s\u2069 من 2. يجب حضوريًا مقارنة الرمز كاملًا على الشاشات الأربع، وفحص كل دور ونطاق ودائرة. ويجب إنهاء الاختبار إذا اختلف أي شيء.</string>
     <string name="quorum_match">الرموز والإعدادات الأربعة متطابقة</string>
-    <string name="propose_vote">التصويت على إزالة إذن الاختبار</string>
+    <string name="propose_vote">التصويت لصالح إزالة إذن الاختبار</string>
     <string name="confirm_vote">يجب فحص الجهاز والنطاق. يلزم التصويتان كلاهما. يتطلب هذا التصويت تفويضين. ويجب إنهاء الاختبار في حالة عدم الموافقة.</string>
     <string name="collect_vote">صوتك فقط جاهز. لم تتغير السياسة. يجب وضع الصوت المشفّر من المصوِّت في المجلد in على هذا الجهاز.</string>
     <string name="vote_ready">يجب نسخ صوتك المشفّر من out إلى المجمِّع. لا يمكن لصوت واحد تغيير السياسة. يجب انتظار الحدث الكامل من المجمِّع.</string>

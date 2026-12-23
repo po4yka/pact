@@ -36,7 +36,7 @@
     <string name="about_token_close">ضم النصفين</string>
     <string name="about_token_apart">منفصلان</string>
     <string name="about_token_aligned">متحاذيان</string>
-    <string name="about_token_story">يوضح القطع والختم كيف يتلاءم نصفا الاتفاق. في Pact، تقارن الرموز مع جهة الاتصال.</string>
+    <string name="about_token_story">يوضح القطع والختم كيف يتلاءم نصفا الاتفاق. في Pact، تتم مقارنة الرموز بينك وبين جهة الاتصال.</string>
     <string name="about_token_hint">يمكن الضغط على الختم أو سحبه جانبيًا.</string>
     <string name="about_token_tap">يمكن الضغط على الختم لفصل النصفين أو محاذاتهما.</string>
     <string name="diagnostics">التشخيص</string>

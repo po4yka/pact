@@ -77,7 +77,7 @@
     <string name="vault_data">البيانات المخزنة</string>
     <string name="vault_data_help">يحمي هذا المفتاح البيانات على هذا الجهاز. ينشئ التدوير إصدارًا جديدًا من المفتاح ويحتفظ ببياناتك المحفوظة.</string>
     <string name="vault_incoming">مفتاح الطلبات الواردة</string>
-    <string name="vault_incoming_help">يتيح مفتاح الاستلام لهذا الجهاز فتح الطلبات المشفّرة. وهو منفصل عن مفتاح البيانات المخزنة. يتغير إصدار المفتاح في كل مرة تدوّر فيها المفتاح.</string>
+    <string name="vault_incoming_help">يتيح مفتاح الاستلام لهذا الجهاز فتح الطلبات المشفّرة. وهو منفصل عن مفتاح البيانات المخزنة. يتغير إصدار المفتاح عند كل تدوير للمفتاح.</string>
     <string name="vault_unlock">فتح قفل الخزنة</string>
     <string name="vault_create">إنشاء خزنة</string>
     <string name="vault_lock">قفل الخزنة</string>
@@ -131,8 +131,8 @@
     <string name="journal_start">تجهيز السجل المحلي</string>
     <string name="journal_busy">جارٍ تحديث السجل…</string>
     <string name="journal_unavailable">معلومات السجل غير متاحة. يجب قفل الخزنة وإعادة فتحها.</string>
-    <string name="journal_count">السجلات: \u2068%1$s\u2069 من \u2068%2$s\u2069. المحتفظ بها للردود وعمليات الإلغاء: \u2068%3$s\u2069.</string>
-    <string name="journal_size">مساحة التخزين المستخدمة: \u2068%1$s\u2069 من \u2068%2$s\u2069 بايت. المحتفظ بها للردود وعمليات الإلغاء: \u2068%3$s\u2069 بايت.</string>
+    <string name="journal_count">السجلات: \u2068%1$s\u2069 من \u2068%2$s\u2069. المحتفظ بها للردود وعمليات إلغاء الثقة: \u2068%3$s\u2069.</string>
+    <string name="journal_size">مساحة التخزين المستخدمة: \u2068%1$s\u2069 من \u2068%2$s\u2069 بايت. المحتفظ بها للردود وعمليات إلغاء الثقة: \u2068%3$s\u2069 بايت.</string>
     <string name="journal_retention">التنظيف التلقائي — بعد \u2068%1$s\u2069 من الأيام من الموعد النهائي. البايتات المتاحة للتنظيف — \u2068%2$s\u2069.</string>
     <string name="journal_near_limit">السجل ممتلئ تقريبًا. قد لا يتسع لطلب جديد.</string>
     <string name="journal_clean">مراجعة التنظيف</string>
