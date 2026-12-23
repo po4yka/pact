@@ -46,6 +46,12 @@
             "value" : "Pact는 페어링, 근거리 전송, 요청, 응답, 비상용 사본의 QR 코드를 스캔해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact scant QR-codes voor koppelen, overdracht in de buurt, verzoeken, antwoorden en noodkopieën."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +129,12 @@
             "value" : "Pact는 이 기기에서 데이터를 열 때 Face ID 또는 암호를 사용해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact gebruikt Face ID of je toegangscode om zijn gegevens op dit apparaat te openen."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -198,6 +210,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact는 두 앱이 모두 열려 있는 동안 Bluetooth로 가까운 휴대전화 간에 파일을 전송해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact gebruikt Bluetooth om een bestand over te zetten tussen telefoons in de buurt terwijl beide apps open zijn."
           }
         },
         "pt-BR" : {

@@ -142,5 +142,18 @@
     "(?:100\\s*[%％]|百分之?百|完全|絕對|徹底|(?<!無法)(?<!不能)(?<!為了)(?<!不)保證)\\s*(?:是|的)?安全",
     "軍[用規事方](?:等?級|加密)",
     "(?:轉帳|匯款)(?:是|很|非常|十分)?安全(?!提示|須知|碼|性|設定)|可以?(?:安全|安心|放心)地?(?:轉帳|匯款)"
+  ],
+  "nl": [
+    "\\bon(?:breek|kraak|hack)ba(?:ar|re)\\b",
+    "\\bniet\\s+te\\s+(?:hacken|kraken|vervalsen|breken)\\b",
+    "\\b(?:quantum|kwantum)[-\\s]?(?:proof|veilig|bestendig|resistent)e?\\b",
+    "\\b(?:fraude|een\\s+inbraak|een\\s+aanval|(?:een\\s+)?vervalsing)\\s+(?:is\\s+(?:onmogelijk|uitgesloten)|(?:onmogelijk|uitgesloten)\\s+is)\\b",
+    "\\b(?:is|wordt)\\s+(?:fraude|een\\s+inbraak|een\\s+aanval|(?:een\\s+)?vervalsing)\\s+(?:onmogelijk|uitgesloten)\\b",
+    "(?<!\\bniet )\\b(?:100\\s*(?:%|procent)|helemaal|volledig|totaal|volkomen|absoluut|perfect|compleet)\\s+(?:veilig|beveiligd|beschermd)e?\\b",
+    "\\bgegarandeerde?\\s+(?:veilig|beveiligd|beschermd)e?\\b",
+    "\\bmilitaire?\\s+(?:kwaliteit|niveau|standaard|klasse|graad|sterkte)\\b|\\bmilitary[-\\s]grade\\b",
+    "\\b(?:de\\s+)?(?:overdracht|overschrijving|overboeking)\\s+is\\s+veilig\\b",
+    "\\b(?:kan|kunnen)\\s+(?:niet|nooit)\\s+(?:worden\\s+)?(?:gehackt|gekraakt|gebroken|vervalst)\\b",
+    "\\b(?:niet|nooit)\\s+(?:gehackt|gekraakt|gebroken|vervalst)\\s+(?:kan|kunnen)\\s+worden\\b"
   ]
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">Nieuw verzoek</string>
+    <string name="camera_unavailable">Pact kan nu geen codes lezen met de camera. Sluit dit scherm en probeer het opnieuw, of gebruik een bestand als dit scherm dat aanbiedt.</string>
+    <string name="welcome_practice_text">In deze testversie kun je een kluis instellen, koppelen met een contact en verzoeken sturen. De oefeningen gebruiken voorbeeldgegevens. Ze linken nooit telefoons en sturen nooit verzoeken.</string>
+</resources>
