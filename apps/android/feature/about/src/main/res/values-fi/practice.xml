@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Harjoittelu</string>
+    <string name="request_lesson">Lue vastaus</string>
+    <string name="request_notice">Pelkkää harjoittelua. Tämä harjoitus ei lähetä pyyntöjä.</string>
+    <string name="request_question">Mitä voit päätellä?</string>
+    <string name="contact_lesson">Vertaa kahta koodia</string>
+    <string name="contact_notice">Esimerkkikoodeja. Laitteiden välille ei muodosteta yhteyttä.</string>
+    <string name="contact_instruction">Vertaa kutakin paria. Merkinnät vain auttavat pysymään oikeassa kohdassa.</string>
+    <string name="contact_same">Kaikki rivit täsmäävät</string>
+    <string name="contact_explain">Kun olette kasvokkain, kumpikin puhelin näyttää yhden sarakkeen. Vertaa samannumeroisia rivejä. Lopeta, jos yksikin merkki eroaa.</string>
+    <string name="contact_equal">Kaikki rivit täsmäävät. Oikeassa tarkistuksessa sinun pitää myös varmistaa, kuka kanssasi on.</string>
+    <string name="contact_difference">Koodit eroavat rivillä %1$s. Lopeta vertailu.</string>
+    <string name="contact_row">Rivi %1$s</string>
+    <string name="contact_retry">Uudet koodit</string>
+    <string name="lesson_correct">Oikein</string>
+    <string name="lesson_review">Tarkista selitys</string>
+    <string name="lesson_next">Seuraava esimerkki</string>
+    <string name="lesson_reset">Aloita alusta</string>
+    <string name="lesson_count">Esimerkki %1$s / %2$s</string>
+    <string name="request_decline">Laite allekirjoitti kieltäytymisen. Molemmat allekirjoitukset ovat kelvollisia.</string>
+    <string name="request_decline_why">Allekirjoitukset näyttävät, millä laiteavaimilla vastaus allekirjoitettiin. Laite hylkäsi pyynnön.</string>
+    <string name="request_expired">Määräaika umpeutui ennen vastauksen saapumista.</string>
+    <string name="request_expired_why">Myöhässä tullut vastaus ei voi vahvistaa tätä pyyntöä. Aloita tarvittaessa uusi tarkistus.</string>
+    <string name="request_invalid">Allekirjoitus ei vastaa odotettua avainta.</string>
+    <string name="request_invalid_why">Tähän vastaukseen ei voi luottaa. Tarkistakaa avaimet yhdessä kasvotusten.</string>
+    <string name="request_unknown">Sovellus sulkeutui ennen kuin se ehti varmentaa vastauksen lähetyksen tuloksen.</string>
+    <string name="request_unknown_why">Tarkista tallennettu tila ennen kuin yrität uudelleen. Keskeytys ei todista, että lähetys epäonnistui.</string>
+    <string name="request_approve">Laite allekirjoitti hyväksynnän. Molemmat allekirjoitukset ja määräaika läpäisivät tarkistuksen.</string>
+    <string name="request_approve_why">Laite hyväksyi tämän pyynnön. Tämä ei todista, että maksu tehtiin.</string>
+    <string name="approved">Pyyntö hyväksytty</string>
+    <string name="declined">Pyyntö hylätty</string>
+    <string name="invalid">Vastausta ei voitu varmentaa</string>
+    <string name="expired">Määräaika umpeutui</string>
+    <string name="unknown">Lopputulos tuntematon</string>
+    <string name="requests_title">Esimerkkivastaus</string>
+    <string name="contacts_title">Esimerkkikoodit</string>
+    <string name="lesson_your_answer">Vastauksesi: %1$s</string>
+    <string name="lesson_correct_answer">Oikea vastaus: %1$s</string>
+    <string name="contact_marked">Rivejä merkitty: %1$s / %2$s</string>
+    <string name="contact_different">Koodit ovat erilaiset</string>
+    <string name="contact_which">Mikä rivi eroaa?</string>
+    <string name="contact_back">Takaisin koodeihin</string>
+</resources>

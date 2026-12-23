@@ -300,5 +300,20 @@
     "\\bστρατιωτικ(?:ο[υύ]|[ωώ]ν|[ηή]ς|[οό])\\s+(?:επ[ιί]πεδο|επιπ[εέ]δου|προδιαγραφ|κλ[αά]ση|ποι[οό]τητα|βαθμο[υύ]|τ[υύ]που)",
     "\\b(?:μεταφορ[αά]|συναλλαγ[ηή]|[εέ]μβασμα)\\s+(?:αυτ[ηή]\\s+)?ε[ιί]ναι\\s+(?:ασφαλ(?:[ηή]ς|[εέ]ς)|σ[ιί]γουρ[ηο])\\b",
     "\\b(?:δεν\\s+(?:μπορε[ιί]|μπορο[υύ]ν)\\s+να|(?:ε[ιί]ναι\\s+)?αδ[υύ]νατον?\\s+να|δεν\\s+γ[ιί]νεται\\s+να)\\s+(?:παραβιαστ|παραβιασθ|σπ[αά]σ|πλαστογραφηθ|χακαριστ)"
+  ],
+  "fi": [
+    "\\b(?:murt[au]mat(?:on|to)|läpäisemät(?:ön|tö))\\w*",
+    "\\bhakker(?:oimat(?:on|to)|ointi(?:varm|turv|suoja)|in?[-\\s]?(?:varm|kestäv))\\w*",
+    "\\bkvant(?:ti|in)(?:tietokone(?:en|iden))?[-\\s]*(?:turv|varm|kestäv|suoja|immuun)\\w*",
+    "\\bkvantti(?:koneilta|tietokoneilta|hyökkäyksiltä)\\s+(?:turvassa|suojassa|suojattu\\w*)",
+    "\\b(?:petos|petokset|huijaus|huijaukset|murto|murrot|hyökkäys|hyökkäykset|väärennös|väärennökset|väärentäminen|murtautuminen|huijaaminen)\\s+(?:(?:on|ovat)\\s+mahdot(?:on|onta|tomia)|(?:ei|eivät)\\s+ole\\s+mahdolli(?:nen|sta|sia)|mahdoton)\\b",
+    "(?<!ei ole )\\bmahdoton(?:ta)?\\s+(?:murtaa|hakkeroida|väärentää)\\b",
+    "\\b(?:100\\s*%(?::(?:sesti|sen))?|100-prosenttisen|100-prosenttisesti|sataprosenttisen|sataprosenttisesti|täysin|täydellisen|täydellisesti|absoluuttisen|absoluuttisesti|ehdottoman|ehdottomasti)\\s+(?:tieto)?(?:turvalli|turvattu|turvassa|suojattu|suojassa)\\w*",
+    "\\b(?:100\\s*%(?::sen)?|sataprosenttisen)\\s+varma\\w*",
+    "\\btaat(?:usti|un|tu)\\s+(?:(?:tieto)?turvalli|suojat|varma)\\w*|\\bturvallisuus\\s+on\\s+taattu\\w*",
+    "\\bsotilas(?:luok|taso)\\w*|\\bsotilaallisen\\s+(?:tason|luokan)\\b",
+    "\\b(?:siirto|siirrot|tilisiirto|tilisiirrot|tilisiirtosi|rahansiirto|maksu|maksusi|maksut)\\s+(?:on|ovat)\\s+turvalli\\w*",
+    "\\b(?:ei|eivät)\\s+(?:voi|voida|pysty|voisi)\\s+(?:koskaan\\s+)?(?:hakkeroida|murtaa|väärentää)\\b",
+    "\\b(?:ei|eivät)\\s+(?:(?:ole|ovat)\\s+)?(?:koskaan\\s+)?(?:murrettavissa|hakkeroitavissa|väärennettävissä)\\b"
   ]
 }

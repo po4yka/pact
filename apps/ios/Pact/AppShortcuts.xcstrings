@@ -46,6 +46,12 @@
             "value" : "Preparar una solicitud en ${applicationName}"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valmistele pyyntö sovelluksessa ${applicationName}"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -187,6 +193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bloquear ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukitse ${applicationName}"
           }
         },
         "fr" : {
@@ -332,6 +344,12 @@
             "value" : "Bloquear la bóveda en ${applicationName}"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukitse holvi sovelluksessa ${applicationName}"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -473,6 +491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa ${applicationName}"
           }
         },
         "fr" : {

@@ -25,6 +25,7 @@ android {
                 "de",
                 "el",
                 "en",
+                "fi",
                 "fr",
                 "hi",
                 "in",

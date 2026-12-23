@@ -46,6 +46,12 @@
             "value" : "Pact escanea códigos QR para emparejamientos, transferencias cercanas, solicitudes, respuestas y copias de emergencia."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact skannaa QR-koodeja pariliitosta, lähisiirtoja, pyyntöjä, vastauksia ja hätäkopioita varten."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -189,6 +195,12 @@
             "value" : "Pact usa Face ID o tu código para abrir sus datos en este dispositivo."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact käyttää Face ID:tä tai pääsykoodiasi avatakseen tietonsa tällä laitteella."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -330,6 +342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact usa Bluetooth para transferir un archivo entre teléfonos cercanos mientras ambas apps están abiertas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact käyttää Bluetoothia tiedoston siirtämiseen lähellä olevien puhelinten välillä, kun molemmat sovellukset ovat avoinna."
           }
         },
         "fr" : {

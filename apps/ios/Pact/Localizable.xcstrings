@@ -46,6 +46,12 @@
             "value" : "Compara cada par. No se empareja ningún dispositivo."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertaa kutakin paria. Laitteiden välille ei muodosteta yhteyttä."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -187,6 +193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las marcas solo te ayudan a no perderte."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkinnät vain auttavat pysymään oikeassa kohdassa."
           }
         },
         "fr" : {
@@ -332,6 +344,12 @@
             "value" : "Abrir contactos"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa yhteyshenkilöt"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -473,6 +491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir las solicitudes"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa pyynnöt"
           }
         },
         "fr" : {
@@ -618,6 +642,12 @@
             "value" : "Intentar de nuevo"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä uudelleen"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -759,6 +789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este dispositivo no permite escanear códigos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä laite ei tue koodien skannaamista."
           }
         },
         "fr" : {
@@ -904,6 +940,12 @@
             "value" : "Escáner de códigos no disponible"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koodinlukija ei ole käytettävissä"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1045,6 +1087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configura un bloqueo de pantalla y abre de nuevo el elemento compartido."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Määritä näytön lukitus ja avaa sitten jaettu kohde uudelleen."
           }
         },
         "fr" : {
@@ -1190,6 +1238,12 @@
             "value" : "Pact no pudo abrir este elemento. Detén la grabación de pantalla si está activa y abre el elemento de nuevo."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei voinut avata tätä kohdetta. Lopeta näytön tallennus, jos se on käynnissä, ja avaa kohde sitten uudelleen."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1331,6 +1385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir de nuevo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa uudelleen"
           }
         },
         "fr" : {
@@ -1476,6 +1536,12 @@
             "value" : "Cerrar"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulje"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1617,6 +1683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este ajuste se aplica hasta que reinicies Pact."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä asetus on voimassa, kunnes käynnistät Pactin uudelleen."
           }
         },
         "fr" : {
@@ -1762,6 +1834,12 @@
             "value" : "Configuración"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asetukset"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1903,6 +1981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminar la práctica"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta harjoittelu"
           }
         },
         "fr" : {
@@ -2048,6 +2132,12 @@
             "value" : "Comparar códigos de ejemplo"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertaa esimerkkikoodeja"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2189,6 +2279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leer una respuesta de ejemplo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lue esimerkkivastaus"
           }
         },
         "fr" : {
@@ -2334,6 +2430,12 @@
             "value" : "Respuesta háptica"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Värinäpalaute"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2475,6 +2577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configuración del sistema para Pact"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactin järjestelmäasetukset"
           }
         },
         "fr" : {
@@ -2620,6 +2728,12 @@
             "value" : "Acerca de Pact"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tietoja Pactista"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2761,6 +2875,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modo de prueba. Abre Contactos para emparejar o reanudar un intercambio de prueba."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kokeilutila. Avaa Yhteystiedot, niin voit muodostaa parin tai jatkaa testivaihtoa."
           }
         },
         "fr" : {
@@ -2906,6 +3026,12 @@
             "value" : "Modo local. Prueba una respuesta de ejemplo. Puedes ver borradores, pero no enviarlos."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paikallinen tila. Kokeile esimerkkivastausta. Voit esikatsella luonnoksia, mutta et lähettää niitä."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3047,6 +3173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valmis"
           }
         },
         "fr" : {
@@ -3192,6 +3324,12 @@
             "value" : "Preparar la solicitud"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valmistele pyyntö"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3333,6 +3471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre Solicitudes en Pact para elegir un contacto."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse yhteyshenkilö avaamalla Pactissa Pyynnöt."
           }
         },
         "fr" : {
@@ -3478,6 +3622,12 @@
             "value" : "Una respuesta tardía no puede confirmar esta solicitud. Inicia una comprobación nueva si hace falta."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Myöhässä tullut vastaus ei voi vahvistaa tätä pyyntöä. Aloita tarvittaessa uusi tarkistus."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3619,6 +3769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una firma no corresponde a la clave esperada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allekirjoitus ei vastaa odotettua avainta."
           }
         },
         "fr" : {
@@ -3764,6 +3920,12 @@
             "value" : "Acerca de"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tietoja"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3905,6 +4067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todas las filas coinciden"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki rivit täsmäävät"
           }
         },
         "fr" : {
@@ -4050,6 +4218,12 @@
             "value" : "Todas las filas coinciden. En una comprobación real también debes confirmar quién está contigo."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki rivit täsmäävät. Oikeassa tarkistuksessa sinun pitää myös varmistaa, kuka kanssasi on."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4191,6 +4365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisa la explicación"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista selitys"
           }
         },
         "fr" : {
@@ -4336,6 +4516,12 @@
             "value" : "Revisa el estado guardado antes de intentar de nuevo. Una interrupción no prueba que el envío haya fallado."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista tallennettu tila ennen kuin yrität uudelleen. Keskeytys ei todista, että lähetys epäonnistui."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4477,6 +4663,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compara cada par. Las marcas solo te ayudan a no perderte."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertaa kutakin paria. Merkinnät vain auttavat pysymään oikeassa kohdassa."
           }
         },
         "fr" : {
@@ -4622,6 +4814,12 @@
             "value" : "Comparar dos códigos"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertaa kahta koodia"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4763,6 +4961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contactos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhteystiedot"
           }
         },
         "fr" : {
@@ -4908,6 +5112,12 @@
             "value" : "Correcto"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oikein"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5049,6 +5259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respuesta correcta: %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oikea vastaus: %@"
           }
         },
         "fr" : {
@@ -5194,6 +5410,12 @@
             "value" : "La fecha límite pasó"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Määräaika umpeutui"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5335,6 +5557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ejemplo %lld de %lld"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esimerkki %lld / %lld"
           }
         },
         "fr" : {
@@ -5480,6 +5708,12 @@
             "value" : "Bloquear la bóveda"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukitse holvi"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5621,6 +5855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bloquea la bóveda de Pact."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukitsee Pactin holvin."
           }
         },
         "fr" : {
@@ -5766,6 +6006,12 @@
             "value" : "Códigos nuevos"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uudet koodit"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5907,6 +6153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Siguiente ejemplo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuraava esimerkki"
           }
         },
         "fr" : {
@@ -6052,6 +6304,12 @@
             "value" : "Abrir Pact"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa Pact"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6193,6 +6451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre Pact."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa Pactin."
           }
         },
         "fr" : {
@@ -6338,6 +6602,12 @@
             "value" : "Resultado desconocido"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopputulos tuntematon"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6479,6 +6749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Práctica"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harjoittelu"
           }
         },
         "fr" : {
@@ -6624,6 +6900,12 @@
             "value" : "Solo práctica. Este ejercicio no envía solicitudes."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelkkää harjoittelua. Tämä harjoitus ei lähetä pyyntöjä."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6765,6 +7047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leer una respuesta"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lue vastaus"
           }
         },
         "fr" : {
@@ -6910,6 +7198,12 @@
             "value" : "No se pudo verificar la respuesta"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vastausta ei voitu varmentaa"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7051,6 +7345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitud aprobada"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pyyntö hyväksytty"
           }
         },
         "fr" : {
@@ -7196,6 +7496,12 @@
             "value" : "Solicitud rechazada"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pyyntö hylätty"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7337,6 +7643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitudes"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pyynnöt"
           }
         },
         "fr" : {
@@ -7482,6 +7794,12 @@
             "value" : "Fila %lld"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rivi %lld"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7623,6 +7941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comenzar de nuevo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita alusta"
           }
         },
         "fr" : {
@@ -7768,6 +8092,12 @@
             "value" : "La app se cerró antes de poder verificar el resultado del envío de una respuesta."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sovellus sulkeutui ennen kuin se ehti varmentaa vastauksen lähetyksen tuloksen."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7909,6 +8239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los códigos son distintos en la fila %lld. Detén la comparación."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koodit eroavat rivillä %lld. Lopeta vertailu."
           }
         },
         "fr" : {
@@ -8054,6 +8390,12 @@
             "value" : "La fecha límite pasó antes de que llegara la respuesta."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Määräaika umpeutui ennen vastauksen saapumista."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8195,6 +8537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dispositivo aprobó esta solicitud. Esto no prueba que se haya hecho un pago."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laite hyväksyi tämän pyynnön. Tämä ei todista, että maksu tehtiin."
           }
         },
         "fr" : {
@@ -8340,6 +8688,12 @@
             "value" : "El dispositivo firmó un rechazo. Ambas firmas son válidas."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laite allekirjoitti kieltäytymisen. Molemmat allekirjoitukset ovat kelvollisia."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8481,6 +8835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dispositivo firmó una aprobación. Ambas firmas y la fecha límite pasaron la comprobación."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laite allekirjoitti hyväksynnän. Molemmat allekirjoitukset ja määräaika läpäisivät tarkistuksen."
           }
         },
         "fr" : {
@@ -8626,6 +8986,12 @@
             "value" : "Las firmas muestran qué claves del dispositivo firmaron la respuesta. El dispositivo rechazó la solicitud."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allekirjoitukset näyttävät, millä laiteavaimilla vastaus allekirjoitettiin. Laite hylkäsi pyynnön."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8767,6 +9133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La bóveda está bloqueada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holvi on lukittu."
           }
         },
         "fr" : {
@@ -8912,6 +9284,12 @@
             "value" : "Desbloquear los datos protegidos de Pact en este dispositivo."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa Pactin suojattujen tietojen lukitus tällä laitteella."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9053,6 +9431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bóveda"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holvi"
           }
         },
         "fr" : {
@@ -9198,6 +9582,12 @@
             "value" : "¿Qué puedes concluir?"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitä voit päätellä?"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9339,6 +9729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En persona, cada teléfono muestra una columna. Comparen las filas con el mismo número. Deténganse si algún carácter es distinto."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun olette kasvokkain, kumpikin puhelin näyttää yhden sarakkeen. Vertaa samannumeroisia rivejä. Lopeta, jos yksikin merkki eroaa."
           }
         },
         "fr" : {
@@ -9484,6 +9880,12 @@
             "value" : "No puedes confiar en esta respuesta. Comprueben las claves en persona."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tähän vastaukseen ei voi luottaa. Tarkistakaa avaimet yhdessä kasvotusten."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9625,6 +10027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu respuesta: %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vastauksesi: %@"
           }
         },
         "fr" : {
@@ -9770,6 +10178,12 @@
             "value" : "Nueva solicitud de Pact"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi Pact-pyyntö"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9911,6 +10325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnóstico"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostiikka"
           }
         },
         "fr" : {
@@ -10056,6 +10476,12 @@
             "value" : "Filas marcadas: %lld de %lld"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rivejä merkitty: %lld / %lld"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10197,6 +10623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los códigos son distintos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koodit ovat erilaiset"
           }
         },
         "fr" : {
@@ -10342,6 +10774,12 @@
             "value" : "¿Qué fila es distinta?"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikä rivi eroaa?"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10483,6 +10921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ejemplos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esimerkit"
           }
         },
         "fr" : {
@@ -10628,6 +11072,12 @@
             "value" : "Códigos"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koodit"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10769,6 +11219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respuesta de ejemplo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esimerkkivastaus"
           }
         },
         "fr" : {
@@ -10914,6 +11370,12 @@
             "value" : "Solo práctica. No se empareja ningún dispositivo."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelkkää harjoittelua. Laitteiden välille ei muodosteta yhteyttä."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11055,6 +11517,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Códigos de ejemplo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esimerkkikoodit"
           }
         },
         "fr" : {

@@ -47,6 +47,12 @@
             "value" : "Cambio propuesto"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muutosta ehdotettu"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -188,6 +194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partes del código leídas: %lld de %lld"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luettuja koodin osia: %lld / %lld"
           }
         },
         "fr" : {
@@ -334,6 +346,12 @@
             "value" : "Los datos de claves pueden estar desactualizados"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaintiedot voivat olla vanhentuneet"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -476,6 +494,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claves nuevas en espera de verificación"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uudet avaimet odottavat varmennusta"
           }
         },
         "fr" : {
@@ -622,6 +646,12 @@
             "value" : "Sin verificar"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei varmennettu"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -763,6 +793,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact oculta su contenido mientras se graba, se duplica o se comparte la pantalla."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact piilottaa sisältönsä, kun näyttöä tallennetaan, peilataan tai jaetaan."
           }
         },
         "fr" : {
@@ -909,6 +945,12 @@
             "value" : "En pausa en este dispositivo"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskeytetty tällä laitteella"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1050,6 +1092,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leyendo el código"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luetaan koodia"
           }
         },
         "fr" : {
@@ -1196,6 +1244,12 @@
             "value" : "Confianza revocada"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitätöity"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1338,6 +1392,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verificado en persona"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varmennettu kasvotusten"
           }
         },
         "fr" : {

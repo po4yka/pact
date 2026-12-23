@@ -45,6 +45,12 @@
             "value": "Pact Test"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
@@ -185,6 +191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pact Test usa Face ID o tu código para firmar un mensaje de prueba en este dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test käyttää Face ID:tä tai pääsykoodiasi testiviestin allekirjoittamiseen tällä laitteella."
           }
         },
         "fr": {

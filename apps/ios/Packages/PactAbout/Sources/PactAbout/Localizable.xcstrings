@@ -46,6 +46,12 @@
             "value" : "%@, No se usa aquí, %@"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, ei käytössä täällä, %@"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -187,6 +193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, Se usa aquí, %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, käytössä täällä, %@"
           }
         },
         "fr" : {
@@ -332,6 +344,12 @@
             "value" : "Una prueba no es válida. Pact no aceptó la operación."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todiste ei kelpaa. Pact torjui toiminnon."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -473,6 +491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acerca de Pact"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tietoja Pactista"
           }
         },
         "fr" : {
@@ -618,6 +642,12 @@
             "value" : "Juntar las mitades"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuo puolikkaat takaisin"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -759,6 +789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidato"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ehdokas"
           }
         },
         "fr" : {
@@ -904,6 +940,12 @@
             "value" : "Perfiles criptográficos"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryptografiset profiilit"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1045,6 +1087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Firmas digitales"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitaaliset allekirjoitukset"
           }
         },
         "fr" : {
@@ -1190,6 +1238,12 @@
             "value" : "Cifrado de cápsulas"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapseleiden salaus"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1331,6 +1385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mitades separadas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puolikkaat erillään"
           }
         },
         "fr" : {
@@ -1476,6 +1536,12 @@
             "value" : "Mitades alineadas"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puolikkaat kohdakkain"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1617,6 +1683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Candidato implementado"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toteutettu ehdokas"
           }
         },
         "fr" : {
@@ -1762,6 +1834,12 @@
             "value" : "Cargando"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladataan"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1903,6 +1981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Separar las mitades"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siirrä puolikkaat erilleen"
           }
         },
         "fr" : {
@@ -2048,6 +2132,12 @@
             "value" : "Separa las mitades y las vuelve a juntar."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siirtää puolikkaat erilleen ja takaisin."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2189,6 +2279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se usa en esta versión"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei käytössä tässä versiossa"
           }
         },
         "fr" : {
@@ -2334,6 +2430,12 @@
             "value" : "Pact no puede mostrar estos datos"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei voi näyttää näitä tietoja"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2475,6 +2577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact no pudo confirmar el resultado. Abre los datos de nuevo para ver el estado actual."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei voinut vahvistaa tulosta. Näet nykyisen tilan, kun avaat tiedot uudelleen."
           }
         },
         "fr" : {
@@ -2620,6 +2728,12 @@
             "value" : "Pact no pudo leer o escribir sus datos."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei voinut lukea tai kirjoittaa tietojaan."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2761,6 +2875,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact tuvo un error interno. La operación no tiene resultado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactissa tapahtui sisäinen virhe. Toiminnolla ei ole tulosta."
           }
         },
         "fr" : {
@@ -2906,6 +3026,12 @@
             "value" : "Pact está bloqueado."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact on lukittu."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3047,6 +3173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact usa este candidato para cifrar los datos de la bóveda local. Su formato está en revisión."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact salaa paikalliset holvitiedot tällä ehdokkaalla. Sen muoto on tarkasteltavana."
           }
         },
         "fr" : {
@@ -3192,6 +3324,12 @@
             "value" : "Perfil"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profiili"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3333,6 +3471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selecciona un perfil"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse profiili"
           }
         },
         "fr" : {
@@ -3478,6 +3622,12 @@
             "value" : "Muestra el perfil"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näyttää profiilin"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3619,6 +3769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sello dividido de Pact"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaettu Pact-sinetti"
           }
         },
         "fr" : {
@@ -3764,6 +3920,12 @@
             "value" : "Estado"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tila"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3905,6 +4067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toca el sello o arrástralo hacia un lado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta sinettiä tai vedä sitä sivulle."
           }
         },
         "fr" : {
@@ -4050,6 +4218,12 @@
             "value" : "Toca para juntar las mitades."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuo puolikkaat takaisin napauttamalla."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4191,6 +4365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toca para separar las mitades."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erota puolikkaat napauttamalla."
           }
         },
         "fr" : {
@@ -4336,6 +4516,12 @@
             "value" : "Detalles técnicos"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekniset tiedot"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4477,6 +4663,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El corte y el sello muestran cómo encajan las dos mitades de un acuerdo. En Pact, tú y tu contacto comparan códigos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leikkaus ja sinetti näyttävät, miten sopimuksen kaksi puolikasta sopivat yhteen. Pactissa sinä ja yhteyshenkilösi vertaatte koodeja."
           }
         },
         "fr" : {
@@ -4622,6 +4814,12 @@
             "value" : "Los datos tienen un formato incorrecto. Pact no los aceptó."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tietojen muoto on virheellinen. Pact torjui ne."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4763,6 +4961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los datos no están actualizados. Pact no aceptó la operación."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiedot eivät ole ajan tasalla. Pact torjui toiminnon."
           }
         },
         "fr" : {
@@ -4908,6 +5112,12 @@
             "value" : "La operación se canceló."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toiminto peruutettiin."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5049,6 +5259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estos formatos de perfil están en revisión."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nämä profiilimuodot ovat tarkasteltavina."
           }
         },
         "fr" : {
@@ -5194,6 +5410,12 @@
             "value" : "Este dispositivo o esta versión de Pact no tiene la capacidad necesaria."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tällä laitteella tai tällä Pactin versiolla ei ole tarvittavaa ominaisuutta."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5335,6 +5557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este perfil está en revisión. Esta versión de Pact no lo usa."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä profiili on tarkasteltavana. Tämä Pactin versio ei käytä sitä."
           }
         },
         "fr" : {
@@ -5480,6 +5708,12 @@
             "value" : "Esta versión de Pact no conoce este perfil."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä Pactin versio ei tunne tätä profiilia."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5621,6 +5855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intentar de nuevo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä uudelleen"
           }
         },
         "fr" : {
@@ -5766,6 +6006,12 @@
             "value" : "Perfil desconocido"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuntematon profiili"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5907,6 +6153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se usa en esta versión"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytössä tässä versiossa"
           }
         },
         "fr" : {
@@ -6052,6 +6304,12 @@
             "value" : "Cifrado de la bóveda"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holvin salaus"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6195,6 +6453,12 @@
             "value" : "Versión del núcleo de Rust"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust-ytimen versio"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6336,6 +6600,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versión del núcleo de Rust, %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust-ytimen versio, %@"
           }
         },
         "fr" : {
