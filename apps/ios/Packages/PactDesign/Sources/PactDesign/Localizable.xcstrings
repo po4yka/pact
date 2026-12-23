@@ -29,6 +29,12 @@
             "value" : "Changement proposé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बदलाव प्रस्तावित"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -104,6 +110,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parties du code lues : %lld sur %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड के पढ़े गए हिस्से: %2$lld में से %1$lld"
           }
         },
         "it" : {
@@ -184,6 +196,12 @@
             "value" : "Données de clé peut-être périmées"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुंजी डेटा पुराना हो सकता है"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -260,6 +278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelles clés en attente de vérification"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नई कुंजियों का सत्यापन बाकी"
           }
         },
         "it" : {
@@ -340,6 +364,12 @@
             "value" : "Non vérifié"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सत्यापित नहीं"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -415,6 +445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact masque son contenu lorsque l’écran est enregistré, dupliqué ou partagé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्क्रीन रिकॉर्ड, मिरर या शेयर होते समय Pact अपनी सामग्री छिपाता है।"
           }
         },
         "it" : {
@@ -495,6 +531,12 @@
             "value" : "Suspendu sur cet appareil"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस पर रोका गया"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -570,6 +612,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lecture du code"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड पढ़ा जा रहा है"
           }
         },
         "it" : {
@@ -650,6 +698,12 @@
             "value" : "Révoqué"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भरोसा रद्द"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -726,6 +780,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifié en personne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आमने-सामने सत्यापित"
           }
         },
         "it" : {

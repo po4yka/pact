@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="text_locale">hi</string>
+    <string name="trust_state_verified">आमने-सामने सत्यापित</string>
+    <string name="trust_state_unverified">सत्यापित नहीं</string>
+    <string name="trust_state_change_pending">बदलाव प्रस्तावित</string>
+    <string name="trust_state_stale">कुंजी डेटा पुराना हो सकता है</string>
+    <string name="trust_state_suspended">इस डिवाइस पर रोका गया</string>
+    <string name="trust_state_revoked">भरोसा रद्द</string>
+    <string name="trust_state_recovery_pending">नई कुंजियों का सत्यापन बाकी</string>
+    <string name="scan_progress">कोड के पढ़े गए हिस्से: %2$s में से %1$s</string>
+    <string name="scan_reading">कोड पढ़ा जा रहा है</string>
+</resources>

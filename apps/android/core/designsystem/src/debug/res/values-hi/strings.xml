@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="preview_fact_keys">कुंजियों का आमने-सामने सत्यापन हुआ</string>
+    <string name="preview_fact_device">जवाब बोरिस के अनुमति वाले डिवाइस से है</string>
+    <string name="preview_fact_request">भुगतान के इस विवरण वाले अनुरोध की पुष्टि हुई है</string>
+    <string name="preview_fact_fresh">यह जवाब आपके मौजूदा अनुरोध का है</string>
+    <string name="preview_fact_check">नई जाँच ज़रूरी है</string>
+    <string name="preview_fact_check_detail">Pact को इस संपर्क का मौजूदा कुंजी डेटा नहीं मिल सका।</string>
+    <string name="preview_section_terms">शर्तें</string>
+    <string name="preview_section_result">नतीजा</string>
+    <string name="preview_term_amount">रकम</string>
+    <string name="preview_term_payee">पाने वाला</string>
+    <string name="preview_term_account">खाता</string>
+    <string name="preview_term_purpose">उद्देश्य</string>
+    <string name="preview_term_answer_by">जवाब की समय-सीमा</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">बोरिस इवानोव</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">दिसंबर का किराया, दूसरी मंज़िल का फ़्लैट</string>
+    <string name="preview_value_answer_by">2 दिसंबर 2026, 14:05</string>
+    <string name="preview_contact_name">बोरिस</string>
+    <string name="preview_contact_device">बोरिस का Pixel</string>
+</resources>

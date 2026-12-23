@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">नया अनुरोध</string>
+    <string name="camera_unavailable">Pact अभी कैमरे से कोड नहीं पढ़ सकता। यह स्क्रीन बंद करें और फिर कोशिश करें, या इस स्क्रीन पर विकल्प हो तो फ़ाइल इस्तेमाल करें।</string>
+    <string name="welcome_practice_text">इस टेस्ट वर्ज़न में वॉल्ट सेट अप किया जा सकता है, किसी संपर्क के साथ पेयर किया जा सकता है और अनुरोध भेजे जा सकते हैं। अभ्यास में सैंपल डेटा होता है। अभ्यास कभी फ़ोन लिंक नहीं करते और अनुरोध नहीं भेजते।</string>
+</resources>
