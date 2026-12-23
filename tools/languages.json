@@ -1,0 +1,35 @@
+{
+  "en": [
+    "\\bunbreakable\\b",
+    "\\bunhackable\\b",
+    "\\bquantum[-\\s]+(?:proof|safe)\\b",
+    "\\b(?:fraud|a\\s+break-in|an\\s+attack|forgery)\\s+is\\s+impossible\\b",
+    "\\b(?:100\\s*%|completely|totally|perfectly|absolutely)\\s+(?:secure|safe)\\b",
+    "\\bguaranteed\\s+(?:secure|safe)\\b",
+    "\\bmilitary[-\\s]+grade\\b",
+    "\\bthe\\s+transfer\\s+is\\s+safe\\b",
+    "\\bcannot\\s+be\\s+(?:hacked|broken|forged)\\b"
+  ],
+  "ru": [
+    "\\bневзламываем",
+    "\\bневозможно\\s+(?:взломать|подделать)\\b",
+    "\\bквантово[-\\s]?(?:безопасн|устойчив|неуязвим)",
+    "\\b(?:мошенничество|взлом|атака|подделка)\\s+невозмож",
+    "\\b(?:полностью|абсолютно|совершенно|гарантированно|на\\s+100\\s*%)\\s+(?:безопасн|защищ[её]н|над[её]жн)",
+    "\\bвоенного\\s+уровня\\b"
+  ],
+  "de": [
+    "\\bunknackbar",
+    "\\bunhackbar",
+    "\\bunbrechbar",
+    "\\b(?:fälschungs|hacker)sicher",
+    "\\bquanten[-\\s]?(?:sicher|fest|resistent)",
+    "\\b(?:betrug|ein\\s+einbruch|ein\\s+angriff|(?:eine\\s+)?fälschung)\\s+(?:ist\\s+(?:unmöglich|ausgeschlossen)|(?:unmöglich|ausgeschlossen)\\s+ist)\\b",
+    "(?<!\\bsie )(?<!\\bsich )(?<!\\bsie nicht )(?<!\\bsich nicht )\\b(?:100\\s*(?:%|prozent)(?:ig)?|100-prozentig|vollkommen|völlig|total|perfekt|komplett|absolut|vollständig|hundertprozentig)\\s+(?:sicher(?:e[mnrs]?)?|geschützt(?:e[mnrs]?)?)(?!\\w)",
+    "\\bgarantiert\\s+(?:sicher|geschützt)(?:e[mnrs]?)?(?!\\w)",
+    "\\bmilitär(?:ische[mnrs]?\\s+|[-\\s]?)(?:niveau|grad|standard|stärke|qualität|klasse)",
+    "\\b\\w*(?:überweisung|übertragung|transfer)\\s+ist\\s+sicher(?!\\w)",
+    "\\b(?:kann|können)\\s+(?:nicht|nie(?:mals)?)\\s+(?:gehackt|geknackt|gebrochen|gefälscht)\\s+werden\\b",
+    "\\b(?:nicht|nie(?:mals)?)\\s+(?:gehackt|geknackt|gebrochen|gefälscht)\\s+werden\\s+(?:kann|können)\\b"
+  ]
+}

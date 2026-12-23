@@ -26,8 +26,7 @@ private nonisolated struct AdmissionDevice {
         return try Exchange(
             native: signer,
             directory: journal.path,
-            vault: trialVault(vault, slots: slots).trialController,
-            language: .english
+            vault: trialVault(vault, slots: slots).trialController
         )
     }
 }
@@ -159,7 +158,7 @@ nonisolated struct AdmissionTests {
         #expect(expiry == waiting.deadlineSeconds)
         _ = try contact.admissionSubmit(action: decision, input: Data())
         let result = try deliver(contact, to: second)
-        #expect(result.step.contains(decision == .verify ? "confirmed" : "declined"))
+        #expect(result.step == (decision == .verify ? .done : .declined))
         #expect(!result.actions.contains(.verify) && !result.actions.contains(.receive))
     }
 

@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import uniffi.approval_exchange.AdmissionAction
 import uniffi.approval_exchange.AdmissionRole
+import uniffi.approval_exchange.AdmissionStep
 import uniffi.approval_exchange.AdmissionView
 
 private val AdmissionRole.label: Int
@@ -60,7 +61,8 @@ internal fun AdmissionSetup(choose: (AdmissionCommand) -> Unit) {
 internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(stringResource(view.role.label))
-        Text(view.step, Modifier.sensitiveData())
+        val step = view.instruction()
+        Text(step, Modifier.sensitiveData())
         val admissionDecision =
             AdmissionAction.CONSENT in view.actions || AdmissionAction.ADMIT in view.actions
         view.fingerprint?.let {
@@ -79,7 +81,7 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
                 if (reviewing && action == AdmissionAction.VERIFY) continue
                 if (action == AdmissionAction.CONSENT || action == AdmissionAction.ADMIT) {
                     val terms = stringResource(R.string.admission_terms)
-                    ConfirmDecision(action.label, "${view.step}\n\n$terms") {
+                    ConfirmDecision(action.label, "$step\n\n$terms") {
                         choose(AdmissionCommand.Submit(action))
                     }
                 } else if (action == AdmissionAction.DECLINE) {
@@ -93,7 +95,7 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
         }
         if (reviewing) {
             ContactApproval(
-                view.step,
+                step,
                 deadline,
                 { choose(AdmissionCommand.Submit(AdmissionAction.VERIFY)) },
                 actions,
@@ -118,4 +120,49 @@ private fun CancelAdmission(cancel: () -> Unit) {
             Choice(android.R.string.cancel) { confirm = false }
         } else Choice(R.string.admission_cancel) { confirm = true }
     }
+}
+
+@Composable
+private fun AdmissionView.instruction(): String {
+    val id =
+        when (step) {
+            AdmissionStep.CARD -> R.string.admission_step_card
+            AdmissionStep.FIRST -> R.string.admission_step_first
+            AdmissionStep.SETUP -> R.string.admission_step_setup
+            AdmissionStep.SECOND -> R.string.admission_step_second
+            AdmissionStep.PROOF -> R.string.admission_step_proof
+            AdmissionStep.ADMISSION -> R.string.admission_step_admission
+            AdmissionStep.NOTICE -> R.string.admission_step_notice
+            AdmissionStep.ASK_CONSENT -> R.string.admission_step_ask_consent
+            AdmissionStep.PERMISSION -> R.string.admission_step_permission
+            AdmissionStep.PINS -> R.string.admission_step_pins
+            AdmissionStep.SUBMISSION -> R.string.admission_step_submission
+            AdmissionStep.INTRODUCTION -> R.string.admission_step_introduction
+            AdmissionStep.REPLY -> R.string.admission_step_reply
+            AdmissionStep.DIRECT -> R.string.admission_step_direct
+            AdmissionStep.ACTIVE -> R.string.admission_step_active
+            AdmissionStep.REVIEW -> R.string.admission_step_review
+            AdmissionStep.WAITING -> R.string.admission_step_waiting
+            AdmissionStep.DONE ->
+                when (role) {
+                    AdmissionRole.BROKER -> R.string.admission_step_done_broker
+                    AdmissionRole.CONTACT -> R.string.admission_step_done_contact
+                    AdmissionRole.DEVICE -> R.string.admission_step_done
+                }
+            AdmissionStep.DECLINED ->
+                if (role == AdmissionRole.CONTACT) R.string.admission_step_declined_contact
+                else R.string.admission_step_declined
+        }
+    val base = stringResource(id)
+    candidate?.let {
+        return stringResource(R.string.admission_step_candidate, base, it)
+    }
+    val name =
+        when (peer) {
+            AdmissionRole.BROKER -> "D1"
+            AdmissionRole.DEVICE -> "D2"
+            AdmissionRole.CONTACT -> stringResource(R.string.admission_peer_contact)
+            null -> return base
+        }
+    return stringResource(R.string.admission_step_peer, base, name)
 }

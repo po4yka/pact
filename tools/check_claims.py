@@ -2,11 +2,13 @@
 # SPDX-License-Identifier: MPL-2.0
 """Claims check of the Claims rule in docs/INVARIANTS.md and ARCHITECTURE.md §1.3.
 
-Pact never claims absolute security. The script fails when user-facing text
+Pact never claims absolute security. The banned words of each language are in
+tools/languages.json. The script fails when user-facing text
 contains an absolute claim. User-facing text is each Android string resource
 and each iOS string catalog that git tracks, and each string literal of the
 Kotlin and Swift sources under `apps/`. Tests and generated code are out of
-scope, and so are documents, because they name the banned claims. The script
+scope, and so are documents, because they name the banned claims. The check
+reads an Android `\\n` as a space and `\\'` as an apostrophe. The script
 cannot judge a sentence: the review must check the claims that it cannot find.
 
 Exit status: 0 on success, 1 when a claim is found, 2 on a git error.
@@ -15,6 +17,7 @@ Standard library only (Python 3.9 or later).
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -22,14 +25,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
 
-BANNED = re.compile(
-    r"\bunbreakable\b|\bunhackable\b|\bquantum[-\s]+(?:proof|safe)\b"
-    r"|\b(?:fraud|a\s+break-in|an\s+attack|forgery)\s+is\s+impossible\b"
-    r"|\b(?:100\s*%|completely|totally|perfectly|absolutely)\s+(?:secure|safe)\b"
-    r"|\bguaranteed\s+(?:secure|safe)\b|\bmilitary[-\s]+grade\b"
-    r"|\bthe\s+transfer\s+is\s+safe\b|\bcannot\s+be\s+(?:hacked|broken|forged)\b",
-    re.IGNORECASE,
-)
+LANGUAGES = json.loads((ROOT / "tools/languages.json").read_text(encoding="utf-8"))
+BANNED = re.compile("|".join(p for patterns in LANGUAGES.values() for p in patterns), re.IGNORECASE)
 SWIFT_LITERAL = re.compile(r'"""((?:[^\\]|\\.)*?)"""|"((?:[^"\\\n]|\\.)*)"', re.DOTALL)
 KOTLIN_LITERAL = re.compile(r'"""(.*?)"""|"((?:[^"\\\n]|\\.)*)"', re.DOTALL)
 NOT_UI_PARTS = ("/test/", "/androidTest/", "/generated/", "Tests/", "/PactCoreBindings/", "/PactTrialBindings/")
@@ -37,7 +34,7 @@ NOT_UI_PARTS = ("/test/", "/androidTest/", "/generated/", "Tests/", "/PactCoreBi
 
 def is_resource(path: str) -> bool:
     name = PurePosixPath(path).name
-    return (name == "strings.xml" and "/res/values" in path) or name.endswith((".xcstrings", ".strings"))
+    return (name.endswith(".xml") and "/res/values" in path) or name.endswith((".xcstrings", ".strings"))
 
 
 def is_ui_source(path: str) -> bool:
@@ -52,7 +49,7 @@ def is_user_facing(path: str) -> bool:
 
 def parts(path: str, text: str) -> list[tuple[int, str]]:
     if not is_ui_source(path):
-        return [(0, text)]
+        return [(0, text.replace("\\n", " ").replace("\\'", "'"))]
     joined = text.replace("\\\n", " \n") if path.endswith(".swift") else text
     return [
         (literal.start(group), literal.group(group))
@@ -64,7 +61,7 @@ def parts(path: str, text: str) -> list[tuple[int, str]]:
 
 def findings(path: str, text: str) -> list[str]:
     return [
-        f"{path}:{text.count(chr(10), 0, start + match.start()) + 1}: absolute claim `{' '.join(match.group(0).split())}`"
+        f"{path}:{text.count(chr(10), 0, start) + part.count(chr(10), 0, match.start()) + 1}: absolute claim `{' '.join(match.group(0).split())}`"
         for start, part in parts(path, text)
         for match in BANNED.finditer(part)
     ]
