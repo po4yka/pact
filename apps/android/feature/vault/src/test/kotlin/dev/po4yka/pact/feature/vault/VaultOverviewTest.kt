@@ -62,12 +62,12 @@ class VaultOverviewTest {
             .onNodeWithText("Key for incoming requests")
             .performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Open on this device").assertIsDisplayed()
-        compose.onNodeWithText("Recipient key generation 2").assertIsDisplayed()
+        compose.onNodeWithText("Recipient key version 2").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_tablet.png")
         width.value = 360.dp
         compose.onNodeWithText("Open on this device").assertDoesNotExist()
-        compose.onNodeWithText("Recipient key generation 2").assertIsDisplayed()
+        compose.onNodeWithText("Recipient key version 2").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.runOnIdle { systemBack.onBackPressed() }
         compose.onNodeWithText("Open on this device").assertIsDisplayed()
@@ -122,8 +122,8 @@ class VaultOverviewTest {
                 }
             }
         }
-        compose.onNodeWithText("Key generation 4").assertIsDisplayed()
-        compose.onNodeWithText("Key generation 2").assertIsDisplayed()
+        compose.onNodeWithText("Key version 4").assertIsDisplayed()
+        compose.onNodeWithText("Key version 2").assertIsDisplayed()
         compose.onNodeWithText("Review the current name", substring = true).assertIsDisplayed()
         val option = compose.onNodeWithText("Haptic feedback")
         option.assertDoesNotExist()

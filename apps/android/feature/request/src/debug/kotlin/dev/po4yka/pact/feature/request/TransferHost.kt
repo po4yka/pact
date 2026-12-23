@@ -59,6 +59,7 @@ fun transferSlots(
             key(book) {
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, directory)
+                    RecoveryKeyNotice(model)
                     if (directory) {
                         ManagementTools(model, book, radio, haptics)
                     } else {
@@ -134,15 +135,16 @@ internal fun TransferNotice(message: Int?, dismiss: () -> Unit) {
 }
 
 @Composable
-internal fun TransferConfirm(body: String, accept: () -> Unit, cancel: () -> Unit) {
+internal fun TransferConfirm(action: Int, body: String, accept: () -> Unit, cancel: () -> Unit) {
     AlertDialog(
         onDismissRequest = cancel,
+        title = { Text(stringResource(action)) },
         text = {
             Text(body, Modifier.verticalScroll(rememberScrollState()).sensitiveData())
         },
         confirmButton = {
             ProtectWindow()
-            TransferButton(R.string.send_explain_continue, accept)
+            TransferButton(action, accept)
         },
         dismissButton = { TransferButton(R.string.confirm_cancel, cancel) },
     )
@@ -223,6 +225,7 @@ private fun ConfirmPacket(
     when {
         packet.revocation ->
             TransferConfirm(
+                R.string.confirm_check_revocation,
                 stringResource(R.string.transfer_block),
                 {
                     clear()
@@ -235,6 +238,7 @@ private fun ConfirmPacket(
         selected == null -> TransferNotice(R.string.transfer_select, clear)
         else ->
             TransferConfirm(
+                R.string.confirm_check_packet,
                 stringResource(R.string.transfer_check, selected.label),
                 {
                     clear()

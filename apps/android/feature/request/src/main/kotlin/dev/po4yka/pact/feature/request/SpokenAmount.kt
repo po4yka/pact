@@ -4,7 +4,8 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.ui.platform.LocalConfiguration
+import dev.po4yka.pact.core.designsystem.textLocale
+import java.text.DateFormat
 import java.util.Currency
 import java.util.Locale
 
@@ -23,7 +24,8 @@ internal fun spokenAmount(amount: String, currencyCode: String, locale: Locale):
     return if (separated && name != null && name != currencyCode) prefix + name else amount
 }
 
-/** The first locale of the configuration of the composition. */
+/** The date and time format of the application texts. */
 @Composable
 @ReadOnlyComposable
-internal fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
+internal fun dateTimeFormat(): DateFormat =
+    DateFormat.getDateTimeInstance(DateFormat.DEFAULT, DateFormat.DEFAULT, textLocale())

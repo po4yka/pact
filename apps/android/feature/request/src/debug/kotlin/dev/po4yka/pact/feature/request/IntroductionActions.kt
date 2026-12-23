@@ -16,6 +16,7 @@ import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactIntroduction
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
@@ -62,7 +63,7 @@ internal fun introductionDestination(step: Int): Int? =
 internal fun ContactIntroduction.document(): DeviceDocument? {
     val message = introductionDestination(step)
     if (message == null || packet.isEmpty()) return null
-    return DeviceDocument(message, packet, "$peerName · $peerId")
+    return DeviceDocument(message, packet, "${isolated(peerName)} · $peerId")
 }
 
 @Composable
@@ -116,6 +117,7 @@ private fun IntroductionContent(
     TransferButton(R.string.intro_stop) { ending = true }
     if (ending)
         TransferConfirm(
+            R.string.intro_stop,
             stringResource(R.string.intro_discard),
             {
                 ending = false
@@ -175,6 +177,7 @@ private fun ReadIntroduction(
     var pending by remember(selected) { mutableStateOf<ReviewedIntroduction?>(null) }
     OpenDeviceDocument(
         R.string.intro_open,
+        R.string.confirm_check_file,
         stringResource(R.string.intro_check),
         operation,
         failure = R.string.intro_error,
@@ -188,7 +191,7 @@ private fun ReadIntroduction(
         IntroductionConfirmation(
             introductionQuestion(preview.step) ?: return@let,
             selected.label,
-            "${preview.peerName} · ${preview.peerId}",
+            "${isolated(preview.peerName)} · ${preview.peerId}",
             { pending = null },
         ) {
             pending = null

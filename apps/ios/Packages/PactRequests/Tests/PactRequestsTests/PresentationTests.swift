@@ -38,7 +38,7 @@ import Testing
             #expect(status.title(for: intent) == intent.title)
             #expect(
                 status.text(for: intent)
-                    == requestsText("Request cancelled because the contact’s device was revoked.")
+                    == requestsText("Request canceled because the contact’s device was revoked.")
             )
         }
 
@@ -371,13 +371,32 @@ extension PresentationTests {
             #expect(ArchiveKeyEntry.canSubmit(key))
             let grouped = ArchiveKeyEntry.grouped(key)
             #expect(grouped.split(separator: " ").count == 8)
-            #expect(grouped.replacingOccurrences(of: " ", with: "") == key)
+            #expect(ArchiveKeyEntry.compact(grouped) == key)
+            #expect(ArchiveKeyEntry.compact(" \(grouped)\n") == key)
             for invalid in [
                 grouped, String(key.dropLast()), key + "f", key.uppercased(),
                 String(key.dropLast()) + "g", String(key.dropLast(2)) + "а",
             ] {
                 #expect(!ArchiveKeyEntry.canSubmit(invalid))
             }
+        }
+
+        @Test func theTimeOfAnActionIsUTCTextAndShowsTheLocalDay() throws {
+            let date = try #require(ActionTime.date("2030-04-15 22:30"))
+            #expect(ActionTime.text(date) == "2030-04-15 22:30")
+            #expect(ActionTime.date("2030-02-30 22:30") == nil)
+            #expect(ActionTime.date("tomorrow") == nil)
+            let zone = try #require(TimeZone(identifier: "Asia/Tbilisi"))
+            let local = try #require(
+                ActionTime.local(
+                    "2030-04-15 22:30",
+                    locale: Locale(identifier: "en_GB"),
+                    timeZone: zone
+                )
+            )
+            #expect(local.contains("Tuesday"))
+            #expect(local.contains("16 April 2030"))
+            #expect(local.contains("02:30"))
         }
 
         @Test func remoteInputLimitCountsBytesWithoutChangingTheCode() {

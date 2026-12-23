@@ -71,6 +71,7 @@ internal fun ConsentDetails(terms: Consent, dialog: Boolean = false) {
                 row(R.string.consent_action, stringResource(terms.task.label()))
                 row(terms.task.subjectLabel(), terms.subject)
                 row(R.string.consent_place, terms.place)
+                localTimeText(terms.atUtc)?.let { row(R.string.consent_at_local, it) }
                 row(R.string.consent_at, terms.atUtc)
             }
             is Consent.Device -> {

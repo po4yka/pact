@@ -32,6 +32,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
@@ -78,9 +79,11 @@ class ReviewScreenTest {
             .onNodeWithText("This device asks for a contact check. Do you want to answer?")
             .assertIsDisplayed()
         compose.onNodeWithText("The request ends in 4 minutes").assertIsDisplayed()
-        compose.onNodeWithText("Live request").assertIsDisplayed()
+        compose.onNodeWithText("Live request, open for up to 5 minutes").assertIsDisplayed()
         compose
-            .onNodeWithText("The person who asked can show your approval to others")
+            .onNodeWithText(
+                isolated(request().requesterDevice) + " can show your approval to others",
+            )
             .assertIsDisplayed()
         compose.onNodeWithText("Answer the contact check").assertIsEnabled()
         compose.onNodeWithText("Decline request").assertIsEnabled()
@@ -101,6 +104,11 @@ class ReviewScreenTest {
             .onNodeWithText("This device asks for a contact check. Do you want to answer?")
             .assertIsDisplayed()
         compose.onNodeWithText(id).assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                isolated(request().requesterDevice) + " can show your approval to others",
+            )
+            .assertExists()
         compose.onRoot().captureRoboImage("$SHOTS/review_fingerprint_large.png")
     }
 
@@ -147,7 +155,9 @@ class ReviewScreenTest {
         compose.onNodeWithText("GE29 NB00 0000 0101 9049 17").assertIsDisplayed()
         compose.onNodeWithText("Answer by Dec 17, 2026", substring = true).assertIsDisplayed()
         compose
-            .onNodeWithText("The person who asked can show your signed approval to others.")
+            .onNodeWithText(
+                isolated(request().requesterDevice) + " can show your signed approval to others.",
+            )
             .assertIsDisplayed()
         compose.onNodeWithText("Your device asks you to confirm 2 times.").assertIsDisplayed()
         compose

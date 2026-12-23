@@ -15,7 +15,7 @@
                 if let progress {
                     Section {
                         Text(
-                            requestsText("Device key generation \(progress.generation.formatted())")
+                            requestsText("Device key version \(progress.generation.formatted())")
                         )
                         if progress.overlap {
                             Text(
@@ -39,6 +39,7 @@
                         }
                     }
                 }
+                if let failure = model.failure { Text(failure) }
                 if model.busy { ProgressView() }
             }
             .disabled(model.busy)

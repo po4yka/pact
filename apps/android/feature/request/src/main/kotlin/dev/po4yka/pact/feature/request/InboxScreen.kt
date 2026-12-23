@@ -27,11 +27,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.retain.retain
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -77,12 +72,7 @@ fun InboxScreen(
     saved: LazyListScope.() -> Unit = {},
 ) {
     val context = LocalContext.current
-    val current = state.message?.let { it to state.action }
-    var shown by retain { mutableStateOf<Pair<InboxMessage, Int>?>(null) }
-    LaunchedEffect(current) {
-        if (current != null && current != shown) list.scrollToItem(0)
-        shown = current
-    }
+    ShowMessage(state, list)
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -155,28 +145,7 @@ private fun LazyListScope.inboxRows(
         item { IncomingRow(incoming, contactLabel, actions.openIncoming) }
     }
     if (state.outgoing) {
-        item {
-            val outgoing =
-                stringResource(
-                    if (durable) R.string.inbox_request_to else R.string.inbox_outgoing,
-                    contactLabel,
-                )
-            ListItem(
-                modifier = Modifier.sensitiveData(),
-                supportingContent = {
-                    if (state.receiveOnly) Text(stringResource(R.string.inbox_outgoing_waiting))
-                    else
-                        SendAgain(
-                            R.string.inbox_outgoing_waiting,
-                            R.string.inbox_resend_request,
-                            outgoing,
-                            actions.sendRequestAgain,
-                        )
-                },
-            ) {
-                Text(outgoing, Modifier.sensitiveData())
-            }
-        }
+        item { OutgoingRow(state, contactLabel, actions, durable) }
     }
     if (state.answer) {
         item {
@@ -241,7 +210,7 @@ private val InboxState.holdsSession: Boolean
     get() = hasContact || incoming != null || outgoing || answer
 
 @Composable
-private fun SendAgain(status: Int?, action: Int, headline: String, onClick: () -> Unit) {
+internal fun SendAgain(status: Int?, action: Int, headline: String, onClick: () -> Unit) {
     val label = stringResource(action)
     Column {
         if (status != null) Text(stringResource(status), Modifier.sensitiveData())
@@ -267,6 +236,10 @@ private fun Actions(state: InboxState, actions: InboxActions, durable: Boolean, 
             Button(actions.sendContactCheck, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.inbox_action_request))
             }
+            Text(
+                stringResource(R.string.inbox_contact_check_note),
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
         if (!durable || state.incoming == null)
             OutlinedButton(paste, Modifier.fillMaxWidth()) {
@@ -297,6 +270,8 @@ private fun MessageText(message: InboxMessage, contactLabel: String, durable: Bo
         when (message) {
             InboxMessage.NotSendable -> stringResource(R.string.book_not_sendable)
             InboxMessage.RotationPending -> stringResource(R.string.book_rotation_pending)
+            InboxMessage.PairingInterrupted -> stringResource(R.string.pairing_interrupted)
+            InboxMessage.RecoveryKeyLost -> stringResource(R.string.book_key_lost)
             InboxMessage.Restored -> stringResource(R.string.archive_restored)
             InboxMessage.Locked -> stringResource(R.string.book_locked)
             InboxMessage.PromptCancelled -> stringResource(R.string.failure_cancelled)

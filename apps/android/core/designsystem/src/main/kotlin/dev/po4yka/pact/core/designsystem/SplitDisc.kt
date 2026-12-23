@@ -25,6 +25,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 
 private const val MAX_HORIZONTAL_TRAVEL_FRACTION = 0.038f
@@ -165,7 +167,9 @@ public class ScanParts(accepted: Set<Int>, total: Int?) {
 /** The number of parts read is independent of the trust decision. */
 @Composable
 public fun ScanProgress(parts: ScanParts, modifier: Modifier = Modifier) {
-    Column(modifier.semantics(mergeDescendants = true) {}) {
+    Column(
+        modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+    ) {
         if (parts.total > 0) {
             val total = parts.total
             val count = parts.count

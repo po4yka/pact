@@ -11,8 +11,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.compose.CameraXViewfinder
 import androidx.camera.core.CameraInfoUnavailableException
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.CameraState
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
+import androidx.camera.core.InitializationException
 import androidx.camera.core.Preview
 import androidx.camera.core.SurfaceRequest
 import androidx.camera.core.resolutionselector.ResolutionSelector
@@ -20,6 +22,9 @@ import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.lifecycle.awaitInstance
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,8 +33,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import com.google.zxing.qrcode.encoder.Encoder
@@ -96,9 +111,21 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
     val owner = LocalLifecycleOwner.current
     val text by rememberUpdatedState(onText)
     var request by remember { mutableStateOf<SurfaceRequest?>(null) }
+    var failed by remember { mutableStateOf(false) }
+    var readable by remember { mutableStateOf(true) }
+    var cameraError by remember { mutableStateOf(false) }
+    val preview = remember { Preview.Builder().build() }
+    LocalConfiguration.current
+    val rotation = LocalView.current.display?.rotation
+    LaunchedEffect(rotation) { if (rotation != null) preview.targetRotation = rotation }
     LaunchedEffect(owner) {
-        val provider = ProcessCameraProvider.awaitInstance(context)
-        val preview = Preview.Builder().build()
+        val provider =
+            try {
+                ProcessCameraProvider.awaitInstance(context)
+            } catch (_: InitializationException) {
+                failed = true
+                return@LaunchedEffect
+            }
         preview.setSurfaceProvider { request = it }
         val analysis =
             ImageAnalysis.Builder()
@@ -108,20 +135,30 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
         val worker = Executors.newSingleThreadExecutor()
         val main = context.mainExecutor
         val app = context.applicationContext
-        val analyzer = QrAnalyzer(app::openQrDecoder) { found -> main.execute { text(found) } }
+        val analyzer =
+            QrAnalyzer(app::openQrDecoder, { main.execute { readable = it } }) { found ->
+                main.execute { text(found) }
+            }
         analysis.setAnalyzer(worker, analyzer)
+        val states = Observer<CameraState> { cameraError = it.error != null }
+        var state: LiveData<CameraState>? = null
         try {
-            provider.bindToLifecycle(owner, provider.selector(), preview, analysis)
+            val camera = provider.bindToLifecycle(owner, provider.selector(), preview, analysis)
+            state = camera.cameraInfo.cameraState.also { it.observe(owner, states) }
             awaitCancellation()
         } catch (cancel: CancellationException) {
             throw cancel
         } catch (_: CameraInfoUnavailableException) {
             request = null
+            failed = true
         } catch (_: IllegalArgumentException) {
             request = null
+            failed = true
         } catch (_: IllegalStateException) {
             request = null
+            failed = true
         } finally {
+            state?.removeObserver(states)
             provider.unbind(preview, analysis)
             analysis.clearAnalyzer()
             worker.execute(analyzer::close)
@@ -129,8 +166,23 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
             request = null
         }
     }
-    val current = request
-    if (current != null) CameraXViewfinder(current, modifier) else Box(modifier)
+    CameraFrame(request, failed || cameraError || !readable, modifier)
+}
+
+/** The message covers the preview and does not remove it, so the camera can recover. */
+@Composable
+private fun CameraFrame(request: SurfaceRequest?, failed: Boolean, modifier: Modifier) {
+    Box(modifier, contentAlignment = Alignment.Center) {
+        if (request != null) CameraXViewfinder(request, Modifier.matchParentSize())
+        if (failed) {
+            Surface {
+                Text(
+                    stringResource(R.string.camera_unavailable),
+                    Modifier.padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            }
+        }
+    }
 }
 
 /**
@@ -165,8 +217,11 @@ private fun ProcessCameraProvider.selector(): CameraSelector =
  * The analyzer opens the decoder at the first frame, on the thread of the analysis: ML Kit waits
  * for a scan when it opens, and it cannot wait on the main thread. Call [close] on the same thread.
  */
-internal class QrAnalyzer(private val open: () -> QrDecoder, private val onText: (String) -> Unit) :
-    ImageAnalysis.Analyzer {
+internal class QrAnalyzer(
+    private val open: () -> QrDecoder,
+    private val onReadable: (Boolean) -> Unit = {},
+    private val onText: (String) -> Unit,
+) : ImageAnalysis.Analyzer {
     private var buffer = ByteArray(0)
     private var last: String? = null
     private var decoder: QrDecoder? = null
@@ -201,8 +256,11 @@ internal class QrAnalyzer(private val open: () -> QrDecoder, private val onText:
         data.get(buffer, 0, minOf(data.remaining(), size))
         return try {
             val current = decoder ?: open().also { decoder = it }
-            current.decode(LumaFrame(buffer, stride, image.width, image.height))
+            current.decode(LumaFrame(buffer, stride, image.width, image.height)).also {
+                onReadable(true)
+            }
         } catch (_: QrDecoderUnavailable) {
+            onReadable(false)
             null
         }
     }

@@ -9,8 +9,9 @@
     /// a blocking authorization prompt never blocks the main thread.
     final class RustTrialEngine: TrialEngine {
         let management: (any TrialManagementSigner)?
-        private let exchange: TrialExchange
-        private let journal: (any TrialJournal)?
+        let exchange: TrialExchange
+        let authorizationPrompts: Int
+        let journal: (any TrialJournal)?
         private let queue = DispatchQueue(label: "dev.po4yka.pact.trial", qos: .userInitiated)
 
         init(signer: any TrialSigner, authorizationPrompts: Int, journal: (any TrialJournal)? = nil)
@@ -19,6 +20,7 @@
             guard let prompts = UInt8(exactly: authorizationPrompts) else { throw .rejected }
             do {
                 self.journal = journal
+                self.authorizationPrompts = authorizationPrompts
                 management = signer as? any TrialManagementSigner
                 let native = TrialNativeBridge(signer: signer)
                 if let journal {

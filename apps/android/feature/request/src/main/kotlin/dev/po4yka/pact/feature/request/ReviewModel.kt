@@ -29,6 +29,8 @@ data class ReviewContact(
     val deviceName: String,
     /** The trust state of the contact. */
     val trust: TrustState,
+    /** The private name that the user gave the contact. It is never part of a request. */
+    val localAlias: String? = null,
 ) {
     override fun toString(): String = "ReviewContact(..)"
 }

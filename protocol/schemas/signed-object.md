@@ -2,7 +2,7 @@
 
 # Signed object: candidate registry
 
-This is a candidate. Stage A freezes the registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these values MUST NOT be used to exchange production approvals. The object is `ToBeSigned` of [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object). In the [capsule format](../../docs/CAPSULE-FORMAT.md#encoding), types 1 to 3 and 5 to 14 use tag 0. Type 4 signs a commitment to an event in tag 1. The trial also uses type 4 for a separate [public self-revocation](../../docs/adr/0039-persistent-requests.md#self-revocation). `crates/pact-protocol/src/signed.rs` implements this schema for an approval request.
+This is a candidate. Stage A freezes the registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these values MUST NOT be used to exchange production approvals. The object is `ToBeSigned` of [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object). In the [capsule format](../../docs/CAPSULE-FORMAT.md#encoding), types 1 to 3 and 5 to 14 use tag 0. Type 4 signs a commitment to an event in tag 1, or to a [self-revocation](trust.md#self-revocation), which has its own open form. `crates/pact-protocol/src/signed.rs` implements this schema for an approval request.
 
 The two signatures sign the exact bytes of this object ([CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)). They are not part of it.
 
@@ -31,9 +31,9 @@ The two signatures sign the exact bytes of this object ([CRYPTOGRAPHY.md §7.1](
 | 9 | `sender_trust_head` | array | The trust head array |
 | 10 | `payload` | array | The payload array |
 
-Type 4 identity endorsements have 32 zero bytes in fields 7 and 8. Relationship endorsements bind the affected relationship and its contact, including on a copy sent between voting devices.
+Type 4 identity endorsements have 32 zero bytes in fields 7 and 8. Version 1 has no relationship endorsement ([additional decision 3](../../docs/adr/0049-protocol-freeze.md#additional-decisions)).
 
-For ordinary messages the recipient is a person. Thus a sender signs a message once for a person with more than one device. Each device gets its own capsule with the same signed bytes. The receiver checks that its routing entry belongs to that member and relationship ([CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding)).
+For ordinary messages the recipient is a person. In version 1, each device of a person has its own relationship, so a sender signs a message for one device ([additional decision 1](../../docs/adr/0049-protocol-freeze.md#additional-decisions)). The receiver checks that its routing entry belongs to that member and relationship ([CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding)).
 
 Trust head ([ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-events)):
 
@@ -42,7 +42,7 @@ Trust head ([ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-ev
 | 0 | `version` | unsigned integer | `TrustStateVersion` of the identity-scope trust state of the sender. It is at least 1; the decoder rejects 0 |
 | 1 | `state_hash` | 64 bytes | `TrustStateHash` of that state |
 
-Type 4 uses the two-element payload `[1, event_hash]`. Other types use the following payload.
+Type 4 uses the two-element payload `[1, event_hash]`, or `[1, revocation_hash]` for a [self-revocation](trust.md#self-revocation). Other types use the following payload.
 
 | Index | Field | Type | Rule |
 | ---: | --- | --- | --- |
@@ -73,9 +73,11 @@ Message type:
 
 The trial uses its own [introduction](../../docs/adr/0045-device-continuity.md#introduce-one-linked-phone) format. Shared type numbers do not establish interoperability with Stage B.
 
+Version 1 of the protocol has only the types 1, 2, 4, 12, 13 and 14 ([decision 8](../../docs/adr/0049-protocol-freeze.md#decisions)). The types 3 and 5 to 11 are reserved, and a decoder of version 1 rejects them. The [pairing registry](pairing.md) and the [admission registry](admission.md) define the bodies of the types 12, 13 and 14, and the [trust registry](trust.md) defines type 4. The table and the next paragraph describe the tests of Stage B and the trial, which use other bodies.
+
 For Stage B types 5 through 12, the signed message body contains two byte strings: the expected link or offer transcript commitment and the type-specific body. Types 6 and 8 use the private D1–D2 relationship. The other types keep the original contact relationship. The recipient reference identifies the member. D1 and D2 belong to the same member. Each sender binds its accepted trust head.
 
-Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval, and 3 is possession of the approval keys for Stage B admission and trial device links. An encryption key does not sign, so it has no value.
+Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval, and 3 is possession of the approval keys in pairing, device admission, Stage B admission and trial device links. An encryption key does not sign, so it has no value.
 
 An integer that is not in a table is malformed input. A key usage that is in the table but is not the value of the message type is malformed input.
 
@@ -102,5 +104,4 @@ The verifier receives the pinned bundle and device from the caller. The [trial j
 
 ## Open
 
-- Freeze the production rules for governing events, key confirmation and route introduction. Review the candidate [identity-scope references](../../docs/CRYPTOGRAPHY.md#73-signing-in-the-application-flow) as part of that work.
-- Evidence for other message types.
+- The [conditions](../../docs/adr/0049-protocol-freeze.md#work-that-a-decision-does-not-replace) of the freeze.

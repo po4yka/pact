@@ -322,7 +322,7 @@ class VaultSettingsTest {
         compose.onNodeWithText("Unlock vault").assertIsDisplayed()
         compose.onNodeWithText("Personal").assertDoesNotExist()
         compose.runOnIdle { state.value = VaultUiState(status = status) }
-        compose.onNodeWithText("Key generation 4").assertIsDisplayed()
+        compose.onNodeWithText("Key version 4").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_overview.png")
         open("Vault name")
@@ -344,9 +344,12 @@ class VaultSettingsTest {
     @Test
     fun theNodesWithTheDataOfTheVaultAreSensitiveData() {
         val status = VaultStatus(4uL, "Savings", 3uL, 2uL)
+        shadowOf(RuntimeEnvironment.getApplication())
+            .grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
+        var rotations = 0
         compose.setContent {
             PactTheme {
-                VaultSettings(status, null, null, VaultActions({}, {}, {}, {}))
+                VaultSettings(status, null, null, VaultActions({}, { rotations++ }, {}, {}))
             }
         }
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
@@ -354,15 +357,19 @@ class VaultSettingsTest {
             compose.onNode(hasText(text) and sensitive, useUnmergedTree = true).assertExists()
         }
         assertSensitive("Savings")
-        assertSensitive("Key generation 4")
-        assertSensitive("Key generation 3")
+        assertSensitive("Key version 4")
+        assertSensitive("Key version 3")
         open("Stored data")
-        assertSensitive("Encryption key generation 4")
+        assertSensitive("Encryption key version 4")
         compose.onRoot().assertAccessible()
+        compose.onNodeWithText("Rotate encryption key").performScrollTo().performClick()
+        assertEquals(0, rotations)
+        compose.onNodeWithText("Rotate key").performClick()
+        assertEquals(1, rotations)
         goBack()
         open("Key for incoming requests")
-        assertSensitive("Recipient key generation 3")
-        assertSensitive("At the last check, Pact retained recipient key generation 2.")
+        assertSensitive("Recipient key version 3")
+        assertSensitive("At the last check, Pact retained recipient key version 2.")
         compose.onRoot().assertAccessible()
         goBack()
         open("Vault name")

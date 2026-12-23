@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -51,7 +52,7 @@ class JournalSettingsTest {
             PactTheme(darkTheme = false) { JournalSettings(status.value, null, null, actions) }
         }
         val start = compose.onNodeWithText("Prepare local journal")
-        val confirm = compose.onNodeWithText("Upgrade to format 3")
+        val confirm = compose.onNode(hasText("Upgrade the vault") and hasClickAction())
         start.performClick()
         compose.onNode(isDialog()).assertExists()
         val window = checkNotNull(ShadowDialog.getLatestDialog().window)

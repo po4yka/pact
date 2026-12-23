@@ -37,7 +37,6 @@ import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RemoteCommand
 import dev.po4yka.pact.core.ffi.RemotePairing
 import dev.po4yka.pact.core.ffi.RemoteProgress
-import java.text.DateFormat
 
 @Composable
 internal fun RemoteActions(
@@ -49,7 +48,10 @@ internal fun RemoteActions(
 ) {
     val session = model.persistent as? RemotePairing ?: return
     val operation = retain(model, book) { DirectoryOperation(model, book) }
-    val exchange = retain(operation) { RemoteExchange(operation, session) }
+    val exchange =
+        retain(operation) {
+            RemoteExchange(operation, session) { book.hasIdentity || model.deviceName.accept() }
+        }
     val state = exchange.state
     fun close() {
         exchange.state = null
@@ -72,6 +74,7 @@ internal fun RemoteActions(
     if (input != null) TransferButton(R.string.confirm_cancel, consumed)
     if (state != null)
         RemoteDialog(state, ::close) {
+            if (state.stage.isEmpty() && !book.hasIdentity) DeviceNameField(model.deviceName)
             RemoteContent(book, exchange, state, input?.uri, consumed)
         }
     operation.Status()
@@ -157,10 +160,10 @@ private fun RemoteDetails(state: RemoteProgress) {
         if (expanded) Text(state.peer, Modifier.sensitiveData())
     }
     if (state.stage in listOf("saved", "receipt"))
-        Text(stringResource(R.string.remote_method) + " · " + state.method)
+        Text(stringResource(R.string.remote_method) + " · " + remoteMethod(state.method))
     if (state.expires.time > 0) {
         val label = if (state.stage == "saved") R.string.remote_until else R.string.remote_expires
-        Text(stringResource(label) + " " + DateFormat.getDateTimeInstance().format(state.expires))
+        Text(stringResource(label) + " " + dateTimeFormat().format(state.expires))
     }
 }
 
@@ -181,7 +184,7 @@ private fun RemoteConfirmation(exchange: RemoteExchange, state: RemoteProgress) 
         }
         "confirm" -> {
             Text(state.peer, Modifier.sensitiveData())
-            Text(stringResource(R.string.remote_method) + " · " + state.method)
+            Text(stringResource(R.string.remote_method) + " · " + remoteMethod(state.method))
             Text(stringResource(R.string.remote_contact_check))
             RemotePrimary(R.string.remote_sign) { exchange.run(RemoteCommand.SIGN) }
         }
@@ -218,6 +221,7 @@ internal fun EndInvitation(stage: String, close: () -> Unit) {
     TransferButton(if (saved) R.string.remote_done else R.string.remote_cancel) { closing = true }
     if (closing)
         TransferConfirm(
+            if (saved) R.string.remote_done else R.string.remote_cancel,
             stringResource(if (saved) R.string.remote_finish_body else R.string.remote_cancel_body),
             {
                 closing = false

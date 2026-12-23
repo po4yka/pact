@@ -4,10 +4,12 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.retain.RetainedValuesStoreRegistry
+import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.SavedContact
+import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 
 /** The kind of capsule that the send screen sends. */
@@ -39,6 +41,8 @@ enum class InboxMessage {
     Restored,
     NotSendable,
     RotationPending,
+    PairingInterrupted,
+    RecoveryKeyLost,
 }
 
 /**
@@ -54,6 +58,7 @@ data class InboxState(
     val incoming: PreparedRequest? = null,
     /** True when the request of this device waits for an answer. */
     val outgoing: Boolean = false,
+    val outgoingDeadline: SentDeadline? = null,
     /** True when a signed answer waits for the send, until the next review. */
     val answer: Boolean = false,
     /** The message of the last action, or null. */
@@ -67,6 +72,8 @@ data class InboxState(
     val checkHistoryAfterUnlock: Boolean = false,
     internal val historyRef: dev.po4yka.pact.core.ffi.HistoryRef? = null,
 )
+
+@Immutable data class SentDeadline(val freshness: Freshness, val at: Instant)
 
 /** The screen of the request flow that the Requests destination shows (local state only). */
 sealed interface RequestRoute {
@@ -99,8 +106,12 @@ sealed interface RequestRoute {
     /** The review of [request] and its decision [flow]. */
     class Review(val request: PreparedRequest, val flow: DecisionFlow) : RequestRoute
 
-    /** The result of an answer. */
-    class Result(val result: ResponseResult) : RequestRoute
+    /** The result of an answer. [contact] and [request] tell which request it is for. */
+    class Result(
+        val result: ResponseResult,
+        val contact: SavedContact? = null,
+        val request: RequestRecord? = null,
+    ) : RequestRoute
 
     /** The send screen of a capsule of [kind]. */
     data class Send(val kind: SendKind, val contact: SavedContact? = null) : RequestRoute

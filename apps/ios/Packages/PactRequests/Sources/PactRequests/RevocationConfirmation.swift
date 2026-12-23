@@ -25,7 +25,7 @@ struct RevocationConfirmation: ViewModifier {
                             "Pact verified the signature. This phone will block the device below and cancel open requests with it."
                         ),
                         detail: preview.name + "\n" + preview.fingerprint,
-                        action: requestsText("Revoke device"),
+                        action: requestsText("Block device"),
                         destructive: true,
                         identifier: "revocation.confirm"
                     ) {
@@ -34,10 +34,27 @@ struct RevocationConfirmation: ViewModifier {
                         Task { await model.update(.applyRevocation(preview)) }
                     }
                     .privacyCover()
+                    .systemAccent()
                 }
             }
             .onChange(of: model.snapshot == nil) { _, locked in
                 if locked { preview = nil }
             }
+    }
+}
+
+/// The paste button for a signed revocation of a lost device.
+struct RevocationPaste: View {
+    let model: SavedInbox
+    let onPreview: (RevocationPreview?) -> Void
+
+    var body: some View {
+        PasteButton(payloadType: String.self) { values in
+            let text = values.first
+            Task { @MainActor in
+                onPreview(await model.previewRevocation(text.flatMap(RevocationText.decode)))
+            }
+        }
+        .systemAccent()
     }
 }

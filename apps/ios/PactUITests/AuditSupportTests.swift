@@ -95,6 +95,9 @@ nonisolated final class AuditSupportTests: XCTestCase {
         let found = try probeIssues(app)
         XCTAssertEqual(found["probe.inBand"], AuditExclusion.belowBar.rawValue)
         XCTAssertEqual(found["probe.belowBand"], "none")
+        let clear = try Self.labelsInClearView(app)
+        XCTAssertFalse(clear.contains("Pale text in the band"))
+        XCTAssertTrue(clear.contains("Pale text below the band"))
     }
 
     /// The full helper, not only its exclusion rule, fails on the pale
@@ -110,18 +113,22 @@ nonisolated final class AuditSupportTests: XCTestCase {
 
     /// A button below the navigation bar has the label of a bar button and a
     /// fixed font size. The bar-button exclusion does not hide its Dynamic
-    /// Type issue.
+    /// Type issue. The report is not `partialDynamicType`, so the measured
+    /// exclusions of the other tests do not hide a fixed font.
     @MainActor
     func testAFixedSizeButtonBelowTheBarFailsTheDynamicTypeAudit() throws {
         let app = launch("list")
         XCTAssertTrue(app.buttons["probe.button"].waitForExistence(timeout: Self.timeout))
         var found: String?
+        var report: String?
         try app.performAccessibilityAudit(for: .dynamicType) { issue in
             if issue.element?.identifier == "probe.button" {
+                report = issue.compactDescription
                 found = Self.exclusion(app, issue)?.rawValue ?? "none"
             }
             return true
         }
         XCTAssertEqual(found, "none")
+        XCTAssertEqual(report, "Dynamic Type font sizes are unsupported")
     }
 }

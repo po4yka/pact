@@ -47,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -56,6 +57,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.PactBackHandler
 import dev.po4yka.pact.core.designsystem.PactTheme
@@ -159,6 +161,7 @@ private fun CompactPanes(
     val motionEnabled = PactTheme.motionEnabled
     val transitionState = remember { SeekableTransitionState(selection) }
     val scope = rememberCoroutineScope()
+    val forward = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
     LaunchedEffect(selection, motionEnabled) {
         if (motionEnabled) transitionState.animateTo(selection)
         else transitionState.snapTo(selection)
@@ -173,7 +176,7 @@ private fun CompactPanes(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.TopCenter,
         transitionSpec = {
-            val direction = if (targetState == null) -1 else 1
+            val direction = if (targetState == null) -forward else forward
             if (motionEnabled) {
                 (fadeIn(motion.defaultEffectsSpec()) +
                         slideInHorizontally(motion.defaultSpatialSpec()) {

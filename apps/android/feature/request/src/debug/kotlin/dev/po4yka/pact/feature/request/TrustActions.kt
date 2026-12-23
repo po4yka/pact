@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
 import dev.po4yka.pact.core.ffi.TrustEvent
@@ -43,9 +44,9 @@ internal val TrustPermission.label: Int
 private fun identity(link: TrustHistory): String =
     stringResource(
         R.string.policy_devices,
-        link.primaryName,
+        isolated(link.primaryName),
         link.primaryId,
-        link.secondaryName,
+        isolated(link.secondaryName),
         link.secondaryId,
     )
 
@@ -193,6 +194,7 @@ internal fun TrustConfirmation(
 ) {
     AlertDialog(
         onDismissRequest = cancel,
+        title = { Text(stringResource(action)) },
         text = { Text(body, Modifier.verticalScroll(rememberScrollState()).sensitiveData()) },
         confirmButton = {
             ProtectWindow()

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +32,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
 
@@ -250,6 +252,8 @@ internal fun RemoteCheck(
         label = { Text(stringResource(R.string.remote_paste)) },
         modifier = Modifier.fillMaxWidth().sensitiveData(),
         isError = input.error != null,
+        keyboardOptions =
+            KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii),
     )
     TransferButton(R.string.remote_paste_button) { replace(readClipboardText(context).orEmpty()) }
     input.error?.let {

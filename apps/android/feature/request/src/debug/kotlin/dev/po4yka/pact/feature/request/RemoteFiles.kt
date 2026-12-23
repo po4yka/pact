@@ -101,7 +101,7 @@ private fun Recovery(state: RemoteProgress, send: () -> Unit, save: () -> Unit) 
     if (previousFile) DeliverFile(state, send, save)
     else {
         val context = LocalContext.current
-        Text(stringResource(R.string.remote_checks) + " · " + state.method)
+        Text(stringResource(R.string.remote_checks) + " · " + remoteMethod(state.method))
         TransferButton(
             if (state.stage == "introduction") R.string.remote_code1 else R.string.remote_code2,
         ) {

@@ -6,7 +6,7 @@
     <string name="vault_prompt_subtitle">Для операции с ключом используйте биометрию или код устройства.</string>
     <string name="tab_vault">Хранилище</string>
     <string name="shortcut_open">Открыть Pact</string>
-    <string name="shortcut_lock_short">Блокировка</string>
+    <string name="shortcut_lock_short">Заблокировать</string>
     <string name="shortcut_lock_long">Заблокировать хранилище</string>
     <string name="preview_payment">Черновик запроса о переводе</string>
     <string name="contacts_prompt_title">Открыть сохранённые контакты</string>

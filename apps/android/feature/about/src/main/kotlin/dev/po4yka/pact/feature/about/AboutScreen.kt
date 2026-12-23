@@ -21,11 +21,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -52,6 +55,7 @@ internal fun AboutScreen(
     onOpenProfile: (ProfileId) -> Unit,
     selection: ProfileId? = null,
     viewModel: AboutViewModel = hiltViewModel(),
+    onUp: (() -> Unit)? = null,
     bounds: @Composable (String) -> Modifier = { Modifier },
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -61,6 +65,7 @@ internal fun AboutScreen(
         onRetry = viewModel::retry,
         selection = selection,
         bounds = bounds,
+        onUp = onUp,
     )
 }
 
@@ -71,9 +76,14 @@ internal fun AboutContent(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
     selection: ProfileId? = null,
+    onUp: (() -> Unit)? = null,
     bounds: @Composable (String) -> Modifier = { Modifier },
 ) {
-    Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
+    Scaffold(
+        modifier = modifier,
+        topBar = { if (onUp != null) UpBar(onUp) },
+        contentWindowInsets = WindowInsets.safeDrawing,
+    ) { innerPadding ->
         val contentModifier = Modifier.fillMaxSize().consumeWindowInsets(innerPadding)
         when (uiState) {
             AboutUiState.Loading ->
@@ -267,4 +277,20 @@ internal fun ErrorContent(
             }
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun UpBar(onUp: () -> Unit) {
+    TopAppBar(
+        title = {},
+        navigationIcon = {
+            IconButton(onClick = dropUnlessResumed { onUp() }) {
+                Icon(
+                    painterResource(R.drawable.profile_back),
+                    contentDescription = stringResource(R.string.profile_back),
+                )
+            }
+        },
+    )
 }

@@ -5,6 +5,7 @@ package dev.po4yka.pact
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -146,6 +147,21 @@ class TrialActivityTest {
         assertTrue(fixture.model.state.value.hasContact)
         assertTrue(fixture.model.state.value.outgoing)
         assertEquals(1, fixture.opens)
+    }
+
+    @Test
+    fun aRotationWithADarkThemeAndALargeFontKeepsTheActivity() {
+        val controller = resumed()
+        val activity = controller.get()
+        val changed =
+            Configuration(activity.resources.configuration).apply {
+                orientation = Configuration.ORIENTATION_LANDSCAPE
+                uiMode = Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL
+                fontScale = 2f
+            }
+        controller.configurationChange(changed)
+        assertSame(activity, controller.get())
+        assertEquals(0, fixture.session.locks)
     }
 
     @Test

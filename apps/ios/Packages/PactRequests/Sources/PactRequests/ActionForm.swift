@@ -10,9 +10,10 @@
     /// ``PaymentEditor``.
     @Observable
     final class ActionEditor: Identifiable {
-        enum Field { case subject, place, time }
+        enum Field { case subject, place }
         var editing: Field?
         var action = FamilyAction()
+        var date = ActionTime.nextHour(after: .now)
         var mode = ApprovalIntent.actionApproval
         var selected: SavedContact?
         var reviewed: ApprovalTerms?
@@ -23,6 +24,7 @@
         func clear() {
             editing = nil
             action = FamilyAction()
+            date = ActionTime.nextHour(after: .now)
             selected = nil
             reviewed = nil
             checking = false
@@ -47,6 +49,7 @@
                         } header: {
                             Text(requestsText("Ask for approval from"))
                         }
+                        DraftNote()
                         if let reviewed = editor.reviewed {
                             TermsSection(terms: reviewed)
                             confirm(reviewed)
@@ -93,7 +96,8 @@
 
         private var draft: ActionDraft? {
             switch editor.mode {
-            case .actionApproval: .family(editor.action)
+            case .actionApproval:
+                .family(ActionTime.apply(editor.date, to: editor.action))
             case .deviceAdmission:
                 editor.selected.map { .device(.admission, relationshipID: $0.id) }
             case .deviceRevocation:
@@ -128,7 +132,7 @@
             }
             Section {
                 if editor.invalid {
-                    Text(requestsText("Check the name, place and UTC time. Try again."))
+                    Text(directory.failure ?? requestsText("Check the name and place. Try again."))
                 }
                 Button(requestsText("Review request")) {
                     editor.invalid = false
@@ -136,6 +140,7 @@
                     editor.checking = true
                 }
                 .disabled(draft == nil)
+                if draft == nil { Text(requestsText("Select a device to continue.")) }
             }
         }
 
@@ -150,10 +155,16 @@
                 .onChange(of: editor.action.kind) { _, _ in editor.action.subject = "" }
                 field(.subject, editor.action.kind.subjectLabel, text: $editor.action.subject)
                 field(.place, requestsText("Place"), text: $editor.action.place)
-                field(.time, requestsText("Date and time (UTC)"), text: $editor.action.atUTC)
-                    .keyboardType(.numbersAndPunctuation)
+                DatePicker(selection: $editor.date) {
+                    Text(requestsText("Date and time"))
+                }
+                .accessibilityIdentifier("action.date")
             } footer: {
-                Text(requestsText("Enter UTC time in this format, for example 2027-01-31 19:30."))
+                Text(
+                    requestsText(
+                        "Use the time zone of this phone. The request also shows the time in UTC."
+                    )
+                )
             }
         }
 
@@ -194,6 +205,7 @@
         private func confirm(_ terms: ApprovalTerms) -> some View {
             Section {
                 PromptCountLine(prompts: 2)
+                if model.preparing { PreparingRequest() }
                 Button(requestsText("Sign the request")) {
                     guard directory.inbox === model, editor.reviewed == terms, phase == .active,
                         !editor.signing

@@ -27,7 +27,9 @@ import dev.po4yka.pact.core.designsystem.TermsRow
 import dev.po4yka.pact.core.designsystem.TermsValueStyle
 import dev.po4yka.pact.core.designsystem.TrustStatePresentation
 import dev.po4yka.pact.core.designsystem.content
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.designsystem.textLocale
 import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.Freshness
@@ -50,12 +52,14 @@ internal fun ReviewContent(
 ) {
     val request = model.request
     val deadline = deadlineText(request.freshness, request.expiresAt, now)
+    val name =
+        model.contact.localAlias
+            ?: request.requesterFingerprint?.let { stringResource(R.string.request_origin) }
+            ?: request.requester
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
         item {
             ContactHeader(
-                localName =
-                    request.requesterFingerprint?.let { stringResource(R.string.request_origin) }
-                        ?: request.requester,
+                localName = name,
                 deviceName =
                     request.requesterFingerprint?.let {
                         stringResource(R.string.device_reported) + "\n" + model.contact.deviceName
@@ -81,7 +85,7 @@ internal fun ReviewContent(
             item { FactListItem(keyDataWarning()) }
         }
         if (Decision.Approve in request.permittedDecisions) {
-            item { Transferability(request.firstApprovalCommitted) }
+            item { Transferability(model.contact.deviceName, request.firstApprovalCommitted) }
         }
         if (request.authorizationPrompts == TWO_PROMPTS) {
             item { Paragraph(stringResource(R.string.prompts_two)) }
@@ -138,7 +142,7 @@ internal fun LazyListScope.terms(terms: RequestTerms) {
             stringResource(R.string.terms_amount),
             terms.amount,
             style = TermsValueStyle.Amount,
-            spokenValue = spokenAmount(terms.amount, terms.currencyCode, currentLocale()),
+            spokenValue = spokenAmount(terms.amount, terms.currencyCode, textLocale()),
         )
     }
     item {
@@ -181,21 +185,22 @@ private fun keyDataWarning(): StatusContent =
  * before the first committed approval, then one short line. It has no button of its own.
  */
 @Composable
-private fun Transferability(firstApprovalCommitted: Boolean) {
+private fun Transferability(name: String, firstApprovalCommitted: Boolean) {
     if (firstApprovalCommitted) {
-        Paragraph(stringResource(R.string.transfer_short))
+        Paragraph(stringResource(R.string.transfer_short, isolated(name)), Modifier.sensitiveData())
     } else {
         ListItem(
             supportingContent = {
                 Text(
-                    stringResource(R.string.transfer_full_body),
+                    stringResource(R.string.transfer_full_body, isolated(name)),
+                    Modifier.sensitiveData(),
                     style = MaterialTheme.typography.bodyLarge,
                 )
             },
         ) {
             Text(
-                stringResource(R.string.transfer_full_title),
-                Modifier.semantics { heading() },
+                stringResource(R.string.transfer_full_title, isolated(name)),
+                Modifier.semantics { heading() }.sensitiveData(),
                 style = MaterialTheme.typography.titleMedium,
             )
         }

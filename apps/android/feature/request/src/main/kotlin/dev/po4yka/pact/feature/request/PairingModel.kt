@@ -45,6 +45,10 @@ enum class StopReason {
 
 /** The step of the pairing flow that the screen shows (ADR-038, docs/DESIGN.md §5.4). */
 sealed interface PairingStep {
+    /** True while a lock of the session loses the work of both people. */
+    val inProgress: Boolean
+        get() = this != Start && this != Waiting && this !is Stopped
+
     /** The first screen: what the pairing does, and the "Start pairing" action. */
     data object Start : PairingStep
 
@@ -82,6 +86,7 @@ data class PairingState(
     val progress: QrProgress? = null,
     /** True when the camera of the [PairingStep.Scan] step is not allowed. */
     val cameraDenied: Boolean = false,
+    val stopping: Boolean = false,
 )
 
 /**
@@ -104,6 +109,7 @@ class PairingModel(
     private val uncertain: () -> Unit = exit,
     private val restart: () -> Unit = exit,
     private val lockSession: () -> Unit = session::lock,
+    internal val deviceName: DeviceNameDraft? = null,
 ) {
     private val mutableState = MutableStateFlow(PairingState())
     private var busy = false
@@ -118,7 +124,7 @@ class PairingModel(
 
     /** Starts the first exchange: makes the offer of this phone and shows its code. */
     fun start() {
-        if (mutableState.value.step != PairingStep.Start) return
+        if (mutableState.value.step != PairingStep.Start || deviceName?.accept() == false) return
         launchExclusive { begin(1) }
     }
 
@@ -266,6 +272,10 @@ class PairingModel(
         exit()
     }
 
+    fun keepPairing() {
+        mutableState.value = mutableState.value.copy(stopping = false)
+    }
+
     /** A persistent journal needs a new unlock before the next pairing attempt. */
     fun startAgain() {
         if (!scope.isActive || mutableState.value.step !is PairingStep.Stopped) return
@@ -274,17 +284,22 @@ class PairingModel(
 
     /**
      * The back gesture. At the wait it is "Done". At each other step it abandons the pairing: the
-     * session ends and the flow returns to the inbox. While a call runs, it does nothing.
+     * session ends and the flow returns to the inbox. A started pairing needs a second call. While
+     * a call runs, it does nothing.
      */
     fun back() {
         if (busy || !scope.isActive) return
-        if (mutableState.value.step == PairingStep.Waiting) {
-            done()
-            return
+        val current = mutableState.value
+        when {
+            current.step == PairingStep.Waiting -> done()
+            current.step.inProgress && !current.stopping ->
+                mutableState.value = current.copy(stopping = true)
+            else -> {
+                release()
+                if (mutableState.value.step !is PairingStep.Stopped) lockSession()
+                exit()
+            }
         }
-        release()
-        if (mutableState.value.step !is PairingStep.Stopped) lockSession()
-        exit()
     }
 
     /** Drops the QR parts and the reader, and stops the cycle of the parts. */

@@ -9,7 +9,7 @@
         /// Handles a file opened by the system. No file can unlock the journal.
         public func receive(_ url: URL) {
             guard !readingFile, pending == nil, invitation == nil else {
-                invalidFile = true
+                fileWaiting = true
                 return
             }
             let generation = transferGeneration
@@ -54,6 +54,22 @@
         }
     }
 
+    /// Why a second file did not open.
+    struct FileWaitingNote: View {
+        let directory: SavedInbox
+
+        var body: some View {
+            if directory.fileWaiting {
+                Text(
+                    requestsText(
+                        "A file is already waiting. Finish or discard it, then open the new file."
+                    )
+                )
+            }
+        }
+    }
+
+    /// Each sheet belongs to one row. A sheet on the section opens once for each row, then closes.
     struct FileActions: View {
         let directory: SavedInbox
         var inbox: InboxModel?
@@ -68,17 +84,12 @@
                 if directory.invalidFile {
                     Text(requestsText("Could not open the Pact file."))
                 }
+                FileWaitingNote(directory: directory)
                 if directory.readingFile {
                     ProgressView()
                 } else if let pending = directory.pending {
                     if pending.revocation {
-                        Button(requestsText("Check signed revocation")) {
-                            Task {
-                                guard directory.pending?.packet == pending.packet else { return }
-                                preview = await directory.previewRevocation(pending.packet)
-                            }
-                        }
-                        .accessibilityIdentifier("revocation.check")
+                        checkButton(pending)
                     } else if let inbox, let contact = inbox.selectedContact {
                         Text(verbatim: contact.name).font(.headline)
                         Text(verbatim: contact.fingerprint).font(.caption.monospaced())
@@ -91,44 +102,12 @@
                     Button(requestsText("Discard file"), role: .cancel) { directory.pending = nil }
                 } else {
                     Button(requestsText("Open a Pact file")) { importing = true }
-                    if scanner != nil {
+                    if let scanner {
                         if let inbox, inbox.selectedContact != nil, inbox.incoming == nil {
-                            Button(inbox.scanInstruction) { scan = true }
+                            scanButton(inbox, with: scanner)
                         }
-                        Button(requestsText("Receive via Bluetooth")) { nearby = true }
+                        nearbyButton(scanner)
                     }
-                }
-            }
-            .sheet(isPresented: $scan) {
-                if let scanner, let inbox {
-                    QrScan(
-                        scanner: scanner,
-                        kind: inbox.scanKind,
-                        instruction: inbox.scanInstruction
-                    ) { packet in
-                        guard directory.inbox === inbox, directory.canSwitch, inbox.route == .inbox
-                        else { return false }
-                        Task {
-                            guard directory.inbox === inbox, directory.canSwitch,
-                                inbox.route == .inbox
-                            else { return }
-                            await inbox.verify(packet)
-                        }
-                        return true
-                    }
-                }
-            }
-            .sheet(isPresented: $nearby) {
-                if let scanner {
-                    NearbyTransfer(
-                        scanner: scanner,
-                        receive: { data in
-                            guard directory.snapshot != nil,
-                                inbox == nil || inbox === directory.inbox
-                            else { return }
-                            directory.receive(bytes: data)
-                        }
-                    )
                 }
             }
             .fileImporter(
@@ -142,11 +121,60 @@
                 case .failure: directory.invalidFile = true
                 }
             }
+        }
+
+        private func checkButton(_ pending: TrialTransfer) -> some View {
+            Button(requestsText("Check signed revocation")) {
+                Task {
+                    guard directory.pending?.packet == pending.packet else { return }
+                    preview = await directory.previewRevocation(pending.packet)
+                }
+            }
+            .accessibilityIdentifier("revocation.check")
             .modifier(
                 RevocationConfirmation(model: directory, preview: $preview) {
                     directory.pending = nil
                 }
             )
+        }
+
+        private func scanButton(_ inbox: InboxModel, with scanner: PairingScanner) -> some View {
+            Button(inbox.scanInstruction) { scan = true }
+                .sheet(isPresented: $scan) {
+                    QrScan(
+                        scanner: scanner,
+                        kind: inbox.scanKind,
+                        instruction: inbox.scanInstruction
+                    ) { packet in
+                        guard directory.inbox === inbox, directory.canSwitch,
+                            inbox.route == .inbox
+                        else { return false }
+                        Task {
+                            guard directory.inbox === inbox, directory.canSwitch,
+                                inbox.route == .inbox
+                            else { return }
+                            await inbox.verify(packet)
+                        }
+                        return true
+                    }
+                    .systemAccent()
+                }
+        }
+
+        private func nearbyButton(_ scanner: PairingScanner) -> some View {
+            Button(requestsText("Receive via Bluetooth")) { nearby = true }
+                .sheet(isPresented: $nearby) {
+                    NearbyTransfer(
+                        scanner: scanner,
+                        receive: { data in
+                            guard directory.snapshot != nil,
+                                inbox == nil || inbox === directory.inbox
+                            else { return }
+                            directory.receive(bytes: data)
+                        }
+                    )
+                    .systemAccent()
+                }
         }
     }
 #endif

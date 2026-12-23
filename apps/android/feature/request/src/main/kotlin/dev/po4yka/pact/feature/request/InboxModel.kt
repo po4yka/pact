@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.DecisionFailure
+import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
@@ -10,7 +11,9 @@ import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
+import java.time.Duration
 import java.time.Instant
+import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -66,6 +69,20 @@ class InboxModel(
 
     internal fun badgeForSession(post: ((Int, Boolean) -> Unit)?) = directory.badgeForSession(post)
 
+    internal val deviceName = DeviceNameDraft(session)
+
+    /** The key of a saved archive that the user did not confirm yet. */
+    internal val recoveryKey = MutableStateFlow<String?>(null)
+
+    /** Writes an archive also when its screen closes, then shows the key or reports its loss. */
+    internal fun keepRecoveryKey(save: suspend () -> String?) {
+        scope.launch {
+            val key = save() ?: return@launch
+            if (book.value != null) recoveryKey.value = key
+            else mutableState.update { it.copy(message = InboxMessage.RecoveryKeyLost) }
+        }
+    }
+
     /** The state of the inbox. */
     val state: StateFlow<InboxState> = mutableState.asStateFlow()
 
@@ -103,15 +120,18 @@ class InboxModel(
      * a contact, while a request of this device waits, or while a request of the peer is open: the
      * Rust core allows one operation, and it ends the session when a second one starts.
      */
-    fun sendContactCheck() = sendRequest { session.request() }
+    fun sendContactCheck() = sendRequest(Freshness.Interactive) { session.request() }
 
-    private fun sendRequest(sign: suspend () -> ByteArray) {
+    private fun sendRequest(freshness: Freshness, sign: suspend () -> ByteArray) {
         dismissMessage()
         if (!contents.canSend) return
         launchExclusive {
+            val start = Instant.now().truncatedTo(ChronoUnit.SECONDS)
+            val deadline = SentDeadline(freshness, start + freshness.lifetime)
+            contents.forgetDeadline()
             mutableSending.value = true
             try {
-                contents.request(session, sign())
+                contents.request(session, sign(), deadline)
                 mutableRoute.value = RequestRoute.Send(SendKind.Request, book.value?.selected)
             } catch (error: RequestException) {
                 fail(error, InboxMessage.RequestFailed)
@@ -141,7 +161,10 @@ class InboxModel(
         launchExclusive {
             try {
                 if (state.value.outgoing) {
-                    mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
+                    val request = contents.waitingRequest(persistent)
+                    val contact = book.value?.selected
+                    mutableRoute.value =
+                        RequestRoute.Result(contents.accept(session, capsule), contact, request)
                 } else {
                     startReview(session.review(capsule), capsule)
                     directory.refreshHistory(onNewRequest)
@@ -197,12 +220,13 @@ class InboxModel(
     }
 
     private suspend fun beginPairing(engine: PersistentRequests) {
+        val named = engine.hasIdentity()
         engine.beginPairing()
         currentCoroutineContext().ensureActive()
         val known = book.value?.devices?.map { it.deviceId }?.toSet()
         mutableBook.value = null
         contents.clear()
-        openPairing(known)
+        openPairing(known, named)
     }
 
     private fun restartPairing() {
@@ -211,7 +235,7 @@ class InboxModel(
     }
 
     /** [known] has the ids of the contacts before the pairing. Only the pairing keeps them. */
-    private fun openPairing(known: Set<String>? = null) {
+    private fun openPairing(known: Set<String>? = null, named: Boolean = false) {
         dismissMessage()
         if (mutableState.value.hasContact || mutableRoute.value != RequestRoute.Inbox) return
         mutableRoute.value =
@@ -220,6 +244,7 @@ class InboxModel(
                 ::restartPairing,
                 ::storageFailed,
                 ::lockSession,
+                deviceName.takeUnless { named },
             )
     }
 
@@ -290,17 +315,33 @@ class InboxModel(
      * Ends the session and clears all that the model keeps: the host calls it in the background.
      */
     fun lock() {
+        val lost = lossNotice()
         task?.cancel()
         task = null
         busy = false
         mutableSending.value = false
+        recoveryKey.value = null
+        deviceName.reset()
         mutableBook.value = null
         flows.stopReview()
         flows.stopPairing()
         lockSession()
         contents.clear()
+        contents.forgetDeadlines()
         mutableRoute.value = RequestRoute.Inbox
+        mutableState.update { it.copy(message = lost) }
     }
+
+    /** What the user loses with a lock. A second lock keeps the text. */
+    private fun lossNotice(): InboxMessage? =
+        when {
+            recoveryKey.value != null -> InboxMessage.RecoveryKeyLost
+            flows.pairingInProgress -> InboxMessage.PairingInterrupted
+            else ->
+                state.value.message?.takeIf {
+                    it == InboxMessage.RecoveryKeyLost || it == InboxMessage.PairingInterrupted
+                }
+        }
 
     private fun lockSession() {
         badgeForSession(null)
@@ -459,3 +500,10 @@ class InboxModel(
 
 internal val RequestRoute.isDraft: Boolean
     get() = this is RequestRoute.Proposal || this is RequestRoute.Payment
+
+internal val Freshness.lifetime: Duration
+    get() =
+        when (this) {
+            Freshness.Interactive -> Duration.ofMinutes(5)
+            Freshness.Deferred -> Duration.ofHours(24)
+        }

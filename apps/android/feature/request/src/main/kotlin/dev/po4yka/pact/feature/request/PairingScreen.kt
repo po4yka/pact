@@ -38,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -48,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SplitDisc
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PairingCode
 import kotlin.coroutines.CoroutineContext
@@ -80,6 +80,7 @@ data class PairingActions(
     val startAgain: () -> Unit,
     val openSettings: (() -> Unit)? = null,
     val close: (() -> Unit)? = null,
+    val keepPairing: () -> Unit = {},
 ) {
     companion object {
         /** The actions of [model]. */
@@ -100,6 +101,7 @@ data class PairingActions(
                 startAgain = model::startAgain,
                 openSettings = openSettings,
                 close = model::back,
+                keepPairing = model::keepPairing,
             )
     }
 }
@@ -120,7 +122,10 @@ fun PairingScreen(
     modifier: Modifier = Modifier,
     initialMarks: ImmutableSet<Int> = persistentSetOf(),
     qrContext: CoroutineContext = Dispatchers.Default,
+    deviceName: DeviceNameDraft? = null,
 ) {
+    if (state.step.inProgress) KeepScreenOn()
+    if (state.stopping) StopDialog(actions)
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -130,12 +135,11 @@ fun PairingScreen(
             Modifier.fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
-                .then(if (state.step.usesBothPhones) Modifier.keepScreenOn() else Modifier),
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             when (val step = state.step) {
-                PairingStep.Start -> StartStep(actions)
+                PairingStep.Start -> StartStep(actions, deviceName)
                 is PairingStep.Show -> ShowStep(step, state.part, qrMatrix, qrContext, actions)
                 is PairingStep.Scan -> ScanStep(state, scanner, actions)
                 is PairingStep.Compare,
@@ -181,19 +185,6 @@ private fun PairingTopBar(step: PairingStep, close: (() -> Unit)?) {
     )
 }
 
-/** The user looks at two phones and does not touch this one, so the screen must stay on. */
-private val PairingStep.usesBothPhones: Boolean
-    get() =
-        when (this) {
-            is PairingStep.Show,
-            is PairingStep.Scan,
-            is PairingStep.Compare,
-            is PairingStep.Confirm -> true
-            PairingStep.Start,
-            PairingStep.Waiting,
-            is PairingStep.Stopped -> false
-        }
-
 private fun PairingStep.comparedCode(): PairingCode =
     when (this) {
         is PairingStep.Compare -> code
@@ -216,9 +207,10 @@ internal fun StepText(text: String) {
 }
 
 @Composable
-private fun ColumnScope.StartStep(actions: PairingActions) {
+private fun ColumnScope.StartStep(actions: PairingActions, deviceName: DeviceNameDraft?) {
     StepTitle(stringResource(R.string.pairing_start_title))
     StepText(stringResource(R.string.pairing_start_text))
+    deviceName?.let { DeviceNameField(it) }
     Button(actions.start, Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.pairing_start_first))
     }
@@ -289,7 +281,7 @@ private fun ConfirmDialog(deviceName: String, actions: PairingActions) {
         title = { Text(stringResource(R.string.pairing_confirm_title)) },
         text = {
             Text(
-                stringResource(R.string.pairing_confirm_text, deviceName),
+                stringResource(R.string.pairing_confirm_text, isolated(deviceName)),
                 Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
             )
         },

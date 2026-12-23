@@ -69,7 +69,12 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         }
         capture(app, name: "pairing-\(step)-\(configuration.name)")
         try auditInClearView(app) { issue in
-            Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
+            Self.isMeasuredClippedReport(
+                issue,
+                app: app,
+                configuration: configuration,
+                inset: step.hasPrefix("show-") ? Self.showInset : Self.columnInset
+            )
                 || TrialInboxUITests.isMeasuredClippedReport(
                     issue,
                     app: app,
@@ -93,6 +98,10 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     /// iPhone simulators only, which have a compact width in portrait.
     static let columnInset: CGFloat = 36
 
+    /// The inset of the text of the show step in a compact width: only the 16
+    /// points of the page, because this step has no card.
+    static let showInset: CGFloat = 16
+
     /// True for a "Text clipped" report on a text of `measuredClippedTexts`
     /// that its frame holds in full. The audit gives the frame of the lines,
     /// which is only as wide as the longest line, so the check measures the
@@ -102,7 +111,8 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     static func isMeasuredClippedReport(
         _ issue: XCUIAccessibilityAuditIssue,
         app: XCUIApplication,
-        configuration: FlowConfiguration
+        configuration: FlowConfiguration,
+        inset: CGFloat
     ) -> Bool {
         guard issue.auditType == .textClipped, let element = issue.element else { return false }
         let hint = element.identifier == "pairing.compare.hint"
@@ -117,6 +127,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             in: element.frame,
             window: app.windows.firstMatch.frame,
             largeText: configuration.largeText,
+            inset: inset,
             style: hint ? .subheadline : .body
         )
     }
@@ -128,12 +139,13 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         in frame: CGRect,
         window: CGRect,
         largeText: Bool,
+        inset: CGFloat = columnInset,
         style: UIFont.TextStyle = .body
     ) -> Bool {
         let column = CGRect(
-            x: window.minX + columnInset,
+            x: window.minX + inset,
             y: frame.minY,
-            width: window.width - 2 * columnInset,
+            width: window.width - 2 * inset,
             height: frame.height
         )
         guard column.insetBy(dx: -1, dy: 0).contains(frame) else { return false }
@@ -208,6 +220,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             try audit(app, "inbox", configuration, still: "inbox.pair")
             tap(app, "inbox.pair")
             try audit(app, "start", configuration, still: "pairing.start")
+            typeDeviceName(app)
             tap(app, "pairing.start")
             for exchange in 1...2 {
                 try audit(app, "show-\(exchange)", configuration, still: "pairing.show.scan")
@@ -244,6 +257,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         let app = launch("pairing")
         tap(app, "inbox.pair")
         XCTAssertEqual(element(app, "pairing.title").label, "Pair with a contact")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         XCTAssertTrue(text(app, "Show this code").waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(text(app, "Compare code 1 of 2").exists)
@@ -258,6 +272,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         for configuration in Self.configurations {
             let app = launch("pairing", configuration)
             tap(app, "inbox.pair")
+            typeDeviceName(app)
             tap(app, "pairing.start")
             tap(app, "pairing.show.scan")
             tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
@@ -284,11 +299,17 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     func testShowMyCodeLeavesTheScan() throws {
         let app = launch("pairingNoCamera")
         tap(app, "inbox.pair")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         tap(app, "pairing.show.scan")
         let show = element(app, "pairing.scan.showCode")
         XCTAssertTrue(show.waitForExistence(timeout: Self.timeout))
         XCTAssertEqual(show.label, "Show my code")
+        tap(app, "pairing.close")
+        let stop = app.alerts["Stop this pairing?"]
+        XCTAssertTrue(stop.waitForExistence(timeout: Self.timeout))
+        stop.buttons["Continue pairing"].tap()
+        XCTAssertTrue(stop.waitForNonExistence(timeout: Self.timeout))
         show.tap()
         XCTAssertTrue(element(app, "pairing.show.scan").waitForExistence(timeout: Self.timeout))
     }
@@ -299,6 +320,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     func testCancelOnTheDecisionReturnsToTheSecondComparison() throws {
         let app = launch("pairing")
         tap(app, "inbox.pair")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         for _ in 1...2 {
             tap(app, "pairing.show.scan")
@@ -321,6 +343,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         for configuration in Self.configurations {
             let app = launch("pairingNoCamera", configuration)
             tap(app, "inbox.pair")
+            typeDeviceName(app)
             tap(app, "pairing.start")
             tap(app, "pairing.show.scan")
             try audit(app, "no-camera", configuration, still: "pairing.camera.settings")
@@ -357,13 +380,11 @@ extension TrialPairingUITests {
             tap(app, "inbox.pair")
             let field = app.textFields["deviceName.field"].firstMatch
             XCTAssertTrue(field.waitForExistence(timeout: Self.timeout))
-            XCTAssertEqual(field.value as? String, "iPhone", configuration.name)
             let error = element(app, "deviceName.error")
             XCTAssertFalse(error.exists, configuration.name)
-            scrollTo(field, in: app)
-            field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "\n")
+            tap(app, "pairing.start")
             XCTAssertTrue(error.waitForExistence(timeout: Self.timeout), configuration.name)
+            field.typeText("\n")
             XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout))
             app.swipeDown()
             try audit(app, "name-blank", configuration, still: "deviceName.error")
@@ -391,6 +412,7 @@ extension TrialPairingUITests {
         let configuration = FlowConfiguration(name: "ru", russian: true)
         let app = launch("pairingUnsupported", configuration)
         tap(app, "inbox.pair")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         tap(app, "pairing.show.scan")
         try audit(app, "unsupported", configuration, still: "pairing.camera.unavailable")
@@ -428,6 +450,25 @@ extension TrialPairingUITests {
         check("Это устройство не поддерживает сканирование кодов.", style: .body, height: 42.33)
     }
 
+    /// The frame that the audit reported for the show step on iOS 27.2 in CI run
+    /// 50832891790, where the screenshot shows both lines in full. A frame with
+    /// one line less, and a frame outside the text column, are not excluded.
+    func testTheShowStepExclusionKeepsRealClipping() {
+        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
+        let text =
+            "Дайте другому телефону отсканировать этот код с вашего экрана. Не отправляйте его фото."
+        let frame = CGRect(x: 16, y: 186.33, width: 398, height: 42.33)
+        let holds: (CGRect, CGFloat) -> Bool = { frame, inset in
+            Self.holdsInColumn(text, in: frame, window: window, largeText: false, inset: inset)
+        }
+        XCTAssertTrue(holds(frame, Self.showInset))
+        XCTAssertFalse(holds(frame, Self.columnInset))
+        var oneLine = frame
+        oneLine.size.height = 20.33
+        XCTAssertFalse(holds(oneLine, Self.showInset))
+        XCTAssertFalse(holds(frame.offsetBy(dx: 20, dy: 0), Self.showInset))
+    }
+
     @MainActor
     func testAddContactAtMaximumTextSize() throws {
         let app = launch(
@@ -438,6 +479,7 @@ extension TrialPairingUITests {
             ]
         )
         tap(app, "inbox.pair")
+        typeDeviceName(app)
         tap(app, "pairing.start")
         for _ in 1...2 {
             tap(app, "pairing.show.scan")

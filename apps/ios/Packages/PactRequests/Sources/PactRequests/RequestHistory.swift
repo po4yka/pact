@@ -49,6 +49,12 @@ struct RequestHistory: View {
             Button(requestsText("Delete completed history"), role: .destructive) {
                 Task { await model.update(.clearHistory) }
             }
+        } message: {
+            Text(
+                requestsText(
+                    "Copies that you saved or sent outside this list stay where they are. Requests on the other phone stay too."
+                )
+            )
         }
     }
 
@@ -122,15 +128,23 @@ extension JournalRecord.Status {
         case .reviewing: requestsText("Needs review")
         case .approved: requestsText("Approved")
         case .declined: requestsText("Declined")
-        case .cancelled: requestsText("Cancelled")
+        case .cancelled: requestsText("Canceled")
         case .expired: requestsText("Expired")
         case .revoked:
             intent == .contactCheck
                 ? requestsText("Device revoked")
-                : requestsText("Request cancelled because the contact’s device was revoked.")
+                : requestsText("Request canceled because the contact’s device was revoked.")
         case .invalid: requestsText("Invalid reply")
         }
     }
+}
+
+/// The stored method is a channel name in English, or a witness from the core.
+func remoteMethod(_ method: String) -> LocalizedStringResource {
+    #if DEBUG
+        if let chat = RemoteChat(rawValue: method) { return chat.name }
+    #endif
+    return "\(method.isolatedWitness)"
 }
 
 struct RemoteVerificationLabel: View {
@@ -140,8 +154,10 @@ struct RemoteVerificationLabel: View {
     var body: some View {
         if let method {
             Text(requestsText("Remote · Contact checks only"))
-            Text(verbatim: method)
-            if let verifiedAt { Text(verifiedAt, format: .dateTime) }
+            Text(remoteMethod(method))
+            if let verifiedAt {
+                Text(verifiedAt, format: Date.FormatStyle(date: .abbreviated, time: .shortened))
+            }
         }
     }
 }

@@ -139,7 +139,7 @@
         func setCaptured(_ value: Bool) {
             guard value != captured else { return }
             captured = value
-            if value { end() } else { prepare() }
+            if value { end(.capture) } else { prepare() }
         }
 
         /// Ends the session: a manual lock, "End session", the screen lock,
@@ -147,16 +147,16 @@
         /// cancelled and the inbox forgets everything; its next call of the
         /// core makes a new engine, which has no contact. The vault is not
         /// touched here.
-        func end() {
+        func end(_ reason: SavedInbox.LockReason? = nil) {
             timer?.cancel()
             timer = nil
             backgroundSince = nil
-            if let saved = session?.saved { saved.lock() } else { session?.model.lock() }
+            if let saved = session?.saved { saved.lock(reason) } else { session?.model.lock() }
         }
 
         private func endWhenDue() {
             guard let since = backgroundSince else { return }
-            if since.duration(to: now()) >= limit { end() }
+            if since.duration(to: now()) >= limit { end(.background) }
         }
 
         private func arm(_ delay: Duration) {
@@ -173,7 +173,7 @@
             guard let since = backgroundSince else { return }
             let remaining = limit - since.duration(to: now())
             if remaining <= .zero {
-                end()
+                end(.background)
             } else {
                 arm(remaining)
             }

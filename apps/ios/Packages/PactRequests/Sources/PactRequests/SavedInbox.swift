@@ -40,6 +40,9 @@ public final class SavedInbox {
     /// The contact that the last pairing added, until the next operation.
     private(set) var newContact: Data?
     @ObservationIgnored private var arrivalShown = false
+    /// The last packet that this unlocked session sent to each contact, with its reply window. A
+    /// later request to the contact has another packet, so it never gets this window.
+    @ObservationIgnored private var sent: [Data: (packet: Data, freshness: ApprovalFreshness)] = [:]
     private(set) var checkHistoryAfterUnlock = false
 
     private(set) var historyRef: Data?
@@ -54,27 +57,32 @@ public final class SavedInbox {
 
     #if DEBUG
         let badge = PendingBadge()
+        /// A second file arrived while the first one waits. The first file ends this state.
+        var fileWaiting = false
         private(set) var trust = ContactTrust.empty
-        var invitation: Data?
-        var pending: TrialTransfer?
+        /// True while the recovery key of a new archive is on the screen.
+        var archiveKeyPending = false
+        var invitation: Data? { didSet { if invitation == nil { fileWaiting = false } } }
+        var pending: TrialTransfer? { didSet { if pending == nil { fileWaiting = false } } }
         var invalidFile = false
         var readingFile = false
         var transferGeneration: Int { generation }
 
         func previewAction(_ draft: ActionDraft, in model: InboxModel) async -> ApprovalTerms? {
             guard inbox === model else { return nil }
+            failure = nil
             do {
                 return try await session.previewAction(draft)
             } catch {
                 guard inbox === model else { return nil }
                 if case .family = draft, error.reason == nil { return nil }
-                close()
-                failure = (error.reason ?? .unavailable).journalMessage
+                let reason = error.reason ?? .unavailable
+                await recover(from: reason, reason.journalMessage)
                 return nil
             }
         }
 
-        /// A failed journal transaction closes the exchange. Read-only operations keep the selected inbox.
+        /// Read-only operations keep the selected inbox, also after a failure.
         func readOperation(_ action: PortableAction) async -> PortableResult? {
             guard snapshot != nil else { return nil }
             let start = generation
@@ -87,8 +95,10 @@ public final class SavedInbox {
                 return start == generation ? result : nil
             } catch {
                 guard start == generation else { return nil }
-                close()
-                failure = (error as? ApprovalError ?? .internalFailure).journalMessage
+                await recover(
+                    from: error,
+                    (error as? ApprovalError ?? .internalFailure).journalMessage
+                )
                 return nil
             }
         }
@@ -99,6 +109,7 @@ public final class SavedInbox {
             let start = generation
             busy = true
             newContact = nil
+            failure = nil
             defer { if generation == start { busy = false } }
             inbox?.retire()
             inbox = nil
@@ -129,12 +140,32 @@ public final class SavedInbox {
                 return result
             } catch {
                 guard generation == start else { return nil }
-                close()
-                failure = action.failureMessage(for: error)
+                await recover(from: error, action.failureMessage(for: error))
                 return nil
             }
         }
     #endif
+
+    /// A failure closes the exchange of the core, and the session reopens the journal. Keeps the
+    /// directory or the selected inbox on screen when that works, so that the user stays in the
+    /// task. An unknown outcome always locks, because only a fresh unlock can show what was saved.
+    private func recover(from error: any Error, _ message: LocalizedStringResource) async {
+        let start = generation
+        guard snapshot != nil else { return }
+        var open = false
+        if error as? ApprovalError != .outcomeUnknown {
+            if let inbox {
+                open = await inbox.recoverSelection()
+            } else if let next = try? await session.perform(.list, reason: ""),
+                start == generation
+            {
+                open = (try? await loadPolicy(next, after: .list)) != nil
+            }
+        }
+        guard start == generation else { return }
+        if !open { close() }
+        failure = message
+    }
 
     /// Creates a locked directory.
     public init(session: any JournalSession) {
@@ -143,9 +174,28 @@ public final class SavedInbox {
     }
 
     /// Stops prompts and removes every visible value from memory.
-    public func lock() {
+    public func lock(_ reason: LockReason? = nil) {
+        let loss = lossNotice ?? (snapshot == nil ? nil : reason?.text)
         close()
         deviceName = DeviceNameDraft(normalize: session.normalizedDeviceName)
+        failure = loss
+    }
+
+    /// What the user loses with a lock. A second lock keeps the text of the first one.
+    private var lossNotice: LocalizedStringResource? {
+        #if DEBUG
+            if archiveKeyPending {
+                return requestsText(
+                    "Pact locked before you confirmed the recovery key. If you did not store the key, nobody can open the saved archive. Create a new archive."
+                )
+            }
+        #endif
+        if pairing?.inProgress == true {
+            return requestsText(
+                "Pairing stopped because Pact locked. If the new contact is not in the list, start again on both phones."
+            )
+        }
+        return snapshot == nil ? failure : nil
     }
 
     /// Locks after a failed operation. The typed name of this device stays for the next attempt,
@@ -156,6 +206,7 @@ public final class SavedInbox {
         checkHistoryAfterUnlock = false
         #if DEBUG
             badge.stop()
+            archiveKeyPending = false
             trust = .empty
             invitation = nil
             pending = nil
@@ -169,6 +220,7 @@ public final class SavedInbox {
         inbox = nil
         snapshot = nil
         newContact = nil
+        sent = [:]
         failure = nil
         invalidEvent = false
         busy = false
@@ -225,6 +277,10 @@ public final class SavedInbox {
             try await loadPolicy(next, after: action)
         } catch {
             guard start == generation else { return }
+            if snapshot != nil {
+                let message = (error as? ApprovalError ?? .internalFailure).journalMessage
+                return await recover(from: error, message)
+            }
             let retryHistory = checkHistoryAfterUnlock
             let retryRef = historyRef
             close()
@@ -265,12 +321,16 @@ public final class SavedInbox {
                 model.onDecisionSaved = { [weak self] in
                     if let self { badge.refresh(self) }
                 }
-                model.onOutgoing = { [weak self] id, packet in
+                model.onOutgoing = { [weak self, weak model] id, packet in
                     guard let self else { return }
+                    sent[id] = model?.outgoingDeadline.map { (packet, $0.freshness) }
                     CloudAlerts.notifyIfEnabled(relationshipId: id, packet: packet, directory: self)
                 }
             #endif
-            model.restore(selection, records: next.records)
+            let window = sent[selection.contact.id].flatMap {
+                $0.packet == selection.outgoing ? $0.freshness : nil
+            }
+            model.restore(selection, records: next.records, sent: window)
             inbox = model
         } else if case .pair = action {
             let name = next.hasIdentity ? nil : deviceName
@@ -282,6 +342,7 @@ public final class SavedInbox {
 
     private func finishPairing() {
         let saved = pairing?.step == .waiting
+        let untouched = pairing?.began == false
         pairing?.dispose()
         pairing = nil
         if saved {
@@ -293,8 +354,9 @@ public final class SavedInbox {
                 guard generation == start else { return }
                 markNewContact(known)
             }
-        } else {
+        } else if !untouched {
             lock()
+            failure = requestsText("Pairing stopped. Unlock contacts to continue.")
         }
     }
 
@@ -305,6 +367,27 @@ public final class SavedInbox {
         guard added.count == 1 else { return }
         arrivalShown = false
         newContact = added.first?.id
+    }
+}
+
+extension SavedInbox {
+    /// Why Pact locked without a request of the user.
+    public enum LockReason: Sendable {
+        /// The user took a screenshot.
+        case screenshot
+        /// The background stay reached the limit.
+        case background
+        /// The system recorded or shared the screen.
+        case capture
+
+        var text: LocalizedStringResource {
+            switch self {
+            case .screenshot: requestsText("Pact locked because you took a screenshot.")
+            case .background:
+                requestsText("Pact locked because it was in the background for 5 minutes or more.")
+            case .capture: requestsText("Pact locked because the screen was recorded or shared.")
+            }
+        }
     }
 
     /// The new contact on the first call only. The list can appear again, for example after a tab
@@ -329,9 +412,9 @@ public final class SavedInbox {
             return next.revocationPreview
         } catch {
             guard start == generation else { return nil }
-            close()
-            failure = requestsText(
-                "Pact could not verify the signed revocation for a saved device."
+            await recover(
+                from: error,
+                requestsText("Pact could not verify the signed revocation for a saved device.")
             )
             return nil
         }

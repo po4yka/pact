@@ -55,13 +55,23 @@ public struct SavedRequestsHost: View {
 }
 
 extension DirectoryScreen {
+    @ViewBuilder private var unlockActions: some View {
+        Text(
+            model.failure
+                ?? requestsText(
+                    "Contacts and requests are locked. Unlock them to pair with your first contact or to open saved ones."
+                )
+        )
+        unlockButton
+    }
+
     private var unlockButton: some View {
         let check = model.checkHistoryAfterUnlock
         let reference = model.historyRef
         return Button(
             check
                 ? requestsText("Unlock and check history")
-                : requestsText("Open saved contacts and requests")
+                : requestsText("Unlock contacts and requests")
         ) {
             Task {
                 await model.update(.list)
@@ -98,13 +108,17 @@ private struct DirectoryScreen: View {
             if (model.busy && model.snapshot == nil) || model.needsRefresh {
                 ProgressView()
             } else if let snapshot = model.snapshot {
+                if let failure = model.failure { DirectoryFailure(text: failure) }
                 #if DEBUG
                     if model.pending != nil || model.readingFile || model.invalidFile {
                         FileActions(directory: model)
                     }
                 #endif
-                if snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
                 contactActions(snapshot)
+                #if DEBUG
+                    RemoteEntry(model: model, snapshot: snapshot, open: openRemote)
+                #endif
+                if snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
                 #if DEBUG
                     savedContacts(snapshot)
                 #else
@@ -122,14 +136,13 @@ private struct DirectoryScreen: View {
                     if model.pending != nil || model.invitation != nil {
                         Text(requestsText("Unlock to review the file."))
                     }
+                    FileWaitingNote(directory: model)
                     if model.invalidFile { Text(requestsText("Could not open the Pact file.")) }
                 #endif
-                if let failure = model.failure {
-                    Text(failure)
-                }
-                unlockButton
+                unlockActions
             }
         }
+        .tint(Color(uiColor: .label))
         .navigationTitle(
             Text(showRequests == nil ? requestsText("Requests") : requestsText("Contacts"))
         )
@@ -234,12 +247,6 @@ private struct DirectoryScreen: View {
                 showRequests?()
                 Task { await model.update(.pair) }
             }
-            #if DEBUG
-                remoteEntry(snapshot)
-                Text(requestsText("Contact checks only until you meet in person.")).font(
-                    .subheadline
-                )
-            #endif
         }
     }
 
@@ -267,6 +274,7 @@ private struct DirectoryScreen: View {
                 Button(requestsText("Notifications")) { notifications = true }
             } header: {
                 Text(requestsText("Devices and settings"))
+                    .foregroundStyle(Color(uiColor: .label))
             }
         }
     #endif
@@ -334,7 +342,6 @@ private struct DirectoryScreen: View {
                 .font(.headline)
             }
         }
-        .tint(highlighted == contact.id ? Color(uiColor: .label) : nil)
         .accessibilityIdentifier("directory.openContact")
     }
 
@@ -349,7 +356,7 @@ private struct DirectoryScreen: View {
                 }
             #else
                 DisclosureGroup {
-                    Button(requestsText("Revoke device"), role: .destructive) { revoking = contact }
+                    Button(requestsText("Block device"), role: .destructive) { revoking = contact }
                 } label: {
                     Text(requestsText("Contact details and history"))
                 }
@@ -380,14 +387,10 @@ extension DirectoryScreen {
                 Text(requestsText("This is not a Pact revocation code."))
             }
             Text(requestsText("Paste a signed revocation for a lost device."))
-            PasteButton(payloadType: String.self) { values in
-                let text = values.first
-                Task { @MainActor in
-                    preview = await model.previewRevocation(text.flatMap(RevocationText.decode))
-                }
-            }
+            RevocationPaste(model: model) { preview = $0 }
         } header: {
             Text(requestsText("Lost device"))
+                .foregroundStyle(Color(uiColor: .label))
         }
     }
 }
@@ -396,23 +399,6 @@ extension DirectoryScreen {
     extension DirectoryScreen {
         private func openRemote() {
             if remote == nil { remote = RemoteEditor() }
-        }
-
-        private func remoteEntry(_ snapshot: JournalSnapshot) -> some View {
-            Button {
-                openRemote()
-            } label: {
-                if model.invitation != nil {
-                    Text(requestsText("Review received file"))
-                } else if !snapshot.remoteStage.isEmpty {
-                    VStack(alignment: .leading) {
-                        Text(requestsText("Continue exchange"))
-                        Text(RemoteStep(snapshot.remoteStage).title).font(.caption)
-                    }
-                } else {
-                    Text(requestsText("Add a contact remotely"))
-                }
-            }
         }
     }
 #endif

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -30,12 +31,17 @@ import dev.po4yka.pact.core.designsystem.ResultFactItem
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.StatusContent
 import dev.po4yka.pact.core.designsystem.StatusRole
+import dev.po4yka.pact.core.designsystem.TermsRow
+import dev.po4yka.pact.core.designsystem.TermsValueStyle
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.FactStatus
 import dev.po4yka.pact.core.ffi.FactSubject
+import dev.po4yka.pact.core.ffi.RequestKind
+import dev.po4yka.pact.core.ffi.RequestTerms
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResultFact
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
@@ -55,10 +61,15 @@ fun ResultScreen(
     modifier: Modifier = Modifier,
     haptics: Boolean = true,
     remote: String? = null,
+    contact: SavedContact? = null,
+    kind: RequestKind? = null,
+    terms: RequestTerms? = null,
 ) {
     val facts = result.facts.map { it.content() }.toImmutableList()
     val headline = result.headline?.let { facts.getOrNull(it) }
-    val decision = result.verifiedAnswer()?.content()
+    val answer = result.verifiedAnswer()
+    val decision = answer?.content()
+    val declined = result.decision == Decision.Decline
     ResultFeedback(result, facts, haptics)
     Scaffold(
         modifier = modifier,
@@ -79,7 +90,7 @@ fun ResultScreen(
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             if (remote != null)
-                item { SectionTitle(stringResource(R.string.remote_status, remote)) }
+                item { SectionTitle(stringResource(R.string.remote_status, remoteMethod(remote))) }
             if (headline != null) {
                 item { FactHeadline(headline) }
             }
@@ -92,10 +103,34 @@ fun ResultScreen(
                     )
                 }
             }
+            if (declined) item { Paragraph(stringResource(R.string.result_declined_advice)) }
+            if (contact != null) answeredRequest(contact, kind, terms)
             item { SectionTitle(stringResource(R.string.result_facts_title)) }
             items(facts) { ResultFactItem(it) }
         }
     }
+}
+
+/** An old answer must not look like the answer to a different request. */
+private fun LazyListScope.answeredRequest(
+    contact: SavedContact,
+    kind: RequestKind?,
+    terms: RequestTerms?,
+) {
+    item { SectionTitle(stringResource(R.string.result_request_title)) }
+    contact.localAlias?.let { alias ->
+        item { TermsRow(stringResource(R.string.alias_name), alias) }
+    }
+    item { TermsRow(stringResource(R.string.device_reported), contact.name) }
+    item {
+        TermsRow(
+            stringResource(R.string.device_fingerprint),
+            contact.deviceId,
+            style = TermsValueStyle.TabularFigures,
+        )
+    }
+    if (kind == RequestKind.ContactCheck) item { Paragraph(stringResource(R.string.history_check)) }
+    terms?.let { terms(it) }
 }
 
 internal fun ResponseResult.verifiedAnswer(): ResultFact? {

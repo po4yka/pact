@@ -174,7 +174,9 @@
                     onText: scan,
                     onCameraDenied: { denied = $0 }
                 )
-            ).frame(height: denied ? 0 : 330)
+            )
+            .scannerHeight()
+            .frame(height: denied ? 0 : nil)
         }
 
         @ViewBuilder private var status: some View {

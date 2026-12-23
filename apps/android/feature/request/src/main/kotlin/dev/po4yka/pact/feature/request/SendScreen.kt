@@ -76,6 +76,7 @@ fun SendScreen(
                     stringResource(R.string.send_recipient),
                     style = MaterialTheme.typography.titleMedium,
                 )
+                contact.localAlias?.let { DialogTerm(stringResource(R.string.alias_name), it) }
                 DialogTerm(stringResource(R.string.device_reported), contact.name)
                 DialogTerm(stringResource(R.string.device_fingerprint), contact.deviceId)
             }

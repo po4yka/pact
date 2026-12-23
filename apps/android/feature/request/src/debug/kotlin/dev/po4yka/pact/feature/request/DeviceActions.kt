@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.DeviceAssociation
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
@@ -83,9 +84,9 @@ private fun DeviceDialog(
             Text(
                 stringResource(
                     R.string.device_link,
-                    link.primaryName,
+                    isolated(link.primaryName),
                     link.primaryId,
-                    link.secondaryName,
+                    isolated(link.secondaryName),
                     link.secondaryId,
                 ),
                 Modifier.sensitiveData(),
@@ -141,6 +142,7 @@ private fun EnrollmentActions(
         TransferButton(R.string.device_proof) { confirmProof = true }
         if (confirmProof)
             TransferConfirm(
+                R.string.confirm_create_proof,
                 stringResource(R.string.device_proof_confirm, selected.label),
                 {
                     confirmProof = false
@@ -157,6 +159,7 @@ private fun EnrollmentActions(
             )
         OpenDeviceDocument(
             R.string.device_admit,
+            R.string.confirm_sign_link,
             stringResource(R.string.device_admit_confirm, selected.label),
             operation,
         ) { proof ->
@@ -192,9 +195,9 @@ private fun AcceptDeviceLink(
         val phones =
             stringResource(
                 R.string.policy_devices,
-                link.primaryName,
+                isolated(link.primaryName),
                 link.primaryId,
-                link.secondaryName,
+                isolated(link.secondaryName),
                 link.secondaryId,
             )
         TrustConfirmation(
@@ -216,6 +219,7 @@ private fun AcceptDeviceLink(
 @Composable
 internal fun OpenDeviceDocument(
     label: Int,
+    action: Int,
     body: String,
     operation: DirectoryOperation,
     failure: Int = R.string.device_failed,
@@ -234,6 +238,7 @@ internal fun OpenDeviceDocument(
     TransferButton(label, open)
     input?.let { bytes ->
         TransferConfirm(
+            action,
             body,
             {
                 input = null

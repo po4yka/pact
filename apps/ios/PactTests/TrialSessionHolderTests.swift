@@ -282,8 +282,65 @@
     }
 
     /// The request session over the engine of the core.
+    nonisolated final class MemoryJournal: TrialJournal {
+        private let state = Mutex(Data())
+        let closed = Mutex(false)
+
+        func bootID() -> String { "boot" }
+        func load() throws -> Data { state.withLock { $0 } }
+        func close() { closed.withLock { $0 = true } }
+
+        func commit(expected: Data, next: Data) throws {
+            try state.withLock {
+                guard $0 == expected else { throw TrialFailure.stale }
+                $0 = next
+            }
+        }
+    }
+
     @MainActor
     @Suite(.enabled(if: TrialEngines.isCompiled)) struct TrialRequestSessionTests {
+        private func saved(_ journal: MemoryJournal) async throws -> (
+            session: TrialRequestSession, engine: any SavedTrialEngine
+        ) {
+            let signer = PromptFreeTrialSigner()
+            let engine = try await TrialEngines.persistent(
+                signer: signer,
+                journal: journal,
+                authorizationPrompts: 2
+            )
+            return (TrialRequestSession(signer: signer, persistent: true, engine: engine), engine)
+        }
+
+        @Test func callsThatFailTogetherKeepOneOpenSession() async throws {
+            let journal = MemoryJournal()
+            let (session, engine) = try await saved(journal)
+            async let first: Void = session.replace(engine, after: .cancelled)
+            async let second: Void = session.replace(engine, after: .rejected)
+            _ = await (first, second)
+            #expect(!journal.closed.withLock { $0 })
+            _ = try await session.perform(.list, reason: "")
+        }
+
+        @Test func anUnknownOutcomeEndsTheSessionThatAParallelFailureReopened() async throws {
+            let journal = MemoryJournal()
+            let (session, engine) = try await saved(journal)
+            await session.replace(engine, after: .cancelled)
+            await session.replace(engine, after: .outcomeUnknown)
+            #expect(session.engine.withLock { $0 == nil })
+            #expect(journal.closed.withLock { $0 })
+        }
+
+        @Test func aLockAfterAFailureWins() async throws {
+            let journal = MemoryJournal()
+            let (session, engine) = try await saved(journal)
+            async let recovery: Void = session.replace(engine, after: .cancelled)
+            session.lock()
+            await recovery
+            #expect(session.engine.withLock { $0 == nil })
+            #expect(journal.closed.withLock { $0 })
+        }
+
         @Test func aCancelAtTheSecondStepGivesCancelledAndEndsTheSession() async throws {
             let local = TrialRequestSession(signer: PromptFreeTrialSigner(cancelAt: 2))
             let peer = try TrialEngines.make(

@@ -42,7 +42,7 @@ The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the appl
 | Use | iOS | Android |
 | --- | --- | --- |
 | Background, surfaces, text | Semantic system colors | A fixed neutral color scheme of `MaterialTheme`, without dynamic color ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)) |
-| Interactive controls | The system accent color | The neutral primary color role of the scheme |
+| Interactive controls | The system accent color on a filled primary action, the label color on a text button in a list ([§9.2](#92-ios-27-and-liquid-glass)) | The neutral primary color role of the scheme |
 | Trust status | Fixed status colors in `PactDesign` | Fixed status colors in `:core:designsystem` |
 
 - Status colors MUST appear only in a status view ([§3](#3-status-presentation)). A button, an illustration, or a heading MUST NOT use a status color.
@@ -182,7 +182,7 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 | Status view | Symbol, label, detail line | [§3.1](#31-status-view) |
 | Fact list | One status view for each fact of the result | The order of [ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results). A fact that Pact did not verify does not use the `verified` role, for example "A fresh check is necessary" uses `attention`. The trusted display fact shows only when Pact verified the proof |
 | Terms block | The fields of the intent, for example the amount, the currency, the payee, the account, and the purpose | The full values, never truncated ([§2.2](#22-typography)). The currency shows as its ISO 4217 code, not only as a symbol |
-| Contact header | The local name of the contact, the device, and the trust state | The name is the name that the user gave during pairing. A name inside a request does not replace it |
+| Contact header | The private alias of the contact if there is one, the reported device name, and the trust state | The user gives the alias on this device. The device reports its own name during pairing. A name inside a request does not replace them |
 | Decision bar | One button for each permitted decision | [§5.2](#52-review) |
 | Privacy cover (iOS) | An opaque view above the content | [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background). Android has no cover: `FLAG_SECURE` on the window protects the screen ([§14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
 | Empty state | One sentence, at most one action, and an optional symbol or illustration | `ContentUnavailableView` on iOS. An illustration is calm and uses no status color ([§2.1](#21-color)) |
@@ -225,7 +225,7 @@ In the main trial, opening **Contacts** or **Requests** gives access to the save
 
 The review screen shows a `PreparedApproval` ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). Its order is:
 
-1. The contact header identifies the requester. Show the reported device name and the full device fingerprint separately. Keep both out of the question.
+1. The contact header identifies the requester. Show the private alias first, if there is one. Then show the reported device name and the full device fingerprint separately. Keep both out of the question.
 2. One sentence that states the question in plain words.
 3. The terms block.
 4. The facts that the user needs before the decision: the freshness profile, the deadline, and a warning if the key data is not current.
@@ -259,16 +259,17 @@ The text below states the property of [ARCHITECTURE.md §16.4](ARCHITECTURE.md#1
 
 Full text, at item 5 of the review screen, until the user commits the first approval:
 
-> **The person who asked can show your approval to others**
+> **`<device name>` can show your approval to others**
 >
-> When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.
+> When you approve, this device signs your answer. `<device name>` keeps the signed answer and can show it to other people. Those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.
 
 Short line, at item 5 of each later review that has an approve decision:
 
-> The person who asked can show your signed approval to others.
+> `<device name>` can show your signed approval to others.
 
 Rules:
 
+- `<device name>` is the name in the signed card of the requester, in a bidirectional isolate.
 - The text is part of the review screen. It is not a separate step and has no button of its own ([§5.2](#52-review), rule 3 of the confirmation).
 - The Rust core reports in `PreparedApproval` whether the user committed an approval before ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). The vault keeps this fact; its record is open ([§10.1](#101-open-items)). The UI keeps no flag of its own, and Pact stores no state in `UserDefaults` or `SharedPreferences` ([PLATFORM-STACK.md §5](PLATFORM-STACK.md#5-excluded-technologies)).
 - The same pattern as the carrier warning applies: the full text once, then a short line, so that the fact stays visible without habituation to a long text ([§5.5](#55-sending-a-capsule)).
@@ -300,6 +301,8 @@ A decision can need two system prompts in a row, for example one for each key of
 
 Before the list, repeat the first rejected check. If no check failed, repeat the first fact that needs attention, if any. Use the specific reason and the symbol of that fact. When no check failed or needs attention, repeat the confirmed meaning for the same decision above the list. State the intent. For a verified fact, use the verified tone behind the symbol and the normal text color for the label. Keep the full status treatment for a warning or failure. Keep all facts in their original order.
 
+Before the fact list, show the contact and the terms of the request that the answer is for. An old answer must not look like the answer to a different request.
+
 The result screen shows the fact list in the order of [ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results). For the deferred profile, it also shows the delay between the request and the response, and that freshness depends on the clock of the device ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)).
 
 ### 5.4. Pairing
@@ -316,7 +319,7 @@ For multipart QR input, count unique accepted parts for the current code only. S
 
 Keep the device name, its source and the full fingerprint readable at large text sizes. On iOS, let the entire identity block grow in a contact button. The **New contact** mark identifies the entry added by pairing. It does not state how the user verified that device.
 
-On iOS, the user enters the name of the phone on the first step of the first pairing. The field starts with `iPhone`. Remote pairing and the restore of an archive show the same field until the device has a name. The error is a text below the field, and it states what to change. After the first offer the name is fixed, and the field does not show. Android uses the name from the system settings.
+The user enters the name of the phone on the first step of the first pairing. On iOS, the field starts empty, because the system gives only the name `iPhone`, and contacts cannot tell two such phones apart. On Android, the field starts with the device name of the system settings, or empty when that name is only the model. The user sees the name before the first offer sends it. Remote pairing and the restore of an archive show the same field until the device has a name. The error is a text below the field, and it states what to change. After the first offer the name is fixed, and the field does not show.
 
 The pairing screen shows the QR code, or the animated series of QR codes, and one sentence of instruction. It tells the user to scan the code directly from the screen of the contact, not from a photo or a forwarded image ([ARCHITECTURE.md §6.1](ARCHITECTURE.md#61-primary-path-verification-in-person)). Before the confirmation, each user sees whom they add and with which permissions, and confirms this. This confirmation is the decision of pairing (step 8 of §6.1). The screen shows success only after Rust stores the trusted link. While one party waits for the last confirmation, the screen says "Waiting for completion", not "Paired" ([ARCHITECTURE.md §6.2](ARCHITECTURE.md#62-transcript-binding)).
 
@@ -346,7 +349,7 @@ The separate Stage B quorum trial shows the role, scope, two fingerprint checks 
 
 In Stage B, warn that a new session replaces the previous test key and routes. Describe an export as a local handoff. The app cannot confirm delivery or recall a copy.
 
-Show the recipient generation separately from the vault encryption key generation. Ask for confirmation before rotation. Explain that the previous recipient key can only receive for up to 24 hours. A reboot, uncertain clock or another rotation can end this period early. Show a retained generation only as stored state. It is no guarantee of remaining time.
+Show the recipient generation separately from the vault encryption key generation. Ask for confirmation before each rotation. Explain that the previous recipient key can only receive for up to 24 hours. A reboot, uncertain clock or another rotation can end this period early. Show a retained generation only as stored state. It is no guarantee of remaining time.
 
 ## 6. Writing
 
@@ -368,6 +371,7 @@ Languages:
 - A new language comes only as a complete translation of each text, reviewed against [§6](#6-writing) and the Claims rules of [INVARIANTS.md](INVARIANTS.md#claims). A partial translation is not permitted, because the text that Pact supplies on one screen MUST NOT mix two languages. A system component, for example a system authorization prompt or the share sheet, shows its own text in the language of the system.
 - The main applications include English and Russian. Use String Catalogs in each iOS bundle and resource files for both languages on Android. Translate labels, accessibility hints, and prompt reasons. Keep identifiers and the critical values from Rust unchanged.
 - A layout SHOULD use the leading and trailing edges, not left and right, so that a right-to-left language needs no layout change.
+- On a device in a right-to-left language without a translation, the layout mirrors and the text stays in English. The text gives its own direction, not the layout, so that the parts of a critical value and the punctuation of a sentence keep their order. Numbers and dates use the language of the text. A name with right-to-left letters is in a bidirectional isolate when other text is on the same line.
 
 Amounts ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)):
 
@@ -442,6 +446,7 @@ Pact rules:
 - The decision buttons are in the content, after the facts, so that the user reaches them after the terms. They use `.controlSize(.large)` and the same width.
 - The approve button uses `.buttonStyle(.borderedProminent)`. The other decision buttons use `.buttonStyle(.bordered)` ([§5.2](#52-review)).
 - A `.bordered` button uses the label color as its tint. The accent color is only on the filled primary action. The accent text on the gray fill of `.bordered` has a contrast of 2.6:1 in light mode, less than [§2.1](#21-color) permits.
+- A text button in a row of a `List` also uses the label color as its tint. The accent text on the row has a contrast of 3.5:1 in light mode, less than the 4.5:1 of normal text (WCAG 2.2 level AA). A filled control in the list, and a screen that a row opens, keep the system accent.
 - No decision button has `keyboardShortcut(.defaultAction)`. Decline has no role: it does not cancel the screen and it does not destroy data.
 - The confirmation step of an approval ([§5.2](#52-review)) is a sheet, not `confirmationDialog`: the privacy cover covers the root of a sheet, but not a system dialog. The sheet has the privacy cover on its root, the terms, the approve action, and "Cancel". This is an exception to the dialog rule of [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design).
 - Each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`. Under the conditions of the privacy cover, the field loses its focus and the keyboard closes. The field does not get the focus again by itself. Autocorrection and Writing Tools are off. Pact uses no `searchable` field and no text field in an alert. An amount or a payment detail is in a `TextField`, not in a `SecureField`, because the user must read it ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
@@ -544,6 +549,7 @@ The named sections state the rules.
 | Badges | A badge with the count of pending requests on the application icon only when the user turns it on; off by default. No badge on a tab or a destination. No limit on the number of root tabs | Owner | [§5.1](#51-lock-and-start), [§8](#8-excluded-patterns), [§9.2](#92-ios-27-and-liquid-glass) |
 | Status in a bar | The terms and the facts stay in the content layer; a compact status view of the contact can show in the navigation bar or the top app bar | Owner | [§9.1](#91-rules-for-both-platforms) |
 | Names on a root screen | Contact names and device names can show on the root screen of a tab after unlock, if the screen has the privacy cover or `FLAG_SECURE` | Owner, 21 December 2026 | [§9.1](#91-rules-for-both-platforms) |
+| Text buttons in a list on iOS | A text button in a row of a `List` uses the label color as its tint; a filled control in the list, and a screen that a row opens, keep the system accent | Owner, 22 December 2026 | [§2.1](#21-color), [§9.2](#92-ios-27-and-liquid-glass) |
 | Status color on glass | A status color can tint glass only on an element that also shows the text label of the status | Owner | [§9.2](#92-ios-27-and-liquid-glass) |
 | Empty state | A calm illustration without status colors is permitted | Owner | [§4](#4-components), [§9.4](#94-component-mapping) |
 | Flexible app bars | Permitted on each Android screen except the review screen | Owner | [§9.3](#93-android-and-material-3) |

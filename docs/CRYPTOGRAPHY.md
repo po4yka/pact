@@ -138,7 +138,7 @@ signature = Sign(signing_key, message, context)
 valid = Verify(verification_key, message, signature, context)
 ```
 
-Pact selects pure ML-DSA-87 over the full signed object. The context is the fixed non-empty string `Pact-Sign-1` if CryptoKit, Android Keystore, and the Rust backend all accept a context. Otherwise the context is empty, and the domain separation inside the object is sufficient. The device spike of Stage B decides between the two ([ARCHITECTURE.md §18.2](ARCHITECTURE.md#182-stage-b-one-vertical-scenario)). Native providers MUST confirm the selected behavior with test vectors. A silent switch to HashML-DSA or manual prehashing of the data is prohibited.
+Pact selects pure ML-DSA-87 over the full signed object. The context is empty ([decision 2](adr/0049-protocol-freeze.md#decisions)). The label inside the object separates the domains. Native providers MUST confirm the selected behavior with test vectors. A silent switch to HashML-DSA or manual prehashing of the data is prohibited.
 
 Candidate: Pact uses the hedged signing variant of ML-DSA, which FIPS 204 and BSI prefer to the deterministic variant. The platform documentation does not state which variant a native provider uses, so this is an open check for each provider. A deterministic signature also verifies, so verification does not show the variant: a test checks that two signatures of one message are different. The reaction to a provider that signs deterministically is part of the hybrid signature decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). [FIPS 204][s-fips204], [BSI TR-02102-1][s-bsi].
 
@@ -260,12 +260,12 @@ A signature proves access only to the private keys that created it. Pact reports
 
 | Key | Proof that the verifier checks | Pact can report possession |
 | --- | --- | --- |
-| Device management signing keys | The P-256 signature and the ML-DSA-87 signature of the management bundle over the `PairingConfirmation`, which contains the nonces of the two parties | After the two signatures verify against the pinned bundle |
+| Device management signing keys | The P-256 signature and the ML-DSA-87 signature of the management bundle over the `PairingConfirmation`, which contains the nonces of the two parties. In a device admission, the new device signs the acknowledgment with the admission hash and the challenge | After the two signatures verify against the pinned bundle |
 | Approval signing keys | The P-256 signature and the ML-DSA-87 signature of the approval bundle over a possession statement. The statement contains the pairing ID, the transcript hash, and `device_bundle_hash`, and its key usage is not an approval | After the two signatures verify. A signature of the management bundle is not sufficient |
 | Recipient encryption key | The key confirmation with a secret challenge ([ARCHITECTURE.md §6.2](ARCHITECTURE.md#62-transcript-binding)) | After the matching acknowledgment |
 | Trusted confirmation key, if present | The key attestation with the required parameters, and a confirmation proof that this key signed ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)) | After the first valid proof. Before that, the key is registered but not proven |
 
-For a device admission, the admission challenge replaces the pairing nonces. The possession statement of the approval keys needs the user authorization of those keys, so pairing can show a system prompt. The exact formats are part of the pairing decision in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production).
+For a device admission, the admission challenge replaces the pairing nonces. The possession statement of the approval keys needs the user authorization of those keys, so pairing can show a system prompt. The [pairing registry](../protocol/schemas/pairing.md) has the exact formats for pairing. The [admission registry](../protocol/schemas/admission.md) has the formats for a device admission.
 
 ## 5. Data format
 
@@ -289,7 +289,7 @@ In version 1, the preferred behavior is to reject all unknown fields in critical
 
 `C(x)` in this document and in [ARCHITECTURE.md](ARCHITECTURE.md) is this permitted deterministic serialization of `x`.
 
-No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)). The protocol wire codec requires its own strict encoder and decoder. For the local vault, the owner selected minicbor 2.3.1 with the alloc feature. The `pact-codec` wrapper checks widths, definite lengths, bounded fields, exact keys and trailing bytes. The candidate subset is unsigned and negative integers, byte strings, text strings, arrays, and maps with integer keys; the protocol freeze fixes it. The candidate request payload ([protocol/schemas/approval-request.md](../protocol/schemas/approval-request.md)) uses the same wrapper until the protocol freeze selects the wire codec. The fuzz target `approval_request` covers its decoder. The decoder enforces the limits before it allocates, and it checks the canonical encoding. Fuzz tests and property tests cover the codec.
+No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)). For the local vault, the owner selected minicbor 2.3.1 with the alloc feature. The `pact-codec` wrapper checks widths, definite lengths, bounded fields, exact keys and trailing bytes. The candidate subset is unsigned and negative integers, byte strings, text strings, arrays, and maps with integer keys. The wire messages use the same wrapper and a second encoding check ([decision 10](adr/0049-protocol-freeze.md#decisions)). The fuzz target `approval_request` covers the decoder of the request. The decoder enforces the limits before it allocates, and it checks the canonical encoding. Fuzz tests and property tests cover the codec.
 
 ### 5.2. Text and money
 
@@ -297,7 +297,7 @@ An amount is stored as an integer of minor units together with the currency and 
 
 Payment details have their own type: a bank account, a wallet address, a phone identifier, and other variants are not mixed. Normalization depends on the type and MUST NOT change the meaning. For example, it is not permitted to convert all addresses to lowercase unconditionally.
 
-Names and comments are normalized by the selected rule when the object is created. After that, the exact bytes are signed. It is not permitted for the receiving side to silently correct them and show a different text. Control characters and ambiguous bidi characters in critical fields are prohibited or are explicitly visualized by the rules of the schema.
+Pact signs and shows the exact bytes of names and comments. It applies no Unicode normalization form ([decision 11](adr/0049-protocol-freeze.md#decisions)). It is not permitted for the receiving side to silently correct them and show a different text. Control characters and ambiguous bidi characters in critical fields are prohibited or are explicitly visualized by the rules of the schema.
 
 The full significant payment details are available on the confirmation screen. A shortened address or the last four digits can be an additional hint, but not the only display.
 
@@ -309,7 +309,7 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 | --- | ---: |
 | Structured intent | 16 KiB |
 | Usual signed request or response: the signed payload of a capsule without evidence, with the `ToBeSigned` and both signatures | 64 KiB |
-| Capsule with additional proofs | 256 KiB |
+| Capsule with additional proofs. Not in version 1, where a complete capsule has at most 64 KiB ([decision 12](adr/0049-protocol-freeze.md#decisions)) | 256 KiB |
 | Key bundle together with bounded evidence | 128 KiB |
 | Nesting depth | 16 |
 | Fields of one map | 64 |
@@ -335,7 +335,6 @@ DeviceKeyBundleCore {
     approval_signing_bundle
     encryption_key
     trusted_confirmation_key: optional
-    key_usage_constraints
     supported_protocol_profiles
     authorization_policy_version
 }
@@ -407,17 +406,17 @@ The two algorithms sign one logical object. ECDSA applies its defined SHA-256. M
 
 **Both signatures are mandatory.** The verifier accepts the object only if the two signatures are valid for the registered composite bundle.
 
-The [candidate registry](../protocol/schemas/signed-object.md) assigns the values and the encodings of the fields. `intended_recipient_reference` is the member reference of the recipient person, so one signature covers each device of that person.
+The [candidate registry](../protocol/schemas/signed-object.md) assigns the values and the encodings of the fields. `intended_recipient_reference` is the member reference of the recipient person, but in version 1 each device of that person has its own relationship, so one signature covers one device ([additional decision 1](adr/0049-protocol-freeze.md#additional-decisions)).
 
 This composition is weaker than a composite signature scheme. In the terms of RFC 9955, it gives weak non-separability. `signature_profile_id` and `signing_bundle_hash` are inside the signed object, so a Pact verifier rejects an object with one signature, and a key of a different bundle does not verify. But one component signature is still a valid signature of its algorithm over the same bytes for a verifier outside Pact. Composite ML-DSA binds the two signatures more strongly, but it has no pairing of ML-DSA-87 with P-256. Pact keeps this AND composition with P-256, because P-256 is the curve of the ECDSA keys in the Apple Secure Enclave. An external analysis of the composition is a release condition ([ARCHITECTURE.md §17.7](ARCHITECTURE.md#177-external-review)). [RFC 9955][s-rfc9955], [RFC 10073][s-rfc10073].
 
 A component key of a composite signing bundle signs only `ToBeSigned` objects of `Pact-Sign-1`. It MUST NOT sign in a different protocol or format. A Pact verifier MUST NOT accept one component signature alone. The platform flows that need a different signed format use separate keys: the trusted confirmation key ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)), the attested key for pairing ([§14.5](ARCHITECTURE.md#145-verification-of-hardware-attestation)), and the App Attest key ([§13.7](ARCHITECTURE.md#137-app-attest)).
 
-`sender_trust_head` is the version and the hash of the sender's canonical trust state in the identity scope: the device set and the permissions of the sender ([ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events)). It is a candidate field. The identity scope exists from the setup of the device, so an object that is signed during pairing also has a head. An endorsement of a trust event carries the state before the event. The head shows a recipient that a newer state exists or that two states conflict. Its limits are in [ARCHITECTURE.md §11.4](ARCHITECTURE.md#114-limit-of-offline-revocation).
+`sender_trust_head` is the version and the hash of the sender's canonical trust state in the identity scope: the device set and the permissions of the sender ([ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events)). It is a candidate field. The identity scope exists from the setup of the device, so an object that is signed during pairing also has a head. An endorsement of an identity-scope event carries the state before the event. A [self-revocation](../protocol/schemas/trust.md#self-revocation) carries the state at the time of its signature, and the verifier does not compare it. The head shows a recipient that a newer state exists or that two states conflict. Its limits are in [ARCHITECTURE.md §11.4](ARCHITECTURE.md#114-limit-of-offline-revocation).
 
 The main trial exchange pins [version 1](../crates/pact-trial/src/identity.rs) and [checks for a matching head](../crates/pact-trial/src/pair.rs). A [circle report](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can carry a signed self-revocation. It cannot establish that the recipient has all events.
 
-The [introduction](../crates/pact-trial/src/introduction/wire.rs) and [circle](../crates/pact-trial/src/circle.rs) procedures in the main trial use separate management statements with the labels `Pact/Trial/Introduction/1` and `Pact/Trial/Circle/1`. These experimental inputs are outside the candidate `ToBeSigned` registry. They do not satisfy the production signing rule above.
+The [introduction](../crates/pact-trial/src/introduction/wire.rs) and [circle](../crates/pact-trial/src/circle.rs) procedures in the main trial use separate management statements with the labels `Pact/Trial/Introduction/1` and `Pact/Trial/Circle/1`. The [remote pairing](adr/0046-remote-contacts.md) signs a third statement with the label `Pact/RemoteConfirm/1`, also with the approval keys. The witness of an invitation signs the file with its management keys. These experimental inputs are outside the candidate `ToBeSigned` registry. They do not satisfy the production signing rule above.
 
 Hash of the request reference:
 
@@ -448,7 +447,7 @@ Low-S decreases the representation ambiguity, but it does not make a signature a
 
 The request, response, and trust event structures that become `payload` are in [ARCHITECTURE.md §7](ARCHITECTURE.md#7-intent-approval-protocol) and [§11.2](ARCHITECTURE.md#112-governing-events). The pairing transcript and the key confirmation are in [ARCHITECTURE.md §6.2](ARCHITECTURE.md#62-transcript-binding).
 
-An endorsement of an identity-scope trust event is not addressed to one contact. Candidate: in its signed object, `intended_recipient_reference` and `relationship_reference` have a fixed value that means each holder of a pinned bundle of this identity. Thus the same signed event is valid for each contact, and a contact or the holder of a paper copy can forward it without a change. A relationship-scope event keeps the two references of its relationship. The fixed value and its encoding are part of the trust head decision in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production).
+An endorsement of an identity-scope trust event is not addressed to one contact. In its signed object, `intended_recipient_reference` and `relationship_reference` are 32 zero bytes. This value means each holder of a pinned bundle of this identity. Thus the same signed event is valid for each contact, and a contact or the holder of a paper copy can forward it without a change. In a later version, a relationship-scope event keeps the two references of its relationship. The [trust registry](../protocol/schemas/trust.md#event) has the encoding.
 
 The [Stage B quorum trial](../tools/compatibility/approval-exchange/QUORUM.md) implements a two-device permission change and contact forwarding. The candidate state and addressing rules apply only to that trial.
 
@@ -466,9 +465,15 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 | `Pact/VaultRecord/1` | Key derivation of a vault record | [§9.1](#91-record-format) |
 | `Pact/VaultAnchor/1` | Hash of the vault bootstrap in the rollback anchor | [VAULT-AND-ARCHIVE.md](VAULT-AND-ARCHIVE.md#rollback-anchor) |
 | `Pact/TrustEvent/1` | Hash of a trust event body | [ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events) |
+| `Pact/SelfRevocation/1` | Hash of a self-revocation body | [Trust registry](../protocol/schemas/trust.md#self-revocation) |
+| `Pact/Admission/1` | Hash of an admission transcript | [Admission registry](../protocol/schemas/admission.md) |
 | `Pact/TrustState/1` | Hash of the canonical trust state | [ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events) |
+| `Pact/PairingOffer/1`, `Pact/Pairing/1` | Pairing offer and transcript | [Pairing registry](../protocol/schemas/pairing.md) |
+| `Pact/TrustPolicy/1`, `Pact/RelationshipPolicy/1`, `Pact/ResponderSet/1` | Identity policy, request policy and responder set | [Trust registry](../protocol/schemas/trust.md) |
 | `Pact/VoiceKey/1` | Research: derivation of the pairwise voice key | [§13.2](#132-model) |
 | `Pact/VoiceCode/1` | Research: voice code | [§13.2](#132-model) |
+
+The debug trial also uses `Pact/RemoteConfirm/1`, `Pact/Remote/ContactCheck/1`, `Pact/Compare/1`, `Pact/Invite/1`, `Pact/Emergency/1`, `Pact/BLE/1`, `Pact/BLE/Service/1` and the labels that start with `Pact/Trial/`. They are not part of the candidate protocol. [Decision 1](adr/0049-protocol-freeze.md#decisions) moves the trial content under production labels to trial labels. The code does not do this yet.
 
 The candidate manifest uses a separate derived key with the label `Pact/VaultManifest/1`. The [record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) specifies the derivation, authenticated headers, and rollback limits.
 
@@ -744,7 +749,7 @@ The first version does not contain this mode. Version 2 can add it after its sep
 
 For local vault keys, use RustCrypto x-wing 0.1.1 with zeroization enabled. The library clears owned private keys. It does not explicitly clear all temporary buffers used for key expansion. The stored 32 bytes are the private X-Wing seed. Import them directly. Do not apply HPKE `DeriveKeyPair` to an existing seed. Compare the derived public key with its authenticated commitment at each use. Stage B checks this import against its draft-05 vector and opens a sealed response with the previous seed. The approval covers local key management only. It grants no production transport or signing authority.
 
-The [Stage B crate](../tools/compatibility/approval-exchange/Cargo.toml) and [main trial crate](../crates/pact-trial/Cargo.toml) pin hpke 0.15.3 for X-Wing. The [Stage B test](../tools/compatibility/approval-exchange/README.md) checks the draft-05 key derivation against the Go and Apple check. Only Stage B uses rustls-webpki 0.103.17, ring 0.17.14, rustls-pki-types 1.16.0 and der 0.8.3 for Android key attestation. These tests do not complete the evaluation for production.
+The [Stage B crate](../tools/compatibility/approval-exchange/Cargo.toml) and [main trial crate](../crates/pact-trial/Cargo.toml) pin hpke 0.15.3 for X-Wing. The [Stage B test](../tools/compatibility/approval-exchange/README.md) checks the draft-05 key derivation against the Go and Apple check. Only Stage B uses rustls-webpki 0.103.17, ring 0.17.14, rustls-pki-types 1.16.0 and der 0.8.3 for Android key attestation. These tests do not complete the evaluation for production. The owner selected this `hpke` version for the capsules on 22 December 2026 ([decision 3](adr/0049-protocol-freeze.md#decisions)), and its evaluation on phones stays open.
 
 A candidate MUST pass an evaluation of the specific version and the specific modules:
 
@@ -802,7 +807,7 @@ The optimized ARM64 comparison used the public XChaCha20-Poly1305 appendix A.1 v
 
 The RustCrypto AEAD enables explicit cipher key erasure. Pact clears the extract output, the HKDF output block, derived record keys and its owned plaintext buffers. The HMAC outputs are `CtOutput` values, which clear themselves on drop. Platform and library temporaries can survive a return. The upstream constant-time claim for the portable Poly1305 path requires constant-time multiplication. The crates include architecture-specific code and intrinsics. Bundled SQLite also adds native code to both clients. The historical NCC review covered earlier code. These device tests establish interoperability for the tested paths. They do not establish binary-level constant time, memory erasure by the compiler, or a security audit of the pinned releases. [RustCrypto security notes](https://docs.rs/chacha20poly1305/0.11.0/chacha20poly1305/#security-notes)
 
-**Signature verification provider.** On 4 December 2026 the owner selected RustCrypto for the verification of the two signatures of `Pact-Sign-1` ([§7](#7-pact-sign-1-signed-objects)), after the comparison spike of RustCrypto, libcrux and aws-lc-rs. The exact pins are `ml-dsa` 0.1.2 and `p256` 0.14.0 (with `ecdsa` 0.17.1 since 10 December 2026), with their default features disabled. `p256` has only the `ecdsa` feature. The spike, its vectors and the full results are in [the research note](research/2026-12-04-signature-backend-spike.md). The Rust core uses these crates to verify public data. The device signing keys are in the native providers ([ARCHITECTURE.md §13.2](ARCHITECTURE.md#132-secure-enclave-provider), [§14.1](ARCHITECTURE.md#141-hardware-ml-dsa)); a software signing path needs its own decision.
+**Signature verification provider.** On 4 December 2026 the owner selected RustCrypto for the verification of the two signatures of `Pact-Sign-1` ([§7](#7-pact-sign-1-signed-objects)), after the comparison spike of RustCrypto, libcrux and aws-lc-rs. The exact pins are `ml-dsa` 0.1.2 and `p256` 0.14.0 (with `ecdsa` 0.17.1 since 10 December 2026), with their default features disabled. `p256` has only the `ecdsa` feature. The spike, its vectors and the full results are in [the research note](research/2026-12-04-signature-backend-spike.md). The Rust core uses these crates to verify public data. The device signing keys are in the native providers ([ARCHITECTURE.md §13.2](ARCHITECTURE.md#132-secure-enclave-provider), [§14.1](ARCHITECTURE.md#141-hardware-ml-dsa)); a software signing path needs its own decision. The workspace uses `ml-dsa` 0.1.3 since 16 December 2026. Its Wycheproof tests pass, and the owner approved this pin on 22 December 2026 ([decision 4](adr/0049-protocol-freeze.md#decisions)).
 
 | Criterion | Result |
 | --- | --- |
@@ -865,7 +870,7 @@ The other verification levels (protocol attacks, fault injection, device tests, 
 
 The full list of decisions to finalize before production is in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). The rows that concern this document are: the HPKE/X-Wing wire profile, the portable backend, hardware X-Wing, pure ML-DSA, the hybrid signature, management keys, two auth-per-use operations, pairing key confirmation, history, updates of a vulnerable profile, capsule representations, the trust head, self-revocation, the voice code mode, the CBOR codec, the external review, and zeroization.
 
-The project owner decided these questions on 1 December 2026. The register records each decision and the work that stays open. Some decisions still need a device test, for example the ML-DSA context. A construction that this document calls a candidate stays a candidate until Stage A freezes the profile. Before Stage A is complete ([ARCHITECTURE.md §18.1](ARCHITECTURE.md#181-stage-a-freeze-the-protocol)), experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
+The project owner decided these questions on 1 December 2026. The register records each decision and the work that stays open. Some decisions still need a device test, for example the boot identifier. A construction that this document calls a candidate stays a candidate until Stage A freezes the profile. Before Stage A is complete ([ARCHITECTURE.md §18.1](ARCHITECTURE.md#181-stage-a-freeze-the-protocol)), experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
 
 ## 17. Primary sources
 

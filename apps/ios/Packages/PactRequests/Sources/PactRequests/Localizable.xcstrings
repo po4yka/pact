@@ -18,6 +18,91 @@
         }
       }
     },
+    "%@ can show your approval to others" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ can show your approval to others"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ может показать ваше согласие другим"
+          }
+        }
+      }
+    },
+    "%@ can show your signed approval to others." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ can show your signed approval to others."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ может показать другим ваше подписанное согласие."
+          }
+        }
+      }
+    },
+    "A file is already waiting. Finish or discard it, then open the new file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A file is already waiting. Finish or discard it, then open the new file."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другой файл уже ожидает проверки. Завершите её или удалите файл, затем откройте новый."
+          }
+        }
+      }
+    },
+    "Allow Bluetooth access in Settings to transfer the file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Bluetooth access in Settings to transfer the file."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы передать файл, разрешите доступ к Bluetooth в настройках."
+          }
+        }
+      }
+    },
+    "Allow requests from the linked phone?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow requests from the linked phone?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить запросы связанного телефона?"
+          }
+        }
+      }
+    },
     "Ask for consent" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -48,6 +133,431 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разрешить передачу карточки"
+          }
+        }
+      }
+    },
+    "Authorization canceled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authorization canceled"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтверждение отменено"
+          }
+        }
+      }
+    },
+    "Block device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block device"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заблокировать устройство"
+          }
+        }
+      }
+    },
+    "Block this device here?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block this device here?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заблокировать устройство на этом телефоне?"
+          }
+        }
+      }
+    },
+    "Canceled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canceled"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменено"
+          }
+        }
+      }
+    },
+    "Close this request without answering?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close this request without answering?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть этот запрос без ответа?"
+          }
+        }
+      }
+    },
+    "Close without answering" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close without answering"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть без ответа"
+          }
+        }
+      }
+    },
+    "Contacts and requests are locked. Unlock them to pair with your first contact or to open saved ones." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacts and requests are locked. Unlock them to pair with your first contact or to open saved ones."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакты и запросы заблокированы. Разблокируйте их, чтобы добавить первый контакт или открыть сохранённые."
+          }
+        }
+      }
+    },
+    "Continue pairing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue pairing"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
+          }
+        }
+      }
+    },
+    "Copies that you saved or sent outside this list stay where they are. Requests on the other phone stay too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copies that you saved or sent outside this list stay where they are. Requests on the other phone stay too."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копии, которые вы сохранили или отправили, останутся. На другом телефоне запросы тоже сохранятся."
+          }
+        }
+      }
+    },
+    "Device key version %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device key version %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия ключа устройства %@"
+          }
+        }
+      }
+    },
+    "Limit the linked phone to contact checks?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit the linked phone to contact checks?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить связанному телефону только проверки связи?"
+          }
+        }
+      }
+    },
+    "Link these phones?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link these phones?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связать эти телефоны?"
+          }
+        }
+      }
+    },
+    "Live request, open for up to 5 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live request, open for up to 5 minutes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запрос в реальном времени, действует до 5 минут"
+          }
+        }
+      }
+    },
+    "Pact clears this form when you leave the app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact clears this form when you leave the app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact очистит форму, когда вы выйдете из приложения."
+          }
+        }
+      }
+    },
+    "Pact could not prepare the data to send. Go back to the request and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not prepare the data to send. Go back to the request and try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не удалось подготовить данные к отправке. Вернитесь к запросу и повторите попытку."
+          }
+        }
+      }
+    },
+    "Pact locked because it was in the background for 5 minutes or more." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact locked because it was in the background for 5 minutes or more."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact заблокирован, потому что был в фоне 5 минут или дольше."
+          }
+        }
+      }
+    },
+    "Pact locked because the screen was recorded or shared." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact locked because the screen was recorded or shared."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact заблокирован, потому что экран записывали или транслировали."
+          }
+        }
+      }
+    },
+    "Pact locked because you took a screenshot." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact locked because you took a screenshot."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact заблокирован, потому что вы сделали снимок экрана."
+          }
+        }
+      }
+    },
+    "Pairing stopped. Unlock contacts to continue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pairing stopped. Unlock contacts to continue."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сопряжение прервано. Чтобы продолжить, разблокируйте контакты."
+          }
+        }
+      }
+    },
+    "Preparing the request" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing the request"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовка запроса"
+          }
+        }
+      }
+    },
+    "QR code for the other phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR code for the other phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-код для другого телефона"
+          }
+        }
+      }
+    },
+    "Request canceled because the contact’s device was revoked." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request canceled because the contact’s device was revoked."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запрос отменён из-за отзыва устройства контакта."
+          }
+        }
+      }
+    },
+    "Requests with this contact are paused. You cannot send requests or check files for this contact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requests with this contact are paused. You cannot send requests or check files for this contact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запросы с этим контактом приостановлены. Нельзя отправлять запросы и проверять файлы для этого контакта."
+          }
+        }
+      }
+    },
+    "Revoke the linked phone permanently?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoke the linked phone permanently?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отозвать связанный телефон навсегда?"
+          }
+        }
+      }
+    },
+    "Select a device to continue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a device to continue."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы продолжить, выберите устройство."
           }
         }
       }
@@ -307,6 +817,74 @@
         }
       }
     },
+    "Stop here. Do not pay or act on this request. Contact this person in a way that you already know." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop here. Do not pay or act on this request. Contact this person in a way that you already know."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановитесь. Не платите и не действуйте по этому запросу. Свяжитесь с этим человеком уже известным вам способом."
+          }
+        }
+      }
+    },
+    "Stop pairing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop pairing"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прервать"
+          }
+        }
+      }
+    },
+    "Stop this pairing?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop this pairing?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прервать сопряжение?"
+          }
+        }
+      }
+    },
+    "The code changes several times a second. Point the camera of the other phone at this screen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code changes several times a second. Point the camera of the other phone at this screen."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код меняется несколько раз в секунду. Наведите камеру другого телефона на этот экран."
+          }
+        }
+      }
+    },
     "The count is visible outside Pact until the journal locks. It includes only requests you need to answer." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -358,6 +936,40 @@
         }
       }
     },
+    "The device approved the proposed family action. This does not show that it took place." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device approved the proposed family action. This does not show that it took place."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство подтвердило согласие на семейное действие. Это не означает, что действие выполнено."
+          }
+        }
+      }
+    },
+    "The system prompt was canceled. Try again when you are ready." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The system prompt was canceled. Try again when you are ready."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системный запрос был отменён. Повторите попытку, когда будете готовы."
+          }
+        }
+      }
+    },
     "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update only to contacts who know both phones." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -387,7 +999,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Связь устройств"
+            "value" : "Привязка устройств"
           }
         }
       }
@@ -477,6 +1089,57 @@
         }
       }
     },
+    "This phone will reject requests and replies from the device below and close open requests with it. You cannot undo this. The contact and other phones do not get a message." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This phone will reject requests and replies from the device below and close open requests with it. You cannot undo this. The contact and other phones do not get a message."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот телефон будет отклонять запросы и ответы указанного ниже устройства и закроет открытые запросы с ним. Отменить это нельзя. Контакт и другие телефоны не получат сообщения."
+          }
+        }
+      }
+    },
+    "Unlock contacts and requests" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock contacts and requests"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разблокировать контакты и запросы"
+          }
+        }
+      }
+    },
+    "Up to 34 Latin letters and digits. Pact removes spaces." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to 34 Latin letters and digits. Pact removes spaces."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До 34 латинских букв и цифр. Pact удалит пробелы."
+          }
+        }
+      }
+    },
     "Updates missing. Ask for version %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -540,7 +1203,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Связь устройств заблокирована"
+            "value" : "Привязка устройств заблокирована"
           }
         }
       }
@@ -574,7 +1237,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверьте файл и сначала примите подписанную связь устройств."
+            "value" : "Проверьте файл и сначала примите подписанную привязку устройств."
           }
         }
       }
@@ -591,7 +1254,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Передавайте файлы обновлений только контактам, которые знают оба телефона. Откройте версию 2 как подписанную связь. Без обмена телефон может пропустить изменения."
+            "value" : "Передавайте файлы обновлений только контактам, которые знают оба телефона. Откройте версию 2 как подписанную привязку. Без обмена телефон может пропустить изменения."
           }
         }
       }
@@ -677,6 +1340,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Передать обновление доверия"
+          }
+        }
+      }
+    },
+    "Use 1 to 34 Latin letters and digits for the account." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use 1 to 34 Latin letters and digits for the account."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите счёт: от 1 до 34 латинских букв и цифр."
+          }
+        }
+      }
+    },
+    "Use a shorter name, with single spaces and no hidden characters." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use a shorter name, with single spaces and no hidden characters."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите имя короче, с одиночными пробелами и без скрытых символов."
           }
         }
       }
@@ -796,23 +1493,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Немедленно закрыть старые маршруты"
-          }
-        }
-      }
-    },
-    "Device key generation %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Device key generation %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поколение ключа устройства %@"
           }
         }
       }
@@ -2772,23 +3452,6 @@
         }
       }
     },
-    "Live request" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live request"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запрос в реальном времени"
-          }
-        }
-      }
-    },
     "Deferred request. Its freshness depends on the clock of this device." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2818,7 +3481,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Данные ключей могут быть устаревшими"
+            "value" : "Данные ключей могли устареть"
           }
         }
       }
@@ -2840,53 +3503,53 @@
         }
       }
     },
-    "The person who asked can show your approval to others" : {
+    "When you approve, this device signs your answer. %@ keeps the signed answer and can show it to other people. Those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The person who asked can show your approval to others"
+            "value" : "When you approve, this device signs your answer. %@ keeps the signed answer and can show it to other people. Those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тот, кто спросил, может показать ваше согласие другим"
+            "value" : "Когда вы соглашаетесь, это устройство подписывает ваш ответ. %@ сохраняет подписанный ответ и может показать его другим людям. Они могут проверить, что ответ подписало это устройство. Pact не может отозвать подписанный ответ. Pact не решает, имеет ли подписанный ответ юридическую силу."
           }
         }
       }
     },
-    "When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect." : {
+    "You and your contact must then start again with a new code." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect."
+            "value" : "You and your contact must then start again with a new code."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Когда вы соглашаетесь, это устройство подписывает ваш ответ. Тот, кто спросил, сохраняет подписанный ответ. Он может показать его другим людям, и они могут проверить, что ответ подписало это устройство. Pact не может отозвать подписанный ответ. Pact не решает, имеет ли подписанный ответ юридическую силу."
+            "value" : "Вам и контакту придётся начать заново с новым кодом."
           }
         }
       }
     },
-    "The person who asked can show your signed approval to others." : {
+    "You cannot open this request again. The contact gets no answer. History keeps a record." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The person who asked can show your signed approval to others."
+            "value" : "You cannot open this request again. The contact gets no answer. History keeps a record."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тот, кто спросил, может показать другим ваше подписанное согласие."
+            "value" : "Снова открыть этот запрос нельзя. Контакт не получит ответа. Запись останется в истории."
           }
         }
       }
@@ -3129,40 +3792,6 @@
         }
       }
     },
-    "Authorization cancelled" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Authorization cancelled"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Подтверждение отменено"
-          }
-        }
-      }
-    },
-    "The system prompt was cancelled." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The system prompt was cancelled."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Системный запрос был отменён."
-          }
-        }
-      }
-    },
     "Authorization timed out" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3176,23 +3805,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Время подтверждения истекло"
-          }
-        }
-      }
-    },
-    "The system prompt closed after its time limit." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The system prompt closed after its time limit."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Системный запрос закрылся по истечении времени."
           }
         }
       }
@@ -3214,23 +3826,6 @@
         }
       }
     },
-    "This device cannot confirm your identity now." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This device cannot confirm your identity now."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Это устройство сейчас не может подтвердить вашу личность."
-          }
-        }
-      }
-    },
     "Pact could not sign the answer" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3248,23 +3843,6 @@
         }
       }
     },
-    "Pact had an internal error." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact had an internal error."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В Pact произошла внутренняя ошибка."
-          }
-        }
-      }
-    },
     "Authorization failed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3278,23 +3856,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подтверждение не удалось"
-          }
-        }
-      }
-    },
-    "The device could not confirm your identity." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The device could not confirm your identity."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Устройство не смогло подтвердить вашу личность."
           }
         }
       }
@@ -3346,23 +3907,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Срок запроса истёк"
-          }
-        }
-      }
-    },
-    "The deadline passed before the answer was ready." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The deadline passed before the answer was ready."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Срок истёк до того, как ответ был готов."
           }
         }
       }
@@ -4739,23 +5283,6 @@
         }
       }
     },
-    "You add the device %@ as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You add the device “%@” as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы добавляете устройство «%@» как контакт. Вы сможете отправлять ему проверки связи, а оно — вам. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком."
-          }
-        }
-      }
-    },
     "Add contact" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5028,23 +5555,6 @@
         }
       }
     },
-    "Open saved contacts and requests" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open saved contacts and requests"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Открыть сохранённые контакты и запросы"
-          }
-        }
-      }
-    },
     "Create a revocation for this device" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5079,23 +5589,6 @@
         }
       }
     },
-    "The operation failed. Unlock and check the saved state." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The operation failed. Unlock and check the saved state."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Действие не выполнено. Разблокируйте приложение и проверьте сохранённые данные."
-          }
-        }
-      }
-    },
     "Contacts" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5109,57 +5602,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Контакты"
-          }
-        }
-      }
-    },
-    "Revoke this device here?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revoke this device here?"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отозвать доверие к устройству на этом телефоне?"
-          }
-        }
-      }
-    },
-    "Revoke device" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revoke device"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отозвать доверие"
-          }
-        }
-      }
-    },
-    "Pact will reject new requests and replies from the device below on this phone." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact will reject new requests and replies from the device below on this phone."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "На этом телефоне Pact будет отклонять новые запросы и ответы от указанного ниже устройства."
           }
         }
       }
@@ -5453,23 +5895,6 @@
         }
       }
     },
-    "Cancelled" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelled"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отменено"
-          }
-        }
-      }
-    },
     "Expired" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5483,23 +5908,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Срок истёк"
-          }
-        }
-      }
-    },
-    "Request cancelled because the contact’s device was revoked." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Request cancelled because the contact’s device was revoked."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запрос отменён из-за отзыва устройства контакта."
           }
         }
       }
@@ -6111,7 +6519,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подтвердите связь устройств"
+            "value" : "Подтвердите привязку устройств"
           }
         }
       }
@@ -6162,7 +6570,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось проверить или сохранить связь устройств."
+            "value" : "Не удалось проверить или сохранить привязку устройств."
           }
         }
       }
@@ -6179,7 +6587,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сначала выполните сопряжение телефонов при личной встрече. Связь устройств не переносит контакты или разрешения."
+            "value" : "Сначала выполните сопряжение телефонов при личной встрече. Привязка не переносит контакты или разрешения."
           }
         }
       }
@@ -6230,7 +6638,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Новый телефон · Создать подтверждение"
+            "value" : "Новый телефон · Создать доказательство"
           }
         }
       }
@@ -6247,7 +6655,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Основной телефон · Открыть подтверждение"
+            "value" : "Основной телефон · Открыть доказательство"
           }
         }
       }
@@ -6264,7 +6672,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открыть подписанную связь"
+            "value" : "Открыть подписанную привязку"
           }
         }
       }
@@ -6281,7 +6689,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отправьте подтверждение на основной телефон. Затем откройте подписанную им связь на новом телефоне."
+            "value" : "Отправьте доказательство на основной телефон. Затем откройте подписанную им привязку на новом телефоне."
           }
         }
       }
@@ -6315,7 +6723,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохранить подтверждение"
+            "value" : "Сохранить доказательство"
           }
         }
       }
@@ -6332,7 +6740,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохранить подписанную связь"
+            "value" : "Сохранить подписанную привязку"
           }
         }
       }
@@ -6349,7 +6757,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отправить подтверждение"
+            "value" : "Отправить доказательство"
           }
         }
       }
@@ -6366,7 +6774,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отправить подписанную связь"
+            "value" : "Отправить подписанную привязку"
           }
         }
       }
@@ -6383,7 +6791,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Создать подтверждение для моего второго телефона"
+            "value" : "Создать доказательство для моего второго телефона"
           }
         }
       }
@@ -6490,23 +6898,6 @@
         }
       }
     },
-    "Write down this key and store it separately from the file. Pact cannot show it again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Write down this key and store it separately from the file. Pact cannot show it again."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запишите ключ и храните его отдельно от файла. Pact не сможет показать его повторно."
-          }
-        }
-      }
-    },
     "Save encrypted archive" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6520,23 +6911,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранить зашифрованный архив"
-          }
-        }
-      }
-    },
-    "Hide key" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hide key"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скрыть ключ"
           }
         }
       }
@@ -7493,23 +7867,6 @@
         }
       }
     },
-    "Check the name, place and UTC time. Try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check the name, place and UTC time. Try again."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверьте имя, место и время по UTC. Повторите попытку."
-          }
-        }
-      }
-    },
     "Pick up a child" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7557,40 +7914,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Я хочу"
-          }
-        }
-      }
-    },
-    "Enter UTC time in this format, for example 2027-01-31 19:30." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter UTC time in this format, for example 2027-01-31 19:30."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Введите дату и время по UTC. Пример формата — 2027-01-31 19:30."
-          }
-        }
-      }
-    },
-    "The device approved the proposed family action." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The device approved the proposed family action."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Устройство одобрило предложенное семейное действие."
           }
         }
       }
@@ -8581,23 +8904,6 @@
         }
       }
     },
-    "Use 1 to 34 Latin letters and digits for the account, without spaces." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use 1 to 34 Latin letters and digits for the account, without spaces."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Введите номер счёта без пробелов. Используйте от 1 до 34 латинских букв и цифр."
-          }
-        }
-      }
-    },
     "Enter the payment purpose on one line. Remove any hidden formatting." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8632,23 +8938,6 @@
         }
       }
     },
-    "Enter 64 characters without spaces. Use 0–9 and lowercase a–f." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter 64 characters without spaces. Use 0–9 and lowercase a–f."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Введите 64 знака без пробелов. Используйте цифры 0–9 и строчные латинские буквы a–f."
-          }
-        }
-      }
-    },
     "%lld of 64 characters" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8662,23 +8951,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Введено знаков: %lld из 64"
-          }
-        }
-      }
-    },
-    "The key contains an invalid character. Check the case and remove spaces." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The key contains an invalid character. Check the case and remove spaces."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В ключе недопустимый знак. Проверьте регистр букв и удалите пробелы."
           }
         }
       }
@@ -8713,23 +8985,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Например, 1200,50. Без разделителей тысяч."
-          }
-        }
-      }
-    },
-    "Up to 34 Latin letters and digits, without spaces." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to 34 Latin letters and digits, without spaces."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "До 34 латинских букв и цифр без пробелов."
           }
         }
       }
@@ -8900,23 +9155,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Это имя видите только вы. По нему нельзя проверить устройство."
-          }
-        }
-      }
-    },
-    "Use up to 64 UTF-8 bytes, single spaces and visible characters." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use up to 64 UTF-8 bytes, single spaces and visible characters."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Введите до 64 байт в UTF-8. Используйте видимые символы и одиночные пробелы."
           }
         }
       }
@@ -10043,19 +10281,19 @@
         }
       }
     },
-    "Check the file and step. Unlock again if necessary. Ask for the original attachment." : {
+    "Check the file and step. Ask for the original attachment." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check the file and step. Unlock again if necessary. Ask for the original attachment."
+            "value" : "Check the file and step. Ask for the original attachment."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверьте файл и шаг обмена. При необходимости разблокируйте список снова. Попросите исходное вложение."
+            "value" : "Проверьте файл и шаг. Попросите прислать исходное вложение."
           }
         }
       }
@@ -10174,7 +10412,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ответ подписан. Отправьте его."
+            "value" : "Ответ подписан. Передайте его отправителю."
           }
         }
       }
@@ -10497,7 +10735,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сервис отправки знает получателя."
+            "value" : "Приложение видит, кому вы отправляете данные Pact."
           }
         }
       }
@@ -10604,23 +10842,6 @@
         }
       }
     },
-    "Your contacts see this name. You cannot change it later." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your contacts see this name. You cannot change it later."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Это имя видят ваши контакты. Изменить его позже нельзя."
-          }
-        }
-      }
-    },
     "Enter a name." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10685,6 +10906,431 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новый контакт"
+          }
+        }
+      }
+    },
+    "Pairing stopped because Pact locked. If the new contact is not in the list, start again on both phones." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pairing stopped because Pact locked. If the new contact is not in the list, start again on both phones."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создание пары остановлено, потому что Pact заблокирован. Если нового контакта нет в списке, начните заново на обоих телефонах."
+          }
+        }
+      }
+    },
+    "Did you store the recovery key?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you store the recovery key?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы сохранили ключ восстановления?"
+          }
+        }
+      }
+    },
+    "I stored the key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I stored the key"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ сохранён"
+          }
+        }
+      }
+    },
+    "Nobody can open the archive without this key. Pact cannot show it again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody can open the archive without this key. Pact cannot show it again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без этого ключа никто не откроет архив. Pact не сможет показать его снова."
+          }
+        }
+      }
+    },
+    "Write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запишите ключ и храните его отдельно от файла. Pact не сможет показать его снова. Если Pact заблокируется до того, как вы сохраните ключ, создайте новый архив."
+          }
+        }
+      }
+    },
+    "Enter the 64 characters. Use 0–9 and lowercase a–f. You can include spaces." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the 64 characters. Use 0–9 and lowercase a–f. You can include spaces."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите 64 символа: цифры 0–9 и строчные буквы a–f. Пробелы допустимы."
+          }
+        }
+      }
+    },
+    "The key contains an invalid character. Use only 0–9 and lowercase a–f." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key contains an invalid character. Use only 0–9 and lowercase a–f."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В ключе есть недопустимый символ. Используйте только цифры 0–9 и строчные буквы a–f."
+          }
+        }
+      }
+    },
+    "Enter a name that your contacts recognize, for example “Anna’s iPhone”. You cannot change it later." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a name that your contacts recognize, for example “Anna’s iPhone”. You cannot change it later."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите узнаваемое имя, например «iPhone Анны». Изменить его нельзя."
+          }
+        }
+      }
+    },
+    "You add the device “%@” as a contact. You can send each other contact checks, payment questions and action proposals. Each answer needs a confirmation on the phone that answers. Add it only if you compared both codes with this person in front of you." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You add the device “%@” as a contact. You can send each other contact checks, payment questions and action proposals. Each answer needs a confirmation on the phone that answers. Add it only if you compared both codes with this person in front of you."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы добавляете устройство «%@» как контакт. Вы сможете отправлять друг другу проверки связи, вопросы о платежах и предложения действий. Каждый ответ нужно подтвердить на телефоне, который отвечает. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком."
+          }
+        }
+      }
+    },
+    "A contact check asks the other phone to confirm that it is still the phone you paired with. It does not identify the person who holds it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A contact check asks the other phone to confirm that it is still the phone you paired with. It does not identify the person who holds it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка связи просит другой телефон подтвердить, что это тот же телефон, с которым вы создали пару. Она не определяет, кто держит телефон в руках."
+          }
+        }
+      }
+    },
+    "Pact could not open this message. Check the selected contact and the message." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not open this message. Check the selected contact and the message."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не удалось открыть сообщение. Проверьте выбранный контакт и сообщение."
+          }
+        }
+      }
+    },
+    "Pact could not make the request. Check the selected contact and its open requests." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not make the request. Check the selected contact and its open requests."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не удалось создать запрос. Проверьте выбранный контакт и его открытые запросы."
+          }
+        }
+      }
+    },
+    "Check the name and place. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the name and place. Try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте имя и место. Повторите попытку."
+          }
+        }
+      }
+    },
+    "Date and time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date and time"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата и время"
+          }
+        }
+      }
+    },
+    "Date and time on this phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date and time on this phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата и время на этом телефоне"
+          }
+        }
+      }
+    },
+    "Use the time zone of this phone. The request also shows the time in UTC." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the time zone of this phone. The request also shows the time in UTC."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Укажите время в часовом поясе этого телефона. В запросе будет показано и время по UTC."
+          }
+        }
+      }
+    },
+    "The system prompt closed after its time limit. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The system prompt closed after its time limit. Try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системный запрос закрылся по истечении времени. Повторите попытку."
+          }
+        }
+      }
+    },
+    "This device cannot confirm your identity now. Check the passcode and Face ID in Settings, then try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device cannot confirm your identity now. Check the passcode and Face ID in Settings, then try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это устройство сейчас не может подтвердить вашу личность. Проверьте код-пароль и Face ID в Настройках и повторите попытку."
+          }
+        }
+      }
+    },
+    "The device could not confirm your identity. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device could not confirm your identity. Try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство не смогло подтвердить вашу личность. Повторите попытку."
+          }
+        }
+      }
+    },
+    "Too many attempts. Lock the device, unlock it with its passcode, then try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too many attempts. Lock the device, unlock it with its passcode, then try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком много попыток. Заблокируйте устройство, разблокируйте его код-паролем и повторите попытку."
+          }
+        }
+      }
+    },
+    "Pact could not finish the operation. Check the saved contacts and requests, then try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not finish the operation. Check the saved contacts and requests, then try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не удалось завершить действие. Проверьте сохранённые контакты и запросы и повторите попытку."
+          }
+        }
+      }
+    },
+    "Pact had an internal error. Try again. If it repeats, restart Pact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact had an internal error. Try again. If it repeats, restart Pact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Pact произошла внутренняя ошибка. Повторите попытку. Если ошибка повторится, перезапустите Pact."
+          }
+        }
+      }
+    },
+    "The deadline passed before the answer was ready. Ask the requester for a new request." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The deadline passed before the answer was ready. Ask the requester for a new request."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Срок истёк до того, как ответ был готов. Попросите отправителя прислать новый запрос."
+          }
+        }
+      }
+    },
+    "Your request" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your request"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш запрос"
+          }
+        }
+      }
+    },
+    "Pact locked before you confirmed the recovery key. If you did not store the key, nobody can open the saved archive. Create a new archive." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact locked before you confirmed the recovery key. If you did not store the key, nobody can open the saved archive. Create a new archive."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact заблокировался до того, как вы подтвердили сохранение ключа восстановления. Если вы не сохранили ключ, никто не откроет сохранённый архив. Создайте новый архив."
           }
         }
       }

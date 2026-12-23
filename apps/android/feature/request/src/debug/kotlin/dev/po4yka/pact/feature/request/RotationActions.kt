@@ -115,6 +115,7 @@ private fun OpenRotationDocument(
 ) {
     OpenDeviceDocument(
         R.string.rotation_open,
+        R.string.confirm_accept_file,
         contact.label + "\n" + stringResource(R.string.rotation_open_note),
         operation,
         failure = R.string.rotation_failure,

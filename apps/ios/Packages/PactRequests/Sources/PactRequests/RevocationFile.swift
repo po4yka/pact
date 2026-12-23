@@ -5,6 +5,7 @@
     import PactCoreFFI
     import SwiftUI
 
+    /// The sheet belongs to one row. A sheet on the group opens once for each row, then closes.
     struct RevocationFile: View {
         let data: Data
         @Environment(\.nearbyScanner) private var scanner
@@ -25,16 +26,14 @@
                     Button(requestsText("Share Pact file")) {
                         TransferFile(bytes, type: .capsule).share()
                     }
-                    if scanner != nil {
+                    if let scanner {
                         Button(requestsText("Send via Bluetooth")) { nearby = true }
+                            .sheet(isPresented: $nearby) {
+                                NearbyTransfer(scanner: scanner, send: { bytes }).systemAccent()
+                            }
                     }
                 }
                 .modifier(TransferExport(document: $document))
-                .sheet(isPresented: $nearby) {
-                    if let scanner {
-                        NearbyTransfer(scanner: scanner, send: { bytes })
-                    }
-                }
             }
         }
     }

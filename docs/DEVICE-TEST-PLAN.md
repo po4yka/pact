@@ -54,6 +54,7 @@ Use the [simulator follow-up](ROADMAP.md#follow-up-to-the-simulator-checks) for 
 | B2 | With a supported Android responder and iOS verifier, follow [Protected Confirmation](../tools/compatibility/approval-exchange/ATTESTATION.md). Repeat with unavailable or stale evidence. | Record the proof status. A failed required proof cannot yield a trusted decision. Record a run without enrollment separately. |
 | B3 | Hold a signed reply on the host. Follow the [recipient key change](../tools/compatibility/approval-exchange/README.md#change-a-recipient-key). | The sender stops exports to the old route. A previously exported reply can pass only within its original deadline and the permitted overlap. |
 | B4 | Run [admission](../tools/compatibility/approval-exchange/ADMISSION.md) with three installations. Restart before direct confirmation and resume. Run [quorum](../tools/compatibility/approval-exchange/QUORUM.md) separately with four participants. | D2 cannot send an ordinary request before direct confirmation. One vote cannot complete the two-vote change. A duplicate cannot count twice. Record these separate experiments independently of the main app. |
+| B5 | Blocked: the test application has no step for it. On each phone, sign one message twice with ML-DSA-87, sign with a non-empty context, and read the boot identifier before and after a restart. | Record whether the two signatures are different and valid in Rust, whether the provider accepts the context, and whether the identifier changes only at a restart. |
 
 ## Main app trial
 

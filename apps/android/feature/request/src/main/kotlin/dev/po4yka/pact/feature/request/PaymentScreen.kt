@@ -76,19 +76,20 @@ internal class PaymentEditor {
     ) {
         if (waiting) return
         waiting = true
-        val draft = input
+        val typed = input
+        val draft = typed.copy(account = typed.account.filterNot(Char::isWhitespace))
         try {
             val terms = preview(draft)
-            if (input === draft) checked = PaymentPreview(draft, terms)
+            if (input === typed) checked = PaymentPreview(draft, terms)
         } catch (_: RequestException) {
-            if (input === draft) {
+            if (input === typed) {
                 val field =
                     try {
                         diagnose(draft)
                     } catch (_: RequestException) {
                         null
                     }
-                if (input === draft) {
+                if (input === typed) {
                     invalid = field
                     error = field == null
                 }

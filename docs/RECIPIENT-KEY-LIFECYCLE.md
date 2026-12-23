@@ -2,7 +2,7 @@
 
 # Recipient keys and capsule routing
 
-These candidate rules cover new routes and planned rotations of the recipient encryption key. Only a planned rotation within a permitted capsule profile has an overlap. Its upper bound is 24 hours, the longest deferred request in [ARCHITECTURE §9.3](ARCHITECTURE.md#93-time-and-freshness). Offline delivery has no minimum guarantee. Withdrawal of a profile or revocation of a device takes precedence at every step.
+Version 1 of the protocol has no change of the receive key and no route introduction ([decision 8](adr/0049-protocol-freeze.md#decisions)). The rules for a planned rotation and for a [second-device introduction](#second-device-introduction) are for a later version, and Stage B and the trial test parts of them. The other rules apply to version 1. These candidate rules cover new routes and planned rotations of the recipient encryption key. Only a planned rotation within a permitted capsule profile has an overlap. Its upper bound is 24 hours, the longest deferred request in [ARCHITECTURE §9.3](ARCHITECTURE.md#93-time-and-freshness). Offline delivery has no minimum guarantee. Withdrawal of a profile or revocation of a device takes precedence at every step.
 
 ## Routing references
 
@@ -24,7 +24,7 @@ The [Stage B admission trial](../tools/compatibility/approval-exchange/ADMISSION
 
 ### Proposed exchange
 
-The following names describe candidate messages. The message registry and the final transcript encoding are open under [ARCHITECTURE §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). Each signed message uses a distinct type, management key usage, explicit sender and recipient, and [both signatures](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object).
+The following names describe candidate messages. Version 1 reserves their message types. Each signed message uses a distinct type, management key usage, explicit sender and recipient, and [both signatures](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object).
 
 Before D1 discloses any contact data to D2, it MUST check its own authority and verify that the accepted admission and the relationship policy permit this disclosure. Obtain any required consent from Carol over the existing link first. If permission is absent or uncertain, stop. D2 records that it obtained the contact pin through D1. A successful key confirmation establishes access to that pinned key. It gives D2 no independent in-person verification of Carol.
 

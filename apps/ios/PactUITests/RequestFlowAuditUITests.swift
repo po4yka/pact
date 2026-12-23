@@ -233,20 +233,27 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
     }
 
     /// The texts with a measured Dynamic Type report. On the review and the sheet, the "Dynamic
-    /// Type font sizes are partially unsupported" check reports these texts in every run (5 of 5
-    /// runs, the same set; the check stops at the first issue, so one text per run showed before).
-    /// Other fonts and a vertical `fixedSize` did not change the set, and at the largest size the
-    /// check reports none of them at the top of the review. The texts use text styles, and the
+    /// Type font sizes are partially unsupported" check reports these texts in every run. The
+    /// report follows the position of a text, not its font: the check makes the text larger, and
+    /// the content above pushes the lower texts down. On iOS 27.2, with "Before you decide" as
+    /// the first section, the check did not report its deadline and freshness lines. It reported
+    /// the question instead, which was then lower on the page. The texts use text styles, and the
     /// screens set no size limit. ``testTheTermsGrowWithTheTextSize()`` measures that each of
-    /// them grows at an accessibility size. The check ignores this report only for these
+    /// them grows at an accessibility size. The check ignores only this report, and only for these
     /// identifiers; each other text gets the full check.
     static let measuredDynamicTypeReports: Set<String> = [
         "terms.title",
         "review.deadline",
+        "review.freshness",
         "review.beforeYouDecide",
         "review.transferability.title",
         "review.transferability.text",
     ]
+
+    /// The report of ``measuredDynamicTypeReports``. A text with a fixed font size gets another
+    /// report, "Dynamic Type font sizes are unsupported", at each position, and that report stays
+    /// a failure.
+    static let partialDynamicType = "Dynamic Type font sizes are partially unsupported"
 
     /// Runs the full audit of the screen that shows now, except the measured Dynamic Type
     /// reports of ``measuredDynamicTypeReports``.
@@ -254,6 +261,7 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
     private func audit(_ app: XCUIApplication) throws {
         try auditInClearView(app) { issue in
             issue.auditType == .dynamicType
+                && issue.compactDescription == Self.partialDynamicType
                 && Self.measuredDynamicTypeReports.contains(issue.element?.identifier ?? "")
         }
     }

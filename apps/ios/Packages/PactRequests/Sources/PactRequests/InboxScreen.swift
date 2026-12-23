@@ -40,14 +40,16 @@ struct InboxScreen: View {
             selection
             if let message = model.message {
                 Section {
-                    Text(text(of: message))
+                    Text(message.text(contact: label, selected: model.selectedContact != nil))
                         .accessibilityIdentifier("inbox.message")
                 }
             }
             if model.hasContact {
                 rows
                 #if DEBUG
-                    if !paused {
+                    if paused {
+                        PausedNote()
+                    } else {
                         actions
                         if let directory { FileActions(directory: directory, inbox: model) }
                     }
@@ -95,20 +97,21 @@ struct InboxScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: model.message) { _, message in
             guard let message else { return }
-            AccessibilityNotification.Announcement(String(localized: text(of: message))).post()
+            let text = message.text(contact: label, selected: model.selectedContact != nil)
+            AccessibilityNotification.Announcement(String(localized: text)).post()
         }
         .confirmationDialog(
-            Text(requestsText("Cancel this request locally?")),
+            Text(model.cancelTitle),
             isPresented: $cancelling
         ) {
-            Button(requestsText("Cancel request locally"), role: .destructive) {
+            Button(model.cancelAction, role: .destructive) {
                 Task {
                     guard let directory, directory.inbox === model else { return }
                     await directory.update(.cancel)
                 }
             }
         } message: {
-            Text(requestsText("The other device will not receive a cancellation."))
+            Text(model.cancelEffect)
         }
         .sheet(item: $payment) { editor in
             if let payments = model.payments, model.hasContact {
@@ -130,7 +133,7 @@ struct InboxScreen: View {
                     ConfirmationSheet(
                         title: requestsText("Allow 24 hours to reply"),
                         message: replyWindowWarning,
-                        detail: contact.name + " · " + contact.fingerprint,
+                        detail: contact.name.isolated + " · " + contact.fingerprint,
                         action: requestsText("Send a 24-hour contact check"),
                         destructive: false,
                         identifier: "inbox.deferredConfirmation"
@@ -199,6 +202,7 @@ struct InboxScreen: View {
                         await directory.update(.list)
                     }
                 }
+                .tint(Color(uiColor: .label))
                 if let selected = model.selectedContact {
                     Text(verbatim: selected.name).font(.headline)
                     RemoteVerificationLabel(method: selected.remote)
@@ -208,9 +212,7 @@ struct InboxScreen: View {
                     Text(verbatim: selected.fingerprint).font(.caption.monospaced())
                 }
                 if model.outgoing || model.incoming != nil {
-                    Button(requestsText("Cancel request locally"), role: .destructive) {
-                        cancelling = true
-                    }
+                    Button(model.cancelAction, role: .destructive) { cancelling = true }
                 }
             }
         }
@@ -228,7 +230,8 @@ struct InboxScreen: View {
             if model.outgoing {
                 row(
                     headline: model.outgoingIntent.headline(label, incoming: false),
-                    detail: requestsText("Waiting for an answer"),
+                    detail: nil,
+                    waiting: true,
                     kind: .request,
                     identifier: "inbox.outgoing"
                 )
@@ -282,6 +285,7 @@ struct InboxScreen: View {
     private func row(
         headline: LocalizedStringResource,
         detail: LocalizedStringResource?,
+        waiting: Bool = false,
         kind: SendKind,
         identifier: String
     ) -> some View {
@@ -293,22 +297,38 @@ struct InboxScreen: View {
                     .font(.subheadline)
                     .foregroundStyle(Color(uiColor: .label))
             }
-            if model.canResend(kind) {
-                let action =
-                    kind == .request
-                    ? requestsText("Send request again") : requestsText("Send reply again")
-                Button(action) { model.send(kind) }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel(
-                        Text(
-                            "\(String(localized: action)). \(String(localized: headline))"
-                        )
-                    )
-                    .accessibilityIdentifier("\(identifier).sendAgain")
+            if waiting {
+                SentStatus(deadline: model.outgoingDeadline, now: now) {
+                    sendAgain(kind, headline: headline, identifier: identifier)
+                }
+            } else {
+                sendAgain(kind, headline: headline, identifier: identifier)
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(identifier)
+    }
+}
+
+extension InboxScreen {
+    @ViewBuilder
+    private func sendAgain(
+        _ kind: SendKind,
+        headline: LocalizedStringResource,
+        identifier: String
+    ) -> some View {
+        if model.canResend(kind) {
+            let action =
+                kind == .request
+                ? requestsText("Send request again") : requestsText("Send reply again")
+            Button(action) { model.send(kind) }
+                .buttonStyle(.borderless)
+                .tint(Color(uiColor: .label))
+                .accessibilityLabel(
+                    Text("\(String(localized: action)). \(String(localized: headline))")
+                )
+                .accessibilityIdentifier("\(identifier).sendAgain")
+        }
     }
 
     private var immediateCheck: some View {
@@ -363,13 +383,16 @@ extension InboxScreen {
 
     @ViewBuilder private var actions: some View {
         Section {
+            if model.preparing { PreparingRequest() }
             if !model.outgoing, model.incoming == nil {
                 immediateCheck
+                ContactCheckNote()
                 #if DEBUG
                     if directory != nil, model.selectedContact != nil {
                         Button(requestsText("Send a 24-hour contact check")) {
                             confirmingDeferred = true
                         }
+                        .tint(Color(uiColor: .label))
                         .accessibilityIdentifier("inbox.deferred")
                     }
                 #endif
@@ -381,6 +404,7 @@ extension InboxScreen {
                 #if DEBUG
                     if directory != nil, permitsProposals {
                         Button(requestsText("Propose an action")) { proposal = ActionEditor() }
+                            .tint(Color(uiColor: .label))
                             .accessibilityIdentifier("inbox.action")
                     }
                 #endif
@@ -396,28 +420,7 @@ extension InboxScreen {
         } footer: {
             Text(requestsText("Paste from a message"))
                 .foregroundStyle(Color(uiColor: .label))
-        }
-    }
-
-    private func text(of message: InboxMessage) -> LocalizedStringResource {
-        switch message {
-        case .failed(let failure): failure.journalMessage
-        case .expired:
-            requestsText("The request or answer is no longer available.")
-        case .nothingUsable:
-            requestsText("The clipboard has no Pact request or answer.")
-        case .couldNotOpen:
-            requestsText("Pact could not open this message. The session with \(label) ended.")
-        case .requestFailed:
-            requestsText("Pact could not make the request. The session with \(label) ended.")
+                .accessibilityIdentifier("inbox.pasteNote")
         }
     }
 }
-
-#if DEBUG
-    var replyWindowWarning: LocalizedStringResource {
-        requestsText(
-            "The request stays open for up to 24 hours instead of 5 minutes. After a restart, the time check depends on the device clock."
-        )
-    }
-#endif

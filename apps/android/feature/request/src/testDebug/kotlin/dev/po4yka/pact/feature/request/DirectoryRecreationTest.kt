@@ -10,8 +10,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -130,7 +133,13 @@ class DirectoryRecreationTest {
         compose.onNodeWithText("Manage devices and recovery").performClick()
         scrollTo("Export encrypted archive")
         compose.onNodeWithText("Export encrypted archive").performClick()
-        compose.onNodeWithText("Continue").performClick()
+        compose
+            .onNode(
+                hasAnyAncestor(isDialog()) and
+                    hasText("Export encrypted archive") and
+                    hasClickAction(),
+            )
+            .performClick()
         compose.waitForIdle()
         val picker = shadowOf(controller.get()).nextStartedActivityForResult
         compose.onNode(hasScrollToNodeAction()).performScrollToIndex(0)

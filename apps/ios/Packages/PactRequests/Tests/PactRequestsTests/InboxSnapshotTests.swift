@@ -36,9 +36,13 @@ import Testing
         return model
     }
 
-    private func screen(_ model: InboxModel, endSession: Bool = true) -> some View {
+    private func screen(
+        _ model: InboxModel,
+        endSession: Bool = true,
+        now: Date = snapshotNow
+    ) -> some View {
         NavigationStack {
-            InboxScreen(model: model, onEndSession: endSession ? {} : nil, now: snapshotNow)
+            InboxScreen(model: model, onEndSession: endSession ? {} : nil, now: now)
         }
     }
 
@@ -73,7 +77,10 @@ import Testing
         #expect(model.outgoing)
         #expect(!model.answer)
         #expect(model.textToSend(.answer) == nil)
-        assertScreen(screen(model), variant, named: "inbox-outgoing")
+        assertScreen(screen(model, now: .now), variant, named: "inbox-outgoing")
+        if variant.name == "light" {
+            assertScreen(screen(model), variant, named: "inbox-outgoing-expired")
+        }
     }
 
     @Test(arguments: [SnapshotVariant.light, .russianDark])

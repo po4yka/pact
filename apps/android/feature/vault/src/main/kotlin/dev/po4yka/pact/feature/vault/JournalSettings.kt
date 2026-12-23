@@ -25,7 +25,6 @@ import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -34,7 +33,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
+import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.designsystem.textLocale
 import dev.po4yka.pact.core.ffi.VaultCapacity
 import dev.po4yka.pact.core.ffi.VaultContact
 import dev.po4yka.pact.core.ffi.VaultRecord
@@ -94,7 +95,7 @@ internal fun JournalSettings(
                             stringResource(
                                 R.string.journal_contact,
                                 index + 1,
-                                item.label,
+                                isolated(item.label),
                                 stringResource(item.access.label()),
                             ),
                             Modifier.sensitiveData(),
@@ -162,9 +163,11 @@ private fun ConfirmChange(
         )
     }
     if (!confirming) return
+    val label = if (prepare) R.string.journal_upgrade else R.string.journal_remove
     AlertDialog(
         onDismissRequest = { confirming = false },
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
+        title = { Text(stringResource(label)) },
         text = {
             val warning = if (prepare) R.string.journal_warning else R.string.journal_remove_warning
             Text(stringResource(warning), Modifier.verticalScroll(rememberScrollState()))
@@ -177,7 +180,6 @@ private fun ConfirmChange(
                     commit()
                 },
             ) {
-                val label = if (prepare) R.string.journal_upgrade else R.string.journal_remove
                 Text(stringResource(label))
             }
         },
@@ -239,7 +241,7 @@ private fun RecordDetail(record: VaultRecord) {
             stringResource(if (record.incoming) R.string.journal_in else R.string.journal_out),
             Modifier.sensitiveData(),
         )
-        val locale = LocalConfiguration.current.locales[0]
+        val locale = textLocale()
         val hours = if (DateFormat.is24HourFormat(LocalContext.current)) "Hm" else "hma"
         val deadline = runCatching {
             require(record.deadline <= Long.MAX_VALUE.toULong())

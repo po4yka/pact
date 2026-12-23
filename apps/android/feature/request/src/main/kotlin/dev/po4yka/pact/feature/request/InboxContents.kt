@@ -5,8 +5,10 @@ package dev.po4yka.pact.feature.request
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResumedContact
@@ -21,6 +23,7 @@ internal class InboxContents(
     private val mutableBook: MutableStateFlow<ContactBook?>,
 ) {
     private var outgoingCapsule: ByteArray? = null
+    private val deadlines = mutableMapOf<String, SentDeadline>()
     private var answerCapsule: ByteArray? = null
     var incomingCapsule: ByteArray? = null
         private set
@@ -36,21 +39,30 @@ internal class InboxContents(
     val canSend: Boolean
         get() = mutableState.value.run { hasContact && !outgoing && incoming == null }
 
-    fun request(session: RequestSession, capsule: ByteArray) {
+    fun request(session: RequestSession, capsule: ByteArray, deadline: SentDeadline) {
         if (session is PersistentRequests) {
             answerCapsule?.fill(0)
             answerCapsule = null
         }
         outgoingCapsule = capsule
+        mutableBook.value?.selected?.let { deadlines[it.deviceId] = deadline }
         mutableState.update {
             it.copy(
                 hasContact = true,
                 outgoing = true,
+                outgoingDeadline = deadline,
                 answer = answerCapsule != null,
                 message = null,
             )
         }
     }
+
+    /** A failed send can leave a new request. The deadline of the last one is not its deadline. */
+    fun forgetDeadline() {
+        mutableBook.value?.selected?.let { deadlines -= it.deviceId }
+    }
+
+    fun forgetDeadlines() = deadlines.clear()
 
     fun reviewing(request: PreparedRequest, capsule: ByteArray) {
         incomingCapsule?.fill(0)
@@ -70,6 +82,14 @@ internal class InboxContents(
         incomingCapsule = null
         incomingOpen = false
         mutableState.update { it.copy(incoming = null, answer = true) }
+    }
+
+    /** The journal keeps the terms of the waiting request, also after a restart. */
+    suspend fun waitingRequest(engine: PersistentRequests?): RequestRecord? {
+        val device = mutableBook.value?.selected?.deviceId ?: return null
+        return engine?.history()?.firstOrNull {
+            !it.incoming && it.status == RecordStatus.Pending && it.deviceId == device
+        }
     }
 
     suspend fun accept(session: RequestSession, capsule: ByteArray): ResponseResult {
@@ -183,6 +203,7 @@ internal class InboxContents(
                 hasContact = true,
                 incoming = active.review,
                 outgoing = active.pending,
+                outgoingDeadline = deadlines[active.contact.deviceId]?.takeIf { active.pending },
                 receiveOnly = active.pending && active.outgoing == null,
                 answer = active.reply != null,
             )

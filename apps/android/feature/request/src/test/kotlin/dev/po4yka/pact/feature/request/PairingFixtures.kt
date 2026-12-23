@@ -183,6 +183,10 @@ internal class PairingSession(private val id: String) : RequestSession {
 
     override suspend fun contact(): String? = contact
 
+    override var deviceName = "Test phone"
+
+    override fun normalizedDeviceName(name: String): String? = name.trim().ifEmpty { null }
+
     override suspend fun offer(): ByteArray {
         enter("offer", 0)
         stage = 1

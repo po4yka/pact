@@ -14,10 +14,12 @@
     struct DeviceNameDraftTests {
         private let draft = DeviceNameDraft(normalize: TrialDeviceName.normalized)
 
-        @Test func theNameIsPrefilledAndValid() {
-            #expect(draft.text == "iPhone")
-            #expect(draft.submit() == "iPhone")
-            #expect(draft.refusals == 0)
+        @Test func theNameStartsEmptyAndTheErrorWaitsForAnAttempt() {
+            #expect(draft.text.isEmpty)
+            #expect(draft.shownIssue == nil)
+            #expect(draft.submit() == nil)
+            #expect(draft.refusals == 1)
+            #expect(draft.shownIssue == .blank)
         }
 
         @Test func theCoreGivesTheNormalForm() {
@@ -105,7 +107,7 @@
             model.deviceName.text = "Anna"
             session.state.withLock { $0.fails = true }
             #expect(await model.portable(.remote(.create, Data(), "", Data())) == nil)
-            #expect(model.snapshot == nil)
+            #expect(model.snapshot != nil)
             #expect(model.deviceName.text == "Anna")
         }
 
@@ -144,17 +146,18 @@
             await model.update(.list)
             model.deviceName.text = "Anna"
             model.lock()
-            #expect(model.deviceName.text == DeviceNameDraft.initial)
+            #expect(model.deviceName.text.isEmpty)
         }
     }
 
     /// The first step of the pairing with the name of this phone, and with each error.
     @MainActor
     struct PairingStartSnapshotTests {
-        private func screen(_ text: String) -> some View {
+        private func screen(_ text: String, submitted: Bool = false) -> some View {
             let session = FakePairingSession()
             let draft = DeviceNameDraft(normalize: session.normalizedDeviceName)
             draft.text = text
+            if submitted { _ = draft.submit() }
             return PairingFlowView(
                 model: PairingModel(session: session, deviceName: draft) {},
                 scanner: PairingScanner { _ in EmptyView() },
@@ -164,7 +167,7 @@
 
         @Test(arguments: SnapshotVariant.all)
         func theStartHasTheNameOfThisPhone(variant: SnapshotVariant) {
-            assertScreen(screen("iPhone"), variant, named: "pairing-start")
+            assertScreen(screen(""), variant, named: "pairing-start")
         }
 
         @Test(arguments: SnapshotVariant.all)
@@ -178,7 +181,7 @@
 
         @Test(arguments: [SnapshotVariant.light, .russianLight])
         func aBlankNameHasAnError(variant: SnapshotVariant) {
-            assertScreen(screen(""), variant, named: "pairing-start-blank")
+            assertScreen(screen("", submitted: true), variant, named: "pairing-start-blank")
         }
     }
 #endif

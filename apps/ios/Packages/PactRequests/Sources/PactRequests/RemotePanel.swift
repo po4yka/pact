@@ -108,7 +108,7 @@
                     editor.reading = false
                     guard let data else {
                         editor.error = requestsText(
-                            "Check the file and step. Unlock again if necessary. Ask for the original attachment."
+                            "Check the file and step. Ask for the original attachment."
                         ); return
                     }
                     await run(editor.importAction, data)
@@ -221,7 +221,7 @@
                 .buttonStyle(.borderedProminent)
             } else {
                 LabeledContent {
-                    Text(verbatim: state.method)
+                    Text(remoteMethod(state.method))
                 } label: {
                     Text(requestsText("Verification method"))
                 }
@@ -249,7 +249,7 @@
                         Button {
                             editor.witness = contact.id; pick(.delegate)
                         } label: {
-                            Text(verbatim: contact.name + " · " + contact.fingerprint)
+                            Text(verbatim: contact.name.isolated + " · " + contact.fingerprint)
                         }
                     }
                 } header: {
@@ -296,7 +296,7 @@
             } else if [.introduction, .receipt].contains(step) && !state.code.isEmpty {
                 DisclosureGroup {
                     LabeledContent {
-                        Text(verbatim: state.method)
+                        Text(remoteMethod(state.method))
                     } label: {
                         Text(requestsText("Previously verified chat for codes"))
                     }
@@ -324,14 +324,17 @@
             }
             if !state.method.isEmpty && [.receipt, .saved].contains(step) {
                 LabeledContent {
-                    Text(verbatim: state.method)
+                    Text(remoteMethod(state.method))
                 } label: {
                     Text(requestsText("Verification method"))
                 }
             }
             if state.expires.timeIntervalSince1970 > 0 {
                 LabeledContent {
-                    Text(state.expires, format: .dateTime)
+                    Text(
+                        state.expires,
+                        format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                    )
                 } label: {
                     Text(
                         step == .saved

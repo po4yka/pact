@@ -151,7 +151,9 @@ enum ResultPresentation {
             return requestsText("The device confirmed the payment request. This is not a payment.")
         #if DEBUG
             case (.approve, .actionApproval):
-                return requestsText("The device approved the proposed family action.")
+                return requestsText(
+                    "The device approved the proposed family action. This does not show that it took place."
+                )
             case (.approve, .deviceAdmission):
                 return requestsText("The device approved the proposal. Pact did not add a device.")
             case (.approve, .deviceRevocation):
@@ -201,13 +203,22 @@ enum ResultPresentation {
 public struct ResultScreen: View {
     private let outcome: ApprovalOutcome
     private let remote: String?
+    private let contact: SavedContact?
+    private let terms: ApprovalTerms?
 
     @Environment(\.locale) private var locale
     @Environment(\.hapticFeedbackEnabled) private var hapticFeedbackEnabled
     @State private var appeared = false
 
-    /// Creates the screen of `outcome`.
-    public init(outcome: ApprovalOutcome, remote: String? = nil) {
+    /// Creates the screen of `outcome`. `contact` and `terms` tell which request the answer is for.
+    public init(
+        outcome: ApprovalOutcome,
+        remote: String? = nil,
+        contact: SavedContact? = nil,
+        terms: ApprovalTerms? = nil
+    ) {
+        self.contact = contact
+        self.terms = terms
         self.remote = remote
         self.outcome = outcome
     }
@@ -236,13 +247,30 @@ public struct ResultScreen: View {
         }
     }
 
+    @ViewBuilder private var requestSection: some View {
+        if let contact {
+            Section {
+                DeviceIdentity(
+                    name: contact.name,
+                    fingerprint: contact.fingerprint,
+                    alias: contact.localAlias
+                )
+                .accessibilityIdentifier("result.contact")
+                if let terms { Text(terms.intent.title).font(.headline) }
+            } header: {
+                Text(requestsText("Your request"))
+                    .foregroundStyle(Color(uiColor: .label))
+            }
+        }
+    }
+
     /// The headline and the facts.
     public var body: some View {
         List {
             if let remote {
                 Section {
                     Text(requestsText("Remote · Contact checks only"))
-                    Text(verbatim: remote)
+                    Text(remoteMethod(remote))
                 }
             }
             if let headline {
@@ -268,6 +296,16 @@ public struct ResultScreen: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("result.decision")
             }
+            if outcome.decision == .decline {
+                Text(
+                    requestsText(
+                        "Stop here. Do not pay or act on this request. Contact this person in a way that you already know."
+                    )
+                )
+                .accessibilityIdentifier("result.declinedAdvice")
+            }
+            requestSection
+            if let terms { TermsSection(terms: terms) }
             factList
         }
         .navigationTitle(Text(requestsText("Result")))
