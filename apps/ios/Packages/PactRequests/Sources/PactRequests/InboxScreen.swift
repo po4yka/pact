@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
-#if DEBUG
-    import PactDesign
-#endif
+import PactDesign
 import SwiftUI
 
 /// The inbox of the requests area: the open request of the contact, the
@@ -133,7 +131,7 @@ struct InboxScreen: View {
                     ConfirmationSheet(
                         title: requestsText("Allow 24 hours to reply"),
                         message: replyWindowWarning,
-                        detail: contact.name.isolated + " · " + contact.fingerprint,
+                        detail: contact.name.isolated + " · " + contact.fingerprint.inValueOrder(),
                         action: requestsText("Send a 24-hour contact check"),
                         destructive: false,
                         identifier: "inbox.deferredConfirmation"
@@ -209,7 +207,7 @@ struct InboxScreen: View {
                     #if DEBUG
                         ContactTrustLabel(contact: selected, trust: directory.trust)
                     #endif
-                    Text(verbatim: selected.fingerprint).font(.caption.monospaced())
+                    Text(verbatim: selected.fingerprint.inValueOrder()).font(.caption.monospaced())
                 }
                 if model.outgoing || model.incoming != nil {
                     Button(model.cancelAction, role: .destructive) { cancelling = true }

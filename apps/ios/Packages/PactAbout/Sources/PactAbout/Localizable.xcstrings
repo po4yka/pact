@@ -4,6 +4,12 @@
     "%@, Not used here, %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏⁨%@⁩، غير مستخدم هنا، ⁨%@⁩"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +129,12 @@
     "%@, Used here, %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏⁨%@⁩، مستخدم هنا، ⁨%@⁩"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -242,6 +254,12 @@
     "A proof is not valid. Pact rejected the operation." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحد الإثباتات غير صالح. رفض Pact العملية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -361,6 +379,12 @@
     "About Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حول Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -480,6 +504,12 @@
     "Bring the halves back" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة ضم النصفين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -599,6 +629,12 @@
     "Candidate" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرشَّح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -718,6 +754,12 @@
     "Cryptographic profiles" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملفات التعريف التشفيرية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -837,6 +879,12 @@
     "Digital signatures" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوقيعات الرقمية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -956,6 +1004,12 @@
     "Encryption of capsules" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشفير الكبسولات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1075,6 +1129,12 @@
     "Halves apart" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النصفان منفصلان"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1194,6 +1254,12 @@
     "Halves aligned" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النصفان متحاذيان"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1313,6 +1379,12 @@
     "Implemented candidate" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرشَّح منفَّذ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1432,6 +1504,12 @@
     "Loading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التحميل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1551,6 +1629,12 @@
     "Move the halves apart" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إبعاد النصفين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1670,6 +1754,12 @@
     "Moves the halves apart and back." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبعد النصفين ثم يعيدهما."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1789,6 +1879,12 @@
     "Not used in this version" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير مستخدم في هذا الإصدار"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1908,6 +2004,12 @@
     "Pact cannot show this data" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لـ Pact إظهار هذه البيانات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2027,6 +2129,12 @@
     "Pact could not confirm the result. Open the data again to see the current state." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر على Pact تأكيد النتيجة. يجب فتح البيانات مرة أخرى للاطلاع على الحالة الحالية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2146,6 +2254,12 @@
     "Pact could not read or write its data." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر على Pact قراءة بياناته أو كتابتها."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2265,6 +2379,12 @@
     "Pact had an internal error. The operation has no result." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث خطأ داخلي في Pact. ليس للعملية نتيجة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2384,6 +2504,12 @@
     "Pact is locked." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact مقفل."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2503,6 +2629,12 @@
     "Pact uses this candidate to encrypt local vault data. Its format is under review." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Pact هذا المرشَّح لتشفير بيانات الخزنة المحلية. صيغته قيد المراجعة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2622,6 +2754,12 @@
     "Profile" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف التعريف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2741,6 +2879,12 @@
     "Select a profile" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار ملف تعريف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2860,6 +3004,12 @@
     "Shows the profile" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض ملف التعريف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2979,6 +3129,12 @@
     "Split Pact seal" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ختم Pact المقسوم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3098,6 +3254,12 @@
     "Status" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحالة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3217,6 +3379,12 @@
     "Tap the seal or drag it sideways." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن الضغط على الختم أو سحبه جانبيًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3336,6 +3504,12 @@
     "Tap to bring the halves back." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن الضغط لإعادة ضم النصفين."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3455,6 +3629,12 @@
     "Tap to move the halves apart." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن الضغط لإبعاد النصفين."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3574,6 +3754,12 @@
     "Technical details" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التفاصيل التقنية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3693,6 +3879,12 @@
     "The cut and the seal show how the two halves of an agreement fit together. In Pact, you and your contact compare codes." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوضح القطع والختم كيف يتلاءم نصفا الاتفاق. في Pact، تتم مقارنة الرموز بينك وبين جهة الاتصال."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3812,6 +4004,12 @@
     "The data has an incorrect format. Pact rejected it." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صيغة البيانات غير صحيحة. رفضها Pact."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3931,6 +4129,12 @@
     "The data is not current. Pact rejected the operation." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات ليست حالية. رفض Pact العملية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4050,6 +4254,12 @@
     "The operation was canceled." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُلغيت العملية."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4169,6 +4379,12 @@
     "These profile formats are under review." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صيغ ملفات التعريف هذه قيد المراجعة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4288,6 +4504,12 @@
     "This device or this version of Pact does not have the necessary capability." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الجهاز أو هذا الإصدار من Pact لا يملك الإمكانية اللازمة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4407,6 +4629,12 @@
     "This profile is under review. This version of Pact does not use it." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف التعريف هذا قيد المراجعة. لا يستخدمه هذا الإصدار من Pact."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4526,6 +4754,12 @@
     "This version of Pact does not know this profile." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الإصدار من Pact لا يعرف ملف التعريف هذا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4645,6 +4879,12 @@
     "Try again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحاولة مرة أخرى"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4764,6 +5004,12 @@
     "Unknown profile" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف تعريف غير معروف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4883,6 +5129,12 @@
     "Used in this version" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مستخدم في هذا الإصدار"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5002,6 +5254,12 @@
     "Vault encryption" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشفير الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5121,6 +5379,12 @@
     "Version of the Rust core" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدار نواة Rust"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5240,6 +5504,12 @@
     "Version of the Rust core, %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدار نواة Rust، ⁨%@⁩"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

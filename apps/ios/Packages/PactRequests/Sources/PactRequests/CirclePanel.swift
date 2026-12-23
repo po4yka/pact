@@ -131,7 +131,7 @@
         private func identity(_ member: CircleMember) -> some View {
             VStack(alignment: .leading) {
                 Text(verbatim: member.name)
-                Text(verbatim: member.fingerprint).font(.caption.monospaced())
+                Text(verbatim: member.fingerprint.inValueOrder()).font(.caption.monospaced())
             }
         }
 
@@ -151,6 +151,7 @@
                         format: Date.FormatStyle(
                             date: .abbreviated,
                             time: .shortened,
+                            locale: .current.latinDigits,
                             calendar: Calendar(identifier: .gregorian)
                         )
                     )
@@ -216,6 +217,7 @@
                                 Date.FormatStyle(
                                     date: .numeric,
                                     time: .shortened,
+                                    locale: .current.latinDigits,
                                     calendar: Calendar(identifier: .gregorian)
                                 )
                             ),

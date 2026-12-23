@@ -4,6 +4,12 @@
     "Compare each pair. No devices are linked." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب مقارنة كل زوج. لا توجد أجهزة مرتبطة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +129,12 @@
     "Marks help you keep your place only." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تساعد العلامات على معرفة الموضع فقط."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -242,6 +254,12 @@
     "Open contacts" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح جهات الاتصال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -361,6 +379,12 @@
     "Open requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح الطلبات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -480,6 +504,12 @@
     "Try again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحاولة مرة أخرى"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -599,6 +629,12 @@
     "This device does not support scanning codes." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يدعم هذا الجهاز مسح الرموز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -718,6 +754,12 @@
     "Code scanner unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماسح الرموز غير متاح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -837,6 +879,12 @@
     "Set a screen lock, then open the shared item again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب تعيين قفل للشاشة، ثم فتح العنصر المشارك مرة أخرى."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -956,6 +1004,12 @@
     "Pact could not open this item. Stop screen recording if active, then open the item again." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر على Pact فتح هذا العنصر. يجب إيقاف تسجيل الشاشة إذا كان قيد التشغيل، ثم فتح العنصر مرة أخرى."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1075,6 +1129,12 @@
     "Open again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح مرة أخرى"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1194,6 +1254,12 @@
     "Close" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1313,6 +1379,12 @@
     "This setting applies until you restart Pact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يسري هذا الإعداد حتى إعادة تشغيل Pact."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1432,6 +1504,12 @@
     "Settings" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإعدادات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1551,6 +1629,12 @@
     "Finish practice" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنهاء التمرين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1670,6 +1754,12 @@
     "Compare sample codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقارنة رموز نموذجية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1789,6 +1879,12 @@
     "Read a sample reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قراءة رد نموذجي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1908,6 +2004,12 @@
     "Haptic feedback" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستجابة اللمسية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2027,6 +2129,12 @@
     "System settings for Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعدادات النظام الخاصة بـ Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2146,6 +2254,12 @@
     "About Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حول Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2265,6 +2379,12 @@
     "Trial mode. Open Contacts to pair or resume a test exchange." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوضع التجريبي. يمكن فتح جهات الاتصال للإقران أو لاستئناف تبادل تجريبي."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2384,6 +2504,12 @@
     "Local mode. Try a sample reply. You can preview drafts, but you cannot send them." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوضع المحلي. يمكن تجربة رد نموذجي. ويمكن معاينة المسودات، لكن لا يمكن إرسالها."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2503,6 +2629,12 @@
     "Done" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2622,6 +2754,12 @@
     "Prepare request" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجهيز طلب"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2741,6 +2879,12 @@
     "Open Requests in Pact to choose a contact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب فتح الطلبات في Pact لاختيار جهة اتصال."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2860,6 +3004,12 @@
     "A late reply cannot confirm this request. Start a new check if needed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لرد متأخر تأكيد هذا الطلب. يمكن بدء فحص جديد عند الحاجة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2979,6 +3129,12 @@
     "A signature does not match the expected key." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحد التوقيعين لا يطابق المفتاح المتوقع."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3098,6 +3254,12 @@
     "About" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حول"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3217,6 +3379,12 @@
     "All rows match" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل الصفوف متطابقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3336,6 +3504,12 @@
     "All rows match. A real check also requires you to confirm who is with you." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل الصفوف متطابقة. يتطلب الفحص الحقيقي أيضًا تأكدك من هوية من معك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3455,6 +3629,12 @@
     "Check the explanation" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة الشرح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3574,6 +3754,12 @@
     "Check the saved state before you try again. An interruption does not prove that sending failed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب فحص الحالة المحفوظة قبل المحاولة مرة أخرى. لا يثبت الانقطاع أن الإرسال فشل."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3693,6 +3879,12 @@
     "Compare each pair. Marks help you keep your place only." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب مقارنة كل زوج. تساعد العلامات على معرفة الموضع فقط."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3812,6 +4004,12 @@
     "Compare two codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقارنة رمزين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3931,6 +4129,12 @@
     "Contacts" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهات الاتصال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4050,6 +4254,12 @@
     "Correct" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صحيح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4169,6 +4379,12 @@
     "Correct answer: %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإجابة الصحيحة: ⁨%@⁩"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4288,6 +4504,12 @@
     "Deadline passed" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقضى الموعد النهائي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4407,6 +4629,12 @@
     "Example %lld of %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المثال %lld من %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4526,6 +4754,12 @@
     "Lock vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قفل الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4645,6 +4879,12 @@
     "Locks the vault of Pact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقفل خزنة Pact."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4764,6 +5004,12 @@
     "New codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رموز جديدة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4883,6 +5129,12 @@
     "Next example" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المثال التالي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5002,6 +5254,12 @@
     "Open Pact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5121,6 +5379,12 @@
     "Opens Pact." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح Pact."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5240,6 +5504,12 @@
     "Outcome unknown" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النتيجة غير معروفة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5359,6 +5629,12 @@
     "Practice" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التمرين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5478,6 +5754,12 @@
     "Practice only. This exercise sends no requests." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للتمرين فقط. لا يرسل هذا التمرين أي طلبات."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5597,6 +5879,12 @@
     "Read a reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قراءة رد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5716,6 +6004,12 @@
     "Reply could not be verified" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر التحقق من الرد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5835,6 +6129,12 @@
     "Request approved" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت الموافقة على الطلب"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5954,6 +6254,12 @@
     "Request declined" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم رفض الطلب"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6073,6 +6379,12 @@
     "Requests" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلبات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6192,6 +6504,12 @@
     "Row %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصف %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6311,6 +6629,12 @@
     "Start again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البدء من جديد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6430,6 +6754,12 @@
     "The app closed before it could verify the result of sending a reply." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُغلق التطبيق قبل أن يتمكن من التحقق من نتيجة إرسال رد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6549,6 +6879,12 @@
     "The codes differ in row %lld. Stop the comparison." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرمزان مختلفان في الصف %lld. يجب إيقاف المقارنة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6668,6 +7004,12 @@
     "The deadline passed before the reply arrived." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقضى الموعد النهائي قبل وصول الرد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6787,6 +7129,12 @@
     "The device approved this request. This does not prove that a payment took place." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وافق الجهاز على هذا الطلب. لا يثبت هذا أن دفعًا قد تم."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6906,6 +7254,12 @@
     "The device signed a refusal. Both signatures are valid." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقّع الجهاز رفضًا. التوقيعان كلاهما صالحان."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7025,6 +7379,12 @@
     "The device signed an approval. Both signatures and the deadline check passed." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقّع الجهاز موافقة. اجتاز التوقيعان وفحص الموعد النهائي التحقق."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7144,6 +7504,12 @@
     "The signatures show which device keys signed the reply. The device declined the request." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُظهر التوقيعان مفاتيح الجهاز التي وقّعت الرد. رفض الجهاز الطلب."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7263,6 +7629,12 @@
     "The vault is locked." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخزنة مقفلة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7382,6 +7754,12 @@
     "Unlock protected Pact data on this device." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب فتح قفل بيانات Pact المحمية على هذا الجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7501,6 +7879,12 @@
     "Vault" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخزنة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7620,6 +8004,12 @@
     "What can you conclude?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماذا يمكن استنتاجه؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7739,6 +8129,12 @@
     "In person, each phone shows one column. Compare rows with the same number. Stop if any character differs." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حضوريًا، يعرض كل هاتف عمودًا واحدًا. يجب مقارنة الصفوف التي تحمل الرقم نفسه، والتوقف إذا اختلف أي حرف."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7858,6 +8254,12 @@
     "You cannot rely on this reply. Check the keys together in person." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن الاعتماد على هذا الرد. يجب فحص المفاتيح معًا حضوريًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7977,6 +8379,12 @@
     "Your answer: %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إجابتك: ⁨%@⁩"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8096,6 +8504,12 @@
     "PactNewRequest" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طلب جديد في Pact"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8215,6 +8629,12 @@
     "Diagnostics" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التشخيص"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8334,6 +8754,12 @@
     "Rows marked: %lld of %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصفوف المعلَّمة: %lld من %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8453,6 +8879,12 @@
     "The codes are different" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرمزان مختلفان"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8572,6 +9004,12 @@
     "Which row differs?" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أي صف يختلف؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8691,6 +9129,12 @@
     "Examples" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأمثلة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8810,6 +9254,12 @@
     "Codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرموز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8929,6 +9379,12 @@
     "Sample reply" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رد نموذجي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9048,6 +9504,12 @@
     "Practice only. No devices are linked." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للتمرين فقط. لا توجد أجهزة مرتبطة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9167,6 +9629,12 @@
     "Sample codes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رموز نموذجية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

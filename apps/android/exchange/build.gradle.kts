@@ -19,6 +19,7 @@ android {
         generateLocaleConfig = true
         localeFilters +=
             listOf(
+                "ar",
                 "de",
                 "en",
                 "fr",

@@ -5,6 +5,12 @@
       "comment" : "Trust state label: the contact proposed new keys or permissions.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير مقترح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -124,6 +130,12 @@
     "Code parts read: %lld of %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أجزاء الرمز المقروءة: %lld من %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -244,6 +256,12 @@
       "comment" : "Trust state label: Pact cannot confirm that the key data is current.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قد تكون بيانات المفاتيح قديمة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -364,6 +382,12 @@
       "comment" : "Trust state label: the contact lost access and has new keys.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفاتيح جديدة بانتظار التحقق"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -484,6 +508,12 @@
       "comment" : "Trust state label: the contact is not linked to a person yet.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم التحقق"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -603,6 +633,12 @@
     "Pact hides its content while the screen is recorded, mirrored, or shared." : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يخفي Pact محتواه أثناء تسجيل الشاشة أو عكسها أو مشاركتها."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -723,6 +759,12 @@
       "comment" : "Trust state label: the user or the local policy paused the contact.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موقوف مؤقتًا على هذا الجهاز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -842,6 +884,12 @@
     "Reading code" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ قراءة الرمز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -962,6 +1010,12 @@
       "comment" : "Trust state label: a valid revocation of the keys is known.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الثقة ملغاة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1082,6 +1136,12 @@
       "comment" : "Trust state label: the pairing in person is complete.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التحقق حضوريًا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

@@ -234,7 +234,7 @@ struct ContactPractice: View {
                 .accessibilityValue(Text(verbatim: row.reading))
                 .accessibilityFocused($focusedRow, equals: number)
             } else {
-                let label = String(localized: "Row \(number)")
+                let label = String(localized: "Row \(number)", locale: .current.latinDigits)
                 comparisonContent(number, row: row)
                     .foregroundStyle(Color(uiColor: highlight ? .systemBackground : .label))
                     .accessibilityElement(children: .ignore)

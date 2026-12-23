@@ -7,7 +7,7 @@ import PactDesign
 /// Resolves a string in the String Catalog of this package, also in previews
 /// and tests.
 nonisolated func requestsText(_ value: String.LocalizationValue) -> LocalizedStringResource {
-    LocalizedStringResource(value, bundle: .atURL(Bundle.module.bundleURL))
+    inLatinDigits(LocalizedStringResource(value, bundle: .atURL(Bundle.module.bundleURL)))
 }
 
 /// A text whose English value is also the value of another key with a
@@ -16,7 +16,9 @@ nonisolated func requestsText(
     key: StaticString,
     _ value: String.LocalizationValue
 ) -> LocalizedStringResource {
-    LocalizedStringResource(key, defaultValue: value, bundle: .atURL(Bundle.module.bundleURL))
+    inLatinDigits(
+        LocalizedStringResource(key, defaultValue: value, bundle: .atURL(Bundle.module.bundleURL))
+    )
 }
 
 /// The reason that a system prompt shows (docs/DESIGN.md §5.2.3 item 3).

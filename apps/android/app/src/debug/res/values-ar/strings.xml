@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="shortcut_prepare">طلب جديد</string>
+    <string name="camera_unavailable">يتعذر على Pact قراءة الرموز بالكاميرا الآن. يمكن إغلاق هذه الشاشة والمحاولة مرة أخرى، أو استخدام ملف إذا كانت هذه الشاشة توفر ذلك.</string>
+    <string name="welcome_practice_text">في هذه النسخة التجريبية، يمكن إعداد خزنة، والإقران بجهة اتصال، وإرسال الطلبات. تستخدم التمارين بيانات نموذجية. ولا تربط أي هواتف ولا ترسل أي طلبات.</string>
+</resources>

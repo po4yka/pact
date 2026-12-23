@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
+import PactDesign
 import SwiftUI
 
 struct HistoryLookup {
@@ -74,7 +75,9 @@ struct RequestHistory: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: record.device).font(.headline)
-                        Text(verbatim: record.fingerprint).font(.caption.monospaced())
+                        Text(verbatim: record.fingerprint.inValueOrder()).font(
+                            .caption.monospaced()
+                        )
                         if let intent = record.status.title(for: record.intent) {
                             Text(intent)
                         }
@@ -84,6 +87,7 @@ struct RequestHistory: View {
                             format: Date.FormatStyle(
                                 date: .abbreviated,
                                 time: .shortened,
+                                locale: .current.latinDigits,
                                 calendar: Calendar(identifier: .gregorian)
                             )
                         )
@@ -165,6 +169,7 @@ struct RemoteVerificationLabel: View {
                     format: Date.FormatStyle(
                         date: .abbreviated,
                         time: .shortened,
+                        locale: .current.latinDigits,
                         calendar: Calendar(identifier: .gregorian)
                     )
                 )

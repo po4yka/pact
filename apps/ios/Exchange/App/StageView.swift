@@ -168,7 +168,7 @@ struct StageView: View {
             .font(.title2.bold())
             .accessibilityAddTraits(.isHeader)
             Label("Paired device", systemImage: "rectangle.portrait")
-            Text(verbatim: result.deviceId).font(.body.monospaced())
+            Text(verbatim: result.deviceId.inValueOrder()).font(.body.monospaced())
             Label(
                 "Both signatures matched the keys from this session.",
                 systemImage: "checkmark.seal"

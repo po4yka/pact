@@ -3,6 +3,7 @@
 #if DEBUG
     import Foundation
     import PactCoreFFI
+    import PactDesign
     import SwiftUI
     import UIKit
 
@@ -124,7 +125,7 @@
                         "Signature verified. Compare this phone ID with a separate trusted record."
                     )
                 )
-                Text(verbatim: record.fingerprint).font(.caption.monospaced())
+                Text(verbatim: record.fingerprint.inValueOrder()).font(.caption.monospaced())
                 if let file = try? TrialTransfer.file(record.event, revocation: true) {
                     Button(requestsText("Share recovered revocation")) { confirm = true }
                         .confirmationDialog(

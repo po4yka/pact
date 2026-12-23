@@ -18,6 +18,7 @@ struct StageApp: App {
         WindowGroup {
             StageView(model: delegate.model)
                 .privacyCover()
+                .environment(\.locale, Locale.autoupdatingCurrent.latinDigits)
         }
     }
 }

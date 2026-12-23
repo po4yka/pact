@@ -3,6 +3,12 @@
   "strings": {
     "CFBundleDisplayName": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact Test"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -121,6 +127,12 @@
     },
     "NSFaceIDUsageDescription": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Pact Test ‏Face ID أو رمز الدخول لتوقيع رسالة اختبار على هذا الجهاز."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",

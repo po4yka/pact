@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import PactDesign
 import SwiftUI
 
 /// A confirmation with a title, a message, one action and "Cancel".
@@ -29,7 +30,7 @@ struct ConfirmationSheet: View {
                 Section {
                     Text(message)
                         .accessibilityIdentifier("\(identifier).message")
-                    if let detail { Text(verbatim: detail).font(.body.monospaced()) }
+                    if let detail { Text(verbatim: detail.inValueOrder()).font(.body.monospaced()) }
                 }
                 Section {
                     VStack(spacing: 12) {

@@ -45,7 +45,9 @@
                     if let contact = model.selectedContact, directory.inbox === model {
                         Section {
                             Text(verbatim: contact.name).font(.headline)
-                            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                            Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                                .caption.monospaced()
+                            )
                         } header: {
                             Text(requestsText("Ask for approval from"))
                         }
@@ -192,7 +194,9 @@
                     } label: {
                         VStack(alignment: .leading) {
                             Text(verbatim: contact.name).font(.headline)
-                            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                            Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                                .caption.monospaced()
+                            )
                             if editor.selected == contact { Image(systemName: "checkmark") }
                         }
                     }

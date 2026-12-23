@@ -4,6 +4,12 @@
     "NSCameraUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمسح Pact رموز QR للإقران والنقل القريب والطلبات والردود ونسخ الطوارئ."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +129,12 @@
     "NSFaceIDUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Pact ‏Face ID أو رمز الدخول لفتح بياناته على هذا الجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -242,6 +254,12 @@
     "NSBluetoothAlwaysUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Pact ‏Bluetooth لنقل ملف بين هاتفين قريبين أثناء فتح التطبيقين."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

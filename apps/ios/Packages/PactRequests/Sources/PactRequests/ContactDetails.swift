@@ -144,6 +144,7 @@
                             format: Date.FormatStyle(
                                 date: .abbreviated,
                                 time: .shortened,
+                                locale: .current.latinDigits,
                                 calendar: Calendar(identifier: .gregorian)
                             )
                         )
