@@ -1,7 +1,68 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# Threat model
+# Threat analysis of the candidate protocol
 
-This directory will contain the threat analysis of the frozen protocol in a form that a reviewer can check against the implementation (`docs/ARCHITECTURE.md` §18.1).
+This page connects each protocol threat to its mechanism, its evidence and its gap. The subject is the candidate protocol in the [schemas](../schemas/README.md) and [profiles](../profiles/README.md). The [product threat model](../../docs/ARCHITECTURE.md#3-threat-model) defines the assets, the adversaries and the assumptions. No independent person has reviewed this analysis. Review it again after the pairing model and the phone tests.
 
-Use the [current threat model](../../docs/ARCHITECTURE.md#3-threat-model) to review the design. The analysis of the frozen protocol is pending.
+In the "Evidence" column, "vector" means a row in [protocol/vectors](../vectors/README.md). "Design only" means that no release code implements the mechanism.
+
+## Attacks on a request and a response
+
+| Threat | Mechanism | Evidence | Gap |
+| --- | --- | --- | --- |
+| Change of the terms, the parties or the deadline | Both signatures cover the exact `ToBeSigned` | Vector `changed trust head`, [signed request tests](../../crates/pact-protocol/src/signed/tests.rs) | None known |
+| One algorithm is broken or one signature is removed | The verifier needs both signatures for one pinned bundle | Vectors `no classical signature`, `no post-quantum signature` and the signatures of another key | The composition is weakly non-separable ([§7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)). Do not use a component key outside `Pact-Sign-1` |
+| Two readings of one message | One canonical encoding, closed field sets and strict types | Vectors for the encoding, unknown fields and duplicate fields. The [Go construction](../../tools/compatibility/vectors_test.go) agrees with Rust | None known |
+| Text that looks different from its bytes | Rejection of control, invisible and unassigned characters. Exact amounts | Vectors for control characters in a name | Similar letters of different scripts pass. The user must check the name |
+| Replay of an answer | Random request ID and challenge, request hash and one-time completion | [Binding tests](../../crates/pact-protocol/src/signed/tests/bindings.rs), [journal tests](../../crates/pact-vault/src/controller/tests/journal.rs) | A restore of the local state and the platform anchor together is outside the protection |
+| Reflection of a request to its author | The binding checks sender, recipient and relationship against pinned values | [Binding tests](../../crates/pact-protocol/src/signed/tests/bindings.rs) for substituted routes and pins | No shared vector of a complete reflected exchange |
+| Relay of a real request to another person | The object names the responder member and the relationship. The screen shows the terms | Vectors `different recipient` and `different relationship` | A person can still be persuaded by other means |
+| Late answer | A signed deadline and a freshness value | Vector `deadline at the issue time`, binding tests for expiry | The deadline depends on the clock of the device |
+| Message of the trial in production | Separate labels and new keys | None. The trial uses production labels now | Implement [decision 1](../../docs/adr/0049-protocol-freeze.md#decisions) |
+
+## Attacks on pairing
+
+The [pairing registry](../schemas/pairing.md) is design only. The trial pairing has no signed key confirmation.
+
+| Threat | Mechanism | Evidence | Gap |
+| --- | --- | --- | --- |
+| Man in the middle, or a substituted bundle | Each person scans the commitment of the other phone. The commitment covers the bundle hash | Vectors of the offers and the transcript fix the bytes only | Tamarin model and release decoder. A forwarded QR image defeats the scan |
+| Unknown key share: a party has a wrong view of the peer | The transcript contains both members, both bundles, both routes and the relationship. Both parties sign it | Design only | Tamarin model |
+| Binding of keys from different devices | One bundle hash covers all keys. The approval keys sign possession, and the capsule challenge proves the decryption key | Design only | Tamarin model and negative vectors |
+| Encryption treated as proof of the decryption key | A fresh secret challenge must come back inside a signed acknowledgment | Design only | Tamarin model of the challenge secrecy |
+| Reflection of a pairing message | Signed role, and rejection of an offer with an own value | Design only | Negative vectors |
+| A contact who claims the member value of another person | The device stops at a stored member value, unless the user selected that contact first. An added device must agree with the stored state, so a revoked device cannot bring its own state | Design only | The value is a claim. A user who selects "replace" for the wrong person gives away the contact, also when the offer has an unknown value. A person who does not know the victim sees no conflict. Negative vectors |
+| Permissions that the responder did not see | The confirmation carries the policy content, and the transcript contains its hash | Vector `initiator pairing confirmation` fixes the bytes only | Release implementation of the review screen |
+| A contact who claims the bundle of another person | Possession proofs of the management and approval keys | Design only | Tamarin model |
+
+## Attacks on trust changes
+
+The [trust registry](../schemas/trust.md) is design only. The current self-revocation code has an older form, with a different label and head, and its tests cover only that form.
+
+| Threat | Mechanism | Evidence | Gap |
+| --- | --- | --- | --- |
+| Return to an old device list | Version, hash of the preceding state, and the pinned head in each request. Pairing gives the first state and policy | Vectors for the trust head. The [Stage B quorum tests](../../tools/compatibility/approval-exchange/src/quorum/tests.rs) cover one transition | Release implementation of the state. A restore of old local data stays a limit |
+| Two different states with one version | The hash of the state must agree. A conflict closes the exchange | Design only in the release | Negative vectors |
+| One stolen device admits or removes others | None in version 1: the threshold is 1. Only a device with management permission can do this | Stage B tests a [two-device quorum](../../tools/compatibility/approval-exchange/QUORUM.md), but version 1 has none | [Decision 13](../../docs/adr/0049-protocol-freeze.md#decisions). Give the management permission to as few devices as possible |
+| A carrier hides a revocation | None in the cryptography. The next request carries a newer head | The product tells the user about the limit ([§11.4](../../docs/ARCHITECTURE.md#114-limit-of-offline-revocation)) | A contact accepts the revoked device until it gets the event |
+| An admission of a bundle without its private keys | Possession of both signing bundles, and a secret challenge for the decryption key, in the [admission registry](../schemas/admission.md) | Vectors `admission …`, bytes only | A contact relies on the admitting device for the freshness and for the decryption key. Tamarin model and negative vectors |
+| A user who scans the code of an attacker's phone and admits it | A direct scan, a signed device name, and a last confirmation with the name and the permissions | Design only | The name is a claim of the phone. The user must look at the phone. Test the screen text |
+| Proofs of a pairing reused for an admission, or the opposite | Different transcript labels, and a zero relationship only in an admission | Design only | Tamarin model and negative vectors |
+| A thief uses the self-revocation | It can only end trust. It cannot add a device | [Self-revocation tests](../../crates/pact-trust/src/lib.rs) | A thief can deny service to the owner. In the other direction, a thief with a stolen phone can admit another device before the self-revocation arrives, and the self-revocation does not remove that device |
+| One label with two contents | One content for each label | None. The current code breaks this rule | [Decisions 1 and 6](../../docs/adr/0049-protocol-freeze.md#decisions) |
+
+## Attacks on the capsule and the profile
+
+| Threat | Mechanism | Evidence | Gap |
+| --- | --- | --- | --- |
+| Recording now and decryption later | X-Wing combines X25519 and ML-KEM-768 | [Reference capsule](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule), which Go and Rust read | Base mode has no forward secrecy after a theft of the recipient key |
+| Capsule for another device or key version | The HPKE `info` contains the bundle hash and the key version | Vector `capsule info`, Stage B tests | Release implementation |
+| Attribution of the sender from the capsule | HPKE Base gives none. Only the inner signature identifies the author | [Capsule format](../../docs/CAPSULE-FORMAT.md) | An implementation must not show a sender before it verified the signatures |
+| Downgrade to another profile | One value for each profile, inside the signed bytes. There is no negotiation | Vectors for a wrong and an unassigned profile | The removal of a weak profile needs an application update |
+| Metadata | The routing reference is random for each relationship and direction | [§16.2](../../docs/ARCHITECTURE.md#162-metadata) | Time, size and carrier accounts stay visible. The carrier of a pairing offer also sees the names, members and first routes |
+
+## Open conditions
+
+1. The Tamarin models of the [pairing registry](../schemas/pairing.md) and the [admission registry](../schemas/admission.md) do not exist. No property of these protocols is proved.
+2. The device spike did not run on physical phones, so no evidence shows the platform signatures under these profiles.
+3. An independent analysis starts after the freeze ([§17.7](../../docs/ARCHITECTURE.md#177-external-review)).

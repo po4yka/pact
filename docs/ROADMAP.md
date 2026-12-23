@@ -78,7 +78,7 @@ The [archive key](../apps/ios/Packages/PactRequests/Sources/PactRequests/Archive
 Use the [release checklist](RELEASE-READINESS.md) to track evidence. The order below describes dependencies. It does not authorize a change to the profile registry.
 
 1. **P5.1 · Device checks.** Run the non-production Stage B exchange first. Record platform behavior and resolve the choices that need hardware. Test the main trial separately.
-2. **P5.2 · Protocol freeze.** Complete the Stage A registry, formats, trust model, threat analysis and shared vectors. Resolve the [open decisions](ARCHITECTURE.md#19-decisions-to-finalize-before-production). Submit the frozen profile for independent analysis.
+2. **P5.2 · Protocol freeze.** Complete the Stage A registry, formats, trust model, threat analysis and shared vectors. Resolve the [open decisions](ARCHITECTURE.md#19-decisions-to-finalize-before-production). [ADR-049](adr/0049-protocol-freeze.md) lists the state of each result, the accepted decisions of the owner and the steps of the freeze. Submit the frozen profile for independent analysis.
 3. **P5.3 · Production storage.** Review the schema and migration for contacts, trust events and operations. Test recovery from interrupted writes. Exclude trial trust and decisions.
 4. **P5.4 · Production exchange.** Integrate the approved Rust path and native review flows. Check Stage C in both directions. Keep public exchange closed until the applicable conditions are met.
 5. **P5.5 · Platform evidence.** Test key authorization and the optional evidence paths on supported devices. Verify what the user sees when evidence is unavailable.
