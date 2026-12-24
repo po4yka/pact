@@ -196,7 +196,7 @@ private struct DirectoryScreen: View {
         .modifier(RevocationConfirmation(model: model, preview: $preview))
         .highlightsNewContact(model, $highlighted, isActive: showRequests == nil)
         #if DEBUG
-            .modifier(SenderNoticeScroll(directory: model))
+            .modifier(WaitingRowScroll(directory: model))
             .onChange(of: model.pairing == nil) { search = DirectorySearch() }
             .sheet(isPresented: $archive) {
                 if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }

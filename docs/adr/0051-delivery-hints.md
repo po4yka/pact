@@ -16,9 +16,10 @@ The result is a hint. A person who saw one capsule can copy its reference into a
 
 1. Select the matching contact, and show its saved name and fingerprint. Say that Pact has not verified the sender yet.
 2. Open the capsule only after the user starts the check. The core then verifies the capsule for the selected contact as before.
-3. Without a match, say that no saved contact matches. Do not offer a check. One case has no such text: when the user pastes a message, or scans a QR code on iPhone, while a contact is open. The core then tries to open the capsule for that contact and refuses it.
+3. Without a match, say that no saved contact matches. Do not offer a check. One case has no such text: when the user pastes a message on Android while a contact is open. The core then tries to open the capsule for that contact and refuses it.
 4. If a key change or the trust policy pauses the contact, show the reason and do not open the capsule.
 5. A capsule of another contact does not go to the selected contact. This rule applies to a file, a paste, a QR code and Bluetooth. The app shows the other contact first. An open draft or send screen stays open on iPhone, and the user selects the other contact.
+6. On iPhone, show a waiting capsule at the top of the list, and scroll to it. Do not say that there are no requests while a capsule waits.
 
 The lookup needs an unlocked journal. A capsule that waits before the unlock tells nothing about its contact. A lock removes a capsule that the lookup took. On Android, a shared message that the user did not open yet can wait for the next unlock.
 

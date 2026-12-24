@@ -10,6 +10,7 @@ import SwiftUI
 ///
 /// The navigation bar does not collapse, and the tab bar stays visible.
 struct InboxScreen: View {
+    static let messageRow = "inbox.message"
     let model: InboxModel
     /// The manual end of the trial session. `nil` hides "End session".
     let onEndSession: (() -> Void)?
@@ -35,21 +36,21 @@ struct InboxScreen: View {
 
     var body: some View {
         List {
+            #if DEBUG
+                WaitingFile(directory: directory, inbox: model)
+            #endif
             selection
-            if let message = model.message {
-                Section {
-                    Text(message.text(contact: label, selected: model.selectedContact != nil))
-                        .accessibilityIdentifier("inbox.message")
-                }
-            }
+            messageSection
             if model.hasContact {
-                rows
+                if showsRows { rows }
                 #if DEBUG
                     if paused {
                         PausedNote()
                     } else {
                         actions
-                        if let directory { FileActions(directory: directory, inbox: model) }
+                        if let directory, directory.pending == nil {
+                            FileActions(directory: directory, inbox: model)
+                        }
                     }
                 #else
                     actions
@@ -157,6 +158,7 @@ struct InboxScreen: View {
                     }
                 }
             }
+            .modifier(WaitingRowScroll(directory: directory, message: model.message))
         #endif
         .sheet(isPresented: $confirmingEnd) {
             ConfirmationSheet(
@@ -169,6 +171,16 @@ struct InboxScreen: View {
                 identifier: "inbox.endConfirmation"
             ) {
                 onEndSession?()
+            }
+        }
+    }
+
+    @ViewBuilder private var messageSection: some View {
+        if let message = model.message {
+            Section {
+                Text(message.text(contact: label, selected: model.selectedContact != nil))
+                    .id(Self.messageRow)
+                    .accessibilityIdentifier(Self.messageRow)
             }
         }
     }
@@ -343,6 +355,16 @@ extension InboxScreen {
             .foregroundStyle(Color(uiColor: .label))
             .accessibilityIdentifier("inbox.noContact")
         }
+    }
+
+    /// "No requests." is wrong while a received message waits above.
+    private var showsRows: Bool {
+        #if DEBUG
+            if directory?.pending != nil {
+                return model.incoming != nil || model.outgoing || model.answer
+            }
+        #endif
+        return true
     }
 
     #if DEBUG

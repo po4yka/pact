@@ -2,6 +2,7 @@
 
 #if DEBUG
     import Foundation
+    import SwiftUI
     import Synchronization
     import Testing
 
@@ -117,6 +118,60 @@
             await model.open(second, in: inbox)
             #expect(model.pending?.packet == second)
             #expect(reviewed.isEmpty)
+        }
+
+        /// The core would refuse the capsule, and its message is about the open request.
+        @Test func aPasteWithoutAMatchGivesTheReasonAndOpensNothing() async throws {
+            let model = await opened(sender: nil, selected: 1)
+            let inbox = try #require(model.inbox)
+            await model.paste(text, in: inbox)
+            #expect(inbox.message == .noMatch)
+            #expect(reviewed.isEmpty)
+            #expect(model.pending == nil)
+            #expect(model.inbox === inbox)
+            session.state.withLock { $0.sender = Data([1]) }
+            await model.paste(text, in: inbox)
+            #expect(inbox.message != .noMatch)
+            #expect(reviewed == [capsule])
+        }
+
+        @Test func aWaitingMessageIsAboveTheActionsOfItsContact() async throws {
+            let model = await opened(sender: 2)
+            #expect(model.receive(text: text))
+            await model.findSender()
+            let inbox = try #require(model.inbox)
+            func rows() throws -> [String] {
+                try accessibilityLabels(
+                    of: InboxScreen(model: inbox, onEndSession: nil, directory: model),
+                    height: 956
+                )
+            }
+            let waiting = try rows()
+            let check = try #require(waiting.firstIndex(of: "Check message"), "\(waiting)")
+            let contacts = try #require(waiting.firstIndex(of: "All contacts and history"))
+            #expect(check < contacts, "\(waiting)")
+            #expect(!waiting.contains("No requests."), "\(waiting)")
+            model.pending = nil
+            let discarded = try rows()
+            #expect(!discarded.contains("Check message"), "\(discarded)")
+            #expect(discarded.contains("No requests."), "\(discarded)")
+        }
+
+        @Test func theListScrollsToTheWaitingMessageAndToASecondOne() async {
+            let model = await opened(sender: nil)
+            #expect(model.waitingRow == nil)
+            #expect(model.receive(text: text))
+            #expect(model.waitingRow == nil)
+            await model.findSender()
+            #expect(model.waitingRow == SenderRows.notice)
+            #expect(model.receive(text: text))
+            #expect(model.waitingRow == FileWaitingNote.row)
+            model.pending = nil
+            #expect(model.waitingRow == nil)
+            session.state.withLock { $0.sender = Data([2]) }
+            #expect(model.receive(text: text))
+            await model.findSender()
+            #expect(model.waitingRow == SenderRows.contact)
         }
 
         @Test func aFailedLookupOfAPasteIsVisible() async throws {
