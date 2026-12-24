@@ -45,6 +45,9 @@ enum class InboxMessage {
 
     /** A received capsule names a contact whose requests the trust policy pauses. */
     ContactPaused,
+
+    /** The time of the incoming request ended while the list showed it. */
+    Expired,
     PairingInterrupted,
     RecoveryKeyLost,
 }
@@ -65,6 +68,8 @@ data class InboxState(
     val outgoingDeadline: SentDeadline? = null,
     /** True when a signed answer waits for the send, until the next review. */
     val answer: Boolean = false,
+    /** The deadline of the request that the answer is for. */
+    val answerDeadline: SentDeadline? = null,
     /** The message of the last action, or null. */
     val message: InboxMessage? = null,
     /** Each action adds one. The same message after a second action is thus a new message. */

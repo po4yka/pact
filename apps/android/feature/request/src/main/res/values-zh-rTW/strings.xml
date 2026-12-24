@@ -116,6 +116,7 @@
     <string name="inbox_end_session_text">Pact 會忘記配對的裝置和未結束的請求。若要繼續，請重新配對。</string>
     <string name="book_close_session">Pact 會關閉聯絡人和請求工作階段。已儲存的資料保留在此裝置上。保險庫有自己的鎖定。</string>
     <string name="inbox_paste_nothing">剪貼簿中沒有 Pact 請求或回覆。如果是撤銷代碼，請開啟「聯絡人」並點一下「檢查撤銷代碼」。</string>
+    <string name="inbox_expired">請求或回覆已無法使用。如果仍有需要，請建立新請求，或請對方建立。</string>
     <string name="inbox_paste_rejected">Pact 無法開啟此訊息。與 %1$s 的工作階段已結束。</string>
     <string name="inbox_request_failed">Pact 無法建立請求。與 %1$s 的工作階段已結束。</string>
 
@@ -198,6 +199,7 @@
     <string name="arrival_check">檢查訊息</string>
     <string name="arrival_unknown_title">沒有相符的聯絡人</string>
     <string name="arrival_unknown">此訊息與這支手機上的任何聯絡人都不相符。它可能是舊訊息，或是要傳給另一支手機的訊息。請傳送者從 Pact 傳送新的訊息。</string>
+    <string name="arrival_close">關閉</string>
     <string name="book_request_failed">Pact 無法建立請求。請檢查選取的裝置及其目前的請求。</string>
     <string name="book_failed">Pact 無法確認變更。請開啟已儲存的聯絡人以查看目前狀態。</string>
     <string name="book_revoked">Pact 已在此手機上封鎖該裝置。</string>

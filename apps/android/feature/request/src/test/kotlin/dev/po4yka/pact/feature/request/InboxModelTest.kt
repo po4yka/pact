@@ -226,6 +226,10 @@ class InboxModelTest {
         review.flow.select(Decision.Decline)
         advanceUntilIdle()
         assertTrue(model.state.value.answer)
+        assertEquals(
+            SentDeadline(review.request.freshness, review.request.expiresAt),
+            model.state.value.answerDeadline,
+        )
         assertNull(model.state.value.incoming)
         assertArrayEquals(
             ANSWER_BYTES,
@@ -283,6 +287,27 @@ class InboxModelTest {
         advanceUntilIdle()
         assertNull(model.state.value.incoming)
         assertTrue(model.state.value.hasContact)
+        assertEquals(InboxMessage.Expired, model.state.value.message)
+    }
+
+    @Test
+    fun aSavedRequestThatExpiresInTheListLeavesAMessage() = runModelTest {
+        val directory = Directory(FakeSession())
+        val model = InboxModel(directory, scope, authorizeDirectory = { true })
+        model.unlock()
+        advanceUntilIdle()
+        model.select(directory.first)
+        advanceUntilIdle()
+        model.cancel()
+        advanceUntilIdle()
+        model.receivePacket(REQUEST_BYTES.copyOf())
+        advanceUntilIdle()
+        model.back()
+        val incoming = checkNotNull(model.state.value.incoming)
+        model.expireIncoming(incoming, incoming.expiresAt)
+        advanceUntilIdle()
+        assertEquals(InboxMessage.Expired, model.state.value.message)
+        model.lock()
     }
 
     @Test

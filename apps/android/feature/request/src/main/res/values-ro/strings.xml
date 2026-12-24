@@ -118,6 +118,7 @@
     <string name="inbox_end_session_text">Pact uită dispozitivul asociat și cererile deschise. Pentru a continua, faceți din nou asocierea.</string>
     <string name="book_close_session">Pact închide sesiunea de contacte și cereri. Datele salvate rămân pe acest dispozitiv. Seiful se încuie separat.</string>
     <string name="inbox_paste_nothing">Clipboardul nu conține nicio cerere și niciun răspuns Pact. Dacă este un cod de revocare, deschide Contacte și atinge „Verifică un cod de revocare”.</string>
+    <string name="inbox_expired">Cererea sau răspunsul nu mai este disponibil. Dacă încă ai nevoie de ele, începe o cerere nouă sau cere una.</string>
     <string name="inbox_paste_rejected">Pact nu a putut deschide acest mesaj. Sesiunea cu dispozitivul %1$s s-a încheiat.</string>
     <string name="inbox_request_failed">Pact nu a putut crea cererea. Sesiunea cu dispozitivul %1$s s-a încheiat.</string>
 
@@ -200,6 +201,7 @@
     <string name="arrival_check">Verifică mesajul</string>
     <string name="arrival_unknown_title">Niciun contact corespunzător</string>
     <string name="arrival_unknown">Acest mesaj nu corespunde niciunui contact de pe acest telefon. Poate fi vechi sau poate fi destinat altui telefon. Cere-i expeditorului un mesaj nou din Pact.</string>
+    <string name="arrival_close">Închide</string>
     <string name="book_request_failed">Pact nu a putut crea cererea. Verifică dispozitivul selectat și cererile lui curente.</string>
     <string name="book_failed">Pact nu a putut confirma modificarea. Deschide contactele salvate pentru a verifica starea curentă.</string>
     <string name="book_revoked">Pact a blocat dispozitivul pe acest telefon.</string>

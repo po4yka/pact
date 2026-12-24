@@ -61,6 +61,7 @@ fun SendScreen(
     modifier: Modifier = Modifier,
     explanationShown: Boolean = false,
     contact: SavedContact? = null,
+    deadline: SentDeadline? = null,
     content: (@Composable () -> Unit)? = null,
 ) {
     var explaining by remember { mutableStateOf(explanationShown) }
@@ -85,6 +86,7 @@ fun SendScreen(
                 DialogTerm(stringResource(R.string.device_reported), contact.name)
                 DialogTerm(stringResource(R.string.device_fingerprint), contact.deviceId)
             }
+            deadline?.let { Text(deadlineText(it.freshness, it.at, rememberMinuteNow(it.at))) }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     stringResource(R.string.send_handoff),

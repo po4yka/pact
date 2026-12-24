@@ -23,6 +23,18 @@
             return render(codes, fingerprint: verified.fingerprint)
         }
 
+        /// Tells the reader of the paper where Pact scans it.
+        private static func instruction() -> String {
+            let contacts = String(localized: requestsText("Contacts"))
+            let lost = String(localized: requestsText("Lost device"))
+            let scan = String(localized: requestsText("Scan emergency copy"))
+            return String(
+                localized: requestsText(
+                    "To use this copy, open Pact → \(contacts) → \(lost) → \(scan)."
+                )
+            )
+        }
+
         static func render(_ codes: [UIImage], fingerprint: String) -> Data {
             let renderer = UIGraphicsPDFRenderer(bounds: page)
             let heading = String(localized: requestsText("Pact · Emergency revocation"))
@@ -31,6 +43,7 @@
                     "Anyone with this set can revoke the phone. Keep all pages together. Store them separately from the archive and key."
                 )
             )
+            let steps = instruction()
             let style: [NSAttributedString.Key: Any] = [
                 .font: UIFont.systemFont(ofSize: 12), .foregroundColor: UIColor.black,
             ]
@@ -51,9 +64,13 @@
                             in: CGRect(x: 36, y: 118, width: 523, height: 64),
                             withAttributes: style
                         )
+                        (steps as NSString).draw(
+                            in: CGRect(x: 36, y: 184, width: 523, height: 44),
+                            withAttributes: style
+                        )
                     }
                     let x = 36 + (slot % 2) * 270
-                    let y = 185 + (slot / 2) * 306
+                    let y = 229 + (slot / 2) * 306
                     context.cgContext.interpolationQuality = .none
                     code.draw(in: CGRect(x: x, y: y, width: 250, height: 250))
                     let number = "\(index + 1) / \(codes.count)"

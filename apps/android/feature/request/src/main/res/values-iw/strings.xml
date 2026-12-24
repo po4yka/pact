@@ -118,6 +118,7 @@
     <string name="inbox_end_session_text">\u200FPact שוכח את המכשיר המצומד ואת הבקשות הפתוחות. כדי להמשיך, יש לבצע צימוד מחדש.</string>
     <string name="book_close_session">\u200FPact סוגר את הפעלת אנשי הקשר והבקשות. הנתונים השמורים נשארים במכשיר הזה. לכספת יש נעילה משלה.</string>
     <string name="inbox_paste_nothing">בלוח ההעתקה אין בקשה או תשובה של Pact. אם זה קוד לביטול אמון, יש לפתוח את אנשי הקשר ולהקיש על ״בדיקת קוד לביטול אמון״.</string>
+    <string name="inbox_expired">הבקשה או התשובה אינה זמינה עוד. אם עדיין יש בכך צורך, יש להתחיל בקשה חדשה או לבקש אחת.</string>
     <string name="inbox_paste_rejected">\u200FPact לא הצליח לפתוח את ההודעה הזו. ההפעלה עם המכשיר \u2068%1$s\u2069 הסתיימה.</string>
     <string name="inbox_request_failed">\u200FPact לא הצליח ליצור את הבקשה. ההפעלה עם המכשיר \u2068%1$s\u2069 הסתיימה.</string>
 
@@ -200,6 +201,7 @@
     <string name="arrival_check">בדיקת ההודעה</string>
     <string name="arrival_unknown_title">אין איש קשר מתאים</string>
     <string name="arrival_unknown">ההודעה הזו לא מתאימה לאף איש קשר בטלפון הזה. ייתכן שהיא ישנה, או שהיא מיועדת לטלפון אחר. יש לבקש מהשולח הודעה חדשה מ-Pact.</string>
+    <string name="arrival_close">סגירה</string>
     <string name="book_request_failed">\u200FPact לא הצליח ליצור את הבקשה. יש לבדוק את המכשיר שנבחר ואת הבקשות הנוכחיות שלו.</string>
     <string name="book_failed">\u200FPact לא הצליח לאשר את השינוי. יש לפתוח את אנשי הקשר השמורים כדי לבדוק את המצב הנוכחי.</string>
     <string name="book_revoked">\u200FPact חסם את המכשיר בטלפון הזה.</string>

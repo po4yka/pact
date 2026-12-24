@@ -199,7 +199,14 @@ private fun LazyListScope.paymentActions(
                 Text(stringResource(R.string.deferred_reply))
             }
         }
-        if (editor.deferred) item { Paragraph(stringResource(R.string.deferred_limit)) }
+        item {
+            Paragraph(
+                stringResource(
+                    if (editor.deferred) R.string.deferred_limit
+                    else R.string.freshness_interactive,
+                ),
+            )
+        }
         item { Paragraph(stringResource(R.string.prompts_two)) }
         item {
             Button(

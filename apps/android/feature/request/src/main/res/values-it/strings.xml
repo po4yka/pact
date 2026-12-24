@@ -118,6 +118,7 @@
     <string name="inbox_end_session_text">Pact dimentica il dispositivo abbinato e le richieste aperte. Per continuare, rifai l’abbinamento.</string>
     <string name="book_close_session">Pact chiude la sessione di contatti e richieste. I dati salvati restano su questo dispositivo. La cassaforte ha un blocco proprio.</string>
     <string name="inbox_paste_nothing">Gli appunti non contengono richieste o risposte di Pact. Se è un codice di revoca, apri Contatti e tocca “Controlla un codice di revoca”.</string>
+    <string name="inbox_expired">La richiesta o la risposta non è più disponibile. Se ti serve ancora, avvia una nuova richiesta o chiedine una.</string>
     <string name="inbox_paste_rejected">Pact non è riuscito ad aprire questo messaggio. La sessione con %1$s è terminata.</string>
     <string name="inbox_request_failed">Pact non è riuscito a creare la richiesta. La sessione con %1$s è terminata.</string>
 
@@ -200,6 +201,7 @@
     <string name="arrival_check">Controlla messaggio</string>
     <string name="arrival_unknown_title">Nessun contatto corrispondente</string>
     <string name="arrival_unknown">Questo messaggio non corrisponde a un contatto su questo telefono. Può essere vecchio o destinato a un altro telefono. Chiedi al mittente un nuovo messaggio da Pact.</string>
+    <string name="arrival_close">Chiudi</string>
     <string name="book_request_failed">Pact non è riuscito a creare la richiesta. Controlla il dispositivo selezionato e le sue richieste attuali.</string>
     <string name="book_failed">Pact non è riuscito a confermare la modifica. Apri i contatti salvati per controllare lo stato attuale.</string>
     <string name="book_revoked">Pact ha bloccato il dispositivo su questo telefono.</string>

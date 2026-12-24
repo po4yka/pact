@@ -115,6 +115,7 @@
     <string name="inbox_end_session_text">ينسى Pact الجهاز المقترن والطلبات المفتوحة. للمتابعة، يجب الإقران مرة أخرى.</string>
     <string name="book_close_session">يغلق Pact جلسة جهات الاتصال والطلبات. تبقى البيانات المحفوظة على هذا الجهاز. للخزنة قفلها الخاص.</string>
     <string name="inbox_paste_nothing">لا تحتوي الحافظة على أي طلب أو رد من Pact. إذا كان رمز إلغاء ثقة، فيجب فتح جهات الاتصال والضغط على «فحص رمز إلغاء الثقة».</string>
+    <string name="inbox_expired">لم يعد الطلب أو الرد متاحًا. إذا كنت لا تزال بحاجة إليه، فيجب بدء طلب جديد أو طلب واحد من الطرف الآخر.</string>
     <string name="inbox_paste_rejected">تعذر على Pact فتح هذه الرسالة. انتهت الجلسة مع \u2068%1$s\u2069.</string>
     <string name="inbox_request_failed">تعذر على Pact إنشاء الطلب. انتهت الجلسة مع \u2068%1$s\u2069.</string>
     <string name="send_title_request">إرسال الطلب</string>
@@ -196,6 +197,7 @@
     <string name="arrival_check">فحص الرسالة</string>
     <string name="arrival_unknown_title">لا توجد جهة اتصال مطابقة</string>
     <string name="arrival_unknown">لا تطابق هذه الرسالة أي جهة اتصال على هذا الهاتف. قد تكون قديمة أو مخصصة لهاتف آخر. يجب طلب رسالة Pact جديدة من المرسِل.</string>
+    <string name="arrival_close">إغلاق</string>
     <string name="book_request_failed">تعذر على Pact إنشاء الطلب. يجب فحص الجهاز المحدد وطلباته الحالية.</string>
     <string name="book_failed">تعذر على Pact تأكيد التغيير. يجب فتح جهات الاتصال المحفوظة لفحص الحالة الحالية.</string>
     <string name="book_revoked">حظر Pact الجهاز على هذا الهاتف.</string>

@@ -331,6 +331,7 @@ The carrier can see that the user sends Pact data, and to whom ([ARCHITECTURE.md
 
 - Before the first use of the share sheet to send a capsule, the application shows the full explanation. Then the share sheet opens. Pact does not try to detect the carrier before the send.
 - At each later send, the send screen shows one short line with the same fact.
+- The send screen shows the deadline of the request when Pact knows it. Before the user signs a payment request, the form states the time limit of the selected profile.
 - Pact does not record which third-party applications the user selected. The share sheet tells the application only after the send, and such a list is metadata about the contacts of the user.
 
 A full explanation before each send can cause habituation ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). The short line keeps the fact visible without a new step.

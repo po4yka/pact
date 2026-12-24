@@ -110,6 +110,7 @@
     <string name="inbox_end_session_text">Pact 会忘记已配对设备和进行中的请求。要继续，请重新配对。</string>
     <string name="book_close_session">Pact 会关闭联系人和请求会话。已保存的数据保留在这台设备上。保险库有单独的锁。</string>
     <string name="inbox_paste_nothing">剪贴板中没有 Pact 请求或答复。如果它是撤销代码，请打开“联系人”并点按“检查撤销代码”。</string>
+    <string name="inbox_expired">请求或答复已不可用。如果仍然需要，请发起新请求，或请对方发起。</string>
     <string name="inbox_paste_rejected">Pact 无法打开此消息。与%1$s的会话已结束。</string>
     <string name="inbox_request_failed">Pact 无法创建请求。与%1$s的会话已结束。</string>
     <string name="send_title_request">发送请求</string>
@@ -191,6 +192,7 @@
     <string name="arrival_check">检查消息</string>
     <string name="arrival_unknown_title">没有匹配的联系人</string>
     <string name="arrival_unknown">此消息与这部手机上的任何联系人都不匹配。它可能是旧消息，或者是发给另一部手机的。请让发送者从 Pact 发送一条新消息。</string>
+    <string name="arrival_close">关闭</string>
     <string name="book_request_failed">Pact 无法创建请求。检查所选设备及其当前请求。</string>
     <string name="book_failed">Pact 无法确认该更改。打开已保存的联系人以检查当前状态。</string>
     <string name="book_revoked">Pact 已在这部手机上屏蔽该设备。</string>
