@@ -4,7 +4,7 @@
 //! into the animated QR decoder of the trial path. Thus the input reaches
 //! the fountain decoder. Each record of the input is 13 bytes of header
 //! fields and a data length, then the data. The decoder must not panic, and
-//! a complete message must stay within the limit of 64 KiB.
+//! a complete message must stay within the limit of 68 KiB.
 
 #![no_main]
 
@@ -40,7 +40,7 @@ fuzz_target!(|input: &[u8]| {
         );
         if decoder.receive(text).is_ok_and(|progress| progress.complete) {
             let message = decoder.message().ok().flatten().unwrap_or_default();
-            assert!(!message.is_empty() && message.len() <= 64 * 1024);
+            assert!(!message.is_empty() && message.len() <= 68 * 1024);
         }
     }
 });

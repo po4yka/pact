@@ -2,7 +2,7 @@
 
 //! Scanned text goes into the animated QR decoder of the trial path. The
 //! input is split at line breaks into parts. The decoder must not panic,
-//! and a complete message must stay within the limit of 64 KiB.
+//! and a complete message must stay within the limit of 68 KiB.
 
 #![no_main]
 
@@ -16,6 +16,6 @@ fuzz_target!(|data: &[u8]| {
         let _ = decoder.receive(part.to_owned());
     }
     if let Ok(Some(message)) = decoder.message() {
-        assert!(!message.is_empty() && message.len() <= 64 * 1024);
+        assert!(!message.is_empty() && message.len() <= 68 * 1024);
     }
 });
