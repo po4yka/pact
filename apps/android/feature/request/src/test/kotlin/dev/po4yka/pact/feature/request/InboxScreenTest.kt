@@ -112,7 +112,7 @@ class InboxScreenTest {
     fun theRussianEmptyInbox() {
         show(CONTACT, "Сопряжённое устройство")
         compose.onNodeWithText("Запросов нет.").assertIsDisplayed()
-        compose.onNodeWithText("Отправить проверку связи").assertIsDisplayed()
+        compose.onNodeWithText("Отправить проверку контакта").assertIsDisplayed()
         compose.onNodeWithText("Вставить из сообщения").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/inbox_empty_ru.png")
@@ -176,7 +176,7 @@ class InboxScreenTest {
     @Config(qualifiers = RU)
     fun theRussianRowsInTheDarkTheme() {
         show(FULL, "Сопряжённое устройство", dark = true)
-        compose.onNodeWithText("Проверка связи от: Сопряжённое устройство").assertIsDisplayed()
+        compose.onNodeWithText("Проверка контакта от: Сопряжённое устройство").assertIsDisplayed()
         compose
             .onNodeWithText(
                 "Ответа пока нет. Когда получите его, вставьте его или откройте файл в разделе «Запросы».",

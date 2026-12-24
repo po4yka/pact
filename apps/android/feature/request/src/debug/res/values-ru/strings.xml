@@ -149,7 +149,7 @@
     <string name="rotation_failure">Не удалось выполнить смену ключа. Проверьте устройство и файл и снова откройте сохранённый шаг.</string>
     <string name="rotation_deliver">Сохранить или передать файл смены ключа</string>
     <string name="remote_title">Добавить контакт на расстоянии</string>
-    <string name="remote_start">Доступна только проверка связи. Для платежей нужна личная встреча. Приглашение действует 24 часа. Отправляйте его так, чтобы посторонние его не увидели. В нём имя вашего устройства, его идентификатор и открытые ключи. Закрытые ключи остаются здесь. Если отключить блокировку экрана, даже ненадолго, сохранённые контакты и ключи будут потеряны без возможности восстановления.</string>
+    <string name="remote_start">Доступна только проверка контакта. Для платежей нужна личная встреча. Приглашение действует 24 часа. Отправляйте его так, чтобы посторонние его не увидели. В нём имя вашего устройства, его идентификатор и открытые ключи. Закрытые ключи остаются здесь. Если отключить блокировку экрана, даже ненадолго, сохранённые контакты и ключи будут потеряны без возможности восстановления.</string>
     <string name="remote_create">Создать приглашение</string>
     <string name="remote_open">Открыть файл .pactinvite</string>
     <string name="remote_shared">Проверить полученный файл</string>
@@ -173,7 +173,7 @@
     <string name="remote_paste">Код от контакта</string>
     <string name="remote_channel">Этот код получен в отдельном чате, проверенном мной ранее</string>
     <string name="remote_check">Сверить код целиком</string>
-    <string name="remote_sign">Проверить и подписать только для проверки связи</string>
+    <string name="remote_sign">Проверить и подписать только для проверки контакта</string>
     <string name="remote_witness">Попросить общего знакомого</string>
     <string name="remote_help">Отправьте запрос человеку, который лично проверил оба устройства. Попросите открыть его через «Познакомить двух человек» и отправить подписанный файл вам обоим.</string>
     <string name="remote_select">Выберите посредника и откройте подписанный им файл</string>
@@ -252,7 +252,7 @@
     <string name="paper_confirm">Подписи проверены для устройства %1$s. Сверьте идентификатор с надёжной записью, которую вы храните отдельно от распечатки. Если это только тест, нажмите «Отмена». Нажимайте «Передать код отзыва», только если телефон потерян.</string>
     <string name="policy_history">История доверия и права</string>
     <string name="policy_linked">Устройства связаны. У каждого телефона свои права.</string>
-    <string name="policy_checks">Только проверки связи</string>
+    <string name="policy_checks">Только проверки контакта</string>
     <string name="policy_full">Разрешить все действия, доступные по действующим сопряжениям</string>
     <string name="policy_revoked">Безвозвратно отозвать доверие к связанному телефону</string>
     <string name="policy_state_full">Все действия, доступные по действующим сопряжениям</string>
@@ -294,7 +294,7 @@
     <string name="device_manage">Устройства и восстановление</string>
     <string name="device_hide">Скрыть управление устройствами и восстановление</string>
     <string name="policy_update">Применить подписанное обновление</string>
-    <string name="policy_limit">Разрешить только проверки связи</string>
+    <string name="policy_limit">Разрешить только проверки контакта</string>
     <string name="policy_permit">Разрешить все действия по сопряжениям</string>
     <string name="policy_revoke_phone">Отозвать доверие к телефону навсегда</string>
     <string name="device_save_link">Сохранить подписанную привязку</string>
@@ -319,7 +319,7 @@
     <string name="pending_intro">Проверьте сохранённое знакомство перед следующим шагом.</string>
     <string name="pending_trust">Запросы приостановлены. В контактах откройте «Устройства и восстановление» → «История доверия и права».</string>
     <string name="pending_open">Открыть в запросах</string>
-    <string name="remote_limit">До личной встречи доступна только проверка связи.</string>
+    <string name="remote_limit">До личной встречи доступна только проверка контакта.</string>
     <string name="confirm_create_proof">Создать доказательство</string>
     <string name="confirm_share_revocation">Передать код отзыва</string>
     <string name="confirm_check_revocation">Проверить код отзыва</string>

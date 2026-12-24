@@ -422,7 +422,7 @@ class ConfirmationDialogTest {
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
-        compose.onNodeWithText("Вы отвечаете на проверку связи.").assertIsDisplayed()
+        compose.onNodeWithText("Вы отвечаете на проверку контакта.").assertIsDisplayed()
         compose.onNode(isDialog()).assertAccessible()
         captureScreenRoboImage("$SHOTS/confirmation_contact_check_ru.png")
     }

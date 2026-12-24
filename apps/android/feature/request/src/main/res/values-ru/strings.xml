@@ -28,12 +28,12 @@
     <string name="transfer_full_body">Когда вы соглашаетесь, это устройство подписывает ваш ответ. %1$s сохраняет подписанный ответ и может показать его другим людям. Они могут проверить, что ответ подписало это устройство. Pact не может отозвать подписанный ответ. Pact не решает, имеет ли подписанный ответ юридическую силу.</string>
     <string name="transfer_short">%1$s может показать другим ваше подписанное согласие.</string>
     <string name="prompts_two">Устройство попросит подтвердить 2 раза.</string>
-    <string name="decision_approve_contact_check">Ответить на проверку связи</string>
+    <string name="decision_approve_contact_check">Ответить на проверку контакта</string>
     <string name="decision_approve_claim">Подтвердить свою просьбу о переводе %1$s</string>
     <string name="decision_decline">Отклонить запрос</string>
 
     <string name="confirm_title">Подтвердите согласие</string>
-    <string name="confirm_contact_check">Вы отвечаете на проверку связи.</string>
+    <string name="confirm_contact_check">Вы отвечаете на проверку контакта.</string>
     <string name="confirm_claim">Pact не переводит деньги.</string>
     <string name="confirm_cancel">Отмена</string>
 
@@ -78,7 +78,7 @@
     <string name="fact_link_not_verified">Ключи не сверены при личной встрече</string>
     <string name="fact_owner_confirmed">Ответ пришёл с разрешённого устройства этого контакта</string>
     <string name="fact_owner_failed">Ответ пришёл не с разрешённого устройства</string>
-    <string name="fact_meaning_check">Устройство ответило на проверку связи</string>
+    <string name="fact_meaning_check">Устройство ответило на проверку контакта</string>
     <string name="fact_meaning_claim">Устройство подтвердило просьбу о переводе. Это не платёж.</string>
     <string name="fact_meaning_declined">Устройство отклонило запрос</string>
     <string name="fact_meaning_unknown">Pact не смог прочитать решение в ответе</string>
@@ -102,13 +102,13 @@
     <string name="inbox_no_contact">Выполните сопряжение с контактом при личной встрече, чтобы отправлять и получать запросы.</string>
     <string name="inbox_empty">Запросов нет.</string>
     <string name="inbox_contact_label">Сопряжённое устройство</string>
-    <string name="deferred_check">Отправить проверку связи сроком на 24 часа</string>
+    <string name="deferred_check">Отправить проверку контакта сроком на 24 часа</string>
     <string name="deferred_reply">Дать 24 часа на ответ</string>
     <string name="deferred_limit">Запрос действует до 24 часов вместо 5 минут. После перезапуска время проверяется по часам устройства.</string>
-    <string name="inbox_action_request">Отправить проверку связи</string>
+    <string name="inbox_action_request">Отправить проверку контакта</string>
     <string name="inbox_action_paste">Вставить из сообщения</string>
-    <string name="inbox_incoming">Проверка связи от: %1$s</string>
-    <string name="inbox_outgoing">Проверка связи для: %1$s</string>
+    <string name="inbox_incoming">Проверка контакта от: %1$s</string>
+    <string name="inbox_outgoing">Проверка контакта для: %1$s</string>
     <string name="inbox_outgoing_waiting">Ответа пока нет. Когда получите его, вставьте его или откройте файл в разделе «Запросы».</string>
     <string name="inbox_answer">Ваш ответ для: %1$s</string>
     <string name="inbox_review_request">Проверить запрос</string>
@@ -157,7 +157,7 @@
     <string name="pairing_compare_match">Коды совпадают</string>
     <string name="pairing_compare_mismatch">Коды различаются</string>
     <string name="pairing_confirm_title">Добавить контакт?</string>
-    <string name="pairing_confirm_text">Вы добавляете устройство «%1$s» как контакт. Вы сможете отправлять друг другу проверки связи, запросы о переводах и предложения действий. Каждый ответ нужно подтвердить на телефоне, который отвечает. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком.</string>
+    <string name="pairing_confirm_text">Вы добавляете устройство «%1$s» как контакт. Вы сможете отправлять друг другу проверки контакта, запросы о переводах и предложения действий. Каждый ответ нужно подтвердить на телефоне, который отвечает. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком.</string>
     <string name="pairing_confirm_add">Добавить контакт</string>
     <string name="pairing_waiting_title">Ожидание завершения</string>
     <string name="pairing_waiting_text">Этот телефон сохранил контакт. Дождитесь, пока другой телефон тоже добавит вас, затем нажмите «Готово». Если на другом телефоне сопряжение прервётся, он не сможет открыть ваши запросы. Нажмите «Готово», заблокируйте этот контакт, в разделе «Заблокированные устройства» нажмите «Удалить с этого телефона» и выполните сопряжение заново.</string>
@@ -223,7 +223,7 @@
     <string name="history_to">Получатель: %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
     <string name="history_payment">Запрос о переводе</string>
-    <string name="history_check">Проверка связи</string>
+    <string name="history_check">Проверка контакта</string>
     <string name="history_pending">Ожидает ответа</string>
     <string name="history_reviewing">Ожидает вашего решения</string>
     <string name="history_approved">Подтверждено</string>
@@ -280,14 +280,14 @@
     <string name="fact_link_introduced">Контакт получен через связанный телефон. Ключи не сверены при личной встрече.</string>
     <string name="prompt_remote">Подтвердить контакт, добавляемый на расстоянии</string>
     <string name="prompt_witness">Подписать файл знакомства</string>
-    <string name="remote_status">Добавлен на расстоянии · Только проверка связи · %1$s</string>
-    <string name="remote_contact_check">Добавлен на расстоянии · Только проверка связи</string>
+    <string name="remote_status">Добавлен на расстоянии · Только проверка контакта · %1$s</string>
+    <string name="remote_contact_check">Добавлен на расстоянии · Только проверка контакта</string>
     <string name="prompt_policy">Подписать изменение прав устройства</string>
     <string name="contact_person">Сверено при личной встрече</string>
     <string name="contact_new">Новый контакт</string>
     <string name="contact_introduced">Знакомство через связанный телефон</string>
     <string name="contact_paused">Запросы приостановлены. В контактах откройте «Устройства и восстановление» → «История доверия и права».</string>
-    <string name="contact_checks">Правила устройства разрешают только проверку связи</string>
+    <string name="contact_checks">Правила устройства разрешают только проверку контакта</string>
     <string name="send_handoff">Убедитесь, что данные получит именно этот человек. Pact не может проверить доставку.</string>
     <string name="device_reported">Имя, указанное устройством</string>
     <string name="device_fingerprint">Отпечаток устройства</string>
@@ -308,7 +308,7 @@
     <string name="payment_bad_account">Введите от 1 до 34 латинских букв и цифр.</string>
     <string name="payment_bad_purpose">Введите назначение. Проверьте, нет ли скрытых символов.</string>
     <string name="directory_ordinary">Обычные запросы</string>
-    <string name="directory_checks">Только проверки связи</string>
+    <string name="directory_checks">Только проверки контакта</string>
     <string name="directory_paused">Запросы приостановлены</string>
     <string name="directory_query">Имя, локальное имя или ID устройства</string>
     <string name="directory_search">Поиск и фильтры</string>
@@ -346,7 +346,7 @@
     <string name="result_request_title">Ваш запрос</string>
     <string name="pairing_interrupted">Сопряжение остановлено, потому что Pact заблокирован. Если нового контакта нет в списке, начните заново на обоих телефонах.</string>
     <string name="book_key_lost">Pact заблокировался до того, как вы подтвердили сохранение ключа восстановления. Если вы не сохранили ключ, никто не откроет сохранённый архив. Создайте новый архив.</string>
-    <string name="inbox_contact_check_note">При проверке связи другой телефон должен подтвердить, что это тот же телефон, с которым выполнено сопряжение. Она не определяет, кто держит телефон в руках.</string>
+    <string name="inbox_contact_check_note">При проверке контакта другой телефон должен подтвердить, что это тот же телефон, с которым выполнено сопряжение. Она не определяет, кто держит телефон в руках.</string>
     <string name="requests_recorded_title">Идёт запись экрана</string>
     <string name="requests_recorded">Pact скрывает этот раздел во время записи экрана. Остановите запись, чтобы открыть контакты и запросы.</string>
     <string name="consent_when">Дата и время</string>
