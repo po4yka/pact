@@ -361,7 +361,7 @@ extension TrialInboxUITests {
     func testTheNoteExclusionRejectsARowThatLosesALine() {
         let window = CGRect(x: 0, y: 0, width: 440, height: 956)
         let note =
-            "При проверке связи другой телефон должен подтвердить, что это тот же телефон, "
+            "При проверке контакта другой телефон должен подтвердить, что это тот же телефон, "
             + "с которым выполнено сопряжение. Она не определяет, кто держит телефон в руках."
         let holds: (CGRect) -> Bool = { frame in
             Self.holdsText(
