@@ -293,9 +293,15 @@ private fun SendRoute(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val state by model.state.collectAsState()
     SendScreen(
         kind = screen.kind,
         contact = screen.contact,
+        deadline =
+            when (screen.kind) {
+                SendKind.Request -> state.outgoingDeadline
+                SendKind.Answer -> state.answerDeadline
+            },
         content = { tools?.send?.invoke(screen) },
         firstSend = { model.carrierExplanationPending },
         send = {

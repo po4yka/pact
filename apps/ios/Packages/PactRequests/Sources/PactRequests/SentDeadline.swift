@@ -21,6 +21,12 @@ struct SentDeadline: Equatable {
         self.freshness = freshness
     }
 
+    /// The deadline of a request of the contact. It is also the deadline of the answer.
+    init(_ review: ApprovalReview) {
+        expiresAt = review.expiresAt
+        freshness = review.freshness
+    }
+
     /// The deadline of a restored request that still waits. `known` is the window when this
     /// process sent it. Without it, a wait longer than the short window shows the long one.
     init?(restored record: JournalRecord, known: ApprovalFreshness?, now: Date = .now) {

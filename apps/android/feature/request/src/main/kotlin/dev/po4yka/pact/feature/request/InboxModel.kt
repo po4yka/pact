@@ -98,21 +98,25 @@ class InboxModel(
     }
 
     /** A device task can close while its last journal write is still running. */
-    internal fun refreshAfterTask(displayed: ContactBook) {
+    internal fun refreshAfterTask(displayed: ContactBook, notice: InboxMessage? = null) {
         scope.launch {
             task?.join()
-            withSelection(displayed, ::refresh)
+            withSelection(displayed) { refresh(notice) }
         }
     }
 
-    /** A tab switch cannot unlock the directory or start a prompt. */
-    fun refresh() {
+    /**
+     * A tab switch cannot unlock the directory or start a prompt. A reload clears the message, so
+     * [notice] comes after it.
+     */
+    fun refresh(notice: InboxMessage? = null) {
         if (persistent != null && book.value == null) return
         launchExclusive {
             if (persistent == null) sync()
             else if (mutableRoute.value == RequestRoute.Inbox) {
                 contents.reload(persistent, kept = book.value?.added)
             }
+            if (notice != null) mutableState.update { it.copy(message = notice) }
         }
     }
 
@@ -428,12 +432,13 @@ class InboxModel(
 
     internal fun expireIncoming(request: PreparedRequest, now: Instant) {
         if (route.value != RequestRoute.Inbox || state.value.incoming !== request) return
-        if (now >= request.expiresAt) clearExpiredRequest()
+        if (now >= request.expiresAt) clearExpiredRequest(InboxMessage.Expired)
     }
 
-    private fun clearExpiredRequest() {
+    private fun clearExpiredRequest(notice: InboxMessage? = null) {
         contents.clear(mutableState.value.historyCount)
-        if (persistent == null) refresh() else book.value?.let(::refreshAfterTask)
+        if (persistent == null) refresh(notice)
+        else book.value?.let { refreshAfterTask(it, notice) }
     }
 
     private fun finishPairing(known: Set<String>?) {

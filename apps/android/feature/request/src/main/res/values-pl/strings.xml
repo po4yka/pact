@@ -119,6 +119,7 @@
     <string name="inbox_end_session_text">Pact zapomina sparowane urządzenie i otwarte prośby. Aby kontynuować, sparujcie się ponownie.</string>
     <string name="book_close_session">Pact zamyka sesję kontaktów i próśb. Zapisane dane zostają na tym urządzeniu. Sejf ma własną blokadę.</string>
     <string name="inbox_paste_nothing">W schowku nie ma prośby ani odpowiedzi Pact. Jeśli to kod cofnięcia zaufania, otwórz Kontakty i dotknij „Sprawdź kod cofnięcia zaufania”.</string>
+    <string name="inbox_expired">Prośba lub odpowiedź nie jest już dostępna. Jeśli nadal jej potrzebujesz, utwórz nową prośbę lub o nią poproś.</string>
     <string name="inbox_paste_rejected">Pact nie mógł otworzyć tej wiadomości. Sesja z urządzeniem %1$s się zakończyła.</string>
     <string name="inbox_request_failed">Pact nie mógł utworzyć prośby. Sesja z urządzeniem %1$s się zakończyła.</string>
 
@@ -201,6 +202,7 @@
     <string name="arrival_check">Sprawdź wiadomość</string>
     <string name="arrival_unknown_title">Brak pasującego kontaktu</string>
     <string name="arrival_unknown">Ta wiadomość nie pasuje do żadnego kontaktu na tym telefonie. Może być stara lub przeznaczona dla innego telefonu. Poproś nadawcę o nową wiadomość z Pact.</string>
+    <string name="arrival_close">Zamknij</string>
     <string name="book_request_failed">Pact nie mógł utworzyć prośby. Sprawdź wybrane urządzenie i jego bieżące prośby.</string>
     <string name="book_failed">Pact nie mógł potwierdzić zmiany. Otwórz zapisane kontakty, aby sprawdzić obecny stan.</string>
     <string name="book_revoked">Pact zablokował urządzenie na tym telefonie.</string>

@@ -116,6 +116,7 @@
     <string name="inbox_end_session_text">Pact melupakan perangkat yang dipasangkan dan permintaan terbuka. Untuk melanjutkan, pasangkan lagi.</string>
     <string name="book_close_session">Pact menutup sesi kontak dan permintaan. Data tersimpan tetap di perangkat ini. Brankas dikunci secara terpisah.</string>
     <string name="inbox_paste_nothing">Papan klip tidak berisi permintaan atau jawaban Pact. Jika itu kode pencabutan, buka Kontak dan ketuk “Periksa kode pencabutan”.</string>
+    <string name="inbox_expired">Permintaan atau jawaban tidak tersedia lagi. Jika Anda masih memerlukannya, mulai permintaan baru atau minta permintaan baru.</string>
     <string name="inbox_paste_rejected">Pact tidak dapat membuka pesan ini. Sesi dengan %1$s berakhir.</string>
     <string name="inbox_request_failed">Pact tidak dapat membuat permintaan. Sesi dengan %1$s berakhir.</string>
 
@@ -198,6 +199,7 @@
     <string name="arrival_check">Periksa pesan</string>
     <string name="arrival_unknown_title">Tidak ada kontak yang cocok</string>
     <string name="arrival_unknown">Pesan ini tidak cocok dengan kontak mana pun di ponsel ini. Pesan ini mungkin sudah lama atau ditujukan untuk ponsel lain. Minta pengirim mengirim pesan baru dari Pact.</string>
+    <string name="arrival_close">Tutup</string>
     <string name="book_request_failed">Pact tidak dapat membuat permintaan. Periksa perangkat yang dipilih dan permintaannya saat ini.</string>
     <string name="book_failed">Pact tidak dapat mengonfirmasi perubahan. Buka kontak tersimpan untuk memeriksa status saat ini.</string>
     <string name="book_revoked">Pact memblokir perangkat di ponsel ini.</string>

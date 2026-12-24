@@ -117,6 +117,7 @@
     <string name="inbox_end_session_text">Pact eşleştirilen cihazı ve açık istekleri unutur. Devam etmek için yeniden eşleşin.</string>
     <string name="book_close_session">Pact kişiler ve istekler oturumunu kapatır. Kayıtlı veri bu cihazda kalır. Kasanın ayrı bir kilidi vardır.</string>
     <string name="inbox_paste_nothing">Panoda Pact isteği veya yanıtı yok. Bu bir güven iptali koduysa Kişiler’i açın ve “Güven iptali kodunu kontrol et” düğmesine dokunun.</string>
+    <string name="inbox_expired">İstek veya yanıt artık kullanılamıyor. Hâlâ ihtiyacınız varsa yeni bir istek başlatın veya karşı taraftan yeni bir istek göndermesini isteyin.</string>
     <string name="inbox_paste_rejected">Pact bu mesajı açamadı. Şu cihazla oturum sona erdi: %1$s.</string>
     <string name="inbox_request_failed">Pact isteği oluşturamadı. Şu cihazla oturum sona erdi: %1$s.</string>
 
@@ -199,6 +200,7 @@
     <string name="arrival_check">Mesajı kontrol et</string>
     <string name="arrival_unknown_title">Eşleşen kişi yok</string>
     <string name="arrival_unknown">Bu mesaj, bu telefondaki hiçbir kişiyle eşleşmiyor. Eski olabilir veya başka bir telefon için olabilir. Gönderenden Pact ile yeni bir mesaj göndermesini isteyin.</string>
+    <string name="arrival_close">Kapat</string>
     <string name="book_request_failed">Pact isteği oluşturamadı. Seçilen cihazı ve şu anki isteklerini kontrol edin.</string>
     <string name="book_failed">Pact değişikliği teyit edemedi. Güncel durumu kontrol etmek için kayıtlı kişileri açın.</string>
     <string name="book_revoked">Pact cihazı bu telefonda engelledi.</string>

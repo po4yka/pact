@@ -117,6 +117,7 @@
     <string name="inbox_end_session_text">A Pact elfelejti a párosított eszközt és a nyitott kéréseket. A folytatáshoz párosítson újra.</string>
     <string name="book_close_session">A Pact lezárja a névjegyek és kérések munkamenetét. A mentett adatok ezen az eszközön maradnak. A széfnek saját zárja van.</string>
     <string name="inbox_paste_nothing">A vágólapon nincs Pact-kérés vagy -válasz. Ha visszavonási kódról van szó, nyissa meg a Névjegyek lapot, és koppintson a „Visszavonási kód ellenőrzése” gombra.</string>
+    <string name="inbox_expired">A kérés vagy a válasz már nem érhető el. Ha még szüksége van rá, indítson új kérést, vagy kérjen egyet.</string>
     <string name="inbox_paste_rejected">A Pact nem tudta megnyitni ezt az üzenetet. A munkamenet véget ért ezzel az eszközzel: %1$s.</string>
     <string name="inbox_request_failed">A Pact nem tudta elkészíteni a kérést. A munkamenet véget ért ezzel az eszközzel: %1$s.</string>
 
@@ -199,6 +200,7 @@
     <string name="arrival_check">Üzenet ellenőrzése</string>
     <string name="arrival_unknown_title">Nincs egyező névjegy</string>
     <string name="arrival_unknown">Ez az üzenet ezen a telefonon egyik névjeggyel sem egyezik. Lehet, hogy régi, vagy egy másik telefonnak szól. Kérjen a feladótól új üzenetet a Pactból.</string>
+    <string name="arrival_close">Bezárás</string>
     <string name="book_request_failed">A Pact nem tudta létrehozni a kérést. Ellenőrizze a kiválasztott eszközt és a jelenlegi kéréseit.</string>
     <string name="book_failed">A Pact nem tudta megerősíteni a módosítást. Nyissa meg a mentett névjegyeket az aktuális állapot ellenőrzéséhez.</string>
     <string name="book_revoked">A Pact letiltotta az eszközt ezen a telefonon.</string>

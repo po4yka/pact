@@ -2,8 +2,10 @@
 
 #if DEBUG
     import Foundation
+    import PDFKit
     import PactCoreFFI
     import Testing
+    import UIKit
     import PactCoreFFI
 
     @testable import PactRequests
@@ -26,6 +28,23 @@
             #expect(throws: (any Error).self) { try type.read(link) }
             try (exact + Data([0])).write(to: url)
             #expect(throws: (any Error).self) { try type.read(url) }
+        }
+
+        @Test func eachPageOfTheEmergencyPaperTellsTheReaderWhereToScanIt() throws {
+            let code = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1)).image { _ in }
+            let pages = Array(repeating: code, count: 5)
+            let data = EmergencyPaper.render(pages, fingerprint: "AAAA BBBB")
+            let document = try #require(PDFDocument(data: data))
+            #expect(document.pageCount == 2)
+            for index in 0..<document.pageCount {
+                let text = try #require(document.page(at: index)?.string)
+                    .replacing(/\s+/, with: " ")
+                #expect(
+                    text.contains(
+                        "To use this copy, open Pact → Contacts → Lost device → Scan emergency copy."
+                    )
+                )
+            }
         }
 
         @Test func rejectedDeviceFilesKeepTheirGuidanceAfterTheJournalCloses() {

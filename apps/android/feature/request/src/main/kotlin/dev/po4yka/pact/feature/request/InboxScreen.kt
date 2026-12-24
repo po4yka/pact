@@ -271,6 +271,7 @@ private fun MessageText(message: InboxMessage, contactLabel: String, durable: Bo
             InboxMessage.NotSendable -> stringResource(R.string.book_not_sendable)
             InboxMessage.RotationPending -> stringResource(R.string.book_rotation_pending)
             InboxMessage.ContactPaused -> stringResource(R.string.contact_paused)
+            InboxMessage.Expired -> stringResource(R.string.inbox_expired)
             InboxMessage.PairingInterrupted -> stringResource(R.string.pairing_interrupted)
             InboxMessage.RecoveryKeyLost -> stringResource(R.string.book_key_lost)
             InboxMessage.Restored -> stringResource(R.string.archive_restored)

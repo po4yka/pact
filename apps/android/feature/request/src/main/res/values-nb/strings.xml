@@ -117,6 +117,7 @@
     <string name="inbox_end_session_text">Pact glemmer den parkoblede enheten og de åpne forespørslene. Parkoble igjen for å fortsette.</string>
     <string name="book_close_session">Pact lukker økten for kontakter og forespørsler. Lagrede data blir værende på denne enheten. Hvelvet har sin egen lås.</string>
     <string name="inbox_paste_nothing">Utklippstavlen inneholder verken en Pact-forespørsel eller et Pact-svar. Hvis det er en tilbakekallingskode, åpne Kontakter og trykk på «Kontroller en tilbakekallingskode».</string>
+    <string name="inbox_expired">Forespørselen eller svaret er ikke lenger tilgjengelig. Hvis du fortsatt trenger den, start en ny forespørsel eller be om en.</string>
     <string name="inbox_paste_rejected">Pact kunne ikke åpne denne meldingen. Økten med %1$s er avsluttet.</string>
     <string name="inbox_request_failed">Pact kunne ikke lage forespørselen. Økten med %1$s er avsluttet.</string>
 
@@ -199,6 +200,7 @@
     <string name="arrival_check">Kontroller meldingen</string>
     <string name="arrival_unknown_title">Ingen samsvarende kontakt</string>
     <string name="arrival_unknown">Meldingen samsvarer ikke med noen kontakt på denne telefonen. Den kan være gammel, eller den kan være til en annen telefon. Be avsenderen om en ny melding fra Pact.</string>
+    <string name="arrival_close">Lukk</string>
     <string name="book_request_failed">Pact kunne ikke opprette forespørselen. Kontroller den valgte enheten og de gjeldende forespørslene til den.</string>
     <string name="book_failed">Pact kunne ikke bekrefte endringen. Åpne lagrede kontakter for å kontrollere gjeldende tilstand.</string>
     <string name="book_revoked">Pact blokkerte enheten på denne telefonen.</string>

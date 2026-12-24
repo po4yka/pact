@@ -117,6 +117,7 @@
     <string name="inbox_end_session_text">Pact glemmer den parrede enhed og de åbne anmodninger. Par igen for at fortsætte.</string>
     <string name="book_close_session">Pact lukker sessionen med kontakter og anmodninger. Gemte data bliver på denne enhed. Boksen har sin egen lås.</string>
     <string name="inbox_paste_nothing">Udklipsholderen indeholder hverken en Pact-anmodning eller et Pact-svar. Er det en tilbagekaldelseskode, så åbn Kontakter, og tryk på “Tjek en tilbagekaldelseskode”.</string>
+    <string name="inbox_expired">Anmodningen eller svaret er ikke længere tilgængeligt. Har du stadig brug for den, så start en ny anmodning, eller bed om en.</string>
     <string name="inbox_paste_rejected">Pact kunne ikke åbne denne besked. Sessionen med %1$s er afsluttet.</string>
     <string name="inbox_request_failed">Pact kunne ikke oprette anmodningen. Sessionen med %1$s er afsluttet.</string>
 
@@ -199,6 +200,7 @@
     <string name="arrival_check">Tjek beskeden</string>
     <string name="arrival_unknown_title">Ingen matchende kontakt</string>
     <string name="arrival_unknown">Beskeden matcher ikke nogen kontakt på denne telefon. Den kan være gammel, eller den kan være til en anden telefon. Bed afsenderen om en ny besked fra Pact.</string>
+    <string name="arrival_close">Luk</string>
     <string name="book_request_failed">Pact kunne ikke oprette anmodningen. Tjek den valgte enhed og dens aktuelle anmodninger.</string>
     <string name="book_failed">Pact kunne ikke bekræfte ændringen. Åbn gemte kontakter for at tjekke den aktuelle tilstand.</string>
     <string name="book_revoked">Pact har blokeret enheden på denne telefon.</string>

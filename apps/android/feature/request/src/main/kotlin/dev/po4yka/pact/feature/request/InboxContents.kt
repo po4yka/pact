@@ -81,7 +81,11 @@ internal class InboxContents(
         incomingCapsule?.fill(0)
         incomingCapsule = null
         incomingOpen = false
-        mutableState.update { it.copy(incoming = null, answer = true) }
+        val deadline = mutableState.value.incoming?.let { SentDeadline(it.freshness, it.expiresAt) }
+        mutableBook.value?.selected?.let {
+            if (deadline == null) deadlines -= it.deviceId else deadlines[it.deviceId] = deadline
+        }
+        mutableState.update { it.copy(incoming = null, answer = true, answerDeadline = deadline) }
     }
 
     /** The journal keeps the terms of the waiting request, also after a restart. */
@@ -207,6 +211,10 @@ internal class InboxContents(
                 outgoingDeadline = deadlines[active.contact.deviceId]?.takeIf { active.pending },
                 receiveOnly = active.pending && active.outgoing == null,
                 answer = active.reply != null,
+                answerDeadline =
+                    deadlines[active.contact.deviceId]?.takeIf {
+                        active.reply != null && !active.pending
+                    },
             )
     }
 }

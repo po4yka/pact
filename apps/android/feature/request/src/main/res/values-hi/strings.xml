@@ -111,6 +111,7 @@
     <string name="inbox_end_session_text">Pact पेयर किए गए डिवाइस और खुले अनुरोधों को भूल जाता है। जारी रखने के लिए फिर पेयर करें।</string>
     <string name="book_close_session">Pact संपर्क और अनुरोध का सेशन बंद करता है। सेव किया गया डेटा इस डिवाइस पर रहता है। वॉल्ट का अपना अलग लॉक है।</string>
     <string name="inbox_paste_nothing">क्लिपबोर्ड में कोई Pact अनुरोध या जवाब नहीं है। अगर यह रिवोकेशन कोड है, तो “संपर्क” खोलें और “रिवोकेशन कोड जाँचें” पर टैप करें।</string>
+    <string name="inbox_expired">अनुरोध या जवाब अब उपलब्ध नहीं है। अगर आपको अब भी इसकी ज़रूरत है, तो नया अनुरोध शुरू करें या किसी अनुरोध के लिए कहें।</string>
     <string name="inbox_paste_rejected">Pact यह संदेश नहीं खोल सका। डिवाइस “%1$s” के साथ सेशन खत्म हो गया।</string>
     <string name="inbox_request_failed">Pact अनुरोध नहीं बना सका। डिवाइस “%1$s” के साथ सेशन खत्म हो गया।</string>
     <string name="send_title_request">अनुरोध भेजें</string>
@@ -192,6 +193,7 @@
     <string name="arrival_check">संदेश जाँचें</string>
     <string name="arrival_unknown_title">कोई मिलता-जुलता संपर्क नहीं</string>
     <string name="arrival_unknown">यह संदेश इस फ़ोन के किसी संपर्क से मेल नहीं खाता। यह पुराना हो सकता है या किसी दूसरे फ़ोन के लिए हो सकता है। भेजने वाले से Pact से नया संदेश भेजने को कहें।</string>
+    <string name="arrival_close">बंद करें</string>
     <string name="book_request_failed">Pact अनुरोध नहीं बना सका। चुना हुआ डिवाइस और उसके मौजूदा अनुरोध जाँचें।</string>
     <string name="book_failed">Pact बदलाव की पुष्टि नहीं कर सका। मौजूदा स्थिति जाँचने के लिए सेव किए गए संपर्क खोलें।</string>
     <string name="book_revoked">Pact ने इस फ़ोन पर डिवाइस को ब्लॉक किया।</string>

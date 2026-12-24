@@ -118,6 +118,7 @@
     <string name="inbox_end_session_text">Pact oublie l’appareil appairé et les demandes ouvertes. Pour continuer, refaites l’appairage.</string>
     <string name="book_close_session">Pact ferme la session des contacts et des demandes. Les données enregistrées restent sur cet appareil. Le coffre a son propre verrouillage.</string>
     <string name="inbox_paste_nothing">Le presse-papiers ne contient ni demande ni réponse Pact. S’il s’agit d’un code de révocation, ouvrez Contacts et touchez « Vérifier un code de révocation ».</string>
+    <string name="inbox_expired">La demande ou la réponse n’est plus disponible. Si vous en avez encore besoin, lancez une nouvelle demande ou demandez-en une.</string>
     <string name="inbox_paste_rejected">Pact n’a pas pu ouvrir ce message. La session avec %1$s est terminée.</string>
     <string name="inbox_request_failed">Pact n’a pas pu créer la demande. La session avec %1$s est terminée.</string>
 
@@ -200,6 +201,7 @@
     <string name="arrival_check">Vérifier le message</string>
     <string name="arrival_unknown_title">Aucun contact correspondant</string>
     <string name="arrival_unknown">Ce message ne correspond à aucun contact sur ce téléphone. Il est peut-être ancien ou destiné à un autre téléphone. Demandez à l’expéditeur un nouveau message depuis Pact.</string>
+    <string name="arrival_close">Fermer</string>
     <string name="book_request_failed">Pact n’a pas pu créer la demande. Vérifiez l’appareil sélectionné et ses demandes en cours.</string>
     <string name="book_failed">Pact n’a pas pu confirmer la modification. Ouvrez les contacts enregistrés pour vérifier l’état actuel.</string>
     <string name="book_revoked">Pact a bloqué l’appareil sur ce téléphone.</string>

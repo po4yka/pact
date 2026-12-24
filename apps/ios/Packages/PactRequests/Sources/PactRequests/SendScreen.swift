@@ -46,20 +46,34 @@ struct SendScreen: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
+    @ViewBuilder private var recipientAndDeadline: some View {
+        if let recipient = model.selectedContact {
+            Section {
+                DeviceIdentity(
+                    name: recipient.name,
+                    fingerprint: recipient.fingerprint,
+                    alias: recipient.localAlias
+                )
+                .accessibilityIdentifier("send.recipient")
+            } header: {
+                Text(requestsText("Recipient"))
+            }
+        }
+        if let deadline {
+            Section {
+                DeadlineText(
+                    expiresAt: deadline.expiresAt,
+                    freshness: deadline.freshness,
+                    now: nil
+                )
+                .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
     var body: some View {
         List {
-            if let recipient = model.selectedContact {
-                Section {
-                    DeviceIdentity(
-                        name: recipient.name,
-                        fingerprint: recipient.fingerprint,
-                        alias: recipient.localAlias
-                    )
-                    .accessibilityIdentifier("send.recipient")
-                } header: {
-                    Text(requestsText("Recipient"))
-                }
-            }
+            recipientAndDeadline
             Section {
                 deliveryNotes
             }
@@ -138,6 +152,13 @@ struct SendScreen: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
         .background(.bar)
+    }
+
+    private var deadline: SentDeadline? {
+        switch kind {
+        case .request: model.outgoingDeadline
+        case .answer: model.answerDeadline
+        }
     }
 
     private var title: LocalizedStringResource {

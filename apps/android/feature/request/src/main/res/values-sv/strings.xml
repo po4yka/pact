@@ -117,6 +117,7 @@
     <string name="inbox_end_session_text">Pact glömmer den parkopplade enheten och de öppna förfrågningarna. Parkoppla igen för att fortsätta.</string>
     <string name="book_close_session">Pact stänger sessionen för kontakter och förfrågningar. Sparade data finns kvar på enheten. Valvet har ett eget lås.</string>
     <string name="inbox_paste_nothing">Urklipp innehåller ingen Pact-förfrågan och inget Pact-svar. Om det är en återkallelsekod, öppna Kontakter och tryck på ”Kontrollera en återkallelsekod”.</string>
+    <string name="inbox_expired">Förfrågan eller svaret är inte längre tillgängligt. Om du fortfarande behöver den, starta en ny förfrågan eller be om en.</string>
     <string name="inbox_paste_rejected">Pact kunde inte öppna meddelandet. Sessionen med %1$s avslutades.</string>
     <string name="inbox_request_failed">Pact kunde inte skapa förfrågan. Sessionen med %1$s avslutades.</string>
 
@@ -199,6 +200,7 @@
     <string name="arrival_check">Kontrollera meddelandet</string>
     <string name="arrival_unknown_title">Ingen matchande kontakt</string>
     <string name="arrival_unknown">Meddelandet matchar ingen kontakt på den här telefonen. Det kan vara gammalt eller avsett för en annan telefon. Be avsändaren om ett nytt meddelande från Pact.</string>
+    <string name="arrival_close">Stäng</string>
     <string name="book_request_failed">Pact kunde inte skapa förfrågan. Kontrollera den valda enheten och dess aktuella förfrågningar.</string>
     <string name="book_failed">Pact kunde inte bekräfta ändringen. Öppna sparade kontakter för att kontrollera det aktuella tillståndet.</string>
     <string name="book_revoked">Pact blockerade enheten på den här telefonen.</string>

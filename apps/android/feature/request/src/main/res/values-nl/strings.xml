@@ -117,6 +117,7 @@
     <string name="inbox_end_session_text">Pact vergeet het gekoppelde apparaat en de openstaande verzoeken. Koppel opnieuw om verder te gaan.</string>
     <string name="book_close_session">Pact sluit de sessie voor contacten en verzoeken. Opgeslagen gegevens blijven op dit apparaat. De kluis heeft een eigen vergrendeling.</string>
     <string name="inbox_paste_nothing">Het klembord bevat geen Pact-verzoek of -antwoord. Is het een intrekkingscode, open dan Contacten en tik op “Een intrekkingscode controleren”.</string>
+    <string name="inbox_expired">Het verzoek of antwoord is niet meer beschikbaar. Heb je het nog nodig, start dan een nieuw verzoek of vraag om een verzoek.</string>
     <string name="inbox_paste_rejected">Pact kon dit bericht niet openen. De sessie met %1$s is beëindigd.</string>
     <string name="inbox_request_failed">Pact kon het verzoek niet maken. De sessie met %1$s is beëindigd.</string>
 
@@ -199,6 +200,7 @@
     <string name="arrival_check">Bericht controleren</string>
     <string name="arrival_unknown_title">Geen contact gevonden</string>
     <string name="arrival_unknown">Dit bericht hoort bij geen enkel contact op deze telefoon. Misschien is het oud of bedoeld voor een andere telefoon. Vraag de afzender om een nieuw bericht uit Pact.</string>
+    <string name="arrival_close">Sluiten</string>
     <string name="book_request_failed">Pact kon het verzoek niet maken. Controleer het geselecteerde apparaat en de huidige verzoeken ervan.</string>
     <string name="book_failed">Pact kon de wijziging niet bevestigen. Open opgeslagen contacten om de huidige status te controleren.</string>
     <string name="book_revoked">Pact heeft het apparaat op deze telefoon geblokkeerd.</string>
