@@ -25,7 +25,7 @@ func accessibilityLabels(of view: some View, height: CGFloat = 200) throws -> [S
     let host = UIHostingController(rootView: view)
     let hosted = try #require(host.view)
     hosted.frame = CGRect(x: 0, y: 0, width: 440, height: height)
-    let window = UIWindow(frame: hosted.frame)
+    let window = windowWithoutScene(frame: hosted.frame)
     window.rootViewController = host
     window.isHidden = false
     defer { window.isHidden = true }
@@ -35,6 +35,12 @@ func accessibilityLabels(of view: some View, height: CGFloat = 200) throws -> [S
         return list.visibleCells.sorted { $0.frame.minY < $1.frame.minY }.flatMap(labels(in:))
     }
     return labels(in: hosted)
+}
+
+@diagnose(DeprecatedDeclaration, as: ignored, reason: "A package test has no window scene")
+@MainActor
+private func windowWithoutScene(frame: CGRect) -> UIWindow {
+    UIWindow(frame: frame)
 }
 
 @MainActor
