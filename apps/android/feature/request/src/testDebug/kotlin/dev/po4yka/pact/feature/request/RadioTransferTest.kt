@@ -95,10 +95,10 @@ class RadioTransferTest {
     }
 
     @Test
-    fun fullSizeBinaryFilesDoNotPassThroughTheClipboardLimit() = runTest {
+    fun aFullSizeCapsuleFitsInTheTextLimitAndKeepsItsBytes() = runTest {
         val directory = Directory()
         val full = ByteArray(Document.Packet.limit) { it.toByte() }
-        assertNull(CapsuleText.decode(CapsuleText.encode(full)))
+        assertArrayEquals(full, CapsuleText.decode(CapsuleText.encode(full)))
         var received: ByteArray? = null
         val engine =
             object : PersistentRequests by directory {

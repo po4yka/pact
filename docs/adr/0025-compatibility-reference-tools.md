@@ -24,7 +24,7 @@
 
 ## Consequences
 
-A reference program MUST NOT take a product key, registry, or policy as input. A change to a flow updates the matching specification text in the same change.
+A reference program MUST NOT take a product key, registry, or policy as input. One exception has the approval of the owner (24 December 2026): the check of the candidate vectors uses the message types of the candidate registries in `protocol/schemas/`. A change to a flow updates the matching specification text in the same change.
 
 ## Code
 

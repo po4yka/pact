@@ -96,12 +96,12 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(!model.hasSessionState)
     }
 
-    @Test func fullSizeBinaryPacketDoesNotPassThroughTheTextLimit() async {
-        let packet = Data(repeating: 17, count: 65_536)
+    @Test func aFullSizeCapsuleFitsInTheTextLimit() async {
+        let packet = Data(repeating: 17, count: 68 * 1024)
         session.state.withLock { $0.requestResult = .success(packet) }
         let model = await ready()
         await model.sendContactCheck()
-        #expect(CapsuleText.decode(CapsuleText.encode(packet)) == nil)
+        #expect(CapsuleText.decode(CapsuleText.encode(packet)) == packet)
         #expect(await model.delivery(.request) == packet)
     }
 

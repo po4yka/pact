@@ -26,7 +26,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 
-private const val TRANSFER_LIMIT_BYTES = 65_536
+private const val CAPSULE_LIMIT_BYTES = 69_632
+private const val DEVICE_LIMIT_BYTES = 65_536
 private const val INVITE_LIMIT_BYTES = 32_768
 private const val ARCHIVE_LIMIT_BYTES = 16_777_216
 
@@ -201,8 +202,8 @@ class TransferFilesTest {
 
     @Test
     fun fileLimitsApplyToTheStreamEvenWithoutMetadata() {
-        assertEquals(TRANSFER_LIMIT_BYTES, Document.Device.limit)
-        assertEquals(TRANSFER_LIMIT_BYTES, Document.Packet.limit)
+        assertEquals(DEVICE_LIMIT_BYTES, Document.Device.limit)
+        assertEquals(CAPSULE_LIMIT_BYTES, Document.Packet.limit)
         assertEquals(ARCHIVE_LIMIT_BYTES, Document.Archive.limit)
         for (kind in Document.entries) {
             val full = ByteArray(kind.limit) { 1 }

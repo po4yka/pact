@@ -21,7 +21,7 @@ The Android build has rules that no specification section states with their reas
 - The manifest of `:core:platform` declares the install-time permission for the platform `BiometricPrompt` of the secure storage. The prompt needs it also when the user answers with the device credential.
 - The instrumented test runner of `:core:platform` was approved by the owner on 2026-12-01.
 - The `@Preview` annotation and the preview renderer were approved by the owner on 2026-12-02.
-- `androidx.annotation` 1.7.1 was approved by the owner on 2026-12-09. `:core:ffi:bindings` uses it as `compileOnly`, because the generated UniFFI file uses `@RequiresApi`. Before the split, the same version came to `:core:ffi` through Hilt. The catalog now pins 1.11.0.
+- `androidx.annotation` 1.7.1 was approved by the owner on 2026-12-09. `:core:ffi:bindings` uses it as `compileOnly`, because the generated UniFFI file uses `@RequiresApi`. Before the split, the same version came to `:core:ffi` through Hilt. The catalog now pins 1.11.0, and the owner approved it on 2026-12-24.
 - Compose UI 1.13.0 needs the APIs of platform 37.1, so the catalog sets `android-compileSdkMinor` to 1.
 - A test of the page alignment check builds a ZIP entry with an extra field. An extra field has a header of four bytes, so the padding of the entry is at least that long.
 

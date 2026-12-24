@@ -863,7 +863,7 @@ The [candidate record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) d
 
 The vault is a transactional store that encrypts sensitive values before the write to SQLite. The engine is SQLite, which is bundled in the application through the `rusqlite` crate with the bundled-SQLite feature. The owner selected version 0.44.0 with the bundled SQLite feature. The journal mode is WAL with full synchronous writes. SQLite stores opaque IDs and AEAD records (XChaCha20-Poly1305). Private search indexes MUST NOT accidentally store plaintext. The record format `Pact-Vault-1` and its key derivation are in [CRYPTOGRAPHY.md §9](CRYPTOGRAPHY.md#9-pact-vault-1-local-storage-encryption).
 
-The [Stage B trial](RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) exchanges signed updates with a contact from the current session. The release app has no authority to accept these updates. The main trial supports [a change for one relationship](adr/0045-device-continuity.md#change-a-receive-key) and [a change for all contacts](adr/0047-trust-and-offline-recovery.md#change-the-receive-key-on-the-device). A planned device change uses one cutoff from staging. Each contact must confirm its route separately.
+The [Stage B trial](RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) exchanges signed updates with a contact from the current session. The release app has no authority to accept these updates. The main trial supports [a change for one relationship](adr/0045-device-continuity.md#change-a-receive-key) and [a change for all contacts](adr/0052-trust-and-offline-recovery.md#change-the-receive-key-on-the-device). A planned device change uses one cutoff from staging. Each contact must confirm its route separately.
 
 The vault can rotate its X-Wing key independently of the DEK. The [recipient index](VAULT-AND-ARCHIVE.md#recipient-index) persists the local generations, cutoff and confirmed routes. The native clock supplies boot evidence and elapsed time only. Rust decides whether the previous key is usable. A missing reading closes the overlap. The apps expose the generation numbers and require explicit confirmation before rotation. No private key or route crosses this interface.
 
@@ -920,7 +920,7 @@ The [admission registry](../protocol/schemas/admission.md) has the exact message
 6. Each contact enforces the restrictions and any separate confirmation required by the relationship policy. Admission alone creates no route to the new device.
 7. In version 1, the new device and each contact pair in person with the action "[Add a device](../protocol/schemas/pairing.md#offer)". Not in version 1 ([decision 8](adr/0049-protocol-freeze.md#decisions)): for a selected contact, an authorized existing device sends an addressed [RouteIntroduction](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) on its confirmed route. The new device and the contact use their own provisional routes for direct key confirmation (§6.2). Each stores the result before it enables ordinary traffic.
 
-The main trial supports a [signed device link](adr/0041-verified-device-links.md) and a [separate introduction with consent](adr/0045-device-continuity.md#introduce-one-linked-phone). The [primary can issue restrictions or a revocation](adr/0047-trust-and-offline-recovery.md) for a linked phone. A signed device proposal only records consent. It cannot change the trusted set.
+The main trial supports a [signed device link](adr/0041-verified-device-links.md) and a [separate introduction with consent](adr/0045-device-continuity.md#introduce-one-linked-phone). The [primary can issue restrictions or a revocation](adr/0052-trust-and-offline-recovery.md) for a linked phone. A signed device proposal only records consent. It cannot change the trusted set.
 
 The separate [Stage B apps](../tools/compatibility/approval-exchange/ADMISSION.md) implement this path with a one-of-one preceding policy and one selected contact. A process restart can resume the original admission after the local user opens its vault.
 
@@ -1016,7 +1016,7 @@ No server distributes revocations. These mechanisms move a revocation to the con
 
 The trust head works through honest devices. After a revocation, each message from a different device of the same person shows the contact that a newer state exists. A revoked or stolen device continues to send its old head. Thus the head alone does not reveal the revocation of the device that sends it.
 
-The [trust circle](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can forward a signed self-revocation. The [linked device history](adr/0047-trust-and-offline-recovery.md) adds signed restrictions and revocation. The two linked phones use the updated head after a change. A third party needs the signed files from the owner. The trial has no recipient check for forwarding a linked device policy. It withholds the original bytes from the history of third parties. The trial does not automatically synchronize missing events.
+The [trust circle](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can forward a signed self-revocation. The [linked device history](adr/0052-trust-and-offline-recovery.md) adds signed restrictions and revocation. The two linked phones use the updated head after a change. A third party needs the signed files from the owner. The trial has no recipient check for forwarding a linked device policy. It withholds the original bytes from the history of third parties. The trial does not automatically synchronize missing events.
 
 Reaction of the recipient ([decision 9](adr/0049-protocol-freeze.md#decisions)):
 
@@ -1119,7 +1119,7 @@ If no path was permitted in advance and all keys are lost, the safe exit is a ne
 
 ### 11.9. Self-revocation for a user with one device
 
-In the [main trial](adr/0039-persistent-requests.md#self-revocation), the user can create an event after pairing and save it separately. The [paper copy](adr/0047-trust-and-offline-recovery.md#paper-and-screen-transfers) is available after setup. Automatic creation at setup remains a design goal. See [guided replacement](adr/0045-device-continuity.md#replace-a-lost-phone) for the current recovery steps.
+In the [main trial](adr/0039-persistent-requests.md#self-revocation), the user can create an event after pairing and save it separately. The [paper copy](adr/0052-trust-and-offline-recovery.md#paper-and-screen-transfers) is available after setup. Automatic creation at setup remains a design goal. See [guided replacement](adr/0045-device-continuity.md#replace-a-lost-phone) for the current recovery steps.
 
 A user with one device has no second device that can sign a revocation. The first version uses the model of the OpenPGP key revocation. During setup, the device creates a self-revocation event, signed with its device management bundle. The event applies to the identity scope and is not addressed to one contact. It is not an event of [§11.2](#112-governing-events): it has its own label `Pact/SelfRevocation/1` and names no trust state ([trust registry](../protocol/schemas/trust.md#self-revocation), [CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)).
 
@@ -1412,7 +1412,7 @@ It is not permitted to search for the attestation extension unconditionally only
 
 The root version and the chain algorithms are evaluated separately. An ML-DSA application key does not make a classical attestation chain post-quantum. Since 2026-02-01 there are two trust anchors: the earlier RSA root and a new ECDSA P-384 root. Devices that launch with Android 16 use Remote Key Provisioning only, with short-lived certificates. Thus the check of stored evidence for an offline contact needs a rule for certificates that are no longer valid. This rule stays open ([§19](#19-decisions-to-finalize-before-production)).
 
-The device of the contact does this verification in the Rust core. It gets the certificate revocation data when a network is available, and it stores the data with its date. This request goes to an endpoint of the platform vendor. It discloses the network address of the device, and the endpoint can be blocked ([§16.2](#162-metadata)).
+The device of the contact does this verification in the Rust core. It gets the certificate revocation data when a network is available, and it stores the data with its date. On Android, the owner permits the `INTERNET` permission in a release build only for this download ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)). This request goes to an endpoint of the platform vendor. It discloses the network address of the device, and the endpoint can be blocked ([§16.2](#162-metadata)).
 
 For an offline contact, a check of evidence that was stored earlier is possible. How current it is and whether revocation data is available MUST be visible.
 
@@ -2084,12 +2084,12 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-044](adr/0044-request-alerts.md) | Private request alerts | Local alerts and optional iPhone alerts without request details. |
 | [ADR-045](adr/0045-device-continuity.md) | Deferred requests and device changes | Per-contact consent, manual evidence exchange, receive keys and replacement under a fresh identity. |
 | [ADR-046](adr/0046-remote-contacts.md) | Remote contact checks | Exchange invitation files and verify both devices through a separate channel or a mutual witness. |
-| [ADR-047, Android](adr/0047-android-qr-decoders.md) | Android QR decoders | Camera frames, decoder selection and network controls in the debug app. |
-| [ADR-047, trust](adr/0047-trust-and-offline-recovery.md) | Trust changes and offline recovery | Trial trust events, device rotation, emergency copy and direct QR. |
+| [ADR-047](adr/0047-android-qr-decoders.md) | Android QR decoders | Camera frames, decoder selection and network controls in the debug app. |
 | [ADR-048](adr/0048-release-journal.md) | Local release journal | Explicit upgrade, recovery and projection of committed states. |
 | [ADR-049](adr/0049-protocol-freeze.md) | Decisions for the protocol freeze | Accepted. The 14 decisions, the open conditions and the steps of the freeze. |
 | [ADR-050](adr/0050-remove-saved-devices.md) | Remove a saved device | Accepted for the trial. The user can delete a contact or a local block. Only a new pairing adds the device again. |
 | [ADR-051](adr/0051-delivery-hints.md) | Contact lookup and message note | Candidate for the trial. The routing reference of a capsule suggests the saved contact, and a shared message starts with a note. The lookup proves nothing about the sender. |
+| [ADR-052](adr/0052-trust-and-offline-recovery.md) | Trust changes and offline recovery | Trial trust events, device rotation, emergency copy and direct QR. |
 
 ## 21. Glossary
 

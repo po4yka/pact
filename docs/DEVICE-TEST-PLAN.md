@@ -93,7 +93,7 @@ Use [ADR-045](adr/0045-device-continuity.md) for the packet order and limits. Re
 
 ### P4 trust and recovery
 
-Use [ADR-047](adr/0047-trust-and-offline-recovery.md) and the [user guide](USER-GUIDE.md). Test each negative case separately. Use only dedicated test identities for permanent revocation. Record the two platform directions independently.
+Use [ADR-052](adr/0052-trust-and-offline-recovery.md) and the [user guide](USER-GUIDE.md). Test each negative case separately. Use only dedicated test identities for permanent revocation. Record the two platform directions independently.
 
 | ID | Procedure | Expected result |
 | --- | --- | --- |

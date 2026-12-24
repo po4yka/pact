@@ -4,7 +4,7 @@ use super::*;
 
 #[test]
 fn both_gatt_directions_keep_exact_bytes_and_bind_the_qr_secret() -> Result<(), ErrorCategory> {
-    for (bytes, mtu) in [(1, 9), (17, 20), (65536, 188), (353, 512)] {
+    for (bytes, mtu) in [(1, 9), (17, 20), (FILE_LIMIT, 188), (353, 512)] {
         let key = portable::generate()?;
         let peer = portable::parse(portable::present(&key)?)?;
         let file = vec![42; bytes];
@@ -66,4 +66,32 @@ fn rejects_wrong_key_format() {
     assert!(portable::parse("A".repeat(64)).is_err());
     assert!(portable::parse("0".repeat(63)).is_err());
     assert!(portable::parse("😇".repeat(16)).is_err());
+}
+
+#[test]
+fn the_capsule_of_the_largest_signed_payload_fits() -> Result<(), ErrorCategory> {
+    const LARGEST_SIGNED_PAYLOAD: usize = 65_536;
+    const CONTENT_HEAD: usize = 2;
+    const GCM_TAG: usize = 16;
+    let ciphertext = vec![0; LARGEST_SIGNED_PAYLOAD + CONTENT_HEAD + GCM_TAG];
+    let mut w = pact_codec::Writer::default();
+    w.map(3)?;
+    w.uint(0)?;
+    w.map(4)?;
+    for field in [0, 1, 1, 2, 2] {
+        w.uint(field)?;
+    }
+    w.bytes(&[1; 32])?;
+    w.uint(3)?;
+    w.bytes(&[2; 32])?;
+    w.uint(1)?;
+    w.bytes(&[0; 1120])?;
+    w.uint(2)?;
+    w.bytes(&ciphertext)?;
+    let mut file = w.finish();
+    assert_eq!(file.len(), 66_761);
+    capsule(&file)?;
+    file.resize(FILE_LIMIT + 1, 0);
+    assert!(capsule(&file).is_err());
+    Ok(())
 }

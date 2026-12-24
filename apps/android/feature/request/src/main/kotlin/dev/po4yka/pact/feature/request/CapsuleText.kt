@@ -13,7 +13,7 @@ object CapsuleText {
     const val PREFIX: String = "pact1:"
 
     /** The longest text that [decode] reads, in characters. A longer text is not a capsule. */
-    const val MAX_LENGTH: Int = 64 * 1024
+    const val MAX_LENGTH: Int = 96 * 1024
 
     /** The text of [capsule]. */
     fun encode(capsule: ByteArray): String =

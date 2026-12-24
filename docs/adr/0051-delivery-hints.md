@@ -29,7 +29,7 @@ The lookup needs an unlocked journal. A capsule that waits before the unlock tel
 
 The text that goes to the share sheet starts with one sentence in the language of the sender. It says that this is a Pact message and how to open it. The capsule is the last paragraph. The note MUST NOT contain the kind, the terms, the names or the deadline, because the messenger can read it. The prefix `pact1:` already shows that the message is from Pact.
 
-A decoder accepts a text with exactly one word that starts with `pact1:`. White space separates the words. The limit of 64 KiB applies to the whole text. A text with two capsules is ambiguous, and the decoder rejects it. The capsule form of [decision 12](0049-protocol-freeze.md#decisions) does not change. An older trial build rejects a text with a note, so both phones need the same trial version. The text of a public revocation has no note.
+A decoder accepts a text with exactly one word that starts with `pact1:`. White space separates the words. The limit of 96 KiB applies to the whole text. A text with two capsules is ambiguous, and the decoder rejects it. The note does not change the capsule form of [decision 12](0049-protocol-freeze.md#decisions). An older trial build rejects a text with a note, so both phones need the same trial version. The text of a public revocation has no note.
 
 ## Not included
 

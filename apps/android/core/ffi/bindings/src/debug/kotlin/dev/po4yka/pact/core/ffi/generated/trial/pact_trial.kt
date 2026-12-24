@@ -1676,7 +1676,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_constructor_trialqrdecoder_new() and 0xFFFF) != 60493) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_constructor_trialqrencoder_new() and 0xFFFF) != 63343) {
+    if ((lib.uniffi_pact_trial_checksum_constructor_trialqrencoder_new() and 0xFFFF) != 49770) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialstore_load() and 0xFFFF) != 37836) {
@@ -5426,7 +5426,7 @@ open class TrialQrEncoder: Disposable, AutoCloseable, TrialQrEncoderInterface
      *
      * # Errors
      *
-     * `Rejected` for no bytes or for more than 64 KiB.
+     * `Rejected` for no bytes or for more than 68 KiB.
      */
     constructor(`kind`: TrialQrKind, `bytes`: kotlin.ByteArray) :
         this(UniffiWithHandle,

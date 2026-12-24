@@ -18,14 +18,15 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
-private const val MAX_TRANSFER_BYTES = 64 * 1024
+private const val MAX_CAPSULE_BYTES = 68 * 1024
+private const val MAX_DEVICE_BYTES = 64 * 1024
 private const val MAX_INVITE_BYTES = 32 * 1024
 private const val MAX_ARCHIVE_BYTES = 16 * 1024 * 1024
 
 internal enum class Document(val mime: String, val extension: String, val limit: Int) {
-    Packet("application/vnd.pact.capsule", "pact", MAX_TRANSFER_BYTES),
+    Packet("application/vnd.pact.capsule", "pact", MAX_CAPSULE_BYTES),
     Invite("application/vnd.pact.invite", "pactinvite", MAX_INVITE_BYTES),
-    Device("application/vnd.pact.device", "pactdevice", MAX_TRANSFER_BYTES),
+    Device("application/vnd.pact.device", "pactdevice", MAX_DEVICE_BYTES),
     Archive("application/vnd.pact.archive", "pactarchive", MAX_ARCHIVE_BYTES),
     Paper("application/pdf", "pdf", MAX_ARCHIVE_BYTES),
 }

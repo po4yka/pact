@@ -67,7 +67,7 @@
     /// transport of the Rust core.
     public enum TrialQr {
         /// The parts of `bytes`. Fails with ``TrialFailure/rejected`` for no
-        /// bytes or for more than 64 KiB.
+        /// bytes or for more than 68 KiB.
         public static func parts(
             _ kind: TrialQrKind,
             bytes: Data
