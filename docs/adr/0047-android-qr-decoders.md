@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 47. QR decoders of the Android debug scanner
+# ADR-047: QR decoders of the Android debug scanner
 
-Status: accepted for the debug builds of the trial path of [ADR-038](0038-candidate-decisions-and-trial-path.md). The owner made the decision on 2026-12-20. The release build has no scanner. Before a release uses ML Kit, it must meet the release conditions of [PLATFORM-STACK.md §3.9](../PLATFORM-STACK.md#39-camera-and-qr-decoding).
+- Status: Accepted for the debug builds of the trial path of [ADR-038](0038-candidate-decisions-and-trial-path.md). The owner made the decision on 2026-12-20. The release build has no scanner. Before a release uses ML Kit, it must meet the release conditions of [PLATFORM-STACK.md §3.9](../PLATFORM-STACK.md#39-camera-and-qr-decoding).
+- Date: 2026-12-20
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Decision
 

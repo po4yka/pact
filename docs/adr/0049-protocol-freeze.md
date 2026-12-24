@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 49. Decisions for the protocol freeze
+# ADR-049: Decisions for the protocol freeze
 
 - Status: Accepted. On 22 December 2026 the project owner accepted the recommendation in each of the 14 rows below, and then the recommendation for each of the four [additional decisions](#additional-decisions) that the review found necessary. The protocol is not frozen, and this record changes no profile state.
 - Date: 2026-12-22
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Context
 

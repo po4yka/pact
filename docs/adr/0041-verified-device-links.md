@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 41. Verified links between two devices
+# ADR-041: Verified links between two devices
 
-Status: candidate. This decision extends [ADR-039](0039-persistent-requests.md) in the trial exchange only.
+- Status: Candidate. This decision extends [ADR-039](0039-persistent-requests.md) in the trial exchange only.
+- Date: 2026-12-19
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Decision
 

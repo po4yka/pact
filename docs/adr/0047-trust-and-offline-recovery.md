@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 47. Trust changes and offline recovery
+# ADR-047: Trust changes and offline recovery
 
-Status: candidate for the main trial. The [release conditions](../RELEASE-READINESS.md) still apply. Use test data. Keep the protected journal separate from the release vault.
+- Status: Candidate for the main trial. The [release conditions](../RELEASE-READINESS.md) still apply. Use test data. Keep the protected journal separate from the release vault.
+- Date: 2026-12-20
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Change the permissions of a linked phone
 

@@ -2,7 +2,7 @@
 
 # What works in Pact
 
-This inventory describes the main apps after [#218](https://github.com/po4yka/pact/pull/218). Use the [user guide](USER-GUIDE.md) for instructions and the [roadmap](ROADMAP.md) for delivered and proposed work.
+This inventory describes the main apps after [#281](https://github.com/po4yka/pact/pull/281). Use the [user guide](USER-GUIDE.md) for instructions and the [roadmap](ROADMAP.md) for delivered and proposed work.
 
 ## Choose the build
 
@@ -19,6 +19,7 @@ In the availability column, **Both** means the feature is in each main app in bo
 | Capability | Rust | iOS | Android | Availability |
 | --- | --- | --- | --- | --- |
 | Local vault and data key rotation | [Encrypted SQLite records](../crates/pact-vault/src) | Keychain and system authentication | Keystore and system authentication | Both |
+| Old vault keys without a vault | [Reset after a confirmation](../crates/pact-vault/src/controller/setup.rs) | Vault → Delete old keys, after a new installation | No reset action. Case H7 checks a new installation | iOS only, in both build modes. The earlier vault cannot be recovered. |
 | Local release journal | [Atomic schema upgrade](adr/0048-release-journal.md) | Vault → Local journal | Vault → Local journal | Both. Prepare, inspect and clean local storage. No public exchange or transfer of trial authority. |
 | Clock and operation recovery | [Time checkpoints](../crates/pact-vault/src/journal/timing.rs) and [guidance](../crates/pact-ffi/src/lifecycle.rs) | Boot clock and journal actions | Boot clock and journal actions | Both. Only Rust can record a new timed operation. |
 | Build diagnostics | [Profile registry](../crates/pact-types/src/profile.rs) | Preview and share | Preview and share | Both. Local device checks stay out of the report. |
@@ -27,6 +28,7 @@ In the availability column, **Both** means the feature is in each main app in bo
 | Resume saved operations | [Recovery tasks](../crates/pact-trial/src/recovery.rs) | Unlocked contacts | Unlocked contacts | Trial. Each transfer still needs a current check. |
 | Local recipient key | [Verify or rotate the vault recipient seed](../crates/pact-ffi/src/vault.rs) | Vault → Key for incoming requests | Vault → Key for incoming requests | Both. This key is separate from the data encryption key and the trial journal. |
 | [Guide and exercises](USER-GUIDE.md#try-pact-without-a-contact) | No signing operation | Replay from Settings, sample codes and replies | Replay from Settings, sample codes and replies | Both. Finish returns to the entry point. Trial actions for contacts and requests keep the normal access checks. |
+| Languages | [Critical values](DESIGN.md#61-languages-and-formats) have one fixed format | 31 languages, system language setting | 31 languages, system language setting | Both. Arabic and Hebrew have a right-to-left layout. |
 | Shortcuts | No signing operation | Open app or lock vault | Open app or lock vault | Both. The request shortcut needs the trial. |
 | Review and repeat delivery | Saved decision and packet | Separate amount line and confirmation sheet | Payee first and scrollable terms in the confirmation dialog | Trial. Repeat delivery uses the saved request or reply. |
 | Payment terms | [Shared draft validation](../crates/pact-ffi/src/approval.rs) | Local preview or trial request | Local preview or trial request | Release preview only. Trial can ask for a signed reply. |

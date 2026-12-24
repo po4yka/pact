@@ -1,14 +1,16 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 42. File, system share and Bluetooth LE transfer
+# ADR-042: File, system share and Bluetooth LE transfer
 
-Status: candidate for the trial builds of [ADR-039](0039-persistent-requests.md).
+- Status: Candidate for the trial builds of [ADR-039](0039-persistent-requests.md). [ADR-051](0051-delivery-hints.md) replaced the manual selection of a device for a received capsule.
+- Date: 2026-12-19
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Files
 
 A `.pact` file (`application/vnd.pact.capsule`) contains the exact bytes of one encrypted capsule or one public self-revocation. The file limit is 65,536 bytes. A revocation has a separate limit of 8,192 bytes. Both clients can open a file from the system, save one and share one through the system share sheet. A third-party app can keep a copy. A public revocation can disclose a stable identifier. After confirmation, [Rust](../../crates/pact-trial/src/revocation.rs) finds the matching local device card and checks the signatures before blocking that device. The selected contact does not limit this lookup.
 
-Check the actual length on read. The extension, MIME type and size from a file provider cannot establish validity. Rust checks canonical framing and the object type. Pact finds the paired device of a capsule by its routing reference, and the user starts the check ([ADR-051](0051-delivery-hints.md)). Files, text and Bluetooth LE use the same exchange and journal for verification and replay checks. The main apps use [animated QR](0038-candidate-decisions-and-trial-path.md#candidate-decisions) for pairing. A Bluetooth invitation starts a transfer and carries no request or reply. Only an explicit review decision can sign a response. For a public revocation, request confirmation and check both management signatures against a local pin before a change.
+Check the actual length on read. The extension, MIME type and size from a file provider cannot establish validity. Rust checks canonical framing and the object type. Pact finds the paired device of a capsule by its routing reference, and the user starts the check ([ADR-051](0051-delivery-hints.md)). Files, text and Bluetooth LE use the same exchange and journal for verification and replay checks. The main apps use [animated QR](0038-candidate-decisions-and-trial-path.md#candidate-decisions) for pairing, and also for [requests and replies](0047-trust-and-offline-recovery.md#paper-and-screen-transfers). A Bluetooth invitation starts a transfer and carries no request or reply. Only an explicit review decision can sign a response. For a public revocation, request confirmation and check both management signatures against a local pin before a change.
 
 Open `.pactdevice` (`application/vnd.pact.device`, up to 64 KiB) only for [device links](0041-verified-device-links.md) and [device changes](0045-device-continuity.md). Keep the smaller proof and event limits in ADR-041. Open `.pactarchive` (`application/vnd.pact.archive`, up to 16 MiB) only for [recovery](0043-trial-data-recovery.md).
 

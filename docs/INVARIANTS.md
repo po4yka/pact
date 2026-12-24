@@ -28,7 +28,7 @@ Pact never claims absolute security. Text such as "unbreakable", "fraud is impos
 
 ## Conventions
 
-- **Language:** all files are in English: code, comments, documents, and commit messages.
+- **Language:** code, comments, documents, and commit messages are in English. The translations of the application texts, and the data and the tests that check them, can be in other languages. [DESIGN.md §6.1](DESIGN.md#61-languages-and-formats) gives the steps to add a language.
 - **Layout:** new directories use the names in ARCHITECTURE §4.5.
 - **Dependencies:** a new dependency or a change of a pin needs the approval of the project owner. A cryptographic dependency also needs the evaluation in CRYPTOGRAPHY §14.1. `tools/check_pins.py` rejects a version that is not exact.
 - **`unsafe`:** `unsafe` outside `pact-ffi` needs the approval of the project owner. Each block has a `// SAFETY:` comment that proves its preconditions.

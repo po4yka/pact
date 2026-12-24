@@ -2,7 +2,7 @@
 
 - **Document version:** 0.3
 - **Date:** 1 December 2026
-- **Status:** selected checks. The Rust workspace and both native applications use the checks of §3 to §5, §6.1 to §6.3, §6.5, and §6.6, and the limits of §8. The ktfmt plugin runs only on request (§4.4), and detekt is advisory (§4.5)
+- **Status:** selected checks. The Rust workspace and both native applications use the checks of §3 to §5, §6.1 to §6.3, and §6.5 to §6.7, and the limits of §8. The ktfmt plugin runs only on request (§4.4), and detekt is advisory (§4.5)
 - **Scope:** the Rust core, the Android application, the iOS application, and the repository
 
 This document selects the formatters, linters, static analyzers, and supply-chain checks, and the CI jobs that run them. It states the reason for each selection and the policy around it. The configuration files and the workflows hold the settings, the versions, and the command lists. This document points to them and does not copy them. When this document and a configuration file disagree, the file states the current behavior, and a change of this document fixes the text. A change of a policy, for example a ban of `deny.toml` or a lint threshold, still needs the decision of the project owner ([INVARIANTS.md](INVARIANTS.md)).
@@ -15,7 +15,7 @@ A later update of a tool is a dependency change ([INVARIANTS.md](INVARIANTS.md#c
 
 1. **CI is the gate.** A blocking CI job MUST pass before a change goes into `main`. Local hooks are a convenience ([§7.1](#71-local-hooks)). They do not replace CI.
 2. **Warnings are errors.** Each compiler and each blocking linter runs with warnings as errors. A warning that nobody fixes becomes noise and hides the next warning.
-3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. The exceptions that are wider than one item are for the generated bindings and for one library, and this document names them: the generated Swift target ([§5.2](#52-swift-compiler)); the compiler options of the bindings modules `:core:ffi:bindings` and `:exchange:bindings` ([§4.2](#42-kotlin-compiler)); and the two path-scoped exceptions in `lint.xml` for JNA and the generated Kotlin file ([§4.3](#43-android-lint)). A hand-written `unsafe` block in `pact-ffi` gets an item-level exception ([§3.2](#32-compiler-and-rustdoc-lints)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline. The comment budget of [§6.7](#67-comments) is the only baseline file. It is a ratchet: its counts only go down.
+3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. The exceptions that are wider than one item are for the generated bindings and for one library, and this document names them: the generated Swift target ([§5.2](#52-swift-compiler)); the compiler options of the bindings modules `:core:ffi:bindings` and `:exchange:bindings` ([§4.2](#42-kotlin-compiler)); and the path-scoped exceptions in `lint.xml` for JNA and the two generated Kotlin files ([§4.3](#43-android-lint)). A hand-written `unsafe` block in `pact-ffi` gets an item-level exception ([§3.2](#32-compiler-and-rustdoc-lints)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline. The comment budget of [§6.7](#67-comments) is the only baseline file. It is a ratchet: its counts only go down.
 4. **Generated code is not formatted or style-linted.** The UniFFI bindings in Kotlin and Swift are excluded from ktfmt, `swift format`, detekt, and SwiftLint. The compilers still check them. [§4.2](#42-kotlin-compiler) and [§5.2](#52-swift-compiler) state the compiler exceptions.
 5. **Tools are pinned.** Each tool has an exact version. A Cargo tool is installed with `cargo install --locked --version`. A Gradle plugin is in the version catalog. A Swift package plugin has an `exact:` requirement. A GitHub Action is pinned by its full commit SHA, with the version in a comment.
 6. **Stable releases only.** The rule of [PLATFORM-STACK.md §1](PLATFORM-STACK.md#1-rules-for-dependencies), rule 1, applies to each tool that builds or checks the release artifact. Two tools are pre-release versions. They never build a release artifact and are not on its build classpath:
@@ -46,7 +46,7 @@ A tool can check a part of some invariants of [INVARIANTS.md](INVARIANTS.md#inva
 
 ### 3.1. Tools
 
-The tools are rustfmt, Clippy, rustdoc, `cargo-deny`, `cargo-vet`, `cargo-shear`, `cargo-geiger`, Miri, and `cargo-fuzz`. The stable toolchain version is in `rust-toolchain.toml`. The Cargo tool versions and the nightly pin are in `.github/workflows/rust.yml` and `.github/workflows/scheduled.yml`.
+The tools are rustfmt, Clippy, rustdoc, `cargo-deny`, `cargo-vet`, `cargo-shear`, `cargo-geiger`, Miri, and `cargo-fuzz`. The stable toolchain version is in `rust-toolchain.toml`. The versions of the Cargo tools that CI runs and the nightly pin are in `.github/workflows/rust.yml` and `.github/workflows/scheduled.yml`. No CI job runs `cargo-geiger`, and the repository does not pin its version.
 
 - `cargo-geiger` gives a report of `unsafe` in the dependencies. It is not a gate.
 - Miri checks the Rust code without FFI and the Rust tests of the slot ABI of `pact-ffi` (`storage::transfer`).
@@ -57,7 +57,7 @@ The tools are rustfmt, Clippy, rustdoc, `cargo-deny`, `cargo-vet`, `cargo-shear`
 
 The workspace defines the lints once in `[workspace.lints]` in the root `Cargo.toml`. Each crate has `[lints] workspace = true`. The levels are in that table.
 
-- **`unsafe_code`.** `unsafe` is limited to the FFI boundary. Each crate except `pact-ffi` also has `#![forbid(unsafe_code)]` in its root. The UniFFI macros expand to `#[unsafe(no_mangle)]` exports and `unsafe impl` items, so only `pact-ffi` uses them. The lint does not report the macro output. Each hand-written native slot copy and its ABI test calls have a local `#[expect(unsafe_code, reason = "…")]` and a safety comment.
+- **`unsafe_code`.** `unsafe` is limited to the FFI boundary. Each crate except `pact-ffi` and `pact-trial` also has `#![forbid(unsafe_code)]` in its root. The UniFFI macros expand to `#[unsafe(no_mangle)]` exports and `unsafe impl` items, so only these two crates use them. `pact-trial` has no hand-written `unsafe` code, and the `deny` level of the workspace applies to it. The lint does not report the macro output. Each hand-written native slot copy and its ABI test calls have a local `#[expect(unsafe_code, reason = "…")]` and a safety comment.
 - **`unsafe_op_in_unsafe_fn`.** Each unsafe operation is in an explicit `unsafe` block with its own `// SAFETY:` comment. The 2024 edition only warns.
 - **`missing_docs`.** Some crates define the boundary and the domain model, and they require documentation of each public item. Cargo does not permit a crate-specific `[lints]` entry together with `workspace = true`, so the attribute is in the source of those crates.
 - **`missing_debug_implementations`.** The lint is not enabled. A secret type MUST NOT implement `Debug` ([ARCHITECTURE.md §15.7](ARCHITECTURE.md#157-memory)), and this lint asks for `Debug` on all public types.
@@ -79,10 +79,10 @@ The user selected strict lints in all crates. The levels are in `Cargo.toml` `[w
 
 - Time items are permitted only in the test clock of test builds.
 - Randomness items are permitted only in the entropy adapter.
-- Environment items are permitted only in build scripts.
+- Environment items are permitted only in build scripts and in the crash tests of `pact-vault`. There, a child process reads its fault and its directory from its parent.
 - Termination items are permitted only in the panic boundary of `pact-ffi`, if the policy of [ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries) selects termination.
 - The hash map and hash set types are permitted nowhere. Use `BTreeMap` and `BTreeSet`.
-- The exact paths of the `rand` and `getrandom` items depend on the selected crate versions. The change that adds them to `Cargo.lock` sets the paths.
+- `clippy.toml` lists the `getrandom` functions of the selected version. `rand` is not in `Cargo.lock`. A change that adds `rand`, or that updates `getrandom`, also sets the paths.
 
 ### 3.5. Supply chain
 
@@ -155,7 +155,7 @@ A convention plugin in `build-logic` sets the compiler options for each module: 
 
 The convention plugin in `build-logic` sets the Lint options: warnings are errors, and all checks run, including the checks that are off by default.
 
-- A check that does not apply to Pact is disabled in `lint.xml`, with the reason in an XML comment. The two path-scoped exceptions and the one permitted `CompositionLocal` are in that file.
+- A check that does not apply to Pact is disabled in `lint.xml`, with the reason in an XML comment. The path-scoped exceptions and the one permitted `CompositionLocal` are in that file.
 - There is no `lint-baseline.xml` ([§1](#1-rules-for-checks), rule 3).
 - CI runs `:app:lintRelease`, because R8 and the release manifest change what Lint sees. The `:app` module analyzes the library modules in the same run.
 - The SARIF report goes to GitHub code scanning.
@@ -165,7 +165,7 @@ The convention plugin in `build-logic` sets the Lint options: warnings are error
 - The ktfmt Gradle plugin applies the Kotlin language style to each module, to the Gradle scripts, and to `build-logic/convention`.
 - **The plugin is applied only on request.** The plugin calls `Configuration.setVisible`, which Gradle deprecates, so a build that applies it fails with `--warning-mode=fail` ([§4.2](#42-kotlin-compiler)). The convention plugin applies it only when the Gradle property `pact.ktfmt=true` is set, as for detekt ([§4.5](#45-detekt-advisory)). The user selected this solution.
 - CI runs the check as a separate step, without `--warning-mode=fail` (`.github/workflows/android.yml`). A contributor runs the format task or the lefthook hook ([§7.1](#71-local-hooks)). `python3 tools/check.py --area android --list` prints the commands.
-- The generated UniFFI Kotlin file in `:core:ffi:bindings` is excluded.
+- The generated UniFFI Kotlin files in `:core:ffi:bindings` are excluded.
 
 ### 4.5. detekt (advisory)
 
@@ -187,6 +187,8 @@ A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLA
 A task in `build-logic`, `verify<Variant>MemtagMode`, reads the merged manifest of each variant of `:app`. The `<application>` element MUST have `android:memtagMode="sync"`, and no other element, for example a `<process>`, can set a different mode ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte)). The task reads the merged manifest, so it also sees the manifest of a library or a source set. `package<Variant>`, `bundle<Variant>`, and `assemble<Variant>` depend on the task, so an APK, an App Bundle, and an installation through `install<Variant>` are covered. The tests of `build-logic` cover the check. The check does not show that a device enforces MTE.
 
 A second task, `verify<Variant>ExportedActivities`, reads the same merged manifest. Exactly one `<activity>` or `<activity-alias>` MUST have `android:exported="true"`, because the application has one activity with the screen protection of its window ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)). A library manifest that adds a second exported activity fails the build. The debug manifest of `:app` removes the two test activities that libraries add in the debug build. The same tasks depend on it, and the tests of `build-logic` cover it.
+
+A third task, `verify<Variant>ForbiddenPermissions`, reads the same merged manifest. It fails the build if the manifest has the `android.permission.INTERNET` permission, for example from a library ([ADR-047](adr/0047-android-qr-decoders.md)). The same tasks depend on it, and the tests of `build-logic` cover it.
 
 ## 5. iOS
 
@@ -248,7 +250,7 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 
 - `reuse lint` checks that each file has license and copyright information. CI runs the `fsfe/reuse` container image by its digest, because the image of `fsfe/reuse-action` has only a major version tag. Dependabot does not update this digest, so a REUSE update changes it by hand.
 - `REUSE.toml` gives the license for files that cannot carry a comment, for the files that Xcode and Gradle write, and for the generated UniFFI bindings, because `tools/packaging/generate-bindings.sh --check` compares them byte for byte. It also gives the copyright text for all files, so a source file needs only an `SPDX-License-Identifier` line. A file that can carry a comment and has no such line fails `reuse lint`. The translated Android texts are an exception: `REUSE.toml` gives their license, because `reuse` does not find the header when its read limit is inside a character of more than one byte. A Markdown file has the line in an HTML comment.
-- The Gradle wrapper is a copy from Gradle under Apache-2.0. `REUSE.toml` states this, and `LICENSES/Apache-2.0.txt` has the license text.
+- The Gradle wrapper is a copy from Gradle under Apache-2.0. `REUSE.toml` states this, and `LICENSES/Apache-2.0.txt` has the license text. The Material Symbols drawables of `:core:designsystem` and the test vectors in `tools/compatibility/signature-backends/vectors/` are also under Apache-2.0.
 - A source file that contains the license line as test data puts it between `REUSE-IgnoreStart` and `REUSE-IgnoreEnd` comments.
 - `README.md` and this document quote the `SPDX-License-Identifier` line as an example. REUSE cannot parse the quote as a license expression. For these files, `REUSE.toml` overrides the information in the file text. `AGENTS.md` has no header, so `REUSE.toml` gives its license too.
 
@@ -263,7 +265,7 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 
 - `actionlint` checks the syntax and the expressions of the GitHub Actions workflows. `.github/actionlint.yaml` declares the runner label `xcode-27`, because the pinned actionlint is older than this GitHub-hosted label and reports it as unknown.
 - `zizmor` checks their security: template injection, unpinned actions, excessive permissions, dangerous triggers, and cache poisoning. It runs with `--persona=pedantic --offline`: the pedantic audits run, and the audits that need the GitHub API do not run.
-- The `repo` job installs the tools from their GitHub release archives and checks the SHA-256 digest of each archive before it uses the tool.
+- The `repo` job installs the tools from their GitHub release archives and checks the SHA-256 digest of each archive before it uses the tool. It gets the Go toolchain from go.dev with the same digest check and runs the Go reference tests of `tools/compatibility/`.
 - Each workflow sets `permissions: {}` at the top and gives each job only the permissions that it needs. Signing credentials are not available to these jobs ([ARCHITECTURE.md §17.6](ARCHITECTURE.md#176-supply-chain)).
 - A job that uploads SARIF has `security-events: write`, with an inline comment that states the reason. The rule is that each permission above the minimum has such a comment. `zizmor --persona=pedantic` would report a permission without it. `repo.yml` runs zizmor with that persona, so CI enforces the rule. `tools/check_comments.py` exempts this reason comment at the end of a `write` line.
 - Each `gradle/actions/setup-gradle` step sets `cache-provider: basic`, the MIT-licensed cache provider. The default provider uses a library that is not open source.
@@ -308,7 +310,7 @@ The comments that existed before the rule are in `tools/comment_budget.json`. Th
 
 ### 7.1. Local hooks
 
-The user selected lefthook. `lefthook.yml` at the root holds the version, the hooks, and the commands. It sets `no_auto_install: true`, so only `lefthook install` changes the git hooks. A contributor installs lefthook and runs `lefthook install` once. A command that needs the Rust, Kotlin, or Swift tools goes into `lefthook.yml` with the first code of that language.
+The user selected lefthook. `lefthook.yml` at the root holds the version, the hooks, and the commands. It sets `no_auto_install: true`, so only `lefthook install` changes the git hooks. A contributor installs lefthook and runs `lefthook install` once. The hooks also run rustfmt, ktfmt, `swift format` and Clippy, so a contributor needs the tools of each language that the change touches.
 
 The hooks run only fast checks. CI runs Android Lint, the iOS build, Miri and CodeQL outside these hooks. Run `python3 tools/check.py --all --slow --list` to see the local checks and the jobs that need CI.
 
@@ -320,7 +322,7 @@ The blocking policy:
 
 - The jobs of `rust.yml`, `android.yml` (except `android-detekt`), `ios.yml`, and `repo.yml` are blocking.
 - `android-detekt` is not blocking ([§4.5](#45-detekt-advisory)).
-- `ios-lint` is blocking after the check of [§5.4](#54-swiftlint).
+- `ios-lint` is blocking. It becomes advisory only in the case that [§5.4](#54-swiftlint) describes.
 - `codeql` covers Rust, Java/Kotlin, and GitHub Actions. The results exclude Swift. Triage each alert. High and critical alerts block a release ([§6.5](#65-codeql)).
 - The scheduled jobs `fuzz` and `links-external` are not blocking.
 - `ios-tsan`, `ios-asan`, and `ios-variants` run each night on `main` and on a manual run of `ios.yml`. They do not run on a pull request or on a push to `main`, because they hold the shared macOS runners for hours. Thus a problem that only they find shows after the merge. Before you merge a change with concurrency or memory risk, run `gh workflow run ios.yml --ref <branch>`.

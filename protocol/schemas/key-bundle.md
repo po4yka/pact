@@ -2,7 +2,7 @@
 
 # Key bundle: candidate registry
 
-This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives an encoding to the logical structure of [CRYPTOGRAPHY.md §6](../../docs/CRYPTOGRAPHY.md#6-key-bundle). No release crate implements it. The trial uses a [different content](#difference-from-the-trial) under the same label.
+This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives an encoding to the logical structure of [CRYPTOGRAPHY.md §6](../../docs/CRYPTOGRAPHY.md#6-key-bundle). No release crate implements it. The trial uses a [different content](#difference-from-the-trial) under a separate label.
 
 Use the [encoding rules of the signed object](signed-object.md#encoding-rules). Each array has exactly the given elements in this order. `C(x)` is the deterministic encoding of `x`.
 
@@ -26,7 +26,7 @@ A composite bundle is an array of 5 elements: `profile_id` (exactly 1), the 65-b
 
 A verifier MUST reject a core in which one P-256 key or one ML-DSA-87 key occurs twice. This includes the confirmation key.
 
-`key_usage_constraints` of the logical structure has no element. The position and the `purpose` value already set the use of each key, and no other constraint has a definition. The owner accepted this ([decision 7](../../docs/adr/0049-protocol-freeze.md#decisions)).
+The bundle has no `key_usage_constraints` field. The position and the `purpose` value already set the use of each key, and no other constraint has a definition. The owner accepted this ([decision 7](../../docs/adr/0049-protocol-freeze.md#decisions)).
 
 ## Hashes
 

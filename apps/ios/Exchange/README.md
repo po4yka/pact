@@ -52,7 +52,7 @@ After step 3, either tester can replace the local X-Wing recipient key. For the 
 
 Each update step removes the previous `out`. Copy the required packets before you continue.
 
-1. On the device that owns the key, select **Rotate test recipient key**. Confirm **Rotate and sign key offer**. Copy its `out` to the contact's `in`.
+1. On the device that owns the key, select **Rotate and sign key offer**. Read the warning, then select **Rotate and sign key offer** again to confirm. Copy its `out` to the contact's `in`.
 2. On the contact device, expand **Contact key update** during a review. Select **Check key offer and sign challenge**. Copy the challenge from its `out` to the owner's `in`.
 3. On the owner's device, select **Check challenge and sign proof**. Copy the proof from its `out` to the contact's `in`. Select **I copied the proof**.
 4. On the contact device, select **Verify proof and update contact key**. Check this device in person to see that it accepted the proof. The owner cannot confirm delivery from a local export.
@@ -88,7 +88,7 @@ The four devices test one policy change. Collector and Voter are devices of one 
 2. Select **Start quorum test**. Use the [USB commands](#exchange) to copy each device's card from `out` to a separate file on the host. On each device, copy one of the other three cards to `in`, then select **Read next card**. Repeat for the other two cards. Do not import your own card or read the same card twice.
 3. Check the four roles, scope and circle in person. Compare every character of the first code on all four screens. If the codes or settings differ, end all four tests. Otherwise confirm the match on each device.
 4. Repeat the transfer with the four encrypted introductions. Each device sends the same introduction file to all three peers. Select **Read next introduction** for each peer. Compare the complete second code and settings in person and confirm the match as in step 3.
-5. Review the device and the scope of the change. On Collector and Voter, select **Vote to remove test permission**, then **Sign vote**. Authorize the management signatures. Collector keeps its own vote locally. Transfer Voter's `out` to Collector. Select **Verify vote and apply event** on Collector.
+5. Review the device and the scope of the change. On Collector and Voter, select **Vote to remove test permission**. Read the terms, then select **Vote to remove test permission** again to confirm. Authorize the management signatures. Collector keeps its own vote locally. Transfer Voter's `out` to Collector. Select **Verify vote and apply event** on Collector.
 6. On Collector, select **Export for Voter** and transfer `out` to Voter. Then select **Export for Relay** and transfer the new `out` to Relay. On each recipient select **Verify and apply event**. An export cannot confirm delivery. Copy each packet before the next operation replaces or removes it.
 7. For identity scope with a common circle, select **Forward to Reader** on Relay. Transfer its `out` to Reader. Select **Verify and apply event** on Reader. For relationship scope or without a common circle, Relay cannot forward the event.
 8. To check a duplicate, copy the same event packet to the same recipient and select **Verify another copy**. A duplicate makes no further policy change. A conflict blocks further operations. End the test on all four devices and delete host copies.

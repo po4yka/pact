@@ -4,7 +4,7 @@
 
 - **Date:** 4 December 2026
 - **Subject:** the portable backend for the two signatures of `Pact-Sign-1` ([CRYPTOGRAPHY.md §7](../CRYPTOGRAPHY.md#7-pact-sign-1-signed-objects)): ECDSA P-256 with SHA-256 and pure ML-DSA-87
-- **Status:** research notes. This document gives the evidence for the selection that [CRYPTOGRAPHY.md §14.1](../CRYPTOGRAPHY.md#141-selection-criteria) requires. The owner selects the backend. Until then, no library of this spike enters release code.
+- **Status:** research notes. This document gives the evidence for the selection that [CRYPTOGRAPHY.md §14.1](../CRYPTOGRAPHY.md#141-selection-criteria) requires. On 4 December 2026 the owner selected RustCrypto `ml-dsa` and `p256` for verification ([CRYPTOGRAPHY.md §14.5](../CRYPTOGRAPHY.md#145-evaluated-dependencies)).
 
 ## Method
 

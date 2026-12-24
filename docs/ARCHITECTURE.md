@@ -3,7 +3,7 @@
 # Pact: Architecture, Protocols, and Security Model
 
 - **Document version:** 0.4
-- **Date:** 1 December 2026
+- **Date:** 1 December 2026 for the check of the external sources. Later decisions have their own dates.
 - **Status:** detailed draft of the technical specification; the basis for implementation and independent analysis
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 - **Shared core:** Rust
@@ -26,7 +26,7 @@ See [implementation status](IMPLEMENTATION-STATUS.md) for the build matrix, incl
 
 The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the future Pact implementation. They do not mean that an implementation exists or that it passed a check.
 
-The pseudocode, profile names, and data structures explain the design. They are not a finished cryptographic library and not the final binary specification. The exact field numbers, the message registry, the test vectors, and the migration format are separate conditions for the protocol freeze.
+The pseudocode, profile names, and data structures explain the design. They are not a finished cryptographic library and not the final binary specification. The [candidate registries](../protocol/schemas/README.md) have the field numbers and the message types, and the [vectors](../protocol/vectors/README.md) have the bytes. They stay candidates until the protocol freeze. The storage schema and its migration are not part of the wire protocol and do not block the freeze ([ADR-049](adr/0049-protocol-freeze.md#decisions)).
 
 ## Contents
 
@@ -500,7 +500,7 @@ ApprovalRequest {
 
 `intended_responder` is a verified reference to the expected member. The request and the local policy pin the permitted devices. A carrier cannot replace the addressee.
 
-The candidate field registry of this payload is in [protocol/schemas/approval-request.md](../protocol/schemas/approval-request.md). The crate `pact-protocol` decodes and encodes it. The decoder rejects each field that is missing, unknown, out of order, or outside its table, and each encoding that is not the single permitted one. It supports the intents `contact_check` and `claim_confirmation`. The decoder does not decrypt and does not verify signatures. The signed object of a request has its own [candidate registry](../protocol/schemas/signed-object.md). `SignedRequest::verify` decodes it, checks the pinned signing bundle and its device, and verifies both signatures. `VerifiedRequest::bind` checks the authenticated route, the local responder pin and the initial deadline before it exposes the request or its trust head. The request retains its profile pair and the hash of the exact signing input. `AddressedRequest::check_response` compares the authenticated response and capsule fields, including any confirmation bindings. `check_release` also requires an unchanged outbound route. A failed deadline check permanently closes the window. These binding checks alone do not authenticate the response or the Android key and do not perform a transport handoff. No `pact-ffi` export uses them until capsule decryption, the contact store and the operation state machine exist.
+The candidate field registry of this payload is in [protocol/schemas/approval-request.md](../protocol/schemas/approval-request.md). The crate `pact-protocol` decodes and encodes it. The decoder rejects each field that is missing, unknown, out of order, or outside its table, and each encoding that is not the single permitted one. It supports the intents `contact_check`, `claim_confirmation`, `action_approval`, `device_admission` and `device_revocation`. It rejects `recovery_approval` as an unsupported capability. A signed response to a device proposal records consent only. It changes no trust state. The decoder does not decrypt and does not verify signatures. The signed object of a request has its own [candidate registry](../protocol/schemas/signed-object.md). `SignedRequest::verify` decodes it, checks the pinned signing bundle and its device, and verifies both signatures. `VerifiedRequest::bind` checks the authenticated route, the local responder pin and the initial deadline before it exposes the request or its trust head. The request retains its profile pair and the hash of the exact signing input. `AddressedRequest::check_response` compares the authenticated response and capsule fields, including any confirmation bindings. `check_release` also requires an unchanged outbound route. A failed deadline check permanently closes the window. These binding checks alone do not authenticate the response or the Android key and do not perform a transport handoff. No export of a release build uses them. In debug and trial builds, the separate interface of `pact-trial` uses them ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#trial-path)).
 
 The request policy contains real requirements, not an arbitrary version string: permitted keys, authorization type, requirements for how current the revocation data is, and additional proofs. The receiving party can apply stricter local restrictions.
 
@@ -549,7 +549,7 @@ ApprovalResponse {
 }
 ```
 
-The [candidate response schema](../protocol/schemas/approval-response.md) defines the signed fields and the optional proof. The response gets two signatures and is encrypted for the permitted device of A. If the request is addressed to a person with more than one phone, Pact accepts the response only from a device in the pinned permitted set with valid permissions.
+The [candidate response schema](../protocol/schemas/approval-response.md) defines the signed fields and the optional proof. The response gets two signatures and is encrypted for the permitted device of A. In version 1, one request permits exactly one responder device ([additional decision 1](adr/0049-protocol-freeze.md#additional-decisions)). If a person has more than one phone, the user selects one phone for each request. Pact accepts the response only from that device, with valid permissions.
 
 ### 7.5. Request creation algorithm
 
@@ -701,11 +701,11 @@ One capsule has three representations. Each one decodes to the same capsule byte
 
 A capsule is larger than the capacity of one QR code, so the image representation uses several codes. The largest QR symbol (version 40, error correction level L) holds 2,953 bytes. A capsule of 7,000 bytes needs three such symbols, and more symbols at smaller versions. The image representation uses Multipart UR with fountain-coded frames, also as an animated QR code. The text representation uses base64url with a short header. [QR code capacity][s-qr-capacity], [Multipart UR][s-multipart-ur]. The image and the text exist for carriers that filter or damage file attachments. They do not hide the format: a carrier that looks for Pact data can recognize it.
 
-A representation adds no meaning. Each import is untrusted input: the bounded parser and the full verification apply before a result is shown.
+A representation adds no meaning. Each import is untrusted input: the bounded parser and the full verification apply before a result is shown. In the trial, Rust compares the routing reference in the clear header with the routes of the saved contacts and suggests the contact that matches ([ADR-051](adr/0051-delivery-hints.md#contact-lookup)). The suggestion is a hint. It opens no key and proves nothing about the sender. The user starts the check.
 
 A trust event envelope has the same three representations. It can go inside a capsule, or as an open signed object without a capsule. An open envelope contains bundle hashes, permissions, and signatures. It is not confidential ([§16.2](#162-metadata)). Pact accepts it only if its endorsements verify against a pinned bundle and against the policy that was in force before the event ([§11.2](#112-governing-events)).
 
-Pact opens a capsule through the file type association and through its own URL scheme. Universal Links and App Links are not required, because they need a domain, and a domain can be blocked. This has a platform risk: iOS 27 deprecates `canOpenURL:` and recommends universal links in place of custom URL schemes. The scheme itself is not deprecated. [iOS 27 release notes][s-apple-ios27]. Long base64 payloads in URLs are not recommended: a URL can go into history, analytics, the clipboard, and logs. A link is used for a limited invitation, with a mandatory check of the addressee and the content.
+The design opens a capsule through the file type association and through a URL scheme of Pact. At this time, debug and trial builds register the file types, and the Android debug build also accepts shared text. No build registers a URL scheme ([ADR-051](adr/0051-delivery-hints.md#not-included)), and a release build registers no file type. Universal Links and App Links are not required, because they need a domain, and a domain can be blocked. This has a platform risk: iOS 27 deprecates `canOpenURL:` and recommends universal links in place of custom URL schemes. The scheme itself is not deprecated. [iOS 27 release notes][s-apple-ios27]. Long base64 payloads in URLs are not recommended: a URL can go into history, analytics, the clipboard, and logs. A link is used for a limited invitation, with a mandatory check of the addressee and the content.
 
 ### 8.4. Local channel
 
@@ -877,11 +877,11 @@ AEAD of separate records also does not prove the completeness and consistency of
 
 The manifest is updated in one transaction with the records and is verified before the state is used. A missing revocation, an old version of a single record, or an inconsistent root gives `Uncertain` or a refusal to open the critical state. It is prohibited to substitute safe-looking default values for critical records that disappeared.
 
-A full old manifest together with the matching correct snapshot can still be a rollback. Consistency protection does not prove that the state is current. The [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor) in the platform secure storage records the newest committed manifest version, and an open rejects an older snapshot. It does not detect a rollback of the database together with the platform key store. The exact manifest format and its update algorithm are a release condition.
+A full old manifest together with the matching correct snapshot can still be a rollback. Consistency protection does not prove that the state is current. The [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor) in the platform secure storage records the newest committed manifest version, and an open rejects an older snapshot. It does not detect a rollback of the database together with the platform key store. [VAULT-AND-ARCHIVE.md](VAULT-AND-ARCHIVE.md#local-schema-version-2) has the manifest format and its update algorithm. Their review and the device acceptance are release conditions.
 
-If the system key container is still there but the database or the manifest is gone, the application does not silently create a new "clean" replay state with the earlier device identity. This situation is a loss of state. It needs a separate recovery or the issue of a new device.
+If the system key container is still there but the database or the manifest is gone, the application does not silently create a new "clean" replay state with the earlier device identity. This situation is a loss of state. It needs a separate recovery or the issue of a new device. On iOS, the Keychain can keep the keys after the user deletes the application. If no database and no setup file exist, the iOS application offers the deletion of the old keys. After the user confirms, Rust checks the state again, deletes all six slots, and permits a new vault ([first setup and recovery](VAULT-AND-ARCHIVE.md#first-setup-and-recovery)). The Android application reports a storage failure for this state.
 
-The exact transactions and the manifest format are fixed before implementation. It is not permitted to maintain two diverging models of the critical state at the same time.
+The transactions and the manifest format are specified in [VAULT-AND-ARCHIVE.md](VAULT-AND-ARCHIVE.md) and implemented in `pact-vault`. It is not permitted to maintain two diverging models of the critical state at the same time.
 
 ### 10.3. Vault lock
 
@@ -952,14 +952,14 @@ TrustEventEnvelope {
 
 Acceptance needs the permissions that were in force **before** the event. A new policy cannot authorize its own installation.
 
-Each endorsement signs the same event hash and its own signer binding. Both component signatures MUST verify for an authorized device. The receiver counts distinct devices against the preceding policy and rejects duplicate device votes. The [capsule format](CAPSULE-FORMAT.md#encoding) defines the signed evidence binding and the envelope used for open and encrypted delivery. The signatures are not part of the body or of the event hash:
+Each endorsement signs the same event hash and its own signer binding. Both component signatures MUST verify for an authorized device. The receiver counts distinct devices against the preceding policy and rejects duplicate device votes. In version 1, the threshold is exactly one device with management permission, and no event can change the policy ([decision 13](adr/0049-protocol-freeze.md#decisions)). Thus one stolen management device can admit or revoke devices alone. The owner accepted this risk. The [capsule format](CAPSULE-FORMAT.md#encoding) defines the signed evidence binding and the envelope used for open and encrypted delivery. The signatures are not part of the body or of the event hash:
 
 ```text
 event_hash = SHA512(C(["Pact/TrustEvent/1", TrustEventBody]))
 state_hash = SHA512(C(["Pact/TrustState/1", CanonicalTrustState]))
 ```
 
-`C(x)` is the deterministic serialization from [CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization). `previous_state_hash` is the hash of the preceding canonical trust state. It is not an arbitrarily selected hash of the previous event. The `CanonicalTrustState` schema pins the device set, the permissions, the policy hash, and the version. It does not contain its own state hash. Its final encoding is a condition of the wire format freeze.
+`C(x)` is the deterministic serialization from [CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization). `previous_state_hash` is the hash of the preceding canonical trust state. It is not an arbitrarily selected hash of the previous event. The `CanonicalTrustState` schema pins the device set, the permissions, the policy hash, and the version. It does not contain its own state hash. The [trust registry](../protocol/schemas/trust.md#canonical-trust-state) has its candidate encoding ([decision 6](adr/0049-protocol-freeze.md#decisions)). Stage A freezes it.
 
 The first canonical trust state of an identity scope has version 1. Each accepted event sets `next_state_version` to the version of the preceding state plus 1. No state has version 0, and a decoder MUST reject version 0 as malformed.
 
@@ -998,6 +998,8 @@ After receipt of a valid revocation, the contact:
 - invalidates incomplete requests that depended on it;
 - stores the event for later verification of history;
 - informs the user about the important change.
+
+A local block is not a revocation: it applies only to this installation. In the trial, the user can remove a saved device or a local block. The removal gives no trust back, and only a new pairing adds the device again. Rust refuses the removal of a device with a signed revocation, of a device that a device link names, and of a block from a journal with production labels ([ADR-050](adr/0050-remove-saved-devices.md)).
 
 A signed timestamp is not a trusted time mark. If a key is compromised, the attacker can sign new messages with an old date. Historical trust MUST use locally stored facts of acceptance and the known event sequence, not only the `issued_at` field.
 
@@ -1119,7 +1121,7 @@ If no path was permitted in advance and all keys are lost, the safe exit is a ne
 
 In the [main trial](adr/0039-persistent-requests.md#self-revocation), the user can create an event after pairing and save it separately. The [paper copy](adr/0047-trust-and-offline-recovery.md#paper-and-screen-transfers) is available after setup. Automatic creation at setup remains a design goal. See [guided replacement](adr/0045-device-continuity.md#replace-a-lost-phone) for the current recovery steps.
 
-A user with one device has no second device that can sign a revocation. The first version uses the model of the OpenPGP key revocation. During setup, the device creates a self-revocation event, signed with its device management bundle. The event is an identity-scope trust event that is not addressed to one contact ([CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)).
+A user with one device has no second device that can sign a revocation. The first version uses the model of the OpenPGP key revocation. During setup, the device creates a self-revocation event, signed with its device management bundle. The event applies to the identity scope and is not addressed to one contact. It is not an event of [§11.2](#112-governing-events): it has its own label `Pact/SelfRevocation/1` and names no trust state ([trust registry](../protocol/schemas/trust.md#self-revocation), [CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)).
 
 Storage and delivery:
 
@@ -1135,7 +1137,7 @@ Rules:
 - A new bundle needs a new self-revocation event.
 - Acceptance sets a permanent local mark on the bundle. It does not change the version or the hash of the trust state ([trust registry](../protocol/schemas/trust.md#self-revocation)).
 
-An ordinary trust event names the hash of the previous state ([§11.2](#112-governing-events)), and an event that is signed in advance cannot know a later state. An OpenPGP key revocation signature is calculated on the key that it revokes, not on a chain state. The self-revocation event follows this model: it covers only `device_bundle_hash` and stays valid for each later trust state. A holder of the event can revoke the device, but cannot impersonate its owner. [RFC 9580][s-rfc9580]. The field layout, the paper representation, and the storage of the event are fixed before the protocol freeze ([§19](#19-decisions-to-finalize-before-production)).
+An ordinary trust event names the hash of the previous state ([§11.2](#112-governing-events)), and an event that is signed in advance cannot know a later state. An OpenPGP key revocation signature is calculated on the key that it revokes, not on a chain state. The self-revocation event follows this model: it covers only `device_bundle_hash` and stays valid for each later trust state. A holder of the event can revoke the device, but cannot impersonate its owner. [RFC 9580][s-rfc9580]. The [trust registry](../protocol/schemas/trust.md#self-revocation) has the candidate field layout. The storage of the event and the paper layout stay open ([§19](#19-decisions-to-finalize-before-production)).
 
 ## 12. Family circles and joint approval
 
@@ -1312,7 +1314,7 @@ These rules do not cover all paths:
 - A third-party keyboard gets each key that the user types. It cannot type into a secure text field ([custom keyboards][s-apple-custom-keyboard]). Pact rejects all third-party keyboards with `application(_:shouldAllowExtensionPointIdentifier:)` ([extension point][s-apple-extension-point]), so each field uses a keyboard of the system. A user who needs a third-party keyboard for a language or for accessibility cannot use it in Pact.
 - A screenshot, a hardware keyboard, and a camera outside the device are not covered.
 
-A request term, an amount, or a payment detail is data that the user must read and check ([§16.7](#167-accessibility-and-error-prevention)). Thus its field is a `TextField`, not a `SecureField`. A `SecureField` hides its text, its text cannot be cut or copied, and iOS hides its dots in a screenshot ([SecureField][s-apple-securefield]). Pact has no secret that the user types at this time.
+A request term, an amount, or a payment detail is data that the user must read and check ([§16.7](#167-accessibility-and-error-prevention)). Thus its field is a `TextField`, not a `SecureField`. A `SecureField` hides its text, its text cannot be cut or copied, and iOS hides its dots in a screenshot ([SecureField][s-apple-securefield]). In debug and trial builds, the user types one secret: the recovery key of an archive ([ADR-043](adr/0043-trial-data-recovery.md)). Its field is a `SecureField` that also uses `sensitiveTextEntry()`. A release build has no secret that the user types.
 
 Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets. [§16.3](#163-notifications-widgets-and-shortcuts) has the full rule for the two platforms.
 
@@ -1459,6 +1461,8 @@ Compose UI 1.13.0 decides the sensitivity of an accessibility event and of an ac
 
 These are different mechanisms. They protect the window. [§16.3](#163-notifications-widgets-and-shortcuts) has the rule for the system interfaces outside the window. The mechanisms do not protect against an external camera or a fully compromised OS. [Secure activities][s-android-screen].
 
+In debug builds, the activity also detects a screenshot and a screen recording. Each of them ends the trial session ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#candidate-exception-background-entry-of-the-trial-session)). A release build has no trial session and does not use this detection.
+
 Accessibility is not disabled fully for a formal "hardening": a user of assistive technologies also must verify the amount and the addressee. The screen protection does not disable accessibility tools. A tool that reads the accessibility node tree, such as TalkBack, works. A service that is not an accessibility tool, for example an automation application or a password manager, is restricted: the system refuses its accessibility actions and its injected touches on the views of Pact, and Compose hides the sensitive nodes from it. A user who uses such a service as an assistive technology loses this access. The restriction has limits. The service declares the property `isAccessibilityTool` itself, so a malicious service can declare it. A service without the property can still do a global action, such as Back or Home. It gets no root node of the window, but it can get an accessibility event of a node that does not set `isSensitiveData`, and it can read that node from the event. Thus the restriction decreases the risk of a service that reads the screen or acts for the user, and does not remove it. A screenshot that an accessibility service takes does not include the secure window, so a service that reads the pixels of the screen does not see Pact. The policy and the tests take into account the risk of specific environment capabilities.
 
 ### 14.10. Parser and MTE
@@ -1530,7 +1534,7 @@ A native callback receives the operation ID, the session generation, the require
 
 For a signature, the provider also receives the exact immutable `ToBeSigned` bytes or a handle to the related buffer. The hash in the token binds the callback to the operation. It **does not replace** the message to sign.
 
-`PlatformSecureStorage` has four operations on a closed set of items (two vault DEK slots, two X-Wing recipient seed slots, and a separate probe item). It is the first interface that crosses the FFI, as the callback interface `SecureStorageProvider`:
+`PlatformSecureStorage` has four operations on a closed set of items (two vault DEK slots, two X-Wing recipient seed slots, two rollback anchor slots, and a separate probe item). It is the first interface that crosses the FFI, as the callback interface `SecureStorageProvider`:
 
 - `contains(item)` reports occupancy without opening a secret.
 
@@ -1540,7 +1544,7 @@ For a signature, the provider also receives the exact immutable `ToBeSigned` byt
 
 A call can wait on the system prompt. On Android, a prompt that gets no answer in 120 seconds is a cancellation, and the adapter serializes the calls for one item. On iOS, the adapter interrupts the Keychain prompt by invalidating its authentication context. UniFFI cannot stop a synchronous call. The wrapper and Rust enforce cancellation ([§15.4](#154-asynchrony-and-cancellation)).
 
-The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). Rust rejects each other policy as an unsupported capability before it calls the adapter, and the adapters reject them too. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. `CheckedStorage` and `probe` in `pact-crypto` apply these checks. The vault receives and keeps only `CheckedStorage`, so the vault code has no reference to the adapter that skips the checks. The exported call `probe_secure_storage` checks the adapter with a fixed public value. No exported call gives a secret to the UI. The storage callback uses the bounded transfer in [§15.3](#153-uniffi).
+The policy of each item is fixed. A vault DEK and a recipient seed need user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). A rollback anchor needs only an unlocked device and shows no prompt. Rust rejects a different policy for an item as an unsupported capability before it calls the adapter. The adapters reject a policy that they do not support and a stored item with a different policy. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. `CheckedStorage` and `probe` in `pact-crypto` apply these checks. The vault receives and keeps only `CheckedStorage`, so the vault code has no reference to the adapter that skips the checks. The exported call `probe_secure_storage` checks the adapter with a fixed public value. No exported call gives a secret to the UI. The storage callback uses the bounded transfer in [§15.3](#153-uniffi).
 
 ### 15.3. UniFFI
 
@@ -1609,7 +1613,7 @@ A button press passes only the ID of the prepared operation and the selected per
 
 The crate `pact-protocol` has a candidate of this model. Its rules:
 
-- The model has two intent types: `contact_check`, which has no terms, and `claim_confirmation` of a payment request. A claim has the amount, the payee name, the payment details, and the purpose.
+- The model has five intent types: `contact_check`, which has no terms, `claim_confirmation` of a payment request, `action_approval`, `device_admission` and `device_revocation`. An action has its kind (collect a child or hand over keys), the subject, the place and the UTC minute. A device proposal has the device identifier and the bundle hash. A claim has the amount, the payee name, the payment details, and the purpose.
 - The decisions are a closed set: approve and decline. A request permits a set that is not empty and has each decision at most once. The decision bar shows the approve decision first. Rust rejects a selected decision that the request does not permit, and the ID of a different operation.
 - The authorization methods are the number of system prompts of a decision: 1 or 2 ([DESIGN.md §5.2.3](DESIGN.md#523-system-authorization-prompts)).
 - A critical text field has a visible character, has at most 4 KiB, and has no control character, no line or paragraph separator, no invisible character, and no code point without an assigned character. The invisible characters are the format characters (general category Cf, which includes the bidi formatting characters) and the default ignorable characters of Unicode 17.0, such as U+200B, U+FEFF, U+3164, the variation selectors, and the tag characters. Thus an emoji with a variation selector is rejected. U+200C ZERO WIDTH NON-JOINER and U+200D ZERO WIDTH JOINER are permitted, because some scripts need them, but a text of only white space and joiners is rejected. U+2800 BRAILLE PATTERN BLANK, U+16FE4 KHITAN SMALL SCRIPT FILLER, and U+1D159 MUSICAL SYMBOL NULL NOTEHEAD are also rejected: fonts draw them as empty space, and no Unicode property puts them in the sets above. The code points without an assigned character are the unassigned code points, which include the noncharacters, and the private use code points of Unicode 17.0, such as U+E000 and U+FFFE. A device shows such a code point with a glyph of one of its fonts, with a placeholder, or not at all, so two devices can show a different text for the same bytes. Thus a character that a later Unicode version adds is rejected until the table changes. Rust keeps the exact text and does not normalize it ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)).
@@ -1617,10 +1621,10 @@ The crate `pact-protocol` has a candidate of this model. Its rules:
 - An amount has the text of the formatting rules of version 1 ([DESIGN.md §6.1](DESIGN.md#61-languages-and-formats)) with ISO 4217 List One of 2026-09-17.
 - The token stays in Rust. The FFI record has the operation ID, the formatted terms, the deadline, and the facts of the review.
 - The model states one fact of the required policy: whether the pinned policy requires a trusted confirmation proof ([§14.4](#144-protected-confirmation)). The model has no separate party on whose behalf a claim is made: in a `claim_confirmation` of this model, the requester is the payer. Rust rejects a claim whose payer is not the member reference of the requester.
-- `PreparedApproval::for_request` makes the model from a request whose signatures, route, responder, and policy Rust checked. It checks the deadline first. The terms, the freshness profile, the deadline, and the permitted decisions come from the signed request. The token gets the request hash, the version of the pinned policy, and the epoch of the responder device. The caller gives the local facts: the name and the member reference of the requester, the key data status, the number of prompts, and the fact of an earlier approval ([ADR-037](adr/0037-core-api-for-review-and-result.md)).
+- `PreparedApproval::for_request` makes the model from a request whose signatures, route, responder, and policy Rust checked. It checks the deadline first. The terms, the freshness profile, the deadline, and the permitted decisions come from the signed request. The token gets the request hash, the version of the pinned policy, and the epoch of the responder device. The caller gives the local facts: the name, the device name, the trust state and the member reference of the requester, the key data status, the number of prompts, and the fact of an earlier approval ([ADR-037](adr/0037-core-api-for-review-and-result.md)).
 - The `Debug` output of the Rust types does not contain the terms. The generated Swift and Kotlin records print each field, so the applications do not log them ([§15.6](#156-errors-and-panic-boundaries)).
 
-These rules are candidates until Stage A freezes the protocol ([§18.1](#181-stage-a-freeze-the-protocol)). No exported call returns the model yet, because the contact store and the operation store are not specified ([ADR-037](adr/0037-core-api-for-review-and-result.md)).
+These rules are candidates until Stage A freezes the protocol ([§18.1](#181-stage-a-freeze-the-protocol)). No exported call of a release build returns the model yet ([ADR-037](adr/0037-core-api-for-review-and-result.md)). In debug and trial builds, `pact-trial` returns it as `TrialReview` ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#trial-path)).
 
 ### 15.6. Errors and panic boundaries
 
@@ -1668,7 +1672,7 @@ The devices do the tasks that a server would do:
 | --- | --- |
 | Delivery | Carriers ([§8.2](#82-carriers)) |
 | Notification of the addressee | The notification of the carrier app ([§16.3](#163-notifications-widgets-and-shortcuts)) |
-| Distribution of revocations | The trust head, forwarding, and local exchange ([§11.4](#114-limit-of-offline-revocation)) |
+| Distribution of revocations | The trust head, and event files that the user or a contact transfers. Local exchange comes in a later version ([§11.4](#114-limit-of-offline-revocation)) |
 | Evidence about the environment | Attestation that the device of a contact verifies ([§13.7](#137-app-attest), [§14.5](#145-verification-of-hardware-attestation)) |
 | Protection from spam | Outside pairing, Pact drops a capsule that does not verify against a pinned bundle. Each capsule needs a decapsulation before its sender is known, so the inbox has a size limit and a processing rate limit. A quota limits the pending requests of one contact |
 
@@ -1938,7 +1942,7 @@ Before public claims about properties, these are necessary:
 - an evaluation of memory, side channels, and the parser attack surface;
 - a verified process for fixes and for withdrawal of vulnerable versions.
 
-An internal review of this document does not replace this work. No software prototype, SDK build, or listed test was run during the preparation of this design.
+An internal review of this document does not replace this work. Some sections name build, simulator and emulator tests as evidence. These tests do not replace the device tests of [§17.4](#174-device-tests).
 
 ## 18. Implementation sequence
 
@@ -1968,6 +1972,8 @@ This stage verifies the joints with the most risk: Rust/native bytes, ML-DSA par
 The separate [test applications](../tools/compatibility/approval-exchange/README.md) implement one interactive contact check. Both users compare two full fingerprints in person. There is no persistent trust. Locking the app retires the session. The mobile applications MUST NOT use these temporary introductions or key descriptors for production approvals. Only the tester who verifies Android evidence can start the optional Google status download on iOS.
 
 The main applications use the trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) in debug and trial builds only. [ADR-039](adr/0039-persistent-requests.md) adds local identity, persistent contacts, payment claims, history and revocation to that path. In debug and trial builds the trial session survives background entry for at most 5 minutes, so that a capsule can go through a messenger and back. The vault still locks at background entry. This exception is a candidate, owner review pending ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#candidate-exception-background-entry-of-the-trial-session)). Release builds exclude the trial session. They have a separate [local draft preview](adr/0040-release-payment-preview.md).
+
+The trial and Stage B use labels that start with `Pact/Trial/` for their own content, so a trial signature does not verify under a production label ([decision 1](adr/0049-protocol-freeze.md#decisions), [CRYPTOGRAPHY.md §7.4](CRYPTOGRAPHY.md#74-domain-separation-labels)). A production installation always makes new keys.
 
 [ADR-045](adr/0045-device-continuity.md) adds a trial path for deferred requests, introductions, an explicit local trust circle, per-relationship receive key changes and replacement of a lost phone. Manual exchange cannot establish global freshness. Device acceptance and the release decision remain separate.
 
@@ -2002,7 +2008,7 @@ The initial decisions date from 1 December 2026. Later decisions and trial imple
 | Management keys | User presence for each use, the same as the approval keys: biometrics or the device passcode; a biometric change does not destroy the keys ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The exact rules for each management action |
 | Two auth-per-use operations | Two system prompts in a row are accepted when the platform needs them; each key keeps its per-use ACL ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The device spike measures the number of prompts and the UX; [DESIGN.md §5.2.3](DESIGN.md#523-system-authorization-prompts) states the text and the failure rules |
 | Pairing | The pairing transcript and the key confirmation are modeled in Tamarin before the protocol freeze ([§6.2](#62-transcript-binding)) | The model and a release implementation. The owner accepted the [pairing registry](../protocol/schemas/pairing.md) ([decision 5](adr/0049-protocol-freeze.md#decisions)). The model can still change it. |
-| State format | SQLite (`rusqlite` with bundled SQLite) with XChaCha20-Poly1305 records, the manifest, and WAL with full synchronous writes; the vault DEK opens only with user presence at each open ([§10.2](#102-vault-design)) | The owner selected `rusqlite` 0.44.0 and [local schema 2](VAULT-AND-ARCHIVE.md#local-schema-version-2). Future migrations and independent rollback evidence need review. Candidate, owner review pending: the contact and operation records of a local schema 3 ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md)). |
+| State format | SQLite (`rusqlite` with bundled SQLite) with XChaCha20-Poly1305 records, the manifest, and WAL with full synchronous writes; the vault DEK opens only with user presence at each open ([§10.2](#102-vault-design)) | The owner selected `rusqlite` 0.44.0 and [local schema 2](VAULT-AND-ARCHIVE.md#local-schema-version-2). Future migrations and independent rollback evidence need review. The optional [local schema 3](VAULT-AND-ARCHIVE.md#local-schema-version-3) is implemented as a storage candidate ([ADR-048](adr/0048-release-journal.md)). Its capacity and retention need a review before Stage C. |
 | Freshness | Interactive profile: 5 minutes on a monotonic clock, closed after a reboot ([§9.3](#93-time-and-freshness)) | The boot identifier on each platform needs a device test |
 | Recovery | In the first version: a new identity, a restore of the archive, and a new pairing in person; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) | Guardian recovery, with permissions, conflicts, and quorum, gets its own specification later |
 | Attestation | On Android, a separate attested key during pairing, with a challenge from the nonce of the contact; it shows the device state at pairing and does not attest the long-term keys again ([§14.5](#145-verification-of-hardware-attestation)) | Trust roots, rotation, revocation, the offline rule for certificates that are no longer valid, and privacy |
@@ -2069,7 +2075,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-035](adr/0035-ci-check-scripts-details.md) | Details of the repository and CI check scripts | REUSE safe directory, provider export check, entitlement type check, and size check skip list. |
 | [ADR-036](adr/0036-cbor-depth-array-and-evidence-limits.md) | CBOR nesting depth, array limit, and evidence check | Depth counted from the root item, 64 elements for an array without a schema, and the evidence check without a schema. |
 | [ADR-037](adr/0037-core-api-for-review-and-result.md) | Core models for the review, the decision, and the result of an approval | The review model comes from a checked request with a bound token; the decision signs the response through a native signer with checks after each return; the result is a list of separate facts; the comparison codes are full groups; the flows that need open decisions wait. |
-| [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) | Candidate decisions for the open items and the trial path of the main flows | Each open item of §19 gets a candidate option that waits for the review of the owner; the trial path is the crate `pact-trial` behind the feature `trial` of `pact-ffi`, which release builds do not enable. |
+| [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) | Candidate decisions for the open items and the trial path of the main flows | Candidate options for the open items of 16 December 2026. [ADR-049](adr/0049-protocol-freeze.md#decisions) later decided the capsule backend, the capsule forms, the pairing and the trust encoding; the trial path is the crate `pact-trial` behind the feature `trial` of `pact-ffi`, which release builds do not enable. |
 | [ADR-039](adr/0039-persistent-requests.md) | Persistent candidate exchange | Device identity, pins, request journal and self-revocation. |
 | [ADR-040](adr/0040-release-payment-preview.md) | Release preview and admission | Shared input checks and local display of a draft. Candidate profiles block production exchange. |
 | [ADR-041](adr/0041-verified-device-links.md) | Verified device links | Separate keys, proof of possession and a signed association. |
@@ -2083,6 +2089,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-048](adr/0048-release-journal.md) | Local release journal | Explicit upgrade, recovery and projection of committed states. |
 | [ADR-049](adr/0049-protocol-freeze.md) | Decisions for the protocol freeze | Accepted. The 14 decisions, the open conditions and the steps of the freeze. |
 | [ADR-050](adr/0050-remove-saved-devices.md) | Remove a saved device | Accepted for the trial. The user can delete a contact or a local block. Only a new pairing adds the device again. |
+| [ADR-051](adr/0051-delivery-hints.md) | Contact lookup and message note | Candidate for the trial. The routing reference of a capsule suggests the saved contact, and a shared message starts with a note. The lookup proves nothing about the sender. |
 
 ## 21. Glossary
 
@@ -2116,7 +2123,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 
 ## 22. Primary sources and context
 
-The documentation was checked on the date of this document. Dynamic pages of libraries and platforms can change. A release MUST also pin the versions of the SDKs, the sources, and the applied errata. A check of these statements against current sources is in the [technology review of 30 November 2026](research/2026-11-30-technology-review.md).
+The external documentation was checked on 1 December 2026, unless an entry gives a different date. Dynamic pages of libraries and platforms can change. A release MUST also pin the versions of the SDKs, the sources, and the applied errata. A check of these statements against current sources is in the [technology review of 30 November 2026](research/2026-11-30-technology-review.md).
 
 The cryptographic standards, drafts, and theoretical sources are listed in [CRYPTOGRAPHY.md §17](CRYPTOGRAPHY.md#17-primary-sources).
 
@@ -2218,7 +2225,6 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-apple-cksubscription]: https://developer.apple.com/documentation/cloudkit/cksubscription.md
 [s-apple-export]: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations.md
 [s-android-devverify]: https://developer.android.com/developer-verification
-[s-apple-export]: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations
 [s-apple-export-key]: https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption
 [s-rust-platforms]: https://github.com/rust-lang/rust/blob/master/src/doc/rustc/src/platform-support.md
 [s-uniffi-changelog]: https://github.com/mozilla/uniffi-rs/blob/v0.33.0/CHANGELOG.md

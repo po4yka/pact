@@ -69,6 +69,7 @@ sequenceDiagram
 | Android client | Native Kotlin and Jetpack Compose, Android Keystore / KeyMint, BiometricPrompt |
 | Local storage | A separate random key, AEAD records, system access protection, explicit session lock |
 | Offline operation | Verification and transfer of capsules between devices that were paired earlier |
+| Languages | The 31 languages of [languages.json](tools/languages.json) in both apps. English is the development language |
 | Recovery | Restore history under a new identity, check the separate self-revocation and pair again in person |
 | First version | Small requests and responses; no built-in messenger and no custom ratchet |
 
@@ -76,26 +77,26 @@ The first version does not include messaging with forward secrecy, remote pairin
 
 ## Documentation
 
+The [documentation index](docs/README.md) lists each guide by task. These documents are the main references.
+
 | Document | Content |
 | --- | --- |
 | [User guide](docs/USER-GUIDE.md) | Pair, ask, answer, manage devices and recover after loss |
 | [Implementation status](docs/IMPLEMENTATION-STATUS.md) | What Rust and each native app support in trial and release builds |
 | [Roadmap](docs/ROADMAP.md) | Merged work, proposed changes and their dependencies |
-| [Device test plan](docs/DEVICE-TEST-PLAN.md) | Physical checks, expected results and evidence for each build |
 | [Release readiness](docs/RELEASE-READINESS.md) | Current controls and open release conditions |
-| [Protocol index](protocol/README.md) | Candidate schemas, profiles and test material |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Product scope, threat model, components, trust model, pairing, the intent approval protocol, state and storage, recovery, the iOS and Android implementations, the FFI boundary, release conditions, and the roadmap |
-| [docs/CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md) | Cryptographic profiles, keys and their lifecycle, deterministic encoding, signed objects, capsule and vault encryption, forward secrecy limits, library selection, and test vectors |
-| [docs/PLATFORM-STACK.md](docs/PLATFORM-STACK.md) | Frameworks, libraries, tools, and versions of the iOS and Android applications: build, UI and design, navigation, dependency injection, tests, module structure, and the excluded technologies |
-| [docs/STATIC-ANALYSIS.md](docs/STATIC-ANALYSIS.md) | Formatters, linters, static analyzers, supply-chain checks, local hooks, and CI gates of the Rust core and the two applications |
-| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Motion acceptance checks and optional frame timing measurements on a device |
-| [docs/DESIGN.md](docs/DESIGN.md) | Interface design of the two applications: principles, color, typography, status presentation, components, screen patterns, writing rules, accessibility, and the excluded patterns |
-| [docs/research/2026-11-30-technology-review.md](docs/research/2026-11-30-technology-review.md) | Review of the standards, platform interfaces, libraries, carriers, and prior art against primary sources, with proposed changes to the specification |
-| [docs/research/2026-12-02-minimalist-app-design-review.md](docs/research/2026-12-02-minimalist-app-design-review.md) | Review of the interface patterns of minimalist and focus applications, and their relevance to Pact |
-| [docs/PRIVACY-POLICY.md](docs/PRIVACY-POLICY.md) | Draft of the privacy policy that the App Store and Google Play require, and the store privacy answers of the current release build |
-| [docs/INVARIANTS.md](docs/INVARIANTS.md) | The invariants, the rules for claims, the conventions, and the rules that the checks cannot decide |
-| [AGENTS.md](AGENTS.md) | The root instructions for coding agents: what Pact is and the command that runs the checks |
-| [.claude/settings.json](.claude/settings.json) | Shared Claude Code settings: the hooks that protect the test vectors and profiles and log each subagent |
+| [Device test plan](docs/DEVICE-TEST-PLAN.md) | Physical checks, expected results and evidence for each build |
+| [Architecture](docs/ARCHITECTURE.md) | Product scope, threat model, components, trust model, approval protocol, storage, recovery, native apps, FFI boundary and release conditions |
+| [Cryptography](docs/CRYPTOGRAPHY.md) | Profiles, keys and their lifecycle, deterministic encoding, signed objects, capsule and vault encryption, library selection and test vectors |
+| [Protocol index](protocol/README.md) | Candidate schemas, profiles, vectors and threat analysis |
+| [Interface design](docs/DESIGN.md) | Principles, color, typography, components, screen patterns, writing, languages and accessibility |
+| [Platform stack](docs/PLATFORM-STACK.md) | Frameworks, libraries, tools and versions of the two apps, and the excluded technologies |
+| [Static analysis](docs/STATIC-ANALYSIS.md) | Formatters, linters, supply-chain checks, local hooks and CI gates |
+| [Project rules](docs/INVARIANTS.md) | Invariants, rules for claims, conventions, and the rules that the checks cannot decide |
+| [Architecture decisions](docs/adr) | One record for each decision, with its status and consequences |
+| [Privacy policy draft](docs/PRIVACY-POLICY.md) | Unpublished policy text and the proposed store answers |
+
+[AGENTS.md](AGENTS.md) has the instructions for coding agents. [.claude/settings.json](.claude/settings.json) has the shared hooks that protect the test vectors and profiles and log each subagent.
 
 ## Repository layout
 
@@ -115,12 +116,12 @@ See the [iOS](apps/ios/README.md) and [Android](apps/android/README.md) build in
 
 ## Roadmap
 
-The [roadmap](docs/ROADMAP.md) covers the trial exchange, the local journal, recovery and the latest changes to both apps. The [production exchange](docs/RELEASE-READINESS.md) remains closed.
+The [roadmap](docs/ROADMAP.md) covers the trial exchange, the local journal, recovery and the later changes to both apps. The [production exchange](docs/RELEASE-READINESS.md) remains closed.
 
 | Architecture stage | Current position |
 | --- | --- |
 | B. Device experiment | Run the [separate test apps](tools/compatibility/approval-exchange/README.md) on real phones before the freeze. Check the main trial separately. |
-| A. Protocol freeze | The schemas and profiles are candidates. The registry, shared vectors, threat analysis and independent review remain open. |
+| A. Protocol freeze | The owner accepted the [freeze decisions](docs/adr/0049-protocol-freeze.md). The schemas, profiles, vectors and threat analysis exist as candidates. The device spike, the formal model and the implementation in the release crates remain open. The independent review follows the freeze. |
 | C. Limited first version | Trial features cover part of this scope. Production storage and exchange still need approval and integration. |
 | D. Public release | Independent implementation audit, platform checks, fault injection, supply chain and update review remain open. |
 

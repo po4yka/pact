@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 50. Remove a saved device from the trial journal
+# ADR-050: Remove a saved device from the trial journal
 
 - Status: Accepted for the trial. The owner confirmed the rules on 23 December 2026.
 - Date: 2026-12-23
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Context
 
