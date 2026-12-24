@@ -3116,7 +3116,7 @@ open class TrialQrEncoder: TrialQrEncoderProtocol, @unchecked Sendable {
      *
      * # Errors
      *
-     * `Rejected` for no bytes or for more than 64 KiB.
+     * `Rejected` for no bytes or for more than 68 KiB.
      */
 public convenience init(kind: TrialQrKind, bytes: Data)throws  {
     let handle =
@@ -10197,7 +10197,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_constructor_trialqrdecoder_new() != 60493) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_constructor_trialqrencoder_new() != 63343) {
+    if (uniffi_pact_trial_checksum_constructor_trialqrencoder_new() != 49770) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialstore_load() != 37836) {

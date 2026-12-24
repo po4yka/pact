@@ -4,11 +4,11 @@
 
 **Candidate for protocol freeze.** This format covers one HPKE message for one device. The signature and intent registries have their own release checks. A successful open returns bytes for signature and policy checks. It grants no authority.
 
-The [trial carriers](adr/0042-offline-carriers.md#files) impose a smaller limit of 64 KiB per `.pact` file. The same file extension can carry a public self-revocation of at most 8 KiB. Check the contents before selecting a verification procedure. A file extension gives no assurance of confidentiality.
+The [trial carriers](adr/0042-offline-carriers.md#files) impose a smaller limit of 68 KiB per `.pact` file. The same file extension can carry a public self-revocation of at most 8 KiB. Check the contents before selecting a verification procedure. A file extension gives no assurance of confidentiality.
 
 ## Encoding
 
-Use deterministic CBOR as defined in [CRYPTOGRAPHY §5](CRYPTOGRAPHY.md#5-data-format). The following CDDL uses integer map keys. A byte string that contains encoded CBOR holds exactly one item. Reject trailing bytes, unknown or duplicate keys, incorrect lengths, and a non-deterministic encoding. Apply the complete capsule limit of 256 KiB before a key operation. Version 1 of the protocol permits at most 64 KiB for the decoded bytes of a capsule in each form, and the sender refuses a payload that does not fit before the signature ([decision 12](adr/0049-protocol-freeze.md#decisions)). A field limit never increases that budget. A signed payload of tag 0 without the evidence field (key 3) is at most 64 KiB. A signed payload with evidence is a capsule with additional proofs ([CRYPTOGRAPHY §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version)).
+Use deterministic CBOR as defined in [CRYPTOGRAPHY §5](CRYPTOGRAPHY.md#5-data-format). The following CDDL uses integer map keys. A byte string that contains encoded CBOR holds exactly one item. Reject trailing bytes, unknown or duplicate keys, incorrect lengths, and a non-deterministic encoding. Apply the complete capsule limit of 256 KiB before a key operation. Version 1 of the protocol permits at most 68 KiB (69,632 bytes) for the decoded bytes of a capsule in each form, so each signed payload without evidence fits. A text with a capsule has at most 96 KiB with its note. The sender refuses a payload that does not fit before the signature ([decision 12](adr/0049-protocol-freeze.md#decisions)). A field limit never increases that budget. A signed payload of tag 0 without the evidence field (key 3) is at most 64 KiB. A signed payload with evidence is a capsule with additional proofs ([CRYPTOGRAPHY §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version)).
 
 ```cddl
 capsule = {

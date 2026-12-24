@@ -37,16 +37,16 @@ use std::{collections::BTreeSet, sync::Mutex};
 const MAX_FRAGMENT: usize = 400;
 
 /// The largest message that the transport carries, in bytes.
-const MAX_MESSAGE: usize = 64 * 1024;
+const MAX_MESSAGE: usize = 68 * 1024;
 
 /// The bytes of the CBOR head of a byte string of at most `MAX_MESSAGE`
 /// bytes.
 const CBOR_OVERHEAD: usize = 5;
 
-/// The most fragments of one transfer: a message of 64 KiB in fragments of
+/// The most fragments of one transfer: a message of 68 KiB in fragments of
 /// 400 bytes. The decoder allocates memory in proportion to the fragment
 /// count of the first part, so it rejects a larger count first.
-const MAX_FRAGMENTS: usize = 164;
+const MAX_FRAGMENTS: usize = 175;
 
 /// The longest text of one part that the decoder reads: the alphanumeric
 /// capacity of a QR code of version 40 at level H.
@@ -124,7 +124,7 @@ impl TrialQrEncoder {
     ///
     /// # Errors
     ///
-    /// `Rejected` for no bytes or for more than 64 KiB.
+    /// `Rejected` for no bytes or for more than 68 KiB.
     #[uniffi::constructor]
     #[expect(
         clippy::needless_pass_by_value,

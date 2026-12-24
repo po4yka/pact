@@ -8,8 +8,9 @@
 use pact_crypto::{portable, secret::SecretBytes};
 use pact_types::ErrorCategory::{self, MalformedInput};
 
-/// The candidate file limit matches the animated QR limit.
-pub const FILE_LIMIT: usize = 65_536;
+/// The candidate limit of a complete capsule matches the animated QR limit.
+/// The capsule of the largest signed payload without evidence fits.
+pub const FILE_LIMIT: usize = 68 * 1024;
 const MAX_SEALED: usize = FILE_LIMIT + 40;
 const HEADER: usize = 8;
 const AAD: &[u8] = b"Pact/Trial/BLE/1";

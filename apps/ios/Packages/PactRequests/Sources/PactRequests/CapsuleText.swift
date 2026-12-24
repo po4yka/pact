@@ -8,7 +8,7 @@ public nonisolated enum CapsuleText {
     /// The prefix of each Pact message.
     public static let prefix = "pact1:"
     /// The longest text that the application reads, white space included.
-    public static let maximumLength = 64 * 1024
+    public static let maximumLength = 96 * 1024
 
     /// The text of `bytes`.
     public static func encode(_ bytes: Data) -> String {

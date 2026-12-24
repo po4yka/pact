@@ -311,7 +311,7 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 | --- | ---: |
 | Structured intent | 16 KiB |
 | Usual signed request or response: the signed payload of a capsule without evidence, with the `ToBeSigned` and both signatures | 64 KiB |
-| Capsule with additional proofs. Not in version 1, where a complete capsule has at most 64 KiB ([decision 12](adr/0049-protocol-freeze.md#decisions)) | 256 KiB |
+| Capsule with additional proofs. Not in version 1, where a complete capsule has at most 68 KiB ([decision 12](adr/0049-protocol-freeze.md#decisions)) | 256 KiB |
 | Key bundle together with bounded evidence. In version 1, the evidence of a device admission contains the bundle core and has at most 24 KiB ([admission registry](../protocol/schemas/admission.md#evidence)) | 128 KiB |
 | Nesting depth | 16 |
 | Fields of one map | 64 |
@@ -322,7 +322,7 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 
 The root item has depth 1. An element of an array and a value of a map have the depth of their container plus 1; a map key does not add depth. Thus 15 nested arrays around a scalar have depth 16 ([ADR-036](adr/0036-cbor-depth-array-and-evidence-limits.md)).
 
-The limit of an inner object comes from the limit of the object around it, so that each valid inner object fits. For a signed request, the `ToBeSigned` is at most 60,833 bytes and the request body is at most 60,558 bytes ([signed object registry](../protocol/schemas/signed-object.md)). The final limits are refined on real attestation chains and devices. An object over the limit is rejected before expensive cryptographic processing. Compressed attachments and automatically loaded URLs are not necessary in the first version.
+The limit of an inner object comes from the limit of the object around it, so that each valid inner object fits. For a signed request, the `ToBeSigned` is at most 60,833 bytes and the request body is at most 60,558 bytes ([signed object registry](../protocol/schemas/signed-object.md)). The capsule of the largest signed payload has 66,761 bytes and fits in the limit of 68 KiB. The final limits are refined on real attestation chains and devices. An object over the limit is rejected before expensive cryptographic processing. Compressed attachments and automatically loaded URLs are not necessary in the first version.
 
 ## 6. Key bundle
 
