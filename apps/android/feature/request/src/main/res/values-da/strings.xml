@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">Start forfra</string>
     <string name="prompt_request">Signér anmodningen</string>
     <string name="prompt_revocation">Signér en tilbagekaldelse af en enhed</string>
-    <string name="payment_title">Tjek en betalingsanmodning</string>
+    <string name="payment_title">Betalingsanmodning</string>
     <string name="payment_local">Kun lokal forhåndsvisning. Brug eksempeloplysninger. Denne enhed kan ikke sende eller signere en anmodning i dette build.</string>
     <string name="payment_question">Bed %1$s bekræfte at have bedt om denne overførsel. Pact overfører ikke penge. Brug kun testdata.</string>
     <string name="payment_error">Pact kunne ikke tjekke oplysningerne. Gennemgå udkastet, og prøv igen.</string>
@@ -181,9 +181,9 @@
     <string name="book_select">Vælg en parret enhed for at sende og modtage anmodninger.</string>
     <string name="book_check_history">Lås op, og tjek historikken</string>
     <string name="book_open">Åbn gemte kontakter</string>
-    <string name="book_abandon">Luk uden svar</string>
+    <string name="book_abandon">Luk uden at svare</string>
     <string name="book_abandon_body">Vil du lukke denne gennemgang på denne telefon? Du kan ikke svare senere. Den anden person får ingen beslutning.</string>
-    <string name="book_cancel">Annullér anmodningen</string>
+    <string name="book_cancel">Annullér anmodningen lokalt</string>
     <string name="book_cancel_body">Denne enhed vil afvise svaret. Den anden enhed kan stadig se anmodningen.</string>
     <string name="book_selected">Valgt</string>
     <string name="book_revoke">Blokér denne enhed</string>
@@ -220,7 +220,6 @@
     <string name="history_from">Fra %1$s · %2$s\n%3$s</string>
     <string name="history_to">Til %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Betalingsanmodning</string>
     <string name="history_check">Kontakttjek</string>
     <string name="history_pending" tools:ignore="DuplicateStrings">Venter på et svar</string>
     <string name="history_reviewing">Venter på din beslutning</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">Standardanmodninger</string>
     <string name="directory_checks">Kun kontakttjek</string>
     <string name="directory_paused">Anmodninger på pause</string>
-    <string name="directory_query">Navn, lokalt navn eller enheds-id</string>
+    <string name="directory_query">Navn eller fingeraftryk</string>
     <string name="directory_search">Søg og filtrér</string>
     <string name="directory_applied">Valgt — %1$s</string>
     <string name="directory_empty">Ingen kontakter passer.</string>
     <string name="directory_reset">Ryd søgning og filtre</string>
-    <string name="directory_details">Detaljer</string>
+    <string name="directory_details">Kontaktoplysninger og historik</string>
     <string name="directory_history">Historik for denne enhed</string>
     <string name="alias_name">Lokalt navn</string>
     <string name="alias_label">Lokalt navn — %1$s</string>

@@ -77,7 +77,7 @@
     <string name="circle_apply">Zweryfikuj i zablokuj</string>
     <string name="circle_failed">Nie udało się zweryfikować aktualizacji. Sprawdź plik, wybrany telefon i krąg na obu urządzeniach.</string>
 
-    <string name="archive_export">Eksportuj zaszyfrowane archiwum</string>
+    <string name="archive_export">Utwórz zaszyfrowane archiwum</string>
     <string name="archive_restore">Przywróć archiwum</string>
     <string name="archive_warning">Każdy, kto ma plik i jego klucz odzyskiwania, może odczytać zapisane kontakty, historię i ustawienia wibracji, nawet po usunięciu przez Ciebie oryginałów. Przechowuj klucz osobno.</string>
     <string name="archive_key">Klucz odzyskiwania</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Nie udało się przesłać wiadomości. Sprawdź wybrany kontakt i termin. Spróbuj ponownie za pomocą pliku.</string>
     <string name="qr_keep">Skanuj ten sam zestaw, aż dotrą wszystkie części. Zamknięcie skanera usuwa wszystkie części.</string>
     <string name="qr_send_help">Pokazuj ten kod tylko wybranemu kontaktowi. Nie zamykaj go, dopóki drugi telefon nie odczyta wszystkich części.</string>
-    <string name="paper_print">Zapisz awaryjne kody QR jako PDF</string>
+    <string name="paper_print">Zapisz kopię awaryjną do druku</string>
     <string name="paper_title">Pact  /  Awaryjne cofnięcie zaufania</string>
     <string name="paper_steps">Kontakty → Zarządzaj urządzeniami i odzyskiwaniem → Zeskanuj kopię awaryjną. Strony razem, w ukryciu.</string>
     <string name="paper_warning">Każdy, kto ma te strony, może wysłać podpisane cofnięcie zaufania do tego telefonu. Zapisz PDF offline, wydrukuj go na zaufanej drukarce i zeskanuj wszystkie strony, aby sprawdzić kopię. Przechowuj ją oddzielnie od archiwum i klucza odzyskiwania.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Kod za długi. Wpisz maksymalnie 256 znaków.</string>
     <string name="archive_invalid_digit">Używaj tylko cyfr 0–9 i małych liter a–f.</string>
     <string name="archive_extra">Klucz jest za długi. Wpisz dokładnie 64 znaki.</string>
-    <string name="pending_title">Wznów zapisane operacje</string>
     <string name="pending_failure">Pact nie mógł odczytać zapisanych operacji. Otwórz ponownie swoje kontakty i sprawdź jeszcze raz.</string>
     <string name="pending_empty">Brak operacji do wznowienia.</string>
     <string name="pending_note">Otwórz zapisaną operację, aby sprawdzić jej obecny stan. Pact nie wyśle niczego automatycznie.</string>

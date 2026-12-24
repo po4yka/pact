@@ -163,7 +163,7 @@
     <string name="pairing_stopped_again">البدء من جديد</string>
     <string name="prompt_request">توقيع الطلب</string>
     <string name="prompt_revocation">توقيع إلغاء الثقة بجهاز</string>
-    <string name="payment_title">فحص طلب دفع</string>
+    <string name="payment_title">طلب دفع</string>
     <string name="payment_local">معاينة محلية فقط. يجب استخدام تفاصيل نموذجية. لا يمكن لهذا الجهاز إرسال طلب أو توقيعه في هذا الإصدار.</string>
     <string name="payment_question">يُطلب من صاحب الجهاز \u2068%1$s\u2069 تأكيد أنه طلب هذا التحويل. Pact لا يحرّك الأموال. يجب استخدام بيانات اختبار فقط.</string>
     <string name="payment_error">تعذر على Pact فحص التفاصيل. يجب مراجعة المسودة والمحاولة مرة أخرى.</string>
@@ -180,7 +180,7 @@
     <string name="book_open">فتح جهات الاتصال المحفوظة</string>
     <string name="book_abandon">الإغلاق دون رد</string>
     <string name="book_abandon_body">هل يتم إغلاق هذه المراجعة على هذا الهاتف؟ لا يمكنك الرد لاحقًا. لن يتلقى الشخص الآخر أي قرار.</string>
-    <string name="book_cancel">إلغاء الطلب</string>
+    <string name="book_cancel">إلغاء الطلب محليًا</string>
     <string name="book_cancel_body">سيرفض هذا الجهاز الرد. لا يزال بإمكان الجهاز الآخر رؤية الطلب.</string>
     <string name="book_selected">محدد</string>
     <string name="book_revoke">حظر هذا الجهاز</string>
@@ -217,7 +217,6 @@
     <string name="history_from">من \u2068%1$s\u2069 · \u2068%2$s\u2069\n\u2068%3$s\u2069</string>
     <string name="history_to">إلى \u2068%1$s\u2069 · \u2068%2$s\u2069\n\u2068%3$s\u2069</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">طلب الدفع</string>
     <string name="history_check">فحص جهة الاتصال</string>
     <string name="history_pending">في انتظار رد</string>
     <string name="history_reviewing">في انتظار قرارك</string>
@@ -305,12 +304,12 @@
     <string name="directory_ordinary">الطلبات العادية</string>
     <string name="directory_checks">فحوص جهة الاتصال فقط</string>
     <string name="directory_paused">الطلبات موقوفة مؤقتًا</string>
-    <string name="directory_query">الاسم أو الاسم المحلي أو معرّف الجهاز</string>
+    <string name="directory_query">الاسم أو البصمة الرقمية</string>
     <string name="directory_search">البحث والتصفية</string>
     <string name="directory_applied">المحدد — \u2068%1$s\u2069</string>
     <string name="directory_empty">لا توجد جهات اتصال مطابقة.</string>
     <string name="directory_reset">مسح البحث والمرشحات</string>
-    <string name="directory_details">التفاصيل</string>
+    <string name="directory_details">تفاصيل جهة الاتصال والسجل</string>
     <string name="directory_history">سجل هذا الجهاز</string>
     <string name="alias_name">اسم محلي</string>
     <string name="alias_label">اسم محلي — \u2068%1$s\u2069</string>

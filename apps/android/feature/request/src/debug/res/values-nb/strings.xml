@@ -77,7 +77,7 @@
     <string name="circle_apply">Verifiser og blokker</string>
     <string name="circle_failed">Kunne ikke verifisere oppdateringen. Kontroller filen, den valgte telefonen og kretsen på begge enhetene.</string>
 
-    <string name="archive_export">Eksporter kryptert arkiv</string>
+    <string name="archive_export">Opprett kryptert arkiv</string>
     <string name="archive_restore">Gjenopprett arkiv</string>
     <string name="archive_warning">Alle som har filen og gjenopprettingsnøkkelen til den, kan lese lagrede kontakter, historikk og innstillinger for tilbakemelding, selv etter at du har slettet originalene. Oppbevar nøkkelen separat.</string>
     <string name="archive_key">Gjenopprettingsnøkkel</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Kunne ikke overføre meldingen. Kontroller den valgte kontakten og fristen. Prøv igjen med en fil.</string>
     <string name="qr_keep">Fortsett å skanne det samme settet til alle delene har kommet. Alle delene slettes når du lukker skanneren.</string>
     <string name="qr_send_help">Vis denne koden bare til den valgte kontakten. Hold den åpen til den andre telefonen har lest alle delene.</string>
-    <string name="paper_print">Lagre QR-koder for nødstilfeller som PDF</string>
+    <string name="paper_print">Lagre nødkopi for utskrift</string>
     <string name="paper_title">Pact  /  Nødtilbakekalling</string>
     <string name="paper_steps">Kontakter → Administrer enheter og gjenoppretting → Skann nødkopi. Hold samlet og privat.</string>
     <string name="paper_warning">Alle som har disse sidene, kan sende en signert tilbakekalling av denne telefonen. Lagre PDF-en frakoblet, skriv den ut på en skriver du stoler på, og skann alle sidene for å kontrollere kopien. Oppbevar den atskilt fra arkivet og gjenopprettingsnøkkelen.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Koden er for lang. Skriv inn opptil 256 tegn.</string>
     <string name="archive_invalid_digit">Bruk bare sifrene 0–9 og små bokstaver a–f.</string>
     <string name="archive_extra">Nøkkelen er for lang. Skriv inn nøyaktig 64 tegn.</string>
-    <string name="pending_title">Gjenoppta lagrede operasjoner</string>
     <string name="pending_failure">Pact kunne ikke lese de lagrede operasjonene. Åpne kontaktene på nytt og kontroller igjen.</string>
     <string name="pending_empty">Ingen operasjoner å gjenoppta.</string>
     <string name="pending_note">Åpne en lagret operasjon for å kontrollere gjeldende tilstand. Pact sender ingenting automatisk.</string>

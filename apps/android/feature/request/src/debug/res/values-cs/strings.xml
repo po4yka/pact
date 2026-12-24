@@ -77,7 +77,7 @@
     <string name="circle_apply">Ověřit a zablokovat</string>
     <string name="circle_failed">Aktualizaci se nepodařilo ověřit. Na obou zařízeních zkontrolujte soubor, vybraný telefon a okruh.</string>
 
-    <string name="archive_export">Exportovat šifrovaný archiv</string>
+    <string name="archive_export">Vytvořit šifrovaný archiv</string>
     <string name="archive_restore">Obnovit archiv</string>
     <string name="archive_warning">Kdokoli se souborem a jeho obnovovacím klíčem si může přečíst uložené kontakty, historii a nastavení odezvy, a to i po smazání originálů. Klíč uložte zvlášť.</string>
     <string name="archive_key">Obnovovací klíč</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Zprávu se nepodařilo přenést. Zkontrolujte vybraný kontakt a lhůtu. Zkuste to znovu se souborem.</string>
     <string name="qr_keep">Skenujte stejnou sadu, dokud nedorazí všechny části. Zavřením skeneru se všechny části vymažou.</string>
     <string name="qr_send_help">Tento kód ukazujte jen vybranému kontaktu. Nechte ho zobrazený, dokud druhý telefon nenačte všechny části.</string>
-    <string name="paper_print">Uložit nouzové QR kódy jako PDF</string>
+    <string name="paper_print">Uložit nouzovou kopii k tisku</string>
     <string name="paper_title">Pact  /  Nouzové odvolání</string>
     <string name="paper_steps">Kontakty → Správa zařízení a obnovení → Naskenovat nouzovou kopii. Listy spolu a v soukromí.</string>
     <string name="paper_warning">Kdokoli s těmito stránkami může poslat podepsané odvolání tohoto telefonu. Uložte PDF offline, vytiskněte ho na důvěryhodné tiskárně a naskenováním všech stránek kopii zkontrolujte. Uložte ji odděleně od archivu a obnovovacího klíče.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Kód je příliš dlouhý. Zadejte nejvýše 256 znaků.</string>
     <string name="archive_invalid_digit">Používejte jen číslice 0–9 a malá písmena a–f.</string>
     <string name="archive_extra">Klíč je příliš dlouhý. Zadejte přesně 64 znaků.</string>
-    <string name="pending_title">Pokračovat v uložených operacích</string>
     <string name="pending_failure">Pact nemohl načíst uložené operace. Otevřete znovu kontakty a zopakujte kontrolu.</string>
     <string name="pending_empty">Žádné operace, ve kterých lze pokračovat.</string>
     <string name="pending_note">Otevřete uloženou operaci a zkontrolujte její aktuální stav. Pact nic neposílá automaticky.</string>

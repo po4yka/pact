@@ -405,7 +405,7 @@ extension InboxScreen {
                 }
                 #if DEBUG
                     if directory != nil, permitsProposals {
-                        Button(requestsText("Propose an action")) { proposal = ActionEditor() }
+                        Button(requestsText("Ask for approval")) { proposal = ActionEditor() }
                             .tint(Color(uiColor: .label))
                             .accessibilityIdentifier("inbox.action")
                     }

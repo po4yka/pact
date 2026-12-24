@@ -77,7 +77,7 @@
     <string name="circle_apply">אימות וחסימה</string>
     <string name="circle_failed">לא ניתן היה לאמת את העדכון. יש לבדוק בשני המכשירים את הקובץ, את הטלפון שנבחר ואת המעגל.</string>
 
-    <string name="archive_export">ייצוא ארכיון מוצפן</string>
+    <string name="archive_export">יצירת ארכיון מוצפן</string>
     <string name="archive_restore">שחזור ארכיון</string>
     <string name="archive_warning">כל מי שיש לו את הקובץ ואת מפתח השחזור שלו יכול לקרוא את אנשי הקשר השמורים, את ההיסטוריה ואת הגדרות המשוב, גם אחרי מחיקת המקור. יש לשמור את המפתח בנפרד.</string>
     <string name="archive_key">מפתח שחזור</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">לא ניתן היה להעביר את ההודעה. יש לבדוק את איש הקשר שנבחר ואת המועד האחרון. אפשר לנסות שוב באמצעות קובץ.</string>
     <string name="qr_keep">יש להמשיך לסרוק את אותה סדרה עד שכל החלקים מגיעים. סגירת הסורק מוחקת את כל החלקים.</string>
     <string name="qr_send_help">יש להציג את הקוד הזה רק לאיש הקשר שנבחר. יש להשאיר אותו פתוח עד שהטלפון השני יקרא את כל החלקים.</string>
-    <string name="paper_print">שמירת קודי ה-QR לחירום כקובץ PDF</string>
+    <string name="paper_print">שמירת עותק חירום להדפסה</string>
     <string name="paper_title">\u200FPact / ביטול אמון לשעת חירום</string>
     <string name="paper_steps">אנשי קשר ← ניהול מכשירים ושחזור ← סריקת עותק חירום. לשמור את העמודים יחד ובפרטיות.</string>
     <string name="paper_warning">כל מי שיש לו את העמודים האלה יכול לשלוח ביטול אמון חתום של הטלפון הזה. יש לשמור את ה-PDF באופן לא מקוון, להדפיס אותו במדפסת מהימנה ולסרוק את כל העמודים כדי לבדוק את העותק. יש לאחסן אותו בנפרד מהארכיון וממפתח השחזור.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">הקוד ארוך מדי. אפשר להזין עד 256 תווים.</string>
     <string name="archive_invalid_digit">יש להשתמש רק בספרות 0–9 ובאותיות קטנות a–f.</string>
     <string name="archive_extra">המפתח ארוך מדי. יש להזין בדיוק 64 תווים.</string>
-    <string name="pending_title">המשך פעולות שמורות</string>
     <string name="pending_failure">\u200FPact לא הצליח לקרוא את הפעולות השמורות. יש לפתוח שוב את אנשי הקשר ולבדוק שוב.</string>
     <string name="pending_empty">אין פעולות להמשיך.</string>
     <string name="pending_note">יש לפתוח פעולה שמורה כדי לבדוק את מצבה הנוכחי. Pact לא ישלח שום דבר אוטומטית.</string>

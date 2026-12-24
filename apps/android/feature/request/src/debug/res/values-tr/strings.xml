@@ -77,12 +77,12 @@
     <string name="circle_apply">Doğrula ve engelle</string>
     <string name="circle_failed">Güncelleme doğrulanamadı. İki cihazda da dosyayı, seçilen telefonu ve çevreyi kontrol edin.</string>
 
-    <string name="archive_export">Şifreli arşivi dışa aktar</string>
+    <string name="archive_export">Şifreli arşiv oluştur</string>
     <string name="archive_restore">Arşivi geri yükle</string>
     <string name="archive_warning">Dosyaya ve kurtarma anahtarına sahip olan herkes, asıllarını silseniz bile kayıtlı kişileri, geçmişi ve geri bildirim ayarlarını okuyabilir. Anahtarı ayrı saklayın.</string>
     <string name="archive_key">Kurtarma anahtarı</string>
     <string name="archive_store">Dosya kaydedildi. Bu anahtarı bir yere yazın ve dosyadan ayrı saklayın. Pact onu yeniden gösteremez. Anahtarı saklamadan Pact kilitlenirse yeni bir arşiv oluşturun.</string>
-    <string name="archive_recorded">Anahtarı kaydettim</string>
+    <string name="archive_recorded">Anahtarı sakladım</string>
     <string name="archive_fresh">Salt okunur veriyi yeni bir kimliğe geri yüklemek için anahtarı girin. Her kişiyle yeniden eşleşin. Cihaz anahtarları ve izinler eski telefonda kalır.</string>
     <string name="archive_digits">%1$s/64 karakter. 0–9 ve a–f kullanın. Boşluk ekleyebilirsiniz.</string>
     <string name="archive_records">Kurtarılan veri</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Mesaj aktarılamadı. Seçilen kişiyi ve son süreyi kontrol edin. Dosyayla yeniden deneyin.</string>
     <string name="qr_keep">Tüm parçalar gelene kadar aynı seti taramayı sürdürün. Tarama ekranını kapatmak tüm parçaları siler.</string>
     <string name="qr_send_help">Bu kodu yalnızca seçilen kişiye gösterin. Diğer telefon tüm parçaları okuyana kadar açık tutun.</string>
-    <string name="paper_print">Acil durum QR kodlarını PDF olarak kaydet</string>
+    <string name="paper_print">Yazdırılabilir acil durum kopyası kaydet</string>
     <string name="paper_title">Pact  /  Acil güven iptali</string>
     <string name="paper_steps">Kişiler → Cihazları ve kurtarmayı yönet → Acil durum kopyasını tara. Hepsini birlikte, gizli tutun.</string>
     <string name="paper_warning">Bu sayfalara sahip olan herkes bu telefonun imzalı güven iptalini gönderebilir. PDF’i çevrimdışı kaydedin, güvenilir bir yazıcıda yazdırın ve kopyayı kontrol etmek için tüm sayfaları tarayın. Arşivden ve kurtarma anahtarından ayrı saklayın.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Kod çok uzun. En fazla 256 karakter girin.</string>
     <string name="archive_invalid_digit">Yalnızca 0–9 rakamlarını ve a–f küçük harflerini kullanın.</string>
     <string name="archive_extra">Anahtar çok uzun. Tam olarak 64 karakter girin.</string>
-    <string name="pending_title">Kayıtlı işlemleri sürdür</string>
     <string name="pending_failure">Pact kayıtlı işlemleri okuyamadı. Kişilerinizi yeniden açıp tekrar kontrol edin.</string>
     <string name="pending_empty">Sürdürülecek işlem yok.</string>
     <string name="pending_note">Güncel durumunu kontrol etmek için kayıtlı bir işlemi açın. Pact hiçbir şeyi otomatik olarak göndermez.</string>

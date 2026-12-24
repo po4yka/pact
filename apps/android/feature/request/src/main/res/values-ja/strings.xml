@@ -165,7 +165,7 @@
     <string name="pairing_stopped_again">最初からやり直す</string>
     <string name="prompt_request">リクエストに署名</string>
     <string name="prompt_revocation">端末の取り消しに署名</string>
-    <string name="payment_title">支払いリクエストの確認</string>
+    <string name="payment_title">支払いリクエスト</string>
     <string name="payment_local">この端末内のプレビューだけです。例の内容を使ってください。このビルドでは、この端末からリクエストの送信や署名はできません。</string>
     <string name="payment_question">%1$s に、この送金を依頼したかどうかの確認を求めます。Pactは送金を行いません。テストデータだけを使ってください。</string>
     <string name="payment_error">Pactは内容を確認できませんでした。下書きを確認して、もう一度お試しください。</string>
@@ -182,7 +182,7 @@
     <string name="book_open">保存した連絡先を開く</string>
     <string name="book_abandon">回答せずに閉じる</string>
     <string name="book_abandon_body">この端末でこの確認画面を閉じますか。後で回答することはできません。相手には判断が届きません。</string>
-    <string name="book_cancel">リクエストをキャンセル</string>
+    <string name="book_cancel">この端末でリクエストをキャンセル</string>
     <string name="book_cancel_body">この端末は回答を受け付けなくなります。相手の端末では、引き続きリクエストを表示できます。</string>
     <string name="book_selected">選択中</string>
     <string name="book_revoke">相手の端末をブロック</string>
@@ -219,7 +219,6 @@
     <string name="history_from">%1$s から・%2$s\n%3$s</string>
     <string name="history_to">%1$s へ・%2$s\n%3$s</string>
     <string name="history_status">%1$s・%2$s</string>
-    <string name="history_payment">支払いリクエスト</string>
     <string name="history_check">連絡先確認</string>
     <string name="history_pending">回答待ち</string>
     <string name="history_reviewing">あなたの判断待ち</string>
@@ -307,12 +306,12 @@
     <string name="directory_ordinary">通常のリクエスト</string>
     <string name="directory_checks">連絡先確認のみ</string>
     <string name="directory_paused">リクエストは一時停止中</string>
-    <string name="directory_query">名前、ローカル名、または端末ID</string>
+    <string name="directory_query">名前またはフィンガープリント</string>
     <string name="directory_search">検索と絞り込み</string>
     <string name="directory_applied">選択中：%1$s</string>
     <string name="directory_empty">該当する連絡先はありません。</string>
     <string name="directory_reset">検索と絞り込みを解除</string>
-    <string name="directory_details">詳細</string>
+    <string name="directory_details">連絡先の詳細と履歴</string>
     <string name="directory_history">この端末の履歴</string>
     <string name="alias_name">ローカル名</string>
     <string name="alias_label">ローカル名：%1$s</string>

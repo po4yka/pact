@@ -168,7 +168,7 @@
     <string name="pairing_stopped_again">Почати знову</string>
     <string name="prompt_request">Підпишіть запит</string>
     <string name="prompt_revocation">Підпишіть відкликання пристрою</string>
-    <string name="payment_title">Перевірити запит на платіж</string>
+    <string name="payment_title">Запит на платіж</string>
     <string name="payment_local">Лише локальний перегляд. Використовуйте вигадані дані. У цій збірці пристрій не може надсилати чи підписувати запит.</string>
     <string name="payment_question">Попросіть пристрій «%1$s» підтвердити прохання про цей переказ. Pact не переказує гроші. Використовуйте лише тестові дані.</string>
     <string name="payment_error">Pact не вдалося перевірити дані. Перегляньте чернетку та спробуйте ще раз.</string>
@@ -185,7 +185,7 @@
     <string name="book_open">Відкрити збережені контакти</string>
     <string name="book_abandon">Закрити без відповіді</string>
     <string name="book_abandon_body">Закрити цей перегляд на цьому телефоні? Пізніше відповісти не вийде. Інша людина не отримає жодного рішення.</string>
-    <string name="book_cancel">Скасувати запит</string>
+    <string name="book_cancel">Скасувати запит локально</string>
     <string name="book_cancel_body">Цей пристрій відхилить відповідь. Інший пристрій і далі бачитиме запит.</string>
     <string name="book_selected">Вибрано</string>
     <string name="book_revoke">Заблокувати цей пристрій</string>
@@ -222,7 +222,6 @@
     <string name="history_from">Від: %1$s · %2$s\n%3$s</string>
     <string name="history_to">Для: %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Запит на платіж</string>
     <string name="history_check">Перевірка контакту</string>
     <string name="history_pending">Очікує відповіді</string>
     <string name="history_reviewing">Очікує вашого рішення</string>
@@ -310,12 +309,12 @@
     <string name="directory_ordinary">Звичайні запити</string>
     <string name="directory_checks">Лише перевірки контакту</string>
     <string name="directory_paused">Запити призупинено</string>
-    <string name="directory_query">Назва, локальне ім’я або ідентифікатор пристрою</string>
+    <string name="directory_query">Назва або відбиток</string>
     <string name="directory_search">Пошук і фільтр</string>
     <string name="directory_applied">Вибрано — %1$s</string>
     <string name="directory_empty">Немає відповідних контактів.</string>
     <string name="directory_reset">Очистити пошук і фільтри</string>
-    <string name="directory_details">Подробиці</string>
+    <string name="directory_details">Відомості про контакт та історія</string>
     <string name="directory_history">Історія цього пристрою</string>
     <string name="alias_name">Локальне ім’я</string>
     <string name="alias_label">Локальне ім’я — %1$s</string>

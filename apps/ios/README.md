@@ -136,7 +136,7 @@ Enter an amount in major units, the currency code, the payee, the account and th
 
 ### Saved requests in trial builds
 
-Open **Contacts** or **Requests**, select **Unlock contacts and requests** and authenticate. Pair in person, then select the device to resume a request, review, or reply. **All contacts and history** returns to the list. The core allows an open operation for each contact. Cancellation affects this device only. Open **Contact details and history** and select **Block device** to block that device locally. Check the fingerprint before confirming. The device moves to **Blocked devices** in **Contacts**. To delete a saved device, select **Remove from this phone**. See [Remove or unblock a device](../../docs/USER-GUIDE.md#remove-or-unblock-a-device).
+Open **Contacts** or **Requests**, select **Unlock contacts and requests** and authenticate. Pair in person, then select the device to resume a request, review, or reply. **All contacts and history** returns to the list. The core allows an open operation for each contact. Cancellation affects this device only. Open **Contact details and history** and select **Block this device** to block that device locally. Check the fingerprint before confirming. The device moves to **Blocked devices** in **Contacts**. To delete a saved device, select **Remove from this phone**. See [Remove or unblock a device](../../docs/USER-GUIDE.md#remove-or-unblock-a-device).
 
 In **Contacts**, select **Add a contact remotely** or **Review received file**. Use one private chat for files and a different, previously verified chat for both Pact codes. The steps include instructions for Signal, Telegram secret chats and iMessage. You can also ask a mutual in-person contact to act as a witness. To resume, unlock Contacts and select **Continue exchange**. Before you close the exchange, check that both people received the signed confirmations. Only contact checks are available until you pair in person. See [Remote contacts](../../docs/adr/0046-remote-contacts.md) for both roles and recovery.
 
@@ -154,7 +154,7 @@ See [practice tests](PactUITests/PracticeUITests.swift), [saved contacts](PactUI
 
 On the send screen, share a `.pact` attachment or save it in Files. The same options are available for a signed revocation. A revocation is public. Keep it safe. Open a file in Pact from the system menu or the saved directory. For a request or reply, Pact finds the saved contact by the [route of the capsule](../../docs/adr/0051-delivery-hints.md) and shows it. Check the contact, then start the verification. The paste button of the directory does the same for a copied message. A signed revocation needs separate confirmation. Pact finds the affected device from the signed event. Opening a file alone cannot unlock the journal, approve a request or apply a revocation.
 
-For a request or answer, select **Show QR codes** on the send screen. On the other phone, select the sending device in **Requests**. Use **Scan reply QR** for an outstanding request or **Scan request QR** for a new request. Keep the camera on the animation until the scan finishes. Use **Restart scan** to clear partial data. Verify the displayed terms or result. A scan cannot approve a request.
+For a request or answer, select **Show QR codes** on the send screen. On the other phone, select the sending device in **Requests**. Use **Scan the reply QR code** for an outstanding request or **Scan the request QR code** for a new request. Keep the camera on the animation until the scan finishes. Use **Restart scan** to clear partial data. Verify the displayed terms or result. A scan cannot approve a request.
 
 For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** on one phone and **Receive via Bluetooth** on the other. On Android, show the code and scan it on the iPhone. Between iPhones, either phone can show the code. Only let the other phone scan it. The code identifies a temporary service and protects the transfer. It does not pair devices. After the transfer, verify the file as usual. A timeout or background entry stops the transfer. Start again with a new code.
 
@@ -201,7 +201,7 @@ On the same screen, **Show requests awaiting review on the app icon** is off by 
 
 ### Action proposals in the trial
 
-Open a saved contact and select **Propose an action**. Use test data only.
+Open a saved contact and select **Ask for approval**. Use test data only.
 
 - For a family action, the requester will pick up a child or hand over keys. Enter the name of the child or the person who will receive the keys, the place and the UTC date and time. Use the 24-hour format `YYYY-MM-DD HH:MM`. The proposal time does not extend the five-minute window for an answer.
 - For a device proposal, select an active paired device. Compare the full device and key bundle fingerprints with an independent source. A signed answer to a proposal gives consent or declines it. To change trust, use the separate device link or revocation procedure.

@@ -77,12 +77,12 @@
     <string name="circle_apply">Verify and block</string>
     <string name="circle_failed">Could not verify the update. Check the file, selected phone and circle on both devices.</string>
 
-    <string name="archive_export">Export encrypted archive</string>
+    <string name="archive_export">Create encrypted archive</string>
     <string name="archive_restore">Restore archive</string>
     <string name="archive_warning">Anyone with the file and its recovery key can read saved contacts, history and feedback settings, even after you delete the originals. Store the key separately.</string>
     <string name="archive_key">Recovery key</string>
     <string name="archive_store">File saved. Write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive.</string>
-    <string name="archive_recorded">I saved the key</string>
+    <string name="archive_recorded">I stored the key</string>
     <string name="archive_fresh">Enter the key to restore read-only data on a new identity. Pair with each contact again. Device keys and permissions stay on the old phone.</string>
     <string name="archive_digits">%1$s of 64 characters. Use 0–9 and a–f. You can include spaces.</string>
     <string name="archive_records">Recovered data</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Could not transfer the message. Check the selected contact and the deadline. Try again with a file.</string>
     <string name="qr_keep">Keep scanning the same set until all parts arrive. Closing the scanner clears all parts.</string>
     <string name="qr_send_help">Show this code only to the selected contact. Keep it open until the other phone has read all parts.</string>
-    <string name="paper_print">Save emergency QR codes as a PDF</string>
+    <string name="paper_print">Save printable emergency copy</string>
     <string name="paper_title">Pact  /  Emergency revocation</string>
     <string name="paper_steps">Contacts → Manage devices and recovery → Scan emergency copy. Keep pages together and private.</string>
     <string name="paper_warning">Anyone with these pages can send a signed revocation of this phone. Save the PDF offline, print it on a trusted printer and scan all pages to check the copy. Store it apart from the archive and recovery key.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Code too long. Enter up to 256 characters.</string>
     <string name="archive_invalid_digit">Use only digits 0–9 and lowercase letters a–f.</string>
     <string name="archive_extra">The key is too long. Enter exactly 64 characters.</string>
-    <string name="pending_title">Resume saved operations</string>
     <string name="pending_failure">Pact could not read the saved operations. Reopen your contacts and check again.</string>
     <string name="pending_empty">No operations to resume.</string>
     <string name="pending_note">Open a saved operation to check its current state. Pact will not send anything automatically.</string>

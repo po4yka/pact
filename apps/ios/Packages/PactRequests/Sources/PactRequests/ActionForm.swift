@@ -70,7 +70,7 @@
                     guard !Task.isCancelled, phase == .active else { return }
                     focus = field
                 }
-                .navigationTitle(Text(requestsText("Propose an action")))
+                .navigationTitle(Text(requestsText("Ask for approval")))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {

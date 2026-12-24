@@ -168,7 +168,7 @@
     <string name="pairing_stopped_again">Начать заново</string>
     <string name="prompt_request">Подписать запрос</string>
     <string name="prompt_revocation">Подписать отзыв доверия к устройству</string>
-    <string name="payment_title">Проверить просьбу о переводе</string>
+    <string name="payment_title">Запрос о переводе</string>
     <string name="payment_local">Только предварительный просмотр. Используйте вымышленные данные. В этой сборке нельзя подписать или отправить запрос.</string>
     <string name="payment_question">Уточните у контакта «%1$s», действительно ли это его просьба о переводе. Pact не переводит деньги. Используйте только тестовые данные.</string>
     <string name="payment_error">Pact не удалось проверить реквизиты. Проверьте черновик и повторите попытку.</string>
@@ -185,7 +185,7 @@
     <string name="book_open">Открыть сохранённые контакты</string>
     <string name="book_abandon">Закрыть без ответа</string>
     <string name="book_abandon_body">Закрыть проверку на этом телефоне? Ответить позже будет нельзя. Контакт не получит решения.</string>
-    <string name="book_cancel">Отменить запрос</string>
+    <string name="book_cancel">Отменить запрос на этом устройстве</string>
     <string name="book_cancel_body">Это устройство не примет ответ. На другом устройстве запрос останется виден.</string>
     <string name="book_selected">Выбрано</string>
     <string name="book_revoke">Заблокировать это устройство</string>
@@ -222,7 +222,6 @@
     <string name="history_from">Отправитель: %1$s · %2$s\n%3$s</string>
     <string name="history_to">Получатель: %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Запрос о переводе</string>
     <string name="history_check">Проверка контакта</string>
     <string name="history_pending">Ожидает ответа</string>
     <string name="history_reviewing">Ожидает вашего решения</string>
@@ -310,12 +309,12 @@
     <string name="directory_ordinary">Обычные запросы</string>
     <string name="directory_checks">Только проверки контакта</string>
     <string name="directory_paused">Запросы приостановлены</string>
-    <string name="directory_query">Имя, локальное имя или ID устройства</string>
+    <string name="directory_query">Имя или отпечаток</string>
     <string name="directory_search">Поиск и фильтры</string>
     <string name="directory_applied">Выбрано — %1$s</string>
     <string name="directory_empty">Подходящих контактов нет.</string>
     <string name="directory_reset">Сбросить поиск и фильтры</string>
-    <string name="directory_details">Подробнее</string>
+    <string name="directory_details">Сведения о контакте и история</string>
     <string name="directory_history">История этого устройства</string>
     <string name="alias_name">Локальное имя</string>
     <string name="alias_label">Локальное имя — %1$s</string>

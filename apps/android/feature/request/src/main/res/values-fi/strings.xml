@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">Aloita uudelleen</string>
     <string name="prompt_request">Allekirjoita pyyntö</string>
     <string name="prompt_revocation">Allekirjoita laitteen mitätöinti</string>
-    <string name="payment_title">Tarkista maksupyyntö</string>
+    <string name="payment_title">Maksupyyntö</string>
     <string name="payment_local">Vain paikallinen esikatselu. Käytä esimerkkitietoja. Tässä koontiversiossa tämä laite ei voi lähettää eikä allekirjoittaa pyyntöä.</string>
     <string name="payment_question">Pyydä laitetta %1$s vahvistamaan, että tämä tilisiirtopyyntö tuli siltä. Pact ei siirrä rahaa. Käytä vain testitietoja.</string>
     <string name="payment_error">Pact ei voinut tarkistaa tietoja. Tarkista luonnos ja yritä uudelleen.</string>
@@ -183,7 +183,7 @@
     <string name="book_open">Avaa tallennetut yhteyshenkilöt</string>
     <string name="book_abandon">Sulje vastaamatta</string>
     <string name="book_abandon_body">Suljetaanko tämä tarkastelu tässä puhelimessa? Et voi vastata myöhemmin. Toinen osapuoli ei saa päätöstä.</string>
-    <string name="book_cancel">Peruuta pyyntö</string>
+    <string name="book_cancel">Peruuta pyyntö paikallisesti</string>
     <string name="book_cancel_body">Tämä laite torjuu vastauksen. Toinen laite näkee pyynnön edelleen.</string>
     <string name="book_selected">Valittu</string>
     <string name="book_revoke">Estä tämä laite</string>
@@ -220,7 +220,6 @@
     <string name="history_from">Lähettäjä %1$s · %2$s\n%3$s</string>
     <string name="history_to">Vastaanottaja %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Maksupyyntö</string>
     <string name="history_check">Yhteyshenkilön tarkistus</string>
     <string name="history_pending">Odottaa vastausta</string>
     <string name="history_reviewing">Odottaa päätöstäsi</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">Tavalliset pyynnöt</string>
     <string name="directory_checks">Vain tarkistukset</string>
     <string name="directory_paused">Pyynnöt keskeytetty</string>
-    <string name="directory_query">Nimi, paikallinen nimi tai laitetunnus</string>
+    <string name="directory_query">Nimi tai sormenjälki</string>
     <string name="directory_search">Haku ja suodatus</string>
     <string name="directory_applied">Valittu — %1$s</string>
     <string name="directory_empty">Ei vastaavia yhteyshenkilöitä.</string>
     <string name="directory_reset">Tyhjennä haku ja suodattimet</string>
-    <string name="directory_details">Tiedot</string>
+    <string name="directory_details">Yhteyshenkilön tiedot ja historia</string>
     <string name="directory_history">Tämän laitteen historia</string>
     <string name="alias_name">Paikallinen nimi</string>
     <string name="alias_label">Paikallinen nimi — %1$s</string>

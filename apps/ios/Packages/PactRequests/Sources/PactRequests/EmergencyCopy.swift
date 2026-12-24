@@ -149,10 +149,10 @@
                             Text(requestsText("Share recovered revocation")),
                             isPresented: $confirm
                         ) {
-                            Button(requestsText("Share Pact file"), role: .destructive) {
+                            Button(requestsText("Share a .pact file"), role: .destructive) {
                                 TransferFile(file, type: .capsule).share()
                             }
-                            Button(requestsText("Save Pact file")) {
+                            Button(requestsText("Save a .pact file")) {
                                 document = TransferFile(file, type: .capsule)
                             }
                         } message: {

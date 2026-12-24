@@ -54,7 +54,8 @@
         var scanKind: TrialQrKind { outgoing ? .reply : .capsule }
 
         var scanInstruction: LocalizedStringResource {
-            outgoing ? requestsText("Scan reply QR") : requestsText("Scan request QR")
+            outgoing
+                ? requestsText("Scan the reply QR code") : requestsText("Scan the request QR code")
         }
     }
 
@@ -116,7 +117,7 @@
                     Button(requestsText("Discard file"), role: .cancel) { directory.pending = nil }
                 } else {
                     if inbox == nil { pasteRows }
-                    Button(requestsText("Open a Pact file")) { importing = true }
+                    Button(requestsText("Open a .pact file")) { importing = true }
                     if let scanner {
                         if let inbox, inbox.selectedContact != nil, inbox.incoming == nil {
                             scanButton(inbox, with: scanner)

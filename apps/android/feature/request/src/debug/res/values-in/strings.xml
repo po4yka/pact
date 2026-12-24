@@ -77,7 +77,7 @@
     <string name="circle_apply">Verifikasi dan blokir</string>
     <string name="circle_failed">Tidak dapat memverifikasi pembaruan. Periksa file, ponsel yang dipilih, dan lingkaran di kedua perangkat.</string>
 
-    <string name="archive_export">Ekspor arsip terenkripsi</string>
+    <string name="archive_export">Buat arsip terenkripsi</string>
     <string name="archive_restore">Pulihkan arsip</string>
     <string name="archive_warning">Siapa pun yang memiliki file dan kunci pemulihannya dapat membaca kontak tersimpan, riwayat, dan pengaturan umpan balik, bahkan setelah Anda menghapus aslinya. Simpan kunci secara terpisah.</string>
     <string name="archive_key">Kunci pemulihan</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Tidak dapat mentransfer pesan. Periksa kontak yang dipilih dan tenggatnya. Coba lagi dengan file.</string>
     <string name="qr_keep">Terus pindai rangkaian yang sama sampai semua bagian diterima. Menutup pemindai akan menghapus semua bagian.</string>
     <string name="qr_send_help">Tunjukkan kode ini hanya kepada kontak yang dipilih. Biarkan tetap terbuka sampai ponsel yang satunya selesai membaca semua bagian.</string>
-    <string name="paper_print">Simpan kode QR darurat sebagai PDF</string>
+    <string name="paper_print">Simpan salinan darurat untuk dicetak</string>
     <string name="paper_title">Pact  /  Pencabutan darurat</string>
     <string name="paper_steps">Kontak → Kelola perangkat dan pemulihan → Pindai salinan darurat. Satukan dan rahasiakan.</string>
     <string name="paper_warning">Siapa pun yang memiliki halaman ini dapat mengirim pencabutan bertanda tangan untuk ponsel ini. Simpan PDF secara offline, cetak di printer tepercaya, dan pindai semua halaman untuk memeriksa salinannya. Simpan terpisah dari arsip dan kunci pemulihan.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Kode terlalu panjang. Masukkan paling banyak 256 karakter.</string>
     <string name="archive_invalid_digit">Gunakan hanya angka 0–9 dan huruf kecil a–f.</string>
     <string name="archive_extra">Kunci terlalu panjang. Masukkan tepat 64 karakter.</string>
-    <string name="pending_title">Lanjutkan operasi tersimpan</string>
     <string name="pending_failure">Pact tidak dapat membaca operasi tersimpan. Buka lagi kontak Anda dan periksa lagi.</string>
     <string name="pending_empty">Tidak ada operasi untuk dilanjutkan.</string>
     <string name="pending_note">Buka operasi tersimpan untuk memeriksa statusnya saat ini. Pact tidak akan mengirim apa pun secara otomatis.</string>

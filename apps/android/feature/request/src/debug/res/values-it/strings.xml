@@ -77,12 +77,12 @@
     <string name="circle_apply">Verifica e blocca</string>
     <string name="circle_failed">Impossibile verificare l’aggiornamento. Controlla il file, il telefono selezionato e la cerchia su entrambi i dispositivi.</string>
 
-    <string name="archive_export">Esporta archivio cifrato</string>
+    <string name="archive_export">Crea archivio cifrato</string>
     <string name="archive_restore">Ripristina archivio</string>
     <string name="archive_warning">Chiunque abbia il file e la sua chiave di recupero può leggere contatti, cronologia e impostazioni del feedback salvati, anche dopo che hai eliminato gli originali. Conserva la chiave separatamente.</string>
     <string name="archive_key">Chiave di recupero</string>
     <string name="archive_store">File salvato. Annota questa chiave e conservala separatamente dal file. Pact non può mostrarla di nuovo. Se il blocco di Pact si attiva prima che tu abbia conservato la chiave, crea un nuovo archivio.</string>
-    <string name="archive_recorded">Ho salvato la chiave</string>
+    <string name="archive_recorded">Ho conservato la chiave</string>
     <string name="archive_fresh">Inserisci la chiave per ripristinare dati di sola lettura su una nuova identità. Rifai l’abbinamento con ogni contatto. Chiavi e permessi del dispositivo restano sul vecchio telefono.</string>
     <string name="archive_digits">%1$s di 64 caratteri. Usa 0–9 e a–f. Puoi includere spazi.</string>
     <string name="archive_records">Dati recuperati</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Impossibile trasferire il messaggio. Controlla il contatto selezionato e la scadenza. Riprova con un file.</string>
     <string name="qr_keep">Continua a scansionare la stessa serie finché non arrivano tutte le parti. La chiusura dello scanner cancella tutte le parti.</string>
     <string name="qr_send_help">Mostra questo codice solo al contatto selezionato. Tienilo aperto finché l’altro telefono non ha letto tutte le parti.</string>
-    <string name="paper_print">Salva i codici QR di emergenza in PDF</string>
+    <string name="paper_print">Salva copia di emergenza stampabile</string>
     <string name="paper_title">Pact / Revoca di emergenza</string>
     <string name="paper_steps">Contatti → Gestisci dispositivi e recupero → Scansiona copia di emergenza. Pagine insieme e private.</string>
     <string name="paper_warning">Chiunque abbia queste pagine può inviare una revoca firmata di questo telefono. Salva il PDF offline, stampalo su una stampante attendibile e scansiona tutte le pagine per controllare la copia. Conservala separata dall’archivio e dalla chiave di recupero.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Codice troppo lungo. Inserisci al massimo 256 caratteri.</string>
     <string name="archive_invalid_digit">Usa solo le cifre 0–9 e le lettere minuscole a–f.</string>
     <string name="archive_extra">La chiave è troppo lunga. Inserisci esattamente 64 caratteri.</string>
-    <string name="pending_title">Riprendi operazioni salvate</string>
     <string name="pending_failure">Pact non è riuscito a leggere le operazioni salvate. Riapri i tuoi contatti e controlla di nuovo.</string>
     <string name="pending_empty">Nessuna operazione da riprendere.</string>
     <string name="pending_note">Apri un’operazione salvata per controllarne lo stato attuale. Pact non invia nulla automaticamente.</string>

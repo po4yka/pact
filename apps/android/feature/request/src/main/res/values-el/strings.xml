@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">Έναρξη από την αρχή</string>
     <string name="prompt_request">Υπογραφή του αιτήματος</string>
     <string name="prompt_revocation">Υπογραφή ανάκλησης συσκευής</string>
-    <string name="payment_title">Έλεγχος αιτήματος πληρωμής</string>
+    <string name="payment_title">Αίτημα πληρωμής</string>
     <string name="payment_local">Μόνο τοπική προεπισκόπηση. Χρησιμοποιήστε στοιχεία παραδείγματος. Αυτή η συσκευή δεν μπορεί να στείλει ούτε να υπογράψει αίτημα σε αυτή την έκδοση.</string>
     <string name="payment_question">Ζητήστε από την επαφή %1$s να επιβεβαιώσει ότι ζήτησε αυτή τη μεταφορά. Το Pact δεν μετακινεί χρήματα. Χρησιμοποιείτε μόνο δοκιμαστικά δεδομένα.</string>
     <string name="payment_error">Το Pact δεν μπόρεσε να ελέγξει τα στοιχεία. Εξετάστε το πρόχειρο και δοκιμάστε ξανά.</string>
@@ -183,7 +183,7 @@
     <string name="book_open">Άνοιγμα αποθηκευμένων επαφών</string>
     <string name="book_abandon">Κλείσιμο χωρίς απάντηση</string>
     <string name="book_abandon_body">Να κλείσει αυτή η εξέταση σε αυτό το τηλέφωνο; Δεν θα μπορείτε να απαντήσετε αργότερα. Το άλλο άτομο δεν θα λάβει καμία απόφαση.</string>
-    <string name="book_cancel">Ακύρωση αιτήματος</string>
+    <string name="book_cancel">Τοπική ακύρωση αιτήματος</string>
     <string name="book_cancel_body">Αυτή η συσκευή θα απορρίψει την απάντηση. Η άλλη συσκευή μπορεί ακόμη να δει το αίτημα.</string>
     <string name="book_selected">Επιλεγμένη</string>
     <string name="book_revoke">Αποκλεισμός αυτής της συσκευής</string>
@@ -220,7 +220,6 @@
     <string name="history_from">Από: %1$s · %2$s\n%3$s</string>
     <string name="history_to">Προς: %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Αίτημα πληρωμής</string>
     <string name="history_check">Έλεγχος επαφής</string>
     <string name="history_pending">Αναμένεται απάντηση</string>
     <string name="history_reviewing">Αναμένεται η απόφασή σας</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">Τυπικά αιτήματα</string>
     <string name="directory_checks">Μόνο έλεγχοι επαφής</string>
     <string name="directory_paused">Αιτήματα σε παύση</string>
-    <string name="directory_query">Όνομα, τοπικό όνομα ή αναγνωριστικό συσκευής</string>
+    <string name="directory_query">Όνομα ή αποτύπωμα</string>
     <string name="directory_search">Αναζήτηση και φίλτρο</string>
     <string name="directory_applied">Ενεργό φίλτρο — %1$s</string>
     <string name="directory_empty">Καμία επαφή που να ταιριάζει.</string>
     <string name="directory_reset">Απαλοιφή αναζήτησης και φίλτρων</string>
-    <string name="directory_details">Λεπτομέρειες</string>
+    <string name="directory_details">Στοιχεία και ιστορικό επαφής</string>
     <string name="directory_history">Ιστορικό αυτής της συσκευής</string>
     <string name="alias_name">Τοπικό όνομα</string>
     <string name="alias_label">Τοπικό όνομα — %1$s</string>

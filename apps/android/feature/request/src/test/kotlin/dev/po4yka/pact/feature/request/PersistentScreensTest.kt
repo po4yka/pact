@@ -80,7 +80,9 @@ class PersistentScreensTest {
         compose.onNode(hasText("A") and sensitive, useUnmergedTree = true).assertExists()
         listOf("Phone · A", "Phone · B").forEach { target ->
             compose
-                .onNode(hasContentDescription("Details · $target") and sensitive)
+                .onNode(
+                    hasContentDescription("Contact details and history · $target") and sensitive,
+                )
                 .assertIsDisplayed()
         }
         compose.onRoot().assertAccessible()
@@ -264,7 +266,9 @@ class RevocationDialogTest {
         }
         compose.runOnIdle { model.unlock() }
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
-        compose.onNode(hasContentDescription("Details · Phone · A") and sensitive).performClick()
+        compose
+            .onNode(hasContentDescription("Contact details and history · Phone · A") and sensitive)
+            .performClick()
         compose
             .onNode(hasText("Standard requests") and sensitive, useUnmergedTree = true)
             .assertExists()

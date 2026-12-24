@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">Újrakezdés</string>
     <string name="prompt_request">A kérés aláírása</string>
     <string name="prompt_revocation">Eszköz-visszavonás aláírása</string>
-    <string name="payment_title">Fizetési kérés ellenőrzése</string>
+    <string name="payment_title">Fizetési kérés</string>
     <string name="payment_local">Csak helyi előnézet. Használjon példaadatokat. Ez az eszköz ebben az összeállításban nem tud kérést küldeni vagy aláírni.</string>
     <string name="payment_question">Kérjen megerősítést a következő eszköztől arról, hogy ő kérte ezt az átutalást: %1$s. A Pact nem mozgat pénzt. Csak tesztadatokat használjon.</string>
     <string name="payment_error">A Pact nem tudta ellenőrizni az adatokat. Tekintse át a vázlatot, és próbálja újra.</string>
@@ -183,7 +183,7 @@
     <string name="book_open">Mentett névjegyek megnyitása</string>
     <string name="book_abandon">Lezárás válasz nélkül</string>
     <string name="book_abandon_body">Bezárja ezt az áttekintést ezen a telefonon? Később nem tud válaszolni. A másik személy nem kap döntést.</string>
-    <string name="book_cancel">Kérés megszakítása</string>
+    <string name="book_cancel">Kérés megszakítása csak ezen az eszközön</string>
     <string name="book_cancel_body">Ez az eszköz el fogja utasítani a választ. A másik eszköz továbbra is látja a kérést.</string>
     <string name="book_selected">Kiválasztva</string>
     <string name="book_revoke">Eszköz letiltása</string>
@@ -220,7 +220,6 @@
     <string name="history_from">Feladó: %1$s · %2$s\n%3$s</string>
     <string name="history_to">Címzett: %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Fizetési kérés</string>
     <string name="history_check">Névjegy-ellenőrzés</string>
     <string name="history_pending">Válaszra vár</string>
     <string name="history_reviewing">Az Ön döntésére vár</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">Szokásos kérések</string>
     <string name="directory_checks">Csak névjegy-ellenőrzés</string>
     <string name="directory_paused">A kérések szünetelnek</string>
-    <string name="directory_query">Név, helyi név vagy eszközazonosító</string>
+    <string name="directory_query">Név vagy ujjlenyomat</string>
     <string name="directory_search">Keresés és szűrés</string>
     <string name="directory_applied">Kiválasztva: %1$s</string>
     <string name="directory_empty">Nincs egyező névjegy.</string>
     <string name="directory_reset">Keresés és szűrők törlése</string>
-    <string name="directory_details">Részletek</string>
+    <string name="directory_details">Névjegy adatai és előzményei</string>
     <string name="directory_history">Ennek az eszköznek az előzményei</string>
     <string name="alias_name">Helyi név</string>
     <string name="alias_label">Helyi név: %1$s</string>

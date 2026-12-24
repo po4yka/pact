@@ -77,7 +77,7 @@
     <string name="circle_apply">Vérifier et bloquer</string>
     <string name="circle_failed">Impossible de vérifier la mise à jour. Vérifiez le fichier, le téléphone sélectionné et le cercle sur les deux appareils.</string>
 
-    <string name="archive_export">Exporter une archive chiffrée</string>
+    <string name="archive_export">Créer une archive chiffrée</string>
     <string name="archive_restore">Restaurer une archive</string>
     <string name="archive_warning">Toute personne qui possède le fichier et sa clé de récupération peut lire les contacts enregistrés, l’historique et les réglages de retour haptique, même après la suppression des originaux. Conservez la clé séparément.</string>
     <string name="archive_key">Clé de récupération</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Impossible de transférer le message. Vérifiez le contact sélectionné et l’échéance. Réessayez avec un fichier.</string>
     <string name="qr_keep">Continuez à scanner la même série jusqu’à l’arrivée de toutes les parties. Fermer le scanner efface toutes les parties.</string>
     <string name="qr_send_help">Montrez ce code uniquement au contact sélectionné. Laissez-le affiché jusqu’à ce que l’autre téléphone ait lu toutes les parties.</string>
-    <string name="paper_print">Enregistrer les codes QR d’urgence en PDF</string>
+    <string name="paper_print">Enregistrer une copie d’urgence imprimable</string>
     <string name="paper_title">Pact  /  Révocation d’urgence</string>
     <string name="paper_steps">Contacts → Gérer les appareils et la récupération → Scanner la copie d’urgence. Gardez les pages ensemble, en privé.</string>
     <string name="paper_warning">Toute personne qui possède ces pages peut envoyer une révocation signée de ce téléphone. Enregistrez le PDF hors ligne, imprimez-le sur une imprimante de confiance et scannez toutes les pages pour vérifier la copie. Conservez-la séparément de l’archive et de la clé de récupération.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Code trop long. Saisissez au maximum 256 caractères.</string>
     <string name="archive_invalid_digit">N’utilisez que les chiffres 0–9 et les lettres minuscules a–f.</string>
     <string name="archive_extra">La clé est trop longue. Saisissez exactement 64 caractères.</string>
-    <string name="pending_title">Reprendre les opérations enregistrées</string>
     <string name="pending_failure">Pact n’a pas pu lire les opérations enregistrées. Rouvrez vos contacts et vérifiez de nouveau.</string>
     <string name="pending_empty">Aucune opération à reprendre.</string>
     <string name="pending_note">Ouvrez une opération enregistrée pour vérifier son état actuel. Pact n’envoie rien automatiquement.</string>

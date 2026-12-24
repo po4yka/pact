@@ -165,7 +165,7 @@
     <string name="pairing_stopped_again">เริ่มใหม่</string>
     <string name="prompt_request">ลงนามคำขอ</string>
     <string name="prompt_revocation">ลงนามการเพิกถอนอุปกรณ์</string>
-    <string name="payment_title">ตรวจสอบคำขอชำระเงิน</string>
+    <string name="payment_title">คำขอชำระเงิน</string>
     <string name="payment_local">ดูตัวอย่างในเครื่องเท่านั้น ใช้รายละเอียดตัวอย่าง บิลด์นี้บนอุปกรณ์นี้ส่งหรือลงนามคำขอไม่ได้</string>
     <string name="payment_question">ขอให้ %1$s ยืนยันว่าเป็นผู้ขอการโอนนี้ Pact ไม่ได้โอนเงิน ใช้ข้อมูลทดสอบเท่านั้น</string>
     <string name="payment_error">Pact ตรวจสอบรายละเอียดไม่ได้ ตรวจดูฉบับร่างแล้วลองอีกครั้ง</string>
@@ -182,7 +182,7 @@
     <string name="book_open">เปิดผู้ติดต่อที่บันทึกไว้</string>
     <string name="book_abandon">ปิดโดยไม่ตอบ</string>
     <string name="book_abandon_body">ปิดการตรวจดูนี้บนโทรศัพท์เครื่องนี้หรือไม่ คุณจะตอบภายหลังไม่ได้ อีกฝ่ายจะไม่ได้รับการตัดสินใจ</string>
-    <string name="book_cancel">ยกเลิกคำขอ</string>
+    <string name="book_cancel">ยกเลิกคำขอในเครื่อง</string>
     <string name="book_cancel_body">อุปกรณ์นี้จะปฏิเสธคำตอบ อุปกรณ์อีกเครื่องยังเห็นคำขออยู่</string>
     <string name="book_selected">เลือกอยู่</string>
     <string name="book_revoke">บล็อกอุปกรณ์นี้</string>
@@ -219,7 +219,6 @@
     <string name="history_from">จาก %1$s · %2$s\n%3$s</string>
     <string name="history_to">ถึง %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">คำขอชำระเงิน</string>
     <string name="history_check">การตรวจสอบผู้ติดต่อ</string>
     <string name="history_pending">รอคำตอบ</string>
     <string name="history_reviewing">รอการตัดสินใจของคุณ</string>
@@ -307,12 +306,12 @@
     <string name="directory_ordinary">คำขอมาตรฐาน</string>
     <string name="directory_checks" tools:ignore="DuplicateStrings">การตรวจสอบผู้ติดต่อเท่านั้น</string>
     <string name="directory_paused">คำขอถูกหยุดชั่วคราว</string>
-    <string name="directory_query">ชื่อ ชื่อในเครื่อง หรือ ID อุปกรณ์</string>
+    <string name="directory_query">ชื่อหรือลายนิ้วมือคีย์</string>
     <string name="directory_search">ค้นหาและกรอง</string>
     <string name="directory_applied">เลือกอยู่ — %1$s</string>
     <string name="directory_empty">ไม่มีผู้ติดต่อที่ตรงกัน</string>
     <string name="directory_reset">ล้างการค้นหาและตัวกรอง</string>
-    <string name="directory_details">รายละเอียด</string>
+    <string name="directory_details">รายละเอียดและประวัติของผู้ติดต่อ</string>
     <string name="directory_history">ประวัติของอุปกรณ์นี้</string>
     <string name="alias_name">ชื่อในเครื่อง</string>
     <string name="alias_label">ชื่อในเครื่อง — %1$s</string>

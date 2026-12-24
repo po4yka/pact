@@ -165,7 +165,7 @@
     <string name="pairing_stopped_again">Mula semula</string>
     <string name="prompt_request">Tandatangani permintaan</string>
     <string name="prompt_revocation">Tandatangani penarikan balik kepercayaan terhadap peranti</string>
-    <string name="payment_title">Semak permintaan bayaran</string>
+    <string name="payment_title">Permintaan bayaran</string>
     <string name="payment_local">Pratonton setempat sahaja. Gunakan butiran contoh. Peranti ini tidak boleh menghantar atau menandatangani permintaan dalam binaan ini.</string>
     <string name="payment_question">Minta %1$s mengesahkan bahawa dia meminta pindahan ini. Pact tidak memindahkan wang. Gunakan data ujian sahaja.</string>
     <string name="payment_error">Pact tidak dapat menyemak butiran. Semak draf dan cuba lagi.</string>
@@ -180,9 +180,9 @@
     <string name="book_select">Pilih peranti yang digandingkan untuk menghantar dan menerima permintaan.</string>
     <string name="book_check_history">Buka kunci dan semak sejarah</string>
     <string name="book_open">Buka kenalan yang disimpan</string>
-    <string name="book_abandon">Tutup tanpa balasan</string>
+    <string name="book_abandon">Tutup tanpa menjawab</string>
     <string name="book_abandon_body">Tutup semakan ini pada telefon ini? Anda tidak boleh membalas kemudian. Orang yang satu lagi tidak akan menerima keputusan.</string>
-    <string name="book_cancel">Batalkan permintaan</string>
+    <string name="book_cancel">Batalkan permintaan secara setempat</string>
     <string name="book_cancel_body">Peranti ini akan menolak jawapan. Peranti yang satu lagi masih boleh melihat permintaan.</string>
     <string name="book_selected">Dipilih</string>
     <string name="book_revoke">Sekat peranti ini</string>
@@ -219,7 +219,6 @@
     <string name="history_from">Daripada %1$s · %2$s\n%3$s</string>
     <string name="history_to">Kepada %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Permintaan bayaran</string>
     <string name="history_check">Semakan kenalan</string>
     <string name="history_pending">Menunggu balasan</string>
     <string name="history_reviewing">Menunggu keputusan anda</string>
@@ -307,12 +306,12 @@
     <string name="directory_ordinary">Permintaan standard</string>
     <string name="directory_checks">Semakan kenalan sahaja</string>
     <string name="directory_paused">Permintaan dijeda</string>
-    <string name="directory_query">Nama, nama setempat atau ID peranti</string>
+    <string name="directory_query">Nama atau cap jari</string>
     <string name="directory_search">Cari dan tapis</string>
     <string name="directory_applied">Dipilih — %1$s</string>
     <string name="directory_empty">Tiada kenalan yang sepadan.</string>
     <string name="directory_reset">Kosongkan carian dan penapis</string>
-    <string name="directory_details">Butiran</string>
+    <string name="directory_details">Butiran dan sejarah kenalan</string>
     <string name="directory_history">Sejarah bagi peranti ini</string>
     <string name="alias_name">Nama setempat</string>
     <string name="alias_label">Nama setempat — %1$s</string>

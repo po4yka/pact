@@ -158,7 +158,7 @@
     <string name="pairing_stopped_again">Bắt đầu lại</string>
     <string name="prompt_request">Ký yêu cầu</string>
     <string name="prompt_revocation">Ký bản thu hồi thiết bị</string>
-    <string name="payment_title">Kiểm tra yêu cầu thanh toán</string>
+    <string name="payment_title">Yêu cầu thanh toán</string>
     <string name="payment_local">Chỉ xem trước trên thiết bị. Dùng chi tiết ví dụ. Bản dựng này không gửi hay ký được yêu cầu.</string>
     <string name="payment_question">Đề nghị %1$s xác nhận rằng họ đã yêu cầu chuyển khoản này. Pact không chuyển tiền. Chỉ dùng dữ liệu thử nghiệm.</string>
     <string name="payment_error">Pact không kiểm tra được chi tiết. Xem lại bản nháp và thử lại.</string>
@@ -173,9 +173,9 @@
     <string name="book_select">Chọn một thiết bị đã ghép đôi để gửi và nhận yêu cầu.</string>
     <string name="book_check_history">Mở khóa và kiểm tra lịch sử</string>
     <string name="book_open">Mở liên hệ đã lưu</string>
-    <string name="book_abandon">Đóng mà không phản hồi</string>
+    <string name="book_abandon">Đóng mà không trả lời</string>
     <string name="book_abandon_body">Đóng phần xem xét này trên điện thoại này? Sau đó bạn không thể phản hồi. Người kia sẽ không nhận được quyết định nào.</string>
-    <string name="book_cancel">Hủy yêu cầu</string>
+    <string name="book_cancel">Hủy yêu cầu trên thiết bị</string>
     <string name="book_cancel_body">Thiết bị này sẽ từ chối câu trả lời. Thiết bị kia vẫn thấy yêu cầu.</string>
     <string name="book_selected">Đã chọn</string>
     <string name="book_revoke">Chặn thiết bị này</string>
@@ -214,7 +214,6 @@
     <string name="history_to">Gửi đến %1$s · %2$s
 %3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Yêu cầu thanh toán</string>
     <string name="history_check">Kiểm tra liên hệ</string>
     <string name="history_pending">Đang chờ phản hồi</string>
     <string name="history_reviewing">Đang chờ bạn quyết định</string>
@@ -302,12 +301,12 @@
     <string name="directory_ordinary">Yêu cầu tiêu chuẩn</string>
     <string name="directory_checks">Chỉ kiểm tra liên hệ</string>
     <string name="directory_paused">Yêu cầu đang tạm dừng</string>
-    <string name="directory_query">Tên, tên trên máy hoặc ID thiết bị</string>
+    <string name="directory_query">Tên hoặc mã băm</string>
     <string name="directory_search">Tìm kiếm và lọc</string>
     <string name="directory_applied">Đang chọn — %1$s</string>
     <string name="directory_empty">Không có liên hệ phù hợp.</string>
     <string name="directory_reset">Xóa tìm kiếm và bộ lọc</string>
-    <string name="directory_details">Chi tiết</string>
+    <string name="directory_details">Chi tiết liên hệ và lịch sử</string>
     <string name="directory_history">Lịch sử của thiết bị này</string>
     <string name="alias_name">Tên trên máy</string>
     <string name="alias_label">Tên trên máy — %1$s</string>

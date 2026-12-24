@@ -77,12 +77,12 @@
     <string name="circle_apply">検証してブロック</string>
     <string name="circle_failed">更新を検証できませんでした。ファイル、選択した端末、両方の端末のサークルを確認してください。</string>
 
-    <string name="archive_export">暗号化アーカイブを書き出す</string>
+    <string name="archive_export">暗号化アーカイブを作成</string>
     <string name="archive_restore">アーカイブを復元</string>
     <string name="archive_warning">ファイルと復旧鍵を持つ人は、元のデータを削除した後でも、保存された連絡先、履歴、フィードバック設定を読めます。鍵は別に保管してください。</string>
     <string name="archive_key">復旧鍵</string>
     <string name="archive_store">ファイルを保存しました。この鍵を書き留めて、ファイルとは別に保管してください。Pactはこの鍵を二度と表示できません。鍵を保管する前にPactがロックされた場合は、新しいアーカイブを作成してください。</string>
-    <string name="archive_recorded">鍵を保存しました</string>
+    <string name="archive_recorded">鍵を保管しました</string>
     <string name="archive_fresh">新しいアイデンティティに読み取り専用データを復元するには、鍵を入力してください。各連絡先ともう一度ペアリングします。端末の鍵と権限は古い端末に残ります。</string>
     <string name="archive_digits">64文字中%1$s文字。0～9とa～fを使ってください。スペースを含めてもかまいません。</string>
     <string name="archive_records">復元されたデータ</string>
@@ -239,7 +239,7 @@
     <string name="qr_failed">メッセージを転送できませんでした。選択した連絡先と期限を確認してください。ファイルでもう一度お試しください。</string>
     <string name="qr_keep">すべての部分がそろうまで、同じセットのスキャンを続けてください。スキャナーを閉じると、すべての部分が消去されます。</string>
     <string name="qr_send_help">このコードは選択した連絡先にだけ見せてください。相手の端末がすべての部分を読み取るまで、表示したままにしてください。</string>
-    <string name="paper_print">緊急用QRコードをPDFとして保存</string>
+    <string name="paper_print">印刷用の緊急コピーを保存</string>
     <string name="paper_title">Pact／緊急取り消し</string>
     <string name="paper_steps">「連絡先」→「端末と復旧を管理」→「緊急用コピーをスキャン」。全ページを非公開で保管。</string>
     <string name="paper_warning">これらのページを持つ人は、この端末の署名付き取り消しを送れます。PDFをオフラインで保存し、信頼できるプリンターで印刷して、すべてのページをスキャンしてコピーを確認してください。アーカイブや復旧鍵とは別に保管してください。</string>
@@ -305,7 +305,6 @@
     <string name="remote_length">コードが長すぎます。256文字以内で入力してください。</string>
     <string name="archive_invalid_digit">数字の0～9と小文字のa～fだけを使ってください。</string>
     <string name="archive_extra">鍵が長すぎます。ちょうど64文字を入力してください。</string>
-    <string name="pending_title">保存した操作を再開</string>
     <string name="pending_failure">Pactは保存した操作を読み込めませんでした。連絡先をもう一度開いて確認してください。</string>
     <string name="pending_empty">再開する操作はありません。</string>
     <string name="pending_note">保存した操作を開くと、現在の状態を確認できます。Pactが自動で何かを送ることはありません。</string>
