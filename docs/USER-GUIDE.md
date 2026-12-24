@@ -13,6 +13,8 @@ Use test data only. Pact checks whether a device that you trust signed an answer
 
 For an exchange, set a screen lock on both phones. If you turn off the device passcode on iPhone or remove the screen lock on Android, even for a short time, the vault data, saved contacts and signing keys are lost and cannot be recovered. The device must support the signing keys. The local **Vault** and the saved contacts have separate locks. The guide and **Settings** show the build mode. In **Settings**, you can change haptic feedback for this run or open **About Pact**.
 
+Pact has [31 languages](../tools/languages.json) and uses the language of the phone. To select a different language for Pact only, use the language setting of the app in the system settings. Two paired phones can use different languages. Codes, fingerprints, accounts and amounts look the same in each language. Pact does not translate the text that a person enters.
+
 ## Try Pact without a contact
 
 1. On a new installation with an empty store, select **See an example**. To replay the five scenes later, open **Settings** → **How Pact works**. You can pause the example or go back one scene.
@@ -102,7 +104,7 @@ Family and device proposals always have a five-minute window. A future date in a
 ### Transfer a request or reply
 
 - **QR.** Show the QR codes on the send screen. On the other phone, select the sender in **Requests**. Scan the request or, if you have a pending request, scan the reply. Keep the screens in view until all parts arrive. If you start a different message, close the scanner first. You must still review a request and sign your decision.
-- **Text.** Check the device name and fingerprint. Select **Send as text** on iPhone or **Share text** on Android and choose a messenger. This step does not confirm delivery. The message starts with a short note that tells the reader how to open it. On the receiving phone, copy the whole message. In Pact, open **Requests**, unlock the saved contacts and use the paste button on iPhone or **Paste from a message** on Android. On Android, you can also share the message to Pact and select **Open shared data**.
+- **Text.** Check the device name and fingerprint. Select **Send as text** on iPhone or **Share text** on Android and choose a messenger. This step does not confirm delivery. The message starts with a short note in the language of your app. The note tells the reader how to open the message. On the receiving phone, copy the whole message. In Pact, open **Requests**, unlock the saved contacts and use the paste button on iPhone or **Paste from a message** on Android. On Android, you can also share the message to Pact and select **Open shared data**.
 - **File.** Share or save a `.pact` file. Open it in Pact on the receiving phone. A file of the same type can contain a public signed revocation. If Pact asks to apply a revocation when you expect a request, discard the file. After you confirm a revocation, Pact looks for a matching device card in the saved contacts. The signed event determines which device to block, regardless of the current selection.
 - **Bluetooth.** Select send on one phone and receive on the other. Show the Bluetooth code on Android and scan it on iPhone. With two phones on the same platform, either phone can show it. Keep the code private and both apps open. If the transfer stops, start again with a new code.
 
@@ -128,9 +130,9 @@ Check the intended action and the other device before opening a file. The filena
 
 The trial shortcut opens **Requests**. Unlock the directory and choose a contact before preparing a request. The shortcut cannot select a recipient or sign.
 
-The count of incoming requests that need a decision is off by default. In the unlocked directory, select **Show requests awaiting review on the app icon** on iPhone. On Android, allow notifications, then select **Enable the count for this session**. The launcher can show a number or a dot on a new alert. The count can be visible outside Pact until lock. Do not use it to establish delivery.
+The count of incoming requests that need a decision is off by default. On iPhone, in the unlocked directory, open **Notifications** and select **Show requests awaiting review on the app icon**. On Android, allow notifications, then select **Enable the count for this session**. The launcher can show a number or a dot on a new alert. The count can be visible outside Pact until lock. Do not use it to establish delivery.
 
-In **Requests**, open the saved directory. Select **Allow request notifications** on iPhone or **Enable request notifications** on Android. A local alert can appear after Pact checks and saves a new request. Tap the alert to open Pact and unlock as usual. No alert can approve a request.
+In **Requests**, open the saved directory. On iPhone, select **Notifications**, then **Allow request notifications**. On Android, select **Enable request notifications**. A local alert can appear after Pact checks and saves a new request. Tap the alert to open Pact and unlock as usual. No alert can approve a request.
 
 An [optional iCloud build](../apps/ios/README.md#optional-icloud-trial) also supports alerts between two iPhones. Read the disclosure before you enable either direction. An alert can arrive before the request or fail to arrive. Send the actual message separately. Android has no remote push.
 
@@ -214,6 +216,6 @@ Complete the offer, challenge and proof separately with each waiting contact. If
 | The directory locked | Unlock it and select the contact again. A 24-hour deadline does not keep Pact unlocked. |
 | **Result unknown** | Do not sign again. Unlock the saved requests and check the history. If the outcome is still unknown, stop. |
 | A file is rejected | Check the recipient, file type and step. Open `.pactdevice` files in the matching device or circle screen. Ask for the original file again. |
-| The request expired | Start a fresh request. Check all details again. |
+| The request expired, or the request or answer is no longer available | Start a fresh request, or ask the other person for one. Check all details again. |
 | On iPhone, Pact cannot find the earlier vault data | iOS can keep the keys after you delete Pact. The earlier vault cannot be recovered. Select **Delete old keys**, confirm it, and create a new vault. |
 | The phone cannot sign | Check the device lock and authorization settings. If the required hardware is unavailable, stop the trial on this phone. |

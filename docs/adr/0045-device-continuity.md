@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 45. Deferred requests and device changes
+# ADR-045: Deferred requests and device changes
 
-Status: candidate for the debug and trial builds of [ADR-039](0039-persistent-requests.md). Use test data. Keep the release gates in [ADR-040](0040-release-payment-preview.md).
+- Status: Candidate for the debug and trial builds of [ADR-039](0039-persistent-requests.md). Use test data. Keep the release gates in [ADR-040](0040-release-payment-preview.md).
+- Date: 2026-12-19
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Deferred checks and claims
 

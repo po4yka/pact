@@ -6,24 +6,53 @@ Build and verification tools of the repository (`docs/ARCHITECTURE.md` §4.5).
 
 | Path | Purpose |
 | --- | --- |
-| `packaging/` | Generation of the UniFFI bindings and packaging of the Rust core for the two applications |
-| `compatibility/` | Checks of the compatibility between versions and between platforms |
-| `fuzz.sh` | Runs each cargo-fuzz target for a fixed time (`docs/STATIC-ANALYSIS.md` §3.6): `tools/fuzz.sh <seconds per target>`. It needs the pinned nightly toolchain and cargo-fuzz 0.13.2. `PACT_FUZZ_TOOLCHAIN` selects a different installed toolchain name. The `rust-fuzz-smoke` CI job runs a short run on each pull request, and the scheduled `fuzz` job runs a long one |
-| [Release artifacts](check_release_artifacts.py) | Inspect the Android APK and AAB or iOS bundle for the expected core and known trial and test markers. See [packaging](packaging/README.md#release-products). |
-| [Xcode results](ios_results.py) | Check test bundles and compare test identities across sanitizer configurations. |
-| [Workspace dependencies](workspace_dependencies.py) | Apply the root dependency policy to the separate Stage B and fuzz workspaces. Each workspace has its own lock file and vet store. |
-| [Comments](check_comments.py) | Check source comments against the [comment policy](../docs/STATIC-ANALYSIS.md#67-comments) and the existing budget. |
-| [Mobile readiness](test_mobile_readiness.py) | Check consistency between the mobile reports, profile registry and lifecycle cases. |
-| `check_size.py` | The file length check of `docs/STATIC-ANALYSIS.md` §8.2 for Rust, Kotlin, and Swift. `test_check_size.py` has its unit tests |
-| `check_release_features.py` | Checks the [release graph](../docs/RELEASE-READINESS.md#verify-the-current-release-boundary) of `pact-ffi`. Rejects `test-` features, the `trial` feature and the packages `pact-trial` and `hpke`. See `test_check_release_features.py` |
-| `android_sarif.py` | Sets paths relative to the repository in a copy of the Android Lint report for GitHub code scanning |
-| `test_ios_entitlements.py` | The check of `docs/ARCHITECTURE.md` §13.4: the entitlements file of the iOS application sets the default Data Protection class to Complete, and each configuration of the application target uses that file |
-| `test_ios_info_plist.py` | Checks the Debug and Release Info.plist inputs against Swift source patterns. Checks purpose strings and their translations, exported types and the registration of incoming capsule and invitation files (`docs/PLATFORM-STACK.md` §4.10) |
-| `check_enhanced_security.py` | The Enhanced Security check of `docs/STATIC-ANALYSIS.md` §5.6: the entitlements of the iOS application and its build settings. `apps/ios/check-enhanced-security.sh` runs it. `test_check_enhanced_security.py` has its unit tests |
-| `keymint.py` | Runs the Android enrollment probe on a physical test device and writes a JSON report. See [ARCHITECTURE §17.4.1](../docs/ARCHITECTURE.md#1741-android-biometric-enrollment-and-the-vault-wrapping-key) for the operator steps and the separate vault check. |
-| `check.py` | Runs the checks of each area that a change touches, from the same list as the workflows: `python3 tools/check.py [--list] [--area <name>] [--slow] [--all]`. `test_check.py` fails when the list and the workflows differ |
-| `check_claims.py` | The Claims rule of `docs/INVARIANTS.md`: no absolute security claim in a string resource or in a string literal of the app sources. `test_check_claims.py` has its unit tests |
-| `check_pins.py` | An exact version (`=x.y.z`) for each Cargo dependency. If `.claude/settings.json` gets a skill marketplace again, a full commit SHA for it. `test_check_pins.py` has its unit tests |
+| [packaging/](packaging/README.md) | Generates the UniFFI bindings and packages the Rust core for the two applications |
+| [compatibility/](compatibility/README.md) | Checks the compatibility between versions and between platforms |
+| [check.py](check.py) | Runs the checks of each area that a change touches, from the same list as the workflows. `test_check.py` fails when the list and the workflows differ. See [Select checks](#select-checks) |
+
+### Repository checks
+
+| Script | What it checks |
+| --- | --- |
+| [check_claims.py](check_claims.py) | The Claims rule of `docs/INVARIANTS.md`: no absolute security claim in a string resource or in a string literal of the app sources. The banned words of each language are in `languages.json` |
+| [check_comments.py](check_comments.py) | Source comments against the [comment policy](../docs/STATIC-ANALYSIS.md#67-comments) and the budget in `comment_budget.json` |
+| [check_pins.py](check_pins.py) | An exact version (`=x.y.z`) for each Cargo dependency. If `.claude/settings.json` gets a skill marketplace again, a full commit SHA for it |
+| [check_size.py](check_size.py) | The file length rule of `docs/STATIC-ANALYSIS.md` §8.2 for Rust, Kotlin and Swift |
+| [workspace_dependencies.py](workspace_dependencies.py) | The root dependency policy in the separate Stage B and fuzz workspaces. Each workspace has its own lock file and vet store |
+
+### Release checks
+
+| Script | What it checks |
+| --- | --- |
+| [check_release_features.py](check_release_features.py) | The [release graph](../docs/RELEASE-READINESS.md#verify-the-current-release-boundary) of `pact-ffi`. It rejects `test-` features, the `trial` feature and the packages `pact-trial` and `hpke` |
+| [check_release_artifacts.py](check_release_artifacts.py) | The Android APK and AAB or the iOS bundle: the expected core, and known trial and test markers. See [packaging](packaging/README.md#release-products) |
+| [check_enhanced_security.py](check_enhanced_security.py) | The Enhanced Security rule of `docs/STATIC-ANALYSIS.md` §5.6: the entitlements of the iOS application and its build settings. `apps/ios/check-enhanced-security.sh` runs it |
+
+### Checks of the two applications
+
+These files are Python unit tests. The `tools tests` check of the repo area runs them together with the unit tests of the scripts.
+
+| Test | What it checks |
+| --- | --- |
+| [test_mobile_localization.py](test_mobile_localization.py) | Each language of `languages.json` is complete in both applications |
+| [test_right_to_left_direction.py](test_right_to_left_direction.py) | An Arabic or Hebrew text keeps its direction and the order of the values in it |
+| [test_mobile_readiness.py](test_mobile_readiness.py) | The mobile build reports, the profile registry, the lifecycle cases, the roadmap and the release checklist agree |
+| [test_mobile_motion.py](test_mobile_motion.py) | The animations use the shared motion tokens |
+| [test_mobile_disc.py](test_mobile_disc.py) | The seal is the same in the icons, the system surfaces and the native views |
+| [test_mobile_exchange.py](test_mobile_exchange.py) | The [trial file relay](compatibility/README.md#trial-file-relay-without-phones) rejects physical targets and incomplete test runs |
+| [test_ios_entitlements.py](test_ios_entitlements.py) | The entitlements set the default Data Protection class to Complete, and each configuration uses that file (`docs/ARCHITECTURE.md` §13.4) |
+| [test_ios_info_plist.py](test_ios_info_plist.py) | The Debug and Release Info.plist inputs agree with the Swift sources: purpose strings, exported types and incoming files (`docs/PLATFORM-STACK.md` §4.10) |
+| [test_ios_store_compliance.py](test_ios_store_compliance.py) | Both iOS privacy manifests declare the disk space reason, and each app configuration declares the export compliance key (`docs/ARCHITECTURE.md` §16.8) |
+
+### Other tools
+
+| Script | Purpose |
+| --- | --- |
+| [fuzz.sh](fuzz.sh) | Runs each cargo-fuzz target for a fixed time (`docs/STATIC-ANALYSIS.md` §3.6): `tools/fuzz.sh <seconds per target>`. It needs the pinned nightly toolchain and cargo-fuzz 0.13.2. `PACT_FUZZ_TOOLCHAIN` selects a different installed toolchain name. The `rust-fuzz-smoke` CI job runs a short run on each pull request, and the scheduled `fuzz` job runs a long one |
+| [merge_xcstrings.py](merge_xcstrings.py) | Resolves the conflicts of iOS string catalogs by key and by language after `git rebase origin/main`. See [DESIGN.md §6.1](../docs/DESIGN.md#61-languages-and-formats) |
+| [ios_results.py](ios_results.py) | Checks Xcode test bundles and compares the test identities of the sanitizer configurations |
+| [android_sarif.py](android_sarif.py) | Prepares the Android Lint and detekt reports for GitHub code scanning. It sets paths relative to the repository in a copy of each report |
+| [keymint.py](keymint.py) | Runs the Android enrollment probe on a physical test device and writes a JSON report. See [ARCHITECTURE §17.4.1](../docs/ARCHITECTURE.md#1741-android-biometric-enrollment-and-the-vault-wrapping-key) for the operator steps and the separate vault check |
 
 ## Select checks
 

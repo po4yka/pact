@@ -3,7 +3,7 @@
 # Pact: Interface Design
 
 - **Document version:** 0.6
-- **Date:** 5 December 2026
+- **Date:** 5 December 2026 for this version. Later decisions have their own dates in [§10.3](#103-decisions-of-the-owner).
 - **Status:** draft. The rules of this document are the decisions in [§10.3](#103-decisions-of-the-owner): the decisions of the owner and the decisions that were made on the delegation of the owner, from research. The status color values of [§2.1](#21-color), the Android haptic mapping of [§2.5](#25-motion-and-haptics), the formatting rules of [§6.1](#61-languages-and-formats), and the items of [§10.1](#101-open-items) stay candidates. At this time the two applications use the status colors, and the iOS application uses the privacy cover. The Android theme uses the fixed neutral scheme of [§9.3](#93-android-and-material-3).
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
@@ -90,7 +90,7 @@ The welcome guide uses the Pact mark from [§2.6](#26-application-icon). The oth
 - Keep the heading and the action area in place during vault access. Show an indicator and the current operation. A disclosure can reverse direction. Replace codes and amounts immediately. Hide private content immediately on lock.
 - A result appears without an animation that suggests success, for example a check mark that draws itself or confetti.
 - When the system setting Reduce Motion (iOS) or Remove animations (Android) is on, Pact uses no custom motion.
-- A result can play a system notification feedback pattern. The pattern follows the status role of the result: `success` only for a `Completed` operation whose facts have no `attention` or `rejected` role, `warning` for `Uncertain`, `Expired`, `Cancelled`, and a result with an `attention` fact, and `error` for a result with a `rejected` fact and for an error ([§5.6](#56-errors)). An `Uncertain` result never plays `success` ([ARCHITECTURE.md §9.2](ARCHITECTURE.md#92-local-invariants), local invariant 8). On iOS, the pattern is `sensoryFeedback(_:trigger:)` with `.success`, `.warning`, or `.error`. On Android, use `HapticFeedbackConstants.CONFIRM` for `success` and `REJECT` for `warning` and `error`.
+- A result can play a system notification feedback pattern. The pattern follows the status role of the result: `success` only for an approval in a `Completed` operation whose facts have no `attention` or `rejected` role, `warning` for a decline, `Uncertain`, `Expired`, `Cancelled`, and a result with an `attention` fact, and `error` for a result with a `rejected` fact and for an error ([§5.6](#56-errors)). An `Uncertain` result never plays `success` ([ARCHITECTURE.md §9.2](ARCHITECTURE.md#92-local-invariants), local invariant 8). On iOS, the pattern is `sensoryFeedback(_:trigger:)` with `.success`, `.warning`, or `.error`. On Android, use `HapticFeedbackConstants.CONFIRM` for `success` and `REJECT` for `warning` and `error`.
 - The haptic preference in **Settings** can turn feedback off until the application restarts. Pact adds no custom haptic pattern (Core Haptics or a custom vibration waveform). The system setting for haptics controls each pattern.
 - Custom motion uses only the motion tokens below. A screen does not define a duration, a curve, or a spring of its own. A review, a confirmation, or a result screen uses only the standard tokens, or no motion.
 - A code, an amount, an account number, or another critical value changes in one frame. It never uses `numericText` or another animated replacement. Only a count, for example "Example 2 of 3" or a key generation, can use the numeric transition of the system, through the `countTransition` modifier of `PactDesign`. The test `tools/test_mobile_motion.py` enforces the two rules above. It also permits `countTransition` only in a list of reviewed files.
@@ -191,7 +191,7 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 
 ### 5.1. Lock and start
 
-After a launch, the application shows the lock screen or the root screen. It does not restore a review screen ([PLATFORM-STACK.md §3.5](PLATFORM-STACK.md#35-navigation), [§4.5](PLATFORM-STACK.md#45-navigation)). The Vault tab opens first. A check without a prompt selects one action. An empty store permits creation. A setup file permits continuation. An existing vault requires an unlock. If the check fails, the user can repeat it. The lock screen has one action to unlock the vault. It shows no count of pending requests.
+After a launch, the application shows the lock screen or the root screen. It does not restore a review screen ([PLATFORM-STACK.md §3.5](PLATFORM-STACK.md#35-navigation), [§4.5](PLATFORM-STACK.md#45-navigation)). The Vault tab opens first. A check without a prompt selects one action. An empty store permits creation. A setup file permits continuation. An existing vault requires an unlock. On iOS, vault keys without a vault database permit only their deletion: the user confirms it, then Pact checks the store again. If the check fails, the user can repeat it. The lock screen has one action to unlock the vault. It shows no count of pending requests.
 
 Only an empty store starts the full-screen guide automatically. Keep navigation hidden during the initial check. After 350 ms, show a progress indicator if the check is still in progress. **How Pact works** opens the guide with both actions available immediately. The opening plays only on automatic entry. It emphasizes **Meet**, **Compare** and **Decide** in turn. The two people become phones. Underline the same digits on both phones, then bring the two halves of the paper together. Keep space for the mode text and both actions from the first frame. After the last word, **See an example** and **Go to vault** appear. The guide keeps its position in memory only. When the user closes it, it stays closed for that session.
 
@@ -368,7 +368,7 @@ These rules were decided on the delegation of the owner, from research. The owne
 
 Languages:
 
-- The keys of [languages.json](../tools/languages.json) are the languages of the applications: at this time English and Russian. English is the development language of the two applications.
+- The keys of [languages.json](../tools/languages.json) are the languages of the applications: English and 30 translations. This file is the only list. English is the development language of the two applications.
 - A new language comes only as a complete translation of each text, reviewed against [§6](#6-writing) and the Claims rules of [INVARIANTS.md](INVARIANTS.md#claims). A partial translation is not permitted, because the text that Pact supplies on one screen MUST NOT mix two languages. A system component, for example a system authorization prompt or the share sheet, shows its own text in the language of the system.
 - The main and the Exchange applications include each of these languages. Use String Catalogs in each iOS bundle and one resource folder for each language on Android. The system lists the languages in its per-app language settings: from the localizations of the bundle on iOS, and from the generated locale configuration on Android. Translate labels, accessibility hints, and prompt reasons. Keep identifiers and the critical values from Rust unchanged.
 - A layout SHOULD use the leading and trailing edges, not left and right, so that a right-to-left language needs no layout change.
@@ -381,7 +381,7 @@ The text that a system confirmation prompt signs stays in English ([confirmation
 Add a language. One pull request adds the complete translation and these lines, with `fr` as the example:
 
 1. [languages.json](../tools/languages.json): `"fr": [...]`, with the banned claim words of the language as Python regular expressions. Give the equivalents of the English patterns. `\b` finds no word boundary inside Japanese or Chinese text, or before a Korean particle.
-2. `apps/android/app/build.gradle.kts` and `apps/android/exchange/build.gradle.kts`, in `localeFilters`: `"fr",`. Use the resource qualifier: `b+es+419`, `pt-rBR`, `zh-rCN` for `zh-Hans`, `zh-rTW` for `zh-Hant`. The Compose libraries have their Chinese texts in these regions, and a filter with a script drops them.
+2. `apps/android/app/build.gradle.kts` and `apps/android/exchange/build.gradle.kts`, in `localeFilters`: `"fr",`. Use the resource qualifier: `b+es+419`, `pt-rBR`, `iw` for `he`, `in` for `id`, `zh-rCN` for `zh-Hans`, `zh-rTW` for `zh-Hant`. The Compose libraries have their Chinese texts in these regions, and a filter with a script drops them.
 3. `apps/ios/Pact.xcodeproj/project.pbxproj` and `apps/ios/Exchange/Exchange.xcodeproj/project.pbxproj`, in `knownRegions`: `fr,` before `Base`. Quote a tag with a hyphen: `"zh-Hans",`.
 4. Android: a `values-<qualifier>` folder beside each `values` folder that has texts. The `text_locale` string of `:core:designsystem` holds the tag of the language, for example `fr` or `zh-Hans`. A plural has each category that CLDR requires for the language.
 5. iOS: the language in each entry of each `.xcstrings` file, in the state `translated`.
@@ -467,7 +467,7 @@ Pact rules:
 - The confirmation step of an approval ([§5.2](#52-review)) is a sheet, not `confirmationDialog`: the privacy cover covers the root of a sheet, but not a system dialog. The sheet has the privacy cover on its root, the terms, the approve action, and "Cancel". This is an exception to the dialog rule of [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design).
 - Each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`. Under the conditions of the privacy cover, the field loses its focus and the keyboard closes. The field does not get the focus again by itself. Autocorrection and Writing Tools are off. Pact uses no `searchable` field and no text field in an alert. An amount or a payment detail is in a `TextField`, not in a `SecureField`, because the user must read it ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
 - The review screen does not minimize its bars on scroll, so that its title and its close action stay visible.
-- An irreversible management action, for example the deletion of the history, uses `confirmationDialog(_:item:…)` with a destructive button ([PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design)). Its text does not name the device, the contact, or other sensitive data ([§9.1](#91-rules-for-both-platforms)). The revocation of a contact must name the device, so its confirmation is a sheet with the privacy cover on its root.
+- An irreversible management action, for example the deletion of the history, uses `confirmationDialog(_:item:…)` with a destructive button ([PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design)). Its text does not name the device, the contact, or other sensitive data ([§9.1](#91-rules-for-both-platforms)). The block of a contact, the application of a signed revocation and the removal of a saved device must name the device, so each confirmation is a sheet with the privacy cover on its root.
 - The root uses a `TabView`, and no tab shows a badge. On iPad and in large windows, the root is a `NavigationSplitView` ([PLATFORM-STACK.md §4.5](PLATFORM-STACK.md#45-navigation)). Each screen works at each width, because iPhone applications are resizable in iOS 27.
 - An empty state or an error state uses `ContentUnavailableView`. A wait uses `ProgressView`.
 - Toolbar symbols use the monochrome rendering of the system. A status symbol uses the content color of its role.
@@ -492,7 +492,7 @@ Pact rules:
 - The confirmation step of an approval ([§5.2](#52-review)) is an `AlertDialog` with the terms, the approve action, and "Cancel". Its window inherits `FLAG_SECURE`.
 - The review screen uses a `TopAppBar` that does not collapse. The other screens can use the flexible app bars.
 - An irreversible management action uses an `AlertDialog`. The confirm button names the action, and the dismiss button is "Cancel". The dialog window inherits `FLAG_SECURE` ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)).
-- The root uses the navigation suite of Material 3 Adaptive: a navigation bar or a navigation rail. No destination shows a badge. List and detail screens use the list-detail scene ([PLATFORM-STACK.md §3.5](PLATFORM-STACK.md#35-navigation)).
+- The root uses the navigation suite of Material 3 Adaptive: a navigation bar or a navigation rail. No destination shows a badge. The selected pattern for list and detail screens is the list-detail scene. No screen uses it yet ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)).
 - A wait uses `CircularProgressIndicator` or `LinearProgressIndicator`, not `LoadingIndicator`. A review screen or a result screen has no FAB.
 - Each screen draws edge to edge with the `safeDrawing` insets. A predictive back gesture on the review screen shows the previous screen and ends the review without a decision ([§9.1](#91-rules-for-both-platforms)).
 - A status view merges its symbol and its text into one semantics node. Each section title has the `heading()` semantics.
@@ -509,10 +509,10 @@ The mapping names the standard component that each shared component uses.
 | Contact header | A `Section` header with the name, the device, and a status view | A `ListItem` with a leading icon, then a status view below it at the content edges |
 | Decision bar | Approve: `.borderedProminent`; others: `.bordered` with the label tint; all `.controlSize(.large)` | Approve: filled `Button`; others: `OutlinedButton`; equal width |
 | Confirmation of an approval | A sheet with the privacy cover on its root | `AlertDialog` |
-| Irreversible management action | `confirmationDialog(_:item:…)` with a destructive button. For the revocation of a contact, a sheet with the privacy cover on its root | `AlertDialog` |
+| Irreversible management action | `confirmationDialog(_:item:…)` with a destructive button. For the block of a contact, the application of a signed revocation and the removal of a saved device, a sheet with the privacy cover on its root | `AlertDialog` |
 | Empty state, error state | `ContentUnavailableView` | A `Column` with an `Icon` or an illustration, a `Text`, and a `Button` |
 | Wait | `ProgressView` | `CircularProgressIndicator` |
-| Root navigation | `TabView`; `NavigationSplitView` in large windows | Navigation suite; list-detail scene |
+| Root navigation | `TabView`; `NavigationSplitView` in large windows | Navigation suite; list-detail scene (selected, not used yet) |
 | Screen protection | Privacy cover in `PactDesign` | `FLAG_SECURE` on the window |
 
 ## 10. Open items

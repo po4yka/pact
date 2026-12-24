@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 51. Contact lookup and message note for a received capsule
+# ADR-051: Contact lookup and message note for a received capsule
 
-Status: candidate for the trial builds of [ADR-039](0039-persistent-requests.md). It replaces the manual selection of a device in [ADR-042](0042-offline-carriers.md#files).
+- Status: Candidate for the trial builds of [ADR-039](0039-persistent-requests.md). It replaces the manual selection of a device in [ADR-042](0042-offline-carriers.md#files).
+- Date: 2026-12-23
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Problem
 

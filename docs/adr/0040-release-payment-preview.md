@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 40. Local payment preview and production exchange policy
+# ADR-040: Local payment preview and production exchange policy
 
-Status: local preview implemented. Production exchange remains closed.
+- Status: Local preview implemented. Production exchange remains closed.
+- Date: 2026-12-19
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Local preview
 

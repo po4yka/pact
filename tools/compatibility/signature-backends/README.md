@@ -2,7 +2,7 @@
 
 # Signature backend spike
 
-This standalone Cargo project compares RustCrypto, libcrux, and aws-lc-rs for the two signatures of `Pact-Sign-1`: ECDSA P-256 with SHA-256 and pure ML-DSA-87. It is the comparison spike of [CRYPTOGRAPHY.md §14.1](../../../docs/CRYPTOGRAPHY.md#141-selection-criteria). No release crate depends on it. The results and the recommendation are in [the research note](../../../docs/research/2026-12-04-signature-backend-spike.md).
+This standalone Cargo project compares RustCrypto, libcrux, and aws-lc-rs for the two signatures of `Pact-Sign-1`: ECDSA P-256 with SHA-256 and pure ML-DSA-87. It is the comparison spike of [CRYPTOGRAPHY.md §14.1](../../../docs/CRYPTOGRAPHY.md#141-selection-criteria). No release crate depends on it. The results and the recommendation are in [the research note](../../../docs/research/2026-12-04-signature-backend-spike.md). The note records the versions of 4 December 2026. `Cargo.toml` can have newer pins.
 
 The program runs the Wycheproof vectors, the public key encoding checks, the interop matrix, and a short timing for each backend. It prints a report and exits with code 1 if a backend gives a wrong result. Each adapter in `src/backend.rs` calls the public API of its crate and adds no check beyond what the API types require.
 

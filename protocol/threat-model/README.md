@@ -49,13 +49,13 @@ The [trust registry](../schemas/trust.md) is design only. The current self-revoc
 | A user who scans the code of an attacker's phone and admits it | A direct scan, a signed device name, and a last confirmation with the name and the permissions | Design only | The name is a claim of the phone. The user must look at the phone. Test the screen text |
 | Proofs of a pairing reused for an admission, or the opposite | Different transcript labels, and a zero relationship only in an admission | Design only | Tamarin model and negative vectors |
 | A thief uses the self-revocation | It can only end trust. It cannot add a device | [Self-revocation tests](../../crates/pact-trust/src/lib.rs) | A thief can deny service to the owner. In the other direction, a thief with a stolen phone can admit another device before the self-revocation arrives, and the self-revocation does not remove that device |
-| One label with two contents | One content for each label | None. The current code breaks this rule | [Decisions 1 and 6](../../docs/adr/0049-protocol-freeze.md#decisions) |
+| One label with two contents | One content for each label | The trial and Stage B use separate `Pact/Trial/` labels for their own content. [Vectors](../vectors/README.md) fix the bytes under the candidate labels | `Pact/Trial/TrustEvent/1` and `Pact/Trial/TrustState/1` still have more than one content ([details](../schemas/trust.md#difference-from-the-current-code)). They are not part of the candidate protocol. [Decisions 1 and 6](../../docs/adr/0049-protocol-freeze.md#decisions) |
 
 ## Attacks on the capsule and the profile
 
 | Threat | Mechanism | Evidence | Gap |
 | --- | --- | --- | --- |
-| Recording now and decryption later | X-Wing combines X25519 and ML-KEM-768 | [Reference capsule](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule), which Go and Rust read | Base mode has no forward secrecy after a theft of the recipient key |
+| Recording now and decryption later | X-Wing combines X25519 and ML-KEM-768 | [Reference capsule](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule), which Go and Apple CryptoKit read | Base mode has no forward secrecy after a theft of the recipient key |
 | Capsule for another device or key version | The HPKE `info` contains the bundle hash and the key version | Vector `capsule info`, Stage B tests | Release implementation |
 | Attribution of the sender from the capsule | HPKE Base gives none. Only the inner signature identifies the author | [Capsule format](../../docs/CAPSULE-FORMAT.md) | An implementation must not show a sender before it verified the signatures |
 | Downgrade to another profile | One value for each profile, inside the signed bytes. There is no negotiation | Vectors for a wrong and an unassigned profile | The removal of a weak profile needs an application update |

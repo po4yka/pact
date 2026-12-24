@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 48. Local journal for the release vault
+# ADR-048: Local journal for the release vault
 
-Status: implemented storage candidate through P7. The [release conditions](../RELEASE-READINESS.md) stay open. This change does not admit any protocol profile.
+- Status: Implemented storage candidate through P7. The [release conditions](../RELEASE-READINESS.md) stay open. This change does not admit any protocol profile.
+- Date: 2026-12-20
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Boundary
 

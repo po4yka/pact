@@ -3,7 +3,7 @@
 # Pact: Cryptography
 
 - **Document version:** 0.4
-- **Date:** 1 December 2026
+- **Date:** 1 December 2026 for the check of the external sources. Later decisions have their own dates.
 - **Status:** detailed draft of the technical specification; the basis for implementation and independent analysis
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
@@ -35,7 +35,7 @@ This document describes the algorithms, keys, encodings, and the objects that Pa
 
 [ARCHITECTURE.md](ARCHITECTURE.md#how-to-read-this-document) defines the reading conventions: the four kinds of statement (platform or standard fact, Pact decision, release condition, research direction) and the requirement keywords **MUST**, **MUST NOT**, and **SHOULD**. The keywords state requirements for the future implementation. They do not mean that an implementation exists or that it passed a check.
 
-The pseudocode, profile names, and data structures explain the design. They are not a finished cryptographic library and not the final binary specification. The exact field numbers, the message registry, the test vectors, and the migration format are separate conditions for the protocol freeze.
+The pseudocode, profile names, and data structures explain the design. They are not a finished cryptographic library and not the final binary specification. The [candidate registries](../protocol/schemas/README.md) have the field numbers and the message types, and the [vectors](../protocol/vectors/README.md) have the bytes. They stay candidates until the protocol freeze. The storage schema and its migration are not part of the wire protocol and do not block the freeze ([ADR-049](adr/0049-protocol-freeze.md#decisions)).
 
 See the [implementation status](IMPLEMENTATION-STATUS.md) for the release vault, main trial exchange and separate Stage B applications. The [schema index](../protocol/schemas/README.md) links the candidate registries to the Rust implementation.
 
@@ -246,6 +246,8 @@ The platform-specific behavior is in [ARCHITECTURE.md §13](ARCHITECTURE.md#13-i
 
 The [recipient key lifecycle](RECIPIENT-KEY-LIFECYCLE.md) specifies planned receive-only use, immediate closure after compromise, and deletion after offline delivery. Only a planned key rotation within a permitted profile has a receive-only period.
 
+Version 1 of the protocol has no message that changes a key of a paired device. A device that must change a key gets a new device identity and pairs again with each contact ([decision 8](adr/0049-protocol-freeze.md#decisions)). The rotation rules of this section are for a later version. Stage B and the trial test parts of them.
+
 In the isolated Stage B trial, [signed object type 3](RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) changes the recipient key of a paired device. Only the preceding management bundles can authorize the change. Both signatures and proof of the new private key are mandatory.
 
 A rotation creates new keys and a new bundle. It does not change the material under the earlier identifier. The old bundle stays in the verification history, but its current permissions end by the rules of the event.
@@ -289,7 +291,7 @@ In version 1, the preferred behavior is to reject all unknown fields in critical
 
 `C(x)` in this document and in [ARCHITECTURE.md](ARCHITECTURE.md) is this permitted deterministic serialization of `x`.
 
-No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)). For the local vault, the owner selected minicbor 2.3.1 with the alloc feature. The `pact-codec` wrapper checks widths, definite lengths, bounded fields, exact keys and trailing bytes. The candidate subset is unsigned and negative integers, byte strings, text strings, arrays, and maps with integer keys. The wire messages use the same wrapper and a second encoding check ([decision 10](adr/0049-protocol-freeze.md#decisions)). The fuzz target `approval_request` covers the decoder of the request. The decoder enforces the limits before it allocates, and it checks the canonical encoding. Fuzz tests and property tests cover the codec.
+No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)). For the local vault, the owner selected minicbor 2.3.1 with the alloc feature. The `pact-codec` wrapper checks widths, definite lengths, bounded fields, exact keys and trailing bytes. The candidate subset is unsigned and negative integers, byte strings, text strings, the simple value null, arrays, and maps with integer keys. No current schema uses a negative integer, and the Rust codec does not accept one. The wire messages use the same wrapper and a second encoding check ([decision 10](adr/0049-protocol-freeze.md#decisions)). The fuzz target `approval_request` covers the decoder of the request. The decoder enforces the limits before it allocates, and it checks the canonical encoding. Unit tests cover the codec, and fuzz targets cover decoders that use it.
 
 ### 5.2. Text and money
 
@@ -310,7 +312,7 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 | Structured intent | 16 KiB |
 | Usual signed request or response: the signed payload of a capsule without evidence, with the `ToBeSigned` and both signatures | 64 KiB |
 | Capsule with additional proofs. Not in version 1, where a complete capsule has at most 64 KiB ([decision 12](adr/0049-protocol-freeze.md#decisions)) | 256 KiB |
-| Key bundle together with bounded evidence | 128 KiB |
+| Key bundle together with bounded evidence. In version 1, the evidence of a device admission contains the bundle core and has at most 24 KiB ([admission registry](../protocol/schemas/admission.md#evidence)) | 128 KiB |
 | Nesting depth | 16 |
 | Fields of one map | 64 |
 | Elements of one array | The bound of the schema; 64 for a decoder without a schema |
@@ -414,7 +416,7 @@ A component key of a composite signing bundle signs only `ToBeSigned` objects of
 
 `sender_trust_head` is the version and the hash of the sender's canonical trust state in the identity scope: the device set and the permissions of the sender ([ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events)). It is a candidate field. The identity scope exists from the setup of the device, so an object that is signed during pairing also has a head. An endorsement of an identity-scope event carries the state before the event. A [self-revocation](../protocol/schemas/trust.md#self-revocation) carries the state at the time of its signature, and the verifier does not compare it. The head shows a recipient that a newer state exists or that two states conflict. Its limits are in [ARCHITECTURE.md §11.4](ARCHITECTURE.md#114-limit-of-offline-revocation).
 
-The main trial exchange pins [version 1](../crates/pact-trial/src/identity.rs) and [checks for a matching head](../crates/pact-trial/src/pair.rs). A [circle report](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can carry a signed self-revocation. It cannot establish that the recipient has all events.
+The main trial exchange first pins [version 1](../crates/pact-trial/src/identity.rs) and [checks for a matching head](../crates/pact-trial/src/pair.rs). After a [signed change of a linked phone](adr/0047-trust-and-offline-recovery.md#change-the-permissions-of-a-linked-phone), the two linked phones use the newer agreed head. A [circle report](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can carry a signed self-revocation. It cannot establish that the recipient has all events.
 
 The [introduction](../crates/pact-trial/src/introduction/wire.rs) and [circle](../crates/pact-trial/src/circle.rs) procedures in the main trial use separate management statements with the labels `Pact/Trial/Introduction/1` and `Pact/Trial/Circle/1`. The [remote pairing](adr/0046-remote-contacts.md) signs a third statement with the label `Pact/Trial/RemoteConfirm/1`, also with the approval keys. The witness of an invitation signs the file with its management keys. These experimental inputs are outside the candidate `ToBeSigned` registry. They do not satisfy the production signing rule above.
 
@@ -473,7 +475,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 | `Pact/VoiceKey/1` | Research: derivation of the pairwise voice key | [§13.2](#132-model) |
 | `Pact/VoiceCode/1` | Research: voice code | [§13.2](#132-model) |
 
-The debug trial and Stage B use labels that start with `Pact/Trial/`. They are not part of the candidate protocol ([decision 1](adr/0049-protocol-freeze.md#decisions)). The exceptions are `Pact/ProtectedConfirmation/1` and the labels of the shared test vault: their content is the same as in this table. Only the Cargo feature `trial` compiles the trial label of a signed request, and the release check rejects that feature.
+The debug trial and Stage B use labels that start with `Pact/Trial/`. They are not part of the candidate protocol ([decision 1](adr/0049-protocol-freeze.md#decisions)). The Android storage adapter uses the local label `Pact/SecureStorage/1/` in the associated data of a wrapped secret. That label is not part of the protocol. The exceptions to the trial prefix are `Pact/ProtectedConfirmation/1` and the labels of the shared test vault: their content is the same as in this table. Only the Cargo feature `trial` compiles the trial label of a signed request, and the release check rejects that feature.
 
 The candidate manifest uses a separate derived key with the label `Pact/VaultManifest/1`. The [record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) specifies the derivation, authenticated headers, and rollback limits.
 
@@ -600,7 +602,7 @@ This limit is especially important for the history of intents and payment detail
 - store a minimum of plaintext history;
 - keep unnecessary data out of the intent;
 - separate keys by purpose;
-- rotate recipient keys with clear epochs;
+- in a later version, rotate recipient keys with clear epochs;
 - stop the use of revoked keys;
 - delete unnecessary old secrets, with the limits of backups and blob copies taken into account.
 
@@ -766,7 +768,7 @@ A candidate MUST pass an evaluation of the specific version and the specific mod
 
 This document does not declare a cryptographic library "verified" only because the crate is popular.
 
-A comparison spike comes first. It evaluates RustCrypto, libcrux, and aws-lc-rs against these criteria on the iOS and Android targets, with the official test vectors. The owner selects the portable backend after the spike. No library of [§14.2](#142-candidates) enters release code before that selection.
+A portable backend enters release code only after an evaluation against these criteria. The [signature spike](research/2026-12-04-signature-backend-spike.md) compared RustCrypto, libcrux, and aws-lc-rs. The owner then selected RustCrypto for signature verification ([§14.5](#145-evaluated-dependencies)). For the capsules, the owner selected RustCrypto `hpke` 0.15.3 ([decision 3](adr/0049-protocol-freeze.md#decisions)). Its evaluation on phones stays a condition, and no release crate uses it before that evaluation and the audit of its crates ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#consequences)). No other library of [§14.2](#142-candidates) enters release code without a decision of the owner.
 
 ### 14.2. Candidates
 
@@ -801,7 +803,7 @@ Comparison of secret values and MACs uses suitable constant-time primitives. Sta
 
 This section records the evaluation of [§14.1](#141-selection-criteria) for each dependency that handles secrets and that the owner approved. The `config.toml` file of each `cargo vet` store that has such a dependency refers to it ([STATIC-ANALYSIS.md §3.5](STATIC-ANALYSIS.md#35-supply-chain)).
 
-**Local vault provider.** On 2 December 2026 the owner selected RustCrypto for the local vault. The exact pins are `chacha20poly1305` 0.11.0 (alloc and zeroize), `hkdf` 0.13.0, `sha2` 0.11.3 (zeroize), and `getrandom` 0.4.3. These crates have their default features disabled. On 3 December 2026 the owner approved `hmac` 0.13.0 (zeroize) as a direct dependency in place of `hkdf`, which was already its transitive dependency. `hkdf` 0.13.0 keeps the HKDF output block `T(1)` in a buffer that it does not clear, and the first 32 bytes of that block are the AEAD key. Thus `pact-crypto` composes the derivation from HMAC ([§3.8](#38-hash-hkdf-and-aead-do-different-tasks)). `hkdf` 0.13.0 stays as a test dependency, as the reference for that derivation. Cargo.lock records the transitives. Native Keychain and Keystore still enforce per-open user presence. The signature, X-Wing and archive providers require their own decisions.
+**Local vault provider.** On 2 December 2026 the owner selected RustCrypto for the local vault. The exact pins are `chacha20poly1305` 0.11.0 (alloc and zeroize), `hkdf` 0.13.0, `sha2` 0.11.3 (zeroize), and `getrandom` 0.4.3. The workspace uses `getrandom` 0.4.4 since 16 December 2026. These crates have their default features disabled. On 3 December 2026 the owner approved `hmac` 0.13.0 (zeroize) as a direct dependency in place of `hkdf`, which was already its transitive dependency. `hkdf` 0.13.0 keeps the HKDF output block `T(1)` in a buffer that it does not clear, and the first 32 bytes of that block are the AEAD key. Thus `pact-crypto` composes the derivation from HMAC ([§3.8](#38-hash-hkdf-and-aead-do-different-tasks)). `hkdf` 0.13.0 stays as a test dependency, as the reference for that derivation. Cargo.lock records the transitives. Native Keychain and Keystore still enforce per-open user presence. Later decisions selected the provider for signature verification (below), `x-wing` 0.1.1 for the local vault keys ([§14.1](#141-selection-criteria)) and `hpke` 0.15.3 for the capsules ([decision 3](adr/0049-protocol-freeze.md#decisions)). A production archive provider requires its own decision.
 
 The optimized ARM64 comparison used the public XChaCha20-Poly1305 appendix A.1 vector on a physical iPhone and Pixel. RustCrypto and libcrux-chacha20poly1305 0.0.11 produced the expected ciphertext and tag. Each opened the other's output and refused a changed ciphertext. RustCrypto HKDF-SHA-512 produced the expected 32-byte output for Wycheproof case 74 on each phone. The aws-lc-rs 1.19.0 AEAD interface offers the 12-byte ChaCha nonce and lacks the required XChaCha construction. [XChaCha vector](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03#appendix-A.1) · [Wycheproof HKDF-SHA-512](https://github.com/C2SP/wycheproof/blob/main/testvectors_v1/hkdf_sha512_test.json)
 
@@ -833,7 +835,7 @@ The RustCrypto AEAD enables explicit cipher key erasure. Pact clears the extract
 | 5. ARM64 targets | The crate has an `aarch64` module and builds for the iOS and Android targets of the workspace |
 | 6. Secret memory | The writes are volatile, with an optimization barrier. The crate does not prevent copies by moves, by reallocation, in registers, or on the stack, and it does not lock memory. `SecretBytes` does not reallocate its buffer ([ARCHITECTURE.md §15.7](ARCHITECTURE.md#157-memory)) |
 | 7. Advisories | No RustSec advisory for the crate on 1 December 2026 (`cargo deny check`) |
-| 8. `unsafe` and dependencies | About 20 `unsafe` sites for the volatile writes and the barriers. No dependency with the default features; `serde` and `zeroize_derive` are optional and not enabled |
+| 8. `unsafe` and dependencies | About 20 `unsafe` sites for the volatile writes and the barriers. No dependency with the default features; `serde` and `zeroize_derive` are optional. The release graph does not enable them. The trial enables `zeroize_derive` through its dependencies |
 | 9. Pins | `=1.9.2` in the workspace and in `Cargo.lock`; a `cargo vet` exemption until an audit exists |
 | 10. Native providers | The native adapter clears the temporary transfer buffers that it controls. It does not clear the Keychain `NSData` and `CFData` copies, the intermediate buffers of the Keystore cipher, or the wrapped bytes of the secret file ([ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces), [§15.3](ARCHITECTURE.md#153-uniffi)) |
 
@@ -870,7 +872,7 @@ The other verification levels (protocol attacks, fault injection, device tests, 
 
 The full list of decisions to finalize before production is in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). The rows that concern this document are: the HPKE/X-Wing wire profile, the portable backend, hardware X-Wing, pure ML-DSA, the hybrid signature, management keys, two auth-per-use operations, pairing key confirmation, history, updates of a vulnerable profile, capsule representations, the trust head, self-revocation, the voice code mode, the CBOR codec, the external review, and zeroization.
 
-The project owner decided these questions on 1 December 2026. The register records each decision and the work that stays open. Some decisions still need a device test, for example the boot identifier. A construction that this document calls a candidate stays a candidate until Stage A freezes the profile. Before Stage A is complete ([ARCHITECTURE.md §18.1](ARCHITECTURE.md#181-stage-a-freeze-the-protocol)), experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
+The initial decisions of the project owner date from 1 December 2026. On 22 December 2026 the owner accepted the [decisions for the protocol freeze](adr/0049-protocol-freeze.md#decisions). The register records each decision and the work that stays open. Some decisions still need a device test, for example the boot identifier. A construction that this document calls a candidate stays a candidate until Stage A freezes the profile. Before Stage A is complete ([ARCHITECTURE.md §18.1](ARCHITECTURE.md#181-stage-a-freeze-the-protocol)), experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
 
 ## 17. Primary sources
 

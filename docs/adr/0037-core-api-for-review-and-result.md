@@ -2,7 +2,7 @@
 
 # ADR-037: Core models for the review, the decision, and the result of an approval
 
-- Status: Accepted for the parts in "Decision". The parts in "Open" wait for the project owner.
+- Status: Accepted for the parts in "Decision". [ADR-049](0049-protocol-freeze.md#decisions) settled three blocking items of "Open" on 22 December 2026. The other parts of "Open" wait for the project owner.
 - Date: 2026-12-16
 - Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
@@ -61,7 +61,7 @@ The native side is the Rust trait `ResponseSigner`. The function does not commit
 
 ### Comparison codes
 
-`ComparisonCode` gives a full 64-byte transcript digest as 16 groups of eight lowercase hexadecimal digits, with the position of the code: 1 of 2 for the offer, 2 of 2 for the introduction ([DESIGN.md §5.4](../DESIGN.md#54-pairing)). The model has only full codes ([§6.3](../ARCHITECTURE.md#63-short-codes)). The digest comes from the pairing transcript, which stays open. `pact-ffi` exports the record `ComparisonCode`.
+`ComparisonCode` gives a full 64-byte transcript digest as 16 groups of eight lowercase hexadecimal digits, with the position of the code: 1 of 2 for the offer, 2 of 2 for the introduction ([DESIGN.md §5.4](../DESIGN.md#54-pairing)). The model has only full codes ([§6.3](../ARCHITECTURE.md#63-short-codes)). The digest came from the candidate pairing transcript. [Decision 5 of ADR-049](0049-protocol-freeze.md#decisions) selected a pairing without this comparison, so the selected pairing does not use this record. `pact-ffi` exports the record `ComparisonCode`.
 
 ### Result
 
@@ -92,7 +92,7 @@ No exported call returns a review or a result yet. Such a call needs the contact
 
 ## Open
 
-These parts wait for a decision of the project owner. The table gives the target shape. It is not a decision. `inbox` and `accept_response` are new names. [§15.1](../ARCHITECTURE.md#151-high-level-api) does not list them.
+This table keeps the state of 16 December 2026. Later, [ADR-049](0049-protocol-freeze.md#decisions) selected the capsule backend (decision 3), the pairing (decision 5) and the capsule representations (decision 12). [ADR-048](0048-release-journal.md) added a candidate store for contacts and operations. No release crate implements these flows. The record of the first approval, the authorization fact and the review text of Protected Confirmation stay open. The table gives the target shape. It is not a decision. `inbox` and `accept_response` are new names. [§15.1](../ARCHITECTURE.md#151-high-level-api) does not list them.
 
 | Flow | Target API | Blocking item |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ These parts wait for a decision of the project owner. The table gives the target
 - The name of the contact, the name of its device, its trust state, its member reference, the key data status, and the first-approval fact are inputs until their records exist. The model does not guess them. The model only carries the trust state for the contact header ([DESIGN.md §4](../DESIGN.md#4-components)). Rust takes no review decision from it.
 - `ReplyPins::verify` now checks the signatures before the deadline, as [§7.7](../ARCHITECTURE.md#77-response-acceptance-algorithm) orders. A response that fails both checks now gives the signature error.
 - A response that fails the size or signature check does not read or consume the deadline. Thus unauthenticated input cannot make a pending request stale.
-- The flows of the "Open" table stay in the Stage B crate until the owner decides.
+- No release crate has the flows of the "Open" table. The Stage B crate and the trial path of [ADR-038](0038-candidate-decisions-and-trial-path.md) have candidate forms of them.
 
 ## Code
 

@@ -105,8 +105,8 @@ The `Pact` test plan skips the class, so `test.sh` and CI do not run it. The tes
 
 1. Use an iPhone with ProMotion (120 Hz) and iOS 27 or later.
 2. Turn off Low Power Mode, which limits the display to 60 Hz. Turn off Settings > Accessibility > Motion > Limit Frame Rate and Reduce Motion.
-3. Set the device language to English.
-4. Set a device passcode. `testVaultEntry` checks the passcode and fails without it, because the vault screen then shows no seal. `testVaultEntry` also needs the Welcome lesson, which shows only when there is no vault. If Pact has a vault, delete Pact, then turn the device passcode off and on again: iOS keeps the keychain items of Pact after the deletion, and the change of the passcode removes them. The other tests close the lesson when it shows.
+3. For a run in Xcode, set the device language to English. The script starts the tests in English.
+4. Set a device passcode. `testVaultEntry` checks the passcode and fails without it, because the vault screen then shows no seal. `testVaultEntry` also needs the Welcome lesson, which shows only when there is no vault. If Pact has a vault, delete Pact and install it again. iOS can keep the vault keys after the deletion. If the Vault tab shows **Vault unavailable**, select **Delete old keys** and confirm. Then close Pact before you start the test. The other tests close the lesson when it shows.
 5. Charge the battery and let the device cool down if it is warm. Unlock the device.
 6. In Xcode, set a development team for the targets `Pact` and `PactUITests`, so that Xcode can sign them for the device.
 

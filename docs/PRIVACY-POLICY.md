@@ -7,7 +7,7 @@
 1. Fill in the legal name, postal and contact addresses, effective date and age. Resolve each decision in square brackets.
 2. Remove each paragraph, row or section marked **Trial build only** for a function that the published build omits. For each function that ships, remove the label and update the summary, rights and store answers. Check links after these edits.
 3. Compare the text with the signed builds and [store answers](#store-answers-for-the-current-release-build). Confirm the data practices of each service and SDK. Get legal review for the countries of distribution.
-4. Publish only the policy at a stable public URL in English and Russian. Add the link to each app and its store listing. See the [App Review Guidelines §5.1.1](https://developer.apple.com/app-store/review/guidelines/#privacy) and [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311).
+4. Publish only the policy at a stable public URL in English and Russian. The apps have [31 languages](../tools/languages.json). Decide whether the policy needs more translations. Add the link to each app and its store listing. See the [App Review Guidelines §5.1.1](https://developer.apple.com/app-store/review/guidelines/#privacy) and [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311).
 
 The policy starts at the next heading. It covers the [main apps](IMPLEMENTATION-STATUS.md#choose-the-build). The [payment preview](adr/0040-release-payment-preview.md), [trial journal](adr/0039-persistent-requests.md), [file transfers](adr/0042-offline-carriers.md), [remote pairing](adr/0046-remote-contacts.md), [alerts](adr/0044-request-alerts.md) and [Android scanner](adr/0047-android-qr-decoders.md) have different data flows.
 
@@ -35,7 +35,7 @@ You can prepare a local journal inside the vault. Its screen shows the storage f
 
 The practice screens use sample data. The payment preview checks the amount, currency, account and text you enter on your phone. It does not save the draft in request history, sign it, send it or move money.
 
-**Trial build only.** Use test data. A separate encrypted journal stores paired device names, identifiers, public keys, trust history, requests, replies and results. It also contains secret data for receiving messages. The system protects the signing keys separately. Full terms of completed requests stay in history for up to 90 days. You can clear completed entries earlier. This does not delete copies on other phones or in exported archives.
+**Trial build only.** Use test data. A separate encrypted journal stores paired device names, identifiers, public keys, trust history, requests, replies and results. It also contains secret data for receiving messages. The system protects the signing keys separately. Full terms of completed requests stay in history for up to 90 days. You can clear completed entries earlier. You can also remove a saved device with its requests and history, unless Pact needs the record to keep a revoked device out or to check a link between two phones, or an earlier version of the app blocked the device. These actions do not delete copies on other phones or in exported archives.
 
 ### Device features that Pact uses
 
@@ -93,7 +93,7 @@ Pact uses encryption and system access controls to protect local records. No sys
 
 Depending on where you live, you may have the right to access, correct, delete or export your personal data and to complain to a data protection authority.
 
-- You control the local data. Removing the app deletes its local files. [Decision: verify which system key entries survive removal on each platform and give instructions for deleting them.]
+- You control the local data. Removing the app deletes its local files. On iPhone, the system can keep the keys of the deleted app. They cannot restore the deleted data. If you install Pact again and **Vault** shows **Delete old keys**, select it. This deletes only the old keys of the local vault. [Decision: verify on physical phones which key entries survive removal. Include the keys of the trial journal and the iCloud alert settings on iPhone, and all keys on Android.]
 - **Trial build only.** Remove saved files and archives separately. Contact the recipient or carrier about copies they keep.
 - **Trial build only.** For iCloud alerts, turn off the subscription before you remove the app. Contact us about records that remain in the public database. Contact Apple about data Apple retains.
 - To exercise your rights or ask a question, contact us at [contact address].
@@ -106,7 +106,7 @@ If this policy changes, we publish the new text at this address with a new effec
 
 ## Store answers for the current release build
 
-This section is for the owner. Do not publish it with the policy. These proposed answers were prepared for revision `4bb76b18`. The feature descriptions above reflect the main apps through `a0d9e44f`. Review them again for the local journal and user-initiated sharing of build reports in the current main apps. They assume the [current release boundary](RELEASE-READINESS.md#verify-the-current-release-boundary). Check the final artifacts, permissions, privacy manifests, SDKs and data flows before submission.
+This section is for the owner. Do not publish it with the policy. These proposed answers were prepared for revision `4bb76b18`. The feature descriptions above reflect the main apps through `57a8314d`. Review them again for the local journal and user-initiated sharing of build reports in the current main apps. They assume the [current release boundary](RELEASE-READINESS.md#verify-the-current-release-boundary). Check the final artifacts, permissions, privacy manifests, SDKs and data flows before submission.
 
 | Form | Current release | If the build changes |
 | --- | --- | --- |

@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 44. Private request alerts
+# ADR-044: Private request alerts
 
-Status: candidate for [trial builds](0039-persistent-requests.md). The release gates do not change.
+- Status: Candidate for [trial builds](0039-persistent-requests.md). The release gates do not change.
+- Date: 2026-12-19
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Local alerts
 
@@ -30,4 +32,4 @@ To rotate a tag, stop receiving and create a new subscription. Ask the sender to
 
 ## Device acceptance
 
-Use two provisioned iPhones and separate test iCloud accounts. Check opt-in in each direction, the exact public fields, delivery in both languages, account change, failed removal, restart, rotation, lock and revocation. Test offline exchange with alerts off. On Android check permission denial, channel settings and the notification tap on a locked phone. On both platforms import the same capsule through two carriers. Check that only a newly committed request can produce a local alert.
+Use two provisioned iPhones and separate test iCloud accounts. Check opt-in in each direction, the exact public fields, delivery in English and Russian, account change, failed removal, restart, rotation, lock and revocation. Test offline exchange with alerts off. On Android check permission denial, channel settings and the notification tap on a locked phone. On both platforms import the same capsule through two carriers. Check that only a newly committed request can produce a local alert.

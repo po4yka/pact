@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# 43. Restore data under a new identity
+# ADR-043: Restore data under a new identity
 
-Status: candidate for the trial builds of [ADR-039](0039-persistent-requests.md).
+- Status: Candidate for the trial builds of [ADR-039](0039-persistent-requests.md).
+- Date: 2026-12-19
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
 ## Export
 

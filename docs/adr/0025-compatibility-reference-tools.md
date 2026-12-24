@@ -33,4 +33,5 @@ A reference program MUST NOT take a product key, registry, or policy as input. A
 - `tools/compatibility/cbor_test.go`: the deterministic CBOR encoder and decoder of the Go references
 - `tools/compatibility/introduction_test.go`: the role order and the route knowledge
 - `tools/compatibility/quorum_test.go`
+- `tools/compatibility/vectors_test.go`: the candidate vectors of `protocol/vectors/`. Their message types come from the candidate registries of `protocol/schemas/`, not from the host test domain.
 - `tools/compatibility/storage_probe.py`: the probe-only type
