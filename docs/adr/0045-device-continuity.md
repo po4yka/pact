@@ -30,7 +30,7 @@ Each installation has one optional local circle. Include only contacts who know 
 
 The signed, encrypted report binds the relationship, participants, subject and sender's time. State 1 names the original bundle and asks for a missing event. State 2 carries the exact signed self-revocation and the digest of its signed input. The recipient checks the forwarder's signature and the subject's original signatures against the saved card. Require a separate decision to apply the event. A local block has no portable authority.
 
-Exchange files manually. A report without an event cannot clear a block, prove freshness or establish that every member received an event. This trial supports the original pin and its terminal self-revocation. The circle has no general event log or background synchronization. [Linked device updates](0047-trust-and-offline-recovery.md) have their own history.
+Exchange files manually. A report without an event cannot clear a block, prove freshness or establish that every member received an event. This trial supports the original pin and its terminal self-revocation. The circle has no general event log or background synchronization. [Linked device updates](0052-trust-and-offline-recovery.md) have their own history.
 
 ## Change a receive key
 
@@ -38,7 +38,7 @@ Select one paired relationship. Send the signed offer, return the challenge and 
 
 When phone B accepts an offer from phone A, B cancels open operations for A and stops exports from the old outbox. This cannot recall a packet that B already sent. After A activates its new key, A can still receive a [delayed request or reply](../../crates/pact-trial/src/tests/persistence/rotation.rs) on the previous route. A can see the request for the first time. A reply must match a pending request on A.
 
-Keep the original deadline. End the overlap at 24 hours from activation, on reboot, on a backward step of the elapsed clock or at the next local activation for this relationship. This procedure rotates one relationship at a time. [ADR-047](0047-trust-and-offline-recovery.md) adds a device-wide alternative. Review those requirements against the [recipient key lifecycle](../RECIPIENT-KEY-LIFECYCLE.md) before release.
+Keep the original deadline. End the overlap at 24 hours from activation, on reboot, on a backward step of the elapsed clock or at the next local activation for this relationship. This procedure rotates one relationship at a time. [ADR-052](0052-trust-and-offline-recovery.md) adds a device-wide alternative. Review those requirements against the [recipient key lifecycle](../RECIPIENT-KEY-LIFECYCLE.md) before release.
 
 ## Replace a lost phone
 

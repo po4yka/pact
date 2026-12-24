@@ -27,7 +27,7 @@ Start with the [build comparison](IMPLEMENTATION-STATUS.md#choose-the-build). Th
 
 ## Understand the design
 
-- [Architecture](ARCHITECTURE.md) defines the intended system. The [decision register](ARCHITECTURE.md#20-architecture-decision-register) links to individual records. [Decisions for the protocol freeze](adr/0049-protocol-freeze.md) gives the accepted answers and the open work. Two records have number 47. Cite the file for [Android QR decoders](adr/0047-android-qr-decoders.md) or [trust and recovery](adr/0047-trust-and-offline-recovery.md).
+- [Architecture](ARCHITECTURE.md) defines the intended system. The [decision register](ARCHITECTURE.md#20-architecture-decision-register) links to individual records. [Decisions for the protocol freeze](adr/0049-protocol-freeze.md) gives the accepted answers and the open work. Two records have number 47. Cite the file for [Android QR decoders](adr/0047-android-qr-decoders.md) or [trust and recovery](adr/0052-trust-and-offline-recovery.md).
 - The [protocol index](../protocol/README.md) links to the candidate schemas, profiles, vectors and threat analysis. See the [cryptographic specification](CRYPTOGRAPHY.md), [capsule format](CAPSULE-FORMAT.md) and [recipient key lifecycle](RECIPIENT-KEY-LIFECYCLE.md).
 - [Vault and archive](VAULT-AND-ARCHIVE.md) describes local storage and archive candidates. The [local journal](adr/0048-release-journal.md), [trial journal](adr/0039-persistent-requests.md) and [trial archive](adr/0043-trial-data-recovery.md) have separate formats and purposes.
 

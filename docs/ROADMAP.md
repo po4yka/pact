@@ -15,7 +15,7 @@ The P numbers group engineering work. The [architecture stages A to D](ARCHITECT
 
 ## P4 · Main trial
 
-[ADR-047](adr/0047-trust-and-offline-recovery.md) describes the trial policy and its limits. Run these acceptance cases on [physical devices](DEVICE-TEST-PLAN.md#p4-trust-and-recovery) before drawing conclusions about usability or compatibility.
+[ADR-052](adr/0052-trust-and-offline-recovery.md) describes the trial policy and its limits. Run these acceptance cases on [physical devices](DEVICE-TEST-PLAN.md#p4-trust-and-recovery) before drawing conclusions about usability or compatibility.
 
 | Work | Depends on | What to demonstrate |
 | --- | --- | --- |
