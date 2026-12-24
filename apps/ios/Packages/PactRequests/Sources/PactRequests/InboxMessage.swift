@@ -15,6 +15,16 @@ public nonisolated enum InboxMessage: Sendable, Equatable {
     case failed(ApprovalError)
     /// The live request or answer is no longer available.
     case expired
+    /// The message names no saved contact, so the core did not open it. The open request does not
+    /// change.
+    case noMatch
+}
+
+/// The reason that a message without a saved contact gets on each screen (ADR-051).
+nonisolated var noMatchReason: LocalizedStringResource {
+    requestsText(
+        "This message does not match a contact on this phone. It can be old, or it can be for another phone. Ask the sender for a new message from Pact."
+    )
 }
 
 extension InboxMessage {
@@ -22,6 +32,7 @@ extension InboxMessage {
     func text(contact label: String, selected: Bool) -> LocalizedStringResource {
         switch self {
         case .failed(let failure): failure.journalMessage
+        case .noMatch: noMatchReason
         case .expired:
             requestsText(
                 "The request or answer is no longer available. If you still need it, start a new request or ask for one."

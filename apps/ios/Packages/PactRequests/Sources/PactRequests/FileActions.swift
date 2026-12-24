@@ -60,6 +60,7 @@
 
     /// Why a second file did not open.
     struct FileWaitingNote: View {
+        static let row = "inbox.fileWaiting"
         let directory: SavedInbox
 
         var body: some View {
@@ -69,12 +70,26 @@
                         "A file is already waiting. Finish or discard it, then open the new file."
                     )
                 )
+                .id(Self.row)
+            }
+        }
+    }
+
+    /// A received file or message, above the contact until the user checks or discards it.
+    struct WaitingFile: View {
+        let directory: SavedInbox?
+        let inbox: InboxModel
+
+        var body: some View {
+            if let directory, directory.pending != nil {
+                FileActions(directory: directory, inbox: inbox)
             }
         }
     }
 
     /// Each sheet belongs to one row. A sheet on the section opens once for each row, then closes.
     struct FileActions: View {
+        static let revocation = "revocation.check"
         let directory: SavedInbox
         var inbox: InboxModel?
         @Environment(\.nearbyScanner) private var scanner
@@ -146,7 +161,8 @@
                     preview = await directory.previewRevocation(pending.packet)
                 }
             }
-            .accessibilityIdentifier("revocation.check")
+            .id(Self.revocation)
+            .accessibilityIdentifier(Self.revocation)
             .modifier(
                 RevocationConfirmation(model: directory, preview: $preview) {
                     directory.pending = nil

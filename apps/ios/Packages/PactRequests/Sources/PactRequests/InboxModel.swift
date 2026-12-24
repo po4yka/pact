@@ -31,7 +31,7 @@ public final class InboxModel {
     /// True when the answer of this device is ready to send again.
     public private(set) var answer = false
     /// The message above the rows.
-    public private(set) var message: InboxMessage?
+    public internal(set) var message: InboxMessage?
     /// The current screen.
     public private(set) var route = InboxRoute.inbox
     /// The flow of the open review.

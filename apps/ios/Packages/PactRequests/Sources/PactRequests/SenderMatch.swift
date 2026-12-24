@@ -47,15 +47,21 @@
 
         /// Why the user cannot check the waiting capsule.
         var senderNotice: LocalizedStringResource? {
-            if senderMatch == .unknown || senderRemoved {
-                return requestsText(
-                    "This message does not match a contact on this phone. It can be old, or it can be for another phone. Ask the sender for a new message from Pact."
-                )
-            }
+            if senderMatch == .unknown || senderRemoved { return noMatchReason }
             guard senderPaused else { return nil }
             return requestsText(
                 "Requests with this contact are paused. You cannot send requests or check files for this contact."
             )
+        }
+
+        /// The row that the user must see while a file or a message waits. A change of the value
+        /// scrolls the list.
+        var waitingRow: String? {
+            guard let pending else { return nil }
+            if fileWaiting { return FileWaitingNote.row }
+            if pending.revocation { return FileActions.revocation }
+            if senderNotice != nil { return SenderRows.notice }
+            return sender == nil ? nil : SenderRows.contact
         }
 
         /// Selects the contact that the capsule names. The user must still start the check. A draft
@@ -99,20 +105,24 @@
         }
 
         /// Opens a pasted or scanned capsule for the selected contact. A capsule of another contact
-        /// never goes to this one: it waits until the user sees its contact.
+        /// never goes to this one: it waits until the user sees its contact. A capsule without a
+        /// match does not go to the core, whose refusal looks like a failure of the open request.
         func open(_ capsule: Data, in inbox: InboxModel) async {
             invalidFile = false
+            inbox.message = nil
             guard case .sender(let id) = await readOperation(.sender(capsule)) else {
                 if self.inbox === inbox { invalidFile = true }
                 return
             }
-            if self.inbox === inbox, canSwitch, inbox.route == .inbox,
-                id == nil || id == inbox.selectedContact?.id
-            {
-                await inbox.verify(capsule)
-            } else {
-                keep(capsule)
+            guard self.inbox === inbox, canSwitch, inbox.route == .inbox else {
+                return keep(capsule)
             }
+            guard let id else {
+                inbox.message = .noMatch
+                return
+            }
+            guard id == inbox.selectedContact?.id else { return keep(capsule) }
+            await inbox.verify(capsule)
         }
     }
 
@@ -132,16 +142,23 @@
         }
     }
 
-    /// Scrolls the directory to the reason, because the user can paste at the end of a long list.
-    struct SenderNoticeScroll: ViewModifier {
-        let directory: SavedInbox
+    /// Scrolls the list to the waiting file or message and to the message of the inbox. They are at
+    /// the top, and the user can paste at the end of a long list.
+    struct WaitingRowScroll: ViewModifier {
+        let directory: SavedInbox?
+        var message: InboxMessage?
 
         func body(content: Content) -> some View {
             ScrollViewReader { proxy in
-                content.task(id: directory.senderNotice == nil) {
-                    guard directory.senderNotice != nil else { return }
-                    proxy.scrollTo(SenderRows.notice, anchor: .center)
-                }
+                content
+                    .task(id: directory?.waitingRow) {
+                        guard let row = directory?.waitingRow else { return }
+                        proxy.scrollTo(row, anchor: .center)
+                    }
+                    .task(id: message) {
+                        guard message != nil else { return }
+                        proxy.scrollTo(InboxScreen.messageRow, anchor: .center)
+                    }
             }
         }
     }
@@ -149,13 +166,14 @@
     /// The contact of the waiting capsule and the check that the user starts.
     struct SenderRows: View {
         static let notice = "inbox.senderNotice"
+        static let contact = "inbox.sender"
         let directory: SavedInbox
         let inbox: InboxModel?
 
         var body: some View {
             if let contact = directory.sender {
                 if let alias = contact.localAlias { Text(verbatim: alias).font(.headline) }
-                Text(verbatim: contact.name).font(.headline)
+                Text(verbatim: contact.name).font(.headline).id(Self.contact)
                 Text(verbatim: contact.fingerprint.inValueOrder()).font(.caption.monospaced())
                 if directory.senderPaused {
                     notice
