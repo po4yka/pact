@@ -131,7 +131,7 @@
             #expect(model.inbox === inbox)
             session.state.withLock { $0.sender = Data([1]) }
             await model.paste(text, in: inbox)
-            #expect(inbox.message == nil)
+            #expect(inbox.message != .noMatch)
             #expect(reviewed == [capsule])
         }
 

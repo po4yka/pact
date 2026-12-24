@@ -4,9 +4,10 @@ import SwiftUI
 import Testing
 import UIKit
 
-/// The labels that SwiftUI gives to VoiceOver, with the rows of a list from top to bottom. SwiftUI
-/// makes no accessibility elements while no accessibility client runs. The function has no
-/// suspension point, so no other test of the main actor sees the changed state.
+/// The labels that SwiftUI gives to VoiceOver, with the rows of a list from top to bottom. A list
+/// makes no rows without a window, and SwiftUI makes no accessibility elements while no
+/// accessibility client runs. The function has no suspension point, so no other test of the main
+/// actor sees the changed state.
 @MainActor
 func accessibilityLabels(of view: some View, height: CGFloat = 200) throws -> [String] {
     let library = unsafe dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW)
@@ -24,7 +25,11 @@ func accessibilityLabels(of view: some View, height: CGFloat = 200) throws -> [S
     let host = UIHostingController(rootView: view)
     let hosted = try #require(host.view)
     hosted.frame = CGRect(x: 0, y: 0, width: 440, height: height)
-    hosted.layoutIfNeeded()
+    let window = UIWindow(frame: hosted.frame)
+    window.rootViewController = host
+    window.isHidden = false
+    defer { window.isHidden = true }
+    window.layoutIfNeeded()
     if let list = firstList(in: hosted) {
         list.layoutIfNeeded()
         return list.visibleCells.sorted { $0.frame.minY < $1.frame.minY }.flatMap(labels(in:))
