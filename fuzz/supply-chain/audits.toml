@@ -1,4 +1,9 @@
 
 # cargo-vet audits file
 
-[audits]
+[[audits.smallvec]]
+who = "Toto (AI-assisted review, owner-authorized)"
+criteria = "safe-to-run"
+delta = "1.16.6 -> 1.16.7"
+importable = false
+notes = "Pact-local delta review from the owner-approved 1.16.6 exemption; not a full audit of that baseline or certification for other feature graphs. Published crate hashes and manifest inspected; drain/drop ownership and unwind invariants reviewed. The upstream test suite passed, including Miri; an additional boundary test failed outside the permitted feature graph. All optional features are excluded from this audit; shared deny.toml requires exactly zero smallvec features in all three workspaces. This record is non-importable and must be revisited if the guard or dependency changes."
