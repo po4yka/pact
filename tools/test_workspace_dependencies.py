@@ -70,6 +70,18 @@ class StoreIsolationTest(unittest.TestCase):
                 self.assertNotIn("--store-path", script.read_text())
 
 
+    def test_local_smallvec_audit_requires_the_featureless_graph(self) -> None:
+        root = tomllib.loads((workspace_dependencies.ROOT / "deny.toml").read_text())
+        self.assertTrue(root["graph"]["all-features"])
+        self.assertIn({"crate": "smallvec", "allow": [], "exact": True}, root["bans"]["features"])
+        for workspace in WORKSPACES:
+            with self.subTest(workspace=workspace.name):
+                audits = tomllib.loads((workspace / "supply-chain" / "audits.toml").read_text())
+                local = next(a for a in audits["audits"]["smallvec"] if a.get("delta") == "1.16.6 -> 1.16.7")
+                self.assertIs(local["importable"], False)
+                criteria = "safe-to-run" if workspace.name == "fuzz" else "safe-to-deploy"
+                self.assertEqual(local["criteria"], criteria)
+
     def test_fuzz_store_sets_safe_to_run_for_pact_fuzz(self) -> None:
         config = tomllib.loads((WORKSPACES[2] / "supply-chain" / "config.toml").read_text())
         self.assertEqual(config["policy"]["pact-fuzz"]["criteria"], "safe-to-run")

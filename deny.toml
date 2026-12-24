@@ -49,6 +49,11 @@ deny = [
   { crate = "openssl-sys", reason = "Not a selected cryptographic library (CRYPTOGRAPHY.md §14)" },
 ]
 
+[[bans.features]]
+crate = "smallvec"
+allow = []
+exact = true
+
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
