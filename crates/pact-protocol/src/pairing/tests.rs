@@ -5,6 +5,7 @@
 use ml_dsa::{MlDsa87, SigningKey};
 use p256::ecdsa::signature::Signer;
 use pact_crypto::secret::SecretBytes;
+use pact_crypto::signature::MlDsa87PublicKey;
 use pact_trust::{
     ApprovalPermission, DeviceEntry, DeviceKeyBundle, Domain, IdentityPolicy, RelationshipPolicy,
     SigningKeys, TrustState,
@@ -27,38 +28,47 @@ const DOMAIN: Domain = Domain::PRODUCTION;
 const INVALID: ErrorCategory = ErrorCategory::InvalidEvidence;
 const MALFORMED: ErrorCategory = ErrorCategory::MalformedInput;
 
-/// The expanded keys are large, so a test does not keep them on its stack.
-type KeyPair = Box<(p256::ecdsa::SigningKey, SigningKey<MlDsa87>)>;
+/// The seed of the two signing keys of one purpose.
+struct Keys(u8);
+
+impl Keys {
+    fn classic(&self) -> p256::ecdsa::SigningKey {
+        p256::ecdsa::SigningKey::from_slice(&[self.0; 32]).unwrap()
+    }
+
+    /// The expanded key is large, so a test does not keep it on its stack.
+    fn quantum(&self) -> Box<SigningKey<MlDsa87>> {
+        Box::new(SigningKey::<MlDsa87>::from_seed(&[self.0; 32].into()))
+    }
+
+    /// Miri makes ML-DSA-87 keys too slowly, so it gets a fixed value that
+    /// verifies no signature. The tests that need a signature do not run there.
+    fn public(&self) -> SigningKeys {
+        let quantum = if cfg!(miri) {
+            vec![self.0; MlDsa87PublicKey::LEN]
+        } else {
+            let keys = self.quantum();
+            keys.expanded_key().verifying_key().encode().to_vec()
+        };
+        let classic = self.classic();
+        let classic = classic.verifying_key().to_sec1_point(false);
+        SigningKeys::new(classic.as_bytes(), &quantum, 1).unwrap()
+    }
+}
 
 /// A device with test keys. All its values come from `seed`.
 struct Device {
-    management: KeyPair,
-    approval: KeyPair,
+    management: Keys,
+    approval: Keys,
     party: Party,
-}
-
-fn key_pair(seed: u8) -> KeyPair {
-    Box::new((
-        p256::ecdsa::SigningKey::from_slice(&[seed; 32]).unwrap(),
-        SigningKey::<MlDsa87>::from_seed(&[seed; 32].into()),
-    ))
-}
-
-fn public(keys: &KeyPair) -> SigningKeys {
-    SigningKeys::new(
-        keys.0.verifying_key().to_sec1_point(false).as_bytes(),
-        &keys.1.expanded_key().verifying_key().encode(),
-        1,
-    )
-    .unwrap()
 }
 
 fn bundle(seed: u8) -> DeviceKeyBundle {
     DeviceKeyBundle {
         device: DeviceId::from_bytes([seed; 32]),
         epoch: DeviceEpoch::new(1),
-        management: public(&key_pair(seed)),
-        approval: public(&key_pair(seed.wrapping_add(1))),
+        management: Keys(seed).public(),
+        approval: Keys(seed.wrapping_add(1)).public(),
         encryption_version: 1,
         encryption: vec![seed; DeviceKeyBundle::ENCRYPTION_KEY_LEN],
         confirmation: None,
@@ -109,8 +119,8 @@ fn device(seed: u8) -> Device {
     )
     .unwrap();
     Device {
-        management: key_pair(seed),
-        approval: key_pair(seed.wrapping_add(1)),
+        management: Keys(seed),
+        approval: Keys(seed.wrapping_add(1)),
         party,
     }
 }
@@ -138,13 +148,13 @@ struct Signed {
 }
 
 impl Signed {
-    fn new(message: &[u8], keys: &KeyPair) -> Self {
-        let signature: p256::ecdsa::Signature = keys.0.sign(message);
+    fn new(message: &[u8], keys: &Keys) -> Self {
+        let signature: p256::ecdsa::Signature = keys.classic().sign(message);
         Self {
             message: message.to_vec(),
             classic: signature.normalize_s().to_bytes().to_vec(),
             quantum: keys
-                .1
+                .quantum()
                 .expanded_key()
                 .sign_deterministic(message, &[])
                 .unwrap()
