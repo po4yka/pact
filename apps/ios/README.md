@@ -144,7 +144,7 @@ After pairing, create a signed revocation for your own device. Save it separatel
 
 ### Display and text size checks
 
-- In a compact window, check the first code pair at the largest Dynamic Type size. In a contact row, check that the source of the device name, the name and the fingerprint wrap in full.
+- In a compact window, check the first code pair at the largest Dynamic Type size. In a contact row, check that the source of the device name, the name and the fingerprint wrap in full, and that no group of four characters breaks.
 - On iPhone Duo, check the outer screen, a partial fold and the open display. When the system reports a vertical division with enough space on both sides, keep the QR code on one panel and the instructions on the other. While reading a request or comparing codes, check that the same row stays visible after a resize. Repeat the display change while editing a payment and a remote check. Verify that the values survive a display change. The archive key field has a separate lifetime in its sheet.
 - Inspect the complete amount and currency in both decision buttons and on the confirmation sheet. Scroll to the last action before checking for clipping. Compare the actual image with the accessibility audit.
 

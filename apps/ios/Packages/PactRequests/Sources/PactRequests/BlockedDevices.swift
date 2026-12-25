@@ -16,7 +16,11 @@
                 Section {
                     ForEach(blocked) { device in
                         VStack(alignment: .leading, spacing: 6) {
-                            DeviceIdentity(name: device.name, fingerprint: device.fingerprint)
+                            DeviceIdentity(
+                                name: device.name,
+                                fingerprint: device.fingerprint,
+                                large: false
+                            )
                         }
                         .privacySensitive()
                         RemoveDevice(model: model, device: device)

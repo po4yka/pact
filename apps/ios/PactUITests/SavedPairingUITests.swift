@@ -72,19 +72,32 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         if configuration.russian { app.tabBars.buttons.element(boundBy: 2).tap() }
         pair(app, configuration)
         let entry = element(app, "directory.openContact")
-        XCTAssertTrue(entry.waitForExistence(timeout: Self.pairingTimeout))
         let mark = configuration.russian ? "Новый контакт" : "New contact"
-        XCTAssertTrue(entry.label.contains(mark), entry.label)
-        XCTAssertTrue(entry.label.contains("Test iPhone"), entry.label)
-        XCTAssertTrue(entry.isHittable, "The list scrolls to the new contact")
+        let marked = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", mark)).firstMatch
+        XCTAssertTrue(marked.waitForExistence(timeout: Self.pairingTimeout))
+        XCTAssertTrue(marked.isHittable, "The list scrolls to the new contact")
+        XCTAssertTrue(app.buttons["fingerprint.copy"].firstMatch.exists)
         capture(app, name: "new-contact-\(configuration.name)")
         try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
         if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.upperRows) }
+        let page = app.windows.firstMatch
+        page.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(
+            forDuration: 0.1,
+            thenDragTo: page.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)),
+            withVelocity: .slow,
+            thenHoldForDuration: 0.3
+        )
+        try auditInPlace(app, for: .contrast)
+        if configuration.isEnglishAtDefaultSize {
+            checkInClearView(app, ["Contact details and history"])
+        }
 
         app.tabBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons.element(boundBy: 1).tap()
-        XCTAssertTrue(entry.waitForExistence(timeout: Self.timeout))
-        XCTAssertTrue(entry.label.contains(mark), entry.label)
+        XCTAssertTrue(marked.waitForExistence(timeout: Self.timeout))
+        scrollTo(entry, in: app)
+        XCTAssertEqual(entry.value as? String, "Test iPhone")
 
         let revocation =
             configuration.russian
@@ -100,7 +113,6 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     /// The rows in clear view after the pairing, and the rows in clear view at the end of the list.
     private static let upperRows = [
         "History", "Pair with a contact", "Add a contact remotely", "Open requests",
-        "Contact details and history",
     ]
     private static let lowerRows = [
         "Open a .pact file", "Receive via Bluetooth", "Devices and settings", "Trust circle",
@@ -111,7 +123,8 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     /// Audits the page without a scroll. The page is longer than two screens, so a scroll of
     /// `auditInClearView` puts other rows below the bars, and they fail there. This audit ignores
     /// the contrast of an element that is not fully between the bars. `checkInClearView` checks that
-    /// each row of `upperRows` and `lowerRows` is there at its stop.
+    /// each row of `upperRows` and `lowerRows` is there at its stop. The row "Contact details and
+    /// history" is near the tab bar after the pairing, thus it has a stop of its own.
     @MainActor
     private func auditInPlace(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType) throws
     {
