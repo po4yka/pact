@@ -160,10 +160,13 @@
     <string name="book_title">ผู้ติดต่อ</string>
     <string name="book_devices" tools:ignore="DuplicateStrings">อุปกรณ์ที่จับคู่</string>
     <string name="book_continue">อุปกรณ์ที่เลือก · %1$s</string>
-    <string name="book_locked">ผู้ติดต่อและคำขอล็อกอยู่ ยืนยันตัวตนของคุณเพื่อเปิด</string>
+    <string name="book_locked">ผู้ติดต่อและคำขอล็อกอยู่</string>
+    <string name="book_locked_body">ปลดล็อกเพื่อจับคู่กับผู้ติดต่อรายแรกหรือเปิดรายการที่บันทึกไว้</string>
+    <string name="book_locked_confirm">ยืนยันตัวตนของคุณเพื่อเปิด</string>
+    <string name="book_none">ยังไม่มีผู้ติดต่อ</string>
     <string name="book_select">เลือกอุปกรณ์ที่จับคู่เพื่อส่งและรับคำขอ</string>
     <string name="book_check_history">ปลดล็อกและตรวจสอบประวัติ</string>
-    <string name="book_open">เปิดผู้ติดต่อที่บันทึกไว้</string>
+    <string name="book_open">ปลดล็อกผู้ติดต่อและคำขอ</string>
     <string name="book_abandon">ปิดโดยไม่ตอบ</string>
     <string name="book_abandon_body">ปิดการตรวจดูนี้บนโทรศัพท์เครื่องนี้หรือไม่ คุณจะตอบภายหลังไม่ได้ อีกฝ่ายจะไม่ได้รับการตัดสินใจ</string>
     <string name="book_cancel">ยกเลิกคำขอในเครื่อง</string>
@@ -185,7 +188,7 @@
     <string name="arrival_unknown">ข้อความนี้ไม่ตรงกับผู้ติดต่อใดในโทรศัพท์เครื่องนี้ อาจเป็นข้อความเก่าหรือเป็นข้อความสำหรับโทรศัพท์เครื่องอื่น ขอให้ผู้ส่งส่งข้อความใหม่จาก Pact</string>
     <string name="arrival_close">ปิด</string>
     <string name="book_request_failed">Pact สร้างคำขอไม่ได้ ตรวจสอบอุปกรณ์ที่เลือกและคำขอปัจจุบันของอุปกรณ์นั้น</string>
-    <string name="book_failed">Pact ยืนยันการเปลี่ยนแปลงไม่ได้ เปิดผู้ติดต่อที่บันทึกไว้เพื่อตรวจสอบสถานะปัจจุบัน</string>
+    <string name="book_failed">ไม่ทราบผลลัพธ์ ปลดล็อกแล้วตรวจสอบสถานะที่บันทึกไว้</string>
     <string name="book_revoked">Pact บล็อกอุปกรณ์บนโทรศัพท์เครื่องนี้แล้ว</string>
     <string name="book_removed">Pact นำอุปกรณ์ออกจากโทรศัพท์เครื่องนี้แล้ว</string>
     <string name="blocked_title">อุปกรณ์ที่บล็อก</string>

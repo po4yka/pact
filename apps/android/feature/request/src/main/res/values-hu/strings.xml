@@ -161,10 +161,13 @@
     <string name="book_title">Névjegyek</string>
     <string name="book_devices">Párosított eszközök</string>
     <string name="book_continue">Kiválasztott eszköz · %1$s</string>
-    <string name="book_locked">A névjegyek és a kérések zárolva vannak. A megnyitásukhoz erősítse meg a személyazonosságát.</string>
+    <string name="book_locked">A névjegyek és a kérések zárolva vannak</string>
+    <string name="book_locked_body">Oldja fel őket az első névjegy párosításához vagy a mentettek megnyitásához.</string>
+    <string name="book_locked_confirm">A megnyitásukhoz erősítse meg a személyazonosságát.</string>
+    <string name="book_none">Még nincsenek névjegyek</string>
     <string name="book_select">Kérések küldéséhez és fogadásához válasszon egy párosított eszközt.</string>
     <string name="book_check_history">Feloldás és előzmények ellenőrzése</string>
-    <string name="book_open">Mentett névjegyek megnyitása</string>
+    <string name="book_open">Névjegyek és kérések feloldása</string>
     <string name="book_abandon">Lezárás válasz nélkül</string>
     <string name="book_abandon_body">Bezárja ezt az áttekintést ezen a telefonon? Később nem tud válaszolni. A másik személy nem kap döntést.</string>
     <string name="book_cancel">Kérés megszakítása csak ezen az eszközön</string>
@@ -186,7 +189,7 @@
     <string name="arrival_unknown">Ez az üzenet ezen a telefonon egyik névjeggyel sem egyezik. Lehet, hogy régi, vagy egy másik telefonnak szól. Kérjen a feladótól új üzenetet a Pactból.</string>
     <string name="arrival_close">Bezárás</string>
     <string name="book_request_failed">A Pact nem tudta létrehozni a kérést. Ellenőrizze a kiválasztott eszközt és a jelenlegi kéréseit.</string>
-    <string name="book_failed">A Pact nem tudta megerősíteni a módosítást. Nyissa meg a mentett névjegyeket az aktuális állapot ellenőrzéséhez.</string>
+    <string name="book_failed">Az eredmény ismeretlen. Oldja fel a zárolást, és ellenőrizze a mentett állapotot.</string>
     <string name="book_revoked">A Pact letiltotta az eszközt ezen a telefonon.</string>
     <string name="book_removed">A Pact eltávolította az eszközt erről a telefonról.</string>
     <string name="blocked_title">Letiltott eszközök</string>

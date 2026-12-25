@@ -52,32 +52,21 @@ private fun DirectoryTools(actions: SavedActions, book: ContactBook) {
 
 internal fun LazyListScope.savedActions(
     model: InboxModel,
-    book: ContactBook?,
+    book: ContactBook,
     state: InboxState,
     actions: SavedActions,
     filter: DirectoryFilter,
 ) {
     val directory = actions.directory
     val tools = actions.tools
-    if (book == null) {
-        item {
-            TextButton(model::unlock, Modifier.padding(horizontal = 16.dp)) {
-                Text(
-                    stringResource(
-                        if (state.checkHistoryAfterUnlock) R.string.book_check_history
-                        else R.string.book_open,
-                    ),
-                )
-            }
-        }
-        return
-    }
+    val empty = directory && book.devices.isEmpty()
+    if (empty) item { EmptyDirectory(if (actions.canPair) model::startPairing else null) }
     if (!directory && tools != null) item { DirectoryTools(actions, book) }
     if (directory) item { HistoryAction(model, state.historyCount) }
     if (state.hasContact && !directory) {
         item { key(book) { SelectedContactActions(model, book, state) } }
     }
-    if (actions.canPair && (state.hasContact || directory)) {
+    if (actions.canPair && !empty && (state.hasContact || directory)) {
         item {
             OutlinedButton(
                 model::startPairing,
@@ -88,8 +77,7 @@ internal fun LazyListScope.savedActions(
         }
     }
     if (directory && tools != null) item { DirectoryTools(actions, book) }
-    if (directory && book.devices.isEmpty())
-        item { PhoneLossGuide(true, Modifier.padding(horizontal = 16.dp)) }
+    if (empty) item { PhoneLossGuide(true, Modifier.padding(horizontal = 16.dp)) }
     savedDevices(model, book, if (directory) filter else null, actions.openRequests)
     if (directory) blockedDevices(model, book)
     if (!directory) item { HistoryAction(model, state.historyCount) }

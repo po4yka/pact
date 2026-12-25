@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Замкнути сховище</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Замкнути сховище</string>
     <string name="preview_payment">Переглянути запит на платіж</string>
-    <string name="contacts_prompt_title">Відкрити збережені контакти</string>
+    <string name="contacts_prompt_title">Відімкнути контакти та запити</string>
     <string name="tab_examples">Приклади</string>
     <string name="tab_codes">Коди</string>
     <string name="tab_settings">Налаштування</string>

@@ -161,10 +161,13 @@
     <string name="book_title">Contacts</string>
     <string name="book_devices">Paired devices</string>
     <string name="book_continue">Selected device · %1$s</string>
-    <string name="book_locked">Contacts and requests are locked. Confirm your identity to open them.</string>
+    <string name="book_locked">Contacts and requests are locked</string>
+    <string name="book_locked_body">Unlock them to pair with your first contact or to open saved ones.</string>
+    <string name="book_locked_confirm">Confirm your identity to open them.</string>
+    <string name="book_none">No contacts yet</string>
     <string name="book_select">Select a paired device to send and receive requests.</string>
     <string name="book_check_history">Unlock and check history</string>
-    <string name="book_open">Open saved contacts</string>
+    <string name="book_open">Unlock contacts and requests</string>
     <string name="book_abandon">Close without answering</string>
     <string name="book_abandon_body">Close this review on this phone? You cannot reply later. The other person will receive no decision.</string>
     <string name="book_cancel">Cancel request locally</string>
@@ -186,7 +189,7 @@
     <string name="arrival_unknown">This message does not match a contact on this phone. It can be old, or it can be for another phone. Ask the sender for a new message from Pact.</string>
     <string name="arrival_close">Close</string>
     <string name="book_request_failed">Pact could not create the request. Check the selected device and its current requests.</string>
-    <string name="book_failed">Pact could not confirm the change. Open saved contacts to check the current state.</string>
+    <string name="book_failed">Result unknown. Unlock and check the saved state.</string>
     <string name="book_revoked">Pact blocked the device on this phone.</string>
     <string name="book_removed">Pact removed the device from this phone.</string>
     <string name="blocked_title">Blocked devices</string>

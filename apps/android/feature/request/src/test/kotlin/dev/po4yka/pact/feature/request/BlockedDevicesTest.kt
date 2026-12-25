@@ -41,7 +41,7 @@ class BlockedDevicesTest {
             model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
             Themed { RequestsHost(model, directory = true) }
         }
-        compose.onNodeWithText("Open saved contacts").performClick()
+        compose.onNodeWithText("Unlock contacts and requests").performClick()
     }
 
     private fun scrollTo(text: String) =

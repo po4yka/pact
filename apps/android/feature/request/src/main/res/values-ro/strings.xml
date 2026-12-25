@@ -162,10 +162,13 @@
     <string name="book_title">Contacte</string>
     <string name="book_devices">Dispozitive asociate</string>
     <string name="book_continue">Dispozitiv selectat · %1$s</string>
-    <string name="book_locked">Contactele și cererile sunt încuiate. Confirmă-ți identitatea pentru a le deschide.</string>
+    <string name="book_locked">Contactele și cererile sunt încuiate</string>
+    <string name="book_locked_body">Descuie-le pentru a face asocierea cu primul contact sau pentru a le deschide pe cele salvate.</string>
+    <string name="book_locked_confirm">Confirmă-ți identitatea pentru a le deschide.</string>
+    <string name="book_none">Încă nu există contacte</string>
     <string name="book_select">Selectează un dispozitiv asociat pentru a trimite și a primi cereri.</string>
     <string name="book_check_history">Descuie și verifică istoricul</string>
-    <string name="book_open">Deschide contactele salvate</string>
+    <string name="book_open">Descuie contactele și cererile</string>
     <string name="book_abandon">Închide fără a răspunde</string>
     <string name="book_abandon_body">Închizi această revizuire pe acest telefon? Nu vei mai putea răspunde. Cealaltă persoană nu va primi nicio decizie.</string>
     <string name="book_cancel">Anulează cererea local</string>
@@ -187,7 +190,7 @@
     <string name="arrival_unknown">Acest mesaj nu corespunde niciunui contact de pe acest telefon. Poate fi vechi sau poate fi destinat altui telefon. Cere-i expeditorului un mesaj nou din Pact.</string>
     <string name="arrival_close">Închide</string>
     <string name="book_request_failed">Pact nu a putut crea cererea. Verifică dispozitivul selectat și cererile lui curente.</string>
-    <string name="book_failed">Pact nu a putut confirma modificarea. Deschide contactele salvate pentru a verifica starea curentă.</string>
+    <string name="book_failed">Rezultat necunoscut. Descuie și verifică starea salvată.</string>
     <string name="book_revoked">Pact a blocat dispozitivul pe acest telefon.</string>
     <string name="book_removed">Pact a eliminat dispozitivul de pe acest telefon.</string>
     <string name="blocked_title">Dispozitive blocate</string>

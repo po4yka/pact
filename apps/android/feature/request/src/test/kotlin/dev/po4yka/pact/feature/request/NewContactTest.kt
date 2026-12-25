@@ -151,7 +151,6 @@ private fun NewContactDirectory(book: ContactBook) {
         model.inboxActions(book, true, null),
         directory = true,
         durable = true,
-        unlocked = true,
         list = list,
     ) {
         savedActions(

@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">قفل الخزنة</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">قفل الخزنة</string>
     <string name="preview_payment">معاينة طلب دفع</string>
-    <string name="contacts_prompt_title">فتح جهات الاتصال المحفوظة</string>
+    <string name="contacts_prompt_title">فتح قفل جهات الاتصال والطلبات</string>
     <string name="tab_examples">الأمثلة</string>
     <string name="tab_codes">الرموز</string>
     <string name="tab_settings">الإعدادات</string>

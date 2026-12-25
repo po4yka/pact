@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short">Széf zárolása</string>
     <string name="shortcut_lock_long">A széf zárolása</string>
     <string name="preview_payment">Fizetési kérés előnézete</string>
-    <string name="contacts_prompt_title">Mentett névjegyek megnyitása</string>
+    <string name="contacts_prompt_title">Névjegyek és kérések feloldása</string>
     <string name="tab_examples">Példák</string>
     <string name="tab_codes">Kódok</string>
     <string name="tab_settings">Beállítások</string>

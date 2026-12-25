@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">鎖定保險庫</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">鎖定保險庫</string>
     <string name="preview_payment">預覽付款請求</string>
-    <string name="contacts_prompt_title">開啟已儲存的聯絡人</string>
+    <string name="contacts_prompt_title">解鎖聯絡人和請求</string>
     <string name="tab_examples">範例</string>
     <string name="tab_codes">代碼</string>
     <string name="tab_settings">設定</string>

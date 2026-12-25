@@ -162,10 +162,13 @@
     <string name="book_title">Contatos</string>
     <string name="book_devices">Dispositivos emparelhados</string>
     <string name="book_continue">Dispositivo selecionado · %1$s</string>
-    <string name="book_locked">Os contatos e as solicitações estão trancados. Confirme sua identidade para abri-los.</string>
+    <string name="book_locked">Os contatos e as solicitações estão trancados</string>
+    <string name="book_locked_body">Destranque-os para emparelhar com seu primeiro contato ou para abrir os salvos.</string>
+    <string name="book_locked_confirm">Confirme sua identidade para abri-los.</string>
+    <string name="book_none">Nenhum contato ainda</string>
     <string name="book_select">Selecione um dispositivo emparelhado para enviar e receber solicitações.</string>
     <string name="book_check_history">Destrancar e conferir o histórico</string>
-    <string name="book_open">Abrir contatos salvos</string>
+    <string name="book_open">Destrancar contatos e solicitações</string>
     <string name="book_abandon">Fechar sem responder</string>
     <string name="book_abandon_body">Fechar esta revisão neste celular? Não será possível responder depois. A outra pessoa não vai receber nenhuma decisão.</string>
     <string name="book_cancel">Cancelar a solicitação localmente</string>
@@ -187,7 +190,7 @@
     <string name="arrival_unknown">Esta mensagem não corresponde a nenhum contato neste celular. Ela pode ser antiga ou ser para outro celular. Peça ao remetente uma nova mensagem do Pact.</string>
     <string name="arrival_close">Fechar</string>
     <string name="book_request_failed">O Pact não conseguiu criar a solicitação. Confira o dispositivo selecionado e as solicitações atuais dele.</string>
-    <string name="book_failed">O Pact não conseguiu confirmar a alteração. Abra os contatos salvos para conferir o estado atual.</string>
+    <string name="book_failed">Resultado desconhecido. Destranque e confira o estado salvo.</string>
     <string name="book_revoked">O Pact bloqueou o dispositivo neste celular.</string>
     <string name="book_removed">Dispositivo removido deste celular.</string>
     <string name="blocked_title">Dispositivos bloqueados</string>

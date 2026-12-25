@@ -160,10 +160,13 @@
     <string name="book_title">聯絡人</string>
     <string name="book_devices" tools:ignore="DuplicateStrings">配對的裝置</string>
     <string name="book_continue">選取的裝置 · %1$s</string>
-    <string name="book_locked">聯絡人和請求已鎖定。請確認身分以開啟。</string>
+    <string name="book_locked">聯絡人和請求已鎖定</string>
+    <string name="book_locked_body">解鎖後即可與第一位聯絡人配對或開啟已儲存的聯絡人。</string>
+    <string name="book_locked_confirm">請確認身分以開啟。</string>
+    <string name="book_none">還沒有聯絡人</string>
     <string name="book_select">選取配對的裝置以傳送和接收請求。</string>
     <string name="book_check_history">解鎖並查看紀錄</string>
-    <string name="book_open">開啟已儲存的聯絡人</string>
+    <string name="book_open">解鎖聯絡人和請求</string>
     <string name="book_abandon">不回覆並關閉</string>
     <string name="book_abandon_body">要在此手機上關閉此檢視嗎？之後無法回覆。對方不會收到任何決定。</string>
     <string name="book_cancel">在本機取消請求</string>
@@ -185,7 +188,7 @@
     <string name="arrival_unknown">此訊息與這支手機上的任何聯絡人都不相符。它可能是舊訊息，或是要傳給另一支手機的訊息。請傳送者從 Pact 傳送新的訊息。</string>
     <string name="arrival_close">關閉</string>
     <string name="book_request_failed">Pact 無法建立請求。請檢查選取的裝置及其目前的請求。</string>
-    <string name="book_failed">Pact 無法確認變更。請開啟已儲存的聯絡人以查看目前狀態。</string>
+    <string name="book_failed">結果不明。請解鎖並查看已儲存的狀態。</string>
     <string name="book_revoked">Pact 已在此手機上封鎖該裝置。</string>
     <string name="book_removed">已從此手機移除裝置。</string>
     <string name="blocked_title">已封鎖的裝置</string>

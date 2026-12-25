@@ -75,9 +75,10 @@ class InboxScreenTest {
     }
 
     @Test
-    fun withoutAContactTheInboxHasOneSentenceAndNoAction() {
+    fun withoutAContactTheInboxHasATitleASentenceAndNoAction() {
         show(InboxState(), "Paired device")
         compose.onNodeWithText("Requests").assertIsDisplayed()
+        compose.onNodeWithText("No contacts yet").assertIsDisplayed()
         compose
             .onNodeWithText("Pair with a contact in person to send and receive requests.")
             .assertIsDisplayed()

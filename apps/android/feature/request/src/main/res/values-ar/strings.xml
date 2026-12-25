@@ -158,10 +158,13 @@
     <string name="book_title">جهات الاتصال</string>
     <string name="book_devices">الأجهزة المقترنة</string>
     <string name="book_continue">الجهاز المحدد · \u2068%1$s\u2069</string>
-    <string name="book_locked">جهات الاتصال والطلبات مقفلة. يجب تأكيد هويتك لفتحها.</string>
+    <string name="book_locked">جهات الاتصال والطلبات مقفلة</string>
+    <string name="book_locked_body">يجب فتح قفلها للإقران بأول جهة اتصال أو لفتح المحفوظة منها.</string>
+    <string name="book_locked_confirm">يجب تأكيد هويتك لفتحها.</string>
+    <string name="book_none">لا توجد جهات اتصال بعد</string>
     <string name="book_select">يجب اختيار جهاز مقترن لإرسال الطلبات واستلامها.</string>
     <string name="book_check_history">فتح القفل وفحص السجل</string>
-    <string name="book_open">فتح جهات الاتصال المحفوظة</string>
+    <string name="book_open">فتح قفل جهات الاتصال والطلبات</string>
     <string name="book_abandon">الإغلاق دون رد</string>
     <string name="book_abandon_body">هل يتم إغلاق هذه المراجعة على هذا الهاتف؟ لا يمكنك الرد لاحقًا. لن يتلقى الشخص الآخر أي قرار.</string>
     <string name="book_cancel">إلغاء الطلب محليًا</string>
@@ -183,7 +186,7 @@
     <string name="arrival_unknown">لا تطابق هذه الرسالة أي جهة اتصال على هذا الهاتف. قد تكون قديمة أو مخصصة لهاتف آخر. يجب طلب رسالة Pact جديدة من المرسِل.</string>
     <string name="arrival_close">إغلاق</string>
     <string name="book_request_failed">تعذر على Pact إنشاء الطلب. يجب فحص الجهاز المحدد وطلباته الحالية.</string>
-    <string name="book_failed">تعذر على Pact تأكيد التغيير. يجب فتح جهات الاتصال المحفوظة لفحص الحالة الحالية.</string>
+    <string name="book_failed">النتيجة غير معروفة. يجب فتح القفل وفحص الحالة المحفوظة.</string>
     <string name="book_revoked">حظر Pact الجهاز على هذا الهاتف.</string>
     <string name="book_removed">أزال Pact الجهاز من هذا الهاتف.</string>
     <string name="blocked_title">الأجهزة المحظورة</string>

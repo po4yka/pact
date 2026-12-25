@@ -160,10 +160,13 @@
     <string name="book_title">Kenalan</string>
     <string name="book_devices" tools:ignore="DuplicateStrings">Peranti yang digandingkan</string>
     <string name="book_continue">Peranti dipilih · %1$s</string>
-    <string name="book_locked">Kenalan dan permintaan dikunci. Sahkan identiti anda untuk membukanya.</string>
+    <string name="book_locked">Kenalan dan permintaan dikunci</string>
+    <string name="book_locked_body">Buka kuncinya untuk bergandingan dengan kenalan pertama anda atau membuka kenalan yang disimpan.</string>
+    <string name="book_locked_confirm">Sahkan identiti anda untuk membukanya.</string>
+    <string name="book_none">Belum ada kenalan</string>
     <string name="book_select">Pilih peranti yang digandingkan untuk menghantar dan menerima permintaan.</string>
     <string name="book_check_history">Buka kunci dan semak sejarah</string>
-    <string name="book_open">Buka kenalan yang disimpan</string>
+    <string name="book_open">Buka kunci kenalan dan permintaan</string>
     <string name="book_abandon">Tutup tanpa menjawab</string>
     <string name="book_abandon_body">Tutup semakan ini pada telefon ini? Anda tidak boleh membalas kemudian. Orang yang satu lagi tidak akan menerima keputusan.</string>
     <string name="book_cancel">Batalkan permintaan secara setempat</string>
@@ -185,7 +188,7 @@
     <string name="arrival_unknown">Mesej ini tidak sepadan dengan mana-mana kenalan pada telefon ini. Mesej ini mungkin sudah lama, atau mungkin untuk telefon lain. Minta pengirim menghantar mesej baharu daripada Pact.</string>
     <string name="arrival_close">Tutup</string>
     <string name="book_request_failed">Pact tidak dapat mencipta permintaan. Periksa peranti yang dipilih dan permintaan semasanya.</string>
-    <string name="book_failed">Pact tidak dapat mengesahkan perubahan. Buka kenalan yang disimpan untuk menyemak keadaan semasa.</string>
+    <string name="book_failed">Hasil tidak diketahui. Buka kunci dan periksa keadaan yang disimpan.</string>
     <string name="book_revoked">Pact telah menyekat peranti pada telefon ini.</string>
     <string name="book_removed">Pact telah mengalih keluar peranti daripada telefon ini.</string>
     <string name="blocked_title">Peranti disekat</string>

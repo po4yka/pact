@@ -163,10 +163,13 @@
     <string name="book_title">Контакти</string>
     <string name="book_devices">Пристрої в парі</string>
     <string name="book_continue">Вибраний пристрій · %1$s</string>
-    <string name="book_locked">Контакти й запити замкнено. Підтвердьте свою особу, щоб відкрити їх.</string>
+    <string name="book_locked">Контакти й запити замкнено</string>
+    <string name="book_locked_body">Відімкніть їх, щоб створити пару з першим контактом або відкрити збережені.</string>
+    <string name="book_locked_confirm">Підтвердьте свою особу, щоб відкрити їх.</string>
+    <string name="book_none">Контактів поки немає</string>
     <string name="book_select">Виберіть пристрій у парі, щоб надсилати й отримувати запити.</string>
     <string name="book_check_history">Відімкнути й перевірити історію</string>
-    <string name="book_open">Відкрити збережені контакти</string>
+    <string name="book_open">Відімкнути контакти та запити</string>
     <string name="book_abandon">Закрити без відповіді</string>
     <string name="book_abandon_body">Закрити цей перегляд на цьому телефоні? Пізніше відповісти не вийде. Інша людина не отримає жодного рішення.</string>
     <string name="book_cancel">Скасувати запит локально</string>
@@ -188,7 +191,7 @@
     <string name="arrival_unknown">Це повідомлення не відповідає жодному контакту на цьому телефоні. Можливо, воно застаріле або призначене для іншого телефона. Попросіть відправника надіслати нове повідомлення з Pact.</string>
     <string name="arrival_close">Закрити</string>
     <string name="book_request_failed">Pact не вдалося створити запит. Перевірте вибраний пристрій і його поточні запити.</string>
-    <string name="book_failed">Pact не вдалося підтвердити зміну. Відкрийте збережені контакти, щоб перевірити поточний стан.</string>
+    <string name="book_failed">Результат невідомий. Відімкніть і перевірте збережений стан.</string>
     <string name="book_revoked">Pact заблокував пристрій на цьому телефоні.</string>
     <string name="book_removed">Pact видалив пристрій із цього телефона.</string>
     <string name="blocked_title">Заблоковані пристрої</string>

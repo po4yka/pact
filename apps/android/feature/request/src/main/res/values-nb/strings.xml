@@ -161,10 +161,13 @@
     <string name="book_title">Kontakter</string>
     <string name="book_devices">Parkoblede enheter</string>
     <string name="book_continue">Valgt enhet · %1$s</string>
-    <string name="book_locked">Kontakter og forespørsler er låst. Bekreft identiteten din for å åpne dem.</string>
+    <string name="book_locked">Kontakter og forespørsler er låst</string>
+    <string name="book_locked_body">Lås dem opp for å parkoble med din første kontakt eller åpne lagrede.</string>
+    <string name="book_locked_confirm">Bekreft identiteten din for å åpne dem.</string>
+    <string name="book_none">Ingen kontakter ennå</string>
     <string name="book_select">Velg en parkoblet enhet for å sende og motta forespørsler.</string>
     <string name="book_check_history">Lås opp og kontroller historikken</string>
-    <string name="book_open">Åpne lagrede kontakter</string>
+    <string name="book_open">Lås opp kontakter og forespørsler</string>
     <string name="book_abandon">Lukk uten å svare</string>
     <string name="book_abandon_body">Lukke denne gjennomgangen på denne telefonen? Du kan ikke svare senere. Den andre personen får ingen avgjørelse.</string>
     <string name="book_cancel">Avbryt forespørselen lokalt</string>
@@ -186,7 +189,7 @@
     <string name="arrival_unknown">Meldingen samsvarer ikke med noen kontakt på denne telefonen. Den kan være gammel, eller den kan være til en annen telefon. Be avsenderen om en ny melding fra Pact.</string>
     <string name="arrival_close">Lukk</string>
     <string name="book_request_failed">Pact kunne ikke opprette forespørselen. Kontroller den valgte enheten og de gjeldende forespørslene til den.</string>
-    <string name="book_failed">Pact kunne ikke bekrefte endringen. Åpne lagrede kontakter for å kontrollere gjeldende tilstand.</string>
+    <string name="book_failed">Ukjent resultat. Lås opp og kontroller den lagrede tilstanden.</string>
     <string name="book_revoked">Pact blokkerte enheten på denne telefonen.</string>
     <string name="book_removed">Pact fjernet enheten fra denne telefonen.</string>
     <string name="blocked_title">Blokkerte enheter</string>

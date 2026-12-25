@@ -46,7 +46,7 @@ If you open an invitation without a screen lock, set the lock and open the invit
 
 ## Pair two phones in person
 
-1. Meet the other person. On both phones, open **Contacts**. Select **Unlock contacts and requests** on iPhone or **Open saved contacts** on Android. Authenticate.
+1. Meet the other person. On both phones, open **Contacts**. Select **Unlock contacts and requests**. Authenticate.
 2. Select **Pair with a contact**. If you have saved contacts, answer **Who are you pairing with?**:
    - **A new contact**: the person is not in your list.
    - **A contact who has a new phone**: select the contact. At the end, Pact blocks the earlier phone of this contact.

@@ -146,6 +146,10 @@ private fun InboxRoute(
     target?.let { RevocationDialog(it, model) }
     val arrival by model.arrival.collectAsState()
     arrival?.let { ArrivalDialog(it, model) }
+    if (model.hasDirectory && book == null) {
+        LockedDirectory(state, model::unlock, directory, modifier)
+        return
+    }
     val list = rememberLazyListState()
     NewContactArrival(book, list)
     val kept = if (book == null) null else retainRetainedValuesStoreRegistry()
@@ -156,18 +160,18 @@ private fun InboxRoute(
         modifier,
         directory,
         model.hasDirectory,
-        unlocked = book != null,
         hasDevices = book?.devices?.isNotEmpty() == true,
         list = list,
     ) {
-        if (model.hasDirectory)
+        book?.let {
             savedActions(
                 model,
-                book,
+                it,
                 state,
                 SavedActions(canPair, directory, tools, kept, openRequests),
                 filter,
             )
+        }
     }
 }
 

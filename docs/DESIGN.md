@@ -511,7 +511,7 @@ The mapping names the standard component that each shared component uses.
 | Decision bar | Approve: `.borderedProminent`; others: `.bordered` with the label tint; all `.controlSize(.large)` | Approve: filled `Button`; others: `OutlinedButton`; equal width |
 | Confirmation of an approval | A sheet with the privacy cover on its root | `AlertDialog` |
 | Irreversible management action | `confirmationDialog(_:item:…)` with a destructive button, or an alert on the vault screens. For the block of a contact, the application of a signed revocation and the removal of a saved device, a sheet with the privacy cover on its root | `AlertDialog` |
-| Empty state, locked state, error state | `ContentUnavailableView` or `StatePrompt` | A `Column` with an `Icon` or an illustration, a `Text`, and a `Button` |
+| Empty state, locked state, error state | `ContentUnavailableView` or `StatePrompt` | A `Column` with an `Icon` or an illustration, a `Text`, and a `Button`. The locked contacts and the empty contact list use `StatePrompt` of `:feature:request`, which has no illustration in a window lower than 480 dp |
 | Wait | `ProgressView` | `CircularProgressIndicator` |
 | Root navigation | `TabView`; `NavigationSplitView` in large windows | Navigation suite; list-detail scene (selected, not used yet) |
 | Screen protection | Privacy cover in `PactDesign` | `FLAG_SECURE` on the window |

@@ -161,10 +161,13 @@
     <string name="book_title">Επαφές</string>
     <string name="book_devices">Συζευγμένες συσκευές</string>
     <string name="book_continue">Επιλεγμένη συσκευή · %1$s</string>
-    <string name="book_locked">Οι επαφές και τα αιτήματα είναι κλειδωμένα. Επιβεβαιώστε την ταυτότητά σας για να τα ανοίξετε.</string>
+    <string name="book_locked">Οι επαφές και τα αιτήματα είναι κλειδωμένα</string>
+    <string name="book_locked_body">Ξεκλειδώστε τα για να κάνετε σύζευξη με την πρώτη σας επαφή ή για να ανοίξετε τις αποθηκευμένες.</string>
+    <string name="book_locked_confirm">Επιβεβαιώστε την ταυτότητά σας για να τα ανοίξετε.</string>
+    <string name="book_none">Δεν υπάρχουν ακόμη επαφές</string>
     <string name="book_select">Επιλέξτε μια συζευγμένη συσκευή για να στέλνετε και να λαμβάνετε αιτήματα.</string>
     <string name="book_check_history">Ξεκλείδωμα και έλεγχος ιστορικού</string>
-    <string name="book_open">Άνοιγμα αποθηκευμένων επαφών</string>
+    <string name="book_open">Ξεκλείδωμα επαφών και αιτημάτων</string>
     <string name="book_abandon">Κλείσιμο χωρίς απάντηση</string>
     <string name="book_abandon_body">Να κλείσει αυτή η εξέταση σε αυτό το τηλέφωνο; Δεν θα μπορείτε να απαντήσετε αργότερα. Το άλλο άτομο δεν θα λάβει καμία απόφαση.</string>
     <string name="book_cancel">Τοπική ακύρωση αιτήματος</string>
@@ -186,7 +189,7 @@
     <string name="arrival_unknown">Αυτό το μήνυμα δεν αντιστοιχεί σε καμία επαφή σε αυτό το τηλέφωνο. Μπορεί να είναι παλιό ή να προορίζεται για άλλο τηλέφωνο. Ζητήστε από τον αποστολέα ένα νέο μήνυμα από το Pact.</string>
     <string name="arrival_close">Κλείσιμο</string>
     <string name="book_request_failed">Το Pact δεν μπόρεσε να δημιουργήσει το αίτημα. Ελέγξτε την επιλεγμένη συσκευή και τα τρέχοντα αιτήματά της.</string>
-    <string name="book_failed">Το Pact δεν μπόρεσε να επιβεβαιώσει την αλλαγή. Ανοίξτε τις αποθηκευμένες επαφές για να ελέγξετε την τρέχουσα κατάσταση.</string>
+    <string name="book_failed">Άγνωστο αποτέλεσμα. Ξεκλειδώστε και ελέγξτε την αποθηκευμένη κατάσταση.</string>
     <string name="book_revoked">Το Pact απέκλεισε τη συσκευή σε αυτό το τηλέφωνο.</string>
     <string name="book_removed">Το Pact αφαίρεσε τη συσκευή από αυτό το τηλέφωνο.</string>
     <string name="blocked_title">Αποκλεισμένες συσκευές</string>

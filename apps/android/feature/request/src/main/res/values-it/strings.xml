@@ -162,10 +162,13 @@
     <string name="book_title">Contatti</string>
     <string name="book_devices">Dispositivi abbinati</string>
     <string name="book_continue">Dispositivo selezionato · %1$s</string>
-    <string name="book_locked">Contatti e richieste sono bloccati. Conferma la tua identità per aprirli.</string>
+    <string name="book_locked">Contatti e richieste sono bloccati</string>
+    <string name="book_locked_body">Sbloccali per fare l’abbinamento con il tuo primo contatto o per aprire quelli salvati.</string>
+    <string name="book_locked_confirm">Conferma la tua identità per aprirli.</string>
+    <string name="book_none">Ancora nessun contatto</string>
     <string name="book_select">Seleziona un dispositivo abbinato per inviare e ricevere richieste.</string>
     <string name="book_check_history">Sblocca e controlla la cronologia</string>
-    <string name="book_open">Apri i contatti salvati</string>
+    <string name="book_open">Sblocca contatti e richieste</string>
     <string name="book_abandon">Chiudi senza rispondere</string>
     <string name="book_abandon_body">Vuoi chiudere l’esame della richiesta su questo telefono? Non potrai rispondere più tardi. L’altra persona non riceverà alcuna decisione.</string>
     <string name="book_cancel">Annulla richiesta in locale</string>
@@ -187,7 +190,7 @@
     <string name="arrival_unknown">Questo messaggio non corrisponde a un contatto su questo telefono. Può essere vecchio o destinato a un altro telefono. Chiedi al mittente un nuovo messaggio da Pact.</string>
     <string name="arrival_close">Chiudi</string>
     <string name="book_request_failed">Pact non è riuscito a creare la richiesta. Controlla il dispositivo selezionato e le sue richieste attuali.</string>
-    <string name="book_failed">Pact non è riuscito a confermare la modifica. Apri i contatti salvati per controllare lo stato attuale.</string>
+    <string name="book_failed">Risultato sconosciuto. Sblocca e controlla lo stato salvato.</string>
     <string name="book_revoked">Pact ha bloccato il dispositivo su questo telefono.</string>
     <string name="book_removed">Pact ha rimosso il dispositivo da questo telefono.</string>
     <string name="blocked_title">Dispositivi bloccati</string>

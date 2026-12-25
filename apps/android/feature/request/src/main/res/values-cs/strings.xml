@@ -163,10 +163,13 @@
     <string name="book_title">Kontakty</string>
     <string name="book_devices">Spárovaná zařízení</string>
     <string name="book_continue">Vybrané zařízení · %1$s</string>
-    <string name="book_locked">Kontakty a žádosti jsou zamčené. Pro otevření potvrďte svou totožnost.</string>
+    <string name="book_locked">Kontakty a žádosti jsou zamčené</string>
+    <string name="book_locked_body">Odemkněte je a spárujte se s prvním kontaktem, nebo otevřete uložené.</string>
+    <string name="book_locked_confirm">Pro otevření potvrďte svou totožnost.</string>
+    <string name="book_none">Zatím žádné kontakty</string>
     <string name="book_select">Chcete-li posílat a přijímat žádosti, vyberte spárované zařízení.</string>
     <string name="book_check_history">Odemknout a zkontrolovat historii</string>
-    <string name="book_open">Otevřít uložené kontakty</string>
+    <string name="book_open">Odemknout kontakty a žádosti</string>
     <string name="book_abandon">Zavřít bez odpovědi</string>
     <string name="book_abandon_body">Zavřít tuto kontrolu na tomto telefonu? Později už nebude možné odpovědět. Druhá osoba nedostane žádné rozhodnutí.</string>
     <string name="book_cancel">Zrušit žádost místně</string>
@@ -188,7 +191,7 @@
     <string name="arrival_unknown">Tato zpráva neodpovídá žádnému kontaktu na tomto telefonu. Může být stará nebo může být určena pro jiný telefon. Požádejte odesílatele o novou zprávu z aplikace Pact.</string>
     <string name="arrival_close">Zavřít</string>
     <string name="book_request_failed">Pact nemohl žádost vytvořit. Zkontrolujte vybrané zařízení a jeho aktuální žádosti.</string>
-    <string name="book_failed">Pact nemohl změnu potvrdit. Otevřete uložené kontakty a zkontrolujte aktuální stav.</string>
+    <string name="book_failed">Výsledek není znám. Odemkněte a zkontrolujte uložený stav.</string>
     <string name="book_revoked">Pact zařízení na tomto telefonu zablokoval.</string>
     <string name="book_removed">Pact odebral zařízení z tohoto telefonu.</string>
     <string name="blocked_title">Zablokovaná zařízení</string>

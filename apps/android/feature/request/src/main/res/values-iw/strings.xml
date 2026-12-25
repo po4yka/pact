@@ -162,10 +162,13 @@
     <string name="book_title">אנשי קשר</string>
     <string name="book_devices">מכשירים מצומדים</string>
     <string name="book_continue">המכשיר שנבחר · \u2068%1$s\u2069</string>
-    <string name="book_locked">אנשי הקשר והבקשות נעולים. יש לאמת את הזהות כדי לפתוח אותם.</string>
+    <string name="book_locked">אנשי הקשר והבקשות נעולים</string>
+    <string name="book_locked_body">יש לבטל את הנעילה כדי לבצע צימוד עם איש הקשר הראשון או לפתוח אנשי קשר שמורים.</string>
+    <string name="book_locked_confirm">יש לאמת את הזהות כדי לפתוח אותם.</string>
+    <string name="book_none">אין עדיין אנשי קשר</string>
     <string name="book_select">יש לבחור מכשיר מצומד כדי לשלוח ולקבל בקשות.</string>
     <string name="book_check_history">ביטול הנעילה ובדיקת ההיסטוריה</string>
-    <string name="book_open">פתיחת אנשי הקשר השמורים</string>
+    <string name="book_open">ביטול נעילת אנשי הקשר והבקשות</string>
     <string name="book_abandon">סגירה בלי תשובה</string>
     <string name="book_abandon_body">לסגור את העיון הזה בטלפון הזה? לא יהיה אפשר להשיב מאוחר יותר. הצד השני לא יקבל החלטה.</string>
     <string name="book_cancel">ביטול הבקשה במכשיר הזה בלבד</string>
@@ -187,7 +190,7 @@
     <string name="arrival_unknown">ההודעה הזו לא מתאימה לאף איש קשר בטלפון הזה. ייתכן שהיא ישנה, או שהיא מיועדת לטלפון אחר. יש לבקש מהשולח הודעה חדשה מ-Pact.</string>
     <string name="arrival_close">סגירה</string>
     <string name="book_request_failed">\u200FPact לא הצליח ליצור את הבקשה. יש לבדוק את המכשיר שנבחר ואת הבקשות הנוכחיות שלו.</string>
-    <string name="book_failed">\u200FPact לא הצליח לאשר את השינוי. יש לפתוח את אנשי הקשר השמורים כדי לבדוק את המצב הנוכחי.</string>
+    <string name="book_failed">התוצאה לא ידועה. יש לבטל את הנעילה ולבדוק את המצב השמור.</string>
     <string name="book_revoked">\u200FPact חסם את המכשיר בטלפון הזה.</string>
     <string name="book_removed">\u200FPact הסיר את המכשיר מהטלפון הזה.</string>
     <string name="blocked_title">מכשירים חסומים</string>

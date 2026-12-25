@@ -163,10 +163,13 @@
     <string name="book_title">Kontakty</string>
     <string name="book_devices">Sparowane urządzenia</string>
     <string name="book_continue">Wybrane urządzenie · %1$s</string>
-    <string name="book_locked">Dostęp do kontaktów i próśb jest zablokowany. Potwierdź swoją tożsamość, aby je otworzyć.</string>
+    <string name="book_locked">Dostęp do kontaktów i próśb jest zablokowany</string>
+    <string name="book_locked_body">Odblokuj go, aby sparować się z pierwszym kontaktem lub otworzyć zapisane.</string>
+    <string name="book_locked_confirm">Potwierdź swoją tożsamość, aby je otworzyć.</string>
+    <string name="book_none">Nie ma jeszcze kontaktów</string>
     <string name="book_select">Wybierz sparowane urządzenie, aby wysyłać i odbierać prośby.</string>
     <string name="book_check_history">Odblokuj i sprawdź historię</string>
-    <string name="book_open">Otwórz zapisane kontakty</string>
+    <string name="book_open">Odblokuj dostęp do kontaktów i próśb</string>
     <string name="book_abandon">Zamknij bez odpowiedzi</string>
     <string name="book_abandon_body">Zamknąć przeglądanie tej prośby na tym telefonie? Nie będzie można odpowiedzieć później. Druga osoba nie otrzyma decyzji.</string>
     <string name="book_cancel">Anuluj prośbę lokalnie</string>
@@ -188,7 +191,7 @@
     <string name="arrival_unknown">Ta wiadomość nie pasuje do żadnego kontaktu na tym telefonie. Może być stara lub przeznaczona dla innego telefonu. Poproś nadawcę o nową wiadomość z Pact.</string>
     <string name="arrival_close">Zamknij</string>
     <string name="book_request_failed">Pact nie mógł utworzyć prośby. Sprawdź wybrane urządzenie i jego bieżące prośby.</string>
-    <string name="book_failed">Pact nie mógł potwierdzić zmiany. Otwórz zapisane kontakty, aby sprawdzić obecny stan.</string>
+    <string name="book_failed">Wynik nieznany. Odblokuj i sprawdź zapisany stan.</string>
     <string name="book_revoked">Pact zablokował urządzenie na tym telefonie.</string>
     <string name="book_removed">Pact usunął urządzenie z tego telefonu.</string>
     <string name="blocked_title">Zablokowane urządzenia</string>

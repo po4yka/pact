@@ -161,10 +161,13 @@
     <string name="book_title">Contacten</string>
     <string name="book_devices">Gekoppelde apparaten</string>
     <string name="book_continue">Geselecteerd apparaat · %1$s</string>
-    <string name="book_locked">Contacten en verzoeken zijn vergrendeld. Bevestig je identiteit om ze te openen.</string>
+    <string name="book_locked">Contacten en verzoeken zijn vergrendeld</string>
+    <string name="book_locked_body">Ontgrendel ze om met je eerste contact te koppelen of opgeslagen contacten te openen.</string>
+    <string name="book_locked_confirm">Bevestig je identiteit om ze te openen.</string>
+    <string name="book_none">Nog geen contacten</string>
     <string name="book_select">Selecteer een gekoppeld apparaat om verzoeken te sturen en te ontvangen.</string>
     <string name="book_check_history">Ontgrendelen en geschiedenis controleren</string>
-    <string name="book_open">Opgeslagen contacten openen</string>
+    <string name="book_open">Contacten en verzoeken ontgrendelen</string>
     <string name="book_abandon">Sluiten zonder te antwoorden</string>
     <string name="book_abandon_body">Deze controle op deze telefoon sluiten? Je kunt later niet meer antwoorden. De andere persoon ontvangt geen beslissing.</string>
     <string name="book_cancel">Verzoek lokaal annuleren</string>
@@ -186,7 +189,7 @@
     <string name="arrival_unknown">Dit bericht hoort bij geen enkel contact op deze telefoon. Misschien is het oud of bedoeld voor een andere telefoon. Vraag de afzender om een nieuw bericht uit Pact.</string>
     <string name="arrival_close">Sluiten</string>
     <string name="book_request_failed">Pact kon het verzoek niet maken. Controleer het geselecteerde apparaat en de huidige verzoeken ervan.</string>
-    <string name="book_failed">Pact kon de wijziging niet bevestigen. Open opgeslagen contacten om de huidige status te controleren.</string>
+    <string name="book_failed">Resultaat onbekend. Ontgrendel en controleer de opgeslagen status.</string>
     <string name="book_revoked">Pact heeft het apparaat op deze telefoon geblokkeerd.</string>
     <string name="book_removed">Pact heeft het apparaat van deze telefoon verwijderd.</string>
     <string name="blocked_title">Geblokkeerde apparaten</string>

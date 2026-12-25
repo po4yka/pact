@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Kunci brankas</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Kunci brankas</string>
     <string name="preview_payment">Pratinjau permintaan pembayaran</string>
-    <string name="contacts_prompt_title">Buka kontak tersimpan</string>
+    <string name="contacts_prompt_title">Buka kunci kontak dan permintaan</string>
     <string name="tab_examples">Contoh</string>
     <string name="tab_codes">Kode</string>
     <string name="tab_settings">Pengaturan</string>

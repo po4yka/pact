@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short">Trancar cofre</string>
     <string name="shortcut_lock_long">Trancar o cofre</string>
     <string name="preview_payment">Pré-visualizar um pedido de pagamento</string>
-    <string name="contacts_prompt_title">Abrir contatos salvos</string>
+    <string name="contacts_prompt_title">Destrancar contatos e solicitações</string>
     <string name="tab_examples">Exemplos</string>
     <string name="tab_codes">Códigos</string>
     <string name="tab_settings">Configurações</string>
