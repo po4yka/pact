@@ -13,4 +13,11 @@
     <string name="scan_reading">Зчитування коду</string>
     <string name="copy">Скопіювати</string>
     <string name="fingerprint_copy">Скопіювати відбиток пристрою</string>
+    <string name="fingerprint_show_large">Показати відбиток пристрою великим текстом</string>
+    <string name="fingerprint_mark_row">Позначити рядок %1$s</string>
+    <string name="fingerprint_copy_row">Скопіювати рядок %1$s</string>
+    <string name="fingerprint_row_copied">Рядок %1$s скопійовано.</string>
+    <string name="fingerprint_copy_all">Скопіювати всі 64 символи</string>
+    <string name="fingerprint_rows_note">Торкніться номера рядка, щоб позначити місце. Позначка не перевіряє рядок. Щоб вибрати частину коду, торкніться його й утримуйте.</string>
+    <string name="fingerprint_copied">Скопійовано</string>
 </resources>

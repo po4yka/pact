@@ -5,6 +5,7 @@ package dev.po4yka.pact
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import dev.po4yka.pact.core.designsystem.disableTextClassifier
 
 /**
  * Applies the screen protection of docs/ARCHITECTURE.md §14.9 to the window.
@@ -38,4 +39,5 @@ internal fun Window.applyScreenProtection() {
     setHideOverlayWindows(true)
     decorView.filterTouchesWhenObscured = true
     decorView.setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)
+    context.disableTextClassifier()
 }

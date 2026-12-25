@@ -13,4 +13,11 @@
     <string name="scan_reading">Čtení kódu</string>
     <string name="copy">Kopírovat</string>
     <string name="fingerprint_copy">Kopírovat otisk zařízení</string>
+    <string name="fingerprint_show_large">Zobrazit otisk zařízení velkým písmem</string>
+    <string name="fingerprint_mark_row">Označit řádek %1$s</string>
+    <string name="fingerprint_copy_row">Kopírovat řádek %1$s</string>
+    <string name="fingerprint_row_copied">Řádek %1$s zkopírován.</string>
+    <string name="fingerprint_copy_all">Kopírovat všech 64 znaků</string>
+    <string name="fingerprint_rows_note">Klepnutím na číslo řádku si označíte místo. Značka řádek neověřuje. Podržením prstu na kódu vyberete jeho část.</string>
+    <string name="fingerprint_copied">Zkopírováno</string>
 </resources>

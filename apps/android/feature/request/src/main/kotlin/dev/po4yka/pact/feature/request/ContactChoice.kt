@@ -45,7 +45,16 @@ internal fun ContactChoice(
                     device.deviceId,
                     large = false,
                     copyOwner = device.label,
-                )
+                ) {
+                    device.localAlias?.let {
+                        Text(
+                            stringResource(R.string.alias_label, isolated(it)),
+                            Modifier.sensitiveData(),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    }
+                    DialogTerm(stringResource(R.string.device_reported), device.name)
+                }
                 if (available) {
                     Text(
                         stringResource(

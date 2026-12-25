@@ -13,4 +13,11 @@
     <string name="scan_reading">Se citește codul</string>
     <string name="copy">Copiază</string>
     <string name="fingerprint_copy">Copiază amprenta dispozitivului</string>
+    <string name="fingerprint_show_large">Afișează amprenta dispozitivului cu text mare</string>
+    <string name="fingerprint_mark_row">Marchează rândul %1$s</string>
+    <string name="fingerprint_copy_row">Copiază rândul %1$s</string>
+    <string name="fingerprint_row_copied">Rândul %1$s a fost copiat.</string>
+    <string name="fingerprint_copy_all">Copiază toate cele 64 de caractere</string>
+    <string name="fingerprint_rows_note">Atinge numărul unui rând pentru a-ți marca locul. Un marcaj nu verifică rândul. Ține apăsat pe cod pentru a selecta o parte.</string>
+    <string name="fingerprint_copied">Copiat</string>
 </resources>

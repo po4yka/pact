@@ -10,11 +10,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
+import android.view.textclassifier.TextClassificationManager
+import android.view.textclassifier.TextClassifier
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -65,6 +68,8 @@ class ScreenProtectionTest {
         assertHidesOverlayWindows(window)
         assertTrue(window.decorView.filterTouchesWhenObscured)
         assertPermitsOnlyAccessibilityTools(window)
+        val manager = window.context.getSystemService(TextClassificationManager::class.java)
+        assertSame(TextClassifier.NO_OP, manager.textClassifier)
     }
 
     @Test

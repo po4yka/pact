@@ -13,4 +13,11 @@
     <string name="scan_reading">Kod okunuyor</string>
     <string name="copy">Kopyala</string>
     <string name="fingerprint_copy">Cihaz parmak izini kopyala</string>
+    <string name="fingerprint_show_large">Cihaz parmak izini büyük metinle göster</string>
+    <string name="fingerprint_mark_row">%1$s. satırı işaretle</string>
+    <string name="fingerprint_copy_row">%1$s. satırı kopyala</string>
+    <string name="fingerprint_row_copied">%1$s. satır kopyalandı.</string>
+    <string name="fingerprint_copy_all">64 karakterin tümünü kopyala</string>
+    <string name="fingerprint_rows_note">Kaldığınız yeri işaretlemek için bir satır numarasına dokunun. İşaret, satırı doğrulamaz. Kodun bir bölümünü seçmek için koda basılı tutun.</string>
+    <string name="fingerprint_copied">Kopyalandı</string>
 </resources>

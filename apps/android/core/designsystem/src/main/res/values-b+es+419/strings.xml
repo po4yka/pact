@@ -13,4 +13,11 @@
     <string name="scan_reading">Leyendo el código</string>
     <string name="copy">Copiar</string>
     <string name="fingerprint_copy">Copiar la huella digital de clave del dispositivo</string>
+    <string name="fingerprint_show_large">Mostrar la huella digital de clave del dispositivo en texto grande</string>
+    <string name="fingerprint_mark_row">Marcar la fila %1$s</string>
+    <string name="fingerprint_copy_row">Copiar la fila %1$s</string>
+    <string name="fingerprint_row_copied">Fila %1$s copiada.</string>
+    <string name="fingerprint_copy_all">Copiar los 64 caracteres</string>
+    <string name="fingerprint_rows_note">Toca el número de una fila para marcar dónde vas. Una marca no verifica la fila. Mantén presionado el código para seleccionar una parte.</string>
+    <string name="fingerprint_copied">Copiado</string>
 </resources>

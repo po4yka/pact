@@ -13,4 +13,11 @@
     <string name="scan_reading">Đang đọc mã</string>
     <string name="copy">Sao chép</string>
     <string name="fingerprint_copy">Sao chép mã băm thiết bị</string>
+    <string name="fingerprint_show_large">Hiện mã băm thiết bị bằng chữ lớn</string>
+    <string name="fingerprint_mark_row">Đánh dấu hàng %1$s</string>
+    <string name="fingerprint_copy_row">Sao chép hàng %1$s</string>
+    <string name="fingerprint_row_copied">Đã sao chép hàng %1$s.</string>
+    <string name="fingerprint_copy_all">Sao chép tất cả 64 ký tự</string>
+    <string name="fingerprint_rows_note">Chạm vào số hàng để đánh dấu vị trí. Đánh dấu không có nghĩa là hàng đã được xác minh. Chạm và giữ mã để chọn một phần.</string>
+    <string name="fingerprint_copied">Đã sao chép</string>
 </resources>

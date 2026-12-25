@@ -13,4 +13,11 @@
     <string name="scan_reading">Membaca kode</string>
     <string name="copy">Salin</string>
     <string name="fingerprint_copy">Salin sidik jari perangkat</string>
+    <string name="fingerprint_show_large">Tampilkan sidik jari perangkat dalam teks besar</string>
+    <string name="fingerprint_mark_row">Tandai baris %1$s</string>
+    <string name="fingerprint_copy_row">Salin baris %1$s</string>
+    <string name="fingerprint_row_copied">Baris %1$s disalin.</string>
+    <string name="fingerprint_copy_all">Salin semua 64 karakter</string>
+    <string name="fingerprint_rows_note">Ketuk nomor baris untuk menandai posisi Anda. Tanda tidak memverifikasi baris. Sentuh lama kode untuk memilih sebagian.</string>
+    <string name="fingerprint_copied">Disalin</string>
 </resources>

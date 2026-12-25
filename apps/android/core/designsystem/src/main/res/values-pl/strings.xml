@@ -13,4 +13,11 @@
     <string name="scan_reading">Odczytywanie kodu</string>
     <string name="copy">Kopiuj</string>
     <string name="fingerprint_copy">Kopiuj odcisk urządzenia</string>
+    <string name="fingerprint_show_large">Pokaż odcisk urządzenia dużym tekstem</string>
+    <string name="fingerprint_mark_row">Oznacz wiersz %1$s</string>
+    <string name="fingerprint_copy_row">Kopiuj wiersz %1$s</string>
+    <string name="fingerprint_row_copied">Skopiowano wiersz %1$s.</string>
+    <string name="fingerprint_copy_all">Kopiuj wszystkie 64 znaki</string>
+    <string name="fingerprint_rows_note">Dotknij numeru wiersza, aby oznaczyć swoje miejsce. Oznaczenie nie weryfikuje wiersza. Dotknij kodu i przytrzymaj, aby wybrać jego część.</string>
+    <string name="fingerprint_copied">Skopiowano</string>
 </resources>

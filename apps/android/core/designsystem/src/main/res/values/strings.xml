@@ -13,4 +13,11 @@
     <string name="scan_reading">Reading code</string>
     <string name="copy">Copy</string>
     <string name="fingerprint_copy">Copy device fingerprint</string>
+    <string name="fingerprint_show_large">Show device fingerprint in large text</string>
+    <string name="fingerprint_mark_row">Mark row %1$s</string>
+    <string name="fingerprint_copy_row">Copy row %1$s</string>
+    <string name="fingerprint_row_copied">Row %1$s copied.</string>
+    <string name="fingerprint_copy_all">Copy all 64 characters</string>
+    <string name="fingerprint_rows_note">Tap a row number to mark your place. A mark does not verify the row. Touch and hold the code to select a part.</string>
+    <string name="fingerprint_copied">Copied</string>
 </resources>

@@ -40,7 +40,9 @@ internal fun LazyListScope.blockedDevices(model: InboxModel, book: ContactBook) 
                         device.deviceId,
                         large = false,
                         copyOwner = "${isolated(device.name)} · ${device.deviceId}",
-                    )
+                    ) {
+                        DialogTerm(stringResource(R.string.device_reported), device.name)
+                    }
                     RemoveDevice(model, book, device)
                 }
             }

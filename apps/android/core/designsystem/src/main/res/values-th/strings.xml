@@ -13,4 +13,11 @@
     <string name="scan_reading">กำลังอ่านรหัส</string>
     <string name="copy">คัดลอก</string>
     <string name="fingerprint_copy">คัดลอกลายนิ้วมือคีย์ของอุปกรณ์</string>
+    <string name="fingerprint_show_large">แสดงลายนิ้วมือคีย์ของอุปกรณ์ด้วยข้อความขนาดใหญ่</string>
+    <string name="fingerprint_mark_row">ทำเครื่องหมายแถว %1$s</string>
+    <string name="fingerprint_copy_row">คัดลอกแถว %1$s</string>
+    <string name="fingerprint_row_copied">คัดลอกแถว %1$s แล้ว</string>
+    <string name="fingerprint_copy_all">คัดลอกทั้ง 64 อักขระ</string>
+    <string name="fingerprint_rows_note">แตะหมายเลขแถวเพื่อจำตำแหน่ง เครื่องหมายไม่ได้เป็นการตรวจสอบแถวนั้น แตะรหัสค้างไว้เพื่อเลือกบางส่วน</string>
+    <string name="fingerprint_copied">คัดลอกแล้ว</string>
 </resources>

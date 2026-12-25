@@ -13,4 +13,11 @@
     <string name="scan_reading">코드 읽는 중</string>
     <string name="copy">복사</string>
     <string name="fingerprint_copy">기기 지문 복사</string>
+    <string name="fingerprint_show_large">기기 지문을 큰 글자로 보기</string>
+    <string name="fingerprint_mark_row">%1$s번 줄에 표시하기</string>
+    <string name="fingerprint_copy_row">%1$s번 줄 복사</string>
+    <string name="fingerprint_row_copied">%1$s번 줄을 복사했어요.</string>
+    <string name="fingerprint_copy_all">64자 모두 복사</string>
+    <string name="fingerprint_rows_note">줄 번호를 탭해 위치를 표시하세요. 표시해도 그 줄이 확인되는 것은 아니에요. 코드의 일부를 선택하려면 코드를 길게 누르세요.</string>
+    <string name="fingerprint_copied">복사됨</string>
 </resources>

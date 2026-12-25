@@ -13,4 +13,11 @@
     <string name="scan_reading">Kód beolvasása</string>
     <string name="copy">Másolás</string>
     <string name="fingerprint_copy">Eszköz ujjlenyomatának másolása</string>
+    <string name="fingerprint_show_large">Eszköz ujjlenyomatának megjelenítése nagy betűkkel</string>
+    <string name="fingerprint_mark_row">%1$s. sor megjelölése</string>
+    <string name="fingerprint_copy_row">%1$s. sor másolása</string>
+    <string name="fingerprint_row_copied">%1$s. sor másolva.</string>
+    <string name="fingerprint_copy_all">Mind a 64 karakter másolása</string>
+    <string name="fingerprint_rows_note">Koppintson egy sor számára a helye megjelöléséhez. A jelölés nem jelenti azt, hogy a sor ellenőrzött. Egy rész kijelöléséhez tartsa lenyomva a kódot.</string>
+    <string name="fingerprint_copied">Másolva</string>
 </resources>

@@ -13,4 +13,11 @@
     <string name="scan_reading">კოდი იკითხება</string>
     <string name="copy">კოპირება</string>
     <string name="fingerprint_copy">მოწყობილობის ანაბეჭდის კოპირება</string>
+    <string name="fingerprint_show_large">მოწყობილობის ანაბეჭდის დიდი ტექსტით ჩვენება</string>
+    <string name="fingerprint_mark_row">რიგი %1$s-ის მონიშვნა</string>
+    <string name="fingerprint_copy_row">რიგი %1$s-ის კოპირება</string>
+    <string name="fingerprint_row_copied">რიგი %1$s დაკოპირდა.</string>
+    <string name="fingerprint_copy_all">64-ივე სიმბოლოს კოპირება</string>
+    <string name="fingerprint_rows_note">ადგილის მოსანიშნად შეეხეთ რიგის ნომერს. ნიშანი რიგს არ ამოწმებს. კოდის ნაწილის ასარჩევად შეეხეთ მას და დააყოვნეთ.</string>
+    <string name="fingerprint_copied">დაკოპირდა</string>
 </resources>

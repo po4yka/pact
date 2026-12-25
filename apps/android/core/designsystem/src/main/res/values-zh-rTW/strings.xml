@@ -13,4 +13,11 @@
     <string name="text_locale">zh-Hant</string>
     <string name="copy">複製</string>
     <string name="fingerprint_copy">複製裝置指紋</string>
+    <string name="fingerprint_show_large">以大型文字顯示裝置指紋</string>
+    <string name="fingerprint_mark_row">標記第 %1$s 列</string>
+    <string name="fingerprint_copy_row">複製第 %1$s 列</string>
+    <string name="fingerprint_row_copied">已複製第 %1$s 列。</string>
+    <string name="fingerprint_copy_all">複製全部 64 個字元</string>
+    <string name="fingerprint_rows_note">點一下列號以標記位置。標記不代表該列已驗證。按住代碼可選取其中一部分。</string>
+    <string name="fingerprint_copied">已複製</string>
 </resources>

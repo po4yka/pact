@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -29,14 +30,15 @@ class BlockedDevicesTest {
 
     @get:Rule(order = 1) val compose = createComposeRule()
 
+    private lateinit var model: InboxModel
+
     private fun device(id: Byte, name: String, removal: DeviceRemoval) =
         SavedDevice(byteArrayOf(id), name, "ID $id", blocked = true, removal)
 
     private fun open(directory: Directory) {
         compose.setContent {
             val scope = rememberCoroutineScope()
-            val model =
-                remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
+            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
             Themed { RequestsHost(model, directory = true) }
         }
         compose.onNodeWithText("Open saved contacts").performClick()
@@ -63,6 +65,25 @@ class BlockedDevicesTest {
         compose.waitForIdle()
         assertEquals(0, directory.saved.size)
         compose.onNodeWithText("Blocked devices").assertDoesNotExist()
+    }
+
+    @Test
+    fun theLargeFingerprintOfABlockedDeviceClosesWithTheLock() {
+        val directory = Directory()
+        directory.saved = persistentListOf(device(9, "Lost", DeviceRemoval.Revoked))
+        open(directory)
+        scrollTo("Lost")
+        compose
+            .onNodeWithContentDescription("Show device fingerprint in large text · Lost · ID 9")
+            .performClick()
+        for (text in listOf("Lost", "ID9")) {
+            compose
+                .onNode(hasText(text) and hasAnyAncestor(isDialog()), useUnmergedTree = true)
+                .assertExists()
+        }
+        compose.runOnIdle { model.lock() }
+        compose.waitForIdle()
+        compose.onNode(isDialog()).assertDoesNotExist()
     }
 
     @Test
