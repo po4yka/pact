@@ -9,7 +9,7 @@ These files are the candidate vectors of [CRYPTOGRAPHY.md §15](../../docs/CRYPT
 | [signed-request.txt](signed-request.txt) | 6 valid requests, 1 unsupported request and 33 malformed requests | The [request decoder](../../crates/pact-protocol/src/signed.rs) gives the same outcome |
 | [signed-response.txt](signed-response.txt) | An approval and a decline of the first request | The [response encoder](../../crates/pact-protocol/src/signed/response.rs) gives the same bytes |
 | [signatures.txt](signatures.txt) | Named keys and signatures, then 1 valid and 11 invalid combinations | The [verifier](../../crates/pact-crypto/src/signature.rs) gives the same outcome |
-| [items.txt](items.txt) | The [key bundle](../schemas/key-bundle.md), [pairing](../schemas/pairing.md), [admission](../schemas/admission.md) and [trust](../schemas/trust.md) items with their SHA-512 hashes | The [codec](../../crates/pact-codec/src/lib.rs) builds the same bytes in a test. No release decoder exists for these items |
+| [items.txt](items.txt) | The [key bundle](../schemas/key-bundle.md), [pairing](../schemas/pairing.md), [admission](../schemas/admission.md) and [trust](../schemas/trust.md) items with their SHA-512 hashes | The [codec](../../crates/pact-codec/src/lib.rs) builds the same bytes in a test. In the [pairing tests](../../crates/pact-protocol/src/pairing/tests/vectors.rs), the release decoders read the core of the device key bundle, the two offers, the trust states, the identity policy and the relationship policy. The release code also builds the same pairing transcript and the same messages of the initiator. No release decoder exists for the revocation, self-revocation and admission items. The signing bundles, the responder set and the capsule `info` are only inputs of a hash or of HPKE |
 
 [A Go test](../../tools/compatibility/vectors_test.go) builds each file from the schema tables with the Go standard library. It does not use Pact code. It writes the expected outcome of each request, but it has no request decoder, so only Rust checks the rejections. The [Rust tests](../../crates/pact-protocol/src/signed/tests/vectors.rs) read the files. A row has three fields with the separator `|`. Lines that start with `#` are comments.
 
@@ -42,13 +42,13 @@ go test -count=1 -run ProtocolVectors tools/compatibility/*_test.go -args -updat
 | X-Wing and HPKE bytes, `info` and AAD | Test only | [Reference capsule](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule). `items.txt` has one `info` input |
 | Two decisions for one request ID | Test only | [Journal tests](../../crates/pact-vault/src/controller/tests/journal.rs) |
 | Proof for the opposite decision | Test only | [Binding tests](../../crates/pact-protocol/src/signed/tests/bindings.rs) |
-| Swapped routes in the pairing transcript | No | Needs a release decoder of the pairing registry |
-| Possession of the approval keys signed only by management | No | Needs the same decoder |
+| Swapped routes in the pairing transcript | Test only | [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs). `items.txt` has only a placeholder hash for the bundle of the responder |
+| Possession of the approval keys signed only by management | Test only | [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs). `items.txt` has the statement of the initiator without signatures |
 | Admission of a second device | Bytes only | `items.txt` has the transcript, the messages, the evidence and the event with placeholder signatures. Rejection needs a release decoder |
-| Same version with another hash, or an older head | No | Needs a release implementation of the trust state |
-| Trust event from a capsule and as an open object | No | Needs the same implementation |
-| Self-revocation that the policy does not list | No | Needs the identity policy in a release crate |
-| Confirmation proof of an unregistered key | No | Needs the bundle decoder |
+| Same version with another hash, or an older head | No | A release decoder of the trust state exists. No release code compares the head of a signed object with an earlier head |
+| Trust event from a capsule and as an open object | No | Needs a release decoder of the trust event |
+| Self-revocation that the policy does not list | No | A release decoder of the identity policy exists. No release code applies the policy to a self-revocation |
+| Confirmation proof of an unregistered key | No | A release decoder of the key bundle exists. No file has a confirmation proof |
 | Same capsule bytes from file, QR and text | No | Trial tests cover the forms. No shared file exists |
 | iOS signature verified on Android and in Rust, and the reverse | No | Needs physical phones |
 | Two different ML-DSA signatures of one message from one provider | No | Needs physical phones |
