@@ -210,6 +210,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         XCTAssertTrue(app.tabBars.buttons["Contacts"].isSelected)
     }
 
+    /// The currency moves below a long amount. The input must continue in the same field.
     @MainActor
     func testPaymentPreviewCannotSend() {
         continueAfterFailure = false
@@ -238,6 +239,14 @@ nonisolated final class PracticeUITests: XCTestCase {
         app.typeText("GEL")
         XCTAssertEqual(app.textFields["Currency code"].value as? String, "GEL")
         XCTAssertFalse(error.exists)
+        let amount = app.textFields["Amount"]
+        let currency = app.textFields["Currency code"]
+        amount.tap()
+        XCTAssertLessThan(currency.frame.minY, amount.frame.maxY)
+        app.typeText("184467440737095516.15")
+        XCTAssertEqual(amount.value as? String, "184467440737095516.15")
+        XCTAssertGreaterThanOrEqual(currency.frame.minY, amount.frame.maxY)
+        capture(app, name: "payment-long-amount")
         XCTAssertFalse(app.buttons["Sign the request"].exists)
         app.buttons["Cancel"].tap()
         XCTAssertTrue(preview.waitForExistence(timeout: 8))
