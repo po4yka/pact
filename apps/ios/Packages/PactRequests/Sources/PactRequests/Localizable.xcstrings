@@ -2675,193 +2675,384 @@
         }
       }
     },
-    "Contacts and requests are locked. Unlock them to pair with your first contact or to open saved ones." : {
+    "Contacts and requests are locked" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جهات الاتصال والطلبات مقفلة. يجب فتح قفلها للإقران بأول جهة اتصال أو لفتح المحفوظة منها."
+            "value" : "جهات الاتصال والطلبات مقفلة"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontakty a žádosti jsou zamčené. Odemkněte je a spárujte se s prvním kontaktem, nebo otevřete uložené."
+            "value" : "Kontakty a žádosti jsou zamčené"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontakter og anmodninger er låst. Lås dem op for at parre med din første kontakt eller åbne gemte kontakter."
+            "value" : "Kontakter og anmodninger er låst"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontakte und Anfragen sind gesperrt. Entsperren Sie sie, um sich mit Ihrem ersten Kontakt zu koppeln oder gespeicherte zu öffnen."
+            "value" : "Kontakte und Anfragen sind gesperrt"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Οι επαφές και τα αιτήματα είναι κλειδωμένα. Ξεκλειδώστε τα για να κάνετε σύζευξη με την πρώτη σας επαφή ή για να ανοίξετε τις αποθηκευμένες."
+            "value" : "Οι επαφές και τα αιτήματα είναι κλειδωμένα"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contacts and requests are locked. Unlock them to pair with your first contact or to open saved ones."
+            "value" : "Contacts and requests are locked"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El acceso a los contactos y las solicitudes está bloqueado. Desbloquéalo para emparejarte con tu primer contacto o abrir los guardados."
+            "value" : "El acceso a los contactos y las solicitudes está bloqueado"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yhteyshenkilöt ja pyynnöt on lukittu. Avaa lukitus, niin voit muodostaa parin ensimmäisen yhteyshenkilösi kanssa tai avata tallennetut."
+            "value" : "Yhteyshenkilöt ja pyynnöt on lukittu"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les contacts et les demandes sont verrouillés. Déverrouillez-les pour appairer votre premier contact ou pour ouvrir les contacts enregistrés."
+            "value" : "Les contacts et les demandes sont verrouillés"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אנשי הקשר והבקשות נעולים. יש לבטל את הנעילה כדי לבצע צימוד עם איש הקשר הראשון או לפתוח אנשי קשר שמורים."
+            "value" : "אנשי הקשר והבקשות נעולים"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "संपर्क और अनुरोध लॉक हैं। अपने पहले संपर्क के साथ पेयर करने या सेव किए गए संपर्क खोलने के लिए उन्हें अनलॉक करें।"
+            "value" : "संपर्क और अनुरोध लॉक हैं"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A névjegyek és a kérések zárolva vannak. Oldja fel őket az első névjegy párosításához vagy a mentettek megnyitásához."
+            "value" : "A névjegyek és a kérések zárolva vannak"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontak dan permintaan terkunci. Buka kuncinya untuk melakukan pemasangan dengan kontak pertama Anda atau membuka kontak tersimpan."
+            "value" : "Kontak dan permintaan terkunci"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contatti e richieste sono bloccati. Sbloccali per fare l’abbinamento con il tuo primo contatto o per aprire quelli salvati."
+            "value" : "Contatti e richieste sono bloccati"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "連絡先とリクエストはロックされています。最初の連絡先とペアリングするか、保存した連絡先を開くには、ロックを解除してください。"
+            "value" : "連絡先とリクエストはロックされています"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "კონტაქტები და მოთხოვნები ჩაკეტილია. პირველ კონტაქტთან დასაწყვილებლად ან შენახული კონტაქტების გასახსნელად ჯერ ისინი გახსენით."
+            "value" : "კონტაქტები და მოთხოვნები ჩაკეტილია"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "연락처와 요청이 잠겨 있어요. 첫 연락처와 페어링하거나 저장된 연락처를 열려면 잠금을 해제하세요."
+            "value" : "연락처와 요청이 잠겨 있어요"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kenalan dan permintaan dikunci. Buka kuncinya untuk bergandingan dengan kenalan pertama anda atau membuka kenalan yang disimpan."
+            "value" : "Kenalan dan permintaan dikunci"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontakter og forespørsler er låst. Lås dem opp for å parkoble med din første kontakt eller åpne lagrede."
+            "value" : "Kontakter og forespørsler er låst"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contacten en verzoeken zijn vergrendeld. Ontgrendel ze om met je eerste contact te koppelen of opgeslagen contacten te openen."
+            "value" : "Contacten en verzoeken zijn vergrendeld"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dostęp do kontaktów i próśb jest zablokowany. Odblokuj go, aby sparować się z pierwszym kontaktem lub otworzyć zapisane."
+            "value" : "Dostęp do kontaktów i próśb jest zablokowany"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os contatos e as solicitações estão trancados. Destranque-os para emparelhar com seu primeiro contato ou para abrir os salvos."
+            "value" : "Os contatos e as solicitações estão trancados"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contactele și cererile sunt încuiate. Descuie-le pentru a face asocierea cu primul contact sau pentru a le deschide pe cele salvate."
+            "value" : "Contactele și cererile sunt încuiate"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Контакты и запросы закрыты. Откройте их, чтобы выполнить сопряжение с первым контактом или посмотреть сохранённые."
+            "value" : "Контакты и запросы закрыты"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontakter och förfrågningar är låsta. Lås upp dem för att parkoppla med din första kontakt eller öppna sparade kontakter."
+            "value" : "Kontakter och förfrågningar är låsta"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ผู้ติดต่อและคำขอล็อกอยู่ ปลดล็อกเพื่อจับคู่กับผู้ติดต่อรายแรกหรือเปิดรายการที่บันทึกไว้"
+            "value" : "ผู้ติดต่อและคำขอล็อกอยู่"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kişiler ve istekler kilitli. İlk kişinizle eşleşmek veya kayıtlı olanları açmak için kilidi açın."
+            "value" : "Kişiler ve istekler kilitli"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Контакти й запити замкнено. Відімкніть їх, щоб створити пару з першим контактом або відкрити збережені."
+            "value" : "Контакти й запити замкнено"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Liên hệ và yêu cầu đang khóa. Mở khóa để ghép đôi với liên hệ đầu tiên hoặc mở các liên hệ đã lưu."
+            "value" : "Liên hệ và yêu cầu đang khóa"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "联系人和请求已锁定。解锁后可与第一位联系人配对，或打开已保存的联系人和请求。"
+            "value" : "联系人和请求已锁定"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "聯絡人和請求已鎖定。解鎖後即可與第一位聯絡人配對或開啟已儲存的聯絡人。"
+            "value" : "聯絡人和請求已鎖定"
+          }
+        }
+      }
+    },
+    "Unlock them to pair with your first contact or to open saved ones." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب فتح قفلها للإقران بأول جهة اتصال أو لفتح المحفوظة منها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odemkněte je a spárujte se s prvním kontaktem, nebo otevřete uložené."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås dem op for at parre med din første kontakt eller åbne gemte kontakter."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entsperren Sie sie, um sich mit Ihrem ersten Kontakt zu koppeln oder gespeicherte zu öffnen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ξεκλειδώστε τα για να κάνετε σύζευξη με την πρώτη σας επαφή ή για να ανοίξετε τις αποθηκευμένες."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock them to pair with your first contact or to open saved ones."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquéalo para emparejarte con tu primer contacto o abrir los guardados."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa lukitus, niin voit muodostaa parin ensimmäisen yhteyshenkilösi kanssa tai avata tallennetut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déverrouillez-les pour appairer votre premier contact ou pour ouvrir les contacts enregistrés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבטל את הנעילה כדי לבצע צימוד עם איש הקשר הראשון או לפתוח אנשי קשר שמורים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने पहले संपर्क के साथ पेयर करने या सेव किए गए संपर्क खोलने के लिए उन्हें अनलॉक करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oldja fel őket az első névjegy párosításához vagy a mentettek megnyitásához."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka kuncinya untuk melakukan pemasangan dengan kontak pertama Anda atau membuka kontak tersimpan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sbloccali per fare l’abbinamento con il tuo primo contatto o per aprire quelli salvati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初の連絡先とペアリングするか、保存した連絡先を開くには、ロックを解除してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "პირველ კონტაქტთან დასაწყვილებლად ან შენახული კონტაქტების გასახსნელად ჯერ ისინი გახსენით."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 연락처와 페어링하거나 저장된 연락처를 열려면 잠금을 해제하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka kuncinya untuk bergandingan dengan kenalan pertama anda atau membuka kenalan yang disimpan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås dem opp for å parkoble med din første kontakt eller åpne lagrede."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontgrendel ze om met je eerste contact te koppelen of opgeslagen contacten te openen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odblokuj go, aby sparować się z pierwszym kontaktem lub otworzyć zapisane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destranque-os para emparelhar com seu primeiro contato ou para abrir os salvos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descuie-le pentru a face asocierea cu primul contact sau pentru a le deschide pe cele salvate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте их, чтобы выполнить сопряжение с первым контактом или посмотреть сохранённые."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås upp dem för att parkoppla med din första kontakt eller öppna sparade kontakter."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปลดล็อกเพื่อจับคู่กับผู้ติดต่อรายแรกหรือเปิดรายการที่บันทึกไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk kişinizle eşleşmek veya kayıtlı olanları açmak için kilidi açın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відімкніть їх, щоб створити пару з першим контактом або відкрити збережені."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở khóa để ghép đôi với liên hệ đầu tiên hoặc mở các liên hệ đã lưu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁后可与第一位联系人配对，或打开已保存的联系人和请求。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖後即可與第一位聯絡人配對或開啟已儲存的聯絡人。"
           }
         }
       }
@@ -98971,193 +99162,193 @@
         }
       }
     },
-    "Pair with a contact before you send your first request." : {
+    "No contacts yet" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يجب الإقران بجهة اتصال قبل إرسال أول طلب."
+            "value" : "لا توجد جهات اتصال بعد"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Než pošlete první žádost, spárujte se s kontaktem."
+            "value" : "Zatím žádné kontakty"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Par med en kontakt, før du sender din første anmodning."
+            "value" : "Ingen kontakter endnu"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koppeln Sie sich mit einem Kontakt, bevor Sie Ihre erste Anfrage senden."
+            "value" : "Noch keine Kontakte"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Κάντε σύζευξη με μια επαφή πριν στείλετε το πρώτο σας αίτημα."
+            "value" : "Δεν υπάρχουν ακόμη επαφές"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pair with a contact before you send your first request."
+            "value" : "No contacts yet"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empareja con un contacto antes de enviar tu primera solicitud."
+            "value" : "Aún no hay contactos"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muodosta pari yhteyshenkilön kanssa ennen kuin lähetät ensimmäisen pyyntösi."
+            "value" : "Ei vielä yhteyshenkilöitä"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appairez un contact avant d’envoyer votre première demande."
+            "value" : "Aucun contact pour l’instant"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש לבצע צימוד עם איש קשר לפני שליחת הבקשה הראשונה."
+            "value" : "אין עדיין אנשי קשר"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "पहला अनुरोध भेजने से पहले किसी संपर्क के साथ पेयर करें।"
+            "value" : "अभी तक कोई संपर्क नहीं"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az első kérés elküldése előtt párosítson egy névjeggyel."
+            "value" : "Még nincsenek névjegyek"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lakukan pemasangan dengan kontak sebelum Anda mengirim permintaan pertama."
+            "value" : "Belum ada kontak"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fai l’abbinamento con un contatto prima di inviare la tua prima richiesta."
+            "value" : "Ancora nessun contatto"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最初のリクエストを送る前に、連絡先とペアリングしてください。"
+            "value" : "連絡先はまだありません"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "პირველი მოთხოვნის გაგზავნამდე კონტაქტთან დაწყვილდით."
+            "value" : "კონტაქტები ჯერ არ არის"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "첫 요청을 보내기 전에 연락처와 페어링하세요."
+            "value" : "아직 연락처가 없어요"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bergandingan dengan kenalan sebelum anda menghantar permintaan pertama."
+            "value" : "Belum ada kenalan"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parkoble med en kontakt før du sender din første forespørsel."
+            "value" : "Ingen kontakter ennå"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koppel met een contact voordat je een eerste verzoek stuurt."
+            "value" : "Nog geen contacten"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sparuj się z kontaktem, zanim wyślesz pierwszą prośbę."
+            "value" : "Nie ma jeszcze kontaktów"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Emparelhe com um contato antes de enviar sua primeira solicitação."
+            "value" : "Nenhum contato ainda"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fă o asociere cu un contact înainte de a trimite prima cerere."
+            "value" : "Încă nu există contacte"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Чтобы отправить первый запрос, выполните сопряжение с контактом."
+            "value" : "Контактов пока нет"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parkoppla med en kontakt innan du skickar din första förfrågan."
+            "value" : "Inga kontakter än"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จับคู่กับผู้ติดต่อก่อนส่งคำขอแรก"
+            "value" : "ยังไม่มีผู้ติดต่อ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İlk isteğinizi göndermeden önce bir kişiyle eşleşin."
+            "value" : "Henüz kişi yok"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перш ніж надсилати перший запит, створіть пару з контактом."
+            "value" : "Контактів поки немає"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ghép đôi với một liên hệ trước khi gửi yêu cầu đầu tiên."
+            "value" : "Chưa có liên hệ"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "发送第一个请求之前，请先与联系人配对。"
+            "value" : "还没有联系人"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "傳送第一個請求前，請先與聯絡人配對。"
+            "value" : "還沒有聯絡人"
           }
         }
       }

@@ -185,7 +185,7 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 | Contact header | The private alias of the contact if there is one, the reported device name, and the trust state | The user gives the alias on this device. The device reports its own name during pairing. A name inside a request does not replace them |
 | Decision bar | One button for each permitted decision | [§5.2](#52-review) |
 | Privacy cover (iOS) | An opaque view above the content | [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background). Android has no cover: `FLAG_SECURE` on the window protects the screen ([§14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
-| Empty state | One sentence, at most one action, and an optional symbol or illustration | `ContentUnavailableView` on iOS. An illustration is calm and uses no status color ([§2.1](#21-color)) |
+| Empty or locked state | A title, one sentence, at most one primary action, and an optional symbol or illustration | The primary action is a filled button. Other actions can stay in the rows below it. An illustration is calm and uses no status color ([§2.1](#21-color)). A failure of an unlock or the reason of a lock replaces the sentence and keeps the title. At an accessibility text size, the button is above the sentence and there is no illustration. For the views on iOS, see [§9.2](#92-ios-27-and-liquid-glass) |
 
 ## 5. Screen patterns
 
@@ -470,7 +470,7 @@ Pact rules:
 - The review screen does not minimize its bars on scroll, so that its title and its close action stay visible.
 - An irreversible management action, for example the deletion of the history, uses `confirmationDialog(_:item:…)` with a destructive button ([PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design)). On the vault screens, an alert with a "Cancel" button is also permitted (decision of the owner, 24 December 2026). The text does not name the device, the contact, or other sensitive data ([§9.1](#91-rules-for-both-platforms)). The block of a contact, the application of a signed revocation and the removal of a saved device must name the device, so each confirmation is a sheet with the privacy cover on its root.
 - The root uses a `TabView`, and no tab shows a badge. On iPad and in large windows, the root is a `NavigationSplitView` ([PLATFORM-STACK.md §4.5](PLATFORM-STACK.md#45-navigation)). Each screen works at each width, because iPhone applications are resizable in iOS 27.
-- An empty state or an error state uses `ContentUnavailableView`. A wait uses `ProgressView`.
+- An empty state or an error state uses `ContentUnavailableView`. The locked contacts and the empty contact list use `StatePrompt` from `PactDesign` in a view that scrolls, because the system view cuts long texts and its button at large text sizes. A wait uses `ProgressView`.
 - Toolbar symbols use the monochrome rendering of the system. A status symbol uses the content color of its role.
 - The system components follow Reduce Transparency and Increase Contrast. Pact adds no custom material that ignores them. Custom motion reads `accessibilityReduceMotion` from the environment.
 
@@ -511,7 +511,7 @@ The mapping names the standard component that each shared component uses.
 | Decision bar | Approve: `.borderedProminent`; others: `.bordered` with the label tint; all `.controlSize(.large)` | Approve: filled `Button`; others: `OutlinedButton`; equal width |
 | Confirmation of an approval | A sheet with the privacy cover on its root | `AlertDialog` |
 | Irreversible management action | `confirmationDialog(_:item:…)` with a destructive button, or an alert on the vault screens. For the block of a contact, the application of a signed revocation and the removal of a saved device, a sheet with the privacy cover on its root | `AlertDialog` |
-| Empty state, error state | `ContentUnavailableView` | A `Column` with an `Icon` or an illustration, a `Text`, and a `Button` |
+| Empty state, locked state, error state | `ContentUnavailableView` or `StatePrompt` | A `Column` with an `Icon` or an illustration, a `Text`, and a `Button` |
 | Wait | `ProgressView` | `CircularProgressIndicator` |
 | Root navigation | `TabView`; `NavigationSplitView` in large windows | Navigation suite; list-detail scene (selected, not used yet) |
 | Screen protection | Privacy cover in `PactDesign` | `FLAG_SECURE` on the window |
