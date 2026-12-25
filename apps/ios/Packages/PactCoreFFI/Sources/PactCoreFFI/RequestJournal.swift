@@ -9,7 +9,7 @@ public import Foundation
 public struct SavedContact: Sendable, Identifiable, Equatable {
     /// The opaque relationship identifier.
     public let id: Data
-    /// The device name covered by both comparison codes.
+    /// The device name from the verified card.
     public let name: String
     /// The device fingerprint.
     public let fingerprint: String

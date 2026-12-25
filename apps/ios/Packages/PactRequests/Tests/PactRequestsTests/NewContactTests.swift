@@ -24,9 +24,9 @@
             await model.update(.list)
             await model.update(.pair)
             let pairing = try #require(model.pairing)
-            await PairingModelTests.reachTheDecision(pairing)
-            await pairing.add()
-            pairing.done()
+            pairing.person.select(.unknown)
+            await PairingModelTests.startAndShowTheLastCode(pairing)
+            await pairing.finish()
             for _ in 0..<1_000 where model.newContact == nil { await Task.yield() }
             return model
         }
@@ -61,7 +61,7 @@
             let model = SavedInbox(session: session)
             await model.update(.list)
             await model.update(.pair)
-            try #require(model.pairing).close()
+            await (try #require(model.pairing)).close()
             await model.update(.list)
             #expect(model.snapshot?.contacts.count == 2)
             #expect(model.newContact == nil)

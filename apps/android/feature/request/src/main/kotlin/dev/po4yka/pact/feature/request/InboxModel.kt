@@ -223,8 +223,8 @@ class InboxModel(
     }
 
     /**
-     * Opens the pairing flow. The call does nothing while the session has a contact, or while
-     * another screen is open: the pairing starts a new exchange of the Rust core.
+     * Opens the pairing flow, which continues an unfinished pairing. The call does nothing while
+     * the session has a contact, or while another screen is open.
      */
     fun startPairing() {
         if (mutableRoute.value != RequestRoute.Inbox || busy) return
@@ -235,28 +235,29 @@ class InboxModel(
     private suspend fun beginPairing(engine: PersistentRequests) {
         val named = engine.hasIdentity()
         engine.beginPairing()
+        val contacts = engine.contacts()
         currentCoroutineContext().ensureActive()
-        val known = book.value?.devices?.map { it.deviceId }?.toSet()
         mutableBook.value = null
         contents.clear()
-        openPairing(known, named)
+        openPairing(contacts, named)
     }
 
     private fun restartPairing() {
-        finishPairing(known = null)
+        finishPairing()
         directory.unlock(authorizeDirectory, ::beginPairing)
     }
 
-    /** [known] has the ids of the contacts before the pairing. Only the pairing keeps them. */
-    private fun openPairing(known: Set<String>? = null, named: Boolean = false) {
+    /** [contacts] are the contacts for the question about the person. Only the flow keeps them. */
+    private fun openPairing(contacts: List<SavedContact> = emptyList(), named: Boolean = false) {
         dismissMessage()
         if (mutableState.value.hasContact || mutableRoute.value != RequestRoute.Inbox) return
         mutableRoute.value =
             flows.pair(
-                { finishPairing(known) },
+                ::finishPairing,
                 ::restartPairing,
                 ::storageFailed,
                 ::lockSession,
+                contacts,
                 deviceName.takeUnless { named },
             )
     }
@@ -350,7 +351,7 @@ class InboxModel(
     private fun lossNotice(): InboxMessage? =
         when {
             recoveryKey.value != null -> InboxMessage.RecoveryKeyLost
-            flows.pairingInProgress -> InboxMessage.PairingInterrupted
+            flows.pausesPairing -> InboxMessage.PairingInterrupted
             else ->
                 state.value.message?.takeIf {
                     it == InboxMessage.RecoveryKeyLost || it == InboxMessage.PairingInterrupted
@@ -441,12 +442,12 @@ class InboxModel(
         else book.value?.let { refreshAfterTask(it, notice) }
     }
 
-    private fun finishPairing(known: Set<String>?) {
-        val saved = flows.pairingSaved
-        flows.stopPairing()
+    /** Shows the contacts again, if the pairing did not lock the session. */
+    private fun finishPairing() {
+        val end = flows.stopPairing()
         mutableRoute.value = RequestRoute.Inbox
         if (persistent == null) refresh()
-        else if (saved) launchExclusive { contents.reload(persistent, known = known) }
+        else if (!end.locked) launchExclusive { contents.reload(persistent, added = end.added) }
     }
 
     internal fun select(contact: SavedContact, opened: (() -> Unit)? = null) =

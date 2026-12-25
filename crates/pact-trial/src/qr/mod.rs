@@ -69,10 +69,11 @@ const LIMITS: Limits = Limits {
 /// code fails.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum TrialQrKind {
-    /// The offer of `TrialExchange::offer`.
+    /// The commitment and the items of a pairing in person: its first two
+    /// codes.
     Offer,
-    /// The introduction of `TrialExchange::introduce`.
-    Introduction,
+    /// The signed messages of a pairing in person: its last three codes.
+    Confirmation,
     /// A request capsule.
     Capsule,
     /// A reply capsule.
@@ -86,7 +87,7 @@ impl TrialQrKind {
     const fn ur_type(self) -> &'static str {
         match self {
             Self::Offer => "pact-offer",
-            Self::Introduction => "pact-introduction",
+            Self::Confirmation => "pact-confirmation",
             Self::Capsule => "pact-capsule",
             Self::Reply => "pact-reply",
             Self::Emergency => "pact-emergency",

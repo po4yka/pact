@@ -36,11 +36,6 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     @MainActor
     private func tap(_ app: XCUIApplication, _ identifier: String) {
         let target = element(app, identifier)
-        if identifier == "pairing.confirm.action" {
-            let message = element(app, "pairing.confirm.message")
-            XCTAssertTrue(message.waitForExistence(timeout: Self.pairingTimeout))
-            scrollTo(target, in: app)
-        }
         XCTAssertTrue(target.waitForExistence(timeout: Self.pairingTimeout), identifier)
         scrollTo(target, in: app)
         XCTAssertTrue(
@@ -60,11 +55,9 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         tap(app, "pairing.start")
         for _ in 1...2 {
             tap(app, "pairing.show.scan")
-            tap(app, "pairing.show.done")
-            tap(app, "pairing.compare.match")
+            tap(app, "pairing.review.confirm")
         }
-        tap(app, "pairing.confirm.action")
-        tap(app, "pairing.waiting.done")
+        tap(app, "pairing.show.done")
     }
 
     @MainActor

@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The rejection rules of the registry against stored contacts.
+
+use pact_trust::{DeviceKeyBundle, TrustState};
+use pact_types::{
+    DeviceId, ErrorCategory, KeyBundleHash, MemberReference, RelationshipId, RoutingReference,
+    TrustStateHash,
+};
+
+use super::Party;
+
+/// A device of a contact that completed a pairing with this device. Its values
+/// stay stored, and stay rejected, after a revocation or a replacement.
+#[derive(Clone, Debug)]
+pub struct KnownDevice {
+    /// The person.
+    pub member: MemberReference,
+    /// The device.
+    pub device: DeviceId,
+    /// The bundle hash of the device.
+    pub bundle_hash: KeyBundleHash,
+    /// The bundle core of the device.
+    pub bundle: DeviceKeyBundle,
+    /// The relationship.
+    pub relationship: RelationshipId,
+    /// The routes in both directions.
+    pub routes: [RoutingReference; 2],
+    /// The hash of the stored identity state of the person.
+    pub state: TrustStateHash,
+    /// Whether the device is paired and not revoked.
+    pub active: bool,
+}
+
+/// What the user selected before the pairing.
+#[derive(Clone, Copy, Debug)]
+pub enum Action<'a> {
+    /// The person is not a contact.
+    NewContact,
+    /// The device belongs to a stored person.
+    AddDevice {
+        /// The selected contact.
+        member: MemberReference,
+        /// The stored identity state of the contact.
+        state: &'a TrustState,
+    },
+    /// The person replaces a stored contact.
+    ReplaceContact {
+        /// The selected contact.
+        member: MemberReference,
+    },
+    /// A paired device gets a new relationship.
+    ChangeRelationship {
+        /// The selected contact.
+        member: MemberReference,
+        /// The selected device.
+        device: DeviceId,
+    },
+}
+
+impl Action<'_> {
+    /// Refuses a peer that conflicts with a stored contact.
+    ///
+    /// # Errors
+    ///
+    /// [`ErrorCategory::InvalidEvidence`] if the action does not permit the
+    /// person, the device, a key, a route, or a listed device of the peer.
+    pub fn check(&self, peer: &Party, known: &[KnownDevice]) -> Result<(), ErrorCategory> {
+        if !self.selects(peer, known) || known.iter().any(|k| self.conflicts(peer, k)) {
+            return Err(ErrorCategory::InvalidEvidence);
+        }
+        Ok(())
+    }
+
+    const fn subject(&self) -> Option<MemberReference> {
+        match self {
+            Self::NewContact => None,
+            Self::AddDevice { member, .. }
+            | Self::ReplaceContact { member }
+            | Self::ChangeRelationship { member, .. } => Some(*member),
+        }
+    }
+
+    fn selects(&self, peer: &Party, known: &[KnownDevice]) -> bool {
+        let person = |member| known.iter().any(|k| k.member == member);
+        match self {
+            Self::NewContact => true,
+            Self::AddDevice { member, state } => {
+                person(*member) && peer.offer().member == *member && peer.state() == *state
+            }
+            Self::ReplaceContact { member } => person(*member),
+            Self::ChangeRelationship { member, device } => known.iter().any(|k| {
+                k.active
+                    && k.device == *device
+                    && k.member == *member
+                    && peer.offer().member == *member
+                    && peer.bundle().device == *device
+                    && peer.offer().bundle == k.bundle_hash
+                    && peer.head().state_hash == k.state
+            }),
+        }
+    }
+
+    fn conflicts(&self, peer: &Party, known: &KnownDevice) -> bool {
+        let changes =
+            matches!(self, Self::ChangeRelationship { device, .. } if *device == known.device);
+        let same_person = self.subject() == Some(known.member);
+        let listed = peer
+            .state()
+            .devices
+            .iter()
+            .any(|entry| entry.device == known.device || entry.bundle == known.bundle_hash);
+        let repeats = peer.bundle().device == known.device
+            || peer.offer().bundle == known.bundle_hash
+            || peer.bundle().shares_key(&known.bundle);
+        known.routes.contains(&peer.offer().route)
+            || (!changes && repeats)
+            || (!same_person && (listed || peer.offer().member == known.member))
+    }
+}
+
+/// Refuses a relationship that a contact already has.
+///
+/// # Errors
+///
+/// [`ErrorCategory::InvalidEvidence`] if the relationship is stored.
+pub fn refuse_known_relationship(
+    relationship: RelationshipId,
+    known: &[KnownDevice],
+) -> Result<(), ErrorCategory> {
+    if known.iter().any(|k| k.relationship == relationship) {
+        return Err(ErrorCategory::InvalidEvidence);
+    }
+    Ok(())
+}

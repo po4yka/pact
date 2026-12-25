@@ -11,12 +11,12 @@
     /// exchange goes through the QR text codec of the core: the peer reads
     /// the parts of this phone, and the scanner slot gives this phone the
     /// parts of the peer. Only the QR image and the camera are not in the
-    /// test.
+    /// test. The peer starts the pairing when this phone scans first.
     @MainActor
     final class UITestPairingPeer {
         private let engine: any TrialEngine
         private var parts: [PairingMessage: any TrialQrParts] = [:]
-        private var started = false
+        private var began = false
 
         /// The device name of the peer.
         static let deviceName = "Test iPhone"
@@ -28,12 +28,15 @@
             )
         }
 
-        /// Makes the offer of the peer.
+        /// Shows the first code, when this phone did not show it.
         func start() async {
-            guard !started else { return }
-            started = true
-            guard let offer = try? await engine.offer(deviceName: Self.deviceName) else { return }
-            parts[.offer] = try? TrialQr.parts(.offer, bytes: offer)
+            guard !began else { return }
+            began = true
+            let first = try? await engine.startPairing(
+                deviceName: Self.deviceName,
+                choice: .newContact
+            )
+            if let first { show(first) }
         }
 
         /// The next QR text of the peer for `message`, or `nil` while the
@@ -45,29 +48,43 @@
         /// Reads the message of this phone through the QR codec, then makes
         /// the next message of the peer.
         func read(_ message: PairingMessage, bytes: Data) async {
-            await start()
-            let kind: TrialQrKind = message == .offer ? .offer : .introduction
+            let joins = !began
+            began = true
+            guard let received = Self.scan(message, bytes: bytes) else { return }
+            do throws(TrialFailure) {
+                let next =
+                    joins
+                    ? try await engine.joinPairing(
+                        deviceName: Self.deviceName,
+                        choice: .newContact,
+                        packet: received
+                    ) : try await engine.receivePairing(received)
+                switch next.stage {
+                case .review, .finish: show(try await engine.confirmPairing())
+                case .offer, .confirmation, .complete: show(next)
+                }
+            } catch {
+                parts = [:]
+            }
+        }
+
+        private func show(_ progress: PairingProgress) {
+            guard let code = progress.shownCode, !progress.packet.isEmpty else { return }
+            let message = PairingMessage(code: code)
+            parts[message] = try? TrialQr.parts(TrialQrKind(message), bytes: progress.packet)
+        }
+
+        private static func scan(_ message: PairingMessage, bytes: Data) -> Data? {
+            let kind = TrialQrKind(message)
             guard let sender = try? TrialQr.parts(kind, bytes: bytes),
                 let reader = try? TrialQr.reader(kind)
-            else { return }
-            var received: Data?
+            else { return nil }
             for _ in 0..<(4 * sender.total + 8) {
-                guard let text = try? sender.next() else { return }
+                guard let text = try? sender.next() else { return nil }
                 _ = try? reader.receive(text)
-                received = try? reader.message()
-                if received != nil { break }
+                if let received = try? reader.message() { return received }
             }
-            guard let received else { return }
-            switch message {
-            case .offer:
-                guard (try? await engine.compare(peer: received)) != nil,
-                    let introduction = try? await engine.introduce()
-                else { return }
-                parts[.introduction] = try? TrialQr.parts(.introduction, bytes: introduction)
-            case .introduction:
-                guard (try? await engine.inspect(introduction: received)) != nil else { return }
-                try? await engine.pair()
-            }
+            return nil
         }
     }
 
@@ -84,21 +101,34 @@
 
         func normalizedDeviceName(_ raw: String) -> String? { base.normalizedDeviceName(raw) }
 
-        func offer(deviceName: String?) async throws(PairingFailure) -> Data {
-            try await base.offer(deviceName: deviceName)
+        func currentPairing() async throws(PairingFailure) -> PairingProgress? {
+            try await base.currentPairing()
         }
 
-        func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
-            try await base.compare(peer: peer)
+        func startPairing(
+            deviceName: String?,
+            choice: PairingChoice
+        ) async throws(PairingFailure) -> PairingProgress {
+            try await base.startPairing(deviceName: deviceName, choice: choice)
         }
 
-        func introduce() async throws(PairingFailure) -> Data { try await base.introduce() }
-
-        func inspect(introduction: Data) async throws(PairingFailure) -> PairingCode {
-            try await base.inspect(introduction: introduction)
+        func joinPairing(
+            deviceName: String?,
+            choice: PairingChoice,
+            packet: Data
+        ) async throws(PairingFailure) -> PairingProgress {
+            try await base.joinPairing(deviceName: deviceName, choice: choice, packet: packet)
         }
 
-        func pair() async throws(PairingFailure) { try await base.pair() }
+        func receivePairing(_ packet: Data) async throws(PairingFailure) -> PairingProgress {
+            try await base.receivePairing(packet)
+        }
+
+        func confirmPairing(reason: String) async throws(PairingFailure) -> PairingProgress {
+            try await base.confirmPairing(reason: reason)
+        }
+
+        func closePairing() async throws(PairingFailure) { try await base.closePairing() }
 
         func qrParts(_ message: PairingMessage, bytes: Data) throws(PairingFailure) -> any QrParts {
             let parts = try base.qrParts(message, bytes: bytes)
@@ -129,6 +159,7 @@
                     request.onCameraDenied(denied)
                     guard !denied else { return }
                     request.onText("NOT A PACT CODE")
+                    if request.message == .offer { await peer.start() }
                     while !Task.isCancelled {
                         if let text = peer.next(request.message) { request.onText(text) }
                         try? await Task.sleep(for: .milliseconds(40))

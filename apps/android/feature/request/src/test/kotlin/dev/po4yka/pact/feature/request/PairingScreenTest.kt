@@ -6,24 +6,26 @@ import android.Manifest
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
-import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.ffi.PairingStage
 import dev.po4yka.pact.core.ffi.QrProgress
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlin.coroutines.EmptyCoroutineContext
-import kotlinx.collections.immutable.ImmutableSet
-import kotlinx.collections.immutable.persistentSetOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -51,32 +53,35 @@ class PairingScreenTest {
     private val actions =
         PairingActions(
             start = { taps += "start" },
+            join = { taps += "join" },
             scan = { taps += "scan" },
             scanned = { taps += "scanned" },
             showCode = { taps += "showCode" },
             cameraDenied = { taps += "denied" },
             cameraAllowed = { taps += "allowed" },
-            otherScanned = { taps += "otherScanned" },
-            codesMatch = { taps += "match" },
-            codesDiffer = { taps += "differ" },
-            add = { taps += "add" },
-            cancelConfirm = { taps += "cancel" },
+            confirm = { taps += "confirm" },
             done = { taps += "done" },
             startAgain = { taps += "again" },
             openSettings = { taps += "settings" },
             close = { taps += "close" },
         )
 
+    private val contacts =
+        listOf(
+            SavedContact(byteArrayOf(1), "Pixel 9", "A", localAlias = "Anna"),
+            SavedContact(byteArrayOf(2), "iPhone", "B"),
+        )
+
     private fun show(
         step: PairingStep,
         dark: Boolean = false,
-        marks: ImmutableSet<Int> = persistentSetOf(),
-    ) = show(PairingState(step, part = "Offer|A|0"), dark, marks)
+        person: PairingPerson = PairingPerson(),
+    ) = show(PairingState(step, part = "Offer|A1|0"), dark, person)
 
     private fun show(
         state: PairingState,
         dark: Boolean = false,
-        marks: ImmutableSet<Int> = persistentSetOf(),
+        person: PairingPerson = PairingPerson(),
     ) {
         compose.setContent {
             Themed(dark) {
@@ -85,11 +90,17 @@ class PairingScreenTest {
                     actions,
                     ::fakeQrMatrix,
                     PLACEHOLDER_SCANNER,
-                    initialMarks = marks,
                     qrContext = EmptyCoroutineContext,
+                    person = person,
                 )
             }
         }
+    }
+
+    /** Selects [option] with no touch: the touch ripple does not use the test clock. */
+    private fun select(option: String) {
+        compose.onNodeWithText(option).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText(option).assertIsSelected()
     }
 
     private fun shot(name: String) {
@@ -101,17 +112,44 @@ class PairingScreenTest {
     fun theStartScreen() {
         show(PairingStep.Start)
         compose.onNodeWithText("Pair with a contact").assertIsDisplayed()
-        compose.onNodeWithText("Start pairing").assertIsDisplayed()
+        compose.onNodeWithText("Who are you pairing with?").assertDoesNotExist()
         shot("pairing_start")
-        compose.onNodeWithText("Start pairing").performClick()
-        assertEquals(listOf("start"), taps)
+        compose.onNodeWithText("Show the first code").performClick()
+        compose.onNodeWithText("Scan the first code").performClick()
+        assertEquals(listOf("start", "join"), taps)
+    }
+
+    @Test
+    fun theStartWithContactsNeedsAnAnswerThatNamesTheContact() {
+        show(PairingStep.Start, person = PairingPerson(contacts))
+        compose.onNodeWithText("Show the first code").assertIsNotEnabled()
+        compose.onNodeWithText("Scan the first code").assertIsNotEnabled()
+        select("A contact who has a new phone")
+        compose.onNodeWithText("Show the first code").assertIsNotEnabled()
+        select("Anna")
+        compose
+            .onNodeWithText("Pact blocks the earlier phone of “Anna”", substring = true)
+            .assertIsDisplayed()
+        compose.onNodeWithText("Show the first code").assertIsEnabled()
+        shot("pairing_start_contacts")
+        compose.onNodeWithText("A contact with the same phone").performClick()
+        compose.onNodeWithText("Pact blocks", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Show the first code").assertIsNotEnabled()
+        compose.onNodeWithText("iPhone").performClick()
+        compose
+            .onNodeWithText("replaces the earlier link with “iPhone”", substring = true)
+            .assertIsDisplayed()
+        compose.onNodeWithText("A new contact").performClick()
+        compose.onNodeWithText("iPhone").assertDoesNotExist()
+        compose.onNodeWithText("Scan the first code").performClick()
+        assertEquals(listOf("join"), taps)
     }
 
     @Test
     fun theFirstCodeOffersOnlyTheScan() {
-        show(PairingStep.Show(1, scanned = false))
+        show(PairingStep.Show(pairingProgress(PairingStage.Offer)))
         compose.onNodeWithText("Show this code").assertIsDisplayed()
-        compose.onNodeWithText("Compare code 1 of 2").assertIsDisplayed()
+        compose.onNodeWithText("Code 1 of 5").assertIsDisplayed()
         compose.onNodeWithText("The other phone has scanned it").assertDoesNotExist()
         shot("pairing_show")
         compose.onNodeWithText("Scan the other code").performClick()
@@ -119,13 +157,28 @@ class PairingScreenTest {
     }
 
     @Test
-    fun theScannedCodeOffersOnlyTheOtherPhoneAction() {
-        show(PairingStep.Show(2, scanned = true))
-        compose.onNodeWithText("Compare code 2 of 2").assertIsDisplayed()
+    fun theLastCodeOffersTheOtherPhoneActionAndTheCloseButton() {
+        show(PairingStep.Show(pairingProgress(PairingStage.Complete)))
+        compose.onNodeWithText("Code 5 of 5").assertIsDisplayed()
+        compose
+            .onNodeWithText("This phone saved the contact.", substring = true)
+            .assertIsDisplayed()
         compose.onNodeWithText("Scan the other code").assertDoesNotExist()
-        shot("pairing_show_scanned")
+        compose.onNodeWithContentDescription("Close pairing").assertIsDisplayed()
+        shot("pairing_show_last")
         compose.onNodeWithText("The other phone has scanned it").performClick()
-        assertEquals(listOf("otherScanned"), taps)
+        assertEquals(listOf("done"), taps)
+    }
+
+    @Test
+    fun aWrongCodeIsExplainedAboveTheSameCode() {
+        val step = PairingStep.Show(pairingProgress(PairingStage.Confirmation))
+        show(PairingState(step, PairingNotice.Code, part = "Confirmation|A3|0"))
+        compose.onNodeWithText("Code 3 of 5").assertIsDisplayed()
+        compose
+            .onNodeWithText("This code does not fit this step.", substring = true)
+            .assertIsDisplayed()
+        compose.onRoot().assertAccessible()
     }
 
     @Test
@@ -173,95 +226,75 @@ class PairingScreenTest {
 
     @Test
     @Config(qualifiers = TALL)
-    fun theFirstComparison() {
-        show(PairingStep.Compare(pairingCode(1)))
-        compose.onNodeWithText("Compare code 1 of 2").assertIsDisplayed()
-        compose.onNodeWithText("Row 1").assertIsDisplayed()
-        compose.onNodeWithText("Row 16").assertIsDisplayed()
-        compose.onNodeWithText("Rows marked: 0 of 16").assertIsDisplayed()
-        shot("pairing_compare_1")
-        compose.onNodeWithText("Row 1").performClick()
-        compose.onNodeWithText("Rows marked: 1 of 16").assertIsDisplayed()
-        compose.onNodeWithText("Row 1").performClick()
-        assertEquals(emptyList<String>(), taps)
-        compose.onNodeWithText("The codes match").performClick()
-        compose.onNodeWithText("The codes are different").performClick()
-        assertEquals(listOf("match", "differ"), taps)
-    }
-
-    @Test
-    @Config(qualifiers = TALL)
-    fun theSecondComparisonWithOneRowMarked() {
-        show(PairingStep.Compare(pairingCode(2)), marks = persistentSetOf(2))
-        compose.onNodeWithText("Row 3").assertIsOn()
-        compose.onNodeWithText("Row 4").assertIsOff()
-        shot("pairing_compare_2_marked")
-    }
-
-    @Test
-    @Config(qualifiers = TALL)
-    fun tappingARowMarksItAndChangesNothingElse() {
-        show(PairingStep.Compare(pairingCode(1)))
-        compose.onNodeWithText("Row 5").performClick().assertIsOn()
-        compose.onNodeWithText("Row 5").performClick().assertIsOff()
-        assertEquals(emptyList<String>(), taps)
-    }
-
-    @Test
-    @Config(qualifiers = TALL)
-    fun theDecisionToAddTheContact() {
-        show(PairingStep.Confirm(pairingCode(2)))
+    fun theFirstConfirmationSaysThatTheKeysAreNotChecked() {
+        val progress =
+            pairingProgress(PairingStage.Review, replacedName = "Anna", blocksReplaced = true)
+        show(PairingStep.Review(progress))
         compose.onNodeWithText("Add this contact?").assertIsDisplayed()
         compose
-            .onNodeWithText("You add the device “$PEER_DEVICE_NAME” as a contact", substring = true)
+            .onNodeWithText("The other phone gave the name “$PEER_DEVICE_NAME”", substring = true)
             .assertIsDisplayed()
-        compose.onNode(isDialog()).assertAccessible()
-        captureDialog("$SHOTS/pairing_confirm.png")
-        compose.onNodeWithText("Cancel").performClick()
-        compose.onNodeWithText("Add contact").performClick()
-        assertEquals(listOf("cancel", "add"), taps)
+        compose.onNodeWithText("Pact checked the keys", substring = true).assertDoesNotExist()
+        compose
+            .onNodeWithText("Pact blocks the earlier phone of “Anna”", substring = true)
+            .assertIsDisplayed()
+        for (kind in
+            listOf(
+                "Contact check",
+                "Payment request",
+                "Family action",
+                "Consent to add a device",
+                "Consent to revoke a device",
+            )) {
+            compose.onNodeWithText(kind).assertIsDisplayed()
+        }
+        val deferred = compose.onAllNodesWithText("An answer within 24 hours is possible", true)
+        assertEquals(2, deferred.fetchSemanticsNodes().size)
+        compose.onNodeWithText("Confirmations on this phone: 4").assertIsDisplayed()
+        shot("pairing_review")
+        compose.onNodeWithText("Confirm the pairing").performClick()
+        assertEquals(listOf("confirm"), taps)
     }
 
     @Test
-    fun theWaitForCompletionHasNoPairedText() {
-        show(PairingStep.Waiting)
-        compose.onNodeWithText("Waiting for completion").assertIsDisplayed()
-        compose.onNodeWithText("Paired", substring = true).assertDoesNotExist()
-        shot("pairing_waiting")
+    @Config(qualifiers = TALL)
+    fun theLastConfirmationAfterACancelledPrompt() {
+        val step = PairingStep.Review(pairingProgress(PairingStage.Finish))
+        show(PairingState(step, PairingNotice.Cancelled))
+        compose
+            .onNodeWithText("Pact checked the keys of the phone “$PEER_DEVICE_NAME”.")
+            .assertIsDisplayed()
+        compose.onNodeWithText("The system prompt was canceled.", true).assertIsDisplayed()
+        compose.onNodeWithText("Confirmations on this phone: 2").assertIsDisplayed()
+        shot("pairing_finish_cancelled")
+    }
+
+    @Test
+    fun theAddedContactNamesTheVerifiedPhone() {
+        show(PairingStep.Added(pairingProgress(PairingStage.Complete, initiator = false)))
+        compose.onNodeWithText("Contact added").assertIsDisplayed()
+        compose
+            .onNodeWithText("Pact checked the keys of the phone “$PEER_DEVICE_NAME”.")
+            .assertIsDisplayed()
+        shot("pairing_added")
         compose.onNodeWithText("Done").performClick()
         assertEquals(listOf("done"), taps)
     }
 
     @Test
-    fun theStoppedScreenAfterADifferentCode() {
-        show(PairingStep.Stopped(StopReason.Mismatch))
+    fun theStoppedScreenSaysThatThePairingIsPaused() {
+        show(PairingStep.Stopped)
         compose.onNodeWithText("Pairing stopped").assertIsDisplayed()
-        compose.onNodeWithText("The codes are different.", substring = true).assertIsDisplayed()
-        shot("pairing_stopped_mismatch")
-        compose.onNodeWithText("Start again").performClick()
+        compose.onNodeWithText("The pairing is paused.", substring = true).assertIsDisplayed()
+        shot("pairing_stopped")
+        compose.onNodeWithText("Continue pairing").performClick()
         assertEquals(listOf("again"), taps)
-    }
-
-    @Test
-    fun theStoppedScreenForACodeAndForAFailure() {
-        show(PairingStep.Stopped(StopReason.Code))
-        compose.onNodeWithText("This code cannot be used.", substring = true).assertIsDisplayed()
-        compose.onRoot().assertAccessible()
-    }
-
-    @Test
-    fun theStoppedScreenForAFailure() {
-        show(PairingStep.Stopped(StopReason.Failure))
-        compose
-            .onNodeWithText("Pact could not finish the pairing.", substring = true)
-            .assertIsDisplayed()
-        compose.onRoot().assertAccessible()
     }
 
     @Test
     @Config(qualifiers = RU)
     fun theRussianCodeInTheDarkTheme() {
-        show(PairingStep.Show(1, scanned = false), dark = true)
+        show(PairingStep.Show(pairingProgress(PairingStage.Offer)), dark = true)
         compose.onNodeWithText("Покажите этот код").assertIsDisplayed()
         compose.onNodeWithText("Сканировать код другого телефона").assertIsDisplayed()
         shot("pairing_show_ru_dark")
@@ -269,20 +302,16 @@ class PairingScreenTest {
 
     @Test
     @Config(qualifiers = RU_TALL)
-    fun theRussianComparisonInTheDarkTheme() {
-        show(PairingStep.Compare(pairingCode(2)), dark = true, marks = persistentSetOf(0))
-        compose.onNodeWithText("Сверка кода 2 из 2").assertIsDisplayed()
-        compose.onNodeWithText("Строка 1").assertIsDisplayed()
-        compose.onNodeWithText("Коды совпадают").assertIsDisplayed()
-        shot("pairing_compare_ru_dark")
+    fun theRussianConfirmationInTheDarkTheme() {
+        show(PairingStep.Review(pairingProgress(PairingStage.Review)), dark = true)
+        shot("pairing_review_ru_dark")
     }
 
     @Test
     @Config(qualifiers = RU)
     fun theRussianStoppedScreenInTheDarkTheme() {
-        show(PairingStep.Stopped(StopReason.Mismatch), dark = true)
+        show(PairingStep.Stopped, dark = true)
         compose.onNodeWithText("Сопряжение остановлено").assertIsDisplayed()
-        compose.onNodeWithText("Начать заново").assertIsDisplayed()
         shot("pairing_stopped_ru_dark")
     }
 
@@ -290,37 +319,37 @@ class PairingScreenTest {
     @Config(qualifiers = TALL)
     fun theCodeAtLargeText() {
         RuntimeEnvironment.setFontScale(2f)
-        show(PairingStep.Show(1, scanned = true))
+        show(PairingStep.Show(pairingProgress(PairingStage.Complete)))
         shot("pairing_show_large")
     }
 
     @Test
     @Config(qualifiers = "w390dp-h4000dp-xxhdpi")
-    fun theComparisonAtLargeText() {
+    fun theConfirmationAtLargeText() {
         RuntimeEnvironment.setFontScale(2f)
-        show(PairingStep.Compare(pairingCode(1)), marks = persistentSetOf(15))
-        shot("pairing_compare_large")
+        show(PairingStep.Review(pairingProgress(PairingStage.Review)))
+        shot("pairing_review_large")
     }
 
     @Test
     @Config(qualifiers = TALL)
     fun theStoppedScreenAtLargeText() {
         RuntimeEnvironment.setFontScale(2f)
-        show(PairingStep.Stopped(StopReason.Mismatch))
+        show(PairingStep.Stopped)
         shot("pairing_stopped_large")
     }
 
     /**
-     * Each step before the wait has a visible close button, so that the user can leave the pairing
-     * without the back gesture. The wait has "Done" and no close button.
+     * Each step before "Contact added" has a visible close button, so that the user can leave the
+     * pairing without the back gesture. That last step has its own button and no close button.
      */
     @Test
-    fun eachStepBeforeTheWaitHasACloseButton() {
+    fun eachStepBeforeContactAddedHasACloseButton() {
         var step: PairingStep by mutableStateOf(PairingStep.Start)
         compose.setContent {
             Themed {
                 PairingScreen(
-                    PairingState(step, part = "Offer|A|0"),
+                    PairingState(step, part = "Offer|A1|0"),
                     actions,
                     ::fakeQrMatrix,
                     PLACEHOLDER_SCANNER,
@@ -330,13 +359,12 @@ class PairingScreenTest {
         }
         compose.onNodeWithContentDescription("Close pairing").performClick()
         assertEquals(listOf("close"), taps)
-        step = PairingStep.Stopped(StopReason.Mismatch)
+        step = PairingStep.Review(pairingProgress(PairingStage.Review))
         compose.onNodeWithContentDescription("Close pairing").assertIsDisplayed()
-        step = PairingStep.Waiting
+        step = PairingStep.Stopped
+        compose.onNodeWithContentDescription("Close pairing").assertIsDisplayed()
+        step = PairingStep.Added(pairingProgress(PairingStage.Complete, initiator = false))
         compose.onNodeWithText("Done").assertIsDisplayed()
-        assertEquals(
-            0,
-            compose.onAllNodes(hasContentDescription("Close pairing")).fetchSemanticsNodes().size,
-        )
+        compose.onNodeWithContentDescription("Close pairing").assertDoesNotExist()
     }
 }

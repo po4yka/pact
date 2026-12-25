@@ -831,7 +831,9 @@ version = "0.1.0"
 dependencies = [
  "pact-codec",
  "pact-crypto",
+ "pact-trust",
  "pact-types",
+ "zeroize",
 ]
 
 [[package]]

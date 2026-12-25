@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.po4yka.pact.core.ffi.PairingStage
 import java.util.concurrent.Executors
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -54,11 +55,14 @@ class PairingQrImageTest {
     @Test
     fun theShowStepMakesTheGridAwayFromTheMainThreadByDefault() {
         var onMain: Boolean? = null
-        val actions = PairingActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+        val actions = PairingActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {})
         compose.setContent {
             Themed {
                 PairingScreen(
-                    PairingState(PairingStep.Show(1, scanned = false), part = "Offer|A|0"),
+                    PairingState(
+                        PairingStep.Show(pairingProgress(PairingStage.Offer)),
+                        part = "Offer|A1|0",
+                    ),
                     actions,
                     { text ->
                         onMain = Looper.myLooper() == Looper.getMainLooper()

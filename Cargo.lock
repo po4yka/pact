@@ -849,7 +849,9 @@ dependencies = [
  "p256",
  "pact-codec",
  "pact-crypto",
+ "pact-trust",
  "pact-types",
+ "zeroize",
 ]
 
 [[package]]

@@ -66,6 +66,9 @@
             do { return try quantum.signature(for: message) } catch { throw .unavailable }
         }
 
+        /// Forgets the steps of the pairing.
+        func clear() { state.withLock { $0.steps = [] } }
+
         func cancel(at position: Int?) {
             state.withLock { $0.cancelAt = position }
         }
@@ -93,23 +96,45 @@
             answerer = try TrialEngines.make(signer: answererSigner, authorizationPrompts: 2)
         }
 
+        /// The five codes of a pairing in person, with the values that the screen shows.
         private func pair() async throws {
-            let offerA = try await requester.offer(deviceName: "Requester iPhone")
-            let offerB = try await answerer.offer(deviceName: "Answerer iPhone")
-            let codeA = try await requester.compare(peer: offerB)
-            let codeB = try await answerer.compare(peer: offerA)
-            #expect(codeA.groups == codeB.groups)
-            #expect(codeA.position == 1)
-            #expect(codeA.deviceName == "Answerer iPhone")
-            #expect(codeB.deviceName == "Requester iPhone")
-            let introA = try await requester.introduce()
-            let introB = try await answerer.introduce()
-            let secondA = try await requester.inspect(introduction: introB)
-            let secondB = try await answerer.inspect(introduction: introA)
-            #expect(secondA.groups == secondB.groups)
-            #expect(secondA.deviceName == "Answerer iPhone")
-            try await requester.pair()
-            try await answerer.pair()
+            let first = try await requester.startPairing(
+                deviceName: "Requester iPhone",
+                choice: .newContact
+            )
+            #expect(first.shownCode == 1)
+            #expect(first.peerName == nil && first.permissions.isEmpty)
+            let second = try await answerer.joinPairing(
+                deviceName: "Answerer iPhone",
+                choice: .newContact,
+                packet: first.packet
+            )
+            #expect(second.shownCode == 2)
+            let review = try await requester.receivePairing(second.packet)
+            #expect(review.stage == .review)
+            #expect(review.peerName == "Answerer iPhone" && !review.peerVerified)
+            #expect(review.permissions.count == 5)
+            #expect(review.permissions.filter(\.deferred).count == 2)
+            #expect(review.prompts == 4)
+            let third = try await requester.confirmPairing()
+            #expect(third.shownCode == 3)
+            let answer = try await answerer.receivePairing(third.packet)
+            #expect(answer.peerName == "Requester iPhone" && answer.peerVerified)
+            #expect(answer.permissions == review.permissions)
+            #expect(answer.prompts == 6)
+            let fourth = try await answerer.confirmPairing()
+            #expect(!(await answerer.hasContact()))
+            let finish = try await requester.receivePairing(fourth.packet)
+            #expect(finish.stage == .finish && finish.peerVerified && finish.prompts == 2)
+            #expect(!(await requester.hasContact()))
+            let last = try await requester.confirmPairing()
+            #expect(last.shownCode == 5)
+            #expect(try await answerer.receivePairing(last.packet).stage == .complete)
+            #expect(try await answerer.currentPairing() == nil)
+            try await requester.closePairing()
+            #expect(try await requester.currentPairing() == nil)
+            requesterSigner.clear()
+            answererSigner.clear()
         }
 
         @Test func aContactCheckRunsFromEndToEnd() async throws {

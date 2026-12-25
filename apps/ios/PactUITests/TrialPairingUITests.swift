@@ -2,7 +2,7 @@
 
 import XCTest
 
-/// The pairing of the trial path (ADR-038) with the scenarios `pairing` and
+/// The pairing of the trial path (ADR-049) with the scenarios `pairing` and
 /// `pairingNoCamera` of `UITestTrial`: a second trial engine in the process
 /// plays the other phone. The simulator has no camera, so the scanner slot
 /// gives the QR texts of the peer, and the peer reads the QR texts of this
@@ -86,13 +86,10 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         }
     }
 
-    /// Both exchanges, both comparisons, the decision and the wait, then
-    /// the inbox has the contact. Each step gets the audit.
     /// The texts of the pairing that the audit reports as clipped on the
     /// simulator in Russian, while the screenshot shows each one in full.
     static let measuredClippedTexts: Set<String> = [
-        "pairing.text", "pairing.stopped.text", "pairing.camera.denied",
-        "pairing.compare.text",
+        "pairing.text", "pairing.camera.denied",
     ]
 
     /// The inset of a pairing text from each edge of the window in a compact
@@ -118,7 +115,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         inset: CGFloat
     ) -> Bool {
         guard issue.auditType == .textClipped, let element = issue.element else { return false }
-        let subheadline = ["pairing.compare.hint", "deviceName.note"].contains(element.identifier)
+        let subheadline = element.identifier == "deviceName.note"
         let measuredRussian =
             configuration.russian && !configuration.largeText
             && (subheadline || element.identifier == "pairing.camera.unsupported")
@@ -225,34 +222,54 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             try audit(app, "start", configuration, still: "pairing.start")
             typeDeviceName(app)
             tap(app, "pairing.start")
-            for exchange in 1...2 {
-                try audit(app, "show-\(exchange)", configuration, still: "pairing.show.scan")
-                tap(app, "pairing.show.scan")
-                tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
-                let row = element(app, "pairing.row.1")
-                XCTAssertTrue(row.waitForExistence(timeout: Self.timeout))
-                XCTAssertFalse(row.isSelected)
-                scrollTo(row, in: app)
-                row.tap()
-                XCTAssertTrue(row.wait(for: \.isSelected, toEqual: true, timeout: Self.timeout))
-                try audit(app, "compare-\(exchange)", configuration, still: "pairing.title")
-                tap(app, "pairing.compare.match")
-            }
-            try audit(app, "confirm", configuration, still: "pairing.confirm.message")
-            XCTAssertTrue(
-                element(app, "pairing.confirm.message").label.contains("Test iPhone"),
-                configuration.name
-            )
-            tap(app, "pairing.confirm.action")
-            try audit(app, "waiting", configuration, still: "pairing.waiting.done")
-            XCTAssertFalse(element(app, "pairing.close").exists)
-            tap(app, "pairing.waiting.done")
+            try audit(app, "show-1", configuration, still: "pairing.show.scan")
+            tap(app, "pairing.show.scan")
+            checkName(app, "pairing.name")
+            try audit(app, "review", configuration, still: "pairing.title")
+            tap(app, "pairing.review.confirm")
+            tap(app, "pairing.show.scan", timeout: Self.pairingTimeout)
+            checkName(app, "pairing.name.verified")
+            try audit(app, "finish", configuration, still: "pairing.title")
+            tap(app, "pairing.review.confirm")
+            try audit(app, "show-5", configuration, still: "pairing.show.done")
+            XCTAssertTrue(element(app, "pairing.close").exists)
+            tap(app, "pairing.show.done")
             XCTAssertTrue(
                 element(app, "inbox.empty").waitForExistence(timeout: Self.timeout),
                 configuration.name
             )
             app.terminate()
         }
+    }
+
+    /// The other phone shows the first code: this phone shows two codes and confirms one time.
+    @MainActor
+    func testThePhoneThatScansFirstAddsTheContactWithTheLastCode() throws {
+        for configuration in Self.configurations {
+            let app = launch("pairing", configuration)
+            tap(app, "inbox.pair")
+            typeDeviceName(app)
+            tap(app, "pairing.join")
+            tap(app, "pairing.show.scan", timeout: Self.pairingTimeout)
+            checkName(app, "pairing.name.verified")
+            tap(app, "pairing.review.confirm")
+            tap(app, "pairing.show.scan", timeout: Self.pairingTimeout)
+            try audit(app, "added", configuration, still: "pairing.added.done")
+            XCTAssertFalse(element(app, "pairing.close").exists)
+            tap(app, "pairing.added.done")
+            XCTAssertTrue(
+                element(app, "inbox.empty").waitForExistence(timeout: Self.timeout),
+                configuration.name
+            )
+            app.terminate()
+        }
+    }
+
+    @MainActor
+    private func checkName(_ app: XCUIApplication, _ identifier: String) {
+        let name = element(app, identifier)
+        XCTAssertTrue(name.waitForExistence(timeout: Self.pairingTimeout), identifier)
+        XCTAssertTrue(name.label.contains("Test iPhone"), name.label)
     }
 
     @MainActor
@@ -263,37 +280,25 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         typeDeviceName(app)
         tap(app, "pairing.start")
         XCTAssertTrue(text(app, "Show this code").waitForExistence(timeout: Self.timeout))
-        XCTAssertTrue(text(app, "Compare code 1 of 2").exists)
+        XCTAssertTrue(text(app, "Code 1 of 5").exists)
         XCTAssertEqual(element(app, "pairing.show.scan").label, "Scan the other code")
         XCTAssertEqual(element(app, "pairing.close").label, "Close pairing")
     }
 
-    /// "The codes are different" ends the pairing calmly: the stop screen,
-    /// and "Start again" opens the first step.
+    /// The close button drops an unfinished pairing. The inbox then offers a new one.
     @MainActor
-    func testDifferentCodesStopThePairing() throws {
-        for configuration in Self.configurations {
-            let app = launch("pairing", configuration)
-            tap(app, "inbox.pair")
-            typeDeviceName(app)
-            tap(app, "pairing.start")
-            tap(app, "pairing.show.scan")
-            tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
-            tap(app, "pairing.compare.mismatch")
-            try audit(app, "stopped", configuration, still: "pairing.stopped.again")
-            if !configuration.russian {
-                XCTAssertTrue(
-                    element(app, "pairing.stopped.text").label.hasPrefix(
-                        "The codes are different. Nothing was saved on this phone."
-                    )
-                )
-            }
-            tap(app, "pairing.stopped.again")
-            XCTAssertTrue(element(app, "pairing.start").waitForExistence(timeout: Self.timeout))
-            tap(app, "pairing.close")
-            XCTAssertTrue(element(app, "inbox.pair").waitForExistence(timeout: Self.timeout))
-            app.terminate()
-        }
+    func testStopDropsThePairing() throws {
+        let app = launch("pairing")
+        tap(app, "inbox.pair")
+        typeDeviceName(app)
+        tap(app, "pairing.start")
+        XCTAssertTrue(element(app, "pairing.show.scan").waitForExistence(timeout: Self.timeout))
+        tap(app, "pairing.close")
+        let stop = app.alerts["Stop this pairing?"]
+        XCTAssertTrue(stop.waitForExistence(timeout: Self.timeout))
+        stop.buttons["Stop pairing"].tap()
+        tap(app, "inbox.pair")
+        XCTAssertTrue(element(app, "pairing.start").waitForExistence(timeout: Self.timeout))
     }
 
     /// "Show my code" in the navigation bar of the scan step goes back to the
@@ -315,29 +320,6 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(stop.waitForNonExistence(timeout: Self.timeout))
         show.tap()
         XCTAssertTrue(element(app, "pairing.show.scan").waitForExistence(timeout: Self.timeout))
-    }
-
-    /// "Cancel" on the decision closes the sheet and returns to the second
-    /// comparison. Nothing is saved: "Add contact" can still follow.
-    @MainActor
-    func testCancelOnTheDecisionReturnsToTheSecondComparison() throws {
-        let app = launch("pairing")
-        tap(app, "inbox.pair")
-        typeDeviceName(app)
-        tap(app, "pairing.start")
-        for _ in 1...2 {
-            tap(app, "pairing.show.scan")
-            tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
-            tap(app, "pairing.compare.match")
-        }
-        let add = element(app, "pairing.confirm.action")
-        XCTAssertTrue(add.waitForExistence(timeout: Self.timeout))
-        tap(app, "pairing.confirm.cancel")
-        XCTAssertTrue(add.waitForNonExistence(timeout: Self.timeout))
-        XCTAssertTrue(text(app, "Compare code 2 of 2").waitForExistence(timeout: Self.timeout))
-        tap(app, "pairing.compare.match")
-        tap(app, "pairing.confirm.action")
-        XCTAssertTrue(element(app, "pairing.waiting.done").waitForExistence(timeout: Self.timeout))
     }
 
     /// Without the camera, the scan step says why, and offers the settings.
@@ -375,8 +357,7 @@ extension TrialPairingUITests {
     /// The user changes the name of this phone before the first offer. A blank
     /// name shows its error next to the field and makes no offer. The keyboard
     /// moves the page, so the audit starts from the top again. With large text
-    /// the page is longer than one swipe. After the first
-    /// offer the name is fixed, so "Start again" shows no field.
+    /// the page is longer than one swipe.
     @MainActor
     func testTheNameOfThisPhoneIsCheckedBeforeTheOffer() throws {
         for configuration in Self.configurations {
@@ -399,12 +380,10 @@ extension TrialPairingUITests {
             field.typeText("Anna\n")
             XCTAssertTrue(error.waitForNonExistence(timeout: Self.timeout), configuration.name)
             tap(app, "pairing.start")
-            tap(app, "pairing.show.scan")
-            tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
-            tap(app, "pairing.compare.mismatch")
-            tap(app, "pairing.stopped.again")
-            XCTAssertTrue(element(app, "pairing.start").waitForExistence(timeout: Self.timeout))
-            XCTAssertFalse(field.exists, configuration.name)
+            XCTAssertTrue(
+                element(app, "pairing.show.scan").waitForExistence(timeout: Self.timeout),
+                configuration.name
+            )
             app.terminate()
         }
     }
@@ -446,11 +425,6 @@ extension TrialPairingUITests {
                 )
             )
         }
-        check(
-            "Коснитесь строки, чтобы не потерять место. Отметка не подтверждает совпадение.",
-            style: .subheadline,
-            height: 38
-        )
         check("Это устройство не поддерживает сканирование кодов.", style: .body, height: 42.33)
     }
 
@@ -485,18 +459,15 @@ extension TrialPairingUITests {
         tap(app, "inbox.pair")
         typeDeviceName(app)
         tap(app, "pairing.start")
-        for _ in 1...2 {
-            tap(app, "pairing.show.scan")
-            tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
-            tap(app, "pairing.compare.match")
-        }
-        let message = element(app, "pairing.confirm.message")
-        XCTAssertTrue(message.waitForExistence(timeout: Self.timeout))
-        XCTAssertTrue(message.label.contains("Test iPhone"))
-        waitUntilStill(message)
-        capture(app, name: "pairing-confirm-max")
-        tap(app, "pairing.confirm.action")
-        XCTAssertTrue(element(app, "pairing.waiting.done").waitForExistence(timeout: Self.timeout))
+        tap(app, "pairing.show.scan")
+        checkName(app, "pairing.name")
+        waitUntilStill(element(app, "pairing.title"))
+        capture(app, name: "pairing-review-max")
+        tap(app, "pairing.review.confirm")
+        tap(app, "pairing.show.scan", timeout: Self.pairingTimeout)
+        checkName(app, "pairing.name.verified")
+        tap(app, "pairing.review.confirm")
+        XCTAssertTrue(element(app, "pairing.show.done").waitForExistence(timeout: Self.timeout))
         app.terminate()
     }
 }

@@ -246,7 +246,7 @@ fn stale_or_locked_restores_do_not_overwrite_a_new_identity() {
             .is_err()
     );
     assert_eq!(c.store.load().unwrap().len(), 0);
-    c.open().offer(super::name("Carol")).unwrap();
+    c.open().create_identity(super::name("Carol"));
     let committed = c.store.load().unwrap();
     assert!(stale.restore_archive(file, key, "C".into()).is_err());
     assert_eq!(c.store.load().unwrap(), committed);
@@ -256,7 +256,7 @@ fn stale_or_locked_restores_do_not_overwrite_a_new_identity() {
 fn recovery_key_is_single_use_and_lock_cancels_pending_disclosure() {
     let a = Phone::new(1);
     let e = a.open();
-    e.offer(super::name("Alice")).unwrap();
+    e.create_identity(super::name("Alice"));
     let first = e.export_archive(true).unwrap();
     let second = e.export_archive(true).unwrap();
     let key = first.take_recovery_key().unwrap();

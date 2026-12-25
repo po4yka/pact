@@ -128,7 +128,7 @@ impl Retired {
 
 impl State {
     pub(crate) fn is_empty(&self) -> bool {
-        !self.pending && matches!(self.phase, Phase::Idle)
+        !self.pending && matches!(self.phase, Phase::Idle) && self.used.is_empty()
     }
 
     /// Expiry keeps the public predecessor for an offline contact.
@@ -188,6 +188,18 @@ impl State {
             return Ok(key.hashes()?.iter().any(|h| references.contains(h)));
         }
         Ok(false)
+    }
+
+    /// Keeps the values of an ended relationship with the same device, so that
+    /// no later key change can use them again. The two receive keys that were
+    /// active at the end are free: a device can have one key for all contacts,
+    /// and the new relationship must be able to change to it.
+    pub(crate) fn keep_used(&mut self, ended: &mut Self) -> Result<()> {
+        self.used.append(&mut ended.used);
+        for active in [&ended.local, &ended.peer].into_iter().flatten() {
+            self.used.remove(&digest(&active.public()?.to_bytes()));
+        }
+        Ok(())
     }
 
     pub(super) fn retry(&self) -> TrialRotation {
@@ -338,7 +350,7 @@ impl State {
             local,
             peer,
             retired,
-            used,
+            used: _,
             pending,
             retain,
         } = self;
@@ -350,9 +362,7 @@ impl State {
                     64
                 }
             || !previous_proof.is_empty() && !matches!(phase, Phase::Offer(..))
-            || !*pending
-                && matches!(phase, Phase::Idle)
-                && (local.is_some() || peer.is_some() || !used.is_empty())
+            || !*pending && matches!(phase, Phase::Idle) && (local.is_some() || peer.is_some())
             || *pending && retired.is_some()
             || local
                 .as_ref()

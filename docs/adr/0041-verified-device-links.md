@@ -10,11 +10,11 @@
 
 A primary device (D1) can endorse one secondary device (D2). The link records an association between two independently verified cards. Each device retains its own keys, contacts, requests and history. An endorsement gives D2 no power to manage D1, answer requests addressed to D1, or contact D1's peers. Each request still names one recipient.
 
-1. Pair D1 and D2 in person. Check both comparisons on both screens. The second comparison covers the two cards and both introductions. Each side must decrypt the introduction from its peer. This trial requires receive generation 1 on both devices.
+1. Pair D1 and D2 in person with the [five codes](0038-candidate-decisions-and-trial-path.md#pairing-sequence). The hash of the pairing transcript covers the two cards and both offers. This trial requires receive generation 1 on both devices.
 2. On D2, select D1 by fingerprint. Authorize a proof with both approval keys and then both management keys. Give the proof to D1.
-3. On D1, select D2 by fingerprint and confirm the admission. Rust checks the proof against the selected pair and its complete second comparison. Both D1 management keys sign the event. The app can share the event after the journal commits it.
-4. Give the event to D2. D2 checks its own card, the pinned D1 card, the second comparison and all six signatures. After a restart, either device with a saved link can share the same event again.
-5. A contact can verify the association after a separate in-person pairing with each device. The contact checks the signed comparison digest but has no access to the private D1–D2 introductions. The event cannot add a contact or replace a key.
+3. On D1, select D2 by fingerprint and confirm the admission. Rust checks the proof against the selected pair and the complete hash of its transcript. Both D1 management keys sign the event. The app can share the event after the journal commits it.
+4. Give the event to D2. D2 checks its own card, the pinned D1 card, the hash of the transcript and all six signatures. After a restart, either device with a saved link can share the same event again.
+5. A contact can verify the association after a separate in-person pairing with each device. The contact checks the signed hash of the transcript but has no access to the D1–D2 pairing messages. The event cannot add a contact or replace a key.
 
 The proof and event are signed public data. A copy can reveal a stable association between device identifiers. The event includes the D2 card and its display name. Share these files only with the intended participants. No file contains a private key, a receive seed or a route introduction.
 
@@ -24,7 +24,7 @@ The trial uses the [Stage B admission statements and event](../../tools/compatib
 
 After each signature prompt, Rust reads the authenticated journal again. If another session changed the journal, Rust stops the operation before the next prompt. The final write still requires the same journal snapshot.
 
-The version 2 journal adds two fields to the seven-field version 1 array. The first contains up to 32 public events. The last holds the bytes of restored records, or an empty byte string. The same 4 MiB limit applies. A journal with neither extension retains version 1 unless it uses [version 3 state](0045-device-continuity.md#storage-and-acceptance). On open, Rust checks each stored event again, including events for revoked devices. The numbers in this file are layout versions: a current journal stores each number plus 8 ([upgrade](0043-trial-data-recovery.md#upgrade-from-production-labels)).
+The version 2 journal adds two fields to the seven-field version 1 array. The first contains up to 32 public events. The last holds the bytes of restored records, or an empty byte string. The same 4 MiB limit applies. A journal with neither extension retains version 1 unless it uses [version 3 state](0045-device-continuity.md#storage-and-acceptance). On open, Rust checks each stored event again, including events for revoked devices. The numbers in this file are layout versions: a current journal stores each number plus 16 ([upgrade](0043-trial-data-recovery.md#upgrade-from-production-labels)).
 
 An identical event is safe to deliver again. A different event for either device fails once this installation has saved a link. Revocation hides that link and prevents reuse of the transition. It leaves the other device's independent pairing intact. Offline participants learn about a revocation only when they receive and verify it. A proof alone does not reserve either device. Separate installations can receive conflicting endorsements before they exchange events. The trial has no global conflict resolution.
 

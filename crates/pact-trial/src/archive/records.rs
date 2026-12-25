@@ -228,10 +228,10 @@ impl Records {
                     revoked,
                 },
             );
-            devices.insert(pin.id, id);
-            if let Some((previous, _)) = &pin.previous {
-                devices.insert(*previous, id);
-            }
+            let earlier = pin.previous.iter().map(|(old, _)| *old);
+            let former = pin.met.iter().flat_map(|met| &met.former);
+            let ended = earlier.chain(former.map(|old| old.id));
+            devices.extend(ended.chain([pin.id]).map(|relationship| (relationship, id)));
         }
         let mut ids: BTreeSet<_> = self.rows.iter().map(|(id, _, _)| *id).collect();
         for record in journal.rows.iter().filter(|row| !row.status.open()) {

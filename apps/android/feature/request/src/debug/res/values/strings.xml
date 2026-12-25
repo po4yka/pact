@@ -23,7 +23,7 @@
     <string name="radio_scan">Scan the other Android phone’s Bluetooth code.</string>
     <string name="radio_wait">Keep both apps open.</string>
     <string name="device_links">Link my devices</string>
-    <string name="device_steps">Pair both phones in person and compare both codes. On the new phone, send a proof. On the primary phone, sign the link and return it to the new phone. Then, on the new phone, tap “Open a signed link”.</string>
+    <string name="device_steps">Pair both phones in person. On the new phone, send a proof. On the primary phone, sign the link and return it to the new phone. Then, on the new phone, tap “Open a signed link”.</string>
     <string name="device_link">Primary phone: %1$s · %2$s\nLinked phone: %3$s · %4$s</string>
     <string name="device_resend">Send signed link again</string>
     <string name="device_select">First, in Contacts, tap “Open requests” on the card of the phone you need. Then return to Contacts and open this section again.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Share the verified file</string>
     <string name="replace_warning">The file matches the old phone. Send it only to the contacts of that phone. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block.</string>
     <string name="replace_remaining">Contacts to pair again</string>
-    <string name="replace_compare">Meet each contact in person. Show your new device ID and compare both codes on both phones. The archive cannot verify a new pairing.</string>
+    <string name="replace_compare">Meet each contact in person. Show your new device ID and pair the two phones again. The archive cannot verify a new pairing.</string>
     <string name="replace_done">No more contacts from this archive need pairing. This does not confirm a block of the old phone.</string>
     <string name="circle_title">Trust circle</string>
     <string name="circle_guide">Include only people who know one another. Set up the same circle on each phone. A missing revocation does not prove that a phone is still trusted.</string>

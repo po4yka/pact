@@ -1,44 +1,32 @@
 // SPDX-License-Identifier: MPL-2.0
 
 public import Foundation
-
-/// One comparison code of the pairing (docs/DESIGN.md §5.4).
-public nonisolated struct PairingCode: Sendable, Equatable {
-    /// The number of this code, from 1.
-    public let position: Int
-    /// The number of codes.
-    public let total: Int
-    /// The groups of characters that the two people compare, row by row.
-    public let groups: [String]
-    /// The device name of the other phone, from its offer.
-    public let deviceName: String
-
-    /// Creates a code.
-    public init(position: Int, total: Int, groups: [String], deviceName: String) {
-        self.position = position
-        self.total = total
-        self.groups = groups
-        self.deviceName = deviceName
-    }
-}
+public import PactCoreFFI
 
 /// Why a call of the pairing failed. Each failure closes the exchange of
-/// the core, and the pairing starts again from the beginning.
+/// the core. The journal keeps the last step, so the pairing can continue.
 public nonisolated enum PairingFailure: Error, Sendable, Equatable {
     /// The core did not accept the scanned message.
     case rejected
+    /// The core has no space for one more contact or link.
+    case unavailable
+    /// The user cancelled a system prompt.
+    case cancelled
     /// The store cannot confirm whether the device was added.
     case outcomeUnknown
     /// Any other failure.
     case failure
 }
 
-/// The message of one exchange of the pairing.
+/// The kind of a code of the pairing.
 public nonisolated enum PairingMessage: Sendable, Equatable {
-    /// The first exchange.
+    /// The unsigned items of a phone: the codes 1 and 2.
     case offer
-    /// The second exchange.
-    case introduction
+    /// The signed messages: the codes 3, 4 and 5.
+    case confirmation
+
+    /// The kind of the code with this number, from 1.
+    public init(code: Int) { self = code > 2 ? .confirmation : .offer }
 }
 
 /// The progress of one QR reader.
@@ -80,22 +68,27 @@ public protocol QrReader: AnyObject, Sendable {
     func reset() throws(PairingFailure)
 }
 
-/// The pairing calls of the session behind the inbox (ADR-038). The core
-/// takes each protocol decision; the pairing flow only orders the steps.
+/// The calls of a pairing in person (ADR-049) in the session behind the inbox.
+/// The core takes each protocol decision; the pairing flow only shows the step
+/// that the core saved.
 public protocol PairingSession: AnyObject, Sendable {
     /// The normal form of a device name, or `nil` when the core does not accept the name.
     func normalizedDeviceName(_ raw: String) -> String?
-    /// The first pairing message of this device. The first offer of a device saves `deviceName` in
-    /// its card. A later offer has the saved name. `nil` is the name that the session has.
-    func offer(deviceName: String?) async throws(PairingFailure) -> Data
-    /// Reads the offer of the peer and gives the first code.
-    func compare(peer: Data) async throws(PairingFailure) -> PairingCode
-    /// The second pairing message of this device.
-    func introduce() async throws(PairingFailure) -> Data
-    /// Reads the introduction of the peer and gives the second code.
-    func inspect(introduction: Data) async throws(PairingFailure) -> PairingCode
-    /// Saves the contact on this device, after the user confirmed both codes.
-    func pair() async throws(PairingFailure)
+    /// The saved step of an unfinished pairing, or `nil`. It can unlock the journal first.
+    func currentPairing() async throws(PairingFailure) -> PairingProgress?
+    /// Starts a pairing. The first pairing of a device saves `deviceName` in its card. A later
+    /// one has the saved name. `nil` is the name that the session has.
+    func startPairing(deviceName: String?, choice: PairingChoice) async throws(PairingFailure)
+        -> PairingProgress
+    /// Joins a pairing with the first code of the other phone.
+    func joinPairing(deviceName: String?, choice: PairingChoice, packet: Data)
+        async throws(PairingFailure) -> PairingProgress
+    /// Reads the next code of the other phone.
+    func receivePairing(_ packet: Data) async throws(PairingFailure) -> PairingProgress
+    /// Signs the messages of this step, after the user confirmed it.
+    func confirmPairing(reason: String) async throws(PairingFailure) -> PairingProgress
+    /// Drops an unfinished pairing, or the last code of a finished one.
+    func closePairing() async throws(PairingFailure)
     /// The QR parts of `bytes`.
     func qrParts(_ message: PairingMessage, bytes: Data) throws(PairingFailure) -> any QrParts
     /// A QR reader for one message.

@@ -1,172 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import Foundation
+import PactCoreFFI
 import Synchronization
 import Testing
 
 @testable import PactRequests
-
-/// The parts of a fake transfer: "<prefix>1" to "<prefix><total>", in a cycle.
-nonisolated final class FakeQrParts: QrParts {
-    private let prefix: String
-    private let total: Int
-    private let index = Mutex(0)
-
-    init(prefix: String, total: Int) {
-        self.prefix = prefix
-        self.total = total
-    }
-
-    func next() throws(PairingFailure) -> String {
-        let value = index.withLock { index in
-            defer { index = (index + 1) % total }
-            return index + 1
-        }
-        return "\(prefix)\(value)"
-    }
-}
-
-/// A fake reader. Its parts are "<prefix>1" to "<prefix><total>". It
-/// ignores every other text; "WRONG" plays a last part with a wrong
-/// message: the reader drops all its parts.
-nonisolated final class FakeQrReader: QrReader {
-    struct State {
-        var read: Set<Int> = []
-        var resets = 0
-    }
-
-    let prefix: String
-    let total: Int
-    let payload: Data
-    let state = Mutex(State())
-
-    init(prefix: String, total: Int, message: Data) {
-        self.prefix = prefix
-        self.total = total
-        self.payload = message
-    }
-
-    func receive(_ text: String) throws(PairingFailure) -> QrProgress? {
-        if text == "WRONG" {
-            state.withLock { $0.read = [] }
-            return nil
-        }
-        guard text.hasPrefix(prefix), let number = Int(text.dropFirst(prefix.count)),
-            (1...total).contains(number)
-        else { return nil }
-        state.withLock { _ = $0.read.insert(number) }
-        return try progress()
-    }
-
-    func progress() throws(PairingFailure) -> QrProgress {
-        let read = state.withLock { $0.read.count }
-        return QrProgress(read: read, total: read == 0 ? 0 : total, complete: read == total)
-    }
-
-    func message() throws(PairingFailure) -> Data? {
-        state.withLock { $0.read.count == total } ? payload : nil
-    }
-
-    func reset() throws(PairingFailure) {
-        state.withLock {
-            $0.read = []
-            $0.resets += 1
-        }
-    }
-}
-
-/// A pairing session with a script. The peer's offer is "B-OFFER", its
-/// introduction "B-INTRO". The reader of each exchange has three parts.
-nonisolated final class FakePairingSession: PairingSession {
-    struct State {
-        var calls: [String] = []
-        var names: [String?] = []
-        var locks = 0
-        var readers: [FakeQrReader] = []
-        var compareResult: Result<PairingCode, PairingFailure> = .success(
-            PairingCode(position: 1, total: 2, groups: ["AB12", "CD34"], deviceName: "Peer iPhone")
-        )
-        var inspectResult: Result<PairingCode, PairingFailure> = .success(
-            PairingCode(position: 2, total: 2, groups: ["EF56", "GH78"], deviceName: "Peer iPhone")
-        )
-        var pairResult: Result<Void, PairingFailure> = .success(())
-        var offerResult: Result<Data, PairingFailure> = .success(Data("A-OFFER".utf8))
-    }
-
-    let state = Mutex(State())
-    /// With `gated`, the offer waits until the test yields to `gate`.
-    let gated: Bool
-    let gate = AsyncStream<Void>.makeStream()
-
-    init(gated: Bool = false) {
-        self.gated = gated
-    }
-
-    var calls: [String] { state.withLock { $0.calls } }
-    var names: [String?] { state.withLock { $0.names } }
-    var locks: Int { state.withLock { $0.locks } }
-
-    private func record(_ call: String) {
-        state.withLock { $0.calls.append(call) }
-    }
-
-    /// A stand-in for the rule of the core: white space only.
-    func normalizedDeviceName(_ raw: String) -> String? {
-        let name = raw.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-        return name.isEmpty ? nil : name
-    }
-
-    func offer(deviceName: String?) async throws(PairingFailure) -> Data {
-        record("offer")
-        state.withLock { $0.names.append(deviceName) }
-        if gated {
-            for await _ in gate.stream { break }
-        }
-        return try state.withLock { $0.offerResult }.get()
-    }
-
-    func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
-        record("compare \(String(decoding: peer, as: UTF8.self))")
-        return try state.withLock { $0.compareResult }.get()
-    }
-
-    func introduce() async throws(PairingFailure) -> Data {
-        record("introduce")
-        return Data("A-INTRO".utf8)
-    }
-
-    func inspect(introduction: Data) async throws(PairingFailure) -> PairingCode {
-        record("inspect \(String(decoding: introduction, as: UTF8.self))")
-        return try state.withLock { $0.inspectResult }.get()
-    }
-
-    func pair() async throws(PairingFailure) {
-        record("pair")
-        try state.withLock { $0.pairResult }.get()
-    }
-
-    func qrParts(_ message: PairingMessage, bytes: Data) throws(PairingFailure) -> any QrParts {
-        record("parts \(String(decoding: bytes, as: UTF8.self))")
-        return FakeQrParts(prefix: message == .offer ? "A-O" : "A-I", total: 4)
-    }
-
-    func qrReader(_ message: PairingMessage) throws(PairingFailure) -> any QrReader {
-        record("reader \(message)")
-        let reader =
-            message == .offer
-            ? FakeQrReader(prefix: "B-O", total: 3, message: Data("B-OFFER".utf8))
-            : FakeQrReader(prefix: "B-I", total: 3, message: Data("B-INTRO".utf8))
-        state.withLock { $0.readers.append(reader) }
-        return reader
-    }
-
-    func lock() {
-        state.withLock {
-            $0.locks += 1
-            $0.calls.append("lock")
-        }
-    }
-}
 
 @MainActor
 struct PairingModelTests {
@@ -179,101 +18,272 @@ struct PairingModelTests {
 
     /// A model whose part cycle never moves, unless a test asks for it.
     func makeModel(
+        contacts: [SavedContact] = [],
         sleep: @escaping @Sendable (Duration) async -> Void = { _ in
             try? await Task.sleep(for: .seconds(3600))
         }
     ) -> PairingModel {
         let exits = exits
-        return PairingModel(session: session, sleep: sleep) { exits.count += 1 }
+        return PairingModel(session: session, contacts: contacts, sleep: sleep) {
+            exits.count += 1
+        }
     }
 
-    /// Scans all parts of the reader of `exchange`.
-    static func scanAll(_ model: PairingModel, exchange: Int) async {
-        let prefix = exchange == 1 ? "B-O" : "B-I"
-        for number in 1...3 { await model.scanned("\(prefix)\(number)") }
+    private func show(_ stage: PairingStage, initiator: Bool = true) -> PairingStep {
+        .show(FakePairingSession.progress(stage, initiator: initiator))
     }
 
-    @Test func theFullPairingGoesThroughBothExchangesAndTheDecision() async {
-        let model = makeModel()
-        #expect(model.step == .start)
+    private func review(_ stage: PairingStage, initiator: Bool = true) -> PairingStep {
+        .review(FakePairingSession.progress(stage, initiator: initiator))
+    }
 
+    /// Scans all parts of the code `code` of the other phone.
+    static func scan(_ model: PairingModel, _ code: Int) async {
+        if code > 1 { model.scan() }
+        for number in 1...3 { await model.scanned("B-\(code)-\(number)") }
+    }
+
+    /// The steps of the phone that shows the first code, up to its last code.
+    static func startAndShowTheLastCode(_ model: PairingModel) async {
         await model.start()
-        #expect(model.step == .show(exchange: 1, scanned: false))
-        #expect(model.part == "A-O1")
+        await scan(model, 2)
+        await model.confirm()
+        await scan(model, 4)
+        await model.confirm()
+    }
+
+    @Test func theStartingPhoneShowsThreeCodesAndConfirmsTwoTimes() async {
+        let model = makeModel()
+        await model.start()
+        #expect(model.step == show(.offer))
+        #expect(model.part == "A-1-1")
 
         model.scan()
-        #expect(model.step == .scan(exchange: 1))
+        #expect(model.step == .scan(2))
         #expect(model.progress == nil)
-        await Self.scanAll(model, exchange: 1)
-        #expect(model.step == .show(exchange: 1, scanned: true))
-        #expect(model.part == "A-O2")
-
-        model.otherScanned()
-        let first = PairingCode(
-            position: 1,
-            total: 2,
-            groups: ["AB12", "CD34"],
-            deviceName: "Peer iPhone"
-        )
-        #expect(model.step == .compare(first))
+        for number in 1...3 { await model.scanned("B-2-\(number)") }
+        #expect(model.step == review(.review))
         #expect(model.part == nil)
 
-        await model.codesMatch()
-        #expect(model.step == .show(exchange: 2, scanned: false))
-        #expect(model.part == "A-I1")
-        model.scan()
-        await Self.scanAll(model, exchange: 2)
-        model.otherScanned()
-        let second = PairingCode(
-            position: 2,
-            total: 2,
-            groups: ["EF56", "GH78"],
-            deviceName: "Peer iPhone"
-        )
-        #expect(model.step == .compare(second))
+        await model.confirm()
+        #expect(model.step == show(.confirmation))
+        #expect(model.part == "A-3-1")
+        await Self.scan(model, 4)
+        #expect(model.step == review(.finish))
 
-        await model.codesMatch()
-        #expect(model.step == .confirm(second))
-        await model.add()
-        #expect(model.step == .waiting)
-        #expect(!model.canClose)
-        model.done()
+        await model.confirm()
+        #expect(model.step == show(.complete))
+        #expect(model.part == "A-5-1")
+        model.scan()
+        #expect(model.step == show(.complete))
+        await model.finish()
+
+        #expect(exits.count == 1)
+        #expect(
+            session.calls == [
+                "start", "show A-1 offer", "scan B-2 offer", "receive B-2", "confirm",
+                "show A-3 confirmation", "scan B-4 confirmation", "receive B-4", "confirm",
+                "show A-5 confirmation", "close",
+            ]
+        )
+    }
+
+    @Test func theOtherPhoneShowsTwoCodesAndConfirmsOneTime() async {
+        let model = makeModel()
+        model.join()
+        #expect(model.step == .scan(1))
+        await Self.scan(model, 1)
+        #expect(model.step == show(.offer, initiator: false))
+        await Self.scan(model, 3)
+        #expect(model.step == review(.review, initiator: false))
+        await model.confirm()
+        await Self.scan(model, 5)
+        #expect(
+            model.step == .added(FakePairingSession.progress(.complete, initiator: false))
+        )
+        #expect(!model.inProgress)
+        #expect(!model.hasClose)
+        await model.finish()
 
         #expect(exits.count == 1)
         #expect(session.locks == 0)
         #expect(
             session.calls == [
-                "offer", "parts A-OFFER", "reader offer", "compare B-OFFER",
-                "introduce", "parts A-INTRO", "reader introduction", "inspect B-INTRO", "pair",
+                "scan B-1 offer", "join B-1", "show A-2 offer", "scan B-3 confirmation",
+                "receive B-3", "confirm", "show A-4 confirmation", "scan B-5 confirmation",
+                "receive B-5",
             ]
         )
     }
 
-    @Test func theOtherPhoneCannotBeConfirmedBeforeThisPhoneScanned() async {
+    @Test(arguments: [PairingStage.offer, .review, .confirmation, .finish, .complete])
+    func anInterruptedPairingContinuesFromTheSavedStep(stage: PairingStage) async {
+        let saved = FakePairingSession.progress(stage)
+        session.state.withLock { $0.saved = saved }
         let model = makeModel()
-        await model.start()
-        model.otherScanned()
-        #expect(model.step == .show(exchange: 1, scanned: false))
+        await model.resume()
+        #expect(
+            model.step == (stage == .review || stage == .finish ? .review(saved) : .show(saved))
+        )
+        #expect(model.deviceName == nil)
     }
 
+    @Test func aWrongCodeShowsTheSameStepAgainAndLocksNothing() async {
+        let model = makeModel()
+        await model.start()
+        session.state.withLock { $0.failures = [.rejected] }
+        await Self.scan(model, 2)
+        #expect(model.step == show(.offer))
+        #expect(model.notice == .offer)
+        #expect(model.part != nil)
+        #expect(session.locks == 0)
+
+        await Self.scan(model, 2)
+        #expect(model.step == review(.review))
+        #expect(model.notice == nil)
+
+        await model.confirm()
+        session.state.withLock { $0.failures = [.rejected] }
+        await Self.scan(model, 4)
+        #expect(model.step == show(.confirmation))
+        #expect(model.notice == .code)
+    }
+
+    /// The core refuses the answer before the first code, so the text names no code.
+    @Test(arguments: [PairingFailure.rejected, .unavailable])
+    func aRefusedAnswerReturnsToTheQuestion(failure: PairingFailure) async {
+        let model = makeModel()
+        session.state.withLock { $0.failures = [failure] }
+        await model.start()
+        #expect(model.step == .start)
+        #expect(model.notice == .refused)
+        #expect(session.locks == 0)
+        await model.start()
+        #expect(model.step == show(.offer))
+        #expect(model.notice == nil)
+    }
+
+    @Test func aRejectedConfirmationStopsBecauseNoScanCanCorrectIt() async {
+        let model = makeModel()
+        await model.start()
+        await Self.scan(model, 2)
+        session.state.withLock { $0.failures = [.rejected] }
+        await model.confirm()
+        #expect(model.step == .stopped(.failure))
+        #expect(model.notice == nil)
+        #expect(session.locks == 1)
+    }
+
+    @Test func aFirstCodeThatDoesNotFitTheAnswerReturnsToTheQuestion() async {
+        let contact = savedContact(1)
+        let model = makeModel(contacts: [contact])
+        model.person.select(.unknown)
+        model.join()
+        session.state.withLock { $0.failures = [.rejected] }
+        await Self.scan(model, 1)
+        #expect(model.step == .start)
+        #expect(model.notice == .person)
+        #expect(session.locks == 0)
+
+        model.person.select(.newPhone)
+        model.join()
+        #expect(model.notice == nil)
+        await Self.scan(model, 1)
+        #expect(model.step == show(.offer, initiator: false))
+        #expect(
+            session.state.withLock { $0.choices } == [.newContact, .replaceContact(contact.id)]
+        )
+    }
+
+    /// The user must answer the question about the person each time. No answer is selected before.
+    @Test func thePairingDoesNotStartWithoutACompleteAnswer() async {
+        let model = makeModel(contacts: [savedContact(1), savedContact(2)])
+        await model.start()
+        model.join()
+        #expect(model.step == .start)
+        #expect(session.calls.isEmpty)
+
+        model.person.select(.samePhone)
+        await model.start()
+        #expect(session.calls.isEmpty)
+        model.person.select(savedContact(2))
+        await model.start()
+        #expect(
+            session.state.withLock { $0.choices } == [.changeRelationship(savedContact(2).id)]
+        )
+    }
+
+    @Test func aCancelledPromptKeepsTheConfirmation() async {
+        let model = makeModel()
+        await model.start()
+        await Self.scan(model, 2)
+        session.state.withLock { $0.failures = [.cancelled] }
+        await model.confirm()
+        #expect(model.step == review(.review))
+        #expect(model.notice == .cancelled)
+        #expect(session.locks == 0)
+        await model.confirm()
+        #expect(model.step == show(.confirmation))
+        #expect(model.notice == nil)
+    }
+
+    @Test func aFailurePausesThePairingWithoutLosingTheStep() async {
+        let model = makeModel()
+        await model.start()
+        await Self.scan(model, 2)
+        session.state.withLock { $0.failures = [.failure] }
+        await model.confirm()
+        #expect(model.step == .stopped(.failure))
+        #expect(session.locks == 1)
+        #expect(!session.calls.contains("close"))
+
+        await model.startAgain()
+        #expect(model.step == review(.review))
+        #expect(exits.count == 0)
+    }
+
+    @Test func anUncertainCommitNeedsANewUnlock() async {
+        let model = makeModel()
+        await model.start()
+        await Self.scan(model, 2)
+        session.state.withLock { $0.failures = [.outcomeUnknown] }
+        await model.confirm()
+        await model.startAgain()
+        #expect(model.step == .stopped(.outcomeUnknown))
+        #expect(session.locks == 1)
+        await model.close()
+        #expect(exits.count == 1)
+        #expect(!session.calls.contains("close"))
+    }
+}
+
+/// The scan step, the cycle of the parts, and the end of the flow.
+extension PairingModelTests {
     @Test func showMyCodeKeepsThePartsOfTheReader() async {
         let model = makeModel()
         await model.start()
         model.scan()
-        await model.scanned("B-O1")
+        await model.scanned("B-2-1")
         #expect(model.progress == QrProgress(read: 1, total: 3, complete: false))
 
         model.showCode()
-        #expect(model.step == .show(exchange: 1, scanned: false))
-        #expect(model.part == "A-O2")
+        #expect(model.step == show(.offer))
+        #expect(model.part == "A-1-2")
 
         model.scan()
         #expect(model.progress == QrProgress(read: 1, total: 3, complete: false))
-        await model.scanned("B-O2")
-        await model.scanned("B-O3")
-        #expect(model.step == .show(exchange: 1, scanned: true))
-        #expect(session.calls.filter { $0.hasPrefix("reader") }.count == 1)
+        await model.scanned("B-2-2")
+        await model.scanned("B-2-3")
+        #expect(model.step == review(.review))
+        #expect(session.calls.filter { $0.hasPrefix("scan") }.count == 1)
         #expect(session.state.withLock { $0.readers.first?.state.withLock { $0.resets } } == 0)
+    }
+
+    @Test func theFirstScanCanGoBackToTheStart() {
+        let model = makeModel()
+        model.join()
+        model.showCode()
+        #expect(model.step == .start)
     }
 
     @Test func anIgnoredTextShowsTheCountOfTheReader() async {
@@ -282,108 +292,30 @@ struct PairingModelTests {
         model.scan()
         await model.scanned("NOT A PART")
         #expect(model.progress == nil)
-        await model.scanned("B-O1")
-        await model.scanned("B-O2")
+        await model.scanned("B-2-1")
+        await model.scanned("B-2-2")
         #expect(model.progress?.read == 2)
 
         await model.scanned("WRONG")
         #expect(model.progress == nil)
-        #expect(model.step == .scan(exchange: 1))
+        #expect(model.step == .scan(2))
     }
 
     @Test func manyIgnoredTextsStartTheReaderAgain() async {
         let model = makeModel()
         await model.start()
         model.scan()
-        await model.scanned("B-O1")
+        await model.scanned("B-2-1")
         for _ in 0..<PairingModel.ignoredScanLimit { await model.scanned("NOT A PART") }
         let resets = session.state.withLock { $0.readers.first?.state.withLock { $0.resets } }
         #expect(resets == 1)
         #expect(model.progress == nil)
-        #expect(model.step == .scan(exchange: 1))
+        #expect(model.step == .scan(2))
     }
 
-    @Test func differentCodesStopThePairingAndLockTheSessionAtOnce() async {
-        let model = makeModel()
-        await model.start()
-        model.scan()
-        await Self.scanAll(model, exchange: 1)
-        model.otherScanned()
-        model.codesDiffer()
-        #expect(model.step == .stopped(.mismatch))
-        #expect(model.part == nil)
-        #expect(session.locks == 1)
-
-        model.startAgain()
-        #expect(model.step == .start)
-        #expect(session.locks == 1)
-        #expect(exits.count == 0)
-    }
-
-    @Test func aRejectedCodeStopsWithTheCodeText() async {
-        session.state.withLock { $0.compareResult = .failure(.rejected) }
-        let model = makeModel()
-        await model.start()
-        model.scan()
-        await Self.scanAll(model, exchange: 1)
-        #expect(model.step == .stopped(.code))
-        #expect(session.locks == 1)
-    }
-
-    @Test func aFailedInspectionStopsWithTheFailureText() async {
-        session.state.withLock { $0.inspectResult = .failure(.failure) }
-        let model = makeModel()
-        await model.start()
-        model.scan()
-        await Self.scanAll(model, exchange: 1)
-        model.otherScanned()
-        await model.codesMatch()
-        model.scan()
-        await Self.scanAll(model, exchange: 2)
-        #expect(model.step == .stopped(.failure))
-        #expect(session.locks == 1)
-    }
-
-    @Test func aFailedPairStopsAndSavesNothingOnThisPhone() async {
-        session.state.withLock { $0.pairResult = .failure(.failure) }
-        let model = makeModel()
-        await Self.reachTheDecision(model)
-        await model.add()
-        #expect(model.step == .stopped(.failure))
-        #expect(session.locks == 1)
-    }
-
-    @Test func anUncertainCommitRequiresCheckingTheSavedContactBeforeRetry() async {
-        session.state.withLock { $0.pairResult = .failure(.outcomeUnknown) }
-        let model = makeModel()
-        await Self.reachTheDecision(model)
-        await model.add()
-        model.startAgain()
-        #expect(model.step == .stopped(.outcomeUnknown))
-        #expect(session.locks == 1)
-    }
-
-    @Test func cancellingTheDecisionReturnsToTheSecondComparison() async {
-        let model = makeModel()
-        await Self.reachTheDecision(model)
-        model.cancelConfirm()
-        #expect(
-            model.step
-                == .compare(
-                    PairingCode(
-                        position: 2,
-                        total: 2,
-                        groups: ["EF56", "GH78"],
-                        deviceName: "Peer iPhone"
-                    )
-                )
-        )
-        #expect(!session.calls.contains("pair"))
-    }
-
-    /// The inbox locks while the offer runs: the model is dropped, and the
-    /// offer that returns later starts no cycle of the parts.
-    @Test func anOfferAfterTheDisposeStartsNoCycle() async {
+    /// The inbox locks while the start runs: the model is dropped, and the
+    /// step that returns later starts no cycle of the parts.
+    @Test func aStepAfterTheDisposeStartsNoCycle() async {
         let session = FakePairingSession(gated: true)
         let model = PairingModel(session: session) {}
         let start = Task { await model.start() }
@@ -392,7 +324,7 @@ struct PairingModelTests {
         session.gate.continuation.yield()
         await start.value
         #expect(model.part == nil)
-        #expect(session.calls == ["offer"])
+        #expect(session.calls == ["gate", "start"])
         #expect(session.locks == 0)
     }
 
@@ -400,7 +332,7 @@ struct PairingModelTests {
     /// which a new pairing may use already.
     @Test func aFailureAfterTheDisposeDoesNotLockTheSession() async {
         let session = FakePairingSession(gated: true)
-        session.state.withLock { $0.offerResult = .failure(.failure) }
+        session.state.withLock { $0.failures = [.failure] }
         let model = PairingModel(session: session) {}
         let start = Task { await model.start() }
         while session.calls.isEmpty { await Task.yield() }
@@ -411,22 +343,75 @@ struct PairingModelTests {
         #expect(model.step != .stopped(.failure))
     }
 
-    @Test func closeAbandonsThePairingAndLocksTheSession() async {
+    @Test func closeDropsAnUnfinishedPairingAndKeepsTheSessionOpen() async {
         let model = makeModel()
         await model.start()
         model.scan()
-        await model.scanned("B-O1")
-        model.close()
-        #expect(session.locks == 1)
+        await model.scanned("B-2-1")
+        #expect(model.losesPairing)
+        await model.close()
+        #expect(session.calls.last == "close")
+        #expect(session.locks == 0)
         #expect(exits.count == 1)
     }
 
-    @Test func closeAtTheWaitIsDoneAndKeepsTheContact() async {
+    /// The pairing is still in the journal, so the screen must not go away without a word.
+    @Test func aFailedCloseStopsAndLocks() async {
         let model = makeModel()
-        await Self.reachTheDecision(model)
-        await model.add()
-        model.close()
-        #expect(session.locks == 0)
+        await model.start()
+        session.state.withLock { $0.failures = [.failure] }
+        await model.close()
+        #expect(model.step == .stopped(.failure))
+        #expect(session.locks == 1)
+        #expect(exits.count == 0)
+        await model.startAgain()
+        #expect(model.step == show(.offer))
+    }
+
+    @Test func closeAtTheLastCodeKeepsItForTheOtherPhone() async {
+        let model = makeModel()
+        await Self.startAndShowTheLastCode(model)
+        #expect(model.step == show(.complete))
+        #expect(!model.losesPairing)
+        await model.close()
+        #expect(!session.calls.contains("close"))
+        #expect(exits.count == 1)
+        let again = makeModel()
+        await again.resume()
+        #expect(again.step == show(.complete))
+    }
+
+    @Test func aLockPausesOnlyAPairingWithASavedStep() async {
+        let model = makeModel()
+        model.join()
+        #expect(model.inProgress)
+        #expect(!model.pauses)
+        await Self.scan(model, 1)
+        #expect(model.pauses)
+    }
+
+    @Test(arguments: [(nil, false), ("Phone", true), ("Phone", false)] as [(String?, Bool)])
+    func onlyANewLinkWithTheSamePhoneAddsNoContact(replaced: String?, blocks: Bool) async {
+        let contact = savedContact(1)
+        session.state.withLock {
+            $0.saved = PairingProgress(
+                initiator: false,
+                stage: .complete,
+                replacedName: replaced,
+                blocksReplaced: blocks,
+                contact: contact
+            )
+        }
+        let model = makeModel()
+        await model.resume()
+        #expect(model.added == (replaced != nil && !blocks ? nil : contact.id))
+    }
+
+    @Test func closeBeforeTheFirstCodeDropsNothing() async {
+        let model = makeModel()
+        #expect(!model.losesPairing)
+        await model.close()
+        #expect(session.calls.isEmpty)
         #expect(exits.count == 1)
     }
 
@@ -450,23 +435,11 @@ struct PairingModelTests {
             if let part = model.part { seen.insert(part) }
             try await Task.sleep(for: .milliseconds(5))
         }
-        #expect(seen == ["A-O1", "A-O2", "A-O3", "A-O4"])
+        #expect(seen == ["A-1-1", "A-1-2", "A-1-3", "A-1-4"])
         model.scan()
         let stopped = model.part
         try await Task.sleep(for: .milliseconds(50))
         #expect(model.part == stopped)
-    }
-
-    static func reachTheDecision(_ model: PairingModel) async {
-        await model.start()
-        model.scan()
-        await Self.scanAll(model, exchange: 1)
-        model.otherScanned()
-        await model.codesMatch()
-        model.scan()
-        await Self.scanAll(model, exchange: 2)
-        model.otherScanned()
-        await model.codesMatch()
     }
 }
 
@@ -527,7 +500,7 @@ struct InboxPairingTests {
         model.startPairing()
         let flow = try #require(model.pairing)
         await flow.start()
-        flow.close()
+        await flow.close()
         #expect(model.pairing == nil)
     }
 }

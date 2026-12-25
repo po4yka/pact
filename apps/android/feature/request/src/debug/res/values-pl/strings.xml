@@ -23,7 +23,7 @@
     <string name="radio_scan">Zeskanuj kod Bluetooth drugiego telefonu z Androidem.</string>
     <string name="radio_wait">Trzymaj obie aplikacje otwarte.</string>
     <string name="device_links">Powiąż moje urządzenia</string>
-    <string name="device_steps">Sparuj oba telefony osobiście i porównaj oba kody. Na nowym telefonie wyślij dowód. Na telefonie głównym podpisz powiązanie i odeślij je na nowy telefon. Potem na nowym telefonie dotknij „Otwórz podpisane powiązanie”.</string>
+    <string name="device_steps">Sparuj oba telefony osobiście. Na nowym telefonie wyślij dowód. Na telefonie głównym podpisz powiązanie i odeślij je na nowy telefon. Potem na nowym telefonie dotknij „Otwórz podpisane powiązanie”.</string>
     <string name="device_link">Telefon główny: %1$s · %2$s\nPowiązany telefon: %3$s · %4$s</string>
     <string name="device_resend">Wyślij podpisane powiązanie ponownie</string>
     <string name="device_select">Najpierw w Kontaktach dotknij „Otwórz prośby” na karcie potrzebnego telefonu. Potem wróć do Kontaktów i ponownie otwórz tę sekcję.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Udostępnij zweryfikowany plik</string>
     <string name="replace_warning">Plik pasuje do starego telefonu. Wyślij go tylko do kontaktów tego telefonu. Odbiorca może zidentyfikować i zablokować ten telefon. Kontakty offline muszą odebrać i zastosować plik. Udostępnienie nie potwierdza blokady.</string>
     <string name="replace_remaining">Kontakty do ponownego sparowania</string>
-    <string name="replace_compare">Spotkaj się z każdym kontaktem osobiście. Pokaż identyfikator nowego urządzenia i porównaj oba kody na obu telefonach. Archiwum nie może zweryfikować nowego parowania.</string>
+    <string name="replace_compare">Spotkaj się z każdym kontaktem osobiście. Pokaż identyfikator nowego urządzenia i ponownie sparuj oba telefony. Archiwum nie może zweryfikować nowego parowania.</string>
     <string name="replace_done">Żaden kontakt z tego archiwum nie wymaga już parowania. To nie potwierdza zablokowania starego telefonu.</string>
     <string name="circle_title">Krąg zaufania</string>
     <string name="circle_guide">Dodawaj tylko osoby, które się znają. Skonfiguruj ten sam krąg na każdym telefonie. Brak cofnięcia zaufania nie dowodzi, że telefonowi nadal można ufać.</string>

@@ -126,8 +126,8 @@ pub(crate) fn expire(journal: &mut Journal, now: u64) -> Result<()> {
     Ok(())
 }
 
-/// Replaces a journal that has signatures with production labels. No contact,
-/// key route or signature stays active, but a blocked device stays blocked.
+/// Replaces a journal with contacts of an earlier pairing. No contact, key
+/// route or signature stays active, but a blocked device stays blocked.
 /// The contacts and decisions become restored data. The next transaction
 /// commits the result over the old bytes.
 pub(crate) fn retire(

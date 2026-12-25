@@ -81,6 +81,8 @@ class AuthorizationPrompt(private val activity: Activity) {
                 SigningAction.ManagementProof -> R.string.prompt_management_proof
                 SigningAction.RemoteProof,
                 SigningAction.RemoteManagement -> R.string.prompt_remote
+                SigningAction.Pairing,
+                SigningAction.PairingManagement -> R.string.prompt_pairing
                 SigningAction.Witness -> R.string.prompt_witness
                 SigningAction.Admission -> R.string.prompt_admission
                 SigningAction.Introduction -> R.string.prompt_introduction

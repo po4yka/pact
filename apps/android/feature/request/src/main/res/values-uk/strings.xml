@@ -137,8 +137,7 @@
     <string name="requests_set_lock">Налаштуйте PIN-код, ключ або пароль у налаштуваннях Android. Коли ви повернетеся, Pact перевірить ще раз.</string>
     <string name="pairing_close">Закрити створення пари</string>
     <string name="pairing_start_title">Створити пару з контактом</string>
-    <string name="pairing_start_text">Зустріньтеся особисто. Кожен телефон показує й сканує QR-код. Потім порівняйте два коди. Кожен код має 16 рядків по 8 символів. Якщо прибрати блокування екрана, навіть на короткий час, збережені контакти та ключі буде втрачено, і відновити їх неможливо.</string>
-    <string name="pairing_start_first">Почати створення пари</string>
+    <string name="pairing_start_text">Зустріньтеся особисто. Телефони по черзі покажуть п’ять QR-кодів. Один із вас показує перший код, а інший його сканує. Якщо прибрати блокування екрана, навіть на короткий час, збережені контакти та ключі буде втрачено, і відновити їх неможливо.</string>
     <string name="pairing_show_title">Покажіть цей код</string>
     <string name="pairing_show_text">Дайте іншому телефону відсканувати цей код із вашого екрана. Не надсилайте його фото.</string>
     <string name="pairing_show_scan">Сканувати інший код</string>
@@ -149,23 +148,8 @@
     <string name="pairing_scan_show">Показати мій код</string>
     <string name="pairing_camera_denied">Щоб сканувати код, Pact потрібна камера. Дозвольте доступ до камери в налаштуваннях.</string>
     <string name="pairing_camera_settings">Відкрити налаштування</string>
-    <string name="pairing_compare_title">Порівняйте код (%1$s з %2$s)</string>
-    <string name="pairing_compare_text">Порівняйте кожен рядок із таким самим рядком на іншому телефоні. Усі символи мають збігатися.</string>
-    <string name="pairing_mark_hint">Торкніться рядка, щоб позначити місце. Позначка не перевіряє рядок.</string>
-    <string name="pairing_marked">Позначено рядків: %1$s з %2$s</string>
-    <string name="pairing_row">Рядок %1$s</string>
-    <string name="pairing_compare_match">Коди збігаються</string>
-    <string name="pairing_compare_mismatch">Коди різні</string>
     <string name="pairing_confirm_title">Додати цей контакт?</string>
-    <string name="pairing_confirm_text">Ви додаєте пристрій «%1$s» як контакт. Ви зможете надсилати одне одному перевірки контакту, запити на платежі й пропозиції дій. Кожна відповідь потребує підтвердження на телефоні, який відповідає. Додавайте його, лише якщо порівняли обидва коди з цією людиною, яка перед вами.</string>
-    <string name="pairing_confirm_add">Додати контакт</string>
-    <string name="pairing_waiting_title">Очікування завершення</string>
-    <string name="pairing_waiting_text">Цей телефон зберіг контакт. Дочекайтеся, доки інший телефон також додасть вас, а потім натисніть «Готово». Якщо створення пари зупиниться на іншому телефоні, він не зможе відкривати ваші запити. Натисніть «Готово», заблокуйте цей контакт, у розділі «Заблоковані пристрої» натисніть «Видалити з цього телефона», а потім створіть пару ще раз.</string>
     <string name="pairing_stopped_title">Створення пари зупинено</string>
-    <string name="pairing_stopped_mismatch">Коди різні. На цьому телефоні нічого не збережено. Зупиніться і на іншому телефоні. Почніть знову, коли будете разом, і скануйте код прямо з іншого телефона.</string>
-    <string name="pairing_stopped_code">Цей код не можна використати. На цьому телефоні нічого не збережено. Почніть знову на обох телефонах і відскануйте код на іншому телефоні.</string>
-    <string name="pairing_stopped_failure">Pact не вдалося завершити створення пари. На цьому телефоні нічого не збережено. Почніть знову на обох телефонах.</string>
-    <string name="pairing_stopped_again">Почати знову</string>
     <string name="prompt_request">Підпишіть запит</string>
     <string name="prompt_revocation">Підпишіть відкликання пристрою</string>
     <string name="payment_title">Запит на платіж</string>
@@ -283,7 +267,7 @@
     <string name="remote_contact_check">На відстані · Лише перевірки контакту</string>
     <string name="prompt_policy">Підпишіть зміну дозволів пристрою</string>
     <string name="contact_person">Перевірено особисто</string>
-    <string name="contact_new">Новий контакт</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Новий контакт</string>
     <string name="contact_introduced">Знайомство через прив’язаний телефон</string>
     <string name="contact_paused">Запити призупинено. У розділі «Контакти» відкрийте «Керування пристроями та відновлення» → «Історія довіри та дозволи».</string>
     <string name="contact_checks">Політика пристрою дозволяє лише перевірки контакту</string>
@@ -343,7 +327,6 @@
     <string name="device_name_long">Ця назва задовга. Введіть коротшу.</string>
     <string name="device_name_character">У цій назві є прихований або непідтримуваний символ. Видаліть її та введіть ще раз.</string>
     <string name="result_request_title">Ваш запит</string>
-    <string name="pairing_interrupted">Створення пари зупинено, бо Pact замкнувся. Якщо нового контакту немає в списку, почніть знову на обох телефонах.</string>
     <string name="book_key_lost">Pact замкнувся, перш ніж ви підтвердили ключ відновлення. Якщо ви не зберегли ключ, ніхто не зможе відкрити збережений архів. Створіть новий архів.</string>
     <string name="inbox_contact_check_note">Перевірка контакту просить інший телефон підтвердити, що це той самий телефон, з яким ви створили пару. Вона не визначає, хто його тримає.</string>
     <string name="requests_recorded_title">Триває запис екрана</string>
@@ -360,4 +343,27 @@
     <string name="result_declined_advice">Зупиніться тут. Не платіть і не виконуйте це прохання. Зв’яжіться з цією людиною способом, який вам уже відомий.</string>
     <string name="remote_other">Інший приватний канал</string>
     <string name="remote_telegram_name">Telegram · Секретний чат</string>
+    <string name="pairing_show_count">Код %1$s з %2$s</string>
+    <string name="pairing_who">З ким ви створюєте пару?</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Новий контакт</string>
+    <string name="pairing_who_replace">Контакт із новим телефоном</string>
+    <string name="pairing_who_change">Контакт із тим самим телефоном</string>
+    <string name="pairing_replace_note">Після створення пари Pact заблокує попередній телефон контакту «%1$s».</string>
+    <string name="pairing_change_note">Після створення пари новий зв’язок замінить попередній зв’язок із контактом «%1$s». Історія залишиться.</string>
+    <string name="pairing_start_show">Показати перший код</string>
+    <string name="pairing_start_scan">Сканувати перший код</string>
+    <string name="pairing_name">Інший телефон назвав себе «%1$s». Pact ще не перевірив його ключі.</string>
+    <string name="pairing_name_verified">Pact перевірив ключі телефона «%1$s».</string>
+    <string name="pairing_rights">Ви зможете надсилати одне одному ці запити. Кожну відповідь потрібно підтвердити на телефоні, який відповідає.</string>
+    <string name="pairing_deferred">Можна відповісти протягом 24 годин</string>
+    <string name="pairing_person">Продовжуйте, лише якщо ви відсканували коди безпосередньо з телефона людини, яка зараз перед вами.</string>
+    <string name="pairing_prompts">Підтверджень на цьому телефоні: %1$s</string>
+    <string name="pairing_last_text">Цей телефон зберіг контакт. Інший телефон додасть вас, лише коли відсканує цей останній код. Торкніться кнопки, лише коли інший телефон покаже, що додав вас.</string>
+    <string name="pairing_added_title">Контакт додано</string>
+    <string name="pairing_notice_code">Цей код не підходить до цього кроку. Відскануйте код, який інший телефон показує зараз.</string>
+    <string name="pairing_notice_person">Pact не може використати цей код із вибраною відповіддю. Перевірте, з ким ви створюєте пару, і знову відскануйте перший код.</string>
+    <string name="pairing_notice_offer">Цей код не підходить до цього кроку або до вибраної відповіді. Відскануйте код, який інший телефон показує зараз. Якщо ви знову побачите це повідомлення, закрийте створення пари, перевірте, з ким ви її створюєте, і почніть знову.</string>
+    <string name="pairing_notice_refused">Pact не може почати створення пари з цією відповіддю. Контакт є частиною прив’язки двох телефонів, або на цьому телефоні немає місця для ще одного контакту. Виберіть іншу відповідь або спочатку видаліть якийсь контакт.</string>
+    <string name="pairing_paused">Створення пари призупинено. Розблокуйте Pact і знову відкрийте створення пари, щоб продовжити з того самого кроку.</string>
+    <string name="prompt_pairing">Підтвердити створення пари</string>
 </resources>

@@ -23,42 +23,18 @@
                 self.authorizationPrompts = authorizationPrompts
                 management = signer as? any TrialManagementSigner
                 let native = TrialNativeBridge(signer: signer)
-                if let journal {
-                    exchange = try TrialExchange.persistent(
-                        native: native,
-                        authorizationPrompts: prompts,
-                        store: JournalBridge(journal)
-                    )
-                } else {
-                    exchange = try TrialExchange(native: native, authorizationPrompts: prompts)
-                }
+                exchange = try TrialExchange.persistent(
+                    native: native,
+                    authorizationPrompts: prompts,
+                    store: JournalBridge(journal ?? MemoryJournal())
+                )
             } catch {
                 throw TrialFailure(error)
             }
         }
 
-        func offer(deviceName: String) async throws(TrialFailure) -> Data {
-            try await run { try $0.offer(deviceName: deviceName) }
-        }
-
         static func normalizedDeviceName(_ raw: String) -> String? {
             trialDeviceName(raw: raw)
-        }
-
-        func compare(peer: Data) async throws(TrialFailure) -> TrialComparisonCode {
-            try await run { TrialComparisonCode(try $0.compare(peer: peer)) }
-        }
-
-        func introduce() async throws(TrialFailure) -> Data {
-            try await run { try $0.introduce() }
-        }
-
-        func inspect(introduction: Data) async throws(TrialFailure) -> TrialComparisonCode {
-            try await run { TrialComparisonCode(try $0.inspect(introduction: introduction)) }
-        }
-
-        func pair() async throws(TrialFailure) {
-            try await run { try $0.pair() }
         }
 
         func hasContact() async -> Bool {
@@ -211,17 +187,6 @@
     extension AuthorizationStep {
         init(_ step: TrialStep) {
             self.init(position: Int(step.position), total: Int(step.total))
-        }
-    }
-
-    extension TrialComparisonCode {
-        init(_ code: TrialComparison) {
-            self.init(
-                position: Int(code.position),
-                total: Int(code.total),
-                groups: code.groups,
-                deviceName: code.deviceName
-            )
         }
     }
 

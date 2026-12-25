@@ -50,19 +50,9 @@
         func update(_ body: (inout Value) -> Void) { storage.withLock { body(&$0) } }
     }
 
-    /// Pairs two engines as two devices in person: both offers, both first
-    /// codes, both introductions, both second codes, then both pairs.
+    /// Pairs two engines as two devices in person, with the five codes of ADR-049.
     func pairEngines(_ a: any TrialEngine, _ b: any TrialEngine) async throws {
-        let offerA = try await a.offer(deviceName: "Phone A")
-        let offerB = try await b.offer(deviceName: "Phone B")
-        _ = try await a.compare(peer: offerB)
-        _ = try await b.compare(peer: offerA)
-        let introA = try await a.introduce()
-        let introB = try await b.introduce()
-        _ = try await a.inspect(introduction: introB)
-        _ = try await b.inspect(introduction: introA)
-        try await a.pair()
-        try await b.pair()
+        try await UITestTrial.pair(a, b)
     }
 
     /// One test per end condition of the trial session (ADR-038).

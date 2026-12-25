@@ -77,7 +77,7 @@
         init(_ kind: PactCoreFFI.TrialQrKind) {
             switch kind {
             case .offer: self = .offer
-            case .introduction: self = .introduction
+            case .confirmation: self = .confirmation
             case .capsule: self = .capsule
             case .reply: self = .reply
             case .emergency: self = .emergency

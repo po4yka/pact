@@ -23,7 +23,7 @@
     <string name="radio_scan">掃描另一支 Android 手機的藍牙代碼。</string>
     <string name="radio_wait">讓兩個 App 保持開啟。</string>
     <string name="device_links">連結我的裝置</string>
-    <string name="device_steps">當面配對兩支手機，並比對兩組代碼。在新手機上傳送證明。在主要手機上簽署連結，再傳回新手機。接著在新手機上點一下「開啟已簽署的連結」。</string>
+    <string name="device_steps">當面配對兩支手機。在新手機上傳送證明。在主要手機上簽署連結，再傳回新手機。接著在新手機上點一下「開啟已簽署的連結」。</string>
     <string name="device_link">主要手機：%1$s · %2$s\n已連結的手機：%3$s · %4$s</string>
     <string name="device_resend">再次傳送已簽署的連結</string>
     <string name="device_select">請先在「聯絡人」中，於所需手機的卡片上點一下「開啟請求」。然後返回「聯絡人」，再次開啟此區段。</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">分享已驗證的檔案</string>
     <string name="replace_warning">此檔案與舊手機相符。只傳送給該手機的聯絡人。收件者可以識別並封鎖該手機。離線的聯絡人必須收到並套用此檔案。分享不代表確認已封鎖。</string>
     <string name="replace_remaining">需要重新配對的聯絡人</string>
-    <string name="replace_compare">請與每位聯絡人見面。出示你的新裝置 ID，並在兩支手機上比對兩組代碼。封存檔無法驗證新的配對。</string>
+    <string name="replace_compare">請與每位聯絡人見面。出示你的新裝置 ID，並重新配對兩支手機。封存檔無法驗證新的配對。</string>
     <string name="replace_done">此封存檔中已沒有需要配對的聯絡人。這不代表確認舊手機已被封鎖。</string>
     <string name="circle_title">信任圈</string>
     <string name="circle_guide">只納入彼此認識的人。在每支手機上設定相同的圈。沒有撤銷資料不代表手機仍受信任。</string>

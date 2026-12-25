@@ -112,6 +112,20 @@ pub enum Intent {
     DeviceRevocation(crate::DeviceTarget),
 }
 
+impl Intent {
+    /// The number of the intent type, in a request and in a relationship policy.
+    #[must_use]
+    pub const fn type_value(&self) -> u64 {
+        match self {
+            Self::ContactCheck => CONTACT_CHECK,
+            Self::ClaimConfirmation(_) => CLAIM_CONFIRMATION,
+            Self::ActionApproval(_) => ACTION_APPROVAL,
+            Self::DeviceAdmission(_) => DEVICE_ADMISSION,
+            Self::DeviceRevocation(_) => DEVICE_REVOCATION,
+        }
+    }
+}
+
 /// The terms of a claim confirmation.
 ///
 /// The speaker of the claim is the intended responder of the request, so the
@@ -174,13 +188,7 @@ impl ApprovalRequest {
         key(&mut w, 6)?.bytes(self.intended_responder.as_bytes())?;
         key(&mut w, 7)?.bytes(self.permitted_responder_set_hash.as_bytes())?;
         key(&mut w, 8)?.bytes(self.relationship_id.as_bytes())?;
-        key(&mut w, 9)?.uint(match self.intent {
-            Intent::ContactCheck => CONTACT_CHECK,
-            Intent::ClaimConfirmation(_) => CLAIM_CONFIRMATION,
-            Intent::ActionApproval(_) => ACTION_APPROVAL,
-            Intent::DeviceAdmission(_) => DEVICE_ADMISSION,
-            Intent::DeviceRevocation(_) => DEVICE_REVOCATION,
-        })?;
+        key(&mut w, 9)?.uint(self.intent.type_value())?;
         key(&mut w, 10)?.uint(INTENT_SCHEMA_VERSION)?;
         w.uint(11)?;
         write_intent(&mut w, &self.intent, self.intended_responder)?;

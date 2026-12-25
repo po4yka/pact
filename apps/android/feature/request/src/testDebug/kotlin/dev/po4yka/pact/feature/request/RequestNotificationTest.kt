@@ -105,7 +105,7 @@ class RequestNotificationTest {
     }
 
     @Test
-    fun anAbandonedPairingClearsTheCountBeforeTheNextUnlock() = runTest {
+    fun aPairingThatStopsClearsTheCountBeforeTheNextUnlock() = runTest {
         val model = InboxModel(Directory(), backgroundScope, authorizeDirectory = { true })
         model.unlock()
         runCurrent()
@@ -113,7 +113,11 @@ class RequestNotificationTest {
         model.badgeForSession { count, _ -> counts.add(count) }
         model.startPairing()
         runCurrent()
-        model.back()
+        val pairing = (model.route.value as RequestRoute.Pairing).model
+        pairing.person.select(PairingPerson.Kind.Unknown)
+        pairing.start()
+        runCurrent()
+        assertEquals(PairingStep.Stopped, pairing.state.value.step)
         assertEquals(listOf(0), counts)
         assertNull(model.pendingBadge)
         model.unlock()

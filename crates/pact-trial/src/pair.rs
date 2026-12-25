@@ -17,6 +17,7 @@ use pact_protocol::{
     },
     response::ReplyPins,
 };
+use pact_trust::RelationshipPolicy;
 use pact_types::{
     Challenge, KeyBundleHash, MemberReference, PolicyHash, PolicyVersion, RelationshipId,
     RequestId, ResponderSetHash, RoutingReference, UtcTime,
@@ -39,15 +40,26 @@ pub(crate) struct Identity {
     pub(crate) head: TrustHead,
 }
 
-/// The local device and its peer, after the second comparison.
+/// The local device and its peer, after the pairing.
 pub(crate) struct Pair {
     pub(crate) local: Identity,
     pub(crate) peer: Identity,
     pub(crate) relationship: RelationshipId,
     pub(crate) policy: PolicyHash,
+    /// The permitted requests of a pairing in person. The other contacts have
+    /// the limits of their own check.
+    pub(crate) permissions: Option<RelationshipPolicy>,
 }
 
 impl Pair {
+    fn check_permission(&self, intent: &Intent, freshness: FreshnessProfile) -> Result<()> {
+        let deferred = freshness == FreshnessProfile::Deferred;
+        match &self.permissions {
+            Some(policy) if !policy.permits(intent.type_value(), deferred) => Err(Rejected),
+            _ => Ok(()),
+        }
+    }
+
     /// Returns the route of a capsule. An outbound capsule goes from the
     /// local device to the peer.
     pub(crate) fn route(&self, direction: Direction, outbound: bool) -> Route {
@@ -81,6 +93,7 @@ impl Pair {
         intent: Intent,
         freshness: FreshnessProfile,
     ) -> Result<SignedRequest> {
+        self.check_permission(&intent, freshness)?;
         let start = Duration::from_secs(now.utc.since_unix_epoch().as_secs());
         let duration = match freshness {
             FreshnessProfile::Interactive => Duration::from_mins(5),
@@ -147,6 +160,7 @@ impl Pair {
         };
         let bound = verified.bind(route.capsule, &route, &responder, policy, now)?;
         let req = &bound.get().request;
+        self.check_permission(&req.intent, req.freshness)?;
         let sender_matches = match &req.intent {
             Intent::ContactCheck
             | Intent::ActionApproval(_)

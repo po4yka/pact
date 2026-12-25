@@ -11,8 +11,8 @@
         SavedContact(id: Data([id]), name: name, fingerprint: "0000 000\(id)")
     }
 
-    /// A journal in memory. The pairing calls go to `pairing`, which has a script. The first offer
-    /// makes the card of this device, and `pair()` adds `next`.
+    /// A journal in memory. The pairing calls go to `pairing`. The first pairing makes the card of
+    /// this device, and a completed one adds `next`.
     nonisolated final class FakeJournalSession: JournalSession {
         struct State {
             var contacts: [SavedContact] = []
@@ -98,28 +98,65 @@
 
         func normalizedDeviceName(_ raw: String) -> String? { pairing.normalizedDeviceName(raw) }
 
-        func offer(deviceName: String?) async throws(PairingFailure) -> Data {
-            let offer = try await pairing.offer(deviceName: deviceName)
+        func currentPairing() async throws(PairingFailure) -> PairingProgress? {
+            try await pairing.currentPairing()
+        }
+
+        func startPairing(
+            deviceName: String?,
+            choice: PairingChoice
+        ) async throws(PairingFailure) -> PairingProgress {
+            let next = try await pairing.startPairing(deviceName: deviceName, choice: choice)
+            saveIdentity(deviceName)
+            return next
+        }
+
+        func joinPairing(
+            deviceName: String?,
+            choice: PairingChoice,
+            packet: Data
+        ) async throws(PairingFailure) -> PairingProgress {
+            let next = try await pairing.joinPairing(
+                deviceName: deviceName,
+                choice: choice,
+                packet: packet
+            )
+            saveIdentity(deviceName)
+            return next
+        }
+
+        func receivePairing(_ packet: Data) async throws(PairingFailure) -> PairingProgress {
+            saveContact(try await pairing.receivePairing(packet))
+        }
+
+        func confirmPairing(reason: String) async throws(PairingFailure) -> PairingProgress {
+            saveContact(try await pairing.confirmPairing(reason: reason))
+        }
+
+        func closePairing() async throws(PairingFailure) { try await pairing.closePairing() }
+
+        private func saveIdentity(_ deviceName: String?) {
             state.withLock {
                 $0.names.append(deviceName)
                 $0.hasIdentity = true
             }
-            return offer
         }
 
-        func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
-            try await pairing.compare(peer: peer)
-        }
-
-        func introduce() async throws(PairingFailure) -> Data { try await pairing.introduce() }
-
-        func inspect(introduction: Data) async throws(PairingFailure) -> PairingCode {
-            try await pairing.inspect(introduction: introduction)
-        }
-
-        func pair() async throws(PairingFailure) {
-            try await pairing.pair()
-            state.withLock { $0.contacts.append($0.next) }
+        private func saveContact(_ progress: PairingProgress) -> PairingProgress {
+            guard progress.stage == .complete else { return progress }
+            let contact = state.withLock {
+                $0.contacts.append($0.next)
+                return $0.next
+            }
+            return PairingProgress(
+                initiator: progress.initiator,
+                stage: progress.stage,
+                packet: progress.packet,
+                peerName: progress.peerName,
+                peerVerified: progress.peerVerified,
+                permissions: progress.permissions,
+                contact: contact
+            )
         }
 
         func qrParts(_ message: PairingMessage, bytes: Data) throws(PairingFailure) -> any QrParts {

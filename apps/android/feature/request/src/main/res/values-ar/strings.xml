@@ -132,8 +132,7 @@
     <string name="requests_set_lock">يجب تعيين رمز PIN أو نقش أو كلمة مرور في إعدادات Android. يعيد Pact الفحص عند عودتك.</string>
     <string name="pairing_close">إغلاق الإقران</string>
     <string name="pairing_start_title">الإقران بجهة اتصال</string>
-    <string name="pairing_start_text">يجب اللقاء حضوريًا. يعرض كل هاتف رمز QR ويمسحه. ثم تتم مقارنة رمزين. يتكون كل رمز من 16 صفًا من 8 أحرف. إذا أزلت قفل الشاشة، ولو لفترة قصيرة، فستُفقد جهات اتصالك ومفاتيحك المحفوظة ولا يمكن استردادها.</string>
-    <string name="pairing_start_first">بدء الإقران</string>
+    <string name="pairing_start_text">يجب اللقاء حضوريًا. يعرض الهاتفان خمسة رموز QR بالتناوب. يعرض أحدكما الرمز الأول، ويمسحه الآخر. إذا أزلت قفل الشاشة، ولو لفترة قصيرة، فستُفقد جهات اتصالك ومفاتيحك المحفوظة ولا يمكن استردادها.</string>
     <string name="pairing_show_title">إظهار هذا الرمز</string>
     <string name="pairing_show_text">يجب أن يمسح الهاتف الآخر هذا الرمز من شاشتك. لا يجوز إرسال صورة له.</string>
     <string name="pairing_show_scan">مسح الرمز الآخر</string>
@@ -144,23 +143,8 @@
     <string name="pairing_scan_show">إظهار رمزي</string>
     <string name="pairing_camera_denied">يحتاج Pact إلى الكاميرا لمسح الرمز. يجب السماح بالوصول إلى الكاميرا في الإعدادات.</string>
     <string name="pairing_camera_settings">فتح الإعدادات</string>
-    <string name="pairing_compare_title">مقارنة الرمز \u2068%1$s\u2069 من \u2068%2$s\u2069</string>
-    <string name="pairing_compare_text">يجب مقارنة كل صف بالصف نفسه على الهاتف الآخر. يجب أن تتطابق جميع الأحرف.</string>
-    <string name="pairing_mark_hint">يمكن الضغط على صف لتحديد الموضع. لا يؤدي التحديد إلى التحقق من الصف.</string>
-    <string name="pairing_marked">الصفوف المعلَّمة: \u2068%1$s\u2069 من \u2068%2$s\u2069</string>
-    <string name="pairing_row">الصف \u2068%1$s\u2069</string>
-    <string name="pairing_compare_match">الرمزان متطابقان</string>
-    <string name="pairing_compare_mismatch">الرمزان مختلفان</string>
     <string name="pairing_confirm_title">هل تتم إضافة جهة الاتصال هذه؟</string>
-    <string name="pairing_confirm_text">تتم إضافة الجهاز «\u2068%1$s\u2069» كجهة اتصال. يمكن لكل منكما إرسال فحوص جهة الاتصال وطلبات الدفع ومقترحات الإجراءات إلى الآخر. يحتاج كل رد إلى تأكيد على الهاتف الذي يرد. يجب إضافته فقط إذا قارنت الرمزين كليهما مع هذا الشخص وهو أمامك.</string>
-    <string name="pairing_confirm_add">إضافة جهة الاتصال</string>
-    <string name="pairing_waiting_title">في انتظار الاكتمال</string>
-    <string name="pairing_waiting_text">حفظ هذا الهاتف جهة الاتصال. يجب الانتظار حتى يضيفك الهاتف الآخر أيضًا، ثم الضغط على «تم». إذا توقف الإقران على الهاتف الآخر، فلن يتمكن من فتح طلباتك. يجب الضغط على «تم»، وحظر جهة الاتصال هذه، والضغط على «إزالة من هذا الهاتف» ضمن «الأجهزة المحظورة»، ثم الإقران مرة أخرى.</string>
     <string name="pairing_stopped_title">توقف الإقران</string>
-    <string name="pairing_stopped_mismatch">الرمزان مختلفان. لم يتم حفظ أي شيء على هذا الهاتف. يجب الإيقاف على الهاتف الآخر أيضًا. يجب البدء من جديد عندما تكونان معًا، ومسح الرمز مباشرة من الهاتف الآخر.</string>
-    <string name="pairing_stopped_code">لا يمكن استخدام هذا الرمز. لم يتم حفظ أي شيء على هذا الهاتف. يجب البدء من جديد على الهاتفين كليهما ومسح الرمز على الهاتف الآخر.</string>
-    <string name="pairing_stopped_failure">تعذر على Pact إكمال الإقران. لم يتم حفظ أي شيء على هذا الهاتف. يجب البدء من جديد على الهاتفين كليهما.</string>
-    <string name="pairing_stopped_again">البدء من جديد</string>
     <string name="prompt_request">توقيع الطلب</string>
     <string name="prompt_revocation">توقيع إلغاء الثقة بجهاز</string>
     <string name="payment_title">طلب دفع</string>
@@ -278,7 +262,7 @@
     <string name="remote_contact_check">عن بُعد · فحوص جهة الاتصال فقط</string>
     <string name="prompt_policy">توقيع تغيير على أذونات الجهاز</string>
     <string name="contact_person">تم التحقق حضوريًا</string>
-    <string name="contact_new">جهة اتصال جديدة</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">جهة اتصال جديدة</string>
     <string name="contact_introduced">عرّف بها هاتف مرتبط</string>
     <string name="contact_paused">الطلبات موقوفة مؤقتًا. في جهات الاتصال، يجب فتح إدارة الأجهزة والاستعادة ← سجل الثقة والأذونات.</string>
     <string name="contact_checks">سياسة الجهاز تسمح بفحوص جهة الاتصال فقط</string>
@@ -338,7 +322,6 @@
     <string name="device_name_long">هذا الاسم طويل جدًا. يجب استخدام اسم أقصر.</string>
     <string name="device_name_character">في هذا الاسم حرف مخفي أو غير مدعوم. يجب حذفه وكتابة الاسم مرة أخرى.</string>
     <string name="result_request_title">طلبك</string>
-    <string name="pairing_interrupted">توقف الإقران لأن Pact قُفل. إذا لم تكن جهة الاتصال الجديدة في القائمة، فيجب البدء من جديد على الهاتفين كليهما.</string>
     <string name="book_key_lost">قُفل Pact قبل تأكيدك مفتاح الاستعادة. إذا لم يكن المفتاح مخزّنًا لديك، فلن يستطيع أحد فتح الأرشيف المحفوظ. يجب إنشاء أرشيف جديد.</string>
     <string name="inbox_contact_check_note">يطلب فحص جهة الاتصال من الهاتف الآخر تأكيد أنه لا يزال الهاتف الذي أجريت الإقران معه. لا يحدد هوية الشخص الذي يحمله.</string>
     <string name="requests_recorded_title">تسجيل الشاشة قيد التشغيل</string>
@@ -355,4 +338,27 @@
     <string name="result_declined_advice">يجب التوقف هنا. لا يجوز الدفع أو التصرف بناءً على هذا الطلب. يجب التواصل مع هذا الشخص بطريقة معروفة لديك مسبقًا.</string>
     <string name="remote_other">قناة خاصة أخرى</string>
     <string name="remote_telegram_name">\u200FTelegram · المحادثة السرية</string>
+    <string name="pairing_show_count">الرمز \u2068%1$s\u2069 من \u2068%2$s\u2069</string>
+    <string name="pairing_who">مع من يجري الإقران؟</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">جهة اتصال جديدة</string>
+    <string name="pairing_who_replace">جهة اتصال لديها هاتف جديد</string>
+    <string name="pairing_who_change">جهة اتصال بالهاتف نفسه</string>
+    <string name="pairing_replace_note">عند انتهاء الإقران، يحظر Pact الهاتف السابق لجهة الاتصال “\u2068%1$s\u2069”.</string>
+    <string name="pairing_change_note">عند انتهاء الإقران، يحل الارتباط الجديد محل الارتباط السابق مع “\u2068%1$s\u2069”. يبقى السجل.</string>
+    <string name="pairing_start_show">عرض الرمز الأول</string>
+    <string name="pairing_start_scan">مسح الرمز الأول</string>
+    <string name="pairing_name">قدّم الهاتف الآخر الاسم “\u2068%1$s\u2069”. لم يتحقق Pact من مفاتيحه بعد.</string>
+    <string name="pairing_name_verified">تحقق Pact من مفاتيح الهاتف “\u2068%1$s\u2069”.</string>
+    <string name="pairing_rights">يمكن لكل منكما إرسال هذه الطلبات إلى الآخر. تحتاج كل إجابة إلى تأكيد على الهاتف الذي يجيب.</string>
+    <string name="pairing_deferred">يمكن الرد خلال 24 ساعة</string>
+    <string name="pairing_person">لا تتابع إلا إذا مُسحت الرموز مباشرة من هاتف الشخص الموجود أمامك.</string>
+    <string name="pairing_prompts">عدد التأكيدات على هذا الهاتف: \u2068%1$s\u2069</string>
+    <string name="pairing_last_text">حفظ هذا الهاتف جهة الاتصال. لا يضيفك الهاتف الآخر إلا بعد أن يمسح هذا الرمز الأخير. لا تضغط على الزر إلا بعد أن يعرض الهاتف الآخر أنه أضافك.</string>
+    <string name="pairing_added_title">تمت إضافة جهة الاتصال</string>
+    <string name="pairing_notice_code">هذا الرمز لا يناسب هذه الخطوة. يجب مسح الرمز الذي يعرضه الهاتف الآخر الآن.</string>
+    <string name="pairing_notice_person">لا يمكن لـ Pact استخدام هذا الرمز مع الإجابة المحددة. يجب التحقق من الشخص الذي يجري الإقران معه، ثم مسح الرمز الأول من جديد.</string>
+    <string name="pairing_notice_offer">هذا الرمز لا يناسب هذه الخطوة أو الإجابة المحددة. يجب مسح الرمز الذي يعرضه الهاتف الآخر الآن. إذا ظهرت هذه الرسالة مرة أخرى، يجب إغلاق الإقران والتحقق من الشخص الذي يجري الإقران معه، ثم البدء من جديد.</string>
+    <string name="pairing_notice_refused">لا يمكن لـ Pact بدء الإقران بهذه الإجابة. جهة الاتصال جزء من ارتباط بين هاتفين، أو لا توجد في هذا الهاتف مساحة لجهة اتصال أخرى. يجب اختيار إجابة أخرى أو إزالة جهة اتصال أولًا.</string>
+    <string name="pairing_paused">الإقران متوقف مؤقتًا. يجب فتح قفل Pact ثم فتح الإقران من جديد للمتابعة من الخطوة نفسها.</string>
+    <string name="prompt_pairing">تأكيد الإقران</string>
 </resources>

@@ -134,8 +134,7 @@
     <string name="requests_set_lock">Pasang PIN, pola, atau sandi di setelan Android. Pact memeriksa lagi saat Anda kembali.</string>
     <string name="pairing_close">Tutup pemasangan</string>
     <string name="pairing_start_title">Pasangkan perangkat dengan kontak</string>
-    <string name="pairing_start_text">Bertemulah langsung. Tiap ponsel menampilkan dan memindai kode QR. Lalu bandingkan dua kode. Tiap kode memiliki 16 baris berisi 8 karakter. Jika Anda menghapus kunci layar, meskipun hanya sebentar, kontak dan kunci tersimpan akan hilang dan tidak dapat dipulihkan.</string>
-    <string name="pairing_start_first">Mulai pemasangan</string>
+    <string name="pairing_start_text">Bertemulah langsung. Kedua ponsel menampilkan lima kode QR secara bergantian. Salah satu dari Anda menampilkan kode pertama dan yang lain memindainya. Jika Anda menghapus kunci layar, meskipun hanya sebentar, kontak dan kunci tersimpan akan hilang dan tidak dapat dipulihkan.</string>
     <string name="pairing_show_title">Tampilkan kode ini</string>
     <string name="pairing_show_text">Biarkan ponsel yang satunya memindai kode ini dari layar Anda. Jangan kirim fotonya.</string>
     <string name="pairing_show_scan">Pindai kode yang lain</string>
@@ -146,23 +145,8 @@
     <string name="pairing_scan_show">Tampilkan kode saya</string>
     <string name="pairing_camera_denied">Pact memerlukan kamera untuk memindai kode. Izinkan akses kamera di setelan Android.</string>
     <string name="pairing_camera_settings">Buka setelan</string>
-    <string name="pairing_compare_title">Bandingkan kode %1$s dari %2$s</string>
-    <string name="pairing_compare_text">Bandingkan tiap baris dengan baris yang sama di ponsel yang satunya. Semua karakter harus cocok.</string>
-    <string name="pairing_mark_hint">Ketuk baris untuk menandai posisi Anda. Tanda tidak memverifikasi baris.</string>
-    <string name="pairing_marked">Baris ditandai: %1$s dari %2$s</string>
-    <string name="pairing_row">Baris %1$s</string>
-    <string name="pairing_compare_match">Kode cocok</string>
-    <string name="pairing_compare_mismatch">Kodenya berbeda</string>
     <string name="pairing_confirm_title">Tambahkan kontak ini?</string>
-    <string name="pairing_confirm_text">Anda menambahkan perangkat “%1$s” sebagai kontak. Anda berdua dapat saling mengirim pemeriksaan kontak, permintaan pembayaran, dan usulan tindakan. Tiap jawaban memerlukan konfirmasi di ponsel yang menjawab. Tambahkan hanya jika Anda membandingkan kedua kode dengan orang ini yang ada di depan Anda.</string>
-    <string name="pairing_confirm_add">Tambahkan kontak</string>
-    <string name="pairing_waiting_title">Menunggu penyelesaian</string>
-    <string name="pairing_waiting_text">Ponsel ini sudah menyimpan kontak. Tunggu sampai ponsel yang satunya juga menambahkan Anda, lalu ketuk Selesai. Jika pemasangan berhenti di ponsel yang satunya, ponsel itu tidak dapat membuka permintaan Anda. Ketuk Selesai, blokir kontak ini, ketuk “Hapus dari ponsel ini” di “Perangkat yang diblokir”, lalu pasangkan lagi.</string>
     <string name="pairing_stopped_title">Pemasangan berhenti</string>
-    <string name="pairing_stopped_mismatch">Kodenya berbeda. Tidak ada yang disimpan di ponsel ini. Hentikan juga di ponsel yang satunya. Mulai lagi saat Anda bersama, dan pindai kode langsung dari ponsel yang satunya.</string>
-    <string name="pairing_stopped_code">Kode ini tidak dapat dipakai. Tidak ada yang disimpan di ponsel ini. Mulai lagi di kedua ponsel dan pindai kode di ponsel yang satunya.</string>
-    <string name="pairing_stopped_failure">Pact tidak dapat menyelesaikan pemasangan. Tidak ada yang disimpan di ponsel ini. Mulai lagi di kedua ponsel.</string>
-    <string name="pairing_stopped_again">Mulai lagi</string>
     <string name="prompt_request">Tandatangani permintaan</string>
     <string name="prompt_revocation">Tandatangani pencabutan perangkat</string>
     <string name="payment_title">Permintaan pembayaran</string>
@@ -280,7 +264,7 @@
     <string name="remote_contact_check">Jarak jauh · Hanya pemeriksaan kontak</string>
     <string name="prompt_policy">Tandatangani perubahan izin perangkat</string>
     <string name="contact_person">Diverifikasi tatap muka</string>
-    <string name="contact_new">Kontak baru</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Kontak baru</string>
     <string name="contact_introduced">Diperkenalkan oleh ponsel tertaut</string>
     <string name="contact_paused">Permintaan dijeda. Di Kontak, buka Kelola perangkat dan pemulihan → Riwayat kepercayaan dan izin.</string>
     <string name="contact_checks">Kebijakan perangkat hanya mengizinkan pemeriksaan kontak</string>
@@ -340,7 +324,6 @@
     <string name="device_name_long">Nama ini terlalu panjang. Gunakan nama yang lebih pendek.</string>
     <string name="device_name_character">Nama ini berisi karakter tersembunyi atau tidak didukung. Hapus nama itu dan ketik lagi.</string>
     <string name="result_request_title">Permintaan Anda</string>
-    <string name="pairing_interrupted">Pemasangan berhenti karena Pact terkunci. Jika kontak baru tidak ada dalam daftar, mulai lagi di kedua ponsel.</string>
     <string name="book_key_lost">Pact terkunci sebelum Anda mengonfirmasi kunci pemulihan. Jika Anda tidak menyimpan kuncinya, tidak ada yang dapat membuka arsip tersimpan. Buat arsip baru.</string>
     <string name="inbox_contact_check_note">Pemeriksaan kontak meminta ponsel yang satunya mengonfirmasi bahwa itu masih ponsel yang Anda pasangkan. Ini tidak mengidentifikasi orang yang memegangnya.</string>
     <string name="requests_recorded_title">Perekaman layar aktif</string>
@@ -357,4 +340,27 @@
     <string name="result_declined_advice">Berhenti di sini. Jangan membayar atau bertindak atas permintaan ini. Hubungi orang ini dengan cara yang sudah Anda kenal.</string>
     <string name="remote_other">Saluran privat lain</string>
     <string name="remote_telegram_name">Telegram · Secret Chat</string>
+    <string name="pairing_show_count">Kode %1$s dari %2$s</string>
+    <string name="pairing_who">Dengan siapa Anda melakukan pemasangan?</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Kontak baru</string>
+    <string name="pairing_who_replace">Kontak dengan ponsel baru</string>
+    <string name="pairing_who_change">Kontak dengan ponsel yang sama</string>
+    <string name="pairing_replace_note">Setelah pemasangan selesai, Pact memblokir ponsel lama milik “%1$s”.</string>
+    <string name="pairing_change_note">Setelah pemasangan selesai, tautan baru menggantikan tautan lama dengan “%1$s”. Riwayat tetap ada.</string>
+    <string name="pairing_start_show">Tampilkan kode pertama</string>
+    <string name="pairing_start_scan">Pindai kode pertama</string>
+    <string name="pairing_name">Ponsel lain memberikan nama “%1$s”. Pact belum memeriksa kuncinya.</string>
+    <string name="pairing_name_verified">Pact telah memeriksa kunci ponsel “%1$s”.</string>
+    <string name="pairing_rights">Anda berdua dapat saling mengirim permintaan ini. Setiap jawaban memerlukan konfirmasi di ponsel yang menjawab.</string>
+    <string name="pairing_deferred">Jawaban dalam 24 jam dimungkinkan</string>
+    <string name="pairing_person">Lanjutkan hanya jika Anda memindai kode langsung dari ponsel orang di depan Anda.</string>
+    <string name="pairing_prompts">Konfirmasi di ponsel ini: %1$s</string>
+    <string name="pairing_last_text">Ponsel ini telah menyimpan kontak. Ponsel lain baru menambahkan Anda setelah memindai kode terakhir ini. Ketuk tombol hanya setelah ponsel lain menunjukkan bahwa Anda telah ditambahkan.</string>
+    <string name="pairing_added_title">Kontak ditambahkan</string>
+    <string name="pairing_notice_code">Kode ini tidak sesuai dengan langkah ini. Pindai kode yang sedang ditampilkan ponsel lain.</string>
+    <string name="pairing_notice_person">Pact tidak dapat menggunakan kode ini dengan jawaban yang dipilih. Periksa dengan siapa Anda melakukan pemasangan, lalu pindai lagi kode pertama.</string>
+    <string name="pairing_notice_offer">Kode ini tidak sesuai dengan langkah ini atau jawaban yang dipilih. Pindai kode yang sedang ditampilkan ponsel lain. Jika Anda melihat pesan ini lagi, tutup pemasangan, periksa dengan siapa Anda melakukan pemasangan, lalu mulai lagi.</string>
+    <string name="pairing_notice_refused">Pact tidak dapat memulai pemasangan dengan jawaban ini. Kontak ini menjadi bagian dari tautan antara dua ponsel, atau ponsel ini tidak punya ruang untuk satu kontak lagi. Pilih jawaban lain atau hapus satu kontak terlebih dahulu.</string>
+    <string name="pairing_paused">Pemasangan dijeda. Buka kunci Pact dan buka lagi pemasangan untuk melanjutkan dari langkah yang sama.</string>
+    <string name="prompt_pairing">Konfirmasi pemasangan</string>
 </resources>

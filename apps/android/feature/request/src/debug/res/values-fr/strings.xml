@@ -23,7 +23,7 @@
     <string name="radio_scan">Scannez le code Bluetooth de l’autre téléphone Android.</string>
     <string name="radio_wait">Gardez les deux applications ouvertes.</string>
     <string name="device_links">Lier mes appareils</string>
-    <string name="device_steps">Appairez les deux téléphones en personne et comparez les deux codes. Sur le nouveau téléphone, envoyez une preuve. Sur le téléphone principal, signez la liaison et renvoyez-la au nouveau téléphone. Ensuite, sur le nouveau téléphone, touchez « Ouvrir une liaison signée ».</string>
+    <string name="device_steps">Appairez les deux téléphones en personne. Sur le nouveau téléphone, envoyez une preuve. Sur le téléphone principal, signez la liaison et renvoyez-la au nouveau téléphone. Ensuite, sur le nouveau téléphone, touchez « Ouvrir une liaison signée ».</string>
     <string name="device_link">Téléphone principal : %1$s · %2$s\nTéléphone lié : %3$s · %4$s</string>
     <string name="device_resend">Renvoyer la liaison signée</string>
     <string name="device_select">D’abord, dans Contacts, touchez « Ouvrir les demandes » sur la fiche du téléphone voulu. Revenez ensuite à Contacts et rouvrez cette section.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Partager le fichier vérifié</string>
     <string name="replace_warning">Le fichier correspond à l’ancien téléphone. Envoyez-le uniquement aux contacts de ce téléphone. Un destinataire peut identifier et bloquer ce téléphone. Les contacts hors ligne doivent recevoir et appliquer le fichier. Le partage ne confirme pas le blocage.</string>
     <string name="replace_remaining">Contacts à appairer de nouveau</string>
-    <string name="replace_compare">Rencontrez chaque contact en personne. Montrez votre nouvel identifiant d’appareil et comparez les deux codes sur les deux téléphones. L’archive ne peut pas vérifier un nouvel appairage.</string>
+    <string name="replace_compare">Rencontrez chaque contact en personne. Montrez votre nouvel identifiant d’appareil et appairez à nouveau les deux téléphones. L’archive ne peut pas vérifier un nouvel appairage.</string>
     <string name="replace_done">Plus aucun contact de cette archive n’a besoin d’un appairage. Cela ne confirme pas le blocage de l’ancien téléphone.</string>
     <string name="circle_title">Cercle de confiance</string>
     <string name="circle_guide">N’incluez que des personnes qui se connaissent. Configurez le même cercle sur chaque téléphone. L’absence de révocation ne prouve pas qu’un téléphone est toujours digne de confiance.</string>

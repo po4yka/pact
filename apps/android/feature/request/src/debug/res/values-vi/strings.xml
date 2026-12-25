@@ -22,7 +22,7 @@
     <string name="radio_scan">Quét mã Bluetooth trên điện thoại Android kia.</string>
     <string name="radio_wait">Giữ cả hai ứng dụng mở.</string>
     <string name="device_links">Liên kết thiết bị của tôi</string>
-    <string name="device_steps">Ghép đôi trực tiếp hai điện thoại và so sánh cả hai mã. Trên điện thoại mới, gửi một bằng chứng. Trên điện thoại chính, ký liên kết và gửi lại cho điện thoại mới. Sau đó, trên điện thoại mới, chạm “Mở liên kết đã ký”.</string>
+    <string name="device_steps">Ghép đôi trực tiếp hai điện thoại. Trên điện thoại mới, gửi một bằng chứng. Trên điện thoại chính, ký liên kết và gửi lại cho điện thoại mới. Sau đó, trên điện thoại mới, chạm “Mở liên kết đã ký”.</string>
     <string name="device_link">Điện thoại chính: %1$s · %2$s\nĐiện thoại đã liên kết: %3$s · %4$s</string>
     <string name="device_resend">Gửi lại liên kết đã ký</string>
     <string name="device_select">Trước tiên, trong Liên hệ, chạm “Mở yêu cầu” trên thẻ của điện thoại bạn cần. Sau đó quay lại Liên hệ và mở lại mục này.</string>
@@ -48,7 +48,7 @@
     <string name="replace_share">Chia sẻ tệp đã xác minh</string>
     <string name="replace_warning">Tệp khớp với điện thoại cũ. Chỉ gửi cho các liên hệ của điện thoại đó. Người nhận có thể nhận ra và chặn điện thoại đó. Liên hệ ngoại tuyến phải nhận và áp dụng tệp. Việc chia sẻ không xác nhận là đã chặn.</string>
     <string name="replace_remaining">Liên hệ cần ghép đôi lại</string>
-    <string name="replace_compare">Gặp trực tiếp từng liên hệ. Đưa ID thiết bị mới của bạn ra và so sánh cả hai mã trên cả hai điện thoại. Bản lưu trữ không thể xác minh một lần ghép đôi mới.</string>
+    <string name="replace_compare">Gặp trực tiếp từng liên hệ. Đưa ID thiết bị mới của bạn ra và ghép đôi lại hai điện thoại. Bản lưu trữ không thể xác minh một lần ghép đôi mới.</string>
     <string name="replace_done">Không còn liên hệ nào từ bản lưu trữ này cần ghép đôi. Điều này không xác nhận là điện thoại cũ đã bị chặn.</string>
     <string name="circle_title">Vòng tin cậy</string>
     <string name="circle_guide">Chỉ thêm những người quen biết nhau. Thiết lập cùng một vòng trên mỗi điện thoại. Việc không có bản thu hồi không chứng minh rằng một điện thoại vẫn còn được tin cậy.</string>

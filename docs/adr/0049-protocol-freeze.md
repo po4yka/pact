@@ -12,11 +12,11 @@
 
 | Result | State | What is missing |
 | --- | --- | --- |
-| Message schemas with a field registry | Candidates for the [request](../../protocol/schemas/approval-request.md), [response](../../protocol/schemas/approval-response.md), [signed object](../../protocol/schemas/signed-object.md), [key bundle](../../protocol/schemas/key-bundle.md), [pairing](../../protocol/schemas/pairing.md), [admission](../../protocol/schemas/admission.md), [trust](../../protocol/schemas/trust.md) and [capsule](../CAPSULE-FORMAT.md) | An implementation in the release crates |
+| Message schemas with a field registry | Candidates for the [request](../../protocol/schemas/approval-request.md), [response](../../protocol/schemas/approval-response.md), [signed object](../../protocol/schemas/signed-object.md), [key bundle](../../protocol/schemas/key-bundle.md), [pairing](../../protocol/schemas/pairing.md), [admission](../../protocol/schemas/admission.md), [trust](../../protocol/schemas/trust.md) and [capsule](../CAPSULE-FORMAT.md) | An implementation in the release crates. Only the [codecs and the checks of the pairing](../../crates/pact-protocol/src/pairing.rs) exist, since 24 December 2026. They include the key bundle and the signed messages of types 12, 13 and 14 |
 | `ToBeSigned`, bundle hashes and key confirmation | Specified in those registries, with exact bytes | The Tamarin model of pairing, admission and key confirmation |
 | Frozen versions of the profiles | [Candidate definitions](../../protocol/profiles/README.md) | The device spike |
 | Positive and negative vectors | [Four files](../../protocol/vectors/README.md) with bytes that Go builds and Rust reproduces or decodes. Only Rust has a request decoder, so only Rust checks the rejected requests | The cases that need phones or an implementation of the new registries |
-| Model of trust and transitions | Rules in [ARCHITECTURE.md §11](../ARCHITECTURE.md#11-devices-revocation-and-recovery) and one encoding | An implementation in the release crates |
+| Model of trust and transitions | Rules in [ARCHITECTURE.md §11](../ARCHITECTURE.md#11-devices-revocation-and-recovery) and one encoding | An implementation of the transitions in the release crates. The codecs of the identity state, the identity policy and the relationship policy exist since 24 December 2026 |
 | Threat analysis | [Analysis of the candidate](../../protocol/threat-model/README.md) | The results of the Tamarin model and of the phones |
 
 ## Problems that the freeze must not keep
@@ -28,12 +28,12 @@ These findings describe the code before the label change of 23 December 2026.
 1. Three different contents use the label `Pact/TrustEvent/1`, and two different layouts use `Pact/TrustState/1`. The trial and the specification also put different content under `Pact/DeviceKeyBundle/1` ([details](../../protocol/schemas/trust.md#difference-from-the-current-code)).
 2. The trial makes `Pact-Sign-1` signatures under the production label `Pact/SignedObject/1`. Stage B does the same, and there the approval value 1 has a narrower meaning. The threat model names a mix of the test domain and the production domain as an attack ([§17.2](../ARCHITECTURE.md#172-protocol-attacks)).
 3. The [remote pairing](0046-remote-contacts.md) of the trial signs a separate statement with the approval keys and the management keys. The trial introduction, the trust circle and the witness of an invitation also use the management keys outside the signed object. A new label does not remove these uses. [CRYPTOGRAPHY.md §7.1](../CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object) permits these keys to sign only `ToBeSigned`.
-4. The trial pairing has no proof of possession of the signing keys and no signed key confirmation. Its second code depends on decrypted values, but only the comparison by the users checks it. The specification requires both.
+4. The trial pairing had no proof of possession of the signing keys and no signed key confirmation. Its second code depended on decrypted values, but only the comparison by the users checked it. The specification requires both. Since 24 December 2026, the in-person pairing of the trial has both ([pairing sequence](0038-candidate-decisions-and-trial-path.md#pairing-sequence)).
 5. The pairing structure of the specification did not contain the member reference that each request addresses.
 6. No document defined the content of `request_policy_hash` or `permitted_responder_set_hash`.
 7. The owner had evaluated only `ml-dsa` 0.1.2, but the workspace uses 0.1.3 since 16 December 2026. Decision 4 approves 0.1.3.
 
-The decisions and the new registries give an answer to each problem. For problem 6, [additional decision 1](#additional-decisions) limits the responder set to one device. For problem 2, the label change is done ([how to freeze](#how-to-freeze)).
+The decisions and the new registries give an answer to each problem. For problem 6, [additional decision 1](#additional-decisions) limits the responder set to one device. For problem 2, the label change is done ([how to freeze](#how-to-freeze)). For problem 4, the trial applications on iOS and Android use the pairing of decision 5. They sign only with `Pact/Trial/…` labels. No release build has a pairing screen, and the production exchange stays closed.
 
 ## Decisions
 
@@ -75,7 +75,7 @@ The review of the accepted decisions found four more questions. The owner accept
 | --- | --- | --- |
 | Run [B1 to B4](../DEVICE-TEST-PLAN.md#stage-b) on an iPhone and an Android phone. Also do B5, which has no test application step yet: the context behavior of Keystore, the boot identifier, and two signatures of one message | Owner, with both phones. Engineering adds the step for B5 first | B5 needs the new test step. §18 requires the spike before the freeze |
 | Tamarin model of the [pairing registry](../../protocol/schemas/pairing.md) and the [admission registry](../../protocol/schemas/admission.md): agreement on the transcript, secrecy of the challenge, possession of each key, no reflection and no unknown key share | Engineering | The installed prover |
-| Implement the new registries in the release crates, with decoders and negative vectors | Engineering | None. The label change of decision 1 is done |
+| Implement the new registries in the release crates, with decoders and negative vectors | Engineering | None. The label change of decision 1 is done. The codecs and the checks of the pairing are done. The other registries, which include the admission and the trust events, stay open |
 | Select a reviewer for the [analysis of the frozen profile](../ARCHITECTURE.md#177-external-review) | Owner | None. The review itself starts after the freeze |
 
 ## How to freeze

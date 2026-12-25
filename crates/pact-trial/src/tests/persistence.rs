@@ -9,6 +9,7 @@ mod delivery;
 mod devices;
 mod emergency;
 mod introduction;
+mod meeting;
 mod notifications;
 mod recovery;
 mod relay;
@@ -20,9 +21,9 @@ mod transfer;
 mod trust;
 
 use super::{
-    Arc, AtomicBool, AtomicU64, Clock, FakeNative, Hooks, MlDsa87, Mutex, Ordering, Result,
-    SignLog, SigningKey, TrialDecision, TrialError, TrialExchange, TrialIntent, TrialStep, name,
-    same,
+    Arc, AtomicBool, AtomicU64, Clock, FakeNative, Hooks, Mutex, Ordering, Result, Side, SignLog,
+    TrialDecision, TrialError, TrialExchange, TrialIntent, TrialPairingChoice, TrialStep, direct,
+    meet, name, native,
 };
 use crate::{TrialManagement, TrialPayment, TrialStatus, TrialStore, trial_payment_preview};
 use p256::ecdsa::{Signature, signature::Signer};
@@ -36,7 +37,7 @@ enum AfterCommit {
 }
 
 #[derive(Clone, Default)]
-struct Store {
+pub(super) struct Store {
     bytes: Arc<Mutex<Vec<u8>>>,
     fail: Arc<AtomicBool>,
     boot: Clock,
@@ -106,16 +107,7 @@ impl Phone {
     }
 
     fn native(&self) -> Box<FakeNative> {
-        let i = self.key;
-        Box::new(FakeNative {
-            management: p256::ecdsa::SigningKey::from_slice(&[i.wrapping_add(16); 32]).unwrap(),
-            management_pq: SigningKey::<MlDsa87>::from_seed(&[i.wrapping_add(16); 32].into()),
-            key: p256::ecdsa::SigningKey::from_slice(&[i; 32]).unwrap(),
-            pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
-            clock: Arc::clone(&self.clock),
-            log: SignLog::default(),
-            hooks: Arc::new(Hooks::default()),
-        })
+        native(self.key, &self.clock, &SignLog::default(), &Arc::default())
     }
 
     fn open(&self) -> TrialExchange {
@@ -128,18 +120,25 @@ impl Phone {
         exchange.apply_revocation(event, target)
     }
 
+    /// Pairs two phones that do not know each other.
     fn link(&self, peer: &Self) -> Result<Vec<u8>> {
-        let a = self.open();
-        let b = peer.open();
-        let ac = a.offer(name("Alice"))?;
-        let bc = b.offer(name("Boris"))?;
-        same(&a.compare(bc)?, &b.compare(ac)?);
-        let ai = a.introduce()?;
-        let bi = b.introduce()?;
-        same(&a.inspect(bi)?, &b.inspect(ai)?);
-        a.pair()?;
-        b.pair()?;
-        let id = a.contact()?.unwrap().relationship_id;
+        self.link_as(peer, TrialPairingChoice::NewContact)
+    }
+
+    /// Pairs two phones that made the same choice.
+    fn link_as(&self, peer: &Self, choice: TrialPairingChoice) -> Result<Vec<u8>> {
+        let (a, b) = (self.open(), peer.open());
+        for exchange in [&a, &b] {
+            exchange.close_pairing()?;
+        }
+        let own = || -> Box<dyn TrialManagement> { self.native() };
+        let other = || -> Box<dyn TrialManagement> { peer.native() };
+        let mut first = Side::new(&a, &own, name("Alice"));
+        let mut second = Side::new(&b, &other, name("Boris"));
+        first.choice = choice.clone();
+        second.choice = choice;
+        let id = meet(&first, &second, direct)?;
+        a.close_pairing()?;
         a.lock();
         b.lock();
         Ok(id)
@@ -167,7 +166,7 @@ fn the_identity_and_peer_fingerprint_survive_revocation() {
     let (a, b) = (Phone::new(1), Phone::new(2));
     let e = a.open();
     assert!(!e.has_identity().unwrap());
-    e.offer(name("Alice")).unwrap();
+    e.create_identity(name("Alice"));
     assert!(e.has_identity().unwrap());
     e.lock();
     let id = a.link(&b).unwrap();

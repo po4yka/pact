@@ -7,7 +7,8 @@ import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.OperationId
-import dev.po4yka.pact.core.ffi.PairingCode
+import dev.po4yka.pact.core.ffi.PairingChoice
+import dev.po4yka.pact.core.ffi.PairingProgress
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.QrKind
@@ -71,17 +72,21 @@ internal class FakeSession : RequestSession {
 
     override fun normalizedDeviceName(name: String): String? = name.trim().ifEmpty { null }
 
-    override suspend fun offer(): ByteArray = throw RequestException(RequestFailure.Unavailable)
+    override suspend fun currentPairing(): PairingProgress? = null
 
-    override suspend fun compare(peer: ByteArray): PairingCode =
+    override suspend fun startPairing(choice: PairingChoice): PairingProgress =
+        throw RequestException(RequestFailure.Internal)
+
+    override suspend fun joinPairing(choice: PairingChoice, packet: ByteArray): PairingProgress =
         throw RequestException(RequestFailure.Unavailable)
 
-    override suspend fun introduce(): ByteArray = throw RequestException(RequestFailure.Unavailable)
-
-    override suspend fun inspect(introduction: ByteArray): PairingCode =
+    override suspend fun receivePairing(packet: ByteArray): PairingProgress =
         throw RequestException(RequestFailure.Unavailable)
 
-    override suspend fun pair(): Unit = throw RequestException(RequestFailure.Unavailable)
+    override suspend fun confirmPairing(): PairingProgress =
+        throw RequestException(RequestFailure.Unavailable)
+
+    override suspend fun closePairing() = Unit
 
     override fun qrParts(kind: QrKind, bytes: ByteArray): QrParts =
         throw RequestException(RequestFailure.Unavailable)

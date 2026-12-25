@@ -28,16 +28,13 @@ class PairingCameraRecheckTest {
     private val actions =
         PairingActions(
             start = {},
+            join = {},
             scan = {},
             scanned = {},
             showCode = {},
             cameraDenied = { taps += "denied" },
             cameraAllowed = { taps += "allowed" },
-            otherScanned = {},
-            codesMatch = {},
-            codesDiffer = {},
-            add = {},
-            cancelConfirm = {},
+            confirm = {},
             done = {},
             startAgain = {},
         )

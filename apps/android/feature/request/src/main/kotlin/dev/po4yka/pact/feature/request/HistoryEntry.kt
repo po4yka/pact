@@ -41,16 +41,20 @@ internal fun HistoryEntry(record: RequestRecord) {
     }
 }
 
-@Composable
-internal fun HistoryTitle(kind: RequestKind, status: RecordStatus) {
-    val label =
-        when (kind) {
+/** The name of the request type in the history and in the permissions of a pairing. */
+internal val RequestKind.title: Int
+    get() =
+        when (this) {
             RequestKind.ContactCheck -> R.string.history_check
             RequestKind.ClaimConfirmation -> R.string.payment_title
             RequestKind.ActionApproval -> R.string.consent_family
             RequestKind.DeviceAdmission -> R.string.consent_admit
             RequestKind.DeviceRevocation -> R.string.consent_revoke
         }
+
+@Composable
+internal fun HistoryTitle(kind: RequestKind, status: RecordStatus) {
+    val label = kind.title
     Text(
         if (status == RecordStatus.Revoked && kind == RequestKind.ContactCheck)
             stringResource(R.string.history_revoked)

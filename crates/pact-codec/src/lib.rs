@@ -145,6 +145,7 @@ impl Writer {
 }
 
 /// A reader for a fixed-depth schema. It rejects nonminimal lengths before returning a field.
+#[derive(Clone)]
 pub struct Reader<'a>(Decoder<'a>);
 
 impl<'a> Reader<'a> {

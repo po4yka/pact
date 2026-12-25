@@ -135,8 +135,7 @@
     <string name="requests_set_lock">Állítson be PIN-kódot, mintát vagy jelszót az Android beállításaiban. A Pact a visszatéréskor újra ellenőrzi.</string>
     <string name="pairing_close">Párosítás bezárása</string>
     <string name="pairing_start_title">Párosítás névjeggyel</string>
-    <string name="pairing_start_text">Találkozzanak személyesen. Mindkét telefon megjelenít és beolvas egy QR-kódot. Ezután hasonlítsanak össze két kódot. Mindkét kód 16 sorból áll, soronként 8 karakterrel. Ha eltávolítja a képernyőzárat, akár csak rövid időre is, a mentett névjegyei és kulcsai elvesznek, és nem állíthatók helyre.</string>
-    <string name="pairing_start_first">Párosítás indítása</string>
+    <string name="pairing_start_text">Találkozzanak személyesen. A telefonok felváltva öt QR-kódot jelenítenek meg. Egyikük megmutatja az első kódot, a másik beolvassa. Ha eltávolítja a képernyőzárat, akár csak rövid időre is, a mentett névjegyei és kulcsai elvesznek, és nem állíthatók helyre.</string>
     <string name="pairing_show_title">Mutassa meg ezt a kódot</string>
     <string name="pairing_show_text">A másik telefon olvassa be ezt a kódot a képernyőjéről. Ne küldjön róla fényképet.</string>
     <string name="pairing_show_scan">A másik kód beolvasása</string>
@@ -147,23 +146,8 @@
     <string name="pairing_scan_show">Saját kód megjelenítése</string>
     <string name="pairing_camera_denied">A Pactnak a kód beolvasásához szüksége van a kamerára. Engedélyezze a kamerát a Beállításokban.</string>
     <string name="pairing_camera_settings">Beállítások megnyitása</string>
-    <string name="pairing_compare_title">%1$s/%2$s. kód összehasonlítása</string>
-    <string name="pairing_compare_text">Minden sort hasonlítson össze a másik telefon azonos sorával. Minden karakternek egyeznie kell.</string>
-    <string name="pairing_mark_hint">Koppintson egy sorra a helye megjelöléséhez. A jelölés nem jelenti azt, hogy a sor ellenőrzött.</string>
-    <string name="pairing_marked">Megjelölt sorok: %1$s/%2$s</string>
-    <string name="pairing_row">%1$s. sor</string>
-    <string name="pairing_compare_match">A kódok egyeznek</string>
-    <string name="pairing_compare_mismatch">A kódok különböznek</string>
     <string name="pairing_confirm_title">Hozzáadja ezt a névjegyet?</string>
-    <string name="pairing_confirm_text">Ezt az eszközt veszi fel névjegyként: „%1$s”. Küldhetnek egymásnak névjegy-ellenőrzéseket, fizetési kéréseket és teendőjavaslatokat. Minden válaszhoz megerősítés kell a válaszoló telefonon. Csak akkor vegye fel, ha az Ön előtt álló személlyel együtt mindkét kódot összehasonlították.</string>
-    <string name="pairing_confirm_add">Névjegy hozzáadása</string>
-    <string name="pairing_waiting_title">Várakozás a befejezésre</string>
-    <string name="pairing_waiting_text">Ez a telefon mentette a névjegyet. Várja meg, amíg a másik telefon is felveszi Önt, majd koppintson a Kész gombra. Ha a párosítás a másik telefonon leáll, az nem tudja megnyitni az Ön kéréseit. Koppintson a Kész gombra, tiltsa le ezt a névjegyet, a „Letiltott eszközök” részben koppintson az „Eltávolítás erről a telefonról” gombra, majd párosítson újra.</string>
     <string name="pairing_stopped_title">A párosítás leállt</string>
-    <string name="pairing_stopped_mismatch">A kódok eltérnek. Ezen a telefonon semmi nem került mentésre. A másik telefonon is állítsák le a párosítást. Kezdjék újra, amikor együtt vannak, és a kódot közvetlenül a másik telefonról olvassák be.</string>
-    <string name="pairing_stopped_code">Ez a kód nem használható. Ezen a telefonon semmi nem került mentésre. Kezdjék újra mindkét telefonon, és olvassák be a másik telefonon lévő kódot.</string>
-    <string name="pairing_stopped_failure">A Pact nem tudta befejezni a párosítást. Ezen a telefonon semmi nem került mentésre. Kezdjék újra mindkét telefonon.</string>
-    <string name="pairing_stopped_again">Újrakezdés</string>
     <string name="prompt_request">A kérés aláírása</string>
     <string name="prompt_revocation">Eszköz-visszavonás aláírása</string>
     <string name="payment_title">Fizetési kérés</string>
@@ -281,7 +265,7 @@
     <string name="remote_contact_check">Távoli · Csak névjegy-ellenőrzés</string>
     <string name="prompt_policy">Eszközjogosultság módosításának aláírása</string>
     <string name="contact_person">Személyesen ellenőrizve</string>
-    <string name="contact_new">Új névjegy</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Új névjegy</string>
     <string name="contact_introduced">Összekapcsolt telefon mutatta be</string>
     <string name="contact_paused">A kérések szünetelnek. A Névjegyek lapon nyissa meg: Eszközök és helyreállítás kezelése → Bizalmi előzmények és jogosultságok.</string>
     <string name="contact_checks">Az eszközszabály csak névjegy-ellenőrzést enged</string>
@@ -341,7 +325,6 @@
     <string name="device_name_long">Ez a név túl hosszú. Rövidebb nevet adjon meg.</string>
     <string name="device_name_character">Ebben a névben rejtett vagy nem támogatott karakter van. Törölje, és írja be újra a nevet.</string>
     <string name="result_request_title">Az Ön kérése</string>
-    <string name="pairing_interrupted">A párosítás leállt, mert a Pact zárolódott. Ha az új névjegy nincs a listában, kezdje újra mindkét telefonon.</string>
     <string name="book_key_lost">A Pact zárolódott, mielőtt Ön megerősítette volna a helyreállítási kulcsot. Ha nem tárolta el a kulcsot, a mentett archívumot senki sem tudja megnyitni. Készítsen új archívumot.</string>
     <string name="inbox_contact_check_note">A névjegy-ellenőrzés arra kéri a másik telefont, hogy erősítse meg: továbbra is az a telefon, amellyel párosított. Nem azonosítja azt, aki a kezében tartja.</string>
     <string name="requests_recorded_title">A képernyőrögzítés be van kapcsolva</string>
@@ -358,4 +341,27 @@
     <string name="result_declined_advice">Itt álljon meg. Ne fizessen, és ne cselekedjen e kérés alapján. Keresse meg ezt a személyt egy már ismert módon.</string>
     <string name="remote_other">Másik privát csatorna</string>
     <string name="remote_telegram_name">Telegram · titkos csevegés</string>
+    <string name="pairing_show_count">%1$s/%2$s. kód</string>
+    <string name="pairing_who">Kivel végez párosítást?</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Új névjegy</string>
+    <string name="pairing_who_replace">Névjegy új telefonnal</string>
+    <string name="pairing_who_change">Névjegy ugyanazzal a telefonnal</string>
+    <string name="pairing_replace_note">A párosítás végén a Pact letiltja „%1$s” korábbi telefonját.</string>
+    <string name="pairing_change_note">A párosítás végén az új kapcsolat a korábbi helyére lép ezzel a névjeggyel: „%1$s”. Az előzmények megmaradnak.</string>
+    <string name="pairing_start_show">Az első kód megjelenítése</string>
+    <string name="pairing_start_scan">Az első kód beolvasása</string>
+    <string name="pairing_name">A másik telefon ezt a nevet adta meg: „%1$s”. A Pact még nem ellenőrizte a kulcsait.</string>
+    <string name="pairing_name_verified">A Pact ellenőrizte a(z) „%1$s” telefon kulcsait.</string>
+    <string name="pairing_rights">Ezeket a kéréseket küldhetik egymásnak. Minden választ meg kell erősíteni azon a telefonon, amelyik válaszol.</string>
+    <string name="pairing_deferred">24 órán belül lehet válaszolni</string>
+    <string name="pairing_person">Csak akkor folytassa, ha a kódokat közvetlenül az Ön előtt álló személy telefonjáról olvasta be.</string>
+    <string name="pairing_prompts">Megerősítések ezen a telefonon: %1$s</string>
+    <string name="pairing_last_text">Ez a telefon mentette a névjegyet. A másik telefon csak akkor adja hozzá Önt, amikor beolvassa ezt az utolsó kódot. Csak akkor koppintson a gombra, amikor a másik telefon jelzi, hogy hozzáadta Önt.</string>
+    <string name="pairing_added_title">Névjegy hozzáadva</string>
+    <string name="pairing_notice_code">Ez a kód nem ehhez a lépéshez tartozik. Olvassa be azt a kódot, amelyet a másik telefon most mutat.</string>
+    <string name="pairing_notice_person">A Pact nem tudja használni ezt a kódot a kiválasztott válasszal. Ellenőrizze, kivel végez párosítást, majd olvassa be újra az első kódot.</string>
+    <string name="pairing_notice_offer">Ez a kód nem ehhez a lépéshez vagy nem a kiválasztott válaszhoz tartozik. Olvassa be azt a kódot, amelyet a másik telefon most mutat. Ha újra ezt az üzenetet látja, zárja be a párosítást, ellenőrizze, kivel végez párosítást, és kezdje újra.</string>
+    <string name="pairing_notice_refused">A Pact nem tud párosítást indítani ezzel a válasszal. A névjegy két telefon összekapcsolásának része, vagy ezen a telefonon nincs hely további névjegynek. Válasszon másik választ, vagy előbb távolítson el egy névjegyet.</string>
+    <string name="pairing_paused">A párosítás szünetel. Oldja fel a Pactot, és nyissa meg újra a párosítást, hogy ugyanattól a lépéstől folytassa.</string>
+    <string name="prompt_pairing">A párosítás megerősítése</string>
 </resources>

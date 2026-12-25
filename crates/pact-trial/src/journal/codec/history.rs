@@ -13,12 +13,7 @@ impl TrialHistory {
         let relationship_id = r.fixed::<32>()?.to_vec();
         let pin = pins
             .iter()
-            .find(|p| {
-                p.id == relationship_id.as_slice()
-                    || p.previous
-                        .as_ref()
-                        .is_some_and(|(id, _)| id.as_slice() == relationship_id)
-            })
+            .find(|p| p.owns(&relationship_id))
             .ok_or(Rejected)?;
         let device_name = crate::name::check(r.text(64)?)?.as_str().to_owned();
         let incoming = flag(r)?;
@@ -29,7 +24,10 @@ impl TrialHistory {
         let remote = if pin.id == relationship_id.as_slice() {
             pin.remote.clone()
         } else {
-            pin.previous.as_ref().map(|(_, check)| check.clone())
+            let earlier = pin.previous.as_ref();
+            earlier
+                .filter(|(id, _)| id.as_slice() == relationship_id)
+                .map(|(_, check)| check.clone())
         };
         let history_ref = match (incoming, linked) {
             (true, true) => Some(r.fixed::<16>()?.to_vec()),
@@ -52,7 +50,7 @@ impl TrialHistory {
         })
     }
 
-    pub(super) fn write(&self, w: &mut Writer) -> Result<()> {
+    pub(crate) fn write(&self, w: &mut Writer) -> Result<()> {
         w.array(if self.history_ref.is_some() { 8 } else { 7 })?;
         w.bytes(&self.relationship_id)?;
         w.text(&self.device_name)?;

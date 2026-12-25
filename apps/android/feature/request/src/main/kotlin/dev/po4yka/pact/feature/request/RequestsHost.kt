@@ -209,6 +209,7 @@ private fun PairingRoute(
         slots.scanner,
         modifier,
         deviceName = model.deviceName,
+        person = model.person,
     )
 }
 

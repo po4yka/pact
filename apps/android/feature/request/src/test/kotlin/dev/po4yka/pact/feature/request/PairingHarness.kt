@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.PAIRING_CODES
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -12,7 +14,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 
 /** One phone of a pairing test: the fake session and the model. */
 internal class Phone(
@@ -25,6 +27,10 @@ internal class Phone(
 
     val step: PairingStep
         get() = model.state.value.step
+
+    /** The number of the code on the screen, or null when the screen shows no code. */
+    val shownCode: Int?
+        get() = (step as? PairingStep.Show)?.progress?.shownCode
 }
 
 /** The test scope and the transfer helpers of the pairing model tests. */
@@ -41,14 +47,16 @@ internal open class PairingModelHarness {
         }
     }
 
-    protected fun phone(id: String): Phone {
+    protected fun phone(id: String, contacts: List<SavedContact> = emptyList()): Phone {
         val session = PairingSession(id)
         val exits = IntArray(1)
-        return Phone(session, PairingModel(session, scope, exit = { exits[0]++ }), exits)
+        val model = PairingModel(session, scope, exit = { exits[0]++ }, contacts = contacts)
+        return Phone(session, model, exits)
     }
 
-    /** Starts the pairing of [phone] and runs it up to the first code. */
+    /** Starts the pairing of [phone], which then shows the first code. */
     protected fun TestScope.started(phone: Phone): Phone {
+        phone.model.person.select(PairingPerson.Kind.Unknown)
         phone.model.start()
         runCurrent()
         return phone
@@ -56,7 +64,10 @@ internal open class PairingModelHarness {
 
     /** [to] scans the code that [from] shows, part after part, until the scan is complete. */
     protected fun TestScope.transfer(from: Phone, to: Phone) {
-        to.model.scan()
+        if (to.step == PairingStep.Start) {
+            to.model.person.select(PairingPerson.Kind.Unknown)
+            to.model.join()
+        } else to.model.scan()
         runCurrent()
         repeat(MAX_SCANS) {
             if (to.step is PairingStep.Scan) {
@@ -67,36 +78,30 @@ internal open class PairingModelHarness {
         }
     }
 
-    protected fun TestScope.exchange(first: Phone, second: Phone, number: Int) {
-        transfer(first, second)
-        assertEquals(PairingStep.Show(number, scanned = true), second.step)
-        transfer(second, first)
-        assertEquals(PairingStep.Show(number, scanned = true), first.step)
-        listOf(first, second).forEach { it.model.otherScanned() }
+    /** The user of [phone] confirms the step on the screen. */
+    protected fun TestScope.confirm(phone: Phone) {
+        assertTrue(phone.step is PairingStep.Review)
+        phone.model.confirm()
+        runCurrent()
     }
 
+    /** Runs the first [codes] codes. [first] starts the pairing. */
+    protected fun TestScope.exchange(first: Phone, second: Phone, codes: Int) {
+        if (first.step == PairingStep.Start) started(first)
+        assertEquals(1, first.shownCode)
+        for (code in 1 until codes) {
+            val (from, to) = if (code % 2 == 1) first to second else second to first
+            transfer(from, to)
+            if (code > 1) confirm(to)
+            assertEquals(code + 1, to.shownCode)
+        }
+    }
+
+    /** Pairs both phones. [first] still shows the last code after that. */
     protected fun TestScope.pairBoth(first: Phone, second: Phone) {
-        started(first)
-        started(second)
-        exchange(first, second, 1)
-        val one = (first.step as PairingStep.Compare).code
-        assertEquals(1, one.position)
-        assertEquals(one, (second.step as PairingStep.Compare).code)
-        listOf(first, second).forEach { it.model.codesMatch() }
-        runCurrent()
-        assertEquals(PairingStep.Show(2, scanned = false), first.step)
-        assertEquals(PairingStep.Show(2, scanned = false), second.step)
-        exchange(second, first, 2)
-        val two = (first.step as PairingStep.Compare).code
-        assertEquals(2, two.position)
-        assertEquals(two, (second.step as PairingStep.Compare).code)
-        assertNotEquals(one.groups, two.groups)
-        listOf(first, second).forEach { it.model.codesMatch() }
-        assertEquals(PairingStep.Confirm(two), first.step)
-        listOf(first, second).forEach { it.model.add() }
-        runCurrent()
-        assertEquals(PairingStep.Waiting, first.step)
-        assertEquals(PairingStep.Waiting, second.step)
+        exchange(first, second, PAIRING_CODES)
+        transfer(first, second)
+        assertTrue(second.step is PairingStep.Added)
     }
 }
 

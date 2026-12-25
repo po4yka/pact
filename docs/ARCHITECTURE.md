@@ -435,6 +435,8 @@ Receipt of an HPKE Base ciphertext proves nothing about ownership of the private
 
 If one party loses the last confirmation, the state "waiting for completion" is permitted. Redelivery is idempotent. The application does not show a two-sided completion that does not exist.
 
+The crates `pact-trust` and `pact-protocol` have the codecs and the checks of the registry. The debug and trial applications run its sequence with trial labels ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#pairing-sequence)). The journal keeps an unfinished pairing, so a lost message, a lock or a restart does not lose the step. No release build has a pairing screen.
+
 ### 6.3. Short codes
 
 A short number or some words can help people find the same operation on two screens. They do not replace the full commitment and the cryptographic verification.
@@ -2076,7 +2078,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-034](adr/0034-xcframework-and-bindings-packaging.md) | Module naming and symbol checks in the packaging scripts | Unique Clang module name, module map layout, shared iOS minimum, and slot transfer export check. |
 | [ADR-035](adr/0035-ci-check-scripts-details.md) | Details of the repository and CI check scripts | REUSE safe directory, provider export check, entitlement type check, and size check skip list. |
 | [ADR-036](adr/0036-cbor-depth-array-and-evidence-limits.md) | CBOR nesting depth, array limit, and evidence check | Depth counted from the root item, 64 elements for an array without a schema, and the evidence check without a schema. |
-| [ADR-037](adr/0037-core-api-for-review-and-result.md) | Core models for the review, the decision, and the result of an approval | The review model comes from a checked request with a bound token; the decision signs the response through a native signer with checks after each return; the result is a list of separate facts; the comparison codes are full groups; the flows that need open decisions wait. |
+| [ADR-037](adr/0037-core-api-for-review-and-result.md) | Core models for the review, the decision, and the result of an approval | The review model comes from a checked request with a bound token; the decision signs the response through a native signer with checks after each return; the result is a list of separate facts; the flows that need open decisions wait. |
 | [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) | Candidate decisions for the open items and the trial path of the main flows | Candidate options for the open items of 16 December 2026. [ADR-049](adr/0049-protocol-freeze.md#decisions) later decided the capsule backend, the capsule forms, the pairing and the trust encoding; the trial path is the crate `pact-trial` behind the feature `trial` of `pact-ffi`, which release builds do not enable. |
 | [ADR-039](adr/0039-persistent-requests.md) | Persistent candidate exchange | Device identity, pins, request journal and self-revocation. |
 | [ADR-040](adr/0040-release-payment-preview.md) | Release preview and admission | Shared input checks and local display of a draft. Candidate profiles block production exchange. |

@@ -23,7 +23,7 @@
     <string name="radio_scan">Pindai kode Bluetooth di ponsel Android lain.</string>
     <string name="radio_wait">Biarkan kedua aplikasi tetap terbuka.</string>
     <string name="device_links">Tautkan perangkat saya</string>
-    <string name="device_steps">Pasangkan kedua ponsel secara tatap muka dan bandingkan kedua kode. Di ponsel baru, kirim bukti. Di ponsel utama, tandatangani tautan lalu kembalikan ke ponsel baru. Lalu, di ponsel baru, ketuk “Buka tautan bertanda tangan”.</string>
+    <string name="device_steps">Pasangkan kedua ponsel secara tatap muka. Di ponsel baru, kirim bukti. Di ponsel utama, tandatangani tautan lalu kembalikan ke ponsel baru. Lalu, di ponsel baru, ketuk “Buka tautan bertanda tangan”.</string>
     <string name="device_link">Ponsel utama: %1$s · %2$s\nPonsel tertaut: %3$s · %4$s</string>
     <string name="device_resend">Kirim lagi tautan bertanda tangan</string>
     <string name="device_select">Pertama, di Kontak, ketuk “Buka permintaan” pada kartu ponsel yang Anda perlukan. Lalu kembali ke Kontak dan buka bagian ini lagi.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Bagikan file terverifikasi</string>
     <string name="replace_warning">File cocok dengan ponsel lama. Kirim hanya ke kontak ponsel tersebut. Penerima dapat mengidentifikasi dan memblokir ponsel itu. Kontak yang sedang offline harus menerima dan menerapkan file ini. Membagikan file tidak mengonfirmasi pemblokiran.</string>
     <string name="replace_remaining">Kontak yang perlu dipasangkan lagi</string>
-    <string name="replace_compare">Temui tiap kontak secara langsung. Tunjukkan ID perangkat baru Anda dan bandingkan kedua kode di kedua ponsel. Arsip tidak dapat memverifikasi pemasangan baru.</string>
+    <string name="replace_compare">Temui tiap kontak secara langsung. Tunjukkan ID perangkat baru Anda dan pasangkan lagi kedua ponsel. Arsip tidak dapat memverifikasi pemasangan baru.</string>
     <string name="replace_done">Tidak ada lagi kontak dari arsip ini yang perlu dipasangkan. Ini tidak mengonfirmasi pemblokiran ponsel lama.</string>
     <string name="circle_title">Lingkaran kepercayaan</string>
     <string name="circle_guide">Sertakan hanya orang yang saling mengenal. Siapkan lingkaran yang sama di tiap ponsel. Tidak adanya pencabutan bukan bukti bahwa suatu ponsel masih dipercaya.</string>

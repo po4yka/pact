@@ -146,12 +146,13 @@ public class DeviceAssociation(
     public val event: ByteArray,
 )
 
-/** Only a possession proof needs signatures from both pairs of keys. */
+/** Only a possession proof and a pairing need signatures from both pairs of keys. */
 internal fun SigningAction.forKey(management: Boolean): SigningAction {
     val purpose =
         when {
             this == SigningAction.DeviceProof && management -> SigningAction.ManagementProof
             this == SigningAction.RemoteProof && management -> SigningAction.RemoteManagement
+            this == SigningAction.Pairing && management -> SigningAction.PairingManagement
             else -> this
         }
     if (purpose.management != management) throw DecisionException(DecisionFailure.Unavailable)

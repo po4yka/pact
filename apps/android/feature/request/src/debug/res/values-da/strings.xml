@@ -23,7 +23,7 @@
     <string name="radio_scan">Scan den anden Android-telefons Bluetooth-kode.</string>
     <string name="radio_wait">Hold begge apps åbne.</string>
     <string name="device_links">Tilknyt mine enheder</string>
-    <string name="device_steps">Par begge telefoner personligt, og sammenlign begge koder. Send et bevis fra den nye telefon. Signér tilknytningen på den primære telefon, og send den tilbage til den nye telefon. Tryk derefter på “Åbn en signeret tilknytning” på den nye telefon.</string>
+    <string name="device_steps">Par begge telefoner personligt. Send et bevis fra den nye telefon. Signér tilknytningen på den primære telefon, og send den tilbage til den nye telefon. Tryk derefter på “Åbn en signeret tilknytning” på den nye telefon.</string>
     <string name="device_link">Primær telefon: %1$s · %2$s\nTilknyttet telefon: %3$s · %4$s</string>
     <string name="device_resend">Send den signerede tilknytning igen</string>
     <string name="device_select">Tryk først på “Åbn anmodninger” under Kontakter på kortet for den telefon, du skal bruge. Gå derefter tilbage til Kontakter, og åbn denne sektion igen.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Del den verificerede fil</string>
     <string name="replace_warning">Filen passer til den gamle telefon. Send den kun til den telefons kontakter. En modtager kan identificere og blokere telefonen. Offlinekontakter skal modtage og anvende filen. Deling bekræfter ikke en blokering.</string>
     <string name="replace_remaining">Kontakter, der skal parres igen</string>
-    <string name="replace_compare">Mød hver kontakt personligt. Vis dit nye enheds-id, og sammenlign begge koder på begge telefoner. Arkivet kan ikke verificere en ny parring.</string>
+    <string name="replace_compare">Mød hver kontakt personligt. Vis dit nye enheds-id, og par de to telefoner igen. Arkivet kan ikke verificere en ny parring.</string>
     <string name="replace_done">Ingen flere kontakter fra dette arkiv mangler parring. Det bekræfter ikke, at den gamle telefon er blokeret.</string>
     <string name="circle_title">Tillidskreds</string>
     <string name="circle_guide">Medtag kun personer, der kender hinanden. Opsæt samme kreds på hver telefon. At der mangler en tilbagekaldelse, beviser ikke, at der stadig er tillid til en telefon.</string>

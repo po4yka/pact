@@ -23,7 +23,7 @@
     <string name="radio_scan">Olvassa be a másik Android-telefon Bluetooth-kódját.</string>
     <string name="radio_wait">Tartsa nyitva mindkét alkalmazást.</string>
     <string name="device_links">Saját eszközeim összekapcsolása</string>
-    <string name="device_steps">Párosítsa személyesen a két telefont, és hasonlítsa össze mindkét kódot. Az új telefonról küldjön bizonyítékot. Az elsődleges telefonon írja alá az összekapcsolást, és küldje vissza az új telefonra. Ezután az új telefonon koppintson az „Aláírt összekapcsolás megnyitása” gombra.</string>
+    <string name="device_steps">Párosítsa személyesen a két telefont. Az új telefonról küldjön bizonyítékot. Az elsődleges telefonon írja alá az összekapcsolást, és küldje vissza az új telefonra. Ezután az új telefonon koppintson az „Aláírt összekapcsolás megnyitása” gombra.</string>
     <string name="device_link">Elsődleges telefon: %1$s · %2$s\nÖsszekapcsolt telefon: %3$s · %4$s</string>
     <string name="device_resend">Aláírt összekapcsolás újraküldése</string>
     <string name="device_select">Először a Névjegyek lapon a szükséges telefon kártyáján koppintson a „Kérések megnyitása” gombra. Ezután térjen vissza a Névjegyek lapra, és nyissa meg újra ezt a részt.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Ellenőrzött fájl megosztása</string>
     <string name="replace_warning">A fájl a régi telefonhoz tartozik. Csak annak a telefonnak a névjegyeinek küldje el. A címzett azonosíthatja és letilthatja azt a telefont. Az offline névjegyeknek meg kell kapniuk és alkalmazniuk kell a fájlt. A megosztás nem igazolja a letiltást.</string>
     <string name="replace_remaining">Újrapárosítandó névjegyek</string>
-    <string name="replace_compare">Találkozzon személyesen minden névjeggyel. Mutassa meg az új eszközazonosítóját, és mindkét telefonon hasonlítsák össze mindkét kódot. Az archívum nem tud új párosítást igazolni.</string>
+    <string name="replace_compare">Találkozzon személyesen minden névjeggyel. Mutassa meg az új eszközazonosítóját, és párosítsák újra a két telefont. Az archívum nem tud új párosítást igazolni.</string>
     <string name="replace_done">Ebből az archívumból nincs több párosítandó névjegy. Ez nem igazolja, hogy a régi telefon le van tiltva.</string>
     <string name="circle_title">Bizalmi kör</string>
     <string name="circle_guide">Csak olyanokat vegyen be, akik ismerik egymást. Minden telefonon ugyanazt a kört állítsa be. A visszavonás hiánya nem bizonyítja, hogy egy telefon még megbízható.</string>
