@@ -13,4 +13,11 @@
     <string name="scan_reading">Code wird gelesen</string>
     <string name="copy">Kopieren</string>
     <string name="fingerprint_copy">Geräte-Fingerabdruck kopieren</string>
+    <string name="fingerprint_show_large">Geräte-Fingerabdruck in großer Schrift anzeigen</string>
+    <string name="fingerprint_mark_row">Zeile %1$s markieren</string>
+    <string name="fingerprint_copy_row">Zeile %1$s kopieren</string>
+    <string name="fingerprint_row_copied">Zeile %1$s kopiert.</string>
+    <string name="fingerprint_copy_all">Alle 64 Zeichen kopieren</string>
+    <string name="fingerprint_rows_note">Tippen Sie auf eine Zeilennummer, um die Stelle zu markieren. Eine Markierung verifiziert die Zeile nicht. Halten Sie den Code gedrückt, um einen Teil auszuwählen.</string>
+    <string name="fingerprint_copied">Kopiert</string>
 </resources>

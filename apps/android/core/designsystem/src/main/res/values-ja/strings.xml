@@ -13,4 +13,11 @@
     <string name="scan_reading">コードを読み取り中</string>
     <string name="copy">コピー</string>
     <string name="fingerprint_copy">端末のフィンガープリントをコピー</string>
+    <string name="fingerprint_show_large">端末のフィンガープリントを大きな文字で表示</string>
+    <string name="fingerprint_mark_row">%1$s行目に印を付ける</string>
+    <string name="fingerprint_copy_row">%1$s行目をコピー</string>
+    <string name="fingerprint_row_copied">%1$s行目をコピーしました。</string>
+    <string name="fingerprint_copy_all">64文字すべてをコピー</string>
+    <string name="fingerprint_rows_note">行番号をタップすると、読んでいる位置に印が付きます。印は行の検証ではありません。コードの一部を選択するには、コードを長押ししてください。</string>
+    <string name="fingerprint_copied">コピーしました</string>
 </resources>

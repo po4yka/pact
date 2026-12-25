@@ -13,4 +13,11 @@
     <string name="scan_reading">कोड पढ़ा जा रहा है</string>
     <string name="copy">कॉपी करें</string>
     <string name="fingerprint_copy">डिवाइस फ़िंगरप्रिंट कॉपी करें</string>
+    <string name="fingerprint_show_large">डिवाइस फ़िंगरप्रिंट बड़े टेक्स्ट में दिखाएँ</string>
+    <string name="fingerprint_mark_row">पंक्ति %1$s पर निशान लगाएँ</string>
+    <string name="fingerprint_copy_row">पंक्ति %1$s कॉपी करें</string>
+    <string name="fingerprint_row_copied">पंक्ति %1$s कॉपी की गई।</string>
+    <string name="fingerprint_copy_all">सभी 64 कैरेक्टर कॉपी करें</string>
+    <string name="fingerprint_rows_note">अपनी जगह याद रखने के लिए पंक्ति के नंबर पर टैप करें। निशान से पंक्ति सत्यापित नहीं होती। कोड का कोई हिस्सा चुनने के लिए उसे दबाकर रखें।</string>
+    <string name="fingerprint_copied">कॉपी किया गया</string>
 </resources>

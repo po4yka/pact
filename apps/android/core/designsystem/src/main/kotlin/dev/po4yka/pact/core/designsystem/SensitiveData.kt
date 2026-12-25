@@ -2,9 +2,12 @@
 
 package dev.po4yka.pact.core.designsystem
 
+import android.content.Context
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import android.view.textclassifier.TextClassificationManager
+import android.view.textclassifier.TextClassifier
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
@@ -36,4 +39,13 @@ private fun Window.protect() {
     setHideOverlayWindows(true)
     decorView.filterTouchesWhenObscured = true
     decorView.setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)
+    context.disableTextClassifier()
+}
+
+/**
+ * Compose gives the full text around a selection to the text classifier, which is a service outside
+ * Pact. The classifier of a context applies to each window that uses the context.
+ */
+public fun Context.disableTextClassifier() {
+    getSystemService(TextClassificationManager::class.java).setTextClassifier(TextClassifier.NO_OP)
 }

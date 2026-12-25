@@ -13,4 +13,11 @@
     <string name="scan_reading">Считывание кода</string>
     <string name="copy">Скопировать</string>
     <string name="fingerprint_copy">Скопировать отпечаток устройства</string>
+    <string name="fingerprint_show_large">Показать отпечаток устройства крупным текстом</string>
+    <string name="fingerprint_mark_row">Отметить строку %1$s</string>
+    <string name="fingerprint_copy_row">Скопировать строку %1$s</string>
+    <string name="fingerprint_row_copied">Строка %1$s скопирована.</string>
+    <string name="fingerprint_copy_all">Скопировать все 64 знака</string>
+    <string name="fingerprint_rows_note">Коснитесь номера строки, чтобы не потерять место. Отметка не подтверждает совпадение. Чтобы выделить часть кода, коснитесь его и удерживайте.</string>
+    <string name="fingerprint_copied">Скопировано</string>
 </resources>

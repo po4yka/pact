@@ -13,4 +13,11 @@
     <string name="scan_reading">Leser kode</string>
     <string name="copy">Kopier</string>
     <string name="fingerprint_copy">Kopier enhetens fingeravtrykk</string>
+    <string name="fingerprint_show_large">Vis enhetens fingeravtrykk med stor tekst</string>
+    <string name="fingerprint_mark_row">Marker rad %1$s</string>
+    <string name="fingerprint_copy_row">Kopier rad %1$s</string>
+    <string name="fingerprint_row_copied">Rad %1$s er kopiert.</string>
+    <string name="fingerprint_copy_all">Kopier alle 64 tegn</string>
+    <string name="fingerprint_rows_note">Trykk på et radnummer for å markere hvor du er. En markering verifiserer ikke raden. Hold fingeren på koden for å velge en del av den.</string>
+    <string name="fingerprint_copied">Kopiert</string>
 </resources>

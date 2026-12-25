@@ -13,4 +13,11 @@
     <string name="scan_reading">Läser koden</string>
     <string name="copy">Kopiera</string>
     <string name="fingerprint_copy">Kopiera enhetens fingeravtryck</string>
+    <string name="fingerprint_show_large">Visa enhetens fingeravtryck med stor text</string>
+    <string name="fingerprint_mark_row">Markera rad %1$s</string>
+    <string name="fingerprint_copy_row">Kopiera rad %1$s</string>
+    <string name="fingerprint_row_copied">Rad %1$s har kopierats.</string>
+    <string name="fingerprint_copy_all">Kopiera alla 64 tecken</string>
+    <string name="fingerprint_rows_note">Tryck på ett radnummer för att markera var du är. Markeringen verifierar inte raden. Håll fingret på koden för att välja en del av den.</string>
+    <string name="fingerprint_copied">Kopierat</string>
 </resources>

@@ -13,4 +13,11 @@
     <string name="text_locale">pt-BR</string>
     <string name="copy">Copiar</string>
     <string name="fingerprint_copy">Copiar a impressão digital da chave do dispositivo</string>
+    <string name="fingerprint_show_large">Mostrar a impressão digital da chave do dispositivo em texto grande</string>
+    <string name="fingerprint_mark_row">Marcar a linha %1$s</string>
+    <string name="fingerprint_copy_row">Copiar a linha %1$s</string>
+    <string name="fingerprint_row_copied">Linha %1$s copiada.</string>
+    <string name="fingerprint_copy_all">Copiar todos os 64 caracteres</string>
+    <string name="fingerprint_rows_note">Toque no número de uma linha para marcar onde você está. A marca não verifica a linha. Toque e segure o código para selecionar uma parte.</string>
+    <string name="fingerprint_copied">Copiado</string>
 </resources>

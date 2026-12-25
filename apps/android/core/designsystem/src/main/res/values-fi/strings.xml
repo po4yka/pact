@@ -13,4 +13,11 @@
     <string name="scan_reading">Luetaan koodia</string>
     <string name="copy">Kopioi</string>
     <string name="fingerprint_copy">Kopioi laitteen sormenjälki</string>
+    <string name="fingerprint_show_large">Näytä laitteen sormenjälki suurella tekstillä</string>
+    <string name="fingerprint_mark_row">Merkitse rivi %1$s</string>
+    <string name="fingerprint_copy_row">Kopioi rivi %1$s</string>
+    <string name="fingerprint_row_copied">Rivi %1$s kopioitu.</string>
+    <string name="fingerprint_copy_all">Kopioi kaikki 64 merkkiä</string>
+    <string name="fingerprint_rows_note">Merkitse kohtasi napauttamalla rivin numeroa. Merkintä ei varmenna riviä. Valitse osa koodista koskettamalla sitä pitkään.</string>
+    <string name="fingerprint_copied">Kopioitu</string>
 </resources>

@@ -13,4 +13,11 @@
     <string name="scan_reading">Code wordt gelezen</string>
     <string name="copy">Kopieer</string>
     <string name="fingerprint_copy">Kopieer vingerafdruk van het apparaat</string>
+    <string name="fingerprint_show_large">Toon vingerafdruk van het apparaat in grote tekst</string>
+    <string name="fingerprint_mark_row">Markeer rij %1$s</string>
+    <string name="fingerprint_copy_row">Kopieer rij %1$s</string>
+    <string name="fingerprint_row_copied">Rij %1$s gekopieerd.</string>
+    <string name="fingerprint_copy_all">Kopieer alle 64 tekens</string>
+    <string name="fingerprint_rows_note">Tik op een rijnummer om je plaats te markeren. Een markering verifieert de rij niet. Houd je vinger op de code om een deel te selecteren.</string>
+    <string name="fingerprint_copied">Gekopieerd</string>
 </resources>

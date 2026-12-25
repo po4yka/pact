@@ -13,4 +13,11 @@
     <string name="text_locale">it</string>
     <string name="copy">Copia</string>
     <string name="fingerprint_copy">Copia l’impronta del dispositivo</string>
+    <string name="fingerprint_show_large">Mostra l’impronta del dispositivo con testo grande</string>
+    <string name="fingerprint_mark_row">Segna la riga %1$s</string>
+    <string name="fingerprint_copy_row">Copia la riga %1$s</string>
+    <string name="fingerprint_row_copied">Riga %1$s copiata.</string>
+    <string name="fingerprint_copy_all">Copia tutti i 64 caratteri</string>
+    <string name="fingerprint_rows_note">Tocca il numero di una riga per tenere il segno. Un segno non verifica la riga. Tocca e tieni premuto il codice per selezionarne una parte.</string>
+    <string name="fingerprint_copied">Copiato</string>
 </resources>

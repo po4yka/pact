@@ -13,4 +13,11 @@
     <string name="scan_reading">Lecture du code</string>
     <string name="copy">Copier</string>
     <string name="fingerprint_copy">Copier l’empreinte de l’appareil</string>
+    <string name="fingerprint_show_large">Afficher l’empreinte de l’appareil en grands caractères</string>
+    <string name="fingerprint_mark_row">Marquer la ligne %1$s</string>
+    <string name="fingerprint_copy_row">Copier la ligne %1$s</string>
+    <string name="fingerprint_row_copied">Ligne %1$s copiée.</string>
+    <string name="fingerprint_copy_all">Copier les 64 caractères</string>
+    <string name="fingerprint_rows_note">Touchez un numéro de ligne pour vous repérer. Une marque ne vérifie pas la ligne. Touchez le code de façon prolongée pour en sélectionner une partie.</string>
+    <string name="fingerprint_copied">Copié</string>
 </resources>

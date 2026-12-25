@@ -8,17 +8,25 @@ import android.content.ClipboardManager
 import android.os.PersistableBundle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
@@ -30,19 +38,22 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.VerbatimTtsAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withAnnotation
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 private const val GROUP = 4
 
 /** The most groups on a line in a list, and on a screen of one contact. */
 private const val LIST_GROUPS = 8
-private const val LARGE_GROUPS = 4
+internal const val LARGE_GROUPS = 4
 
 /** The characters of a fingerprint without the spaces of its text form. */
 internal fun fingerprintCode(fingerprint: String): String =
@@ -63,6 +74,25 @@ internal fun fingerprintClip(label: String, fingerprint: String): ClipData =
             PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
     }
 
+@Composable
+@ReadOnlyComposable
+internal fun fingerprintStyle(large: Boolean): TextStyle {
+    val typography = MaterialTheme.typography
+    return (if (large) typography.bodyLarge.copy(fontSize = 18.sp, lineHeight = 28.sp)
+        else typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 20.sp))
+        .copy(
+            fontFamily = FontFamily.Monospace,
+            fontWeight = FontWeight.Medium,
+            textDirection = TextDirection.Ltr,
+        )
+}
+
+/** TalkBack reads the code by character. */
+internal fun spokenFingerprint(fingerprint: String): AnnotatedString = buildAnnotatedString {
+    val code = fingerprintCode(fingerprint)
+    withAnnotation(VerbatimTtsAnnotation(code)) { append(code) }
+}
+
 /**
  * A full fingerprint in groups of four characters: eight groups on a line in a list, or four larger
  * groups on a line on a screen of one contact. A narrow row or a large font scale gets fewer groups
@@ -74,19 +104,8 @@ public fun FingerprintText(
     modifier: Modifier = Modifier,
     large: Boolean = true,
 ) {
-    val typography = MaterialTheme.typography
-    val style =
-        (if (large) typography.bodyLarge.copy(fontSize = 18.sp, lineHeight = 28.sp)
-            else typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 20.sp))
-            .copy(
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Medium,
-                textDirection = TextDirection.Ltr,
-            )
-    val spoken = buildAnnotatedString {
-        val code = fingerprintCode(fingerprint)
-        withAnnotation(VerbatimTtsAnnotation(code)) { append(code) }
-    }
+    val style = fingerprintStyle(large)
+    val spoken = spokenFingerprint(fingerprint)
     Layout(
         content = {
             for (groups in
@@ -112,7 +131,8 @@ public fun FingerprintText(
 /**
  * A fingerprint below its [title]. The block has the copy action only with [copyOwner], the text
  * that identifies the device for TalkBack: two devices can have the same name. The system shows the
- * confirmation of a copy.
+ * confirmation of a copy. With [content], which identifies the device, a second action opens the
+ * fingerprint in large rows.
  */
 @Composable
 public fun FingerprintBlock(
@@ -121,6 +141,7 @@ public fun FingerprintBlock(
     modifier: Modifier = Modifier,
     large: Boolean = true,
     copyOwner: String? = null,
+    content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     if (copyOwner == null) {
         Column(modifier.semantics(mergeDescendants = true) { isSensitiveData = true }) {
@@ -136,10 +157,38 @@ public fun FingerprintBlock(
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(title, style = MaterialTheme.typography.labelLarge)
-            CopyFingerprint(title, fingerprint, copyOwner)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (content != null) ShowLargeFingerprint(title, fingerprint, copyOwner, content)
+                CopyFingerprint(title, fingerprint, copyOwner)
+            }
         }
         FingerprintText(fingerprint, large = large)
     }
+}
+
+@Composable
+private fun ShowLargeFingerprint(
+    title: String,
+    fingerprint: String,
+    owner: String,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    val action = stringResource(R.string.fingerprint_show_large)
+    IconButton(
+        { open = true },
+        Modifier.semantics {
+            contentDescription = "$action · $owner"
+            isSensitiveData = true
+        },
+    ) {
+        Icon(
+            painterResource(R.drawable.symbol_open_in_full),
+            contentDescription = null,
+            Modifier.size(20.dp),
+        )
+    }
+    if (open) FingerprintSheet(title, fingerprint, { open = false }, content)
 }
 
 @Composable
