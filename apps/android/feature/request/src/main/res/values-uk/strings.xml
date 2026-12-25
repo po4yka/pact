@@ -267,7 +267,7 @@
     <string name="remote_contact_check">На відстані · Лише перевірки контакту</string>
     <string name="prompt_policy">Підпишіть зміну дозволів пристрою</string>
     <string name="contact_person">Перевірено особисто</string>
-    <string name="contact_new">Новий контакт</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Новий контакт</string>
     <string name="contact_introduced">Знайомство через прив’язаний телефон</string>
     <string name="contact_paused">Запити призупинено. У розділі «Контакти» відкрийте «Керування пристроями та відновлення» → «Історія довіри та дозволи».</string>
     <string name="contact_checks">Політика пристрою дозволяє лише перевірки контакту</string>
@@ -345,7 +345,7 @@
     <string name="remote_telegram_name">Telegram · Секретний чат</string>
     <string name="pairing_show_count">Код %1$s з %2$s</string>
     <string name="pairing_who">З ким ви створюєте пару?</string>
-    <string name="pairing_who_new">Новий контакт</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Новий контакт</string>
     <string name="pairing_who_replace">Контакт із новим телефоном</string>
     <string name="pairing_who_change">Контакт із тим самим телефоном</string>
     <string name="pairing_replace_note">Після створення пари Pact заблокує попередній телефон контакту «%1$s».</string>

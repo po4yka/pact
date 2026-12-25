@@ -267,7 +267,7 @@
     <string name="remote_contact_check">Na dálku · jen ověřování kontaktu</string>
     <string name="prompt_policy">Podepsat změnu oprávnění zařízení</string>
     <string name="contact_person">Ověřeno osobně</string>
-    <string name="contact_new">Nový kontakt</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Nový kontakt</string>
     <string name="contact_introduced">Představeno propojeným telefonem</string>
     <string name="contact_paused">Žádosti jsou pozastavené. V sekci Kontakty otevřete „Správa zařízení a obnovení“ → „Historie důvěry a oprávnění“.</string>
     <string name="contact_checks">Politika zařízení dovoluje jen ověřování kontaktu</string>
@@ -345,7 +345,7 @@
     <string name="remote_telegram_name">Telegram · tajný chat</string>
     <string name="pairing_show_count">Kód %1$s z %2$s</string>
     <string name="pairing_who">S kým provádíte párování?</string>
-    <string name="pairing_who_new">Nový kontakt</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Nový kontakt</string>
     <string name="pairing_who_replace">Kontakt s novým telefonem</string>
     <string name="pairing_who_change">Kontakt se stejným telefonem</string>
     <string name="pairing_replace_note">Po dokončení párování Pact zablokuje předchozí telefon kontaktu „%1$s“.</string>

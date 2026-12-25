@@ -445,4 +445,4 @@ class PairingModel(
 }
 
 /** The progress line shows no count before the first part. */
-private fun QrReader.shownProgress(): QrProgress? = progress().takeIf { it.read > 0 }
+internal fun QrReader.shownProgress(): QrProgress? = progress().takeIf { it.read > 0 }

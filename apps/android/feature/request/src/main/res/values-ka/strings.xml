@@ -265,7 +265,7 @@
     <string name="remote_contact_check">დისტანციური · მხოლოდ კონტაქტის შემოწმებები</string>
     <string name="prompt_policy">მოწყობილობის ნებართვების ცვლილების ხელმოწერა</string>
     <string name="contact_person">პირისპირ შემოწმებული</string>
-    <string name="contact_new">ახალი კონტაქტი</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">ახალი კონტაქტი</string>
     <string name="contact_introduced">გაცნობილია მიბმული ტელეფონის მიერ</string>
     <string name="contact_paused">მოთხოვნები შეჩერებულია. „კონტაქტებში“ გახსენით „მოწყობილობების მართვა და აღდგენა“ → „ნდობის ისტორია და ნებართვები“.</string>
     <string name="contact_checks">მოწყობილობის წესები მხოლოდ კონტაქტის შემოწმებებს უშვებს</string>
@@ -343,7 +343,7 @@
     <string name="remote_telegram_name">Telegram · საიდუმლო ჩატი</string>
     <string name="pairing_show_count">კოდი %1$s / %2$s</string>
     <string name="pairing_who">ვისთან აწყვილებთ ტელეფონს?</string>
-    <string name="pairing_who_new">ახალი კონტაქტი</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">ახალი კონტაქტი</string>
     <string name="pairing_who_replace">კონტაქტი ახალი ტელეფონით</string>
     <string name="pairing_who_change">კონტაქტი იმავე ტელეფონით</string>
     <string name="pairing_replace_note">დაწყვილების დასრულებისას Pact დაბლოკავს „%1$s“-ის წინა ტელეფონს.</string>

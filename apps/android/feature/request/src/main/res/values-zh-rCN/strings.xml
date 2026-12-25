@@ -257,7 +257,7 @@
     <string name="remote_contact_check">远程 · 仅联系人核查</string>
     <string name="prompt_policy">签署设备权限更改</string>
     <string name="contact_person">已当面验证</string>
-    <string name="contact_new">新联系人</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">新联系人</string>
     <string name="contact_introduced">由已关联手机引荐</string>
     <string name="contact_paused">请求已暂停。在“联系人”中打开“管理设备和恢复 → 信任历史记录和权限”。</string>
     <string name="contact_checks">设备策略仅允许联系人核查</string>
@@ -335,7 +335,7 @@
     <string name="remote_telegram_name">Telegram · 私密聊天</string>
     <string name="pairing_show_count">代码 %1$s/%2$s</string>
     <string name="pairing_who">你要与谁配对？</string>
-    <string name="pairing_who_new">新联系人</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">新联系人</string>
     <string name="pairing_who_replace">换了新手机的联系人</string>
     <string name="pairing_who_change">仍用同一部手机的联系人</string>
     <string name="pairing_replace_note">配对结束后，Pact 会屏蔽“%1$s”以前的手机。</string>

@@ -262,7 +262,7 @@
     <string name="remote_contact_check">عن بُعد · فحوص جهة الاتصال فقط</string>
     <string name="prompt_policy">توقيع تغيير على أذونات الجهاز</string>
     <string name="contact_person">تم التحقق حضوريًا</string>
-    <string name="contact_new">جهة اتصال جديدة</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">جهة اتصال جديدة</string>
     <string name="contact_introduced">عرّف بها هاتف مرتبط</string>
     <string name="contact_paused">الطلبات موقوفة مؤقتًا. في جهات الاتصال، يجب فتح إدارة الأجهزة والاستعادة ← سجل الثقة والأذونات.</string>
     <string name="contact_checks">سياسة الجهاز تسمح بفحوص جهة الاتصال فقط</string>
@@ -340,7 +340,7 @@
     <string name="remote_telegram_name">\u200FTelegram · المحادثة السرية</string>
     <string name="pairing_show_count">الرمز \u2068%1$s\u2069 من \u2068%2$s\u2069</string>
     <string name="pairing_who">مع من يجري الإقران؟</string>
-    <string name="pairing_who_new">جهة اتصال جديدة</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">جهة اتصال جديدة</string>
     <string name="pairing_who_replace">جهة اتصال لديها هاتف جديد</string>
     <string name="pairing_who_change">جهة اتصال بالهاتف نفسه</string>
     <string name="pairing_replace_note">عند انتهاء الإقران، يحظر Pact الهاتف السابق لجهة الاتصال “\u2068%1$s\u2069”.</string>

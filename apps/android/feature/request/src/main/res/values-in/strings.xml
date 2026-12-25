@@ -264,7 +264,7 @@
     <string name="remote_contact_check">Jarak jauh · Hanya pemeriksaan kontak</string>
     <string name="prompt_policy">Tandatangani perubahan izin perangkat</string>
     <string name="contact_person">Diverifikasi tatap muka</string>
-    <string name="contact_new">Kontak baru</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Kontak baru</string>
     <string name="contact_introduced">Diperkenalkan oleh ponsel tertaut</string>
     <string name="contact_paused">Permintaan dijeda. Di Kontak, buka Kelola perangkat dan pemulihan → Riwayat kepercayaan dan izin.</string>
     <string name="contact_checks">Kebijakan perangkat hanya mengizinkan pemeriksaan kontak</string>
@@ -342,7 +342,7 @@
     <string name="remote_telegram_name">Telegram · Secret Chat</string>
     <string name="pairing_show_count">Kode %1$s dari %2$s</string>
     <string name="pairing_who">Dengan siapa Anda melakukan pemasangan?</string>
-    <string name="pairing_who_new">Kontak baru</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Kontak baru</string>
     <string name="pairing_who_replace">Kontak dengan ponsel baru</string>
     <string name="pairing_who_change">Kontak dengan ponsel yang sama</string>
     <string name="pairing_replace_note">Setelah pemasangan selesai, Pact memblokir ponsel lama milik “%1$s”.</string>

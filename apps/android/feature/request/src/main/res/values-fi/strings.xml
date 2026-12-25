@@ -265,7 +265,7 @@
     <string name="remote_contact_check">Etä · Vain tarkistukset</string>
     <string name="prompt_policy">Allekirjoita laiteoikeuksien muutos</string>
     <string name="contact_person">Varmennettu kasvotusten</string>
-    <string name="contact_new">Uusi yhteyshenkilö</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Uusi yhteyshenkilö</string>
     <string name="contact_introduced">Linkitetyn puhelimen esittelemä</string>
     <string name="contact_paused">Pyynnöt on keskeytetty. Avaa Yhteystiedoissa Hallitse laitteita ja palautusta → Luottamushistoria ja oikeudet.</string>
     <string name="contact_checks">Laitteen käytäntö sallii vain yhteyshenkilön tarkistukset</string>
@@ -343,7 +343,7 @@
     <string name="remote_telegram_name">Telegram · Secret Chat</string>
     <string name="pairing_show_count">Koodi %1$s / %2$s</string>
     <string name="pairing_who">Kenen kanssa muodostat pariliitoksen?</string>
-    <string name="pairing_who_new">Uusi yhteyshenkilö</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Uusi yhteyshenkilö</string>
     <string name="pairing_who_replace">Yhteyshenkilö, jolla on uusi puhelin</string>
     <string name="pairing_who_change">Yhteyshenkilö, jolla on sama puhelin</string>
     <string name="pairing_replace_note">Kun pariliitos on valmis, Pact estää yhteyshenkilön ”%1$s” aiemman puhelimen.</string>

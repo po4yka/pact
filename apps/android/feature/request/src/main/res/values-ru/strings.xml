@@ -267,7 +267,7 @@
     <string name="remote_contact_check">Добавлен на расстоянии · Только проверка контакта</string>
     <string name="prompt_policy">Подписать изменение прав устройства</string>
     <string name="contact_person">Сверено при личной встрече</string>
-    <string name="contact_new">Новый контакт</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Новый контакт</string>
     <string name="contact_introduced">Знакомство через связанный телефон</string>
     <string name="contact_paused">Запросы приостановлены. В контактах откройте «Устройства и восстановление» → «История доверия и права».</string>
     <string name="contact_checks">Правила устройства разрешают только проверку контакта</string>
@@ -345,7 +345,7 @@
     <string name="remote_telegram_name">Telegram · секретный чат</string>
     <string name="pairing_show_count">Код %1$s из %2$s</string>
     <string name="pairing_who">С кем вы выполняете сопряжение?</string>
-    <string name="pairing_who_new">Новый контакт</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Новый контакт</string>
     <string name="pairing_who_replace">Контакт с новым телефоном</string>
     <string name="pairing_who_change">Контакт с тем же телефоном</string>
     <string name="pairing_replace_note">После сопряжения Pact заблокирует прежний телефон контакта «%1$s».</string>

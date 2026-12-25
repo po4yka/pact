@@ -265,7 +265,7 @@
     <string name="remote_contact_check">Távoli · Csak névjegy-ellenőrzés</string>
     <string name="prompt_policy">Eszközjogosultság módosításának aláírása</string>
     <string name="contact_person">Személyesen ellenőrizve</string>
-    <string name="contact_new">Új névjegy</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Új névjegy</string>
     <string name="contact_introduced">Összekapcsolt telefon mutatta be</string>
     <string name="contact_paused">A kérések szünetelnek. A Névjegyek lapon nyissa meg: Eszközök és helyreállítás kezelése → Bizalmi előzmények és jogosultságok.</string>
     <string name="contact_checks">Az eszközszabály csak névjegy-ellenőrzést enged</string>
@@ -343,7 +343,7 @@
     <string name="remote_telegram_name">Telegram · titkos csevegés</string>
     <string name="pairing_show_count">%1$s/%2$s. kód</string>
     <string name="pairing_who">Kivel végez párosítást?</string>
-    <string name="pairing_who_new">Új névjegy</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Új névjegy</string>
     <string name="pairing_who_replace">Névjegy új telefonnal</string>
     <string name="pairing_who_change">Névjegy ugyanazzal a telefonnal</string>
     <string name="pairing_replace_note">A párosítás végén a Pact letiltja „%1$s” korábbi telefonját.</string>

@@ -264,7 +264,7 @@
     <string name="remote_contact_check">Dari jauh · Semakan kenalan sahaja</string>
     <string name="prompt_policy">Tandatangani perubahan pada kebenaran peranti</string>
     <string name="contact_person">Ditentusahkan secara bersemuka</string>
-    <string name="contact_new">Kenalan baharu</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Kenalan baharu</string>
     <string name="contact_introduced">Diperkenalkan oleh telefon terpaut</string>
     <string name="contact_paused">Permintaan dijeda. Dalam Kenalan, buka Urus peranti dan pemulihan → Sejarah kepercayaan dan kebenaran.</string>
     <string name="contact_checks">Dasar peranti membenarkan semakan kenalan sahaja</string>
@@ -342,7 +342,7 @@
     <string name="remote_telegram_name">Telegram · Secret Chat</string>
     <string name="pairing_show_count">Kod %1$s daripada %2$s</string>
     <string name="pairing_who">Dengan siapa anda membuat gandingan?</string>
-    <string name="pairing_who_new">Kenalan baharu</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Kenalan baharu</string>
     <string name="pairing_who_replace">Kenalan yang mempunyai telefon baharu</string>
     <string name="pairing_who_change">Kenalan dengan telefon yang sama</string>
     <string name="pairing_replace_note">Apabila gandingan selesai, Pact menyekat telefon terdahulu milik “%1$s”.</string>

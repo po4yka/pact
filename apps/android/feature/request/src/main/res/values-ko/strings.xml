@@ -264,7 +264,7 @@
     <string name="remote_contact_check">원격 · 연락 확인만</string>
     <string name="prompt_policy">기기 권한 변경에 서명</string>
     <string name="contact_person">직접 만나 확인됨</string>
-    <string name="contact_new">새 연락처</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">새 연락처</string>
     <string name="contact_introduced">연동한 휴대전화가 소개함</string>
     <string name="contact_paused">요청이 일시 중지됐어요. 연락처에서 ‘기기 관리 및 복구’ → ‘신뢰 기록 및 권한’을 여세요.</string>
     <string name="contact_checks">기기 정책상 연락 확인만 가능</string>
@@ -342,7 +342,7 @@
     <string name="remote_telegram_name">Telegram · 비밀 대화</string>
     <string name="pairing_show_count">코드 %1$s/%2$s</string>
     <string name="pairing_who">누구와 페어링하나요?</string>
-    <string name="pairing_who_new">새 연락처</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">새 연락처</string>
     <string name="pairing_who_replace">휴대전화를 새로 바꾼 연락처</string>
     <string name="pairing_who_change">같은 휴대전화를 쓰는 연락처</string>
     <string name="pairing_replace_note">페어링이 끝나면 Pact가 ‘%1$s’의 이전 휴대전화를 차단해요.</string>

@@ -258,7 +258,7 @@
     <string name="remote_contact_check">रिमोट · सिर्फ़ संपर्क जाँच</string>
     <string name="prompt_policy">डिवाइस अनुमतियों के बदलाव पर हस्ताक्षर करें</string>
     <string name="contact_person">आमने-सामने सत्यापित</string>
-    <string name="contact_new">नया संपर्क</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">नया संपर्क</string>
     <string name="contact_introduced">लिंक किए गए फ़ोन ने परिचय कराया</string>
     <string name="contact_paused">अनुरोध रुके हुए हैं। “संपर्क” में “डिवाइस और रिकवरी प्रबंधित करें” → “भरोसे का इतिहास और अनुमतियाँ” खोलें।</string>
     <string name="contact_checks">डिवाइस नीति सिर्फ़ संपर्क जाँच की अनुमति देती है</string>
@@ -336,7 +336,7 @@
     <string name="remote_telegram_name">Telegram · Secret Chat</string>
     <string name="pairing_show_count">%2$s में से कोड %1$s</string>
     <string name="pairing_who">आप किसके साथ पेयरिंग कर रहे हैं?</string>
-    <string name="pairing_who_new">नया संपर्क</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">नया संपर्क</string>
     <string name="pairing_who_replace">ऐसा संपर्क जिसका फ़ोन नया है</string>
     <string name="pairing_who_change">ऐसा संपर्क जिसका फ़ोन वही है</string>
     <string name="pairing_replace_note">पेयरिंग पूरी होने पर Pact “%1$s” का पिछला फ़ोन ब्लॉक कर देता है।</string>

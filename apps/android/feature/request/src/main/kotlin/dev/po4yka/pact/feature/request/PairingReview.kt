@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -22,7 +23,11 @@ import dev.po4yka.pact.core.ffi.PairingProgress
  * second time, the other phone is verified.
  */
 @Composable
-internal fun ReviewStep(progress: PairingProgress, notice: PairingNotice?, confirm: () -> Unit) {
+internal fun ColumnScope.ReviewStep(
+    progress: PairingProgress,
+    notice: PairingNotice?,
+    confirm: () -> Unit,
+) {
     StepTitle(stringResource(R.string.pairing_confirm_title))
     PairingNoticeText(notice)
     PairingPeerName(progress)

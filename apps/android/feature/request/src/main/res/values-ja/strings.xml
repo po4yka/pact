@@ -264,7 +264,7 @@
     <string name="remote_contact_check">遠隔・連絡先確認のみ</string>
     <string name="prompt_policy">端末の権限の変更に署名</string>
     <string name="contact_person">対面で検証済み</string>
-    <string name="contact_new">新しい連絡先</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">新しい連絡先</string>
     <string name="contact_introduced">連携した端末から紹介</string>
     <string name="contact_paused">リクエストは一時停止中です。「連絡先」で「端末と復旧を管理」→「信頼の履歴と権限」を開いてください。</string>
     <string name="contact_checks">端末のポリシーは連絡先確認のみを許可しています</string>
@@ -342,7 +342,7 @@
     <string name="remote_telegram_name">Telegram・シークレットチャット</string>
     <string name="pairing_show_count">コード %1$s／%2$s</string>
     <string name="pairing_who">誰とペアリングしますか？</string>
-    <string name="pairing_who_new">新しい連絡先</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">新しい連絡先</string>
     <string name="pairing_who_replace">新しい端末に替えた連絡先</string>
     <string name="pairing_who_change">同じ端末を使っている連絡先</string>
     <string name="pairing_replace_note">ペアリングが終わると、Pactは「%1$s」の以前の端末をブロックします。</string>

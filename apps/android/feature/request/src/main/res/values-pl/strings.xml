@@ -267,7 +267,7 @@
     <string name="remote_contact_check">Zdalny · Tylko sprawdzenia kontaktu</string>
     <string name="prompt_policy">Podpisz zmianę uprawnień urządzenia</string>
     <string name="contact_person">Zweryfikowany osobiście</string>
-    <string name="contact_new">Nowy kontakt</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Nowy kontakt</string>
     <string name="contact_introduced">Przedstawiony przez powiązany telefon</string>
     <string name="contact_paused">Prośby są wstrzymane. W Kontaktach otwórz „Zarządzaj urządzeniami i odzyskiwaniem” → „Historia zaufania i uprawnienia”.</string>
     <string name="contact_checks">Zasady urządzenia pozwalają tylko na sprawdzenia kontaktu</string>
@@ -345,7 +345,7 @@
     <string name="remote_telegram_name">Telegram · Tajny czat</string>
     <string name="pairing_show_count">Kod %1$s z %2$s</string>
     <string name="pairing_who">Z kim wykonujesz parowanie?</string>
-    <string name="pairing_who_new">Nowy kontakt</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Nowy kontakt</string>
     <string name="pairing_who_replace">Kontakt z nowym telefonem</string>
     <string name="pairing_who_change">Kontakt z tym samym telefonem</string>
     <string name="pairing_replace_note">Po zakończeniu parowania Pact zablokuje poprzedni telefon kontaktu „%1$s”.</string>

@@ -264,7 +264,7 @@
     <string name="remote_contact_check">ระยะไกล · การตรวจสอบผู้ติดต่อเท่านั้น</string>
     <string name="prompt_policy">ลงนามการเปลี่ยนสิทธิ์ของอุปกรณ์</string>
     <string name="contact_person">ตรวจสอบต่อหน้าแล้ว</string>
-    <string name="contact_new">ผู้ติดต่อใหม่</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">ผู้ติดต่อใหม่</string>
     <string name="contact_introduced">โทรศัพท์ที่เชื่อมโยงแนะนำให้รู้จัก</string>
     <string name="contact_paused">คำขอถูกหยุดชั่วคราว ใน “ผู้ติดต่อ” ให้เปิด “จัดการอุปกรณ์และการกู้คืน” → “ประวัติความเชื่อถือและสิทธิ์”</string>
     <string name="contact_checks">นโยบายอุปกรณ์อนุญาตเฉพาะการตรวจสอบผู้ติดต่อ</string>
@@ -342,7 +342,7 @@
     <string name="remote_telegram_name">Telegram · แชตลับ</string>
     <string name="pairing_show_count">รหัสชุดที่ %1$s จาก %2$s</string>
     <string name="pairing_who">คุณกำลังจับคู่กับใคร</string>
-    <string name="pairing_who_new">ผู้ติดต่อใหม่</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">ผู้ติดต่อใหม่</string>
     <string name="pairing_who_replace">ผู้ติดต่อที่เปลี่ยนโทรศัพท์ใหม่</string>
     <string name="pairing_who_change">ผู้ติดต่อที่ใช้โทรศัพท์เครื่องเดิม</string>
     <string name="pairing_replace_note">เมื่อจับคู่เสร็จ Pact จะบล็อกโทรศัพท์เครื่องก่อนของ “%1$s”</string>

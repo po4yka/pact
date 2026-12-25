@@ -266,7 +266,7 @@
     <string name="remote_contact_check">מרוחק · בדיקות איש קשר בלבד</string>
     <string name="prompt_policy">חתימה על שינוי בהרשאות מכשיר</string>
     <string name="contact_person">אומת פנים אל פנים</string>
-    <string name="contact_new">איש קשר חדש</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">איש קשר חדש</string>
     <string name="contact_introduced">היכרות דרך טלפון מקושר</string>
     <string name="contact_paused">הבקשות מושהות. באנשי הקשר יש לפתוח ״ניהול מכשירים ושחזור״ ← ״היסטוריית האמון וההרשאות״.</string>
     <string name="contact_checks">מדיניות המכשיר מתירה בדיקות איש קשר בלבד</string>
@@ -344,7 +344,7 @@
     <string name="remote_telegram_name">Telegram · Secret Chat</string>
     <string name="pairing_show_count">קוד \u2068%1$s\u2069 מתוך \u2068%2$s\u2069</string>
     <string name="pairing_who">עם מי מתבצע הצימוד?</string>
-    <string name="pairing_who_new">איש קשר חדש</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">איש קשר חדש</string>
     <string name="pairing_who_replace">איש קשר עם טלפון חדש</string>
     <string name="pairing_who_change">איש קשר עם אותו טלפון</string>
     <string name="pairing_replace_note">בסיום הצימוד, Pact חוסם את הטלפון הקודם של ”\u2068%1$s\u2069“.</string>

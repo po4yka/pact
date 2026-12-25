@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -112,7 +113,7 @@ internal fun StepText(text: String) {
 }
 
 @Composable
-private fun StartStep(
+private fun ColumnScope.StartStep(
     notice: PairingNotice?,
     person: PairingPerson,
     deviceName: DeviceNameDraft?,
@@ -133,7 +134,7 @@ private fun StartStep(
 }
 
 @Composable
-private fun AddedStep(progress: PairingProgress, actions: PairingActions) {
+private fun ColumnScope.AddedStep(progress: PairingProgress, actions: PairingActions) {
     StepTitle(stringResource(R.string.pairing_added_title))
     PairingPeerName(progress)
     Button(actions.done, Modifier.fillMaxWidth()) {
@@ -142,7 +143,7 @@ private fun AddedStep(progress: PairingProgress, actions: PairingActions) {
 }
 
 @Composable
-private fun StoppedStep(actions: PairingActions) {
+private fun ColumnScope.StoppedStep(actions: PairingActions) {
     StepTitle(stringResource(R.string.pairing_stopped_title))
     StepText(stringResource(R.string.pairing_paused))
     Button(actions.startAgain, Modifier.fillMaxWidth()) {
