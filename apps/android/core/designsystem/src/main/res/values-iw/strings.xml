@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">מפתחות חדשים ממתינים לאימות</string>
     <string name="scan_progress">חלקי קוד שנקראו: \u2068%1$s\u2069 מתוך \u2068%2$s\u2069</string>
     <string name="scan_reading">קריאת הקוד</string>
+    <string name="copy">העתקה</string>
+    <string name="fingerprint_copy">העתקה: טביעת האצבע של המכשיר</string>
 </resources>

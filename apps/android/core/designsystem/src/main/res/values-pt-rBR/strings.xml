@@ -11,4 +11,6 @@
     <string name="scan_progress">Partes do código lidas: %1$s de %2$s</string>
     <string name="scan_reading">Lendo código</string>
     <string name="text_locale">pt-BR</string>
+    <string name="copy">Copiar</string>
+    <string name="fingerprint_copy">Copiar a impressão digital da chave do dispositivo</string>
 </resources>

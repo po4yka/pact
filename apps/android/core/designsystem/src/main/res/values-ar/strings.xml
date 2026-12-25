@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">مفاتيح جديدة بانتظار التحقق</string>
     <string name="scan_progress">أجزاء الرمز المقروءة: \u2068%1$s\u2069 من \u2068%2$s\u2069</string>
     <string name="scan_reading">جارٍ قراءة الرمز</string>
+    <string name="copy">نسخ</string>
+    <string name="fingerprint_copy">نسخ البصمة الرقمية للجهاز</string>
 </resources>

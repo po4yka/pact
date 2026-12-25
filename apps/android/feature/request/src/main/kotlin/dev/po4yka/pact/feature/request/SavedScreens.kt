@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
@@ -216,7 +217,7 @@ internal fun RevocationDialog(target: RevocationPreview, model: InboxModel) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 DialogTerm(stringResource(R.string.device_reported), target.name)
-                DialogTerm(stringResource(R.string.device_fingerprint), target.deviceId)
+                FingerprintBlock(stringResource(R.string.device_fingerprint), target.deviceId)
                 Text(stringResource(R.string.book_revoke_effect))
             }
         },

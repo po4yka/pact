@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Nieuwe sleutels wachten op verificatie</string>
     <string name="scan_progress">Gelezen codedelen: %1$s van %2$s</string>
     <string name="scan_reading">Code wordt gelezen</string>
+    <string name="copy">Kopieer</string>
+    <string name="fingerprint_copy">Kopieer vingerafdruk van het apparaat</string>
 </resources>

@@ -103,7 +103,7 @@ class ReviewScreenTest {
         compose
             .onNodeWithText("The device above asks for a contact check. Do you want to answer?")
             .assertIsDisplayed()
-        compose.onNodeWithText(id).assertIsDisplayed()
+        compose.onNodeWithText(id.filterNot(Char::isWhitespace)).assertIsDisplayed()
         compose
             .onNodeWithText(
                 isolated(request().requesterDevice) + " can show your approval to others",

@@ -313,7 +313,7 @@ class ResultScreenTest {
                 )
             }
         }
-        listOf("Your request", "Boris", "Pixel 10", "1234 5678", CLAIM.amount, CLAIM.account)
+        listOf("Your request", "Boris", "Pixel 10", "12345678", CLAIM.amount, CLAIM.account)
             .forEach { compose.onNodeWithText(it).assertExists() }
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/result_request.png")

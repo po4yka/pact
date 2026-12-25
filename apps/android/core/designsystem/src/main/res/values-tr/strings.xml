@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Yeni anahtarlar doğrulama bekliyor</string>
     <string name="scan_progress">Okunan kod parçaları: %1$s/%2$s</string>
     <string name="scan_reading">Kod okunuyor</string>
+    <string name="copy">Kopyala</string>
+    <string name="fingerprint_copy">Cihaz parmak izini kopyala</string>
 </resources>

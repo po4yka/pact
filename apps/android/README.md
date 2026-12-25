@@ -100,7 +100,7 @@ The debug adapter calls the persistent Rust engine. It keeps the existing approv
 | `:core:ffi` | The dispatcher of the calls into Rust, the mapping of the typed errors, and the hand-written provider interfaces |
 | `:core:ffi:bindings` | The generated UniFFI bindings and the `.so` files of the Rust core. Only `:core:ffi` depends on it |
 | `:core:platform` | [Keystore, biometric prompts, device capabilities, clock and journal storage](core/platform/README.md) |
-| `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header), and the presentation of the trust states with its string resources |
+| `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header, fingerprint), and the presentation of the trust states with its string resources |
 | `:feature:vault` | The local vault screen and its foreground session |
 | `:feature:request` | The contact directory, payment form, pairing, decisions, history, transfers, alerts, device changes and recovery |
 | `:feature:about` | The practice exercises, the version of the Rust core, and the cryptographic profiles |

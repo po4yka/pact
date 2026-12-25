@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Kunci baharu menunggu penentusahan</string>
     <string name="scan_progress">Bahagian kod dibaca: %1$s daripada %2$s</string>
     <string name="scan_reading">Membaca kod</string>
+    <string name="copy">Salin</string>
+    <string name="fingerprint_copy">Salin cap jari peranti</string>
 </resources>

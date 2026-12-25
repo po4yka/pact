@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">नई कुंजियों का सत्यापन बाकी</string>
     <string name="scan_progress">कोड के पढ़े गए हिस्से: %2$s में से %1$s</string>
     <string name="scan_reading">कोड पढ़ा जा रहा है</string>
+    <string name="copy">कॉपी करें</string>
+    <string name="fingerprint_copy">डिवाइस फ़िंगरप्रिंट कॉपी करें</string>
 </resources>

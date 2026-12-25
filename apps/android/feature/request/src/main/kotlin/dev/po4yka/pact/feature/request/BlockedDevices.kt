@@ -14,6 +14,7 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
@@ -34,7 +35,12 @@ internal fun LazyListScope.blockedDevices(model: InboxModel, book: ContactBook) 
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(device.name, Modifier.sensitiveData())
-                    Text(device.deviceId, Modifier.sensitiveData(), style = tabular())
+                    FingerprintBlock(
+                        stringResource(R.string.device_fingerprint),
+                        device.deviceId,
+                        large = false,
+                        copyOwner = "${isolated(device.name)} · ${device.deviceId}",
+                    )
                     RemoveDevice(model, book, device)
                 }
             }

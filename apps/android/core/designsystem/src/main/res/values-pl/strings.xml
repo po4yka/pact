@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Nowe klucze czekają na weryfikację</string>
     <string name="scan_progress">Odczytane części kodu: %1$s z %2$s</string>
     <string name="scan_reading">Odczytywanie kodu</string>
+    <string name="copy">Kopiuj</string>
+    <string name="fingerprint_copy">Kopiuj odcisk urządzenia</string>
 </resources>

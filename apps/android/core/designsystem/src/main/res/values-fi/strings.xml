@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Uudet avaimet odottavat varmennusta</string>
     <string name="scan_progress">Luettuja koodin osia: %1$s / %2$s</string>
     <string name="scan_reading">Luetaan koodia</string>
+    <string name="copy">Kopioi</string>
+    <string name="fingerprint_copy">Kopioi laitteen sormenjälki</string>
 </resources>
