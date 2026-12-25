@@ -2866,6 +2866,197 @@
         }
       }
     },
+    "No contacts yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد جهات اتصال بعد"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatím žádné kontakty"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen kontakter endnu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Kontakte"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν υπάρχουν ακόμη επαφές"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No contacts yet"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay contactos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä yhteyshenkilöitä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun contact pour l’instant"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין עדיין אנשי קשר"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी तक कोई संपर्क नहीं"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Még nincsenek névjegyek"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum ada kontak"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessun contatto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連絡先はまだありません"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "კონტაქტები ჯერ არ არის"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 연락처가 없어요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum ada kenalan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen kontakter ennå"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen contacten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie ma jeszcze kontaktów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum contato ainda"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încă nu există contacte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контактов пока нет"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga kontakter än"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยังไม่มีผู้ติดต่อ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz kişi yok"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контактів поки немає"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có liên hệ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有联系人"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還沒有聯絡人"
+          }
+        }
+      }
+    },
     "Unlock them to pair with your first contact or to open saved ones." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -56760,6 +56951,388 @@
         }
       }
     },
+    "This code does not fit this step or your answer. Scan the code that the other phone shows now. If you see this message again, close the pairing, check who you are pairing with, and start again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الرمز لا يناسب هذه الخطوة أو الإجابة المحددة. يجب مسح الرمز الذي يعرضه الهاتف الآخر الآن. إذا ظهرت هذه الرسالة مرة أخرى، يجب إغلاق الإقران والتحقق من الشخص الذي يجري الإقران معه، ثم البدء من جديد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento kód nepatří k tomuto kroku nebo k vybrané odpovědi. Naskenujte kód, který druhý telefon právě ukazuje. Pokud tuto zprávu uvidíte znovu, zavřete párování, zkontrolujte, s kým párování provádíte, a začněte znovu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne kode passer ikke til dette trin eller til det valgte svar. Scan den kode, som den anden telefon viser nu. Hvis du ser denne meddelelse igen, skal du lukke parringen, kontrollere, hvem du parrer med, og starte igen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Code passt nicht zu diesem Schritt oder nicht zur gewählten Antwort. Scannen Sie den Code, den das andere Telefon jetzt zeigt. Wenn Sie diese Meldung erneut sehen, schließen Sie die Kopplung, prüfen Sie, mit wem Sie koppeln, und beginnen Sie von vorn."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτός ο κωδικός δεν αντιστοιχεί σε αυτό το βήμα ή στην επιλεγμένη απάντηση. Σαρώστε τον κωδικό που εμφανίζει τώρα το άλλο τηλέφωνο. Αν δείτε ξανά αυτό το μήνυμα, κλείστε τη σύζευξη, ελέγξτε με ποιον κάνετε σύζευξη και ξεκινήστε ξανά."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This code does not fit this step or your answer. Scan the code that the other phone shows now. If you see this message again, close the pairing, check who you are pairing with, and start again."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este código no corresponde a este paso o a la respuesta seleccionada. Escanea el código que el otro teléfono muestra ahora. Si vuelves a ver este mensaje, cierra el emparejamiento, revisa con quién lo haces y comienza de nuevo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä koodi ei kuulu tähän vaiheeseen tai sovi valittuun vastaukseen. Skannaa koodi, jota toinen puhelin näyttää nyt. Jos näet tämän viestin uudelleen, sulje parin muodostaminen, tarkista, kenen kanssa muodostat pariliitoksen, ja aloita alusta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce code ne correspond pas à cette étape ou à la réponse choisie. Scannez le code que l’autre téléphone affiche maintenant. Si vous voyez à nouveau ce message, fermez l’appairage, vérifiez avec qui vous le faites et recommencez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הקוד הזה לא מתאים לשלב הזה או לתשובה שנבחרה. יש לסרוק את הקוד שהטלפון השני מציג עכשיו. אם ההודעה הזאת מופיעה שוב, יש לסגור את הצימוד, לבדוק עם מי הוא מתבצע ולהתחיל מחדש."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह कोड इस चरण या चुने गए जवाब से मेल नहीं खाता। वह कोड स्कैन करें जो दूसरा फ़ोन अभी दिखा रहा है। अगर यह संदेश फिर दिखे, तो पेयरिंग बंद करें, जाँचें कि आप किसके साथ पेयरिंग कर रहे हैं, और फिर से शुरू करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a kód nem ehhez a lépéshez vagy nem a kiválasztott válaszhoz tartozik. Olvassa be azt a kódot, amelyet a másik telefon most mutat. Ha újra ezt az üzenetet látja, zárja be a párosítást, ellenőrizze, kivel végez párosítást, és kezdje újra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kode ini tidak sesuai dengan langkah ini atau jawaban yang dipilih. Pindai kode yang sedang ditampilkan ponsel lain. Jika Anda melihat pesan ini lagi, tutup pemasangan, periksa dengan siapa Anda melakukan pemasangan, lalu mulai lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo codice non corrisponde a questo passaggio o alla risposta selezionata. Scansiona il codice che l’altro telefono mostra ora. Se vedi di nuovo questo messaggio, chiudi l’abbinamento, controlla con chi lo fai e ricomincia."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このコードは、現在の手順または選択した回答に合いません。相手の端末に今表示されているコードをスキャンしてください。このメッセージがもう一度表示された場合は、ペアリングを閉じ、ペアリングする相手を確認して、最初からやり直してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს კოდი ამ ნაბიჯს ან არჩეულ პასუხს არ შეესაბამება. დაასკანერეთ კოდი, რომელსაც მეორე ტელეფონი ახლა აჩვენებს. თუ ამ შეტყობინებას ისევ ნახავთ, დახურეთ დაწყვილება, შეამოწმეთ, ვისთან აწყვილებთ ტელეფონს, და თავიდან დაიწყეთ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 코드는 지금 단계나 선택한 답에 맞지 않아요. 상대 휴대전화에 지금 표시된 코드를 스캔하세요. 이 메시지가 다시 표시되면 페어링을 닫고 누구와 페어링하는지 확인한 다음 다시 시작하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod ini tidak sepadan dengan langkah ini atau jawapan yang dipilih. Imbas kod yang ditunjukkan oleh telefon yang satu lagi sekarang. Jika anda melihat mesej ini lagi, tutup gandingan, semak dengan siapa anda membuat gandingan, kemudian mula semula."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne koden passer ikke til dette trinnet eller til det valgte svaret. Skann koden som den andre telefonen viser nå. Hvis du ser denne meldingen igjen, lukker du parkoblingen, kontrollerer hvem du parkobler med, og starter på nytt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze code past niet bij deze stap of bij het gekozen antwoord. Scan de code die de andere telefoon nu toont. Als je deze melding opnieuw ziet, sluit je het koppelscherm, controleer je met wie je koppelt en begin je opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten kod nie pasuje do tego kroku lub do wybranej odpowiedzi. Zeskanuj kod, który drugi telefon pokazuje teraz. Jeśli zobaczysz ten komunikat ponownie, zamknij parowanie, sprawdź, z kim je wykonujesz, i zacznij od nowa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este código não corresponde a esta etapa ou à resposta selecionada. Escaneie o código que o outro celular mostra agora. Se você vir esta mensagem de novo, feche o emparelhamento, confira com quem você o está fazendo e comece de novo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest cod nu se potrivește cu acest pas sau cu răspunsul selectat. Scanează codul pe care îl arată acum celălalt telefon. Dacă vezi din nou acest mesaj, închide asocierea, verifică cu cine o faci și ia-o de la început."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот код не подходит к текущему шагу или к выбранному ответу. Отсканируйте код, который другой телефон показывает сейчас. Если это сообщение появится снова, закройте сопряжение, проверьте, с кем вы его выполняете, и начните заново."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den här koden passar inte det här steget eller det valda svaret. Skanna koden som den andra telefonen visar nu. Om du ser det här meddelandet igen stänger du parkopplingen, kontrollerar vem du parkopplar med och börjar om."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รหัสนี้ไม่ตรงกับขั้นตอนนี้หรือคำตอบที่เลือก สแกนรหัสที่โทรศัพท์อีกเครื่องแสดงอยู่ตอนนี้ หากเห็นข้อความนี้อีก ให้ปิดการจับคู่ ตรวจสอบว่าคุณกำลังจับคู่กับใคร แล้วเริ่มใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kod bu adıma veya seçilen yanıta uymuyor. Diğer telefonun şu anda gösterdiği kodu tarayın. Bu mesajı yeniden görürseniz eşleştirmeyi kapatın, kiminle eşleştirme yaptığınızı kontrol edin ve baştan başlayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей код не підходить до цього кроку або до вибраної відповіді. Відскануйте код, який інший телефон показує зараз. Якщо ви знову побачите це повідомлення, закрийте створення пари, перевірте, з ким ви її створюєте, і почніть знову."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã này không khớp với bước này hoặc câu trả lời đã chọn. Quét mã mà điện thoại kia đang hiện. Nếu bạn lại thấy thông báo này, hãy đóng ghép đôi, kiểm tra xem bạn đang ghép đôi với ai, rồi bắt đầu lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此代码不适用于当前步骤或所选答案。请扫描对方手机现在显示的代码。如果再次看到此消息，请关闭配对，检查你要与谁配对，然后重新开始。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此代碼不適用於目前的步驟或所選答案。請掃描對方手機現在顯示的代碼。如果再次看到此訊息，請關閉配對，檢查你要和誰配對，然後重新開始。"
+          }
+        }
+      }
+    },
+    "Pact cannot start a pairing with this answer. The contact is part of a link between two phones, or this phone has no space for one more contact. Select another answer, or remove a contact first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لـ Pact بدء الإقران بهذه الإجابة. جهة الاتصال جزء من ارتباط بين هاتفين، أو لا توجد في هذا الهاتف مساحة لجهة اتصال أخرى. يجب اختيار إجابة أخرى أو إزالة جهة اتصال أولًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemůže s touto odpovědí zahájit párování. Kontakt je součástí propojení dvou telefonů, nebo v tomto telefonu není místo pro další kontakt. Vyberte jinou odpověď, nebo nejprve odeberte některý kontakt."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke starte en parring med dette svar. Kontakten indgår i en tilknytning mellem to telefoner, eller der er ikke plads til flere kontakter på denne telefon. Vælg et andet svar, eller fjern først en kontakt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kann mit dieser Antwort keine Kopplung starten. Der Kontakt gehört zu einer Verknüpfung zweier Telefone, oder dieses Telefon hat keinen Platz für einen weiteren Kontakt. Wählen Sie eine andere Antwort oder entfernen Sie zuerst einen Kontakt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπορεί να ξεκινήσει σύζευξη με αυτή την απάντηση. Η επαφή είναι μέρος σύνδεσης μεταξύ δύο τηλεφώνων ή αυτό το τηλέφωνο δεν έχει χώρο για άλλη επαφή. Επιλέξτε άλλη απάντηση ή αφαιρέστε πρώτα μια επαφή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cannot start a pairing with this answer. The contact is part of a link between two phones, or this phone has no space for one more contact. Select another answer, or remove a contact first."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no puede iniciar un emparejamiento con esta respuesta. El contacto forma parte de un vínculo entre dos teléfonos, o este teléfono no tiene espacio para otro contacto. Selecciona otra respuesta o quita primero un contacto."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei voi aloittaa parin muodostamista tällä vastauksella. Yhteyshenkilö kuuluu kahden puhelimen väliseen linkitykseen, tai tässä puhelimessa ei ole tilaa uudelle yhteyshenkilölle. Valitse toinen vastaus tai poista ensin yhteyshenkilö."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne peut pas commencer un appairage avec cette réponse. Le contact fait partie d’un lien entre deux téléphones, ou ce téléphone n’a pas de place pour un contact de plus. Choisissez une autre réponse ou supprimez d’abord un contact."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא יכול להתחיל צימוד עם התשובה הזאת. איש הקשר הוא חלק מקישור בין שני טלפונים, או שאין בטלפון הזה מקום לאיש קשר נוסף. יש לבחור תשובה אחרת או להסיר קודם איש קשר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact इस जवाब के साथ पेयरिंग शुरू नहीं कर सकता। यह संपर्क दो फ़ोन के बीच के लिंक का हिस्सा है, या इस फ़ोन में एक और संपर्क के लिए जगह नहीं है। कोई दूसरा जवाब चुनें या पहले कोई संपर्क हटाएँ।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact nem tud párosítást indítani ezzel a válasszal. A névjegy két telefon összekapcsolásának része, vagy ezen a telefonon nincs hely további névjegynek. Válasszon másik választ, vagy előbb távolítson el egy névjegyet."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat memulai pemasangan dengan jawaban ini. Kontak ini menjadi bagian dari tautan antara dua ponsel, atau ponsel ini tidak punya ruang untuk satu kontak lagi. Pilih jawaban lain atau hapus satu kontak terlebih dahulu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non può avviare un abbinamento con questa risposta. Il contatto fa parte di un collegamento tra due telefoni, oppure questo telefono non ha spazio per un altro contatto. Seleziona un’altra risposta o rimuovi prima un contatto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この回答ではペアリングを開始できません。連絡先が2台の端末の連携に含まれているか、この端末に連絡先を追加する空きがありません。別の回答を選択するか、先に連絡先を削除してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ამ პასუხით დაწყვილებას ვერ იწყებს. კონტაქტი ორ ტელეფონს შორის მიბმის ნაწილია, ან ამ ტელეფონში კიდევ ერთი კონტაქტის ადგილი არ არის. აირჩიეთ სხვა პასუხი ან ჯერ ამოიღეთ კონტაქტი."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 답으로는 페어링을 시작할 수 없어요. 연락처가 두 휴대전화의 연동에 포함되어 있거나, 이 휴대전화에 연락처를 더 추가할 공간이 없어요. 다른 답을 선택하거나 먼저 연락처를 삭제하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat memulakan gandingan dengan jawapan ini. Kenalan ini sebahagian daripada pautan antara dua telefon, atau telefon ini tiada ruang untuk satu lagi kenalan. Pilih jawapan lain atau alih keluar satu kenalan dahulu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke starte en parkobling med dette svaret. Kontakten er en del av en tilknytning mellom to telefoner, eller denne telefonen har ikke plass til flere kontakter. Velg et annet svar, eller fjern en kontakt først."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan met dit antwoord geen koppeling starten. Het contact maakt deel uit van een link tussen twee telefoons, of deze telefoon heeft geen ruimte voor nog een contact. Kies een ander antwoord of verwijder eerst een contact."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie może rozpocząć parowania z tą odpowiedzią. Kontakt jest częścią powiązania dwóch telefonów lub na tym telefonie nie ma miejsca na kolejny kontakt. Wybierz inną odpowiedź lub najpierw usuń kontakt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não pode iniciar um emparelhamento com esta resposta. O contato faz parte de um vínculo entre dois celulares, ou este celular não tem espaço para mais um contato. Selecione outra resposta ou remova um contato primeiro."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu poate începe o asociere cu acest răspuns. Contactul face parte dintr-o legătură între două telefoane sau acest telefon nu mai are loc pentru încă un contact. Selectează alt răspuns sau elimină mai întâi un contact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не может начать сопряжение с этим ответом. Контакт участвует в привязке двух телефонов, или на этом телефоне нет места для ещё одного контакта. Выберите другой ответ или сначала удалите какой-нибудь контакт."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan inte starta en parkoppling med det här svaret. Kontakten ingår i en länk mellan två telefoner, eller så har den här telefonen inte plats för en kontakt till. Välj ett annat svar eller ta först bort en kontakt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact เริ่มการจับคู่ด้วยคำตอบนี้ไม่ได้ ผู้ติดต่อเป็นส่วนหนึ่งของการเชื่อมโยงระหว่างโทรศัพท์สองเครื่อง หรือโทรศัพท์เครื่องนี้ไม่มีที่ว่างสำหรับผู้ติดต่อเพิ่ม เลือกคำตอบอื่น หรือนำผู้ติดต่อออกก่อน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bu yanıtla eşleştirme başlatamıyor. Kişi, iki telefon arasındaki bir bağlantının parçası ya da bu telefonda bir kişi daha için yer yok. Başka bir yanıt seçin veya önce bir kişiyi kaldırın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не може почати створення пари з цією відповіддю. Контакт є частиною прив’язки двох телефонів, або на цьому телефоні немає місця для ще одного контакту. Виберіть іншу відповідь або спочатку видаліть якийсь контакт."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không thể bắt đầu ghép đôi với câu trả lời này. Liên hệ thuộc liên kết giữa hai điện thoại, hoặc điện thoại này không còn chỗ cho thêm một liên hệ. Chọn câu trả lời khác hoặc xóa một liên hệ trước."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 无法用此答案开始配对。该联系人属于两部手机之间的关联，或者此手机没有空间再添加联系人。请选择其他答案，或先移除一个联系人。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法用此答案開始配對。該聯絡人屬於兩支手機之間的連結，或此手機沒有空間再加入聯絡人。請選擇其他答案，或先移除一個聯絡人。"
+          }
+        }
+      }
+    },
     "Pair with a contact" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -58666,6 +59239,197 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟設定"
+          }
+        }
+      }
+    },
+    "Row %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصف %lld"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Řádek %lld"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Række %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σειρά %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Row %lld"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fila %lld"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rivi %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligne %lld"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שורה %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %lld"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. sor"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riga %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld行目"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "რიგი %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번 줄"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris %lld"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rij %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiersz %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linha %lld"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rândul %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка %lld"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %lld"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แถว %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satır %lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядок %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hàng %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 行"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 列"
           }
         }
       }
@@ -96679,197 +97443,6 @@
         }
       }
     },
-    "No contacts yet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا توجد جهات اتصال بعد"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zatím žádné kontakty"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ingen kontakter endnu"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch keine Kontakte"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Δεν υπάρχουν ακόμη επαφές"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No contacts yet"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aún no hay contactos"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ei vielä yhteyshenkilöitä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun contact pour l’instant"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אין עדיין אנשי קשר"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अभी तक कोई संपर्क नहीं"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Még nincsenek névjegyek"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Belum ada kontak"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ancora nessun contatto"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "連絡先はまだありません"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "კონტაქტები ჯერ არ არის"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아직 연락처가 없어요"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Belum ada kenalan"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ingen kontakter ennå"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nog geen contacten"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nie ma jeszcze kontaktów"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhum contato ainda"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Încă nu există contacte"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Контактов пока нет"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inga kontakter än"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ยังไม่มีผู้ติดต่อ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Henüz kişi yok"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Контактів поки немає"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa có liên hệ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还没有联系人"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還沒有聯絡人"
-          }
-        }
-      }
-    },
     "Devices and settings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -127430,1534 +128003,6 @@
         }
       }
     },
-    "Show device fingerprint in large text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "عرض البصمة الرقمية للجهاز بنص كبير"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zobrazit otisk zařízení velkým písmem"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vis enhedens fingeraftryk med stor tekst"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geräte-Fingerabdruck in großer Schrift anzeigen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Εμφάνιση αποτυπώματος συσκευής με μεγάλο κείμενο"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show device fingerprint in large text"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar la huella digital de clave del dispositivo en texto grande"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Näytä laitteen sormenjälki suurella tekstillä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher l’empreinte de l’appareil en grands caractères"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "הצגת טביעת האצבע של המכשיר בטקסט גדול"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "डिवाइस फ़िंगरप्रिंट बड़े टेक्स्ट में दिखाएँ"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eszköz ujjlenyomatának megjelenítése nagy betűkkel"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tampilkan sidik jari perangkat dalam teks besar"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra l’impronta del dispositivo con testo grande"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "端末のフィンガープリントを大きな文字で表示"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "მოწყობილობის ანაბეჭდის დიდი ტექსტით ჩვენება"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기기 지문을 큰 글자로 보기"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tunjukkan cap jari peranti dalam teks besar"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vis enhetens fingeravtrykk med stor tekst"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toon vingerafdruk van het apparaat in grote tekst"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokaż odcisk urządzenia dużym tekstem"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar a impressão digital da chave do dispositivo em texto grande"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afișează amprenta dispozitivului cu text mare"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показать отпечаток устройства крупным текстом"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visa enhetens fingeravtryck med stor text"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "แสดงลายนิ้วมือคีย์ของอุปกรณ์ด้วยข้อความขนาดใหญ่"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cihaz parmak izini büyük metinle göster"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показати відбиток пристрою великим текстом"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hiện mã băm thiết bị bằng chữ lớn"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以大号文字显示设备指纹"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以大型文字顯示裝置指紋"
-          }
-        }
-      }
-    },
-    "Mark row %lld" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تحديد الصف %lld"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Označit řádek %lld"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Markér række %lld"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeile %lld markieren"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Σημείωση σειράς %lld"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mark row %lld"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marcar la fila %lld"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Merkitse rivi %lld"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marquer la ligne %lld"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "סימון שורה %lld"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पंक्ति %lld पर निशान लगाएँ"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld. sor megjelölése"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tandai baris %lld"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Segna la riga %lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld行目に印を付ける"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "რიგი %lld-ის მონიშვნა"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld번 줄 표시"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tandakan baris %lld"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marker rad %lld"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Markeer rij %lld"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zaznacz wiersz %lld"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marcar a linha %lld"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marchează rândul %lld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отметить строку %lld"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Markera rad %lld"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ทำเครื่องหมายแถว %lld"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Satır %lld için işaret koy"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Позначити рядок %lld"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đánh dấu hàng %lld"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "标记第 %lld 行"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "標記第 %lld 列"
-          }
-        }
-      }
-    },
-    "Copy row %lld" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نسخ الصف %lld"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopírovat řádek %lld"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiér række %lld"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeile %lld kopieren"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αντιγραφή σειράς %lld"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy row %lld"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar la fila %lld"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopioi rivi %lld"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copier la ligne %lld"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "העתקת שורה %lld"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पंक्ति %lld कॉपी करें"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld. sor másolása"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salin baris %lld"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copia la riga %lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld行目をコピー"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "რიგი %lld-ის კოპირება"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld번 줄 복사"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salin baris %lld"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopier rad %lld"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopieer rij %lld"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiuj wiersz %lld"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar a linha %lld"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiază rândul %lld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скопировать строку %lld"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiera rad %lld"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "คัดลอกแถว %lld"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Satır %lld için kopyala"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скопіювати рядок %lld"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sao chép hàng %lld"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "复制第 %lld 行"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "複製第 %lld 列"
-          }
-        }
-      }
-    },
-    "Row %lld copied." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تم نسخ الصف %lld."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Řádek %lld zkopírován."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Række %lld er kopieret."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeile %lld kopiert."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Η σειρά %lld αντιγράφηκε."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Row %lld copied."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fila %lld copiada."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rivi %lld kopioitu."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ligne %lld copiée."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "שורה %lld הועתקה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पंक्ति %lld कॉपी की गई।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld. sor másolva."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baris %lld disalin."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Riga %lld copiata."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld行目をコピーしました。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "რიგი %lld დაკოპირდა."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld번 줄을 복사했어요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baris %lld disalin."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rad %lld er kopiert."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rij %lld gekopieerd."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skopiowano wiersz %lld."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Linha %lld copiada."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rândul %lld a fost copiat."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Строка %lld скопирована."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rad %lld har kopierats."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "คัดลอกแถว %lld แล้ว"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Satır %lld kopyalandı."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Рядок %lld скопійовано."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã sao chép hàng %lld."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已复制第 %lld 行。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已複製第 %lld 列。"
-          }
-        }
-      }
-    },
-    "Copy all 64 characters" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نسخ كل الأحرف الـ 64"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopírovat všech 64 znaků"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiér alle 64 tegn"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alle 64 Zeichen kopieren"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αντιγραφή και των 64 χαρακτήρων"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy all 64 characters"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar los 64 caracteres"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopioi kaikki 64 merkkiä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copier les 64 caractères"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "העתקת כל 64 התווים"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सभी 64 कैरेक्टर कॉपी करें"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mind a 64 karakter másolása"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salin semua 64 karakter"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copia tutti i 64 caratteri"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "64文字すべてをコピー"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "64-ივე სიმბოლოს კოპირება"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "64자 모두 복사"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salin semua 64 aksara"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopier alle 64 tegn"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopieer alle 64 tekens"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiuj wszystkie 64 znaki"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar todos os 64 caracteres"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiază toate cele 64 de caractere"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скопировать все 64 знака"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiera alla 64 tecken"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "คัดลอกทั้ง 64 อักขระ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "64 karakterin tümünü kopyala"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скопіювати всі 64 символи"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sao chép tất cả 64 ký tự"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "复制全部 64 个字符"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "複製全部 64 個字元"
-          }
-        }
-      }
-    },
-    "Tap a row number to mark your place. A mark does not verify the row. Touch and hold the code to select a part." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يمكن الضغط على رقم الصف لتحديد الموضع. لا يؤدي التحديد إلى التحقق من الصف. لاختيار جزء من الرمز، يمكن الضغط عليه مطولًا."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klepnutím na číslo řádku si označíte místo. Značka řádek neověřuje. Podržením prstu na kódu vyberete jeho část."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tryk på et rækkenummer for at markere, hvor du er. En markering verificerer ikke rækken. Hold fingeren på koden for at vælge en del af den."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tippen Sie auf eine Zeilennummer, um die Stelle zu markieren. Eine Markierung verifiziert die Zeile nicht. Halten Sie den Code gedrückt, um einen Teil auszuwählen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Πατήστε τον αριθμό μιας σειράς για να σημειώσετε τη θέση σας. Το σημάδι δεν επαληθεύει τη σειρά. Πατήστε παρατεταμένα τον κωδικό για να επιλέξετε ένα τμήμα του."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap a row number to mark your place. A mark does not verify the row. Touch and hold the code to select a part."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toca el número de una fila para marcar dónde vas. Una marca no verifica la fila. Mantén presionado el código para seleccionar una parte."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Merkitse kohtasi napauttamalla rivin numeroa. Merkintä ei varmenna riviä. Valitse osa koodista koskettamalla sitä pitkään."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touchez un numéro de ligne pour vous repérer. Une marque ne vérifie pas la ligne. Touchez le code de façon prolongée pour en sélectionner une partie."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אפשר להקיש על מספר של שורה כדי לסמן את המקום. הסימון אינו מאמת את השורה. לחיצה ארוכה על הקוד מאפשרת לבחור חלק ממנו."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपनी जगह याद रखने के लिए पंक्ति के नंबर पर टैप करें। निशान से पंक्ति सत्यापित नहीं होती। कोड का कोई हिस्सा चुनने के लिए उसे दबाकर रखें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Koppintson egy sor számára a helye megjelöléséhez. A jelölés nem jelenti azt, hogy a sor ellenőrzött. Egy rész kijelöléséhez tartsa lenyomva a kódot."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ketuk nomor baris untuk menandai posisi Anda. Tanda tidak memverifikasi baris. Sentuh lama kode untuk memilih sebagian."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tocca il numero di una riga per tenere il segno. Un segno non verifica la riga. Tocca e tieni premuto il codice per selezionarne una parte."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "行番号をタップすると、読んでいる位置に印が付きます。印は行の検証ではありません。コードの一部を選択するには、コードを長押ししてください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ადგილის მოსანიშნად შეეხეთ რიგის ნომერს. ნიშანი რიგს არ ამოწმებს. კოდის ნაწილის ასარჩევად შეეხეთ მას და დააყოვნეთ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "줄 번호를 탭해 위치를 표시하세요. 표시해도 그 줄이 확인되는 것은 아니에요. 코드의 일부를 선택하려면 코드를 길게 누르세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ketik nombor baris untuk menandakan tempat anda. Tanda tidak menentusahkan baris itu. Sentuh dan tahan kod untuk memilih sebahagian."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trykk på et radnummer for å markere hvor du er. En markering verifiserer ikke raden. Hold fingeren på koden for å velge en del av den."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tik op een rijnummer om je plaats te markeren. Een markering verifieert de rij niet. Houd je vinger op de code om een deel te selecteren."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dotknij numeru wiersza, aby zaznaczyć swoje miejsce. Zaznaczenie nie weryfikuje wiersza. Dotknij kodu i przytrzymaj, aby wybrać jego część."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toque no número de uma linha para marcar onde você está. A marca não verifica a linha. Toque e segure o código para selecionar uma parte."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atinge numărul unui rând pentru a-ți marca locul. Un marcaj nu verifică rândul. Ține apăsat pe cod pentru a selecta o parte."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Коснитесь номера строки, чтобы не потерять место. Отметка не подтверждает совпадение. Чтобы выделить часть кода, коснитесь его и удерживайте."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tryck på ett radnummer för att markera var du är. Markeringen verifierar inte raden. Håll fingret på koden för att välja en del av den."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "แตะหมายเลขแถวเพื่อจำตำแหน่ง เครื่องหมายไม่ได้เป็นการตรวจสอบแถวนั้น แตะรหัสค้างไว้เพื่อเลือกบางส่วน"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kaldığınız yeri işaretlemek için bir satır numarasına dokunun. İşaret, satırı doğrulamaz. Kodun bir bölümünü seçmek için koda basılı tutun."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Торкніться номера рядка, щоб позначити місце. Позначка не перевіряє рядок. Щоб вибрати частину коду, торкніться його й утримуйте."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chạm vào số hàng để đánh dấu vị trí. Đánh dấu không có nghĩa là hàng đã được xác minh. Chạm và giữ mã để chọn một phần."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "点按行号以标记你的位置。标记并不会验证该行。按住代码可选择其中一部分。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點一下列號以標記位置。標記不代表該列已驗證。按住代碼可選取其中一部分。"
-          }
-        }
-      }
-    },
-    "This code does not fit this step or your answer. Scan the code that the other phone shows now. If you see this message again, close the pairing, check who you are pairing with, and start again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هذا الرمز لا يناسب هذه الخطوة أو الإجابة المحددة. يجب مسح الرمز الذي يعرضه الهاتف الآخر الآن. إذا ظهرت هذه الرسالة مرة أخرى، يجب إغلاق الإقران والتحقق من الشخص الذي يجري الإقران معه، ثم البدء من جديد."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tento kód nepatří k tomuto kroku nebo k vybrané odpovědi. Naskenujte kód, který druhý telefon právě ukazuje. Pokud tuto zprávu uvidíte znovu, zavřete párování, zkontrolujte, s kým párování provádíte, a začněte znovu."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Denne kode passer ikke til dette trin eller til det valgte svar. Scan den kode, som den anden telefon viser nu. Hvis du ser denne meddelelse igen, skal du lukke parringen, kontrollere, hvem du parrer med, og starte igen."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser Code passt nicht zu diesem Schritt oder nicht zur gewählten Antwort. Scannen Sie den Code, den das andere Telefon jetzt zeigt. Wenn Sie diese Meldung erneut sehen, schließen Sie die Kopplung, prüfen Sie, mit wem Sie koppeln, und beginnen Sie von vorn."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αυτός ο κωδικός δεν αντιστοιχεί σε αυτό το βήμα ή στην επιλεγμένη απάντηση. Σαρώστε τον κωδικό που εμφανίζει τώρα το άλλο τηλέφωνο. Αν δείτε ξανά αυτό το μήνυμα, κλείστε τη σύζευξη, ελέγξτε με ποιον κάνετε σύζευξη και ξεκινήστε ξανά."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This code does not fit this step or your answer. Scan the code that the other phone shows now. If you see this message again, close the pairing, check who you are pairing with, and start again."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este código no corresponde a este paso o a la respuesta seleccionada. Escanea el código que el otro teléfono muestra ahora. Si vuelves a ver este mensaje, cierra el emparejamiento, revisa con quién lo haces y comienza de nuevo."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tämä koodi ei kuulu tähän vaiheeseen tai sovi valittuun vastaukseen. Skannaa koodi, jota toinen puhelin näyttää nyt. Jos näet tämän viestin uudelleen, sulje parin muodostaminen, tarkista, kenen kanssa muodostat pariliitoksen, ja aloita alusta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce code ne correspond pas à cette étape ou à la réponse choisie. Scannez le code que l’autre téléphone affiche maintenant. Si vous voyez à nouveau ce message, fermez l’appairage, vérifiez avec qui vous le faites et recommencez."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "הקוד הזה לא מתאים לשלב הזה או לתשובה שנבחרה. יש לסרוק את הקוד שהטלפון השני מציג עכשיו. אם ההודעה הזאת מופיעה שוב, יש לסגור את הצימוד, לבדוק עם מי הוא מתבצע ולהתחיל מחדש."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "यह कोड इस चरण या चुने गए जवाब से मेल नहीं खाता। वह कोड स्कैन करें जो दूसरा फ़ोन अभी दिखा रहा है। अगर यह संदेश फिर दिखे, तो पेयरिंग बंद करें, जाँचें कि आप किसके साथ पेयरिंग कर रहे हैं, और फिर से शुरू करें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ez a kód nem ehhez a lépéshez vagy nem a kiválasztott válaszhoz tartozik. Olvassa be azt a kódot, amelyet a másik telefon most mutat. Ha újra ezt az üzenetet látja, zárja be a párosítást, ellenőrizze, kivel végez párosítást, és kezdje újra."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kode ini tidak sesuai dengan langkah ini atau jawaban yang dipilih. Pindai kode yang sedang ditampilkan ponsel lain. Jika Anda melihat pesan ini lagi, tutup pemasangan, periksa dengan siapa Anda melakukan pemasangan, lalu mulai lagi."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questo codice non corrisponde a questo passaggio o alla risposta selezionata. Scansiona il codice che l’altro telefono mostra ora. Se vedi di nuovo questo messaggio, chiudi l’abbinamento, controlla con chi lo fai e ricomincia."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このコードは、現在の手順または選択した回答に合いません。相手の端末に今表示されているコードをスキャンしてください。このメッセージがもう一度表示された場合は、ペアリングを閉じ、ペアリングする相手を確認して、最初からやり直してください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ეს კოდი ამ ნაბიჯს ან არჩეულ პასუხს არ შეესაბამება. დაასკანერეთ კოდი, რომელსაც მეორე ტელეფონი ახლა აჩვენებს. თუ ამ შეტყობინებას ისევ ნახავთ, დახურეთ დაწყვილება, შეამოწმეთ, ვისთან აწყვილებთ ტელეფონს, და თავიდან დაიწყეთ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 코드는 지금 단계나 선택한 답에 맞지 않아요. 상대 휴대전화에 지금 표시된 코드를 스캔하세요. 이 메시지가 다시 표시되면 페어링을 닫고 누구와 페어링하는지 확인한 다음 다시 시작하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kod ini tidak sepadan dengan langkah ini atau jawapan yang dipilih. Imbas kod yang ditunjukkan oleh telefon yang satu lagi sekarang. Jika anda melihat mesej ini lagi, tutup gandingan, semak dengan siapa anda membuat gandingan, kemudian mula semula."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Denne koden passer ikke til dette trinnet eller til det valgte svaret. Skann koden som den andre telefonen viser nå. Hvis du ser denne meldingen igjen, lukker du parkoblingen, kontrollerer hvem du parkobler med, og starter på nytt."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deze code past niet bij deze stap of bij het gekozen antwoord. Scan de code die de andere telefoon nu toont. Als je deze melding opnieuw ziet, sluit je het koppelscherm, controleer je met wie je koppelt en begin je opnieuw."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ten kod nie pasuje do tego kroku lub do wybranej odpowiedzi. Zeskanuj kod, który drugi telefon pokazuje teraz. Jeśli zobaczysz ten komunikat ponownie, zamknij parowanie, sprawdź, z kim je wykonujesz, i zacznij od nowa."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este código não corresponde a esta etapa ou à resposta selecionada. Escaneie o código que o outro celular mostra agora. Se você vir esta mensagem de novo, feche o emparelhamento, confira com quem você o está fazendo e comece de novo."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acest cod nu se potrivește cu acest pas sau cu răspunsul selectat. Scanează codul pe care îl arată acum celălalt telefon. Dacă vezi din nou acest mesaj, închide asocierea, verifică cu cine o faci și ia-o de la început."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Этот код не подходит к текущему шагу или к выбранному ответу. Отсканируйте код, который другой телефон показывает сейчас. Если это сообщение появится снова, закройте сопряжение, проверьте, с кем вы его выполняете, и начните заново."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Den här koden passar inte det här steget eller det valda svaret. Skanna koden som den andra telefonen visar nu. Om du ser det här meddelandet igen stänger du parkopplingen, kontrollerar vem du parkopplar med och börjar om."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "รหัสนี้ไม่ตรงกับขั้นตอนนี้หรือคำตอบที่เลือก สแกนรหัสที่โทรศัพท์อีกเครื่องแสดงอยู่ตอนนี้ หากเห็นข้อความนี้อีก ให้ปิดการจับคู่ ตรวจสอบว่าคุณกำลังจับคู่กับใคร แล้วเริ่มใหม่"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu kod bu adıma veya seçilen yanıta uymuyor. Diğer telefonun şu anda gösterdiği kodu tarayın. Bu mesajı yeniden görürseniz eşleştirmeyi kapatın, kiminle eşleştirme yaptığınızı kontrol edin ve baştan başlayın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цей код не підходить до цього кроку або до вибраної відповіді. Відскануйте код, який інший телефон показує зараз. Якщо ви знову побачите це повідомлення, закрийте створення пари, перевірте, з ким ви її створюєте, і почніть знову."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mã này không khớp với bước này hoặc câu trả lời đã chọn. Quét mã mà điện thoại kia đang hiện. Nếu bạn lại thấy thông báo này, hãy đóng ghép đôi, kiểm tra xem bạn đang ghép đôi với ai, rồi bắt đầu lại."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此代码不适用于当前步骤或所选答案。请扫描对方手机现在显示的代码。如果再次看到此消息，请关闭配对，检查你要与谁配对，然后重新开始。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此代碼不適用於目前的步驟或所選答案。請掃描對方手機現在顯示的代碼。如果再次看到此訊息，請關閉配對，檢查你要和誰配對，然後重新開始。"
-          }
-        }
-      }
-    },
-    "Pact cannot start a pairing with this answer. The contact is part of a link between two phones, or this phone has no space for one more contact. Select another answer, or remove a contact first." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا يمكن لـ Pact بدء الإقران بهذه الإجابة. جهة الاتصال جزء من ارتباط بين هاتفين، أو لا توجد في هذا الهاتف مساحة لجهة اتصال أخرى. يجب اختيار إجابة أخرى أو إزالة جهة اتصال أولًا."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact nemůže s touto odpovědí zahájit párování. Kontakt je součástí propojení dvou telefonů, nebo v tomto telefonu není místo pro další kontakt. Vyberte jinou odpověď, nebo nejprve odeberte některý kontakt."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact kan ikke starte en parring med dette svar. Kontakten indgår i en tilknytning mellem to telefoner, eller der er ikke plads til flere kontakter på denne telefon. Vælg et andet svar, eller fjern først en kontakt."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact kann mit dieser Antwort keine Kopplung starten. Der Kontakt gehört zu einer Verknüpfung zweier Telefone, oder dieses Telefon hat keinen Platz für einen weiteren Kontakt. Wählen Sie eine andere Antwort oder entfernen Sie zuerst einen Kontakt."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το Pact δεν μπορεί να ξεκινήσει σύζευξη με αυτή την απάντηση. Η επαφή είναι μέρος σύνδεσης μεταξύ δύο τηλεφώνων ή αυτό το τηλέφωνο δεν έχει χώρο για άλλη επαφή. Επιλέξτε άλλη απάντηση ή αφαιρέστε πρώτα μια επαφή."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact cannot start a pairing with this answer. The contact is part of a link between two phones, or this phone has no space for one more contact. Select another answer, or remove a contact first."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact no puede iniciar un emparejamiento con esta respuesta. El contacto forma parte de un vínculo entre dos teléfonos, o este teléfono no tiene espacio para otro contacto. Selecciona otra respuesta o quita primero un contacto."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact ei voi aloittaa parin muodostamista tällä vastauksella. Yhteyshenkilö kuuluu kahden puhelimen väliseen linkitykseen, tai tässä puhelimessa ei ole tilaa uudelle yhteyshenkilölle. Valitse toinen vastaus tai poista ensin yhteyshenkilö."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact ne peut pas commencer un appairage avec cette réponse. Le contact fait partie d’un lien entre deux téléphones, ou ce téléphone n’a pas de place pour un contact de plus. Choisissez une autre réponse ou supprimez d’abord un contact."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "‏Pact לא יכול להתחיל צימוד עם התשובה הזאת. איש הקשר הוא חלק מקישור בין שני טלפונים, או שאין בטלפון הזה מקום לאיש קשר נוסף. יש לבחור תשובה אחרת או להסיר קודם איש קשר."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact इस जवाब के साथ पेयरिंग शुरू नहीं कर सकता। यह संपर्क दो फ़ोन के बीच के लिंक का हिस्सा है, या इस फ़ोन में एक और संपर्क के लिए जगह नहीं है। कोई दूसरा जवाब चुनें या पहले कोई संपर्क हटाएँ।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A Pact nem tud párosítást indítani ezzel a válasszal. A névjegy két telefon összekapcsolásának része, vagy ezen a telefonon nincs hely további névjegynek. Válasszon másik választ, vagy előbb távolítson el egy névjegyet."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact tidak dapat memulai pemasangan dengan jawaban ini. Kontak ini menjadi bagian dari tautan antara dua ponsel, atau ponsel ini tidak punya ruang untuk satu kontak lagi. Pilih jawaban lain atau hapus satu kontak terlebih dahulu."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact non può avviare un abbinamento con questa risposta. Il contatto fa parte di un collegamento tra due telefoni, oppure questo telefono non ha spazio per un altro contatto. Seleziona un’altra risposta o rimuovi prima un contatto."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この回答ではペアリングを開始できません。連絡先が2台の端末の連携に含まれているか、この端末に連絡先を追加する空きがありません。別の回答を選択するか、先に連絡先を削除してください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact ამ პასუხით დაწყვილებას ვერ იწყებს. კონტაქტი ორ ტელეფონს შორის მიბმის ნაწილია, ან ამ ტელეფონში კიდევ ერთი კონტაქტის ადგილი არ არის. აირჩიეთ სხვა პასუხი ან ჯერ ამოიღეთ კონტაქტი."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 답으로는 페어링을 시작할 수 없어요. 연락처가 두 휴대전화의 연동에 포함되어 있거나, 이 휴대전화에 연락처를 더 추가할 공간이 없어요. 다른 답을 선택하거나 먼저 연락처를 삭제하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact tidak dapat memulakan gandingan dengan jawapan ini. Kenalan ini sebahagian daripada pautan antara dua telefon, atau telefon ini tiada ruang untuk satu lagi kenalan. Pilih jawapan lain atau alih keluar satu kenalan dahulu."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact kan ikke starte en parkobling med dette svaret. Kontakten er en del av en tilknytning mellom to telefoner, eller denne telefonen har ikke plass til flere kontakter. Velg et annet svar, eller fjern en kontakt først."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact kan met dit antwoord geen koppeling starten. Het contact maakt deel uit van een link tussen twee telefoons, of deze telefoon heeft geen ruimte voor nog een contact. Kies een ander antwoord of verwijder eerst een contact."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact nie może rozpocząć parowania z tą odpowiedzią. Kontakt jest częścią powiązania dwóch telefonów lub na tym telefonie nie ma miejsca na kolejny kontakt. Wybierz inną odpowiedź lub najpierw usuń kontakt."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Pact não pode iniciar um emparelhamento com esta resposta. O contato faz parte de um vínculo entre dois celulares, ou este celular não tem espaço para mais um contato. Selecione outra resposta ou remova um contato primeiro."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact nu poate începe o asociere cu acest răspuns. Contactul face parte dintr-o legătură între două telefoane sau acest telefon nu mai are loc pentru încă un contact. Selectează alt răspuns sau elimină mai întâi un contact."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact не может начать сопряжение с этим ответом. Контакт участвует в привязке двух телефонов, или на этом телефоне нет места для ещё одного контакта. Выберите другой ответ или сначала удалите какой-нибудь контакт."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact kan inte starta en parkoppling med det här svaret. Kontakten ingår i en länk mellan två telefoner, eller så har den här telefonen inte plats för en kontakt till. Välj ett annat svar eller ta först bort en kontakt."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact เริ่มการจับคู่ด้วยคำตอบนี้ไม่ได้ ผู้ติดต่อเป็นส่วนหนึ่งของการเชื่อมโยงระหว่างโทรศัพท์สองเครื่อง หรือโทรศัพท์เครื่องนี้ไม่มีที่ว่างสำหรับผู้ติดต่อเพิ่ม เลือกคำตอบอื่น หรือนำผู้ติดต่อออกก่อน"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact bu yanıtla eşleştirme başlatamıyor. Kişi, iki telefon arasındaki bir bağlantının parçası ya da bu telefonda bir kişi daha için yer yok. Başka bir yanıt seçin veya önce bir kişiyi kaldırın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact не може почати створення пари з цією відповіддю. Контакт є частиною прив’язки двох телефонів, або на цьому телефоні немає місця для ще одного контакту. Виберіть іншу відповідь або спочатку видаліть якийсь контакт."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact không thể bắt đầu ghép đôi với câu trả lời này. Liên hệ thuộc liên kết giữa hai điện thoại, hoặc điện thoại này không còn chỗ cho thêm một liên hệ. Chọn câu trả lời khác hoặc xóa một liên hệ trước."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact 无法用此答案开始配对。该联系人属于两部手机之间的关联，或者此手机没有空间再添加联系人。请选择其他答案，或先移除一个联系人。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact 無法用此答案開始配對。該聯絡人屬於兩支手機之間的連結，或此手機沒有空間再加入聯絡人。請選擇其他答案，或先移除一個聯絡人。"
-          }
-        }
-      }
-    },
     "Who are you pairing with?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -133160,193 +132205,1148 @@
         }
       }
     },
-    "Row %lld" : {
+    "Show device fingerprint in large text" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الصف %lld"
+            "value" : "عرض البصمة الرقمية للجهاز بنص كبير"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Řádek %lld"
+            "value" : "Zobrazit otisk zařízení velkým písmem"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Række %lld"
+            "value" : "Vis enhedens fingeraftryk med stor tekst"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeile %lld"
+            "value" : "Geräte-Fingerabdruck in großer Schrift anzeigen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σειρά %lld"
+            "value" : "Εμφάνιση αποτυπώματος συσκευής με μεγάλο κείμενο"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Row %lld"
+            "value" : "Show device fingerprint in large text"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fila %lld"
+            "value" : "Mostrar la huella digital de clave del dispositivo en texto grande"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rivi %lld"
+            "value" : "Näytä laitteen sormenjälki suurella tekstillä"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ligne %lld"
+            "value" : "Afficher l’empreinte de l’appareil en grands caractères"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שורה %lld"
+            "value" : "הצגת טביעת האצבע של המכשיר בטקסט גדול"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "पंक्ति %lld"
+            "value" : "डिवाइस फ़िंगरप्रिंट बड़े टेक्स्ट में दिखाएँ"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld. sor"
+            "value" : "Eszköz ujjlenyomatának megjelenítése nagy betűkkel"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baris %lld"
+            "value" : "Tampilkan sidik jari perangkat dalam teks besar"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riga %lld"
+            "value" : "Mostra l’impronta del dispositivo con testo grande"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld行目"
+            "value" : "端末のフィンガープリントを大きな文字で表示"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "რიგი %lld"
+            "value" : "მოწყობილობის ანაბეჭდის დიდი ტექსტით ჩვენება"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld번 줄"
+            "value" : "기기 지문을 큰 글자로 보기"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baris %lld"
+            "value" : "Tunjukkan cap jari peranti dalam teks besar"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rad %lld"
+            "value" : "Vis enhetens fingeravtrykk med stor tekst"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rij %lld"
+            "value" : "Toon vingerafdruk van het apparaat in grote tekst"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wiersz %lld"
+            "value" : "Pokaż odcisk urządzenia dużym tekstem"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linha %lld"
+            "value" : "Mostrar a impressão digital da chave do dispositivo em texto grande"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rândul %lld"
+            "value" : "Afișează amprenta dispozitivului cu text mare"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Строка %lld"
+            "value" : "Показать отпечаток устройства крупным текстом"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rad %lld"
+            "value" : "Visa enhetens fingeravtryck med stor text"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แถว %lld"
+            "value" : "แสดงลายนิ้วมือคีย์ของอุปกรณ์ด้วยข้อความขนาดใหญ่"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Satır %lld"
+            "value" : "Cihaz parmak izini büyük metinle göster"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Рядок %lld"
+            "value" : "Показати відбиток пристрою великим текстом"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hàng %lld"
+            "value" : "Hiện mã băm thiết bị bằng chữ lớn"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 行"
+            "value" : "以大号文字显示设备指纹"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 列"
+            "value" : "以大型文字顯示裝置指紋"
+          }
+        }
+      }
+    },
+    "Mark row %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديد الصف %lld"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Označit řádek %lld"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markér række %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld markieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σημείωση σειράς %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark row %lld"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcar la fila %lld"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkitse rivi %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marquer la ligne %lld"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סימון שורה %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %lld पर निशान लगाएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. sor megjelölése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tandai baris %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segna la riga %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld行目に印を付ける"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "რიგი %lld-ის მონიშვნა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번 줄 표시"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tandakan baris %lld"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marker rad %lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markeer rij %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaznacz wiersz %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcar a linha %lld"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marchează rândul %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отметить строку %lld"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markera rad %lld"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ทำเครื่องหมายแถว %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satır %lld için işaret koy"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позначити рядок %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đánh dấu hàng %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标记第 %lld 行"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標記第 %lld 列"
+          }
+        }
+      }
+    },
+    "Copy row %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ الصف %lld"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopírovat řádek %lld"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiér række %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld kopieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αντιγραφή σειράς %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy row %lld"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar la fila %lld"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi rivi %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier la ligne %lld"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "העתקת שורה %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %lld कॉपी करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. sor másolása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salin baris %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia la riga %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld行目をコピー"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "რიგი %lld-ის კოპირება"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번 줄 복사"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salin baris %lld"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopier rad %lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieer rij %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiuj wiersz %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar a linha %lld"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiază rândul %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать строку %lld"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiera rad %lld"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คัดลอกแถว %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satır %lld için kopyala"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопіювати рядок %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao chép hàng %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制第 %lld 行"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製第 %lld 列"
+          }
+        }
+      }
+    },
+    "Row %lld copied." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم نسخ الصف %lld."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Řádek %lld zkopírován."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Række %lld er kopieret."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld kopiert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η σειρά %lld αντιγράφηκε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Row %lld copied."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fila %lld copiada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rivi %lld kopioitu."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligne %lld copiée."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שורה %lld הועתקה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %lld कॉपी की गई।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. sor másolva."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris %lld disalin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riga %lld copiata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld行目をコピーしました。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "რიგი %lld დაკოპირდა."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번 줄을 복사했어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris %lld disalin."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %lld er kopiert."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rij %lld gekopieerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skopiowano wiersz %lld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linha %lld copiada."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rândul %lld a fost copiat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка %lld скопирована."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %lld har kopierats."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คัดลอกแถว %lld แล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satır %lld kopyalandı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядок %lld скопійовано."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã sao chép hàng %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已复制第 %lld 行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已複製第 %lld 列。"
+          }
+        }
+      }
+    },
+    "Copy all 64 characters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ كل الأحرف الـ 64"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopírovat všech 64 znaků"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiér alle 64 tegn"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle 64 Zeichen kopieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αντιγραφή και των 64 χαρακτήρων"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy all 64 characters"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar los 64 caracteres"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi kaikki 64 merkkiä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier les 64 caractères"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "העתקת כל 64 התווים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी 64 कैरेक्टर कॉपी करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mind a 64 karakter másolása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salin semua 64 karakter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia tutti i 64 caratteri"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "64文字すべてをコピー"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "64-ივე სიმბოლოს კოპირება"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "64자 모두 복사"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salin semua 64 aksara"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopier alle 64 tegn"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieer alle 64 tekens"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiuj wszystkie 64 znaki"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar todos os 64 caracteres"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiază toate cele 64 de caractere"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать все 64 знака"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiera alla 64 tecken"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คัดลอกทั้ง 64 อักขระ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "64 karakterin tümünü kopyala"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопіювати всі 64 символи"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao chép tất cả 64 ký tự"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制全部 64 个字符"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製全部 64 個字元"
+          }
+        }
+      }
+    },
+    "Tap a row number to mark your place. A mark does not verify the row. Touch and hold the code to select a part." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن الضغط على رقم الصف لتحديد الموضع. لا يؤدي التحديد إلى التحقق من الصف. لاختيار جزء من الرمز، يمكن الضغط عليه مطولًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepnutím na číslo řádku si označíte místo. Značka řádek neověřuje. Podržením prstu na kódu vyberete jeho část."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk på et rækkenummer for at markere, hvor du er. En markering verificerer ikke rækken. Hold fingeren på koden for at vælge en del af den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen Sie auf eine Zeilennummer, um die Stelle zu markieren. Eine Markierung verifiziert die Zeile nicht. Halten Sie den Code gedrückt, um einen Teil auszuwählen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πατήστε τον αριθμό μιας σειράς για να σημειώσετε τη θέση σας. Το σημάδι δεν επαληθεύει τη σειρά. Πατήστε παρατεταμένα τον κωδικό για να επιλέξετε ένα τμήμα του."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a row number to mark your place. A mark does not verify the row. Touch and hold the code to select a part."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el número de una fila para marcar dónde vas. Una marca no verifica la fila. Mantén presionado el código para seleccionar una parte."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkitse kohtasi napauttamalla rivin numeroa. Merkintä ei varmenna riviä. Valitse osa koodista koskettamalla sitä pitkään."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez un numéro de ligne pour vous repérer. Une marque ne vérifie pas la ligne. Touchez le code de façon prolongée pour en sélectionner une partie."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשר להקיש על מספר של שורה כדי לסמן את המקום. הסימון אינו מאמת את השורה. לחיצה ארוכה על הקוד מאפשרת לבחור חלק ממנו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी जगह याद रखने के लिए पंक्ति के नंबर पर टैप करें। निशान से पंक्ति सत्यापित नहीं होती। कोड का कोई हिस्सा चुनने के लिए उसे दबाकर रखें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppintson egy sor számára a helye megjelöléséhez. A jelölés nem jelenti azt, hogy a sor ellenőrzött. Egy rész kijelöléséhez tartsa lenyomva a kódot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk nomor baris untuk menandai posisi Anda. Tanda tidak memverifikasi baris. Sentuh lama kode untuk memilih sebagian."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca il numero di una riga per tenere il segno. Un segno non verifica la riga. Tocca e tieni premuto il codice per selezionarne una parte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行番号をタップすると、読んでいる位置に印が付きます。印は行の検証ではありません。コードの一部を選択するには、コードを長押ししてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ადგილის მოსანიშნად შეეხეთ რიგის ნომერს. ნიშანი რიგს არ ამოწმებს. კოდის ნაწილის ასარჩევად შეეხეთ მას და დააყოვნეთ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "줄 번호를 탭해 위치를 표시하세요. 표시해도 그 줄이 확인되는 것은 아니에요. 코드의 일부를 선택하려면 코드를 길게 누르세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketik nombor baris untuk menandakan tempat anda. Tanda tidak menentusahkan baris itu. Sentuh dan tahan kod untuk memilih sebahagian."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk på et radnummer for å markere hvor du er. En markering verifiserer ikke raden. Hold fingeren på koden for å velge en del av den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op een rijnummer om je plaats te markeren. Een markering verifieert de rij niet. Houd je vinger op de code om een deel te selecteren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij numeru wiersza, aby zaznaczyć swoje miejsce. Zaznaczenie nie weryfikuje wiersza. Dotknij kodu i przytrzymaj, aby wybrać jego część."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no número de uma linha para marcar onde você está. A marca não verifica a linha. Toque e segure o código para selecionar uma parte."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atinge numărul unui rând pentru a-ți marca locul. Un marcaj nu verifică rândul. Ține apăsat pe cod pentru a selecta o parte."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коснитесь номера строки, чтобы не потерять место. Отметка не подтверждает совпадение. Чтобы выделить часть кода, коснитесь его и удерживайте."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på ett radnummer för att markera var du är. Markeringen verifierar inte raden. Håll fingret på koden för att välja en del av den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะหมายเลขแถวเพื่อจำตำแหน่ง เครื่องหมายไม่ได้เป็นการตรวจสอบแถวนั้น แตะรหัสค้างไว้เพื่อเลือกบางส่วน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaldığınız yeri işaretlemek için bir satır numarasına dokunun. İşaret, satırı doğrulamaz. Kodun bir bölümünü seçmek için koda basılı tutun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Торкніться номера рядка, щоб позначити місце. Позначка не перевіряє рядок. Щоб вибрати частину коду, торкніться його й утримуйте."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm vào số hàng để đánh dấu vị trí. Đánh dấu không có nghĩa là hàng đã được xác minh. Chạm và giữ mã để chọn một phần."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按行号以标记你的位置。标记并不会验证该行。按住代码可选择其中一部分。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下列號以標記位置。標記不代表該列已驗證。按住代碼可選取其中一部分。"
           }
         }
       }
