@@ -43,6 +43,8 @@
             )
         }
 
+        /// Pairs the two engines and forgets the signing steps of the pairing, so that a test
+        /// counts only its own steps.
         func pair(_ a: any SavedTrialEngine, _ b: any SavedTrialEngine) async throws -> Data {
             _ = try await a.perform(.pair)
             _ = try await b.perform(.pair)
@@ -57,6 +59,8 @@
             _ = try await a.receivePairing(try await b.confirmPairing().packet)
             _ = try await b.receivePairing(try await a.confirmPairing().packet)
             try await a.closePairing()
+            signer.clear()
+            other.clear()
             let list = try await a.perform(.list)
             return try #require(list.contacts.first?.id)
         }

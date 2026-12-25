@@ -92,6 +92,12 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         "pairing.text", "pairing.camera.denied",
     ]
 
+    /// The texts with such a report only in Russian at the default text size.
+    static let measuredRussianTexts: Set<String> = [
+        "deviceName.note", "pairing.camera.unsupported", "pairing.last.text", "pairing.name",
+        "pairing.name.verified", "pairing.review.person", "pairing.review.rights",
+    ]
+
     /// The inset of a pairing text from each edge of the window in a compact
     /// width: 16 points of the page (`PairingPage.margin`, the edge of an
     /// inset-grouped list) and 20 points of the card. The UI tests run on
@@ -118,7 +124,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         let subheadline = element.identifier == "deviceName.note"
         let measuredRussian =
             configuration.russian && !configuration.largeText
-            && (subheadline || element.identifier == "pairing.camera.unsupported")
+            && measuredRussianTexts.contains(element.identifier)
         guard measuredClippedTexts.contains(element.identifier) || measuredRussian else {
             return false
         }
@@ -157,60 +163,6 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             inset: 0,
             style: style
         )
-    }
-
-    /// The negative probe of the measured exclusion: a frame that is too
-    /// short, a frame for a smaller text size, a frame out of the window and
-    /// an empty label are not excluded. The probe also uses the frames that the
-    /// audit reported on iOS 27.2 in CI run 50448354979. Each of these texts
-    /// shows in full on 3 lines in the screenshot of that run.
-    func testTheMeasuredExclusionKeepsRealClipping() {
-        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
-        let text =
-            "Коды различаются. Ничего не сохранено. Начните заново при встрече и сканируйте код прямо с другого телефона."
-        let font: UIFont = .preferredFont(
-            forTextStyle: .body,
-            compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)
-        )
-        let needed: CGRect = (text as NSString).boundingRect(
-            with: CGSize(width: 360, height: CGFloat.greatestFiniteMagnitude),
-            options: [.usesLineFragmentOrigin],
-            attributes: [.font: font],
-            context: nil
-        )
-        let frame = CGRect(x: 40, y: 300, width: 345, height: ceil(needed.height))
-        let holds: (String, CGRect, Bool) -> Bool = { label, frame, largeText in
-            Self.holdsInColumn(label, in: frame, window: window, largeText: largeText)
-        }
-        XCTAssertTrue(holds(text, frame, false))
-        var short = frame
-        short.size.height -= 20
-        XCTAssertFalse(holds(text, short, false))
-        XCTAssertFalse(holds(text, frame, true))
-        var outside = frame
-        outside.origin.y = 940
-        XCTAssertFalse(holds(text, outside, false))
-        XCTAssertFalse(holds("", frame, false))
-        var wide = frame
-        wide.size.width = 380
-        XCTAssertFalse(holds(text, wide, false))
-        let reported: [(String, CGRect)] = [
-            (
-                "Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода.",
-                CGRect(x: 40, y: 198.33, width: 351, height: 64.33)
-            ),
-            (text, CGRect(x: 40, y: 198.33, width: 345, height: 64.33)),
-            (
-                "Pact нужна камера, чтобы отсканировать код. Разрешите доступ к камере в настройках.",
-                CGRect(x: 40, y: 226.33, width: 352.67, height: 64.33)
-            ),
-        ]
-        for (label, frame) in reported {
-            XCTAssertTrue(holds(label, frame, false), label)
-            var twoLines = frame
-            twoLines.size.height = 42.89
-            XCTAssertFalse(holds(label, twoLines, false), label)
-        }
     }
 
     @MainActor
@@ -408,6 +360,95 @@ extension TrialPairingUITests {
 }
 
 extension TrialPairingUITests {
+    /// The texts and the frames that the audit reported on iOS 27.2: the first
+    /// three in CI run 50448354979, the others in a local run on the same
+    /// simulator model. Each of these texts shows in full on 2 or 3 lines in
+    /// the screenshot of its run.
+    private static let reportedTexts: [(String, CGRect)] = [
+        (
+            "Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода.",
+            CGRect(x: 40, y: 198.33, width: 351, height: 64.33)
+        ),
+        (
+            "Коды различаются. Ничего не сохранено. Начните заново при встрече и сканируйте код прямо с другого телефона.",
+            CGRect(x: 40, y: 198.33, width: 345, height: 64.33)
+        ),
+        (
+            "Pact нужна камера, чтобы отсканировать код. Разрешите доступ к камере в настройках.",
+            CGRect(x: 40, y: 226.33, width: 352.67, height: 64.33)
+        ),
+        (
+            "Другой телефон назвал себя «\u{2068}Test iPhone\u{2069}». Pact ещё не проверил его ключи.",
+            CGRect(x: 36, y: 198.33, width: 353, height: 42.33)
+        ),
+        (
+            "Продолжайте, только если вы отсканировали коды прямо с телефона человека, который сейчас рядом с вами.",
+            CGRect(x: 36, y: 252.67, width: 368, height: 64.33)
+        ),
+        (
+            "Вы сможете отправлять друг другу эти запросы. Каждый ответ нужно подтвердить на телефоне, который отвечает.",
+            CGRect(x: 36, y: 377, width: 355, height: 64.33)
+        ),
+        (
+            "Pact проверил ключи телефона «\u{2068}Test iPhone\u{2069}».",
+            CGRect(x: 36, y: 144.33, width: 301.67, height: 42.33)
+        ),
+    ]
+
+    /// The negative probe of the measured exclusion: a frame that is too
+    /// short, a frame for a smaller text size, a frame out of the window and
+    /// an empty label are not excluded.
+    func testTheMeasuredExclusionKeepsRealClipping() {
+        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
+        let text = Self.reportedTexts[1].0
+        let font: UIFont = .preferredFont(
+            forTextStyle: .body,
+            compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)
+        )
+        let needed: CGRect = (text as NSString).boundingRect(
+            with: CGSize(width: 360, height: CGFloat.greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin],
+            attributes: [.font: font],
+            context: nil
+        )
+        let frame = CGRect(x: 40, y: 300, width: 345, height: ceil(needed.height))
+        let holds: (String, CGRect, Bool) -> Bool = { label, frame, largeText in
+            Self.holdsInColumn(label, in: frame, window: window, largeText: largeText)
+        }
+        XCTAssertTrue(holds(text, frame, false))
+        var short = frame
+        short.size.height -= 20
+        XCTAssertFalse(holds(text, short, false))
+        XCTAssertFalse(holds(text, frame, true))
+        var outside = frame
+        outside.origin.y = 940
+        XCTAssertFalse(holds(text, outside, false))
+        XCTAssertFalse(holds("", frame, false))
+        var wide = frame
+        wide.size.width = 380
+        XCTAssertFalse(holds(text, wide, false))
+    }
+
+    /// Each reported frame is excluded, and a frame that is one line shorter is
+    /// not.
+    func testTheReportedFramesHoldTheirTexts() {
+        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
+        for (label, frame) in Self.reportedTexts {
+            XCTAssertTrue(
+                Self.holdsInColumn(label, in: frame, window: window, largeText: false),
+                label
+            )
+            var shorter = frame
+            shorter.size.height -= 21.44
+            XCTAssertFalse(
+                Self.holdsInColumn(label, in: shorter, window: window, largeText: false),
+                label
+            )
+        }
+    }
+}
+
+extension TrialPairingUITests {
     func testRussianPairingLabelsNeedBothLinesOnThe17Pro() {
         let window = CGRect(x: 0, y: 0, width: 402, height: 874)
         func check(_ text: String, style: UIFont.TextStyle, height: CGFloat) {
@@ -428,23 +469,33 @@ extension TrialPairingUITests {
         check("Это устройство не поддерживает сканирование кодов.", style: .body, height: 42.33)
     }
 
-    /// The frame that the audit reported for the show step on iOS 27.2 in CI run
-    /// 50832891790, where the screenshot shows both lines in full. A frame with
+    /// The frames that the audit reported for the show step on iOS 27.2: the
+    /// first in CI run 50832891790, the other in a local run on the same
+    /// simulator model. The screenshots show all the lines in full. A frame with
     /// one line less, and a frame outside the text column, are not excluded.
     func testTheShowStepExclusionKeepsRealClipping() {
         let window = CGRect(x: 0, y: 0, width: 440, height: 956)
-        let text =
-            "Дайте другому телефону отсканировать этот код с вашего экрана. Не отправляйте его фото."
-        let frame = CGRect(x: 16, y: 186.33, width: 398, height: 42.33)
-        let holds: (CGRect, CGFloat) -> Bool = { frame, inset in
-            Self.holdsInColumn(text, in: frame, window: window, largeText: false, inset: inset)
+        let reported: [(String, CGRect)] = [
+            (
+                "Дайте другому телефону отсканировать этот код с вашего экрана. Не отправляйте его фото.",
+                CGRect(x: 16, y: 186.33, width: 398, height: 42.33)
+            ),
+            (
+                "Этот телефон сохранил контакт. Другой телефон добавит вас, только когда отсканирует этот последний код. Нажмите кнопку, только когда другой телефон покажет, что добавил вас.",
+                CGRect(x: 16, y: 236.67, width: 397, height: 86.33)
+            ),
+        ]
+        for (text, frame) in reported {
+            let holds: (CGRect, CGFloat) -> Bool = { frame, inset in
+                Self.holdsInColumn(text, in: frame, window: window, largeText: false, inset: inset)
+            }
+            XCTAssertTrue(holds(frame, Self.showInset), text)
+            XCTAssertFalse(holds(frame, Self.columnInset), text)
+            var shorter = frame
+            shorter.size.height -= 22
+            XCTAssertFalse(holds(shorter, Self.showInset), text)
+            XCTAssertFalse(holds(frame.offsetBy(dx: 20, dy: 0), Self.showInset), text)
         }
-        XCTAssertTrue(holds(frame, Self.showInset))
-        XCTAssertFalse(holds(frame, Self.columnInset))
-        var oneLine = frame
-        oneLine.size.height = 20.33
-        XCTAssertFalse(holds(oneLine, Self.showInset))
-        XCTAssertFalse(holds(frame.offsetBy(dx: 20, dy: 0), Self.showInset))
     }
 
     @MainActor

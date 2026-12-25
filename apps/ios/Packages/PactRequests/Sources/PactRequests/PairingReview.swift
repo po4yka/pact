@@ -34,8 +34,11 @@ struct PairingReviewStep: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("pairing.review.person")
             }
+            .foregroundStyle(Color(uiColor: .label))
             PairingRights(permissions: progress.permissions)
+                .foregroundStyle(Color(uiColor: .label))
             Text(requestsText("Confirmations on this phone: \(progress.prompts)"))
+                .foregroundStyle(Color(uiColor: .label))
                 .accessibilityIdentifier("pairing.review.prompts")
             PairingButton(
                 title: requestsText("Confirm the pairing"),
@@ -44,7 +47,6 @@ struct PairingReviewStep: View {
             ) { Task { await model.confirm() } }
             .disabled(model.busy)
         }
-        .foregroundStyle(Color(uiColor: .label))
     }
 }
 
