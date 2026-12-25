@@ -14,17 +14,16 @@ import UIKit
 /// application, because a window needs a window scene.
 @MainActor
 @Suite(.serialized) struct SheetRebuildTests {
+    /// The amount has a line break, as pasted text can have.
     @Test func theInputStaysWhenTheSystemBuildsTheSheetAgain() async throws {
         let editor = PaymentEditor()
         let first = try SheetHost(PaymentForm(editor: editor) {})
-        let field = try await first.field()
-        field.text = "77.10"
-        field.sendActions(for: .editingChanged)
+        try await first.view(UITextView.self).insertText("77.10\n")
         first.close()
 
         let rebuilt = try SheetHost(PaymentForm(editor: editor) {})
         defer { rebuilt.close() }
-        #expect(try await rebuilt.field().text == "77.10")
+        #expect(try await rebuilt.view(UITextView.self).text == "77.10")
         #expect(editor.draft.amount == "77.10")
     }
 
@@ -132,8 +131,6 @@ private struct SheetHost {
         window.isHidden = true
         window.rootViewController = nil
     }
-
-    func field() async throws -> UITextField { try await view(UITextField.self) }
 
     func view<Match: UIView>(_ type: Match.Type) async throws -> Match {
         try await wait { first(type, in: window) != nil }
