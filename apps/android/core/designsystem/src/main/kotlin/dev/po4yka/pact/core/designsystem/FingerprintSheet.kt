@@ -112,7 +112,6 @@ internal fun FingerprintSheet(
     }
 }
 
-/** The status is outside the scrolled part, so that TalkBack always reads its change. */
 @Composable
 private fun FingerprintSheetContent(
     title: String,
@@ -161,18 +160,24 @@ private fun FingerprintSheetContent(
                 Text(stringResource(R.string.fingerprint_copy_all))
             }
         }
-        Text(
-            when (val row = copied) {
-                null -> ""
-                ALL -> stringResource(R.string.fingerprint_copied)
-                else -> stringResource(R.string.fingerprint_row_copied, row.toString())
-            },
-            Modifier.padding(horizontal = 32.dp, vertical = 16.dp).semantics {
-                liveRegion = LiveRegionMode.Polite
-            },
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        CopyStatus(copied)
     }
+}
+
+/** It is outside the scrolled part, so that TalkBack always reads its change. */
+@Composable
+private fun CopyStatus(copied: Int?) {
+    Text(
+        when (val row = copied) {
+            null -> ""
+            ALL -> stringResource(R.string.fingerprint_copied)
+            else -> stringResource(R.string.fingerprint_row_copied, row.toString())
+        },
+        Modifier.padding(horizontal = 32.dp, vertical = 16.dp).semantics {
+            liveRegion = LiveRegionMode.Polite
+        },
+        style = MaterialTheme.typography.bodyMedium,
+    )
 }
 
 /** The rows in one card. The mark is only a memory aid, so it ends with the sheet. */
@@ -207,12 +212,10 @@ private fun FingerprintRows(
                     val number = index + 1
                     val isMarked = marked == number
                     FingerprintRow(
-                        number,
-                        isMarked,
+                        RowState(number, isMarked, copied == number),
+                        inline,
                         onMark = { marked = if (it) number else null },
-                        copied = copied == number,
                         onCopy = { copy(number, code) },
-                        inline = inline,
                     ) {
                         RowCode(title, code, groups, dimmed = marked != null && !isMarked)
                     }
@@ -222,26 +225,26 @@ private fun FingerprintRows(
     }
 }
 
+private class RowState(val number: Int, val marked: Boolean, val copied: Boolean)
+
 /** One line, or the code below the number and the button when it does not fit. */
 @Composable
 private fun FingerprintRow(
-    number: Int,
-    marked: Boolean,
-    onMark: (Boolean) -> Unit,
-    copied: Boolean,
-    onCopy: () -> Unit,
+    row: RowState,
     inline: Boolean,
+    onMark: (Boolean) -> Unit,
+    onCopy: () -> Unit,
     content: @Composable () -> Unit,
 ) {
     val background =
-        if (marked) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent
+        if (row.marked) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent
     Column(Modifier.fillMaxWidth().background(background)) {
         Row(Modifier.heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
-            RowNumber(number, marked, onMark)
+            RowNumber(row.number, row.marked, onMark)
             Box(Modifier.weight(1f)) { if (inline) content() }
-            val action = stringResource(R.string.fingerprint_copy_row, number.toString())
+            val action = stringResource(R.string.fingerprint_copy_row, row.number.toString())
             IconButton(onCopy, Modifier.semantics { contentDescription = action }) {
-                CopyIcon(copied, Modifier.size(20.dp))
+                CopyIcon(row.copied, Modifier.size(20.dp))
             }
         }
         if (!inline)
