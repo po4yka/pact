@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -74,6 +75,7 @@ internal fun fingerprintClip(label: String, fingerprint: String): ClipData =
     }
 
 @Composable
+@ReadOnlyComposable
 internal fun fingerprintStyle(large: Boolean): TextStyle {
     val typography = MaterialTheme.typography
     return (if (large) typography.bodyLarge.copy(fontSize = 18.sp, lineHeight = 28.sp)
