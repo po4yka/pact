@@ -6,7 +6,8 @@ use super::{
 };
 use crate::{
     TrialRemoteAction,
-    journal::{Journal, Secret},
+    journal::{Journal, Pin, Secret},
+    meeting::DOMAIN,
     trial_check_archive, trial_payment_preview,
 };
 use pact_codec::Writer;
@@ -15,63 +16,118 @@ use zeroize::{Zeroize, Zeroizing};
 
 const NOW: u64 = 1_800_000_000_000;
 
-/// The outer layouts before trust logs. Use live identity and route material,
-/// with the field order from the old codecs independent of `Journal::encode`.
-fn historical(journal: &Journal, fields: u64, version: u64) -> super::Result<Secret> {
-    let profile = journal.profile.as_ref().unwrap();
-    let pin = &journal.pins[0];
-    let mut w = Writer::with_cleanup(Zeroize::zeroize);
-    w.array(fields)?;
-    w.uint(version.saturating_add(8))?;
-    w.bytes(&profile.card)?;
-    w.bytes(profile.seed.as_slice())?;
-    w.uint(0)?;
-    w.array(1)?;
-    if version >= 4 {
-        w.array(2)?;
-        w.array(0)?;
-    }
-    w.array(if version >= 5 { 9 } else { 8 })?;
-    w.bytes(&pin.head)?;
-    w.bytes(&pin.id)?;
-    w.bytes(&pin.peer)?;
-    w.bytes(&pin.sent)?;
-    w.bytes(&pin.received)?;
-    w.uint(0)?;
-    w.bytes(&[])?;
-    w.array(0)?;
-    if version >= 5 {
-        w.bytes(&pin.rotation.encode()?)?;
-    }
+/// The three formats of a journal. Each one adds eight to the layout number.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Format {
+    ProductionLabels,
+    TrialLabels,
+    InPerson,
+}
+
+type Rows = fn(&mut Writer, &Journal) -> super::Result<()>;
+
+/// The one row of the layout test: a cancelled contact check.
+fn write_check(w: &mut Writer, journal: &Journal) -> super::Result<()> {
     w.array(1)?;
     w.array(7)?;
-    w.bytes(&pin.id)?;
+    w.bytes(&journal.pins[0].id)?;
     w.text("Phone BORIS")?;
     w.uint(1)?;
     w.uint(NOW)?;
     w.uint(4)?;
     w.uint(0)?;
     w.array(0)?;
-    w.array(if version >= 4 { 2 } else { 1 })?;
+    Ok(())
+}
+
+fn write_rows(w: &mut Writer, journal: &Journal) -> super::Result<()> {
+    w.array(u64::try_from(journal.rows.len()).unwrap())?;
+    journal.rows.iter().try_for_each(|row| row.write(w))
+}
+
+/// The outer layouts of a journal. Use live identity and route material,
+/// with the field order of the codecs independent of `Journal::encode`.
+fn historical(
+    journal: &Journal,
+    version: u64,
+    format: Format,
+    rows: Rows,
+) -> super::Result<Secret> {
+    let profile = journal.profile.as_ref().unwrap();
+    let mut w = Writer::with_cleanup(Zeroize::zeroize);
+    let fields: u64 = [0, 7, 9, 11, 12, 13, 14, 15][usize::try_from(version).unwrap()];
+    let (offset, more) = match format {
+        Format::ProductionLabels => (0, 0),
+        Format::TrialLabels => (8, 0),
+        Format::InPerson => (16, 1),
+    };
+    w.array(fields.checked_add(more).unwrap())?;
+    w.uint(version.checked_add(offset).unwrap())?;
+    w.bytes(&profile.card)?;
+    w.bytes(profile.seed.as_slice())?;
+    w.uint(u64::from(journal.approved))?;
+    w.array(u64::try_from(journal.pins.len()).unwrap())?;
+    for pin in &journal.pins {
+        write_pin(&mut w, pin, version, format)?;
+    }
+    rows(&mut w, journal)?;
+    w.array(u64::try_from(journal.seen.len()).unwrap())?;
     for (id, request) in &journal.seen {
         w.array(2)?;
         w.bytes(id)?;
         w.bytes(request)?;
     }
+    if format == Format::InPerson {
+        w.bytes(&[])?;
+    }
     write_extensions(&mut w, journal, version)?;
     Ok(Zeroizing::new(w.finish()))
 }
 
+fn write_pin(w: &mut Writer, pin: &Pin, version: u64, format: Format) -> super::Result<()> {
+    if version >= 4 {
+        w.array(2)?;
+        w.array(0)?;
+    }
+    if format == Format::InPerson {
+        let met = pin.met.as_ref().unwrap();
+        w.array(4)?;
+        w.uint(met.role.value())?;
+        w.bytes(met.pairing.as_bytes())?;
+        w.bytes(&met.policy.encode(DOMAIN)?)?;
+        w.array(0)?;
+    }
+    w.array(if pin.rotation.is_empty() { 8 } else { 9 })?;
+    w.bytes(&pin.head)?;
+    w.bytes(&pin.id)?;
+    w.bytes(&pin.peer)?;
+    w.bytes(&pin.sent)?;
+    w.bytes(&pin.received)?;
+    w.uint(u64::from(pin.revoked))?;
+    w.bytes(&pin.evidence)?;
+    w.array(0)?;
+    if !pin.rotation.is_empty() {
+        w.bytes(&pin.rotation.encode()?)?;
+    }
+    Ok(())
+}
+
+/// An old journal has no reader after the restored data, so the last two
+/// layouts have no more fields here.
 fn write_extensions(w: &mut Writer, journal: &Journal, version: u64) -> super::Result<()> {
     if version >= 2 {
-        w.array(1)?;
-        w.bytes(&journal.links[0].event)?;
-        w.bytes(&[])?;
+        w.array(u64::try_from(journal.links.len()).unwrap())?;
+        for link in &journal.links {
+            w.bytes(&link.event)?;
+        }
+        w.bytes(&journal.restored)?;
     }
     if version >= 3 {
         w.bytes(&[0x83, 0x80, 0x80, 0x80])?;
-        w.array(1)?;
-        w.bytes(&journal.pins[0].id)?;
+        w.array(u64::try_from(journal.circle.len()).unwrap())?;
+        for id in &journal.circle {
+            w.bytes(id)?;
+        }
     }
     if version >= 4 {
         w.bytes(&journal.remote)?;
@@ -89,10 +145,10 @@ fn reject_without_repair(phone: &Phone, bytes: &[u8]) {
     *phone.store.bytes.lock().unwrap() = original;
 }
 
-fn check_layout(phone: &Phone, fields: u64, version: u64) {
+fn check_layout(phone: &Phone, version: u64) {
     let original = Zeroizing::new(phone.store.load().unwrap());
     let journal = Journal::read(original.clone()).unwrap();
-    let bytes = historical(&journal, fields, version).unwrap();
+    let bytes = historical(&journal, version, Format::InPerson, write_check).unwrap();
     assert!(
         original == bytes,
         "layout {version}, expected {} bytes, found {}, first difference {:?}",
@@ -114,18 +170,20 @@ fn check_layout(phone: &Phone, fields: u64, version: u64) {
     check_upgrade(phone);
 }
 
-/// Upgrades a copy with production labels, then puts the journal back.
+/// Upgrades a copy in each old format, then puts the journal back.
 fn check_upgrade(phone: &Phone) {
     let original = phone.store.load().unwrap();
-    age(phone);
-    let opened = phone.open();
-    let recovered = opened.recovered_data().unwrap();
-    assert_eq!(recovered.contacts.len(), 1);
-    assert_eq!(opened.contacts().unwrap().len(), 0);
-    assert_eq!(opened.circle_members().unwrap().len(), 0);
-    assert_eq!(opened.trust_history().unwrap().len(), 0);
-    assert_eq!(phone.open().contacts().unwrap().len(), 0);
-    *phone.store.bytes.lock().unwrap() = original;
+    for format in [Format::ProductionLabels, Format::TrialLabels] {
+        age_to(phone, format);
+        let opened = phone.open();
+        let recovered = opened.recovered_data().unwrap();
+        assert_eq!(recovered.contacts.len(), 1);
+        assert_eq!(opened.contacts().unwrap().len(), 0);
+        assert_eq!(opened.circle_members().unwrap().len(), 0);
+        assert_eq!(opened.trust_history().unwrap().len(), 0);
+        assert_eq!(phone.open().contacts().unwrap().len(), 0);
+        phone.store.bytes.lock().unwrap().clone_from(&original);
+    }
 }
 
 #[test]
@@ -139,44 +197,54 @@ fn historical_journal_layouts_keep_history_and_replay_state_across_extensions() 
     b.selected(&id).cancel_pending().unwrap();
     let current = Journal::read(Zeroizing::new(a.store.load().unwrap())).unwrap();
     assert!(current.rows[0].history_ref.is_some());
-    *a.store.bytes.lock().unwrap() = historical(&current, 7, 1).unwrap().to_vec();
+    *a.store.bytes.lock().unwrap() = historical(&current, 1, Format::InPerson, write_check)
+        .unwrap()
+        .to_vec();
     assert!(a.open().history().unwrap()[0].history_ref.is_none());
-    check_layout(&a, 7, 1);
+    check_layout(&a, 1);
     assert!(a.selected(&id).review(packet).is_err());
 
     let proof = b.open().device_proof(id.clone(), b.native()).unwrap();
     a.open()
         .admit_device(id.clone(), proof, a.native())
         .unwrap();
-    check_layout(&a, 9, 2);
+    check_layout(&a, 2);
     a.open().set_circle_member(id.clone(), true).unwrap();
-    check_layout(&a, 11, 3);
+    check_layout(&a, 3);
     let remote = |action| {
         a.open()
             .remote_pair(action, vec![], name("Alice"), vec![], a.native())
             .unwrap()
     };
     let invite = remote(TrialRemoteAction::Create);
-    check_layout(&a, 12, 4);
+    check_layout(&a, 4);
     assert_eq!(remote(TrialRemoteAction::Resume).packet, invite.packet);
     remote(TrialRemoteAction::Close);
-    assert!(a.store.load().unwrap().starts_with(&[0x8b, 11]));
+    assert!(a.store.load().unwrap().starts_with(&[0x8c, 19]));
     a.open().start_device_rotation(false).unwrap();
-    check_layout(&a, 13, 5);
+    check_layout(&a, 5);
 
     extend_to_trust_history(&a);
 }
 
-/// Puts back the version that the journal had with production labels.
+/// Writes the journal as the version before the pairing in person wrote it.
 pub(super) fn age(phone: &Phone) -> Vec<u8> {
-    let mut bytes = phone.store.load().unwrap();
-    bytes[1] = bytes[1].checked_sub(8).unwrap();
+    age_to(phone, Format::TrialLabels)
+}
+
+fn age_to(phone: &Phone, format: Format) -> Vec<u8> {
+    let current = phone.store.load().unwrap();
+    let version = u64::from(current[1]).checked_sub(16).unwrap();
+    let journal = Journal::read(Zeroizing::new(current)).unwrap();
+    let bytes = historical(&journal, version, format, write_rows)
+        .unwrap()
+        .to_vec();
     phone.store.bytes.lock().unwrap().clone_from(&bytes);
     bytes
 }
 
 #[test]
-fn journal_with_production_labels_keeps_history_but_no_active_contact() {
+fn journal_of_an_earlier_pairing_keeps_history_but_no_active_contact() {
     let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
     let id = a.link(&b).unwrap();
     let blocked = a.link(&c).unwrap();
@@ -206,7 +274,7 @@ fn journal_with_production_labels_keeps_history_but_no_active_contact() {
     assert_eq!(recovered.history.len(), before);
     assert!(recovered.history.iter().all(|row| !row.status.open()));
     let saved = a.store.load().unwrap();
-    assert!(saved.starts_with(&[0x89, 10]));
+    assert!(saved.starts_with(&[0x8a, 18]));
     let journal = Journal::read(Zeroizing::new(saved.clone())).unwrap();
     assert!(journal.profile.as_ref().unwrap().card != old_card);
     assert!(a.open().select(id.clone()).is_err());
@@ -280,9 +348,9 @@ fn upgrade_of_a_full_journal_drops_only_the_oldest_decisions() {
 }
 
 #[test]
-fn empty_journal_with_production_labels_opens_without_restored_data() {
+fn empty_journal_of_an_earlier_format_opens_without_restored_data() {
     let a = Phone::new(1);
-    a.open().offer(name("Alice")).unwrap();
+    a.open().create_identity(name("Alice"));
     age(&a);
     let opened = a.open();
     assert!(opened.has_identity().unwrap());
@@ -307,7 +375,7 @@ fn extend_to_trust_history(a: &Phone) {
     assert_eq!(a.open().trust_history().unwrap()[0].version, 2);
     change().unwrap();
     let current = a.store.load().unwrap();
-    assert!(current.starts_with(&[0x8e, 14]));
+    assert!(current.starts_with(&[0x8f, 22]));
     check_upgrade(a);
     let id = a.open().contacts().unwrap()[0].relationship_id.clone();
     let alias = |text: Option<&str>| {
@@ -316,7 +384,7 @@ fn extend_to_trust_history(a: &Phone) {
             .unwrap();
     };
     alias(Some("Private"));
-    assert!(a.store.load().unwrap().starts_with(&[0x8f, 15]));
+    assert!(a.store.load().unwrap().starts_with(&[0x90, 23]));
     check_upgrade(a);
     alias(None);
     assert_eq!(a.open().trust_history().unwrap()[0].version, 3);

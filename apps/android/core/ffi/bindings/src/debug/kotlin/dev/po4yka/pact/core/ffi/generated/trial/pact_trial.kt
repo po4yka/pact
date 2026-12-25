@@ -919,21 +919,11 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept(
     ): Int
-    external fun uniffi_pact_trial_checksum_method_trialexchange_compare(
-    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_contact(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_decide(
     ): Int
-    external fun uniffi_pact_trial_checksum_method_trialexchange_inspect(
-    ): Int
-    external fun uniffi_pact_trial_checksum_method_trialexchange_introduce(
-    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_lock(
-    ): Int
-    external fun uniffi_pact_trial_checksum_method_trialexchange_offer(
-    ): Int
-    external fun uniffi_pact_trial_checksum_method_trialexchange_pair(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_request(
     ): Int
@@ -952,6 +942,18 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialexchange_introduced_contacts(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_preview_introduction(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_close_pairing(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_confirm_pairing(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_current_pairing(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_join_pairing(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_receive_pairing(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_start_pairing(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_notification_invitation(
     ): Int
@@ -1135,21 +1137,11 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_accept(`ptr`: Long,`reply`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
-    external fun uniffi_pact_trial_fn_method_trialexchange_compare(`ptr`: Long,`peer`: RustBuffer.ByValue,uniffi_out_err: Pointer,
-    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_contact(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_decide(`ptr`: Long,`operationId`: RustBuffer.ByValue,`decision`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
-    external fun uniffi_pact_trial_fn_method_trialexchange_inspect(`ptr`: Long,`introduction`: RustBuffer.ByValue,uniffi_out_err: Pointer,
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_trial_fn_method_trialexchange_introduce(`ptr`: Long,uniffi_out_err: Pointer,
-    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_lock(`ptr`: Long,uniffi_out_err: Pointer,
-    ): Unit
-    external fun uniffi_pact_trial_fn_method_trialexchange_offer(`ptr`: Long,`deviceName`: RustBuffer.ByValue,uniffi_out_err: Pointer,
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_trial_fn_method_trialexchange_pair(`ptr`: Long,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_request(`ptr`: Long,`intent`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1168,6 +1160,18 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_introduced_contacts(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_preview_introduction(`ptr`: Long,`primaryId`: RustBuffer.ByValue,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_close_pairing(`ptr`: Long,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_confirm_pairing(`ptr`: Long,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_current_pairing(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_join_pairing(`ptr`: Long,`deviceName`: RustBuffer.ByValue,`choice`: RustBuffer.ByValue,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_receive_pairing(`ptr`: Long,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_start_pairing(`ptr`: Long,`deviceName`: RustBuffer.ByValue,`choice`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_notification_invitation(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1409,7 +1413,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_func_trial_read_emergency() and 0xFFFF) != 33177) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_func_trial_device_name() and 0xFFFF) != 43859) {
+    if ((lib.uniffi_pact_trial_checksum_func_trial_device_name() and 0xFFFF) != 43687) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_func_trial_payment_preview() and 0xFFFF) != 33054) {
@@ -1514,28 +1518,13 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept() and 0xFFFF) != 13086) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_compare() and 0xFFFF) != 11133) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_contact() and 0xFFFF) != 308) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_contact() and 0xFFFF) != 2280) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_decide() and 0xFFFF) != 8985) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_inspect() and 0xFFFF) != 32264) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_introduce() and 0xFFFF) != 49984) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_lock() and 0xFFFF) != 677) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_offer() and 0xFFFF) != 60118) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_pair() and 0xFFFF) != 46590) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request() and 0xFFFF) != 49318) {
@@ -1563,6 +1552,24 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_preview_introduction() and 0xFFFF) != 37524) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_close_pairing() and 0xFFFF) != 51564) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_confirm_pairing() and 0xFFFF) != 22460) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_current_pairing() and 0xFFFF) != 6933) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_join_pairing() and 0xFFFF) != 36234) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_receive_pairing() and 0xFFFF) != 45902) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_pairing() and 0xFFFF) != 46004) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_notification_invitation() and 0xFFFF) != 8154) {
@@ -2520,7 +2527,7 @@ public object FfiConverterTypeTrialArchive: FfiConverter<TrialArchive, Long> {
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
  * session closes nothing: an intent that the trial path does not run, a
- * decision that differs from a committed one, and a device name of an offer
+ * decision that differs from a committed one, and a device name of a pairing
  * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
@@ -2738,16 +2745,7 @@ public interface TrialExchangeInterface {
     fun `accept`(`reply`: kotlin.ByteArray): TrialResult
 
     /**
-     * Reads the offer of the peer. Returns comparison 1 of 2.
-     *
-     * # Errors
-     *
-     * `Rejected` for an offer that is not valid or that is the own offer. `Stale` for a second offer.
-     */
-    fun `compare`(`peer`: kotlin.ByteArray): TrialComparison
-
-    /**
-     * Returns the paired contact, or nothing before `pair` succeeded and
+     * Returns the selected contact, or nothing before a pairing ended and
      * after the exchange closed. It stays correct while an operation runs.
      *
      * # Errors
@@ -2773,52 +2771,11 @@ public interface TrialExchangeInterface {
     fun `decide`(`operationId`: kotlin.ByteArray, `decision`: TrialDecision): kotlin.ByteArray
 
     /**
-     * Reads the introduction of the peer. Returns comparison 2 of 2.
-     *
-     * # Errors
-     *
-     * `Rejected` for an introduction that does not open or does not fit. `Stale` out of order.
-     */
-    fun `inspect`(`introduction`: kotlin.ByteArray): TrialComparison
-
-    /**
-     * Makes the introduction for the peer, after the first comparison.
-     *
-     * # Errors
-     *
-     * `Stale` before the first comparison or after the first introduction.
-     */
-    fun `introduce`(): kotlin.ByteArray
-
-    /**
      * Locks the app: the session ends. The exchange closes, and it drops
      * the session and the contact. A call after the lock gives `Cancelled`.
      * A call that already committed its change gives `OutcomeUnknown`.
      */
     fun `lock`()
-
-    /**
-     * Makes the offer of this device: the bytes that the peer reads. The
-     * offer carries `device_name` in the normal form of
-     * `trial_device_name`, and the peer shows it.
-     *
-     * # Errors
-     *
-     * `Cancelled` after the exchange closed. `Rejected` when no valid name
-     * remains after the normalization: this error does not close the
-     * exchange. `Stale` after the first offer.
-     * `Unavailable` when the native side fails.
-     */
-    fun `offer`(`deviceName`: kotlin.String): kotlin.ByteArray
-
-    /**
-     * Confirms the pair after the user accepted both comparisons.
-     *
-     * # Errors
-     *
-     * `Stale` before the second comparison or after the pair.
-     */
-    fun `pair`()
 
     /**
      * Signs a request for the peer.
@@ -2905,6 +2862,70 @@ public interface TrialExchangeInterface {
      * Rejects packets for other roles, stale exchanges and invalid proofs.
      */
     fun `previewIntroduction`(`primaryId`: kotlin.ByteArray, `packet`: kotlin.ByteArray): TrialIntroduction
+
+    /**
+     * Ends the saved pairing. An unfinished pairing changes no contact. A
+     * stored contact stays.
+     *
+     * # Errors
+     *
+     * Fails if the change cannot be committed.
+     */
+    fun `closePairing`()
+
+    /**
+     * Signs the messages of this phone after the user confirmed the shown
+     * step. The initiator stores the contact with its last signature.
+     *
+     * # Errors
+     *
+     * `Stale` in a step without a confirmation. Fails on a refused prompt, a
+     * wrong key, a lock or a failed commit.
+     */
+    fun `confirmPairing`(`signer`: TrialManagement): TrialPairing
+
+    /**
+     * Returns the saved pairing with the exact bytes of its last code.
+     *
+     * # Errors
+     *
+     * Fails on lock or stale storage.
+     */
+    fun `currentPairing`(): TrialPairing?
+
+    /**
+     * Reads the first code of the other phone and returns the answer to it.
+     *
+     * # Errors
+     *
+     * The errors of `start_pairing`. `Rejected` for a code that does not
+     * follow the registry, or that conflicts with a stored contact.
+     */
+    fun `joinPairing`(`deviceName`: kotlin.String, `choice`: TrialPairingChoice, `packet`: kotlin.ByteArray): TrialPairing
+
+    /**
+     * Verifies the next code of the other phone. The same code again changes
+     * nothing. The responder stores the contact with the last code.
+     *
+     * # Errors
+     *
+     * `Rejected` for a code that does not verify. The saved pairing stays
+     * as it was. `Stale` when this step expects no code.
+     */
+    fun `receivePairing`(`packet`: kotlin.ByteArray): TrialPairing
+
+    /**
+     * Starts a pairing in person and returns the first code. The other phone
+     * must scan it directly from this screen.
+     *
+     * # Errors
+     *
+     * `Rejected` for a name without a valid normal form: this error does not
+     * close the exchange. `Stale` while another pairing is not closed, or
+     * for a contact that is not active. `Rejected` for a linked device.
+     * `Unavailable` when the contact list is full.
+     */
+    fun `startPairing`(`deviceName`: kotlin.String, `choice`: TrialPairingChoice): TrialPairing
 
     /**
      * Creates an unrelated random tag for one direction of one verified relationship.
@@ -3164,7 +3185,7 @@ public interface TrialExchangeInterface {
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
  * session closes nothing: an intent that the trial path does not run, a
- * decision that differs from a committed one, and a device name of an offer
+ * decision that differs from a committed one, and a device name of a pairing
  * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
@@ -3807,29 +3828,7 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
-     * Reads the offer of the peer. Returns comparison 1 of 2.
-     *
-     * # Errors
-     *
-     * `Rejected` for an offer that is not valid or that is the own offer. `Stale` for a second offer.
-     */
-    @Throws(TrialException::class)override fun `compare`(`peer`: kotlin.ByteArray): TrialComparison {
-            return FfiConverterTypeTrialComparison.lift(
-    callWithHandle {
-    uniffiRustCallWithError(TrialException) { _status ->
-    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_compare(
-        it,
-
-        FfiConverterByteArray.lower(`peer`),_status)
-}
-    }
-    )
-    }
-
-
-
-    /**
-     * Returns the paired contact, or nothing before `pair` succeeded and
+     * Returns the selected contact, or nothing before a pairing ended and
      * after the exchange closed. It stays correct while an operation runs.
      *
      * # Errors
@@ -3881,49 +3880,6 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
-     * Reads the introduction of the peer. Returns comparison 2 of 2.
-     *
-     * # Errors
-     *
-     * `Rejected` for an introduction that does not open or does not fit. `Stale` out of order.
-     */
-    @Throws(TrialException::class)override fun `inspect`(`introduction`: kotlin.ByteArray): TrialComparison {
-            return FfiConverterTypeTrialComparison.lift(
-    callWithHandle {
-    uniffiRustCallWithError(TrialException) { _status ->
-    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_inspect(
-        it,
-
-        FfiConverterByteArray.lower(`introduction`),_status)
-}
-    }
-    )
-    }
-
-
-
-    /**
-     * Makes the introduction for the peer, after the first comparison.
-     *
-     * # Errors
-     *
-     * `Stale` before the first comparison or after the first introduction.
-     */
-    @Throws(TrialException::class)override fun `introduce`(): kotlin.ByteArray {
-            return FfiConverterByteArray.lift(
-    callWithHandle {
-    uniffiRustCallWithError(TrialException) { _status ->
-    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_introduce(
-        it,
-        _status)
-}
-    }
-    )
-    }
-
-
-
-    /**
      * Locks the app: the session ends. The exchange closes, and it drops
      * the session and the contact. A call after the lock gives `Cancelled`.
      * A call that already committed its change gives `OutcomeUnknown`.
@@ -3932,53 +3888,6 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_pact_trial_fn_method_trialexchange_lock(
-        it,
-        _status)
-}
-    }
-
-
-
-
-    /**
-     * Makes the offer of this device: the bytes that the peer reads. The
-     * offer carries `device_name` in the normal form of
-     * `trial_device_name`, and the peer shows it.
-     *
-     * # Errors
-     *
-     * `Cancelled` after the exchange closed. `Rejected` when no valid name
-     * remains after the normalization: this error does not close the
-     * exchange. `Stale` after the first offer.
-     * `Unavailable` when the native side fails.
-     */
-    @Throws(TrialException::class)override fun `offer`(`deviceName`: kotlin.String): kotlin.ByteArray {
-            return FfiConverterByteArray.lift(
-    callWithHandle {
-    uniffiRustCallWithError(TrialException) { _status ->
-    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_offer(
-        it,
-
-        FfiConverterString.lower(`deviceName`),_status)
-}
-    }
-    )
-    }
-
-
-
-    /**
-     * Confirms the pair after the user accepted both comparisons.
-     *
-     * # Errors
-     *
-     * `Stale` before the second comparison or after the pair.
-     */
-    @Throws(TrialException::class)override fun `pair`()
-        =
-    callWithHandle {
-    uniffiRustCallWithError(TrialException) { _status ->
-    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_pair(
         it,
         _status)
 }
@@ -4184,6 +4093,148 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
         FfiConverterByteArray.lower(`primaryId`),
         FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Ends the saved pairing. An unfinished pairing changes no contact. A
+     * stored contact stays.
+     *
+     * # Errors
+     *
+     * Fails if the change cannot be committed.
+     */
+    @Throws(TrialException::class)override fun `closePairing`()
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_close_pairing(
+        it,
+        _status)
+}
+    }
+
+
+
+
+    /**
+     * Signs the messages of this phone after the user confirmed the shown
+     * step. The initiator stores the contact with its last signature.
+     *
+     * # Errors
+     *
+     * `Stale` in a step without a confirmation. Fails on a refused prompt, a
+     * wrong key, a lock or a failed commit.
+     */
+    @Throws(TrialException::class)override fun `confirmPairing`(`signer`: TrialManagement): TrialPairing {
+            return FfiConverterTypeTrialPairing.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_confirm_pairing(
+        it,
+
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Returns the saved pairing with the exact bytes of its last code.
+     *
+     * # Errors
+     *
+     * Fails on lock or stale storage.
+     */
+    @Throws(TrialException::class)override fun `currentPairing`(): TrialPairing? {
+            return FfiConverterOptionalTypeTrialPairing.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_current_pairing(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Reads the first code of the other phone and returns the answer to it.
+     *
+     * # Errors
+     *
+     * The errors of `start_pairing`. `Rejected` for a code that does not
+     * follow the registry, or that conflicts with a stored contact.
+     */
+    @Throws(TrialException::class)override fun `joinPairing`(`deviceName`: kotlin.String, `choice`: TrialPairingChoice, `packet`: kotlin.ByteArray): TrialPairing {
+            return FfiConverterTypeTrialPairing.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_join_pairing(
+        it,
+
+        FfiConverterString.lower(`deviceName`),
+        FfiConverterTypeTrialPairingChoice.lower(`choice`),
+        FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Verifies the next code of the other phone. The same code again changes
+     * nothing. The responder stores the contact with the last code.
+     *
+     * # Errors
+     *
+     * `Rejected` for a code that does not verify. The saved pairing stays
+     * as it was. `Stale` when this step expects no code.
+     */
+    @Throws(TrialException::class)override fun `receivePairing`(`packet`: kotlin.ByteArray): TrialPairing {
+            return FfiConverterTypeTrialPairing.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_receive_pairing(
+        it,
+
+        FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Starts a pairing in person and returns the first code. The other phone
+     * must scan it directly from this screen.
+     *
+     * # Errors
+     *
+     * `Rejected` for a name without a valid normal form: this error does not
+     * close the exchange. `Stale` while another pairing is not closed, or
+     * for a contact that is not active. `Rejected` for a linked device.
+     * `Unavailable` when the contact list is full.
+     */
+    @Throws(TrialException::class)override fun `startPairing`(`deviceName`: kotlin.String, `choice`: TrialPairingChoice): TrialPairing {
+            return FfiConverterTypeTrialPairing.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_start_pairing(
+        it,
+
+        FfiConverterString.lower(`deviceName`),
+        FfiConverterTypeTrialPairingChoice.lower(`choice`),_status)
 }
     }
     )
@@ -5789,80 +5840,13 @@ public object FfiConverterTypeTrialClock: FfiConverterRustBuffer<TrialClock> {
 
 
 /**
- * Candidate of ADR-038, for debug and trial builds only. A full comparison
- * code of a pairing as groups of eight hexadecimal digits. The platform
- * shows "comparison `position` of `total`", the numbered groups, and the
- * device name of the peer. The `Debug` output does not contain the name.
- */
-data class TrialComparison (
-    /**
-     * The position of the code: 1 for the offer, 2 for the introduction.
-     */
-    val `position`: kotlin.UByte
-    ,
-    /**
-     * The number of codes of a pairing: 2.
-     */
-    val `total`: kotlin.UByte
-    ,
-    /**
-     * The groups in their order. The first group has the number 1.
-     */
-    val `groups`: List<kotlin.String>
-    ,
-    /**
-     * The device name of the peer from its offer. Both comparison codes
-     * cover it, so a changed name gives different codes.
-     */
-    val `deviceName`: kotlin.String
-
-){
-
-
-
-
-
-    companion object
-}
-
-/**
- * @suppress
- */
-public object FfiConverterTypeTrialComparison: FfiConverterRustBuffer<TrialComparison> {
-    override fun read(buf: ByteBuffer): TrialComparison {
-        return TrialComparison(
-            FfiConverterUByte.read(buf),
-            FfiConverterUByte.read(buf),
-            FfiConverterSequenceString.read(buf),
-            FfiConverterString.read(buf),
-        )
-    }
-
-    override fun allocationSize(value: TrialComparison) = (
-            FfiConverterUByte.allocationSize(value.`position`) +
-            FfiConverterUByte.allocationSize(value.`total`) +
-            FfiConverterSequenceString.allocationSize(value.`groups`) +
-            FfiConverterString.allocationSize(value.`deviceName`)
-    )
-
-    override fun write(value: TrialComparison, buf: ByteBuffer) {
-            FfiConverterUByte.write(value.`position`, buf)
-            FfiConverterUByte.write(value.`total`, buf)
-            FfiConverterSequenceString.write(value.`groups`, buf)
-            FfiConverterString.write(value.`deviceName`, buf)
-    }
-}
-
-
-
-/**
  * Candidate of ADR-038, for debug and trial builds only. A paired contact.
  * The `Debug` output does not contain
  * the device name.
  */
 data class TrialContact (
     /**
-     * The remote verification channel or witness. Absent for an in-person pair.
+     * The remote verification channel or witness. Absent for a pairing in person.
      */
     val `remote`: TrialRemoteVerification?
     ,
@@ -6453,6 +6437,119 @@ public object FfiConverterTypeTrialNotificationInvitation: FfiConverterRustBuffe
 
 
 /**
+ * A pairing in person as the screen shows it. The `Debug` output has no name
+ * and no packet.
+ */
+data class TrialPairing (
+    /**
+     * Whether this phone shows the first code.
+     */
+    val `initiator`: kotlin.Boolean
+    ,
+    /**
+     * The current step.
+     */
+    val `stage`: TrialPairingStage
+    ,
+    /**
+     * The bytes of the code to show. Empty in a step without a code.
+     */
+    val `packet`: kotlin.ByteArray
+    ,
+    /**
+     * The name in the offer of the other phone.
+     */
+    val `peerName`: kotlin.String?
+    ,
+    /**
+     * Whether signatures cover this name. Before that, the screen must not
+     * show it as verified.
+     */
+    val `peerVerified`: kotlin.Boolean
+    ,
+    /**
+     * The name of the contact whose earlier relationship ends with this pairing.
+     */
+    val `replacedName`: kotlin.String?
+    ,
+    /**
+     * Whether the earlier phone of that contact is blocked at the end.
+     */
+    val `blocksReplaced`: kotlin.Boolean
+    ,
+    /**
+     * The permitted requests. Empty until this phone knows them.
+     */
+    val `permissions`: List<TrialPermission>
+    ,
+    /**
+     * The number of system prompts of the next confirmation.
+     */
+    val `prompts`: kotlin.UByte
+    ,
+    /**
+     * The stored contact in the last step.
+     */
+    val `contact`: TrialContact?
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialPairing: FfiConverterRustBuffer<TrialPairing> {
+    override fun read(buf: ByteBuffer): TrialPairing {
+        return TrialPairing(
+            FfiConverterBoolean.read(buf),
+            FfiConverterTypeTrialPairingStage.read(buf),
+            FfiConverterByteArray.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterSequenceTypeTrialPermission.read(buf),
+            FfiConverterUByte.read(buf),
+            FfiConverterOptionalTypeTrialContact.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialPairing) = (
+            FfiConverterBoolean.allocationSize(value.`initiator`) +
+            FfiConverterTypeTrialPairingStage.allocationSize(value.`stage`) +
+            FfiConverterByteArray.allocationSize(value.`packet`) +
+            FfiConverterOptionalString.allocationSize(value.`peerName`) +
+            FfiConverterBoolean.allocationSize(value.`peerVerified`) +
+            FfiConverterOptionalString.allocationSize(value.`replacedName`) +
+            FfiConverterBoolean.allocationSize(value.`blocksReplaced`) +
+            FfiConverterSequenceTypeTrialPermission.allocationSize(value.`permissions`) +
+            FfiConverterUByte.allocationSize(value.`prompts`) +
+            FfiConverterOptionalTypeTrialContact.allocationSize(value.`contact`)
+    )
+
+    override fun write(value: TrialPairing, buf: ByteBuffer) {
+            FfiConverterBoolean.write(value.`initiator`, buf)
+            FfiConverterTypeTrialPairingStage.write(value.`stage`, buf)
+            FfiConverterByteArray.write(value.`packet`, buf)
+            FfiConverterOptionalString.write(value.`peerName`, buf)
+            FfiConverterBoolean.write(value.`peerVerified`, buf)
+            FfiConverterOptionalString.write(value.`replacedName`, buf)
+            FfiConverterBoolean.write(value.`blocksReplaced`, buf)
+            FfiConverterSequenceTypeTrialPermission.write(value.`permissions`, buf)
+            FfiConverterUByte.write(value.`prompts`, buf)
+            FfiConverterOptionalTypeTrialContact.write(value.`contact`, buf)
+    }
+}
+
+
+
+/**
  * A draft for a payment request, or the verified terms to show to the user.
  * A display value includes grouping and is never a draft.
  */
@@ -6519,6 +6616,53 @@ public object FfiConverterTypeTrialPayment: FfiConverterRustBuffer<TrialPayment>
             FfiConverterString.write(value.`beneficiary`, buf)
             FfiConverterString.write(value.`account`, buf)
             FfiConverterString.write(value.`purpose`, buf)
+    }
+}
+
+
+
+/**
+ * One type of request that the pairing permits.
+ */
+data class TrialPermission (
+    /**
+     * The type of the request.
+     */
+    val `kind`: TrialIntentKind
+    ,
+    /**
+     * Whether the peer can answer later.
+     */
+    val `deferred`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialPermission: FfiConverterRustBuffer<TrialPermission> {
+    override fun read(buf: ByteBuffer): TrialPermission {
+        return TrialPermission(
+            FfiConverterTypeTrialIntentKind.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialPermission) = (
+            FfiConverterTypeTrialIntentKind.allocationSize(value.`kind`) +
+            FfiConverterBoolean.allocationSize(value.`deferred`)
+    )
+
+    override fun write(value: TrialPermission, buf: ByteBuffer) {
+            FfiConverterTypeTrialIntentKind.write(value.`kind`, buf)
+            FfiConverterBoolean.write(value.`deferred`, buf)
     }
 }
 
@@ -8605,6 +8749,177 @@ public object FfiConverterTypeTrialKeyDataStatus: FfiConverterRustBuffer<TrialKe
 
 
 /**
+ * What the user selects before a pairing. The phones cannot find this out:
+ * a peer can copy the identity value of another person.
+ */
+sealed class TrialPairingChoice {
+
+    /**
+     * The person is not in the contact list.
+     */
+    object NewContact : TrialPairingChoice()
+
+
+    /**
+     * The person has a new phone. The selected contact ends.
+     */
+    data class ReplaceContact(
+        /**
+         * The contact that ends.
+         */
+        val `relationshipId`: kotlin.ByteArray) : TrialPairingChoice()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * The same phone gets a new relationship.
+     */
+    data class ChangeRelationship(
+        /**
+         * The relationship that ends.
+         */
+        val `relationshipId`: kotlin.ByteArray) : TrialPairingChoice()
+
+    {
+
+
+        companion object
+    }
+
+
+
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialPairingChoice : FfiConverterRustBuffer<TrialPairingChoice>{
+    override fun read(buf: ByteBuffer): TrialPairingChoice {
+        return when(buf.getInt()) {
+            1 -> TrialPairingChoice.NewContact
+            2 -> TrialPairingChoice.ReplaceContact(
+                FfiConverterByteArray.read(buf),
+                )
+            3 -> TrialPairingChoice.ChangeRelationship(
+                FfiConverterByteArray.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: TrialPairingChoice): ULong = when(value) {
+        is TrialPairingChoice.NewContact -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is TrialPairingChoice.ReplaceContact -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterByteArray.allocationSize(value.`relationshipId`)
+            )
+        }
+        is TrialPairingChoice.ChangeRelationship -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterByteArray.allocationSize(value.`relationshipId`)
+            )
+        }
+    }
+
+    override fun write(value: TrialPairingChoice, buf: ByteBuffer) {
+        when(value) {
+            is TrialPairingChoice.NewContact -> {
+                buf.putInt(1)
+                Unit
+            }
+            is TrialPairingChoice.ReplaceContact -> {
+                buf.putInt(2)
+                FfiConverterByteArray.write(value.`relationshipId`, buf)
+                Unit
+            }
+            is TrialPairingChoice.ChangeRelationship -> {
+                buf.putInt(3)
+                FfiConverterByteArray.write(value.`relationshipId`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+/**
+ * The step of a pairing on this phone.
+ */
+
+enum class TrialPairingStage {
+
+    /**
+     * Show the code of this phone, then scan the code of the other phone.
+     */
+    OFFER,
+    /**
+     * Show the permissions and wait for the confirmation of the user.
+     */
+    REVIEW,
+    /**
+     * Show the signed messages, then scan the answer of the other phone.
+     */
+    CONFIRMATION,
+    /**
+     * The other phone is verified. The user must confirm one more time.
+     */
+    FINISH,
+    /**
+     * The contact is stored. The initiator shows the last code.
+     */
+    COMPLETE;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialPairingStage: FfiConverterRustBuffer<TrialPairingStage> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialPairingStage.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialPairingStage) = 4UL
+
+    override fun write(value: TrialPairingStage, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. What the bytes of
  * a transfer are. Each kind has its own UR type, so a scan of the wrong
  * code fails.
@@ -8613,13 +8928,14 @@ public object FfiConverterTypeTrialKeyDataStatus: FfiConverterRustBuffer<TrialKe
 enum class TrialQrKind {
 
     /**
-     * The offer of `TrialExchange::offer`.
+     * The commitment and the items of a pairing in person: its first two
+     * codes.
      */
     OFFER,
     /**
-     * The introduction of `TrialExchange::introduce`.
+     * The signed messages of a pairing in person: its last three codes.
      */
-    INTRODUCTION,
+    CONFIRMATION,
     /**
      * A request capsule.
      */
@@ -8822,7 +9138,7 @@ enum class TrialRemoval {
      */
     LINKED,
     /**
-     * The block comes from a journal with earlier labels. The upgrade dropped
+     * The block comes from a journal of an earlier pairing. The upgrade dropped
      * the evidence, so the block can be a signed revocation.
      */
     RETIRED;
@@ -9873,6 +10189,38 @@ public object FfiConverterOptionalTypeTrialIntroduction: FfiConverterRustBuffer<
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeTrialPairing: FfiConverterRustBuffer<TrialPairing?> {
+    override fun read(buf: ByteBuffer): TrialPairing? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTrialPairing.read(buf)
+    }
+
+    override fun allocationSize(value: TrialPairing?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTrialPairing.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TrialPairing?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTrialPairing.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeTrialPayment: FfiConverterRustBuffer<TrialPayment?> {
     override fun read(buf: ByteBuffer): TrialPayment? {
         if (buf.get().toInt() == 0) {
@@ -10233,6 +10581,34 @@ public object FfiConverterSequenceTypeTrialHistory: FfiConverterRustBuffer<List<
 /**
  * @suppress
  */
+public object FfiConverterSequenceTypeTrialPermission: FfiConverterRustBuffer<List<TrialPermission>> {
+    override fun read(buf: ByteBuffer): List<TrialPermission> {
+        val len = buf.getInt()
+        return List<TrialPermission>(len) {
+            FfiConverterTypeTrialPermission.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialPermission>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialPermission.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialPermission>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialPermission.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceTypeTrialRecoveredContact: FfiConverterRustBuffer<List<TrialRecoveredContact>> {
     override fun read(buf: ByteBuffer): List<TrialRecoveredContact> {
         val len = buf.getInt()
@@ -10479,8 +10855,8 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
 
         /**
          * Candidate of ADR-038, for debug and trial builds only. Returns the normal
-         * form of a device name that `TrialExchange::offer` accepts, or nothing when
-         * no valid name remains. The platform calls it to select a name from the
+         * form of a device name that `TrialExchange::start_pairing` accepts, or nothing
+         * when no valid name remains. The platform calls it to select a name from the
          * system and uses a fallback name when it gives nothing.
          */ fun `trialDeviceName`(`raw`: kotlin.String): kotlin.String? {
             return FfiConverterOptionalString.lift(

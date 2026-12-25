@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-use super::{Ordering, Phone, TrialDecision, TrialError, TrialStatus, draft};
+use super::{Ordering, Phone, TrialDecision, TrialError, TrialExchange, TrialStatus, draft};
 use crate::{TrialFactStatus, TrialFactSubject, TrialFreshnessProfile, TrialReviewTerms};
 
 const HOUR: u64 = 3_600_000;
@@ -94,7 +94,8 @@ fn rolling_back_utc_across_a_reboot_closes_even_a_deferred_operation() {
 
 #[test]
 fn only_a_persistent_contact_can_sign_a_valid_deferred_draft() {
-    let ephemeral = super::super::device(1);
+    let a = Phone::new(1);
+    let ephemeral = TrialExchange::new(a.native(), 1).unwrap();
     assert_eq!(ephemeral.request_deferred(), Err(TrialError::Unavailable));
     assert_eq!(
         ephemeral.request_payment_deferred(draft()),
@@ -129,7 +130,7 @@ fn retirement_cutoff_applies_while_confirming_a_delayed_review() {
     let native = a.native();
     native.hooks.advance_on_sign.set(24 * HOUR).unwrap();
     let prompts = native.log.clone();
-    let responder = crate::TrialExchange::persistent(native, 2, Box::new(a.store.clone())).unwrap();
+    let responder = TrialExchange::persistent(native, 2, Box::new(a.store.clone())).unwrap();
     let review = responder.select(id.clone()).unwrap().review.unwrap();
     assert!(
         responder

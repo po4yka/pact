@@ -4,8 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.QrKind
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -23,14 +22,14 @@ internal class PairingScanTest : PairingModelHarness() {
         val c = started(phone("C"))
         a.model.scan()
         runCurrent()
-        a.model.onScanned("${QrKind.Introduction}|B|0")
+        a.model.onScanned("${QrKind.Confirmation}|B2|0")
         a.model.onScanned("not a part")
         assertNull(a.model.state.value.progress)
         a.model.onScanned(checkNotNull(b.model.state.value.part))
         assertEquals(1, a.model.state.value.progress?.read)
         a.model.onScanned(checkNotNull(c.model.state.value.part))
         assertEquals(1, a.model.state.value.progress?.read)
-        assertEquals(PairingStep.Scan(1), a.step)
+        assertEquals(PairingStep.Scan(2), a.step)
         assertEquals(1, a.session.readersMade)
     }
 
@@ -64,48 +63,56 @@ internal class PairingScanTest : PairingModelHarness() {
     }
 
     @Test
-    fun aCodeThatTheCoreRejectsStopsWithoutAComparison() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
+    fun aRejectedCodeReturnsToTheSameStepWithTheReason() = runModelTest {
+        val a = phone("A")
+        val b = phone("B")
+        exchange(a, b, 2)
         a.session.rejectPeer = true
-        val seen = mutableListOf<PairingStep>()
-        val watcher =
-            scope.launch(UnconfinedTestDispatcher(testScheduler)) {
-                a.model.state.collect { seen += it.step }
-            }
         transfer(b, a)
-        assertEquals(PairingStep.Stopped(StopReason.Code), a.step)
-        assertEquals(1, a.session.locks)
-        assertTrue(seen.none { it is PairingStep.Compare || it is PairingStep.Confirm })
-        a.model.codesMatch()
-        a.model.add()
-        runCurrent()
-        assertEquals(0, a.session.paired)
-        assertNull(a.session.contact)
-        assertEquals(listOf("offer", "compare"), a.session.calls)
-        watcher.cancel()
+        assertEquals(1, a.shownCode)
+        assertEquals(PairingNotice.Offer, a.model.state.value.notice)
+        assertEquals(0, a.session.locks)
+        a.session.rejectPeer = false
+        transfer(b, a)
+        assertTrue(a.step is PairingStep.Review)
+        assertNull(a.model.state.value.notice)
+        assertTrue(a.session.allReadersClosed)
     }
 
     @Test
-    fun aRejectedIntroductionStopsWithTheCodeReason() = runModelTest {
+    fun aRejectedFirstCodeAsksAboutThePersonAgain() = runModelTest {
         val a = started(phone("A"))
-        val b = started(phone("B"))
-        exchange(a, b, 1)
-        listOf(a, b).forEach { it.model.codesMatch() }
-        runCurrent()
-        a.session.rejectPeer = true
-        transfer(b, a)
-        assertEquals(PairingStep.Stopped(StopReason.Code), a.step)
-        assertEquals(0, a.session.paired)
+        val b = phone("B")
+        b.session.rejectPeer = true
+        transfer(a, b)
+        assertEquals(PairingState(notice = PairingNotice.Person), b.model.state.value)
+        assertNull(b.session.saved)
+        b.session.rejectPeer = false
+        transfer(a, b)
+        assertEquals(2, b.shownCode)
     }
 
     @Test
-    fun anotherErrorOfTheCompareIsAFailure() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
-        a.session.failOn = "compare"
+    fun aCodeOfAThirdPhoneDoesNotContinueThePairing() = runModelTest {
+        val a = phone("A")
+        val b = phone("B")
+        exchange(a, b, 3)
+        val c = phone("C")
+        exchange(c, phone("D"), 3)
+        transfer(c, b)
+        assertEquals(2, b.shownCode)
+        assertEquals(PairingNotice.Code, b.model.state.value.notice)
+        assertEquals(0, b.session.paired)
+    }
+
+    @Test
+    fun anotherErrorOfAScannedCodeIsAFailure() = runModelTest {
+        val a = phone("A")
+        val b = phone("B")
+        exchange(a, b, 2)
+        a.session.failOn = "receive"
         transfer(b, a)
-        assertEquals(PairingStep.Stopped(StopReason.Failure), a.step)
+        assertEquals(PairingStep.Stopped, a.step)
         assertEquals(1, a.session.locks)
     }
 
@@ -116,7 +123,7 @@ internal class PairingScanTest : PairingModelHarness() {
         runCurrent()
         a.session.failReaderProgress = true
         a.model.onScanned("noise")
-        assertEquals(PairingStep.Stopped(StopReason.Failure), a.step)
+        assertEquals(PairingStep.Stopped, a.step)
         assertEquals(1, a.session.locks)
     }
 
@@ -130,7 +137,7 @@ internal class PairingScanTest : PairingModelHarness() {
         assertEquals(1, a.model.state.value.progress?.read)
         a.model.onScanned(CORRUPT_PART)
         assertNull(a.model.state.value.progress)
-        assertEquals(PairingStep.Scan(1), a.step)
+        assertEquals(PairingStep.Scan(2), a.step)
         assertEquals(0, a.session.readerResets)
         a.model.onScanned("noise")
         assertNull(a.model.state.value.progress)
@@ -139,49 +146,33 @@ internal class PairingScanTest : PairingModelHarness() {
     }
 
     @Test
-    fun anErrorOfTheOfferTheIntroductionOrThePairIsAFailure() = runModelTest {
-        val offer = phone("A")
-        offer.session.failOn = "offer"
-        started(offer)
-        assertEquals(PairingStep.Stopped(StopReason.Failure), offer.step)
+    fun anErrorOfTheStartOrOfTheConfirmationIsAFailure() = runModelTest {
+        val start = phone("A")
+        start.session.failOn = "start"
+        started(start)
+        assertEquals(PairingStep.Stopped, start.step)
 
-        val introduce = started(phone("A"))
-        val peer = started(phone("B"))
-        exchange(introduce, peer, 1)
-        introduce.session.failOn = "introduce"
-        introduce.model.codesMatch()
-        runCurrent()
-        assertEquals(PairingStep.Stopped(StopReason.Failure), introduce.step)
-
-        val pair = started(phone("A"))
-        val other = started(phone("B"))
-        exchange(pair, other, 1)
-        listOf(pair, other).forEach { it.model.codesMatch() }
-        runCurrent()
-        exchange(pair, other, 2)
-        pair.model.codesMatch()
-        pair.session.failOn = "pair"
-        pair.model.add()
-        runCurrent()
-        assertEquals(PairingStep.Stopped(StopReason.Failure), pair.step)
-        assertEquals(0, pair.session.paired)
+        val sign = phone("A")
+        val peer = phone("B")
+        exchange(sign, peer, 2)
+        transfer(peer, sign)
+        sign.session.failOn = "confirm"
+        confirm(sign)
+        assertEquals(PairingStep.Stopped, sign.step)
+        assertEquals(0, sign.session.paired)
     }
 
     @Test
     fun anUncertainCommitLeavesPairingInsteadOfOfferingARetry() = runModelTest {
-        val pair = started(phone("A"))
-        val other = started(phone("B"))
-        exchange(pair, other, 1)
-        listOf(pair, other).forEach { it.model.codesMatch() }
-        runCurrent()
-        exchange(pair, other, 2)
-        pair.model.codesMatch()
-        pair.session.uncertainCommit = true
-        pair.model.add()
-        runCurrent()
-        assertEquals(1, pair.session.paired)
-        assertEquals(1, pair.exits)
-        assertTrue(pair.session.allPartsClosed)
+        val a = phone("A")
+        val b = phone("B")
+        exchange(a, b, 4)
+        transfer(b, a)
+        a.session.uncertainCommit = true
+        confirm(a)
+        assertEquals(1, a.session.paired)
+        assertEquals(1, a.exits)
+        assertTrue(a.session.allPartsClosed)
     }
 
     @Test
@@ -203,13 +194,14 @@ internal class PairingScanTest : PairingModelHarness() {
         a.model.cameraDenied()
         a.model.cameraAllowed()
         assertFalse(a.model.state.value.cameraDenied)
-        assertEquals(PairingStep.Scan(1), a.step)
+        assertEquals(PairingStep.Scan(2), a.step)
     }
 
     @Test
-    fun bothPhonesScanningAtOnceCanShowTheirCodeAgainAndPair() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
+    fun aPhoneThatScansCanShowItsCodeAgain() = runModelTest {
+        val a = phone("A")
+        val b = phone("B")
+        exchange(a, b, 2)
         a.model.scan()
         b.model.scan()
         runCurrent()
@@ -217,27 +209,40 @@ internal class PairingScanTest : PairingModelHarness() {
         assertNull(b.model.state.value.part)
         b.model.showCode()
         runCurrent()
-        assertEquals(PairingStep.Show(1, scanned = false), b.step)
-        transfer(b, a)
-        assertEquals(PairingStep.Show(1, scanned = true), a.step)
-        transfer(a, b)
-        assertEquals(PairingStep.Show(1, scanned = true), b.step)
+        assertEquals(2, b.shownCode)
+        repeat(3) {
+            a.model.onScanned(checkNotNull(b.model.state.value.part))
+            advanceTimeBy(PART_INTERVAL_MILLIS)
+            runCurrent()
+        }
+        assertTrue(a.step is PairingStep.Review)
         assertEquals(1, a.session.readersMade)
     }
 
     @Test
     fun showingTheCodeAgainKeepsThePartsThatTheReaderRead() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
+        val a = phone("A")
+        val b = phone("B")
+        exchange(a, b, 2)
         a.model.scan()
         runCurrent()
         a.model.onScanned(checkNotNull(b.model.state.value.part))
         a.model.showCode()
         runCurrent()
-        assertEquals(PairingStep.Show(1, scanned = false), a.step)
+        assertEquals(1, a.shownCode)
         a.model.scan()
         runCurrent()
+        assertEquals(1, a.model.state.value.progress?.read)
         assertEquals(1, a.session.readersMade)
         assertEquals(0, a.session.readerResets)
+    }
+
+    @Test
+    fun theFirstScanCanReturnToTheStart() = runModelTest {
+        val b = phone("B")
+        b.model.join()
+        assertEquals(PairingStep.Scan(1), b.step)
+        b.model.showCode()
+        assertEquals(PairingStep.Start, b.step)
     }
 }

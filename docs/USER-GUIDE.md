@@ -47,11 +47,19 @@ If you open an invitation without a screen lock, set the lock and open the invit
 ## Pair two phones in person
 
 1. Meet the other person. On both phones, open **Contacts**. Select **Unlock contacts and requests** on iPhone or **Open saved contacts** on Android. Authenticate.
-2. Select **Pair with a contact**. Before the first pairing, enter the name that your contacts will see. You cannot change it later. Start pairing. Allow camera access. Take turns showing your code and scanning the other phone. Keep the camera on the changing code until the scan finishes. Only scan the screen of the phone in front of you.
-3. Compare every character of every numbered row on both phones. In practice you saw two groups on one phone. Here each phone shows one group per row. Compare row 1 with row 1, then continue in order. Tap a row to mark your place. A mark does not check the row. If any character differs, select **The codes are different** and stop. If you close the screen before the end, Pact asks you to confirm that you want to stop.
-4. If all rows match, select **The codes match**. Repeat the exchange and comparison for the second code. Check the device and select **Add contact** on both phones.
+2. Select **Pair with a contact**. If you have saved contacts, answer **Who are you pairing with?**:
+   - **A new contact**: the person is not in your list.
+   - **A contact who has a new phone**: select the contact. At the end, Pact blocks the earlier phone of this contact.
+   - **A contact with the same phone**: select the contact. The new link replaces the earlier link. The history stays.
+3. Before the first pairing, enter the name that your contacts will see. You cannot change it later.
+4. One person selects **Show the first code**. The other person selects **Scan the first code** and permits the camera. Agree on this before you start. Scan only the screen of the phone in front of you, not a photo or a forwarded image. The codes prove nothing about a person who is not there.
+5. The two phones show five codes in turn. After each scan, the phone that scanned shows the next code. Each screen shows the number of the code, for example **Code 3 of 5**.
+6. When Pact asks **Add this contact?**, read the name of the other phone and the list of permitted requests. If you replace a contact, the screen names that contact. Continue only if you scanned the codes directly. Select **Confirm the pairing**, and answer each system prompt. The first phone confirms two times: before code 3 (four prompts) and before code 5 (two prompts). The other phone confirms one time, before code 4 (six prompts).
+7. The first phone shows the last code. When the other phone shows **Contact added**, select **The other phone has scanned it**. If you close this screen earlier, the code is not lost: open **Pair with a contact** again to show it.
 
-After you add the contact, Pact returns to the list and marks the entry as **New contact**. The device reports its own name. The saved contact identifies a particular device. Check its identifier when two phones have the same name. [Prepare for loss](#prepare-for-loss) while you still have access to the phone.
+If a code does not fit the step, Pact says so and shows the same step again. If this occurs again with code 2, your answer in step 2 can be wrong: close the pairing and start again with the correct answer. If you cancel a prompt, you can confirm again. If Pact locks or restarts, the step stays: unlock Pact, open **Pair with a contact** again, and continue. **Close pairing** drops an unfinished pairing on this phone. Then drop it on the other phone too, and start again.
+
+After the pairing, Pact returns to the list and marks the entry as **New contact**. The device reports its own name. The saved contact identifies a particular device. Check its identifier when two phones have the same name. [Prepare for loss](#prepare-for-loss) while you still have access to the phone.
 
 ## Add a contact remotely
 

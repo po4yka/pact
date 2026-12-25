@@ -33,47 +33,81 @@
         }
 
         @Test func twoSessionsPairThroughTheQrTransport() async throws {
-            let offerA = try await first.offer(deviceName: nil)
-            let offerB = try await second.offer(deviceName: "Anna’s phone")
-            let codeA = try await first.compare(
-                peer: transfer(offerB, .offer, from: second, to: first)
+            let one = try await first.startPairing(deviceName: nil, choice: .newContact)
+            let two = try await second.joinPairing(
+                deviceName: "Anna’s phone",
+                choice: .newContact,
+                packet: transfer(one.packet, .offer, from: first, to: second)
             )
-            let codeB = try await second.compare(
-                peer: transfer(offerA, .offer, from: first, to: second)
+            let review = try await first.receivePairing(
+                transfer(two.packet, .offer, from: second, to: first)
             )
-            #expect(codeA.groups == codeB.groups)
-            #expect(codeA.position == 1 && codeA.total == 2)
-            #expect(codeA.deviceName == "Anna’s phone")
-            #expect(codeB.deviceName == "Phone A")
-
-            let introA = try await first.introduce()
-            let introB = try await second.introduce()
-            let secondA = try await first.inspect(
-                introduction: transfer(introB, .introduction, from: second, to: first)
+            #expect(review.peerName == "Anna’s phone" && !review.peerVerified)
+            let three = try await first.confirmPairing(reason: "")
+            let answer = try await second.receivePairing(
+                transfer(three.packet, .confirmation, from: first, to: second)
             )
-            let secondB = try await second.inspect(
-                introduction: transfer(introA, .introduction, from: first, to: second)
+            #expect(answer.peerName == "Phone A" && answer.peerVerified)
+            let four = try await second.confirmPairing(reason: "")
+            let finish = try await first.receivePairing(
+                transfer(four.packet, .confirmation, from: second, to: first)
             )
-            #expect(secondA.groups == secondB.groups)
-            #expect(secondA.position == 2)
-
+            #expect(finish.stage == .finish)
             #expect(!(await first.hasContact()))
-            try await first.pair()
+            let five = try await first.confirmPairing(reason: "")
             #expect(await first.hasContact())
             #expect(!(await second.hasContact()))
+            let added = try await second.receivePairing(
+                transfer(five.packet, .confirmation, from: first, to: second)
+            )
+            #expect(added.stage == .complete && added.packet.isEmpty)
+            #expect(await second.hasContact())
         }
 
-        @Test func aWrongOfferIsRejectedAndEndsTheEngine() async throws {
-            _ = try await first.offer(deviceName: nil)
+        @Test func aWrongFirstCodeIsRejected() async throws {
             await #expect(throws: PairingFailure.rejected) {
-                _ = try await first.compare(peer: Data("not an offer".utf8))
+                _ = try await first.joinPairing(
+                    deviceName: nil,
+                    choice: .newContact,
+                    packet: Data("not a code".utf8)
+                )
             }
-            await #expect(throws: PairingFailure.failure) { try await first.pair() }
         }
 
-        @Test func aReaderOfTheOfferIgnoresAnIntroductionPart() async throws {
-            let offer = try await first.offer(deviceName: nil)
-            let parts = try first.qrParts(.introduction, bytes: offer)
+        /// A cancelled prompt closes the exchange of the core. A saved session reopens its journal,
+        /// so the same step stays.
+        @Test func aCancelledPromptKeepsTheStepOfASavedSession() async throws {
+            let signer = PromptFreeTrialSigner(cancelAt: 1)
+            let saved = TrialRequestSession(
+                signer: signer,
+                deviceName: "Phone A",
+                persistent: true,
+                engine: try await TrialEngines.persistent(
+                    signer: signer,
+                    journal: UITestJournal(),
+                    authorizationPrompts: 2
+                )
+            )
+            let one = try await saved.startPairing(deviceName: nil, choice: .newContact)
+            let two = try await second.joinPairing(
+                deviceName: nil,
+                choice: .newContact,
+                packet: one.packet
+            )
+            await #expect(throws: PairingFailure.rejected) {
+                _ = try await saved.receivePairing(Data("not a code".utf8))
+            }
+            #expect(try await saved.currentPairing() == one)
+            let review = try await saved.receivePairing(two.packet)
+            await #expect(throws: PairingFailure.cancelled) {
+                _ = try await saved.confirmPairing(reason: "")
+            }
+            #expect(try await saved.currentPairing() == review)
+        }
+
+        @Test func aReaderOfTheOfferIgnoresAConfirmationPart() async throws {
+            let one = try await first.startPairing(deviceName: nil, choice: .newContact)
+            let parts = try first.qrParts(.confirmation, bytes: one.packet)
             let reader = try second.qrReader(.offer)
             #expect(try reader.receive(parts.next()) == nil)
             #expect(try reader.progress().read == 0)

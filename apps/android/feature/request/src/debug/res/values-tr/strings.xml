@@ -23,7 +23,7 @@
     <string name="radio_scan">Diğer Android telefonun Bluetooth kodunu tarayın.</string>
     <string name="radio_wait">İki uygulamayı da açık tutun.</string>
     <string name="device_links">Cihazlarımı bağla</string>
-    <string name="device_steps">İki telefonu yüz yüze eşleştirin ve iki kodu da karşılaştırın. Yeni telefonda bir kanıt gönderin. Ana telefonda bağlantıyı imzalayıp yeni telefona geri gönderin. Ardından yeni telefonda “İmzalı bir bağlantı aç” düğmesine dokunun.</string>
+    <string name="device_steps">İki telefonu yüz yüze eşleştirin. Yeni telefonda bir kanıt gönderin. Ana telefonda bağlantıyı imzalayıp yeni telefona geri gönderin. Ardından yeni telefonda “İmzalı bir bağlantı aç” düğmesine dokunun.</string>
     <string name="device_link">Ana telefon: %1$s · %2$s\nBağlı telefon: %3$s · %4$s</string>
     <string name="device_resend">İmzalı bağlantıyı yeniden gönder</string>
     <string name="device_select">Önce Kişiler’de gereken telefonun kartındaki “İstekleri aç” düğmesine dokunun. Sonra Kişiler’e dönün ve bu bölümü yeniden açın.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Doğrulanmış dosyayı paylaş</string>
     <string name="replace_warning">Dosya eski telefonla eşleşiyor. Onu yalnızca o telefonun kişilerine gönderin. Alıcı o telefonu tanıyıp engelleyebilir. Çevrimdışı kişilerin dosyayı alıp uygulaması gerekir. Paylaşmak, telefonun engellendiğini teyit etmez.</string>
     <string name="replace_remaining">Yeniden eşleşilecek kişiler</string>
-    <string name="replace_compare">Her kişiyle yüz yüze buluşun. Yeni cihaz kimliğinizi gösterin ve iki kodu da iki telefonda karşılaştırın. Arşiv yeni bir eşleşmeyi doğrulayamaz.</string>
+    <string name="replace_compare">Her kişiyle yüz yüze buluşun. Yeni cihaz kimliğinizi gösterin ve iki telefonu yeniden eşleştirin. Arşiv yeni bir eşleşmeyi doğrulayamaz.</string>
     <string name="replace_done">Bu arşivden yeniden eşleşilecek başka kişi yok. Bu, eski telefonun engellendiğini teyit etmez.</string>
     <string name="circle_title">Güven çevresi</string>
     <string name="circle_guide">Yalnızca birbirini tanıyan kişileri ekleyin. Her telefonda aynı çevreyi kurun. Güven iptalinin olmaması, bir telefona hâlâ güvenildiğini kanıtlamaz.</string>

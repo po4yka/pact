@@ -23,7 +23,7 @@
     <string name="radio_scan">Skann Bluetooth-koden på den andre Android-telefonen.</string>
     <string name="radio_wait">Hold begge appene åpne.</string>
     <string name="device_links">Knytt sammen enhetene mine</string>
-    <string name="device_steps">Parkoble begge telefonene ved personlig møte og sammenlign begge kodene. Send et bevis på den nye telefonen. Signer tilknytningen på hovedtelefonen og send den tilbake til den nye telefonen. Trykk deretter på «Åpne en signert tilknytning» på den nye telefonen.</string>
+    <string name="device_steps">Parkoble begge telefonene ved personlig møte. Send et bevis på den nye telefonen. Signer tilknytningen på hovedtelefonen og send den tilbake til den nye telefonen. Trykk deretter på «Åpne en signert tilknytning» på den nye telefonen.</string>
     <string name="device_link">Hovedtelefon: %1$s · %2$s\nTilknyttet telefon: %3$s · %4$s</string>
     <string name="device_resend">Send den signerte tilknytningen på nytt</string>
     <string name="device_select">Trykk først på «Åpne forespørsler» i Kontakter, på kortet til telefonen du trenger. Gå deretter tilbake til Kontakter og åpne denne delen igjen.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Del den verifiserte filen</string>
     <string name="replace_warning">Filen samsvarer med den gamle telefonen. Send den bare til kontaktene til den telefonen. En mottaker kan identifisere og blokkere den telefonen. Kontakter som er frakoblet, må motta og ta i bruk filen. Deling bekrefter ikke en blokkering.</string>
     <string name="replace_remaining">Kontakter som må parkobles igjen</string>
-    <string name="replace_compare">Møt hver kontakt personlig. Vis den nye enhets-ID-en din og sammenlign begge kodene på begge telefonene. Arkivet kan ikke verifisere en ny parkobling.</string>
+    <string name="replace_compare">Møt hver kontakt personlig. Vis den nye enhets-ID-en din og parkoble de to telefonene på nytt. Arkivet kan ikke verifisere en ny parkobling.</string>
     <string name="replace_done">Ingen flere kontakter fra dette arkivet trenger parkobling. Dette bekrefter ikke at den gamle telefonen er blokkert.</string>
     <string name="circle_title">Tillitskrets</string>
     <string name="circle_guide">Ta bare med personer som kjenner hverandre. Sett opp den samme kretsen på hver telefon. At en tilbakekalling mangler, beviser ikke at en telefon fortsatt er betrodd.</string>

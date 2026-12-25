@@ -240,7 +240,7 @@
         }
 
         /// Ends the session of `failed`, also when a parallel failure already reopened it.
-        fileprivate func drop(_ failed: any TrialEngine) {
+        private func drop(_ failed: any TrialEngine) {
             let reopened = recovery.withLock { $0?.failed === failed }
             let current = engine.withLock { current -> (any TrialEngine)? in
                 guard reopened || current === failed else { return nil }
@@ -252,42 +252,69 @@
         }
     }
 
-    /// The pairing of the trial path (ADR-038). Pairing and the inbox share
-    /// the engine of the session. Each failure of a call ends the engine,
-    /// because the core closes the exchange.
+    /// The pairing of the trial path (ADR-049). Pairing and the inbox share
+    /// the engine of the session. A failure of a call closes the exchange of
+    /// the core, and a saved session reopens its journal with the last step.
     nonisolated extension TrialRequestSession: PairingSession {
         func normalizedDeviceName(_ raw: String) -> String? { TrialDeviceName.normalized(raw) }
 
-        func offer(deviceName chosen: String?) async throws(PairingFailure) -> Data {
+        func currentPairing() async throws(PairingFailure) -> PairingProgress? {
             if persistent, engine.withLock({ $0 == nil }) {
                 do { try await unlock(reason: ApprovalPromptReason.openJournal) } catch {
                     throw .failure
                 }
             }
+            return try await pairing { engine throws(TrialFailure) in
+                try await engine.currentPairing()
+            }
+        }
+
+        func startPairing(
+            deviceName chosen: String?,
+            choice: PairingChoice
+        ) async throws(PairingFailure) -> PairingProgress {
             let name = chosen ?? deviceName
             return try await pairing { engine throws(TrialFailure) in
-                try await engine.offer(deviceName: name)
+                try await engine.startPairing(deviceName: name, choice: choice)
             }
         }
 
-        func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
+        func joinPairing(
+            deviceName chosen: String?,
+            choice: PairingChoice,
+            packet: Data
+        ) async throws(PairingFailure) -> PairingProgress {
+            let name = chosen ?? deviceName
+            return try await pairing { engine throws(TrialFailure) in
+                try await engine.joinPairing(deviceName: name, choice: choice, packet: packet)
+            }
+        }
+
+        func receivePairing(_ packet: Data) async throws(PairingFailure) -> PairingProgress {
             try await pairing { engine throws(TrialFailure) in
-                PairingCode(try await engine.compare(peer: peer))
+                try await engine.receivePairing(packet)
             }
         }
 
-        func introduce() async throws(PairingFailure) -> Data {
-            try await pairing { engine throws(TrialFailure) in try await engine.introduce() }
-        }
-
-        func inspect(introduction: Data) async throws(PairingFailure) -> PairingCode {
-            try await pairing { engine throws(TrialFailure) in
-                PairingCode(try await engine.inspect(introduction: introduction))
+        func confirmPairing(reason: String) async throws(PairingFailure) -> PairingProgress {
+            let (_, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
+            signer.begin(TrialDecisionContext(reasons: [1: reason], steps: continuation))
+            defer { continuation.finish() }
+            do throws(PairingFailure) {
+                let next = try await pairing { engine throws(TrialFailure) in
+                    try await engine.confirmPairing()
+                }
+                _ = signer.finish()
+                return next
+            } catch {
+                let failure = signer.finish()
+                guard error != .outcomeUnknown, let failure else { throw error }
+                throw failure == .cancelled ? .cancelled : .failure
             }
         }
 
-        func pair() async throws(PairingFailure) {
-            try await pairing { engine throws(TrialFailure) in try await engine.pair() }
+        func closePairing() async throws(PairingFailure) {
+            try await pairing { engine throws(TrialFailure) in try await engine.closePairing() }
         }
 
         func qrParts(_ message: PairingMessage, bytes: Data) throws(PairingFailure) -> any QrParts {
@@ -318,7 +345,7 @@
             do {
                 return try await body(engine)
             } catch {
-                drop(engine)
+                await replace(engine, after: error)
                 throw PairingFailure(error)
             }
         }
@@ -386,20 +413,11 @@
         init(_ failure: TrialFailure) {
             switch failure {
             case .rejected: self = .rejected
+            case .unavailable: self = .unavailable
+            case .cancelled: self = .cancelled
             case .outcomeUnknown: self = .outcomeUnknown
             default: self = .failure
             }
-        }
-    }
-
-    nonisolated extension PairingCode {
-        init(_ code: TrialComparisonCode) {
-            self.init(
-                position: code.position,
-                total: code.total,
-                groups: code.groups,
-                deviceName: code.deviceName
-            )
         }
     }
 
@@ -413,7 +431,7 @@
         init(_ message: PairingMessage) {
             switch message {
             case .offer: self = .offer
-            case .introduction: self = .introduction
+            case .confirmation: self = .confirmation
             }
         }
     }

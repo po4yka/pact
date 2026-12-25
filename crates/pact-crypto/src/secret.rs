@@ -3,6 +3,7 @@
 //! The secret buffer type of the core (`INVARIANTS.md`, invariant 10;
 //! `docs/ARCHITECTURE.md` §15.7).
 
+use p256::elliptic_curve::ctutils::CtEq;
 use pact_types::ErrorCategory;
 use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
 
@@ -73,6 +74,13 @@ impl SecretBytes {
     #[must_use]
     pub fn expose_secret_mut(&mut self) -> &mut [u8] {
         &mut self.bytes
+    }
+
+    /// Compares the secret with other bytes. The time of the comparison does
+    /// not depend on the content, only on the lengths.
+    #[must_use]
+    pub fn matches(&self, other: &[u8]) -> bool {
+        self.bytes.as_slice().ct_eq(other).to_bool()
     }
 
     /// The length of the secret in bytes. The length is not secret.

@@ -9,8 +9,8 @@
 //! crate or `hpke`.
 //!
 //! The crate copies the contact check of the Stage B crate
-//! (`tools/compatibility/approval-exchange`): the candidate pairing and the
-//! capsules. It adds the confirmation of a payment claim. The other Stage B
+//! (`tools/compatibility/approval-exchange`) with the capsules. The pairing in
+//! person follows ADR-049. It adds the confirmation of a payment claim. The other Stage B
 //! tests cover quorum, second-device admission, attestation, and recipient
 //! key rotation. A candidate store is separate from release data.
 //!
@@ -35,6 +35,8 @@ mod identity;
 mod introduction;
 pub use introduction::TrialIntroduction;
 mod journal;
+mod meeting;
+pub use meeting::{TrialPairing, TrialPairingChoice, TrialPairingStage, TrialPermission};
 mod persistent;
 mod recovery;
 pub use recovery::{TrialRecoveryKind, TrialRecoveryTask};
@@ -72,7 +74,7 @@ pub use archive::{
 };
 pub use devices::TrialDeviceLink;
 pub use error::TrialError;
-pub use exchange::{TrialComparison, TrialContact, TrialExchange, TrialIntent};
+pub use exchange::{TrialContact, TrialExchange, TrialIntent};
 pub use model::{
     TrialContactLink, TrialDecision, TrialFactStatus, TrialFactSubject, TrialFreshnessProfile,
     TrialIntentKind, TrialKeyDataStatus, TrialResult, TrialResultFact, TrialReview,

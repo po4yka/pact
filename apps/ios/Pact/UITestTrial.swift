@@ -130,20 +130,22 @@
             }
         }
 
-        /// Both devices compare both codes, as in person.
-        private static func pair(_ a: any TrialEngine, _ b: any TrialEngine)
-            async throws(TrialFailure)
-        {
-            let offerA = try await a.offer(deviceName: TrialDeviceName.fallback)
-            let offerB = try await b.offer(deviceName: UITestPairingPeer.deviceName)
-            _ = try await a.compare(peer: offerB)
-            _ = try await b.compare(peer: offerA)
-            let introA = try await a.introduce()
-            let introB = try await b.introduce()
-            _ = try await a.inspect(introduction: introB)
-            _ = try await b.inspect(introduction: introA)
-            try await a.pair()
-            try await b.pair()
+        /// The five codes of a pairing in person.
+        static func pair(_ a: any TrialEngine, _ b: any TrialEngine) async throws(TrialFailure) {
+            let first = try await a.startPairing(
+                deviceName: TrialDeviceName.fallback,
+                choice: .newContact
+            )
+            let second = try await b.joinPairing(
+                deviceName: UITestPairingPeer.deviceName,
+                choice: .newContact,
+                packet: first.packet
+            )
+            _ = try await a.receivePairing(second.packet)
+            _ = try await b.receivePairing(try await a.confirmPairing().packet)
+            _ = try await a.receivePairing(try await b.confirmPairing().packet)
+            _ = try await b.receivePairing(try await a.confirmPairing().packet)
+            try await a.closePairing()
         }
     }
 
@@ -159,7 +161,7 @@
 
     /// A trial signer with software keys and no system prompt. Only the UI
     /// tests and the unit tests use it.
-    nonisolated final class PromptFreeTrialSigner: TrialDecisionSigner {
+    nonisolated final class PromptFreeTrialSigner: TrialDecisionSigner, TrialManagementSigner {
         private struct Keys {
             let classic: P256.Signing.PrivateKey
             let quantum: MLDSA87.PrivateKey
@@ -167,7 +169,7 @@
 
         private struct State {
             var keys: Keys?
-            var management: TrialKeys?
+            var management: Keys?
             var decision: TrialDecisionContext?
             var retired = false
             var failure: ApprovalError?
@@ -188,44 +190,59 @@
             }
         }
 
-        func approvalKeys() throws(TrialFailure) -> TrialKeys {
-            let keys = try keys()
-            return TrialKeys(
-                classic: keys.classic.publicKey.x963Representation,
-                quantum: keys.quantum.publicKey.rawRepresentation
-            )
-        }
+        func approvalKeys() throws(TrialFailure) -> TrialKeys { Self.public(try keys(\.keys)) }
 
         func managementKeys() throws(TrialFailure) -> TrialKeys {
-            if let keys = state.withLock({ $0.management }) { return keys }
-            do {
-                let keys = TrialKeys(
-                    classic: P256.Signing.PrivateKey().publicKey.x963Representation,
-                    quantum: try MLDSA87.PrivateKey().publicKey.rawRepresentation
-                )
-                state.withLock { $0.management = keys }
-                return keys
-            } catch {
-                throw .unavailable
-            }
+            Self.public(try keys(\.management))
         }
 
         func signClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try classic(message, step: step, keys: \.keys)
+        }
+
+        func signQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try quantum(message, step: step, keys: \.keys)
+        }
+
+        func managementClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+        { try classic(message, step: step, keys: \.management) }
+
+        func managementQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+        { try quantum(message, step: step, keys: \.management) }
+
+        private func classic(
+            _ message: Data,
+            step: AuthorizationStep,
+            keys path: WritableKeyPath<State, Keys?>
+        ) throws(TrialFailure) -> Data {
             try authorize(step)
             do {
-                return try keys().classic.signature(for: message).derRepresentation
+                return try keys(path).classic.signature(for: message).derRepresentation
             } catch {
                 throw .unavailable
             }
         }
 
-        func signQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+        private func quantum(
+            _ message: Data,
+            step: AuthorizationStep,
+            keys path: WritableKeyPath<State, Keys?>
+        ) throws(TrialFailure) -> Data {
             try authorize(step)
             do {
-                return try keys().quantum.signature(for: message)
+                return try keys(path).quantum.signature(for: message)
             } catch {
                 throw .unavailable
             }
+        }
+
+        private static func `public`(_ keys: Keys) -> TrialKeys {
+            TrialKeys(
+                classic: keys.classic.publicKey.x963Representation,
+                quantum: keys.quantum.publicKey.rawRepresentation
+            )
         }
 
         func begin(_ decision: TrialDecisionContext) {
@@ -251,14 +268,14 @@
             if held { released.signal() }
         }
 
-        private func keys() throws(TrialFailure) -> Keys {
-            if let keys = state.withLock({ $0.keys }) { return keys }
+        private func keys(_ path: WritableKeyPath<State, Keys?>) throws(TrialFailure) -> Keys {
+            if let keys = state.withLock({ $0[keyPath: path] }) { return keys }
             do {
                 let keys = Keys(
                     classic: P256.Signing.PrivateKey(),
                     quantum: try MLDSA87.PrivateKey()
                 )
-                state.withLock { $0.keys = keys }
+                state.withLock { $0[keyPath: path] = keys }
                 return keys
             } catch {
                 throw .unavailable

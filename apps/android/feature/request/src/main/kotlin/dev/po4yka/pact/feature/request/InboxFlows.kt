@@ -4,11 +4,18 @@ package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestSession
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+
+/**
+ * How a pairing ended. [locked] is true after a failure, which locks the session. [added] is the
+ * device ID of the contact that the pairing added.
+ */
+internal class PairingEnd(val locked: Boolean, val added: String?)
 
 /** Owns the child jobs of the pairing and review screens for one inbox. */
 internal class InboxFlows(private val session: RequestSession, private val scope: CoroutineScope) {
@@ -16,12 +23,9 @@ internal class InboxFlows(private val session: RequestSession, private val scope
     private var pairingScope: CoroutineScope? = null
     private var pairing: PairingModel? = null
 
-    val pairingSaved: Boolean
-        get() = pairing?.state?.value?.step == PairingStep.Waiting
-
-    /** True while a lock of the session loses the work of both people. */
-    val pairingInProgress: Boolean
-        get() = pairing?.state?.value?.step?.inProgress == true
+    /** True when a lock pauses the pairing. */
+    val pausesPairing: Boolean
+        get() = pairing?.pauses == true
 
     private fun childScope(): CoroutineScope =
         CoroutineScope(scope.coroutineContext + SupervisorJob(scope.coroutineContext[Job]))
@@ -31,6 +35,7 @@ internal class InboxFlows(private val session: RequestSession, private val scope
         restart: () -> Unit,
         uncertain: () -> Unit,
         lockSession: () -> Unit,
+        contacts: List<SavedContact> = emptyList(),
         deviceName: DeviceNameDraft? = null,
     ): RequestRoute.Pairing {
         val flowScope = childScope()
@@ -39,6 +44,7 @@ internal class InboxFlows(private val session: RequestSession, private val scope
                 session,
                 flowScope,
                 exit,
+                contacts,
                 restart = restart,
                 uncertain = uncertain,
                 lockSession = lockSession,
@@ -46,6 +52,7 @@ internal class InboxFlows(private val session: RequestSession, private val scope
             )
         pairingScope = flowScope
         pairing = flow
+        flow.resume()
         return RequestRoute.Pairing(flow)
     }
 
@@ -58,11 +65,16 @@ internal class InboxFlows(private val session: RequestSession, private val scope
         return RequestRoute.Review(request, flow)
     }
 
-    fun stopPairing() {
-        pairing?.close()
+    fun stopPairing(): PairingEnd {
+        val flow = pairing
+        flow?.close()
         pairing = null
         pairingScope?.cancel()
         pairingScope = null
+        return PairingEnd(
+            locked = flow?.state?.value?.step == PairingStep.Stopped,
+            added = flow?.added,
+        )
     }
 
     fun stopReview() {

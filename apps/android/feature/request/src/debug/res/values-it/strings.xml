@@ -23,7 +23,7 @@
     <string name="radio_scan">Scansiona il codice Bluetooth dell’altro telefono Android.</string>
     <string name="radio_wait">Tenete aperte entrambe le app.</string>
     <string name="device_links">Collega i miei dispositivi</string>
-    <string name="device_steps">Fai l’abbinamento dei due telefoni di persona e confronta entrambi i codici. Sul nuovo telefono, invia una prova. Sul telefono principale, firma il collegamento e rimandalo al nuovo telefono. Poi, sul nuovo telefono, tocca “Apri un collegamento firmato”.</string>
+    <string name="device_steps">Fai l’abbinamento dei due telefoni di persona. Sul nuovo telefono, invia una prova. Sul telefono principale, firma il collegamento e rimandalo al nuovo telefono. Poi, sul nuovo telefono, tocca “Apri un collegamento firmato”.</string>
     <string name="device_link">Telefono principale: %1$s · %2$s\nTelefono collegato: %3$s · %4$s</string>
     <string name="device_resend">Invia di nuovo il collegamento firmato</string>
     <string name="device_select">Per prima cosa, in Contatti, tocca “Apri richieste” sulla scheda del telefono che ti serve. Poi torna in Contatti e apri di nuovo questa sezione.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Condividi il file verificato</string>
     <string name="replace_warning">Il file corrisponde al vecchio telefono. Invialo solo ai contatti di quel telefono. Chi lo riceve può identificare e bloccare quel telefono. I contatti offline devono ricevere e applicare il file. La condivisione non conferma un blocco.</string>
     <string name="replace_remaining">Contatti con cui rifare l’abbinamento</string>
-    <string name="replace_compare">Incontra ogni contatto di persona. Mostra il tuo nuovo ID dispositivo e confrontate entrambi i codici su entrambi i telefoni. L’archivio non può verificare un nuovo abbinamento.</string>
+    <string name="replace_compare">Incontra ogni contatto di persona. Mostra il tuo nuovo ID dispositivo e abbina di nuovo i due telefoni. L’archivio non può verificare un nuovo abbinamento.</string>
     <string name="replace_done">Non ci sono altri contatti di questo archivio con cui rifare l’abbinamento. Questo non conferma un blocco del vecchio telefono.</string>
     <string name="circle_title">Cerchia di fiducia</string>
     <string name="circle_guide">Includi solo persone che si conoscono tra loro. Configurate la stessa cerchia su ogni telefono. L’assenza di una revoca non dimostra che un telefono sia ancora attendibile.</string>

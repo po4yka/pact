@@ -14,6 +14,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.po4yka.pact.core.ffi.PairingStage
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertFalse
@@ -51,9 +52,9 @@ class InboxDisplayTest {
     }
 
     @Test
-    fun theScreenStaysOnOnlyWhileTheUserComparesTwoPhones() {
+    fun theScreenStaysOnOnlyWhileTwoPhonesPair() {
         val state = mutableStateOf(PairingState(PairingStep.Start))
-        val actions = PairingActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+        val actions = PairingActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {})
         lateinit var view: View
         compose.setContent {
             view = LocalView.current
@@ -68,9 +69,10 @@ class InboxDisplayTest {
             }
         }
         compose.runOnIdle { assertFalse(view.keepScreenOn) }
-        state.value = PairingState(PairingStep.Show(1, scanned = false), part = "Offer|A|0")
+        state.value =
+            PairingState(PairingStep.Show(pairingProgress(PairingStage.Offer)), part = "Offer|A1|0")
         compose.runOnIdle { assertTrue(view.keepScreenOn) }
-        state.value = PairingState(PairingStep.Waiting)
+        state.value = PairingState(PairingStep.Added(pairingProgress(PairingStage.Complete, false)))
         compose.runOnIdle { assertFalse(view.keepScreenOn) }
     }
 }

@@ -3,6 +3,25 @@
 #if DEBUG && canImport(PactTrialRustFFI)
     internal import Foundation
     internal import PactTrialBindings
+    internal import Synchronization
+
+    /// The journal of a session that nothing keeps after its end.
+    final class MemoryJournal: TrialJournal {
+        private let state = Mutex(Data())
+        private let boot = UUID().uuidString
+
+        func load() throws -> Data { state.withLock { $0 } }
+
+        func commit(expected: Data, next: Data) throws {
+            try state.withLock {
+                guard $0 == expected else { throw TrialFailure.stale }
+                $0 = next
+            }
+        }
+
+        func bootID() -> String { boot }
+        func close() {}
+    }
 
     final class JournalBridge: TrialStore {
         private let journal: any TrialJournal

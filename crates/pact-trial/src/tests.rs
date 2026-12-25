@@ -1,19 +1,18 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! Tests of the candidate pairing and capsule of the trial path.
+//! Tests of the capsules, the requests and the replies of the trial path.
 
 mod payments;
 mod persistence;
 
 use crate::{
-    TrialClock, TrialComparison, TrialDecision, TrialError, TrialExchange, TrialFactStatus,
-    TrialFactSubject, TrialIntent, TrialNative, TrialPublicKeys, TrialStep, TrialTrustState,
-    error::Result,
-    name_tests::{name, same},
+    TrialClock, TrialDecision, TrialError, TrialExchange, TrialFactStatus, TrialFactSubject,
+    TrialIntent, TrialManagement, TrialNative, TrialPairing, TrialPairingChoice, TrialPublicKeys,
+    TrialQrKind, TrialStep, TrialTrustState, error::Result, name_tests::name,
 };
 use ml_dsa::{MlDsa87, SigningKey};
 use p256::ecdsa::{Signature, signature::Signer};
-use pact_protocol::binding::Direction;
+use pact_protocol::{CriticalText, binding::Direction};
 use std::sync::{
     Arc, Mutex, OnceLock,
     atomic::{AtomicBool, AtomicU64, Ordering},
@@ -101,22 +100,24 @@ impl TrialNative for FakeNative {
     }
 }
 
+fn native(i: u8, clock: &Clock, log: &SignLog, hooks: &Arc<Hooks>) -> Box<FakeNative> {
+    Box::new(FakeNative {
+        management: p256::ecdsa::SigningKey::from_slice(&[i.wrapping_add(16); 32]).unwrap(),
+        management_pq: SigningKey::<MlDsa87>::from_seed(&[i.wrapping_add(16); 32].into()),
+        key: p256::ecdsa::SigningKey::from_slice(&[i; 32]).unwrap(),
+        pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
+        clock: Arc::clone(clock),
+        log: Arc::clone(log),
+        hooks: Arc::clone(hooks),
+    })
+}
+
 fn device_with(i: u8, prompts: u8, clock: &Clock) -> (Arc<TrialExchange>, SignLog, Arc<Hooks>) {
     let log = SignLog::default();
     let hooks = Arc::new(Hooks::default());
-    let exchange = TrialExchange::new(
-        Box::new(FakeNative {
-            management: p256::ecdsa::SigningKey::from_slice(&[i.wrapping_add(16); 32]).unwrap(),
-            management_pq: SigningKey::<MlDsa87>::from_seed(&[i.wrapping_add(16); 32].into()),
-            key: p256::ecdsa::SigningKey::from_slice(&[i; 32]).unwrap(),
-            pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
-            clock: Arc::clone(clock),
-            log: Arc::clone(&log),
-            hooks: Arc::clone(&hooks),
-        }),
-        prompts,
-    )
-    .unwrap();
+    let store = Box::new(persistence::Store::default());
+    let exchange =
+        TrialExchange::persistent(native(i, clock, &log, &hooks), prompts, store).unwrap();
     let exchange = Arc::new(exchange);
     hooks.exchange.set(Arc::clone(&exchange)).ok();
     (exchange, log, hooks)
@@ -126,101 +127,68 @@ pub(crate) fn device(i: u8) -> Arc<TrialExchange> {
     device_with(i, 1, &Clock::default()).0
 }
 
-fn compared() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
-    let a = device(1);
-    let b = device(2);
-    let ac = a.offer(name("a")).unwrap();
-    let bc = b.offer(name("b")).unwrap();
-    same(&a.compare(bc).unwrap(), &b.compare(ac).unwrap());
-    (a, b)
+/// The management keys of the test device `i`.
+pub(crate) fn signer(i: u8) -> Box<dyn TrialManagement> {
+    native(i, &Clock::default(), &SignLog::default(), &Arc::default())
 }
 
-fn inspected() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
-    let (a, b) = compared();
-    let ai = a.introduce().unwrap();
-    let bi = b.introduce().unwrap();
-    same(&a.inspect(bi).unwrap(), &b.inspect(ai).unwrap());
-    (a, b)
+impl TrialExchange {
+    /// Makes the local identity without a pairing.
+    pub(crate) fn create_identity(&self, name: String) {
+        let name = CriticalText::new(name).unwrap();
+        self.run(|s| s.offer(self, &name)).unwrap();
+    }
+}
+
+/// One phone of a pairing in person.
+struct Side<'a> {
+    exchange: &'a TrialExchange,
+    signer: &'a dyn Fn() -> Box<dyn TrialManagement>,
+    name: String,
+    choice: TrialPairingChoice,
+}
+
+impl<'a> Side<'a> {
+    fn new(
+        exchange: &'a TrialExchange,
+        signer: &'a dyn Fn() -> Box<dyn TrialManagement>,
+        name: String,
+    ) -> Self {
+        Self {
+            exchange,
+            signer,
+            name,
+            choice: TrialPairingChoice::NewContact,
+        }
+    }
+
+    fn confirm(&self) -> Result<TrialPairing> {
+        self.exchange.confirm_pairing((self.signer)())
+    }
+}
+
+/// Sends the bytes of a code without a change.
+fn direct(_: TrialQrKind, packet: Vec<u8>) -> Vec<u8> {
+    packet
+}
+
+/// Runs the five codes of a pairing in person. Returns the relationship.
+fn meet(a: &Side<'_>, b: &Side<'_>, scan: fn(TrialQrKind, Vec<u8>) -> Vec<u8>) -> Result<Vec<u8>> {
+    let offer = |view: TrialPairing| scan(TrialQrKind::Offer, view.packet);
+    let signed = |view: TrialPairing| scan(TrialQrKind::Confirmation, view.packet);
+    let (one, two) = (a.exchange, b.exchange);
+    let first = one.start_pairing(a.name.clone(), a.choice.clone())?;
+    let second = two.join_pairing(b.name.clone(), b.choice.clone(), offer(first))?;
+    one.receive_pairing(offer(second))?;
+    two.receive_pairing(signed(a.confirm()?))?;
+    one.receive_pairing(signed(b.confirm()?))?;
+    let done = two.receive_pairing(signed(a.confirm()?))?;
+    Ok(done.contact.ok_or(TrialError::Rejected)?.relationship_id)
 }
 
 fn paired() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
-    let (a, b) = inspected();
-    a.pair().unwrap();
-    b.pair().unwrap();
-    (a, b)
-}
-
-#[test]
-fn two_devices_pair_and_see_the_same_codes() {
-    let a = device(1);
-    let b = device(2);
-    let ac = a.offer(name("a")).unwrap();
-    let bc = b.offer(name("b")).unwrap();
-    let code = a.compare(bc).unwrap();
-    same(&code, &b.compare(ac).unwrap());
-    assert_eq!((code.position, code.total, code.groups.len()), (1, 2, 16));
-    assert!(a.contact().unwrap().is_none());
-    let ai = a.introduce().unwrap();
-    let bi = b.introduce().unwrap();
-    let first: TrialComparison = a.inspect(bi).unwrap();
-    same(&first, &b.inspect(ai).unwrap());
-    assert_eq!(
-        (first.position, first.total, first.groups.len()),
-        (2, 2, 16)
-    );
-    assert!(first.groups.iter().all(|g| g.len() == 8));
-    assert!(a.contact().unwrap().is_none());
-    a.pair().unwrap();
-    b.pair().unwrap();
-    let ca = a.contact().unwrap().unwrap();
-    let cb = b.contact().unwrap().unwrap();
-    assert_ne!(ca.device_id, cb.device_id);
-    assert_eq!(
-        (ca.device_name.as_str(), cb.device_name.as_str()),
-        ("Phone B", "Phone A")
-    );
-    assert_eq!(code.device_name, "Phone B");
-    assert_eq!(first.device_name, "Phone B");
-    assert_eq!(ca.relationship_id, cb.relationship_id);
-    assert_eq!((ca.trust_version, ca.trust_hash.len()), (1, 64));
-}
-
-#[test]
-fn rejects_the_own_offer_and_closes_the_exchange() {
-    let a = device(1);
-    let own = a.offer(name("a")).unwrap();
-    assert_eq!(a.compare(own).unwrap_err(), TrialError::Rejected);
-    assert_eq!(a.introduce().unwrap_err(), TrialError::Cancelled);
-}
-
-#[test]
-fn rejects_a_second_use_of_a_step() {
-    let (a, _b) = compared();
-    assert_eq!(a.pair().unwrap_err(), TrialError::Stale);
-    let (c, d) = inspected();
-    c.pair().unwrap();
-    assert_eq!(c.pair().unwrap_err(), TrialError::Stale);
-    assert!(d.contact().unwrap().is_none());
-}
-
-#[test]
-fn rejects_a_changed_introduction() {
-    let (a, b) = compared();
-    let _ = a.introduce().unwrap();
-    let mut bi = b.introduce().unwrap();
-    let last = bi.len() - 1;
-    bi[last] ^= 1;
-    assert_eq!(a.inspect(bi).unwrap_err(), TrialError::Rejected);
-}
-
-#[test]
-fn rejects_an_introduction_for_another_pairing() {
-    let (a, b) = compared();
-    let (_c, d) = compared();
-    let _ = a.introduce().unwrap();
-    let _ = b.introduce().unwrap();
-    let foreign = d.introduce().unwrap();
-    assert_eq!(a.inspect(foreign).unwrap_err(), TrialError::Rejected);
+    let f = flow(1);
+    (f.a, f.b)
 }
 
 fn open_as(
@@ -319,14 +287,15 @@ fn flow(prompts: u8) -> Flow {
     let clock = Clock::default();
     let (a, a_log, a_hooks) = device_with(1, prompts, &clock);
     let (b, b_log, _) = device_with(2, prompts, &clock);
-    let ac = a.offer(name("a")).unwrap();
-    let bc = b.offer(name("b")).unwrap();
-    same(&a.compare(bc).unwrap(), &b.compare(ac).unwrap());
-    let ai = a.introduce().unwrap();
-    let bi = b.introduce().unwrap();
-    same(&a.inspect(bi).unwrap(), &b.inspect(ai).unwrap());
-    a.pair().unwrap();
-    b.pair().unwrap();
+    meet(
+        &Side::new(&a, &|| signer(1), name("a")),
+        &Side::new(&b, &|| signer(2), name("b")),
+        direct,
+    )
+    .unwrap();
+    for log in [&a_log, &b_log] {
+        log.lock().unwrap().clear();
+    }
     Flow {
         a,
         b,
@@ -441,7 +410,7 @@ fn a_replayed_reply_is_rejected() {
         f.b.decide(review.operation_id, TrialDecision::Approve)
             .unwrap();
     f.a.accept(reply.clone()).unwrap();
-    assert_eq!(f.a.accept(reply).unwrap_err(), TrialError::Rejected);
+    assert_eq!(f.a.accept(reply).unwrap_err(), TrialError::Stale);
 }
 
 #[test]
@@ -511,18 +480,8 @@ fn a_claim_confirmation_without_terms_keeps_the_exchange_open() {
 #[test]
 fn a_prompt_count_other_than_one_or_two_is_rejected() {
     for count in [0, 3] {
-        let result = TrialExchange::new(
-            Box::new(FakeNative {
-                management: p256::ecdsa::SigningKey::from_slice(&[9; 32]).unwrap(),
-                management_pq: SigningKey::<MlDsa87>::from_seed(&[9; 32].into()),
-                key: p256::ecdsa::SigningKey::from_slice(&[8; 32]).unwrap(),
-                pq: SigningKey::<MlDsa87>::from_seed(&[8; 32].into()),
-                clock: Clock::default(),
-                log: SignLog::default(),
-                hooks: Arc::default(),
-            }),
-            count,
-        );
+        let native = native(8, &Clock::default(), &SignLog::default(), &Arc::default());
+        let result = TrialExchange::new(native, count);
         assert_eq!(result.err(), Some(TrialError::Rejected));
     }
 }
@@ -624,31 +583,34 @@ fn another_decision_after_a_commit_keeps_the_committed_reply() {
 }
 
 /// Sends bytes through the animated QR transport, as a camera reads them.
-fn through_qr(kind: crate::TrialQrKind, bytes: Vec<u8>) -> Vec<u8> {
+fn through_qr(kind: TrialQrKind, bytes: Vec<u8>) -> Vec<u8> {
     let encoder = crate::TrialQrEncoder::new(kind, bytes).unwrap();
     let decoder = crate::TrialQrDecoder::new(kind);
-    let complete = (0..100).any(|_| {
+    let complete = (0..200).any(|_| {
         decoder
             .receive(encoder.next_part().unwrap())
             .unwrap()
             .complete
     });
-    assert!(complete, "the transfer did not complete in 100 parts");
+    assert!(complete, "the transfer did not complete in 200 parts");
     decoder.message().unwrap().unwrap()
 }
 
 #[test]
 fn two_devices_pair_through_animated_qr_codes() {
-    use crate::TrialQrKind::{Introduction, Offer};
-    let a = device(1);
-    let b = device(2);
-    let ac = through_qr(Offer, a.offer(name("a")).unwrap());
-    let bc = through_qr(Offer, b.offer(name("b")).unwrap());
-    same(&a.compare(bc).unwrap(), &b.compare(ac).unwrap());
-    let ai = through_qr(Introduction, a.introduce().unwrap());
-    let bi = through_qr(Introduction, b.introduce().unwrap());
-    same(&a.inspect(bi).unwrap(), &b.inspect(ai).unwrap());
-    a.pair().unwrap();
-    b.pair().unwrap();
-    assert!(a.contact().unwrap().is_some());
+    let (a, b) = (device(1), device(2));
+    meet(
+        &Side::new(&a, &|| signer(1), name("a")),
+        &Side::new(&b, &|| signer(2), name("b")),
+        through_qr,
+    )
+    .unwrap();
+    let (ca, cb) = (a.contact().unwrap().unwrap(), b.contact().unwrap().unwrap());
+    assert_eq!(
+        (ca.device_name.as_str(), cb.device_name.as_str()),
+        ("Phone B", "Phone A")
+    );
+    assert_ne!(ca.device_id, cb.device_id);
+    assert_eq!(ca.relationship_id, cb.relationship_id);
+    assert_eq!((ca.trust_version, ca.trust_hash.len()), (1, 64));
 }

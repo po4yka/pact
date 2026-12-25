@@ -15,7 +15,7 @@ crate-type = ["lib"]
 
 [dependencies]
 pact-transport.workspace = true
-pact-trust.workspace = true
+pact-trust = { workspace = true, features = ["trial"] }
 pact-types.workspace = true
 pact-codec.workspace = true
 pact-crypto.workspace = true

@@ -12,19 +12,20 @@
 //! [`PreparedApproval`] (`docs/ARCHITECTURE.md` §15.5), the typed values of
 //! its terms (critical text, amounts with the formatting rules of
 //! `docs/DESIGN.md` §6.1, and payment details), the candidate request payload
-//! [`ApprovalRequest`], and its signed object [`SignedRequest`]. The capsule,
-//! the contact store, and the operation states are not implemented. The protocol is
-//! not frozen (`docs/ARCHITECTURE.md` §18.1).
+//! [`ApprovalRequest`], and its signed object [`SignedRequest`]. The module
+//! [`pairing`] has the candidate messages of a pairing in person and their
+//! checks. The capsule, the contact store, and the operation states are not
+//! implemented. The protocol is not frozen (`docs/ARCHITECTURE.md` §18.1).
 
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
 mod action;
-pub mod comparison;
 pub mod confirmation;
 pub mod decision;
 mod money;
 mod outcome;
+pub mod pairing;
 mod payment;
 mod request;
 mod review;

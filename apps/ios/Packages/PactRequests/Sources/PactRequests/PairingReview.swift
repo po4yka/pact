@@ -1,0 +1,141 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import PactCoreFFI
+import PactDesign
+import SwiftUI
+
+/// The confirmation before this phone signs. It names the other phone, the
+/// contact whose earlier relationship ends, and each permitted request. The
+/// phone that started comes here two times: the second time, the other phone
+/// is verified.
+struct PairingReviewStep: View {
+    let model: PairingModel
+    let progress: PairingProgress
+    let titleFocused: AccessibilityFocusState<Bool>.Binding
+
+    var body: some View {
+        PairingPage {
+            PairingCard {
+                Text(requestsText("Add this contact?"))
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityFocused(titleFocused)
+                    .accessibilityIdentifier("pairing.title")
+                PairingNoticeText(notice: model.notice)
+                PairingPeerName(progress: progress)
+                if let name = progress.replacedName {
+                    PairingEffect(name: name, blocks: progress.blocksReplaced)
+                }
+                Text(
+                    requestsText(
+                        "Continue only if you scanned the codes directly from the phone of the person in front of you."
+                    )
+                )
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("pairing.review.person")
+            }
+            PairingRights(permissions: progress.permissions)
+            Text(requestsText("Confirmations on this phone: \(progress.prompts)"))
+                .accessibilityIdentifier("pairing.review.prompts")
+            PairingButton(
+                title: requestsText("Confirm the pairing"),
+                prominent: true,
+                identifier: "pairing.review.confirm"
+            ) { Task { await model.confirm() } }
+            .disabled(model.busy)
+        }
+        .foregroundStyle(Color(uiColor: .label))
+    }
+}
+
+/// Each request that the pairing permits, for both phones.
+private struct PairingRights: View {
+    let permissions: [PairingPermission]
+
+    var body: some View {
+        PairingCard {
+            Text(
+                requestsText(
+                    "You can send each other these requests. Each answer needs a confirmation on the phone that answers."
+                )
+            )
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("pairing.review.rights")
+            ForEach(permissions, id: \.intent) { permission in
+                Divider()
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(permission.intent.title).font(.headline)
+                    if permission.deferred {
+                        Text(requestsText("An answer within 24 hours is possible"))
+                            .font(.subheadline)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}
+
+/// The name in the offer of the other phone, and whether its keys are checked. Before that, a
+/// person between the two phones can change the name.
+struct PairingPeerName: View {
+    let progress: PairingProgress
+
+    var body: some View {
+        if let name = progress.peerName?.isolated {
+            Text(
+                progress.peerVerified
+                    ? requestsText("Pact checked the keys of the phone “\(name)”.")
+                    : requestsText(
+                        "The other phone gave the name “\(name)”. Pact has not checked its keys yet."
+                    )
+            )
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier(
+                progress.peerVerified ? "pairing.name.verified" : "pairing.name"
+            )
+        }
+    }
+}
+
+/// Why the same step is on the screen again.
+struct PairingNoticeText: View {
+    let notice: PairingNotice?
+
+    var body: some View {
+        if let notice {
+            Label {
+                Text(text(notice)).fixedSize(horizontal: false, vertical: true)
+            } icon: {
+                Image(systemName: "exclamationmark.triangle").accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(Color(uiColor: .label))
+            .accessibilityIdentifier("pairing.notice")
+        }
+    }
+
+    private func text(_ notice: PairingNotice) -> LocalizedStringResource {
+        switch notice {
+        case .code:
+            requestsText(
+                "This code does not fit this step. Scan the code that the other phone shows now."
+            )
+        case .person:
+            requestsText(
+                "Pact cannot use this code with the selected answer. Check who you are pairing with, then scan the first code again."
+            )
+        case .offer:
+            requestsText(
+                "This code does not fit this step or your answer. Scan the code that the other phone shows now. If you see this message again, close the pairing, check who you are pairing with, and start again."
+            )
+        case .refused:
+            requestsText(
+                "Pact cannot start a pairing with this answer. The contact is part of a link between two phones, or this phone has no space for one more contact. Select another answer, or remove a contact first."
+            )
+        case .cancelled:
+            requestsText("The system prompt was canceled. Try again when you are ready.")
+        }
+    }
+}

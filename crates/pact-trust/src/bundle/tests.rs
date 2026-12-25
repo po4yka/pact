@@ -1,0 +1,182 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use super::*;
+
+/// The points G, 2G and 3G of P-256.
+const POINTS: [&str; 3] = [
+    concat!(
+        "046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+        "4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+    ),
+    concat!(
+        "047cf27b188d034f7e8a52380304b51ac3c08969e277f21b35a60b48fc47669978",
+        "07775510db8ed040293d9ac69f7430dbba7dade63ce982299e04b79d227873d1",
+    ),
+    concat!(
+        "045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c",
+        "8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032",
+    ),
+];
+
+fn point(index: usize) -> [u8; 65] {
+    let bytes: Vec<u8> = POINTS[index]
+        .as_bytes()
+        .chunks(2)
+        .map(|pair| u8::from_str_radix(core::str::from_utf8(pair).unwrap(), 16).unwrap())
+        .collect();
+    bytes.try_into().unwrap()
+}
+
+fn keys(classic: usize, quantum: u8) -> SigningKeys {
+    SigningKeys::new(&point(classic), &[quantum; 2592], 1).unwrap()
+}
+
+fn bundle() -> DeviceKeyBundle {
+    DeviceKeyBundle {
+        device: DeviceId::from_bytes([1; 32]),
+        epoch: DeviceEpoch::new(1),
+        management: keys(0, 1),
+        approval: keys(1, 2),
+        encryption_version: 1,
+        encryption: vec![3; 1216],
+        confirmation: None,
+        policy: PolicyVersion::new(1),
+    }
+}
+
+fn changed(change: impl FnOnce(&mut DeviceKeyBundle)) -> DeviceKeyBundle {
+    let mut bundle = bundle();
+    change(&mut bundle);
+    bundle
+}
+
+#[test]
+fn a_core_decodes_to_the_same_bundle() {
+    for bundle in [
+        bundle(),
+        changed(|b| b.confirmation = Some(point(2))),
+        changed(|b| b.epoch = DeviceEpoch::new(300)),
+    ] {
+        let bytes = bundle.encode().unwrap();
+        assert!(bytes.len() <= DeviceKeyBundle::MAX_LEN);
+        assert_eq!(DeviceKeyBundle::decode(&bytes), Ok(bundle));
+    }
+}
+
+#[test]
+fn a_core_with_a_wrong_value_or_a_repeated_key_is_malformed() {
+    let cases = [
+        changed(|b| b.epoch = DeviceEpoch::new(0)),
+        changed(|b| b.policy = PolicyVersion::new(0)),
+        changed(|b| b.encryption_version = 0),
+        changed(|b| b.encryption = vec![3; 1215]),
+        changed(|b| b.approval = keys(0, 2)),
+        changed(|b| b.approval = keys(1, 1)),
+        changed(|b| b.confirmation = Some(point(0))),
+        changed(|b| b.confirmation = Some(point(1))),
+        changed(|b| b.confirmation = Some([4; 65])),
+    ];
+    for case in cases {
+        assert_eq!(case.encode(), Err(ErrorCategory::MalformedInput));
+    }
+}
+
+#[test]
+fn a_changed_core_is_malformed() {
+    let bytes = bundle().encode().unwrap();
+    let mut trailing = bytes.clone();
+    trailing.push(0);
+    let mut profile = bytes.clone();
+    let end = profile.len() - 2;
+    profile[end] = 3;
+    let mut version = bytes.clone();
+    version[1] = 2;
+    let mut count = bytes.clone();
+    count[0] = 0x88;
+    for case in [
+        &trailing,
+        &profile,
+        &version,
+        &count,
+        &bytes[..100].to_vec(),
+    ] {
+        assert_eq!(
+            DeviceKeyBundle::decode(case),
+            Err(ErrorCategory::MalformedInput)
+        );
+    }
+    let long = vec![0x89; DeviceKeyBundle::MAX_LEN + 1];
+    assert_eq!(
+        DeviceKeyBundle::decode(&long),
+        Err(ErrorCategory::MalformedInput)
+    );
+}
+
+#[test]
+fn signing_keys_need_a_point_and_a_version() {
+    let invalid = Err(ErrorCategory::MalformedInput);
+    assert_eq!(SigningKeys::new(&[4; 65], &[1; 2592], 1), invalid);
+    assert_eq!(SigningKeys::new(&point(0), &[1; 2591], 1), invalid);
+    assert_eq!(SigningKeys::new(&point(0), &[1; 2592], 0), invalid);
+}
+
+#[test]
+fn a_hash_covers_the_purpose_and_the_core() {
+    let first = bundle();
+    let domain = Domain::PRODUCTION;
+    let management = first.signing_hash(domain, KeyPurpose::DeviceManagementSigning);
+    let approval = first.signing_hash(domain, KeyPurpose::ApprovalSigning);
+    assert_ne!(management, approval);
+    assert_eq!(
+        first.signing_hash(domain, KeyPurpose::RecipientEncryption),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+    let second = changed(|b| b.epoch = DeviceEpoch::new(2));
+    assert_ne!(first.hash(domain), second.hash(domain));
+    assert_ne!(
+        approval,
+        second.signing_hash(domain, KeyPurpose::ApprovalSigning)
+    );
+}
+
+#[test]
+fn one_key_in_any_place_connects_two_bundles() {
+    let other = DeviceKeyBundle {
+        device: DeviceId::from_bytes([9; 32]),
+        management: keys(2, 7),
+        approval: SigningKeys::new(&negated(0), &[8; 2592], 1).unwrap(),
+        encryption: vec![9; 1216],
+        ..bundle()
+    };
+    assert!(!bundle().shares_key(&other));
+    let shared: [fn(&mut DeviceKeyBundle); 5] = [
+        |b| b.management = keys(1, 7),
+        |b| b.management = keys(2, 2),
+        |b| b.approval = keys(0, 8),
+        |b| b.confirmation = Some(point(0)),
+        |b| b.encryption = vec![3; 1216],
+    ];
+    for change in shared {
+        let mut case = other.clone();
+        change(&mut case);
+        assert!(bundle().shares_key(&case));
+        assert!(case.shares_key(&bundle()));
+    }
+}
+
+/// The point with the same X and the other Y.
+fn negated(index: usize) -> [u8; 65] {
+    let prime = [
+        0xff, 0xff, 0xff, 0xff, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff, 0xff,
+        0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff_u8,
+    ];
+    let mut point = point(index);
+    let mut borrow = false;
+    for (byte, prime) in point[33..].iter_mut().zip(prime).rev() {
+        let (value, first) = prime.overflowing_sub(*byte);
+        let (value, second) = value.overflowing_sub(u8::from(borrow));
+        *byte = value;
+        borrow = first || second;
+    }
+    point
+}

@@ -33,6 +33,9 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.po4yka.pact.core.designsystem.ScanParts
 import dev.po4yka.pact.core.designsystem.ScanProgress
 import dev.po4yka.pact.core.designsystem.SplitDisc
+import dev.po4yka.pact.core.ffi.PAIRING_CODES
+import dev.po4yka.pact.core.ffi.PairingProgress
+import dev.po4yka.pact.core.ffi.PairingStage
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.floor
 import kotlinx.coroutines.withContext
@@ -124,17 +127,20 @@ private fun DrawScope.drawQrRow(matrix: QrMatrix, y: Int, origin: Float, cell: F
 
 @Composable
 internal fun ColumnScope.ShowStep(
-    step: PairingStep.Show,
-    part: String?,
+    progress: PairingProgress,
+    state: PairingState,
     qrMatrix: (String) -> QrMatrix,
     qrContext: CoroutineContext,
     actions: PairingActions,
 ) {
     StepTitle(stringResource(R.string.pairing_show_title))
+    PairingNoticeText(state.notice)
     StepText(stringResource(R.string.pairing_show_text))
-    if (part != null) {
+    val last = progress.stage == PairingStage.Complete
+    if (last) StepText(stringResource(R.string.pairing_last_text))
+    state.part?.let {
         QrImage(
-            rememberQrMatrix(part, qrMatrix, qrContext),
+            rememberQrMatrix(it, qrMatrix, qrContext),
             Modifier.align(Alignment.CenterHorizontally),
         )
     }
@@ -144,12 +150,16 @@ internal fun ColumnScope.ShowStep(
     ) {
         SplitDisc(0, Modifier.size(DISC_SIDE))
         Text(
-            stringResource(R.string.pairing_compare_title, step.exchange, EXCHANGES),
+            stringResource(
+                R.string.pairing_show_count,
+                (progress.shownCode ?: 1).toString(),
+                PAIRING_CODES.toString(),
+            ),
             style = MaterialTheme.typography.titleMedium,
         )
     }
-    if (step.scanned) {
-        Button(actions.otherScanned, Modifier.fillMaxWidth()) {
+    if (last) {
+        Button(actions.done, Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.pairing_show_done))
         }
     } else {

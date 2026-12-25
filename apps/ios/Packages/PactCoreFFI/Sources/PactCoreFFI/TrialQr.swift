@@ -6,10 +6,10 @@
     /// Candidate of ADR-038. The kind of one transfer of the animated QR
     /// transport. A reader of one kind ignores the parts of another kind.
     public enum TrialQrKind: Sendable, Equatable {
-        /// The offer of ``TrialEngine/offer()``.
+        /// The unsigned items of a pairing in person: its codes 1 and 2.
         case offer
-        /// The introduction of ``TrialEngine/introduce()``.
-        case introduction
+        /// The signed messages of a pairing in person: its codes 3, 4 and 5.
+        case confirmation
         /// A request capsule.
         case capsule
         /// The answer to a request.

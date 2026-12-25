@@ -44,6 +44,11 @@ fn reserve(journal: &Journal, key: &Key, shared_local: bool) -> Result<()> {
         for data in [&pin.sent, &pin.received] {
             check_references(data, hashes)?;
         }
+        let ended = pin.met.iter().flat_map(|met| &met.former);
+        let mut routes = ended.flat_map(|old| &old.routes);
+        if routes.any(|route| hashes.contains(&digest(route.as_bytes()))) {
+            return Err(Rejected);
+        }
     }
     Ok(())
 }

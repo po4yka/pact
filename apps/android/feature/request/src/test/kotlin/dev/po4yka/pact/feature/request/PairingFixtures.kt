@@ -11,7 +11,10 @@ import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.OperationId
-import dev.po4yka.pact.core.ffi.PairingCode
+import dev.po4yka.pact.core.ffi.PairingChoice
+import dev.po4yka.pact.core.ffi.PairingPermission
+import dev.po4yka.pact.core.ffi.PairingProgress
+import dev.po4yka.pact.core.ffi.PairingStage
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.QrKind
 import dev.po4yka.pact.core.ffi.QrParts
@@ -19,17 +22,17 @@ import dev.po4yka.pact.core.ffi.QrProgress
 import dev.po4yka.pact.core.ffi.QrReader
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResponseResult
+import dev.po4yka.pact.core.ffi.SavedContact
 import dev.po4yka.pact.core.ffi.SignedAnswer
-import java.util.Locale
 import kotlinx.collections.immutable.toImmutableList
 
 private const val FAKE_PARTS = 3
 
 /** A text that the fake reader takes as a part that gives a wrong message. */
 internal const val CORRUPT_PART = "corrupt"
-private const val FAKE_GROUPS = 16
 private const val FAKE_QR_SIZE = 29
 
 /** The tag of the placeholder that stands for the camera in the screen tests. */
@@ -47,20 +50,51 @@ internal fun fakeQrMatrix(text: String): QrMatrix =
         BooleanArray(FAKE_QR_SIZE * FAKE_QR_SIZE) { (it * 7 + text.length) % 3 == 0 },
     )
 
-/** A comparison of [position] with sixteen groups of eight characters. */
-internal fun pairingCode(position: Int): PairingCode =
-    PairingCode(
-        position,
-        2,
-        List(FAKE_GROUPS) { String.format(Locale.ROOT, "AB%d%05d", position, it * 1_103) }
-            .toImmutableList(),
-        PEER_DEVICE_NAME,
-    )
-
 /** The device name of the other phone in the fixtures. */
 internal const val PEER_DEVICE_NAME: String = "Pixel 10"
 
-/** The parts of the fake transport: "kind|sender|index". The parts cycle without end. */
+private const val FIRST_PROMPTS = 4
+private const val SECOND_PROMPTS = 2
+
+/** The permissions of the trial path: only the first two types can have a deferred answer. */
+internal val PAIRING_RIGHTS =
+    RequestKind.entries
+        .map { PairingPermission(it, it <= RequestKind.ClaimConfirmation) }
+        .toImmutableList()
+
+/** A step of the core, with the packet of its code from the phone [id]. */
+internal fun pairingProgress(
+    stage: PairingStage,
+    initiator: Boolean = true,
+    id: String = "A",
+    replacedName: String? = null,
+    blocksReplaced: Boolean = false,
+    contact: SavedContact? = null,
+): PairingProgress {
+    fun step(packet: ByteArray) =
+        PairingProgress(
+            initiator = initiator,
+            stage = stage,
+            packet = packet,
+            peerName = PEER_DEVICE_NAME.takeUnless { initiator && stage == PairingStage.Offer },
+            peerVerified =
+                stage >= PairingStage.Finish || (!initiator && stage != PairingStage.Offer),
+            replacedName = replacedName,
+            blocksReplaced = blocksReplaced,
+            permissions = PAIRING_RIGHTS,
+            prompts =
+                when {
+                    stage == PairingStage.Finish -> SECOND_PROMPTS
+                    initiator -> FIRST_PROMPTS
+                    else -> FIRST_PROMPTS + SECOND_PROMPTS
+                },
+            contact = contact,
+        )
+    val code = step(ByteArray(0)).shownCode ?: return step(ByteArray(0))
+    return step("$id$code".toByteArray())
+}
+
+/** The parts of the fake transport: "kind|packet|index". The parts cycle without end. */
 private class FakeParts(private val kind: QrKind, private val sender: String) : QrParts {
     private var index = 0
     var closed = false
@@ -110,7 +144,7 @@ private class FakeReader(private val kind: QrKind, private val failProgress: () 
         else QrProgress(read.size, if (read.isEmpty()) 0 else FAKE_PARTS, read.size == FAKE_PARTS)
 
     override fun message(): ByteArray? =
-        if (read.size == FAKE_PARTS) "$sender:$kind".toByteArray() else null
+        if (read.size == FAKE_PARTS) sender?.toByteArray() else null
 
     override fun reset() {
         resets++
@@ -124,16 +158,25 @@ private class FakeReader(private val kind: QrKind, private val failProgress: () 
 }
 
 /**
- * A device with the fake pairing transport. It checks the order of the core: each call needs the
- * stage that the call before it made, and each error closes the exchange. The code is the same on
- * both devices of a pairing.
+ * A device with the fake pairing transport and a fake core. The core saves each step: a lock or an
+ * error loses nothing. A packet is the sender and the number of its code, for example "A1".
  */
+@Suppress("TooManyFunctions") // One function for each call of the RequestSession API.
 internal class PairingSession(private val id: String) : RequestSession {
     val calls = mutableListOf<String>()
+    val choices = mutableListOf<PairingChoice>()
     var locks = 0
     var paired = 0
     var contact: String? = null
     var rejectPeer = false
+
+    /** The failure of the next start or confirmation. */
+    var refusal: RequestFailure? = null
+
+    /** The contact of the last step, and the name of a contact that keeps its phone. */
+    var added: SavedContact? = null
+    var changedName: String? = null
+    var cancelPrompt = false
     var failOn: String? = null
     var uncertainCommit = false
     var readersMade = 0
@@ -141,7 +184,8 @@ internal class PairingSession(private val id: String) : RequestSession {
     val readerResets: Int
         get() = readers.sumOf { it.resets }
 
-    private var stage = 0
+    /** The saved step of the fake core. */
+    var saved: PairingProgress? = null
     private var peer: String? = null
     private val parts = mutableListOf<FakeParts>()
     private val readers = mutableListOf<FakeReader>()
@@ -152,33 +196,44 @@ internal class PairingSession(private val id: String) : RequestSession {
     val allReadersClosed: Boolean
         get() = readers.all { it.closed }
 
-    private fun enter(name: String, needs: Int) {
+    private fun enter(name: String) {
         calls += name
         if (failOn == name) {
             failOn = null
-            stage = 0
             throw RequestException(RequestFailure.Internal)
         }
-        if (stage != needs) {
-            stage = 0
-            throw RequestException(RequestFailure.Stale)
+    }
+
+    private fun refuse() {
+        val failure = refusal ?: return
+        refusal = null
+        throw RequestException(failure)
+    }
+
+    private fun keep(stage: PairingStage, initiator: Boolean): PairingProgress =
+        pairingProgress(
+                stage,
+                initiator,
+                id,
+                changedName,
+                contact = added.takeIf { stage == PairingStage.Complete },
+            )
+            .also { saved = it }
+
+    private fun accept(packet: ByteArray, code: Int) {
+        val text = packet.decodeToString()
+        val sender = text.dropLast(1)
+        if (rejectPeer || text != "$sender$code" || (peer != null && peer != sender)) {
+            throw RequestException(RequestFailure.Rejected)
         }
+        peer = sender
     }
 
-    private fun reject(): Nothing {
-        stage = 0
-        throw RequestException(RequestFailure.Rejected)
-    }
-
-    private fun code(position: Int): PairingCode {
-        val key = listOf(id, checkNotNull(peer)).sorted().joinToString("")
-        return PairingCode(
-            position,
-            2,
-            List(FAKE_GROUPS) { String.format(Locale.ROOT, "$key$position%05d", it * 1_103) }
-                .toImmutableList(),
-            PEER_DEVICE_NAME,
-        )
+    private fun add() {
+        paired++
+        contact = peer
+        peer = null
+        if (uncertainCommit) throw RequestException(RequestFailure.OutcomeUnknown)
     }
 
     override suspend fun contact(): String? = contact
@@ -187,43 +242,65 @@ internal class PairingSession(private val id: String) : RequestSession {
 
     override fun normalizedDeviceName(name: String): String? = name.trim().ifEmpty { null }
 
-    override suspend fun offer(): ByteArray {
-        enter("offer", 0)
-        stage = 1
-        return "$id:Offer".toByteArray()
+    override suspend fun currentPairing(): PairingProgress? {
+        enter("current")
+        return saved
     }
 
-    override suspend fun compare(peer: ByteArray): PairingCode {
-        enter("compare", 1)
-        if (rejectPeer) reject()
-        this.peer = peer.decodeToString().substringBefore(':')
-        stage = 2
-        return code(1)
+    override suspend fun startPairing(choice: PairingChoice): PairingProgress {
+        enter("start")
+        refuse()
+        if (saved != null) throw RequestException(RequestFailure.Stale)
+        choices += choice
+        peer = null
+        return keep(PairingStage.Offer, initiator = true)
     }
 
-    override suspend fun introduce(): ByteArray {
-        enter("introduce", 2)
-        stage = 3
-        return "$id:Introduction".toByteArray()
+    override suspend fun joinPairing(choice: PairingChoice, packet: ByteArray): PairingProgress {
+        enter("join")
+        if (saved != null) throw RequestException(RequestFailure.Stale)
+        peer = null
+        accept(packet, 1)
+        choices += choice
+        return keep(PairingStage.Offer, initiator = false)
     }
 
-    override suspend fun inspect(introduction: ByteArray): PairingCode {
-        enter("inspect", 3)
-        if (rejectPeer) reject()
-        stage = 4
-        return code(2)
+    override suspend fun receivePairing(packet: ByteArray): PairingProgress {
+        enter("receive")
+        val step = saved ?: throw RequestException(RequestFailure.Stale)
+        accept(packet, (step.shownCode ?: 0) + 1)
+        return when {
+            step.stage == PairingStage.Offer -> keep(PairingStage.Review, step.initiator)
+            step.initiator -> keep(PairingStage.Finish, initiator = true)
+            else ->
+                keep(PairingStage.Complete, initiator = false).also {
+                    saved = null
+                    add()
+                }
+        }
     }
 
-    override suspend fun pair() {
-        enter("pair", 4)
-        paired++
-        contact = peer
-        stage = 0
-        if (uncertainCommit) throw RequestException(RequestFailure.OutcomeUnknown)
+    override suspend fun confirmPairing(): PairingProgress {
+        enter("confirm")
+        refuse()
+        if (cancelPrompt) {
+            cancelPrompt = false
+            throw RequestException(RequestFailure.Cancelled)
+        }
+        val step = saved ?: throw RequestException(RequestFailure.Stale)
+        return if (step.stage == PairingStage.Finish)
+            keep(PairingStage.Complete, initiator = true).also { add() }
+        else keep(PairingStage.Confirmation, step.initiator)
+    }
+
+    override suspend fun closePairing() {
+        enter("close")
+        saved = null
+        peer = null
     }
 
     override fun qrParts(kind: QrKind, bytes: ByteArray): QrParts =
-        FakeParts(kind, bytes.decodeToString().substringBefore(':')).also { parts += it }
+        FakeParts(kind, bytes.decodeToString()).also { parts += it }
 
     override fun qrReader(kind: QrKind): QrReader {
         readersMade++
@@ -232,7 +309,6 @@ internal class PairingSession(private val id: String) : RequestSession {
 
     override fun lock() {
         locks++
-        stage = 0
         contact = null
     }
 

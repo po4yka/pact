@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import PactCoreFFI
 import PactDesign
 public import SwiftUI
 
@@ -29,25 +30,15 @@ public struct PairingScanner {
 }
 
 /// The screens of the pairing flow (docs/DESIGN.md §5.4): the start, the
-/// code of this phone, the scan, the two comparisons, the decision to add
-/// the contact, the wait, and the stop. The texts are the same as in the
-/// Android application.
+/// code of this phone, the scan, the confirmation, the added contact, and
+/// the stop. The texts are the same as in the Android application.
 struct PairingFlowView: View {
     let model: PairingModel
     let scanner: PairingScanner
     let onOpenSettings: () -> Void
 
     @AccessibilityFocusState private var titleFocused: Bool
-    /// True from "Add contact" until the core returns. The dismissal of the
-    /// sheet in this time is not a cancel.
-    @State private var adding = false
     @State private var stopping = false
-
-    /// The device name of the other phone, from the second code.
-    private var deviceName: String {
-        if case .confirm(let code) = model.step { return code.deviceName }
-        return ""
-    }
 
     var body: some View {
         NavigationStack {
@@ -57,7 +48,9 @@ struct PairingFlowView: View {
                 .interactiveDismissDisabled()
         }
         .alert(Text(requestsText("Stop this pairing?")), isPresented: $stopping) {
-            Button(requestsText("Stop pairing"), role: .destructive) { model.close() }
+            Button(requestsText("Stop pairing"), role: .destructive) {
+                Task { await model.close() }
+            }
             Button(requestsText("Continue pairing"), role: .cancel) {}
         } message: {
             Text(requestsText("You and your contact must then start again with a new code."))
@@ -67,38 +60,7 @@ struct PairingFlowView: View {
             titleFocused = true
         }
         .keepsScreenOn(model.inProgress)
-        .sheet(isPresented: confirming) {
-            ConfirmationSheet(
-                title: requestsText("Add this contact?"),
-                message: requestsText(
-                    "You add the device “\(deviceName)” as a contact. You can send each other contact checks, payment requests and action proposals. Each answer needs a confirmation on the phone that answers. Add it only if you compared both codes with this person in front of you."
-                ),
-                action: requestsText("Add contact"),
-                destructive: false,
-                identifier: "pairing.confirm"
-            ) {
-                adding = true
-                Task {
-                    await model.add()
-                    adding = false
-                }
-            }
-            .privacyCover()
-        }
-    }
-
-    /// Shown while the step is the decision. "Cancel" and a swipe down set
-    /// it to false, which returns to the second comparison.
-    private var confirming: Binding<Bool> {
-        Binding(
-            get: {
-                if case .confirm = model.step { return !adding }
-                return false
-            },
-            set: { presented in
-                if !presented, !adding { model.cancelConfirm() }
-            }
-        )
+        .task { await model.resume() }
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
@@ -114,9 +76,13 @@ struct PairingFlowView: View {
             }
         }
         ToolbarItem(placement: .cancellationAction) {
-            if model.step != .waiting {
+            if model.hasClose {
                 Button {
-                    if model.inProgress { stopping = true } else { model.close() }
+                    if model.losesPairing {
+                        stopping = true
+                    } else {
+                        Task { await model.close() }
+                    }
                 } label: {
                     Label {
                         Text(requestsText("Close pairing"))
@@ -125,7 +91,7 @@ struct PairingFlowView: View {
                     }
                     .labelStyle(.iconOnly)
                 }
-                .disabled(!model.canClose)
+                .disabled(model.busy)
                 .accessibilityIdentifier("pairing.close")
             }
         }
@@ -134,66 +100,84 @@ struct PairingFlowView: View {
     @ViewBuilder private var content: some View {
         switch model.step {
         case .start:
-            page {
-                heading(requestsText("Pair with a contact"))
-                paragraph(
-                    requestsText(
-                        "Meet in person. Each phone shows and scans a QR code. Then compare two codes. Each code has 16 rows of 8 characters. If you turn off the device passcode, even for a short time, your saved contacts and keys are lost and cannot be recovered."
-                    )
-                )
-            } actions: {
-                if let deviceName = model.deviceName {
-                    PairingCard { DeviceNameField(draft: deviceName) }
-                        .disabled(model.busy)
-                }
-                primary(requestsText("Start pairing"), identifier: "pairing.start") {
-                    Task { await model.start() }
-                }
-            }
-        case .show(let exchange, let scanned):
-            showStep(exchange: exchange, scanned: scanned)
-        case .scan(let exchange):
+            startStep
+        case .show(let progress):
+            showStep(progress)
+        case .scan(let code):
             PairingScanStep(
                 model: model,
-                exchange: exchange,
+                code: code,
                 scanner: scanner,
                 onOpenSettings: onOpenSettings,
                 titleFocused: $titleFocused
             )
-        case .compare(let code), .confirm(let code):
-            PairingCompareStep(model: model, code: code, titleFocused: $titleFocused)
-        case .waiting:
+        case .review(let progress):
+            PairingReviewStep(model: model, progress: progress, titleFocused: $titleFocused)
+        case .added(let progress):
             page {
-                heading(requestsText("Waiting for completion"))
-                paragraph(
-                    requestsText(
-                        "This phone saved the contact. Wait until the other phone also adds you, then tap Done. If the pairing stops on the other phone, it cannot open your requests. Tap Done, block this contact, tap “Remove from this phone” under “Blocked devices”, then pair again."
-                    )
-                )
+                heading(requestsText("Contact added"))
+                PairingPeerName(progress: progress)
             } actions: {
-                primary(requestsText("Done"), identifier: "pairing.waiting.done") {
-                    model.done()
+                primary(requestsText("Done"), identifier: "pairing.added.done") {
+                    Task { await model.finish() }
                 }
             }
         case .stopped(let reason):
-            page {
-                heading(requestsText("Pairing stopped"))
-                paragraph(stopText(reason), identifier: "pairing.stopped.text")
-            } actions: {
-                if reason == .outcomeUnknown {
-                    primary(requestsText("Done"), identifier: "pairing.stopped.done") {
-                        model.close()
-                    }
-                } else {
-                    primary(requestsText("Start again"), identifier: "pairing.stopped.again") {
-                        model.startAgain()
-                    }
+            stoppedStep(reason)
+        }
+    }
+
+    private var startStep: some View {
+        page {
+            heading(requestsText("Pair with a contact"))
+            paragraph(
+                requestsText(
+                    "Meet in person. Your phones show five QR codes in turn. One of you shows the first code, and the other one scans it. If you turn off the device passcode, even for a short time, your saved contacts and keys are lost and cannot be recovered."
+                )
+            )
+        } actions: {
+            PairingNoticeText(notice: model.notice)
+            if !model.person.contacts.isEmpty {
+                PairingCard { PairingPersonField(person: model.person) }
+                    .disabled(model.busy)
+            }
+            if let deviceName = model.deviceName {
+                PairingCard { DeviceNameField(draft: deviceName) }
+                    .disabled(model.busy)
+            }
+            Group {
+                primary(requestsText("Show the first code"), identifier: "pairing.start") {
+                    Task { await model.start() }
+                }
+                PairingButton(
+                    title: requestsText("Scan the first code"),
+                    prominent: false,
+                    identifier: "pairing.join"
+                ) { model.join() }
+                .disabled(model.busy)
+            }
+            .disabled(model.person.choice == nil)
+        }
+    }
+
+    private func stoppedStep(_ reason: PairingStopReason) -> some View {
+        page {
+            heading(requestsText("Pairing stopped"))
+            paragraph(stopText(reason), identifier: "pairing.stopped.text")
+        } actions: {
+            if reason == .outcomeUnknown {
+                primary(requestsText("Done"), identifier: "pairing.stopped.done") {
+                    Task { await model.close() }
+                }
+            } else {
+                primary(requestsText("Continue pairing"), identifier: "pairing.stopped.again") {
+                    Task { await model.startAgain() }
                 }
             }
         }
     }
 
-    private func showStep(exchange: Int, scanned: Bool) -> some View {
+    private func showStep(_ progress: PairingProgress) -> some View {
         GeometryReader { proxy in
             if #available(iOS 27.1, *),
                 let fold = proxy.reservedRegions(kind: .division).first?.frame,
@@ -204,8 +188,11 @@ struct PairingFlowView: View {
                         .padding(.horizontal, 16)
                         .frame(width: fold.minX)
                     ScrollView {
-                        showInstructions(exchange: exchange, scanned: scanned)
-                            .padding(20)
+                        VStack(spacing: 20) {
+                            showHeading(progress)
+                            showAction(progress)
+                        }
+                        .padding(20)
                     }
                     .frame(width: proxy.size.width - fold.maxX)
                 }
@@ -213,9 +200,9 @@ struct PairingFlowView: View {
             } else {
                 ScrollView {
                     VStack(spacing: 12) {
-                        showHeading(exchange: exchange)
+                        showHeading(progress)
                         PairingLiveCode(model: model)
-                        scanAction(scanned)
+                        showAction(progress)
                     }
                     .padding(16)
                 }
@@ -224,14 +211,7 @@ struct PairingFlowView: View {
         .background(Color(uiColor: .systemGroupedBackground))
     }
 
-    private func showInstructions(exchange: Int, scanned: Bool) -> some View {
-        VStack(spacing: 20) {
-            showHeading(exchange: exchange)
-            scanAction(scanned)
-        }
-    }
-
-    private func showHeading(exchange: Int) -> some View {
+    private func showHeading(_ progress: PairingProgress) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 12) {
                 SplitDisc(stage: 0)
@@ -239,25 +219,39 @@ struct PairingFlowView: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     heading(requestsText("Show this code"))
-                    Text(requestsText("Compare code \(exchange) of \(PairingModel.exchanges)"))
-                        .font(.subheadline)
+                    Text(
+                        requestsText(
+                            "Code \(progress.shownCode ?? 1) of \(PairingProgress.codes)"
+                        )
+                    )
+                    .font(.subheadline)
+                    .accessibilityIdentifier("pairing.show.count")
                 }
             }
+            PairingNoticeText(notice: model.notice)
             paragraph(
                 requestsText(
                     "Let the other phone scan this code from your screen. Do not send a photo of it."
                 )
             )
+            if progress.stage == .complete {
+                paragraph(
+                    requestsText(
+                        "This phone saved the contact. The other phone adds you only when it scans this last code. Tap the button only when the other phone shows that it added you."
+                    ),
+                    identifier: "pairing.last.text"
+                )
+            }
         }
     }
 
     @ViewBuilder
-    private func scanAction(_ scanned: Bool) -> some View {
-        if scanned {
+    private func showAction(_ progress: PairingProgress) -> some View {
+        if progress.stage == .complete {
             primary(
                 requestsText("The other phone has scanned it"),
                 identifier: "pairing.show.done"
-            ) { model.otherScanned() }
+            ) { Task { await model.finish() } }
         } else {
             primary(requestsText("Scan the other code"), identifier: "pairing.show.scan") {
                 model.scan()
@@ -307,17 +301,9 @@ struct PairingFlowView: View {
     private func stopText(_ reason: PairingStopReason) -> LocalizedStringResource {
         switch reason {
         case .outcomeUnknown: requestsText("Result unknown. Unlock and check the saved state.")
-        case .mismatch:
-            requestsText(
-                "The codes are different. Nothing was saved on this phone. Stop on the other phone too. Start again when you are together, and scan the code directly from the other phone."
-            )
-        case .code:
-            requestsText(
-                "This code cannot be used. Nothing was saved on this phone. Start again on both phones and scan the code on the other phone."
-            )
         case .failure:
             requestsText(
-                "Pact could not finish the pairing. Nothing was saved on this phone. Start again on both phones."
+                "The pairing is paused. Unlock Pact and open the pairing again to continue from the same step."
             )
         }
     }

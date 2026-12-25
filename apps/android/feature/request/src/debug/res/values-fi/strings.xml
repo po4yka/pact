@@ -23,7 +23,7 @@
     <string name="radio_scan">Skannaa toisen Android-puhelimen Bluetooth-koodi.</string>
     <string name="radio_wait">Pidä molemmat sovellukset avoinna.</string>
     <string name="device_links">Linkitä omat laitteet</string>
-    <string name="device_steps">Muodostakaa pari puhelinten välille kasvotusten ja verratkaa molempia koodeja. Lähetä uudelta puhelimelta todiste. Allekirjoita linkitys pääpuhelimella ja palauta se uuteen puhelimeen. Napauta sitten uudessa puhelimessa ”Avaa allekirjoitettu linkitys”.</string>
+    <string name="device_steps">Muodostakaa pari puhelinten välille kasvotusten. Lähetä uudelta puhelimelta todiste. Allekirjoita linkitys pääpuhelimella ja palauta se uuteen puhelimeen. Napauta sitten uudessa puhelimessa ”Avaa allekirjoitettu linkitys”.</string>
     <string name="device_link">Pääpuhelin: %1$s · %2$s\nLinkitetty puhelin: %3$s · %4$s</string>
     <string name="device_resend">Lähetä linkitys uudelleen</string>
     <string name="device_select">Napauta ensin Yhteystiedoissa ”Avaa pyynnöt” tarvitsemasi puhelimen kortissa. Palaa sitten Yhteystietoihin ja avaa tämä osio uudelleen.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Jaa varmennettu tiedosto</string>
     <string name="replace_warning">Tiedosto vastaa vanhaa puhelinta. Lähetä se vain kyseisen puhelimen yhteyshenkilöille. Vastaanottaja voi tunnistaa ja estää sen puhelimen. Offline-tilassa olevien yhteyshenkilöiden on saatava tiedosto ja otettava se käyttöön. Jakaminen ei vahvista estoa.</string>
     <string name="replace_remaining">Uudelleen pariliitettävät yhteyshenkilöt</string>
-    <string name="replace_compare">Tapaa jokainen yhteyshenkilö kasvotusten. Näytä uusi laitetunnuksesi ja verratkaa molempia koodeja kummassakin puhelimessa. Arkisto ei voi varmentaa uutta pariliitosta.</string>
+    <string name="replace_compare">Tapaa jokainen yhteyshenkilö kasvotusten. Näytä uusi laitetunnuksesi ja muodostakaa puhelinten välille pari uudelleen. Arkisto ei voi varmentaa uutta pariliitosta.</string>
     <string name="replace_done">Tästä arkistosta ei ole enää yhteyshenkilöitä, joiden kanssa pitäisi muodostaa pari. Tämä ei vahvista, että vanha puhelin on estetty.</string>
     <string name="circle_title">Luottamuspiiri</string>
     <string name="circle_guide">Ota mukaan vain toisensa tuntevia ihmisiä. Määritä sama piiri jokaisessa puhelimessa. Puuttuva mitätöinti ei todista, että puhelimeen yhä luotetaan.</string>

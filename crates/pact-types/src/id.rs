@@ -145,6 +145,13 @@ byte_identifier!(
 );
 
 byte_identifier!(
+    /// The random identifier of one in-person pairing
+    /// (`protocol/schemas/pairing.md`, `pairing_id`).
+    PairingId,
+    32
+);
+
+byte_identifier!(
     /// The identifier of a relationship between two members
     /// (`docs/ARCHITECTURE.md` §7.2, `relationship_id`).
     RelationshipId,

@@ -210,7 +210,7 @@
                 }
                 Text(
                     requestsText(
-                        "Meet each contact in person. Show your new device ID and compare both codes on both phones. The archive cannot verify a new pairing."
+                        "Meet each contact in person. Show your new device ID and pair the two phones again. The archive cannot verify a new pairing."
                     )
                 )
                 pairAgain

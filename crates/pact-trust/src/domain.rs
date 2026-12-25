@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The labels of the pairing and trust registries (`protocol/schemas`).
+
+/// The label set of one protocol domain. Two domains never share a label, so
+/// a hash or a signature of one domain has no meaning in another
+/// (`docs/adr/0049-protocol-freeze.md`, decision 1).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Domain {
+    pub(crate) device_bundle: &'static str,
+    pub(crate) signing_bundle: &'static str,
+    pub(crate) trust_state: &'static str,
+    pub(crate) trust_policy: &'static str,
+    pub(crate) relationship_policy: &'static str,
+    offer: &'static str,
+    transcript: &'static str,
+    signed_object: &'static str,
+}
+
+impl Domain {
+    /// The candidate labels of the registries.
+    pub const PRODUCTION: Self = Self {
+        device_bundle: "Pact/DeviceKeyBundle/1",
+        signing_bundle: "Pact/SigningBundle/1",
+        trust_state: "Pact/TrustState/1",
+        trust_policy: "Pact/TrustPolicy/1",
+        relationship_policy: "Pact/RelationshipPolicy/1",
+        offer: "Pact/PairingOffer/1",
+        transcript: "Pact/Pairing/1",
+        signed_object: "Pact/SignedObject/1",
+    };
+
+    /// The labels of the trial. The bundle and the state have version 2,
+    /// because version 1 has the content of the trial card and of the trial
+    /// device link.
+    #[cfg(feature = "trial")]
+    pub const TRIAL: Self = Self {
+        device_bundle: "Pact/Trial/DeviceKeyBundle/2",
+        signing_bundle: "Pact/Trial/SigningBundle/1",
+        trust_state: "Pact/Trial/TrustState/2",
+        trust_policy: "Pact/Trial/TrustPolicy/1",
+        relationship_policy: "Pact/Trial/RelationshipPolicy/1",
+        offer: "Pact/Trial/PairingOffer/1",
+        transcript: "Pact/Trial/Pairing/1",
+        signed_object: "Pact/Trial/SignedObject/1",
+    };
+
+    /// The label of a pairing offer.
+    #[must_use]
+    pub const fn offer(self) -> &'static str {
+        self.offer
+    }
+
+    /// The label of a pairing transcript.
+    #[must_use]
+    pub const fn transcript(self) -> &'static str {
+        self.transcript
+    }
+
+    /// The label of a signed object.
+    #[must_use]
+    pub const fn signed_object(self) -> &'static str {
+        self.signed_object
+    }
+}

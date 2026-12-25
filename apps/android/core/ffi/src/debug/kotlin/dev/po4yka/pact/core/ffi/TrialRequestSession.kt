@@ -386,17 +386,28 @@ internal class TrialRequestSession(
         it.accept(reply).toModel()
     }
 
-    override suspend fun offer(): ByteArray = call { it.offer(offerDeviceName(listOf(deviceName))) }
-
-    override suspend fun compare(peer: ByteArray): PairingCode = call { it.compare(peer).toModel() }
-
-    override suspend fun introduce(): ByteArray = call { it.introduce() }
-
-    override suspend fun inspect(introduction: ByteArray): PairingCode = call {
-        it.inspect(introduction).toModel()
+    override suspend fun currentPairing(): PairingProgress? = call {
+        it.currentPairing()?.toModel()
     }
 
-    override suspend fun pair() = call { it.pair() }
+    override suspend fun startPairing(choice: PairingChoice): PairingProgress = call {
+        it.startPairing(offerDeviceName(listOf(deviceName)), choice.toTrial()).toModel()
+    }
+
+    override suspend fun joinPairing(choice: PairingChoice, packet: ByteArray): PairingProgress =
+        call {
+            it.joinPairing(offerDeviceName(listOf(deviceName)), choice.toTrial(), packet).toModel()
+        }
+
+    override suspend fun receivePairing(packet: ByteArray): PairingProgress = call {
+        it.receivePairing(packet).toModel()
+    }
+
+    override suspend fun confirmPairing(): PairingProgress = call {
+        signing(SigningAction.Pairing) { it.confirmPairing(native).toModel() }
+    }
+
+    override suspend fun closePairing() = call { it.closePairing() }
 
     override fun qrParts(kind: QrKind, bytes: ByteArray): QrParts = trialCall {
         TrialQrParts(TrialQrEncoder(kind.toTrial(), bytes))

@@ -168,13 +168,13 @@ internal class InboxContents(
     }
 
     /**
-     * [known] has the ids of the contacts before a pairing. [kept] is the mark that a reload
+     * [added] is the device ID of a contact that a pairing added. [kept] is the mark that a reload
      * without an operation keeps, for example after a tab switch. All other reloads end the mark.
      */
     suspend fun reload(
         engine: PersistentRequests,
         requested: SavedContact? = null,
-        known: Set<String>? = null,
+        added: String? = null,
         kept: NewContact? = null,
     ) {
         val devices = engine.contacts()
@@ -191,7 +191,7 @@ internal class InboxContents(
                 active?.contact,
                 hasIdentity,
                 engine.remoteStage(),
-                NewContact.of(devices, known) ?: kept?.takeIf { it.isIn(devices) },
+                NewContact.of(devices, added) ?: kept?.takeIf { it.isIn(devices) },
                 engine.savedDevices(),
             )
         if (active != null) resume(active)

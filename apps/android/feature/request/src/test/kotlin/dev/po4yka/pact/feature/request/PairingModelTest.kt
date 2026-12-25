@@ -2,6 +2,9 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.PAIRING_CODES
+import dev.po4yka.pact.core.ffi.PairingChoice
+import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -18,40 +21,58 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class PairingModelTest : PairingModelHarness() {
     @Test
-    fun bothPhonesPairWhenTheFirstPhoneScansFirst() = runModelTest {
+    fun theTwoPhonesPairWithFiveCodes() = runModelTest {
         val a = phone("A")
         val b = phone("B")
         pairBoth(a, b)
-        assertEquals(listOf("offer", "compare", "introduce", "inspect", "pair"), a.session.calls)
-        assertEquals(listOf("offer", "compare", "introduce", "inspect", "pair"), b.session.calls)
-        assertEquals(1, a.session.paired)
-        assertEquals(1, b.session.paired)
+        assertEquals(PAIRING_CODES, a.shownCode)
+        assertEquals(listOf("start", "receive", "confirm", "receive", "confirm"), a.session.calls)
+        assertEquals(listOf("join", "receive", "confirm", "receive"), b.session.calls)
         listOf(a, b).forEach {
+            assertEquals(1, it.session.paired)
             it.model.done()
+            runCurrent()
             assertEquals(1, it.exits)
             assertEquals(0, it.session.locks)
             assertTrue(it.session.allPartsClosed)
             assertTrue(it.session.allReadersClosed)
         }
+        assertNull(a.session.saved)
+        assertFalse(b.session.calls.contains("close"))
     }
 
     @Test
-    fun bothPhonesPairWhenTheSecondPhoneScansFirst() = runModelTest {
-        pairBoth(phone("B"), phone("A"))
+    fun thePairingDoesNotStartWithoutAnAnswerAboutThePerson() = runModelTest {
+        val anna = SavedContact(byteArrayOf(1), "Phone", "A")
+        val boris = SavedContact(byteArrayOf(2), "Phone", "B")
+        val a = phone("A", listOf(anna, boris))
+        val stays = {
+            a.model.start()
+            a.model.join()
+            runCurrent()
+            assertEquals(PairingStep.Start, a.step)
+        }
+        stays()
+        a.model.person.select(PairingPerson.Kind.NewPhone)
+        stays()
+        a.model.person.select(boris)
+        a.model.start()
+        runCurrent()
+        val choice = a.session.choices.single() as PairingChoice.ReplaceContact
+        assertSame(boris, choice.contact)
     }
 
     @Test
-    fun theCodeStaysHiddenUntilTheUserSaysThatTheOtherPhoneScanned() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
-        a.model.otherScanned()
-        assertEquals(PairingStep.Show(1, scanned = false), a.step)
-        transfer(b, a)
-        assertEquals(PairingStep.Show(1, scanned = true), a.step)
-        assertEquals(listOf("offer", "compare"), a.session.calls)
-        assertNull(a.model.state.value.progress)
-        a.model.otherScanned()
-        assertTrue(a.step is PairingStep.Compare)
+    fun oneSavedContactNeedsNoSecondAnswer() = runModelTest {
+        val anna = SavedContact(byteArrayOf(1), "Phone", "A")
+        val person = PairingPerson(listOf(anna))
+        assertNull(person.choice)
+        person.select(PairingPerson.Kind.SamePhone)
+        assertSame(anna, (person.choice as PairingChoice.ChangeRelationship).contact)
+        person.select(PairingPerson.Kind.Unknown)
+        assertEquals(PairingChoice.NewContact, person.choice)
+        assertNull(person.contact)
+        assertEquals(PairingChoice.NewContact, PairingPerson(emptyList()).choice)
     }
 
     @Test
@@ -68,156 +89,158 @@ internal class PairingModelTest : PairingModelHarness() {
         advanceTimeBy(PART_INTERVAL_MILLIS)
         runCurrent()
         assertNotEquals(second, a.model.state.value.part)
-        assertEquals(listOf("offer"), a.session.calls)
+        assertEquals(listOf("start"), a.session.calls)
     }
 
     @Test
-    fun aStepThatChangesUnderTheStopQuestionClosesTheQuestion() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
-        exchange(a, b, 1)
-        a.model.back()
-        assertTrue(a.model.state.value.stopping)
-        a.model.codesDiffer()
-        assertEquals(PairingStep.Stopped(StopReason.Mismatch), a.step)
-        assertFalse(a.model.state.value.stopping)
-    }
-
-    @Test
-    fun aMismatchAtTheFirstComparisonLocksAndStops() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
-        exchange(a, b, 1)
-        a.model.codesDiffer()
-        assertEquals(PairingStep.Stopped(StopReason.Mismatch), a.step)
-        assertEquals(1, a.session.locks)
-        assertEquals(0, a.session.paired)
-        assertEquals(listOf("offer", "compare"), a.session.calls)
-    }
-
-    @Test
-    fun aMismatchAtTheSecondComparisonLocksAndStops() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
-        exchange(a, b, 1)
-        listOf(a, b).forEach { it.model.codesMatch() }
-        runCurrent()
-        exchange(a, b, 2)
-        b.model.codesDiffer()
-        assertEquals(PairingStep.Stopped(StopReason.Mismatch), b.step)
-        assertEquals(1, b.session.locks)
-        assertEquals(0, b.session.paired)
-        assertFalse(b.session.calls.contains("pair"))
-        b.model.add()
-        runCurrent()
-        assertEquals(0, b.session.paired)
-    }
-
-    @Test
-    fun cancellingTheDecisionReturnsToTheSecondComparison() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
-        exchange(a, b, 1)
-        listOf(a, b).forEach { it.model.codesMatch() }
-        runCurrent()
-        exchange(a, b, 2)
-        a.model.codesMatch()
-        val confirm = a.step as PairingStep.Confirm
-        a.model.cancelConfirm()
-        assertEquals(PairingStep.Compare(confirm.code), a.step)
-        assertEquals(0, a.session.paired)
-        assertFalse(a.session.calls.contains("pair"))
-    }
-
-    private fun TestScope.assertBackAbandons(prepare: TestScope.(Phone, Phone) -> Unit) {
+    fun aCancelledPromptKeepsTheStepAndSaysWhy() = runModelTest {
         val a = phone("A")
         val b = phone("B")
-        prepare(a, b)
-        if (a.model.state.value.step.inProgress) {
-            val step = a.model.state.value.step
-            a.model.back()
-            a.model.keepPairing()
-            a.model.back()
-            assertTrue(a.model.state.value.stopping)
-            assertEquals(step, a.model.state.value.step)
-            assertEquals(0, a.session.locks)
+        exchange(a, b, 2)
+        transfer(b, a)
+        a.session.cancelPrompt = true
+        confirm(a)
+        assertTrue(a.step is PairingStep.Review)
+        assertEquals(PairingNotice.Cancelled, a.model.state.value.notice)
+        assertEquals(0, a.session.locks)
+        confirm(a)
+        assertEquals(3, a.shownCode)
+        assertNull(a.model.state.value.notice)
+    }
+
+    @Test
+    fun aRefusedAnswerReturnsToTheQuestion() = runModelTest {
+        val a = phone("A")
+        for (failure in listOf(RequestFailure.Rejected, RequestFailure.Unavailable)) {
+            a.session.refusal = failure
+            started(a)
+            assertEquals(PairingState(notice = PairingNotice.Refused), a.model.state.value)
         }
-        a.model.back()
+        assertEquals(0, a.session.locks)
+        assertEquals(1, started(a).shownCode)
+        assertNull(a.model.state.value.notice)
+    }
+
+    @Test
+    fun aRejectedConfirmationStopsBecauseNoScanCanCorrectIt() = runModelTest {
+        val a = phone("A")
+        val b = phone("B")
+        exchange(a, b, 2)
+        transfer(b, a)
+        a.session.refusal = RequestFailure.Rejected
+        confirm(a)
+        assertEquals(PairingState(PairingStep.Stopped), a.model.state.value)
         assertEquals(1, a.session.locks)
+    }
+
+    @Test
+    fun aLockPausesOnlyAPairingWithASavedStep() = runModelTest {
+        val a = phone("A")
+        a.model.person.select(PairingPerson.Kind.Unknown)
+        a.model.join()
+        assertTrue(a.step.inProgress)
+        assertFalse(a.model.pauses)
+        a.model.showCode()
+        assertTrue(started(a).model.pauses)
+    }
+
+    @Test
+    fun aNewModelContinuesTheSavedStepAfterALock() = runModelTest {
+        val a = phone("A")
+        val b = phone("B")
+        exchange(a, b, 3)
+        a.model.close()
+        a.session.lock()
+        val again = Phone(a.session, PairingModel(a.session, scope, exit = {}))
+        again.model.resume()
+        runCurrent()
+        assertEquals(3, again.shownCode)
+        transfer(again, b)
+        confirm(b)
+        transfer(b, again)
+        confirm(again)
+        transfer(again, b)
+        assertTrue(b.step is PairingStep.Added)
+        assertEquals(1, a.session.paired)
+    }
+
+    private fun TestScope.assertBackAbandons(codes: Int, prepare: TestScope.(Phone) -> Unit = {}) {
+        val a = phone("A")
+        exchange(a, phone("B"), codes)
+        prepare(a)
+        val step = a.step
+        a.model.back()
+        a.model.keepPairing()
+        assertFalse(a.model.state.value.stopping)
+        a.model.back()
+        assertTrue(a.model.state.value.stopping)
+        assertEquals(step, a.step)
+        assertFalse(a.session.calls.contains("close"))
+        a.model.back()
+        runCurrent()
         assertEquals(1, a.exits)
+        assertEquals(1, a.session.calls.count { it == "close" })
+        assertNull(a.session.saved)
+        assertEquals(0, a.session.locks)
         assertEquals(0, a.session.paired)
         assertTrue(a.session.allPartsClosed)
         assertTrue(a.session.allReadersClosed)
     }
 
     @Test
-    fun backAbandonsTheFlowAndLocksAtEachStepBeforeTheWait() = runModelTest {
-        assertBackAbandons { _, _ -> }
-        assertBackAbandons { a, _ -> started(a) }
-        assertBackAbandons { a, _ ->
-            started(a)
-            a.model.scan()
+    fun backAbandonsTheFlowAfterAQuestionAtEachStepBeforeTheContact() = runModelTest {
+        assertBackAbandons(1)
+        assertBackAbandons(1) {
+            it.model.scan()
             runCurrent()
         }
-        assertBackAbandons { a, b ->
-            started(a)
-            started(b)
-            transfer(b, a)
-        }
-        assertBackAbandons { a, b ->
-            started(a)
-            started(b)
-            exchange(a, b, 1)
-        }
-        assertBackAbandons { a, b ->
-            started(a)
-            started(b)
-            exchange(a, b, 1)
-            a.model.codesMatch()
-            runCurrent()
-        }
+        assertBackAbandons(3)
     }
 
     @Test
-    fun backAtTheConfirmationAbandonsTheFlow() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
-        exchange(a, b, 1)
-        listOf(a, b).forEach { it.model.codesMatch() }
-        runCurrent()
-        exchange(a, b, 2)
-        a.model.codesMatch()
-        a.model.back()
-        a.model.back()
-        assertEquals(1, a.session.locks)
-        assertEquals(1, a.exits)
-        assertEquals(0, a.session.paired)
-    }
-
-    @Test
-    fun backAtTheWaitIsDoneAndDoesNotLock() = runModelTest {
+    fun backWithoutASavedStepLeavesAtOnce() = runModelTest {
         val a = phone("A")
-        pairBoth(a, phone("B"))
         a.model.back()
+        runCurrent()
         assertEquals(1, a.exits)
         assertEquals(0, a.session.locks)
-        assertEquals("B", a.session.contact)
+        assertEquals(emptyList<String>(), a.session.calls)
+        val b = phone("B")
+        b.model.join()
+        b.model.back()
+        runCurrent()
+        assertEquals(1, b.exits)
+        assertTrue(b.session.allReadersClosed)
     }
 
     @Test
-    fun theStopLocksAtOnceAndStartAgainBeginsWithANewExchange() = runModelTest {
-        val a = started(phone("A"))
-        val b = started(phone("B"))
-        exchange(a, b, 1)
-        a.model.codesDiffer()
+    fun backAtTheLastCodeKeepsItForTheOtherPhone() = runModelTest {
+        val a = phone("A")
+        exchange(a, phone("B"), PAIRING_CODES)
+        a.model.back()
+        runCurrent()
+        assertEquals(1, a.exits)
+        assertEquals(PAIRING_CODES, a.session.saved?.shownCode)
+        assertEquals("B", a.session.contact)
+        assertFalse(a.session.calls.contains("close"))
+    }
+
+    @Test
+    fun aFailureStopsLocksAndKeepsTheSavedStep() = runModelTest {
+        val a = phone("A")
+        exchange(a, phone("B"), 3)
+        a.model.back()
+        assertTrue(a.model.state.value.stopping)
+        a.model.keepPairing()
+        a.model.scan()
+        a.session.failReaderProgress = true
+        a.model.onScanned("noise")
+        assertEquals(PairingState(PairingStep.Stopped), a.model.state.value)
         assertEquals(1, a.session.locks)
         a.model.startAgain()
+        runCurrent()
+        assertEquals(3, a.shownCode)
         assertEquals(1, a.session.locks)
-        assertEquals(PairingStep.Start, a.step)
-        assertNull(a.model.state.value.part)
-        started(a)
-        assertEquals(PairingStep.Show(1, scanned = false), a.step)
-        assertEquals(listOf("offer", "compare", "offer"), a.session.calls)
         assertEquals(0, a.exits)
     }
 
@@ -227,126 +250,115 @@ internal class PairingModelTest : PairingModelHarness() {
         val inbox = InboxModel(session, scope)
         inbox.refresh()
         runCurrent()
-        inbox.startPairing()
-        val route = inbox.route.value as RequestRoute.Pairing
-        pairBoth(Phone(session, route.model), phone("B"))
+        val pairing = openPairing(inbox)
+        pairBoth(Phone(session, pairing), phone("B"))
         assertFalse(inbox.state.value.hasContact)
-        route.model.done()
+        pairing.done()
         runCurrent()
         assertEquals(RequestRoute.Inbox, inbox.route.value)
         assertTrue(inbox.state.value.hasContact)
         assertEquals(0, session.locks)
     }
 
-    @Test
-    fun backOfTheInboxAbandonsThePairingAndLocks() = runModelTest {
-        val session = PairingSession("A")
-        val inbox = InboxModel(session, scope)
-        inbox.refresh()
-        runCurrent()
+    private fun TestScope.openPairing(inbox: InboxModel): PairingModel {
         inbox.startPairing()
-        (inbox.route.value as RequestRoute.Pairing).model.start()
         runCurrent()
-        inbox.back()
-        inbox.back()
-        runCurrent()
-        assertEquals(RequestRoute.Inbox, inbox.route.value)
-        assertEquals(1, session.locks)
-        assertFalse(inbox.state.value.hasContact)
+        return (inbox.route.value as RequestRoute.Pairing).model
     }
 
-    @Test
-    fun aPersistentPairingNeedsAnExplicitUnlockAfterBackOrFailure() = runModelTest {
-        val session = PairingSession("A")
-        var unlocks = 0
+    private fun TestScope.unlocked(session: PairingSession, unlocks: MutableList<Int>): InboxModel {
         val inbox =
             InboxModel(
                 Directory(session),
                 scope,
                 authorizeDirectory = {
-                    unlocks++
-                    unlocks != 3
-                },
-            )
-        inbox.unlock()
-        runCurrent()
-        inbox.startPairing()
-        runCurrent()
-        inbox.back()
-        runCurrent()
-        assertNull(inbox.book.value)
-        assertEquals(1, session.locks)
-        assertEquals(1, unlocks)
-
-        inbox.unlock()
-        runCurrent()
-        inbox.startPairing()
-        runCurrent()
-        val pairing = (inbox.route.value as RequestRoute.Pairing).model
-        session.failOn = "offer"
-        pairing.start()
-        runCurrent()
-        assertEquals(PairingStep.Stopped(StopReason.Failure), pairing.state.value.step)
-        pairing.startAgain()
-        runCurrent()
-        assertEquals(RequestRoute.Inbox, inbox.route.value)
-        assertNull(inbox.book.value)
-        assertEquals(2, session.locks)
-        assertEquals(3, unlocks)
-        assertEquals(InboxMessage.Locked, inbox.state.value.message)
-        inbox.unlock()
-        runCurrent()
-        pairing.back()
-        pairing.startAgain()
-        runCurrent()
-        assertTrue(inbox.book.value != null)
-        assertEquals(2, session.locks)
-    }
-
-    @Test
-    fun aMismatchStartsAFreshPairingOnlyAfterANewUnlock() = runModelTest {
-        val session = PairingSession("A")
-        var unlocks = 0
-        val inbox =
-            InboxModel(
-                Directory(session),
-                scope,
-                authorizeDirectory = {
-                    unlocks++
+                    unlocks += session.locks
                     true
                 },
             )
         inbox.unlock()
         runCurrent()
-        inbox.startPairing()
-        runCurrent()
-        val old = (inbox.route.value as RequestRoute.Pairing).model
-        exchange(started(Phone(session, old)), started(phone("B")), 1)
-        old.codesDiffer()
-        assertEquals(1, session.locks)
+        return inbox
+    }
+
+    @Test
+    fun backOfTheInboxDropsThePairingAndShowsTheContactsAgain() = runModelTest {
+        val session = PairingSession("A")
+        val unlocks = mutableListOf<Int>()
+        val inbox = unlocked(session, unlocks)
+        val pairing = started(Phone(session, openPairing(inbox)))
         assertNull(inbox.book.value)
+        inbox.back()
+        inbox.back()
+        runCurrent()
+        assertEquals(RequestRoute.Inbox, inbox.route.value)
+        assertNull(session.saved)
+        assertEquals(2, inbox.book.value?.devices?.size)
+        assertNull(inbox.book.value?.added)
+        assertEquals(0, session.locks)
+        assertEquals(1, unlocks.size)
+        assertTrue(pairing.session.allPartsClosed)
+    }
+
+    @Test
+    fun aFailureNeedsANewUnlockAndThenContinuesTheSameStep() = runModelTest {
+        val session = PairingSession("A")
+        val unlocks = mutableListOf<Int>()
+        val inbox = unlocked(session, unlocks)
+        val old = started(Phone(session, openPairing(inbox))).model
+        session.failReaderProgress = true
+        old.scan()
+        assertEquals(PairingStep.Stopped, old.state.value.step)
+        assertNull(inbox.book.value)
+        session.failReaderProgress = false
         old.startAgain()
         old.startAgain()
         runCurrent()
         val next = (inbox.route.value as RequestRoute.Pairing).model
         assertNotEquals(old, next)
-        assertEquals(PairingStep.Start, next.state.value.step)
-        assertEquals(2, unlocks)
-        assertNull(inbox.book.value)
+        assertEquals(1, Phone(session, next).shownCode)
+        assertEquals(listOf(0, 1), unlocks)
+        assertEquals(listOf("start"), session.calls.filter { it != "current" })
         assertEquals(0, session.paired)
-        assertTrue(session.allReadersClosed)
-        assertTrue(session.allPartsClosed)
+    }
+
+    @Test
+    fun aRefusedUnlockAfterAFailureKeepsThePairingForLater() = runModelTest {
+        val session = PairingSession("A")
+        var allow = true
+        val inbox = InboxModel(Directory(session), scope, authorizeDirectory = { allow })
+        inbox.unlock()
+        runCurrent()
+        val pairing = openPairing(inbox)
+        session.failOn = "start"
+        started(Phone(session, pairing))
+        assertEquals(PairingStep.Stopped, pairing.state.value.step)
+        allow = false
+        pairing.startAgain()
+        runCurrent()
+        assertEquals(RequestRoute.Inbox, inbox.route.value)
+        assertNull(inbox.book.value)
+        assertEquals(InboxMessage.Locked, inbox.state.value.message)
+    }
+
+    @Test
+    fun aLockPausesThePairingAndTheInboxSaysSo() = runModelTest {
+        val session = PairingSession("A")
+        val inbox = unlocked(session, mutableListOf())
+        started(Phone(session, openPairing(inbox)))
+        inbox.lock()
+        assertEquals(InboxMessage.PairingInterrupted, inbox.state.value.message)
+        assertEquals(1, session.saved?.shownCode)
+        inbox.unlock()
+        runCurrent()
+        assertEquals(1, Phone(session, openPairing(inbox)).shownCode)
     }
 
     @Test
     fun aSuccessfulPersistentPairingKeepsTheJournalOpen() = runModelTest {
         val session = PairingSession("A")
-        val inbox = InboxModel(Directory(session), scope, authorizeDirectory = { true })
-        inbox.unlock()
-        runCurrent()
-        inbox.startPairing()
-        runCurrent()
-        val pairing = (inbox.route.value as RequestRoute.Pairing).model
+        val inbox = unlocked(session, mutableListOf())
+        val pairing = openPairing(inbox)
         pairBoth(Phone(session, pairing), phone("B"))
         pairing.done()
         runCurrent()
@@ -366,8 +378,9 @@ internal class PairingModelTest : PairingModelHarness() {
         inbox.startPairing()
         runCurrent()
         val pairing = (inbox.route.value as RequestRoute.Pairing).model
-        pairBoth(Phone(session, pairing), phone("B"))
         val third = SavedContact(byteArrayOf(3), "Phone", "C")
+        session.added = third
+        pairBoth(Phone(session, pairing), phone("B"))
         directory.add(third)
         pairing.done()
         runCurrent()
@@ -382,6 +395,7 @@ internal class PairingModelTest : PairingModelHarness() {
         inbox.startPairing()
         runCurrent()
         val again = (inbox.route.value as RequestRoute.Pairing).model
+        session.changedName = "Phone"
         pairBoth(Phone(session, again), phone("B"))
         again.done()
         runCurrent()
@@ -398,15 +412,14 @@ internal class PairingModelTest : PairingModelHarness() {
         inbox.startPairing()
         runCurrent()
         val old = (inbox.route.value as RequestRoute.Pairing).model
-        session.failOn = "offer"
-        old.start()
-        runCurrent()
-        session.failOn = null
+        session.failOn = "start"
+        started(Phone(session, old))
         old.startAgain()
         runCurrent()
         val fresh = (inbox.route.value as RequestRoute.Pairing).model
-        pairBoth(Phone(session, fresh), phone("B"))
         val third = SavedContact(byteArrayOf(3), "Phone", "C")
+        session.added = third
+        pairBoth(Phone(session, fresh), phone("B"))
         directory.add(third)
         fresh.done()
         runCurrent()

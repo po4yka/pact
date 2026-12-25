@@ -72,7 +72,7 @@ impl Card {
         )?)
     }
 
-    fn encode(
+    pub(crate) fn encode(
         device: &[u8; 32],
         nonce: &[u8; 32],
         keys: &TrialPublicKeys,
@@ -160,6 +160,15 @@ impl Card {
         })
     }
 
+    pub(crate) const fn approval_keys(&self) -> &TrialPublicKeys {
+        &self.keys
+    }
+
+    /// The person. The registry of the pairing calls this value `member`.
+    pub(crate) const fn member(&self) -> MemberReference {
+        MemberReference::from_bytes(self.nonce)
+    }
+
     pub(crate) fn approval_bundle_hash(&self) -> Result<KeyBundleHash> {
         signing_hash(&self.keys, self.bundle()?, 2)
     }
@@ -186,7 +195,7 @@ impl Card {
                 device: self.device,
                 epoch: DeviceEpoch::new(1),
             },
-            member: MemberReference::from_bytes(self.nonce),
+            member: self.member(),
             bundle,
             signer_hash,
             signer: PinnedSigningBundle::trial(
@@ -212,17 +221,32 @@ pub(crate) struct Enrollment {
     pub(crate) generation: u64,
     pub(crate) response: RoutingReference,
     pub(crate) route: RoutingReference,
+    pub(crate) nonce: [u8; 32],
     pub(crate) hash: Zeroizing<[u8; 64]>,
 }
 
 impl Enrollment {
     pub(crate) fn make(generation: u64) -> Result<Zeroizing<Vec<u8>>> {
+        Self::encode(
+            RoutingReference::from_bytes(SystemEntropy::public_bytes()?),
+            RoutingReference::from_bytes(SystemEntropy::public_bytes()?),
+            generation,
+            &SystemEntropy::public_bytes()?,
+        )
+    }
+
+    pub(crate) fn encode(
+        route: RoutingReference,
+        response: RoutingReference,
+        generation: u64,
+        nonce: &[u8; 32],
+    ) -> Result<Zeroizing<Vec<u8>>> {
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
         w.array(4)?;
-        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
-        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.bytes(route.as_bytes())?;
+        w.bytes(response.as_bytes())?;
         w.uint(generation)?;
-        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.bytes(nonce)?;
         Ok(Zeroizing::new(w.finish()))
     }
 
@@ -235,12 +259,11 @@ impl Enrollment {
         if generation == 0 || route == response {
             return Err(Rejected);
         }
-        if r.bytes(32)?.len() != 32 {
-            return Err(Rejected);
-        }
+        let nonce = r.fixed()?;
         r.finish()?;
         Ok(Self {
             bytes: Zeroizing::new(input.to_vec()),
+            nonce,
             route,
             response,
             generation,

@@ -23,7 +23,7 @@
     <string name="radio_scan">Naskenujte kód Bluetooth druhého telefonu s Androidem.</string>
     <string name="radio_wait">Nechte obě aplikace otevřené.</string>
     <string name="device_links">Propojit svá zařízení</string>
-    <string name="device_steps">Spárujte oba telefony osobně a porovnejte oba kódy. Na novém telefonu pošlete důkaz. Na hlavním telefonu podepište propojení a vraťte ho novému telefonu. Potom na novém telefonu klepněte na „Otevřít podepsané propojení“.</string>
+    <string name="device_steps">Spárujte oba telefony osobně. Na novém telefonu pošlete důkaz. Na hlavním telefonu podepište propojení a vraťte ho novému telefonu. Potom na novém telefonu klepněte na „Otevřít podepsané propojení“.</string>
     <string name="device_link">Hlavní telefon: %1$s · %2$s\nPropojený telefon: %3$s · %4$s</string>
     <string name="device_resend">Poslat podepsané propojení znovu</string>
     <string name="device_select">Nejdřív v Kontaktech klepněte na „Otevřít žádosti“ na kartě telefonu, který potřebujete. Potom se vraťte do Kontaktů a otevřete tuto sekci znovu.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Sdílet ověřený soubor</string>
     <string name="replace_warning">Soubor odpovídá starému telefonu. Pošlete ho jen kontaktům toho telefonu. Příjemce může starý telefon identifikovat a zablokovat. Kontakty, které jsou offline, musí soubor dostat a použít. Sdílení blokování nepotvrzuje.</string>
     <string name="replace_remaining">Kontakty k novému spárování</string>
-    <string name="replace_compare">S každým kontaktem se sejděte osobně. Ukažte nové ID zařízení a porovnejte oba kódy na obou telefonech. Archiv nové párování ověřit nemůže.</string>
+    <string name="replace_compare">S každým kontaktem se sejděte osobně. Ukažte nové ID zařízení a oba telefony znovu spárujte. Archiv nové párování ověřit nemůže.</string>
     <string name="replace_done">Žádné další kontakty z tohoto archivu už párovat nepotřebujete. Blokování starého telefonu to nepotvrzuje.</string>
     <string name="circle_title">Okruh důvěry</string>
     <string name="circle_guide">Zařaďte jen lidi, kteří se navzájem znají. Na každém telefonu nastavte stejný okruh. Chybějící odvolání nedokazuje, že je telefon stále důvěryhodný.</string>

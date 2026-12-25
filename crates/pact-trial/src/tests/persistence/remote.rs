@@ -68,6 +68,14 @@ fn finish(a: &Phone, b: &Phone, left: &View, right: &View) -> Vec<u8> {
     saved.relationship_id.clone()
 }
 
+/// Adds a remote contact on both phones.
+pub(super) fn contact(a: &Phone, b: &Phone) -> Vec<u8> {
+    let (first, answer) = begin(a, b);
+    let left = a.code(Act::Compare, &answer);
+    let right = b.code(Act::Compare, &first);
+    finish(a, b, &left, &right)
+}
+
 #[test]
 fn restart_each_step_and_restrict_pins_before_signing() {
     let (a, b) = (Phone::new(1), Phone::new(2));
@@ -237,17 +245,12 @@ fn meeting_in_person_retires_an_incomplete_exchange_only_for_that_peer() {
 #[test]
 fn in_person_upgrade_rotates_only_a_matching_active_remote_route() {
     let (a, b) = (Phone::new(1), Phone::new(2));
-    let (first, answer) = begin(&a, &b);
-    let left = a.code(Act::Compare, &answer);
-    let right = b.code(Act::Compare, &first);
-    let old = finish(&a, &b, &left, &right);
+    let old = contact(&a, &b);
     a.open()
         .set_contact_alias(old.clone(), Some("Work".into()))
         .unwrap();
     let outgoing = a.selected(&old);
     outgoing.request(TrialIntent::ContactCheck).unwrap();
-    assert!(a.link(&b).is_err());
-    outgoing.cancel_pending().unwrap();
     let new = a.link(&b).unwrap();
     assert_ne!(old, new);
     assert_eq!(
@@ -258,6 +261,7 @@ fn in_person_upgrade_rotates_only_a_matching_active_remote_route() {
     assert!(a.open().contacts().unwrap()[0].remote.is_none());
     let history = a.open().history().unwrap();
     assert_eq!(history.len(), 1);
+    assert_eq!(history[0].status, crate::TrialStatus::Cancelled);
     assert_eq!(history[0].remote.as_ref().unwrap().method, "Signal");
     a.open().export_archive(true).unwrap();
     let request = a.selected(&new).request_payment(draft()).unwrap();

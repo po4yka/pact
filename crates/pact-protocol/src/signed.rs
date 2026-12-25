@@ -11,6 +11,7 @@
 
 use pact_codec::{Reader, Writer};
 use pact_crypto::signature::{CompositeVerifyingKey, MLDSA87_SIGNATURE_LEN, P256_SIGNATURE_LEN};
+use pact_trust::Domain;
 use pact_types::{
     DeviceId, ErrorCategory, KeyBundleHash, KeyPurpose, MemberReference, RelationshipId,
     TrustStateHash, TrustStateVersion,
@@ -22,9 +23,9 @@ pub mod binding;
 mod freshness;
 pub mod response;
 
-const LABEL: &str = "Pact/SignedObject/1";
+const LABEL: &str = Domain::PRODUCTION.signed_object();
 #[cfg(feature = "trial")]
-const TRIAL_LABEL: &str = "Pact/Trial/SignedObject/1";
+const TRIAL_LABEL: &str = Domain::TRIAL.signed_object();
 const PROTOCOL_VERSION: u64 = 1;
 const MESSAGE_APPROVAL_REQUEST: u64 = 1;
 const KEY_USAGE_APPROVAL: u64 = 2;
