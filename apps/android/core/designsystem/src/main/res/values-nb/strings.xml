@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Nye nøkler venter på verifisering</string>
     <string name="scan_progress">Kodedeler lest: %1$s av %2$s</string>
     <string name="scan_reading">Leser kode</string>
+    <string name="copy">Kopier</string>
+    <string name="fingerprint_copy">Kopier enhetens fingeravtrykk</string>
 </resources>

@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Νέα κλειδιά σε αναμονή επαλήθευσης</string>
     <string name="scan_progress">Μέρη κωδικού που διαβάστηκαν: %1$s από %2$s</string>
     <string name="scan_reading">Ανάγνωση κωδικού</string>
+    <string name="copy">Αντιγραφή</string>
+    <string name="fingerprint_copy">Αντιγραφή αποτυπώματος συσκευής</string>
 </resources>

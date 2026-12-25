@@ -25,6 +25,9 @@ import androidx.compose.ui.text.TextStyle
  * [spokenValue] replaces the value for an accessibility service only, for example to read the
  * currency name in place of its ISO 4217 code. The screen always shows [value].
  *
+ * [TermsValueStyle.Fingerprint] is the exception: [FingerprintText] groups the characters and sets
+ * the text for an accessibility service, and the row does not use [spokenValue].
+ *
  * The title and the value are one semantics node, so TalkBack reads them together and in the order
  * of the screen (docs/DESIGN.md §7). The node and its text nodes are sensitive data: only an
  * accessibility tool gets them (docs/ARCHITECTURE.md §14.9).
@@ -41,18 +44,20 @@ public fun TermsRow(
         modifier = modifier.semantics(mergeDescendants = true) { isSensitiveData = true },
         overlineContent = { Text(text = title, modifier = Modifier.sensitiveData()) },
     ) {
-        Text(
-            text = value,
-            modifier =
-                Modifier.sensitiveData()
-                    .then(
-                        if (spokenValue == null) Modifier
-                        else Modifier.semantics { contentDescription = spokenValue },
-                    ),
-            style = valueTextStyle(style),
-            softWrap = true,
-            maxLines = Int.MAX_VALUE,
-        )
+        if (style == TermsValueStyle.Fingerprint) FingerprintText(value)
+        else
+            Text(
+                text = value,
+                modifier =
+                    Modifier.sensitiveData()
+                        .then(
+                            if (spokenValue == null) Modifier
+                            else Modifier.semantics { contentDescription = spokenValue },
+                        ),
+                style = valueTextStyle(style),
+                softWrap = true,
+                maxLines = Int.MAX_VALUE,
+            )
     }
 }
 
@@ -64,7 +69,8 @@ internal const val TABULAR_FIGURES_FEATURE: String = "tnum"
 private fun valueTextStyle(style: TermsValueStyle): TextStyle =
     when (style) {
         TermsValueStyle.Payee -> MaterialTheme.typography.titleMedium
-        TermsValueStyle.Text -> LocalTextStyle.current
+        TermsValueStyle.Text,
+        TermsValueStyle.Fingerprint -> LocalTextStyle.current
         TermsValueStyle.TabularFigures ->
             LocalTextStyle.current.copy(fontFeatureSettings = TABULAR_FIGURES_FEATURE)
         TermsValueStyle.Amount ->

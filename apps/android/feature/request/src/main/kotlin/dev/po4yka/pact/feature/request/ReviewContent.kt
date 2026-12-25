@@ -73,7 +73,7 @@ internal fun ReviewContent(
                 TermsRow(
                     stringResource(R.string.device_fingerprint),
                     id,
-                    style = TermsValueStyle.TabularFigures,
+                    style = TermsValueStyle.Fingerprint,
                 )
             }
         }

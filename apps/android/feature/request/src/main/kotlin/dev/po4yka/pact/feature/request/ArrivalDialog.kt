@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.sensitiveData
 
 /** Finds the contact of a capsule. Returns false when the model did not take the capsule. */
@@ -47,7 +48,7 @@ internal fun ArrivalDialog(arrival: Arrival, model: InboxModel) {
                 } else {
                     contact.localAlias?.let { DialogTerm(stringResource(R.string.alias_name), it) }
                     DialogTerm(stringResource(R.string.device_reported), contact.name)
-                    DialogTerm(stringResource(R.string.device_fingerprint), contact.deviceId)
+                    FingerprintBlock(stringResource(R.string.device_fingerprint), contact.deviceId)
                     Text(stringResource(R.string.arrival_body))
                 }
             }

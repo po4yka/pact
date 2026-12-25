@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Нові ключі чекають на перевірку</string>
     <string name="scan_progress">Зчитано частин коду: %1$s з %2$s</string>
     <string name="scan_reading">Зчитування коду</string>
+    <string name="copy">Скопіювати</string>
+    <string name="fingerprint_copy">Скопіювати відбиток пристрою</string>
 </resources>

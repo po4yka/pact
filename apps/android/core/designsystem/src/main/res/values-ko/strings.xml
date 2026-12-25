@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">새 키 확인 대기</string>
     <string name="scan_progress">읽은 코드 조각: %2$s개 중 %1$s개</string>
     <string name="scan_reading">코드 읽는 중</string>
+    <string name="copy">복사</string>
+    <string name="fingerprint_copy">기기 지문 복사</string>
 </resources>

@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.ffi.SavedContact
 
 /** Shares the capsule [text] after a short note that tells the reader how to open it. */
@@ -84,7 +85,7 @@ fun SendScreen(
                 )
                 contact.localAlias?.let { DialogTerm(stringResource(R.string.alias_name), it) }
                 DialogTerm(stringResource(R.string.device_reported), contact.name)
-                DialogTerm(stringResource(R.string.device_fingerprint), contact.deviceId)
+                FingerprintBlock(stringResource(R.string.device_fingerprint), contact.deviceId)
             }
             deadline?.let { Text(deadlineText(it.freshness, it.at, rememberMinuteNow(it.at))) }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

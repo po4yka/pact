@@ -34,6 +34,7 @@ import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.designsystem.textLocale
@@ -173,7 +174,7 @@ internal fun RequestIdentity(model: ReviewModel) {
         DialogTerm(stringResource(R.string.request_origin), model.request.requester)
     }
     DialogTerm(stringResource(R.string.device_reported), model.contact.deviceName)
-    if (id != null) DialogTerm(stringResource(R.string.device_fingerprint), id)
+    if (id != null) FingerprintBlock(stringResource(R.string.device_fingerprint), id)
 }
 
 /**
@@ -193,8 +194,8 @@ internal fun DialogTerm(
         Text(
             value,
             modifier =
-                if (spokenValue == null) Modifier
-                else Modifier.semantics { contentDescription = spokenValue },
+                if (spokenValue == null) Modifier.sensitiveData()
+                else Modifier.sensitiveData().semantics { contentDescription = spokenValue },
             style =
                 (if (amount) MaterialTheme.typography.headlineSmall
                     else MaterialTheme.typography.bodyLarge)

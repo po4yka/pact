@@ -42,7 +42,9 @@ class NewContactTest {
         SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)
 
     private fun devices(count: Int) =
-        List(count) { SavedContact(byteArrayOf(it.toByte()), "Phone $it", "AB0$it") }
+        List(count) {
+                SavedContact(byteArrayOf(it.toByte()), "Phone $it", "2abb36f$it ".repeat(8).trim())
+            }
             .toImmutableList()
 
     private fun book(count: Int): ContactBook {

@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
@@ -39,7 +40,12 @@ internal fun ContactChoice(
             },
         supportingContent = {
             Column {
-                Text(device.deviceId, Modifier.sensitiveData(), style = tabular())
+                FingerprintBlock(
+                    stringResource(R.string.device_fingerprint),
+                    device.deviceId,
+                    large = false,
+                    copyOwner = device.label,
+                )
                 if (available) {
                     Text(
                         stringResource(

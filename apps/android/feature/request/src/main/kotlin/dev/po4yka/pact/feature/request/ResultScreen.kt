@@ -128,7 +128,7 @@ private fun LazyListScope.answeredRequest(
         TermsRow(
             stringResource(R.string.device_fingerprint),
             contact.deviceId,
-            style = TermsValueStyle.TabularFigures,
+            style = TermsValueStyle.Fingerprint,
         )
     }
     if (kind == RequestKind.ContactCheck) item { Paragraph(stringResource(R.string.history_check)) }

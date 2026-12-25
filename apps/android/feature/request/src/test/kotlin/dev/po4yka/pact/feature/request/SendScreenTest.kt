@@ -67,7 +67,7 @@ class SendScreenTest {
             }
         }
         compose.onNodeWithText("Phone").assertIsDisplayed()
-        compose.onNodeWithText(id).assertIsDisplayed()
+        compose.onNodeWithText(id.filterNot(Char::isWhitespace)).assertIsDisplayed()
         compose.onNodeWithText("Share text").assertIsDisplayed()
         compose.onRoot().captureRoboImage("$SHOTS/send_recipient.png")
         assertEquals(0, sent)

@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
@@ -186,10 +187,8 @@ private fun ContactProfile(
         Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(stringResource(R.string.device_reported))
-        Text(contact.name, Modifier.sensitiveData())
-        Text(stringResource(R.string.device_fingerprint))
-        Text(contact.deviceId, Modifier.sensitiveData(), style = tabular())
+        DialogTerm(stringResource(R.string.device_reported), contact.name)
+        FingerprintBlock(stringResource(R.string.device_fingerprint), contact.deviceId)
         Text(stringResource(contact.effectiveAccess.filterLabel()), Modifier.sensitiveData())
         TextButton(onClick = history, enabled = !editor.saving) {
             Text(stringResource(R.string.directory_history))

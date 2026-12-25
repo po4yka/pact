@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Az új kulcsok ellenőrzésre várnak</string>
     <string name="scan_progress">Beolvasott kódrészek: %1$s/%2$s</string>
     <string name="scan_reading">Kód beolvasása</string>
+    <string name="copy">Másolás</string>
+    <string name="fingerprint_copy">Eszköz ujjlenyomatának másolása</string>
 </resources>

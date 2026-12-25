@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Nye nøgler afventer verificering</string>
     <string name="scan_progress">Læste kodedele: %1$s af %2$s</string>
     <string name="scan_reading">Læser koden</string>
+    <string name="copy">Kopiér</string>
+    <string name="fingerprint_copy">Kopiér enhedens fingeraftryk</string>
 </resources>

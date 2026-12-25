@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Chei noi care așteaptă verificarea</string>
     <string name="scan_progress">Părți de cod citite: %1$s din %2$s</string>
     <string name="scan_reading">Se citește codul</string>
+    <string name="copy">Copiază</string>
+    <string name="fingerprint_copy">Copiază amprenta dispozitivului</string>
 </resources>

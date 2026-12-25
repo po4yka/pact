@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">New keys waiting for verification</string>
     <string name="scan_progress">Code parts read: %1$s of %2$s</string>
     <string name="scan_reading">Reading code</string>
+    <string name="copy">Copy</string>
+    <string name="fingerprint_copy">Copy device fingerprint</string>
 </resources>

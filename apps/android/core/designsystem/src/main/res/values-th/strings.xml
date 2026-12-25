@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">คีย์ใหม่รอการตรวจสอบ</string>
     <string name="scan_progress">อ่านส่วนของรหัสแล้ว: %1$s จาก %2$s</string>
     <string name="scan_reading">กำลังอ่านรหัส</string>
+    <string name="copy">คัดลอก</string>
+    <string name="fingerprint_copy">คัดลอกลายนิ้วมือคีย์ของอุปกรณ์</string>
 </resources>

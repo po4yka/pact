@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Nya nycklar väntar på verifiering</string>
     <string name="scan_progress">Lästa koddelar: %1$s av %2$s</string>
     <string name="scan_reading">Läser koden</string>
+    <string name="copy">Kopiera</string>
+    <string name="fingerprint_copy">Kopiera enhetens fingeravtryck</string>
 </resources>

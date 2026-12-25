@@ -11,4 +11,6 @@
     <string name="trust_state_recovery_pending">Khóa mới đang chờ xác minh</string>
     <string name="scan_progress">Số phần mã đã đọc: %1$s trên %2$s</string>
     <string name="scan_reading">Đang đọc mã</string>
+    <string name="copy">Sao chép</string>
+    <string name="fingerprint_copy">Sao chép mã băm thiết bị</string>
 </resources>
