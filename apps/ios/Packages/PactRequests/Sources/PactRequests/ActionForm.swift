@@ -51,7 +51,7 @@
                         } header: {
                             Text(requestsText("Ask for approval from"))
                         }
-                        DraftNote()
+                        Section { DraftNote().font(.subheadline) }
                         if let reviewed = editor.reviewed {
                             TermsSection(terms: reviewed)
                             confirm(reviewed)

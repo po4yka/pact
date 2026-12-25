@@ -89,6 +89,7 @@ private struct DirectoryScreen: View {
     let model: SavedInbox
     let showRequests: (() -> Void)?
     @State private var revoking: SavedContact?
+    @State private var enlarged: OpenFingerprint?
     @State private var confirmCreate = false
     @State private var history = false
     @State private var lookup: HistoryLookup?
@@ -179,6 +180,9 @@ private struct DirectoryScreen: View {
                 }
             }
         }
+        .sheet(item: $enlarged) { open in
+            if model.snapshot != nil { FingerprintSheet(open: open) { enlarged = nil } }
+        }
         .confirmationDialog(
             Text(requestsText("Create a signed revocation for this device?")),
             isPresented: $confirmCreate
@@ -226,7 +230,7 @@ private struct DirectoryScreen: View {
             #endif
             if locked {
                 revoking = nil; confirmCreate = false; history = false; lookup = nil;
-                notifications = false
+                notifications = false; enlarged = nil
             }
         }
     }
@@ -292,7 +296,8 @@ private struct DirectoryScreen: View {
                 name: contact.name,
                 fingerprint: contact.fingerprint,
                 large: false,
-                copies: true
+                copies: true,
+                enlarge: { enlarged = OpenFingerprint(contact) }
             )
             if model.newContact == contact.id { NewContactLabel() }
             RemoteVerificationLabel(

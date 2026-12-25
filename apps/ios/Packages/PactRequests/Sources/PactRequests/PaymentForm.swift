@@ -104,7 +104,7 @@ struct PaymentForm: View {
                         if !editor.checking { editor.editing = field }
                     }
                     .task(id: focusedField) {
-                        guard let field = focusedField, field != .amount, field != .currency else {
+                        guard let field = focusedField, !field.isAmount else {
                             return
                         }
                         try? await Task.sleep(for: .milliseconds(300))
@@ -121,7 +121,7 @@ struct PaymentForm: View {
                     }
                     .task(id: editor.invalidField) {
                         guard let field = editor.invalidField else { return }
-                        scroll.scrollTo(field, anchor: .center)
+                        scroll.scrollTo(field.isAmount ? .amount : field, anchor: .center)
                         await Task.yield()
                         guard !Task.isCancelled, scenePhase == .active else { return }
                         focusedField = field
@@ -139,6 +139,7 @@ struct PaymentForm: View {
         .interactiveDismissDisabled(editor.checking)
         .privacyCover()
         .onChange(of: editor.draft) { _, _ in
+            editor.draft.amount.removeAll(where: \.isNewline)
             editor.preview = nil
             editor.invalidField = nil
             editor.invalid = false
@@ -173,10 +174,10 @@ struct PaymentForm: View {
         }
     }
 
-    private var content: some View {
+    /// The form without the privacy cover, for the snapshot tests.
+    var content: some View {
         Form {
             recipient
-            DraftNote()
             if let preview = editor.preview, preview.input == editor.draft {
                 reviewedTerms(preview)
             } else {
@@ -235,6 +236,7 @@ struct PaymentForm: View {
         Section {
             if let contact {
                 Text(requestsText("Ask \(contact) whether they requested this transfer."))
+                    .font(.headline)
                 if let saved = model?.selectedContact {
                     FingerprintBlock(fingerprint: saved.fingerprint, copyOwner: saved.name)
                 }
@@ -245,82 +247,120 @@ struct PaymentForm: View {
                     )
                 )
             }
+        } footer: {
+            DraftNote().foregroundStyle(.primary)
         }
     }
 
-    private var fields: some View {
+    @ViewBuilder private var fields: some View {
         Section {
-            field(.amount, requestsText("Amount"), text: $editor.draft.amount)
-                .keyboardType(.decimalPad)
-            field(.currency, requestsText("Currency code"), text: $editor.draft.currency)
-                .textInputAutocapitalization(.characters)
-            field(.beneficiary, requestsText("Payee"), text: $editor.draft.beneficiary)
-            field(.account, requestsText("Account"), text: $editor.draft.account)
+            AmountLayout {
+                field(.amount, requestsText("Amount"), text: $editor.draft.amount)
+                    .keyboardType(.decimalPad)
+                VStack { correction(.amount) }
+                Color(.separator).accessibilityHidden(true)
+                field(.currency, requestsText("Currency code"), text: $editor.draft.currency)
+                    .textInputAutocapitalization(.characters)
+                VStack { correction(.currency) }
+                Group {
+                    Text(verbatim: editor.draft.amount)
+                    Text(verbatim: "WWW")
+                }
+                .font(PaymentField.amount.font)
+                .monospacedDigit()
+                .hidden()
+            }
+            .id(PaymentField.amount)
+        } footer: {
+            PaymentField.amount.hint.map(Text.init).foregroundStyle(.primary)
+        }
+        Section {
+            row(.beneficiary, requestsText("Payee"), text: $editor.draft.beneficiary)
+            row(.account, requestsText("Account"), text: $editor.draft.account)
                 .textInputAutocapitalization(.never)
                 .keyboardType(.asciiCapable)
-            field(.purpose, requestsText("Purpose"), text: $editor.draft.purpose)
+        } footer: {
+            PaymentField.account.hint.map(Text.init).foregroundStyle(.primary)
+        }
+        Section {
+            row(.purpose, requestsText("Purpose"), text: $editor.draft.purpose)
+        }
+        Section {
             if editor.invalid {
-                Text(
-                    requestsText(
-                        "Pact could not check the payment details. Try again."
-                    )
-                )
+                warning(requestsText("Pact could not check the payment details. Try again."))
             }
-            Button(requestsText("Review request")) {
+            Button {
                 editor.editing = nil
                 editor.draft.account.removeAll(where: \.isWhitespace)
                 editor.checking = true
                 editor.invalid = false
                 editor.invalidField = nil
                 editor.checkingPreview = true
+            } label: {
+                Text(requestsText("Review request")).frame(maxWidth: .infinity)
             }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
         }
     }
 
-    @ViewBuilder private func field(
-        _ field: PaymentField,
+    private func row(
+        _ key: PaymentField,
         _ title: LocalizedStringResource,
         text: Binding<String>
     ) -> some View {
-        let wide = field == .account || field == .beneficiary || field == .purpose
-        let input = TextField("", text: text, axis: wide ? .vertical : .horizontal)
-            .accessibilityLabel(Text(title))
-            .sensitiveTextEntry()
-            .focused($focusedField, equals: field)
-        Group {
-            if wide {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(.subheadline).accessibilityHidden(true)
-                    input
-                        .monospacedDigit()
-                        .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
-                }
-            } else {
-                LabeledContent {
-                    input.multilineTextAlignment(.trailing)
-                } label: {
-                    Text(title)
-                }
-            }
+        VStack(alignment: .leading, spacing: 8) {
+            field(key, title, text: text)
+            correction(key)
         }
-        .id(field)
-        if editor.invalidField == field {
-            Text(field.correction)
-                .accessibilityFocused($errorFocused, equals: field)
-                .accessibilityIdentifier("payment.error.\(field)")
-        } else if let hint = field.hint {
-            Text(hint).font(.subheadline)
+        .id(key)
+    }
+
+    /// A vertical field wraps a long value. A horizontal field hides its start.
+    private func field(
+        _ key: PaymentField,
+        _ title: LocalizedStringResource,
+        text: Binding<String>
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.subheadline).accessibilityHidden(true)
+            TextField("", text: text, axis: key == .currency ? .horizontal : .vertical)
+                .accessibilityLabel(Text(title))
+                .sensitiveTextEntry()
+                .focused($focusedField, equals: key)
+                .font(key.font)
+                .monospacedDigit()
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
         }
+    }
+
+    @ViewBuilder private func correction(_ key: PaymentField) -> some View {
+        if editor.invalidField == key {
+            warning(key.correction)
+                .accessibilityFocused($errorFocused, equals: key)
+                .accessibilityIdentifier("payment.error.\(key)")
+        }
+    }
+
+    private func warning(_ text: LocalizedStringResource) -> some View {
+        Label {
+            Text(text)
+        } icon: {
+            Image(systemName: "exclamationmark.triangle")
+                .foregroundStyle(.primary)
+                .accessibilityHidden(true)
+        }
+        .font(.subheadline)
     }
 }
 
 /// The background entry clears the form, so the user must know it before typing.
 struct DraftNote: View {
     var body: some View {
-        Section {
-            Text(requestsText("Pact clears this form when you leave the app."))
-                .font(.subheadline)
-        }
+        Text(requestsText("Pact clears this form when you leave the app."))
     }
 }
 
@@ -332,6 +372,10 @@ struct PreparingRequest: View {
 }
 
 extension PaymentField {
+    var isAmount: Bool { self == .amount || self == .currency }
+
+    var font: Font { isAmount ? .largeTitle.weight(.semibold) : .body }
+
     var hint: LocalizedStringResource? {
         switch self {
         case .amount: requestsText("For example, 1200.50. Do not group thousands.")
