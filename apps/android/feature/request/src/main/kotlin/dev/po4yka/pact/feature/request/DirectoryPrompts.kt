@@ -79,7 +79,7 @@ private fun StatePrompt(
     title: String,
     message: String,
     modifier: Modifier = Modifier,
-    action: @Composable () -> Unit,
+    content: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
     val largeText = density.fontScale > LARGE_TEXT
@@ -98,7 +98,7 @@ private fun StatePrompt(
             style = MaterialTheme.typography.headlineSmall.copy(lineBreak = LineBreak.Heading),
             textAlign = TextAlign.Center,
         )
-        if (largeText) Column(Modifier.padding(vertical = 24.dp)) { action() }
+        if (largeText) Column(Modifier.padding(vertical = 24.dp)) { content() }
         Text(
             message,
             Modifier.sensitiveData()
@@ -111,7 +111,7 @@ private fun StatePrompt(
             style = MaterialTheme.typography.bodyMedium.copy(lineBreak = LineBreak.Heading),
             textAlign = TextAlign.Center,
         )
-        if (!largeText) action()
+        if (!largeText) content()
     }
 }
 

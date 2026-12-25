@@ -122,7 +122,6 @@ class DirectoryPromptsTest {
     fun aRefusedUnlockReplacesTheSentenceAndKeepsTheTitle() {
         allowed = false
         host()
-        // A click draws a ripple, which makes the image unstable.
         compose.onNodeWithText(UNLOCK).performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText(TITLE).assertIsDisplayed()
         compose.onNodeWithText(BODY).assertDoesNotExist()

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<!-- A phone that shows a code and a phone that scans it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="152dp"
     android:height="104dp"
