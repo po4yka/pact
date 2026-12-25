@@ -4,6 +4,14 @@
 
 #![forbid(unsafe_code)]
 
+mod bundle;
+mod domain;
+mod state;
+
+pub use bundle::{DeviceKeyBundle, SigningKeys};
+pub use domain::Domain;
+pub use state::{ApprovalPermission, DeviceEntry, IdentityPolicy, RelationshipPolicy, TrustState};
+
 use pact_codec::{Reader, Writer};
 use pact_crypto::{signature::CompositeVerifyingKey, vault::digest};
 use pact_types::{DeviceId, ErrorCategory, KeyBundleHash};

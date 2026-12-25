@@ -9,6 +9,7 @@ use crate::{
     deferred::Window,
     error::Result,
     identity::Card,
+    meeting::{Met, Pending},
     pairing::Pairing,
 };
 use pact_codec::{Reader, Writer};
@@ -191,6 +192,8 @@ pub(crate) struct Profile {
 pub(crate) struct Pin {
     pub(crate) remote: Option<crate::TrialRemoteVerification>,
     pub(crate) previous: Option<(Id, crate::TrialRemoteVerification)>,
+    /// The values of the pairing in person. A remote or introduced contact has none.
+    pub(crate) met: Option<Met>,
     pub(crate) device: pact_types::DeviceId,
     pub(crate) id: Id,
     pub(crate) peer: Vec<u8>,
@@ -201,6 +204,16 @@ pub(crate) struct Pin {
     pub(crate) evidence: Vec<u8>,
     pub(crate) rotation: crate::rotation::State,
     pub(crate) live: Option<Live>,
+}
+
+impl Pin {
+    /// Whether the relationship is, or was, one of this contact.
+    pub(crate) fn owns(&self, id: &[u8]) -> bool {
+        let earlier = self.met.iter().flat_map(|met| &met.former);
+        self.id == id
+            || self.previous.as_ref().is_some_and(|(old, _)| old == id)
+            || earlier.into_iter().any(|old| old.id == id)
+    }
 }
 
 pub(crate) struct Live {
@@ -214,8 +227,10 @@ pub(crate) struct Live {
 pub(crate) struct Journal {
     /// A pre-policy snapshot can already occupy the new event reserve.
     pub(crate) legacy_excess: usize,
-    /// The stored signatures use production labels. [`crate::archive::retire`] keeps the history.
-    pub(crate) old_labels: bool,
+    /// The contacts come from an earlier pairing. [`crate::archive::retire`] keeps the history.
+    pub(crate) outdated: bool,
+    /// The pairing in person that is not finished, or its last code.
+    pub(crate) meeting: Option<Pending>,
     pub(crate) device_keys: crate::rotation::DeviceKeys,
     pub(crate) profile: Option<Profile>,
     pub(crate) remote: Secret,
@@ -245,32 +260,6 @@ impl Journal {
             .iter()
             .find(|p| p.id == id && !p.revoked)
             .ok_or(Stale)
-    }
-
-    /// Only the in-person path can replace a remote route. The complete
-    /// card must match. Keep the old id for history but never for routing.
-    pub(crate) fn add_in_person(&mut self, pairing: &Pairing) -> Result<()> {
-        let mut next = pairing.record()?;
-        self.prepare_new_route(&mut next)?;
-        if !self.remote.is_empty() && crate::remote::involves(&self.remote, &next.peer, &next.id)? {
-            self.remote = Secret::default();
-        }
-        let Some(old) = self
-            .pins
-            .iter_mut()
-            .find(|p| p.peer == next.peer && p.remote.is_some())
-        else {
-            return self.add(pairing);
-        };
-        if old.revoked || old.live.as_ref().is_some_and(|l| l.status.open()) || old.id == next.id {
-            return Err(Stale);
-        }
-        next.previous = Some((old.id, old.remote.take().ok_or(Stale)?));
-        if let Some(alias) = self.aliases.remove(&old.id) {
-            self.aliases.insert(next.id, alias);
-        }
-        *old = next;
-        Ok(())
     }
 
     pub(crate) fn add(&mut self, pairing: &Pairing) -> Result<()> {
@@ -395,6 +384,7 @@ impl Journal {
     }
 
     pub(crate) fn revoke(&mut self, id: &[u8], evidence: &[u8], now: Reading) -> Result<()> {
+        self.forget_meeting(id);
         let pin = self
             .pins
             .iter_mut()

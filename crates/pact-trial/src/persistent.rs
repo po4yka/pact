@@ -10,6 +10,7 @@ use crate::{
     exchange::guard,
     identity::Card,
     journal::{Journal, Pin, reading},
+    meeting,
     pairing::{Pairing, fingerprint},
     session::{Operation, Session},
     signer::local_time,
@@ -108,7 +109,7 @@ impl Session {
         self.operation = Operation::None;
     }
 
-    fn restore(&mut self, e: &TrialExchange, id: &[u8]) -> Result<TrialResume> {
+    pub(crate) fn restore(&mut self, e: &TrialExchange, id: &[u8]) -> Result<TrialResume> {
         self.deselect();
         let profile = self.journal.profile.as_ref().ok_or(Stale)?;
         self.pairing.attach(
@@ -163,7 +164,17 @@ impl Session {
 }
 
 impl Pin {
-    fn contact(&self, journal: &Journal) -> Result<TrialContact> {
+    /// The hash of the first identity state of the peer. A contact without a
+    /// pairing in person has the hash of its transcript.
+    fn first_state(&self, peer: &Card) -> Result<Vec<u8>> {
+        if self.met.is_none() {
+            return Ok(self.head.to_vec());
+        }
+        let state = meeting::identity_state(&meeting::core(peer)?)?;
+        Ok(state.hash(meeting::DOMAIN)?.as_bytes().to_vec())
+    }
+
+    pub(crate) fn contact(&self, journal: &Journal) -> Result<TrialContact> {
         let head = journal.link_head(self.device)?;
         let peer = Card::read(&self.peer)?;
         Ok(TrialContact {
@@ -173,8 +184,10 @@ impl Pin {
             device_name: peer.name.as_str().to_owned(),
             relationship_id: self.id.to_vec(),
             trust_version: head.map_or(1, |h| h.version.get()),
-            trust_hash: head
-                .map_or_else(|| self.head.to_vec(), |h| h.state_hash.as_bytes().to_vec()),
+            trust_hash: match head {
+                Some(head) => head.state_hash.as_bytes().to_vec(),
+                None => self.first_state(&peer)?,
+            },
         })
     }
 }
@@ -204,7 +217,7 @@ impl TrialExchange {
                 let keys = exchange.callback(|n| n.keys())?;
                 let management = exchange.callback(|n| n.management_keys())?;
                 Pairing::default().attach(profile, &keys, &management)?;
-                if journal.old_labels {
+                if journal.outdated {
                     journal = crate::archive::retire(journal, &keys, &management)?;
                 }
             }

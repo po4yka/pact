@@ -2,7 +2,7 @@
 
 # ADR-037: Core models for the review, the decision, and the result of an approval
 
-- Status: Accepted for the parts in "Decision". [ADR-049](0049-protocol-freeze.md#decisions) settled three blocking items of "Open" on 22 December 2026. The other parts of "Open" wait for the project owner.
+- Status: Accepted for the parts in "Decision". [ADR-049](0049-protocol-freeze.md#decisions) settled three blocking items of "Open" on 22 December 2026. The model for comparison codes was removed on 24 December 2026. The other parts of "Open" wait for the project owner.
 - Date: 2026-12-16
 - Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
@@ -61,7 +61,7 @@ The native side is the Rust trait `ResponseSigner`. The function does not commit
 
 ### Comparison codes
 
-`ComparisonCode` gives a full 64-byte transcript digest as 16 groups of eight lowercase hexadecimal digits, with the position of the code: 1 of 2 for the offer, 2 of 2 for the introduction ([DESIGN.md §5.4](../DESIGN.md#54-pairing)). The model has only full codes ([§6.3](../ARCHITECTURE.md#63-short-codes)). The digest came from the candidate pairing transcript. [Decision 5 of ADR-049](0049-protocol-freeze.md#decisions) selected a pairing without this comparison, so the selected pairing does not use this record. `pact-ffi` exports the record `ComparisonCode`.
+This record had a model `ComparisonCode` for two codes that both users compare. [Decision 5 of ADR-049](0049-protocol-freeze.md#decisions) selected a pairing without this comparison. The model and its FFI export are not in the code any more. No other path used them: the codes of the [remote contact check](0046-remote-contacts.md) are a separate part of `pact-trial`.
 
 ### Result
 
@@ -86,7 +86,7 @@ A fact after a failed check, in the order of the checks, is not checked. The hea
 
 ### FFI
 
-`pact-ffi` exports the records `ApprovalResult`, `ResultFact`, `FactSubject`, `FactStatus`, `ContactLink`, `IntentKind`, and `ComparisonCode`. `PreparedApproval` gets `trusted_confirmation_required`. The UI can build its review, confirmation, and result screens and their previews on these records.
+`pact-ffi` exports the records `ApprovalResult`, `ResultFact`, `FactSubject`, `FactStatus`, `ContactLink`, and `IntentKind`. `PreparedApproval` gets `trusted_confirmation_required`. The UI can build its review, confirmation, and result screens and their previews on these records.
 
 No exported call returns a review or a result yet. Such a call needs the contact pins and the operation store. It shows a result only after its durable commit ([§9.2](../ARCHITECTURE.md#92-local-invariants), item 5). Thus `pact-ffi` has no conversion from `ResponseResult` now. The later call converts only a committed result.
 
@@ -102,7 +102,7 @@ This table keeps the state of 16 December 2026. Later, [ADR-049](0049-protocol-f
 | Result | `accept_response(bytes) -> ApprovalResult` | Pending request store, capsule open |
 | Authorization fact of [§16.5](../ARCHITECTURE.md#165-clear-results) | A fact of `ApprovalResult` | The policy field that states the authorization type ([§7.2](../ARCHITECTURE.md#72-request)) |
 | Review text of Protected Confirmation | A line of the review that states the extra confirmation screen when this device has an enrolled key ([DESIGN.md §5.2.3](../DESIGN.md#523-system-authorization-prompts), rule 2) | The enrollment state in the review model, and the text |
-| Pairing | `PairingSession` that returns the `ComparisonCode` of each step | Pairing transcript and key confirmation |
+| Pairing | A call for each step of the [pairing registry](../../protocol/schemas/pairing.md), on top of `pact_protocol::pairing` | Contact store, `PlatformKeyProvider`, and the [open conditions of the freeze](0049-protocol-freeze.md#decisions) |
 | Send | `CapsuleRepresentation` (file, QR frames, text) of stored bytes | Capsule backend, representation header |
 
 ## Consequences
@@ -119,6 +119,4 @@ This table keeps the state of 16 December 2026. Later, [ADR-049](0049-protocol-f
 - `crates/pact-protocol/src/outcome.rs`: `ResponseResult`, `ResultFact`, `Fact`, `FactStatus`, `ResultContext`.
 - `crates/pact-protocol/src/signed/response.rs`: `Received`, `ReplyPins::verify_result`, the shared sequence of checks.
 - `crates/pact-protocol/src/decision.rs`: `ResponseSigner`, `SignedResponse`, `PreparedApproval::sign_response`.
-- `crates/pact-protocol/src/comparison.rs`: `ComparisonCode`, `ComparisonStep`.
 - `crates/pact-ffi/src/result.rs`: the FFI records of the result.
-- `crates/pact-ffi/src/pairing.rs`: the FFI record of a comparison code.

@@ -46,37 +46,19 @@
         func pair(_ a: any SavedTrialEngine, _ b: any SavedTrialEngine) async throws -> Data {
             _ = try await a.perform(.pair)
             _ = try await b.perform(.pair)
-            let offerA = try await a.offer(deviceName: "A")
-            let offerB = try await b.offer(deviceName: "B")
-            let codeA = try await a.compare(peer: offerB)
-            let codeB = try await b.compare(peer: offerA)
-            #expect(codeA.groups == codeB.groups)
-            let introA = try await a.introduce()
-            let introB = try await b.introduce()
-            let secondA = try await a.inspect(introduction: introB)
-            let secondB = try await b.inspect(introduction: introA)
-            #expect(secondA.groups == secondB.groups)
-            try await a.pair()
-            try await b.pair()
+            let first = try await a.startPairing(deviceName: "A", choice: .newContact)
+            let second = try await b.joinPairing(
+                deviceName: "B",
+                choice: .newContact,
+                packet: first.packet
+            )
+            _ = try await a.receivePairing(second.packet)
+            _ = try await b.receivePairing(try await a.confirmPairing().packet)
+            _ = try await a.receivePairing(try await b.confirmPairing().packet)
+            _ = try await b.receivePairing(try await a.confirmPairing().packet)
+            try await a.closePairing()
             let list = try await a.perform(.list)
             return try #require(list.contacts.first?.id)
-        }
-
-        /// The first offer saves the name in the card of the device. The journal keeps the card, so
-        /// a later offer after a restart has the first name.
-        @Test func theFirstDeviceNameStaysAfterARestart() async throws {
-            let a = try await open(true)
-            _ = try await a.perform(.pair)
-            let first = try await a.offer(deviceName: "Anna’s iPhone")
-            a.lock()
-            let reopened = try await open(true)
-            let state = try await reopened.perform(.pair)
-            #expect(state.hasIdentity)
-            #expect(try await reopened.offer(deviceName: "Other name") == first)
-            let b = try await open(false)
-            _ = try await b.perform(.pair)
-            _ = try await b.offer(deviceName: "B")
-            #expect(try await b.compare(peer: first).deviceName == "Anna’s iPhone")
         }
 
         @Test func localAliasDoesNotReplaceTheNameOrChangeThePeer() async throws {

@@ -23,7 +23,7 @@
     <string name="radio_scan">Scanează codul Bluetooth al celuilalt telefon Android.</string>
     <string name="radio_wait">Ține ambele aplicații deschise.</string>
     <string name="device_links">Leagă dispozitivele mele</string>
-    <string name="device_steps">Asociază ambele telefoane în persoană și compară ambele coduri. Pe telefonul nou, trimite o dovadă. Pe telefonul principal, semnează legătura și trimite-o înapoi pe telefonul nou. Apoi, pe telefonul nou, atinge „Deschide o legătură semnată”.</string>
+    <string name="device_steps">Asociază ambele telefoane în persoană. Pe telefonul nou, trimite o dovadă. Pe telefonul principal, semnează legătura și trimite-o înapoi pe telefonul nou. Apoi, pe telefonul nou, atinge „Deschide o legătură semnată”.</string>
     <string name="device_link">Telefonul principal: %1$s · %2$s\nTelefonul legat: %3$s · %4$s</string>
     <string name="device_resend">Trimite din nou legătura semnată</string>
     <string name="device_select">Mai întâi, în Contacte, atinge „Deschide cererile” pe cardul telefonului de care ai nevoie. Apoi revino la Contacte și deschide din nou această secțiune.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Partajează fișierul verificat</string>
     <string name="replace_warning">Fișierul corespunde vechiului telefon. Trimite-l doar contactelor acelui telefon. Un destinatar poate identifica și bloca acel telefon. Contactele offline trebuie să primească și să aplice fișierul. Partajarea nu confirmă o blocare.</string>
     <string name="replace_remaining">Contacte cu care să refaci asocierea</string>
-    <string name="replace_compare">Întâlnește fiecare contact în persoană. Arată noul ID al dispozitivului și comparați ambele coduri pe ambele telefoane. Arhiva nu poate verifica o asociere nouă.</string>
+    <string name="replace_compare">Întâlnește fiecare contact în persoană. Arată noul ID al dispozitivului și asociați din nou cele două telefoane. Arhiva nu poate verifica o asociere nouă.</string>
     <string name="replace_done">Niciun contact din această arhivă nu mai necesită asociere. Acest lucru nu confirmă o blocare a vechiului telefon.</string>
     <string name="circle_title">Cerc de încredere</string>
     <string name="circle_guide">Include doar persoane care se cunosc între ele. Configurați același cerc pe fiecare telefon. Lipsa unei revocări nu dovedește că un telefon mai este de încredere.</string>

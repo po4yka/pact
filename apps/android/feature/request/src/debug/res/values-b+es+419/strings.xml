@@ -23,7 +23,7 @@
     <string name="radio_scan">Escanea el código Bluetooth del otro teléfono Android.</string>
     <string name="radio_wait">Mantén abiertas ambas apps.</string>
     <string name="device_links">Vincular mis dispositivos</string>
-    <string name="device_steps">Empareja ambos teléfonos en persona y compara ambos códigos. En el teléfono nuevo, envía una prueba. En el teléfono principal, firma el vínculo y devuélvelo al teléfono nuevo. Después, en el teléfono nuevo, toca “Abrir un vínculo firmado”.</string>
+    <string name="device_steps">Empareja ambos teléfonos en persona. En el teléfono nuevo, envía una prueba. En el teléfono principal, firma el vínculo y devuélvelo al teléfono nuevo. Después, en el teléfono nuevo, toca “Abrir un vínculo firmado”.</string>
     <string name="device_link">Teléfono principal: %1$s · %2$s\nTeléfono vinculado: %3$s · %4$s</string>
     <string name="device_resend">Enviar de nuevo el vínculo firmado</string>
     <string name="device_select">Primero, en Contactos, toca “Abrir las solicitudes” en la tarjeta del teléfono que necesitas. Después vuelve a Contactos y abre esta sección de nuevo.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Compartir el archivo verificado</string>
     <string name="replace_warning">El archivo corresponde al teléfono anterior. Envíalo solo a los contactos de ese teléfono. Un destinatario puede identificar y bloquear ese teléfono. Los contactos sin conexión deben recibir y aplicar el archivo. Compartirlo no confirma un bloqueo.</string>
     <string name="replace_remaining">Contactos para volver a emparejar</string>
-    <string name="replace_compare">Reúnete con cada contacto en persona. Muestra tu nuevo ID del dispositivo y comparen ambos códigos en los dos teléfonos. El archivo de respaldo no puede verificar un emparejamiento nuevo.</string>
+    <string name="replace_compare">Reúnete con cada contacto en persona. Muestra tu nuevo ID del dispositivo y vuelvan a emparejar los dos teléfonos. El archivo de respaldo no puede verificar un emparejamiento nuevo.</string>
     <string name="replace_done">No quedan contactos de este archivo de respaldo por emparejar. Esto no confirma que el teléfono anterior esté bloqueado.</string>
     <string name="circle_title">Círculo de confianza</string>
     <string name="circle_guide">Incluye solo personas que se conozcan entre sí. Configura el mismo círculo en cada teléfono. La falta de una revocación no prueba que un teléfono siga siendo de confianza.</string>

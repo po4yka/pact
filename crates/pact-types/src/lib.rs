@@ -30,9 +30,9 @@ pub use route::{CapsuleBinding, Direction, Endpoint, Route};
 pub use error::{ErrorCategory, LengthError};
 pub use id::{
     CancellationGeneration, Challenge, DeviceEpoch, DeviceId, KeyBundleHash, KeyHandle,
-    MemberReference, OperationId, PayloadHash, PolicyHash, PolicyVersion, RelationshipId,
-    RequestHash, RequestId, ResponderSetHash, RoutingReference, SessionGeneration, TrustStateHash,
-    TrustStateVersion,
+    MemberReference, OperationId, PairingId, PayloadHash, PolicyHash, PolicyVersion,
+    RelationshipId, RequestHash, RequestId, ResponderSetHash, RoutingReference, SessionGeneration,
+    TrustStateHash, TrustStateVersion,
 };
 pub use operation::{KeyPurpose, OperationToken};
 pub use profile::{ProfileId, ProfilePurpose, ProfileStatus};

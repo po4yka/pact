@@ -32,7 +32,6 @@ mod journal;
 pub use journal::{JournalAccess, JournalCapacity, JournalContact, JournalOperation, JournalPhase};
 mod lifecycle;
 pub use lifecycle::{JournalNextAction, OperationStage, operation_guidance};
-mod pairing;
 mod result;
 mod review;
 mod storage;
@@ -47,7 +46,6 @@ pub use approval::{
 };
 pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};
-pub use pairing::ComparisonCode;
 pub use result::{ApprovalResult, ContactLink, FactStatus, FactSubject, IntentKind, ResultFact};
 pub use review::{
     Decision, FreshnessProfile, KeyDataStatus, PaymentClaim, PaymentDetails, PreparedApproval,

@@ -836,7 +836,7 @@ public func FfiConverterTypeTrialArchive_lift(_ handle: UInt64) throws -> TrialA
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
  * session closes nothing: an intent that the trial path does not run, a
- * decision that differs from a committed one, and a device name of an offer
+ * decision that differs from a committed one, and a device name of a pairing
  * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
@@ -1054,16 +1054,7 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func accept(reply: Data) throws  -> TrialResult
 
     /**
-     * Reads the offer of the peer. Returns comparison 1 of 2.
-     *
-     * # Errors
-     *
-     * `Rejected` for an offer that is not valid or that is the own offer. `Stale` for a second offer.
-     */
-    func compare(peer: Data) throws  -> TrialComparison
-
-    /**
-     * Returns the paired contact, or nothing before `pair` succeeded and
+     * Returns the selected contact, or nothing before a pairing ended and
      * after the exchange closed. It stays correct while an operation runs.
      *
      * # Errors
@@ -1089,52 +1080,11 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func decide(operationId: Data, decision: TrialDecision) throws  -> Data
 
     /**
-     * Reads the introduction of the peer. Returns comparison 2 of 2.
-     *
-     * # Errors
-     *
-     * `Rejected` for an introduction that does not open or does not fit. `Stale` out of order.
-     */
-    func inspect(introduction: Data) throws  -> TrialComparison
-
-    /**
-     * Makes the introduction for the peer, after the first comparison.
-     *
-     * # Errors
-     *
-     * `Stale` before the first comparison or after the first introduction.
-     */
-    func introduce() throws  -> Data
-
-    /**
      * Locks the app: the session ends. The exchange closes, and it drops
      * the session and the contact. A call after the lock gives `Cancelled`.
      * A call that already committed its change gives `OutcomeUnknown`.
      */
     func lock()
-
-    /**
-     * Makes the offer of this device: the bytes that the peer reads. The
-     * offer carries `device_name` in the normal form of
-     * `trial_device_name`, and the peer shows it.
-     *
-     * # Errors
-     *
-     * `Cancelled` after the exchange closed. `Rejected` when no valid name
-     * remains after the normalization: this error does not close the
-     * exchange. `Stale` after the first offer.
-     * `Unavailable` when the native side fails.
-     */
-    func offer(deviceName: String) throws  -> Data
-
-    /**
-     * Confirms the pair after the user accepted both comparisons.
-     *
-     * # Errors
-     *
-     * `Stale` before the second comparison or after the pair.
-     */
-    func pair() throws
 
     /**
      * Signs a request for the peer.
@@ -1221,6 +1171,70 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      * Rejects packets for other roles, stale exchanges and invalid proofs.
      */
     func previewIntroduction(primaryId: Data, packet: Data) throws  -> TrialIntroduction
+
+    /**
+     * Ends the saved pairing. An unfinished pairing changes no contact. A
+     * stored contact stays.
+     *
+     * # Errors
+     *
+     * Fails if the change cannot be committed.
+     */
+    func closePairing() throws
+
+    /**
+     * Signs the messages of this phone after the user confirmed the shown
+     * step. The initiator stores the contact with its last signature.
+     *
+     * # Errors
+     *
+     * `Stale` in a step without a confirmation. Fails on a refused prompt, a
+     * wrong key, a lock or a failed commit.
+     */
+    func confirmPairing(signer: TrialManagement) throws  -> TrialPairing
+
+    /**
+     * Returns the saved pairing with the exact bytes of its last code.
+     *
+     * # Errors
+     *
+     * Fails on lock or stale storage.
+     */
+    func currentPairing() throws  -> TrialPairing?
+
+    /**
+     * Reads the first code of the other phone and returns the answer to it.
+     *
+     * # Errors
+     *
+     * The errors of `start_pairing`. `Rejected` for a code that does not
+     * follow the registry, or that conflicts with a stored contact.
+     */
+    func joinPairing(deviceName: String, choice: TrialPairingChoice, packet: Data) throws  -> TrialPairing
+
+    /**
+     * Verifies the next code of the other phone. The same code again changes
+     * nothing. The responder stores the contact with the last code.
+     *
+     * # Errors
+     *
+     * `Rejected` for a code that does not verify. The saved pairing stays
+     * as it was. `Stale` when this step expects no code.
+     */
+    func receivePairing(packet: Data) throws  -> TrialPairing
+
+    /**
+     * Starts a pairing in person and returns the first code. The other phone
+     * must scan it directly from this screen.
+     *
+     * # Errors
+     *
+     * `Rejected` for a name without a valid normal form: this error does not
+     * close the exchange. `Stale` while another pairing is not closed, or
+     * for a contact that is not active. `Rejected` for a linked device.
+     * `Unavailable` when the contact list is full.
+     */
+    func startPairing(deviceName: String, choice: TrialPairingChoice) throws  -> TrialPairing
 
     /**
      * Creates an unrelated random tag for one direction of one verified relationship.
@@ -1478,7 +1492,7 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
  * session closes nothing: an intent that the trial path does not run, a
- * decision that differs from a committed one, and a device name of an offer
+ * decision that differs from a committed one, and a device name of a pairing
  * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
@@ -1970,24 +1984,7 @@ open func accept(reply: Data)throws  -> TrialResult  {
 }
 
     /**
-     * Reads the offer of the peer. Returns comparison 1 of 2.
-     *
-     * # Errors
-     *
-     * `Rejected` for an offer that is not valid or that is the own offer. `Stale` for a second offer.
-     */
-open func compare(peer: Data)throws  -> TrialComparison  {
-    return try  FfiConverterTypeTrialComparison_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
-        uniffiCallStatus in
-    uniffi_pact_trial_fn_method_trialexchange_compare(
-            self.uniffiCloneHandle(),
-        FfiConverterData.lower(peer),uniffiCallStatus
-    )
-})
-}
-
-    /**
-     * Returns the paired contact, or nothing before `pair` succeeded and
+     * Returns the selected contact, or nothing before a pairing ended and
      * after the exchange closed. It stays correct while an operation runs.
      *
      * # Errors
@@ -2029,39 +2026,6 @@ open func decide(operationId: Data, decision: TrialDecision)throws  -> Data  {
 }
 
     /**
-     * Reads the introduction of the peer. Returns comparison 2 of 2.
-     *
-     * # Errors
-     *
-     * `Rejected` for an introduction that does not open or does not fit. `Stale` out of order.
-     */
-open func inspect(introduction: Data)throws  -> TrialComparison  {
-    return try  FfiConverterTypeTrialComparison_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
-        uniffiCallStatus in
-    uniffi_pact_trial_fn_method_trialexchange_inspect(
-            self.uniffiCloneHandle(),
-        FfiConverterData.lower(introduction),uniffiCallStatus
-    )
-})
-}
-
-    /**
-     * Makes the introduction for the peer, after the first comparison.
-     *
-     * # Errors
-     *
-     * `Stale` before the first comparison or after the first introduction.
-     */
-open func introduce()throws  -> Data  {
-    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
-        uniffiCallStatus in
-    uniffi_pact_trial_fn_method_trialexchange_introduce(
-            self.uniffiCloneHandle(),uniffiCallStatus
-    )
-})
-}
-
-    /**
      * Locks the app: the session ends. The exchange closes, and it drops
      * the session and the contact. A call after the lock gives `Cancelled`.
      * A call that already committed its change gives `OutcomeUnknown`.
@@ -2069,43 +2033,6 @@ open func introduce()throws  -> Data  {
 open func lock()  {try! rustCall() {
         uniffiCallStatus in
     uniffi_pact_trial_fn_method_trialexchange_lock(
-            self.uniffiCloneHandle(),uniffiCallStatus
-    )
-}
-}
-
-    /**
-     * Makes the offer of this device: the bytes that the peer reads. The
-     * offer carries `device_name` in the normal form of
-     * `trial_device_name`, and the peer shows it.
-     *
-     * # Errors
-     *
-     * `Cancelled` after the exchange closed. `Rejected` when no valid name
-     * remains after the normalization: this error does not close the
-     * exchange. `Stale` after the first offer.
-     * `Unavailable` when the native side fails.
-     */
-open func offer(deviceName: String)throws  -> Data  {
-    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
-        uniffiCallStatus in
-    uniffi_pact_trial_fn_method_trialexchange_offer(
-            self.uniffiCloneHandle(),
-        FfiConverterString.lower(deviceName),uniffiCallStatus
-    )
-})
-}
-
-    /**
-     * Confirms the pair after the user accepted both comparisons.
-     *
-     * # Errors
-     *
-     * `Stale` before the second comparison or after the pair.
-     */
-open func pair()throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
-        uniffiCallStatus in
-    uniffi_pact_trial_fn_method_trialexchange_pair(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 }
@@ -2266,6 +2193,118 @@ open func previewIntroduction(primaryId: Data, packet: Data)throws  -> TrialIntr
             self.uniffiCloneHandle(),
         FfiConverterData.lower(primaryId),
         FfiConverterData.lower(packet),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Ends the saved pairing. An unfinished pairing changes no contact. A
+     * stored contact stays.
+     *
+     * # Errors
+     *
+     * Fails if the change cannot be committed.
+     */
+open func closePairing()throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_close_pairing(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+
+    /**
+     * Signs the messages of this phone after the user confirmed the shown
+     * step. The initiator stores the contact with its last signature.
+     *
+     * # Errors
+     *
+     * `Stale` in a step without a confirmation. Fails on a refused prompt, a
+     * wrong key, a lock or a failed commit.
+     */
+open func confirmPairing(signer: TrialManagement)throws  -> TrialPairing  {
+    return try  FfiConverterTypeTrialPairing_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_confirm_pairing(
+            self.uniffiCloneHandle(),
+        FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Returns the saved pairing with the exact bytes of its last code.
+     *
+     * # Errors
+     *
+     * Fails on lock or stale storage.
+     */
+open func currentPairing()throws  -> TrialPairing?  {
+    return try  FfiConverterOptionTypeTrialPairing.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_current_pairing(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Reads the first code of the other phone and returns the answer to it.
+     *
+     * # Errors
+     *
+     * The errors of `start_pairing`. `Rejected` for a code that does not
+     * follow the registry, or that conflicts with a stored contact.
+     */
+open func joinPairing(deviceName: String, choice: TrialPairingChoice, packet: Data)throws  -> TrialPairing  {
+    return try  FfiConverterTypeTrialPairing_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_join_pairing(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(deviceName),
+        FfiConverterTypeTrialPairingChoice_lower(choice),
+        FfiConverterData.lower(packet),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Verifies the next code of the other phone. The same code again changes
+     * nothing. The responder stores the contact with the last code.
+     *
+     * # Errors
+     *
+     * `Rejected` for a code that does not verify. The saved pairing stays
+     * as it was. `Stale` when this step expects no code.
+     */
+open func receivePairing(packet: Data)throws  -> TrialPairing  {
+    return try  FfiConverterTypeTrialPairing_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_receive_pairing(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(packet),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Starts a pairing in person and returns the first code. The other phone
+     * must scan it directly from this screen.
+     *
+     * # Errors
+     *
+     * `Rejected` for a name without a valid normal form: this error does not
+     * close the exchange. `Stale` while another pairing is not closed, or
+     * for a contact that is not active. `Rejected` for a linked device.
+     * `Unavailable` when the contact list is full.
+     */
+open func startPairing(deviceName: String, choice: TrialPairingChoice)throws  -> TrialPairing  {
+    return try  FfiConverterTypeTrialPairing_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_start_pairing(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(deviceName),
+        FfiConverterTypeTrialPairingChoice_lower(choice),uniffiCallStatus
     )
 })
 }
@@ -3488,107 +3527,13 @@ public func FfiConverterTypeTrialClock_lift(_ buf: RustBuffer) throws -> TrialCl
 
 
 /**
- * Candidate of ADR-038, for debug and trial builds only. A full comparison
- * code of a pairing as groups of eight hexadecimal digits. The platform
- * shows "comparison `position` of `total`", the numbered groups, and the
- * device name of the peer. The `Debug` output does not contain the name.
- */
-public struct TrialComparison: Equatable, Hashable {
-    /**
-     * The position of the code: 1 for the offer, 2 for the introduction.
-     */
-    public let position: UInt8
-    /**
-     * The number of codes of a pairing: 2.
-     */
-    public let total: UInt8
-    /**
-     * The groups in their order. The first group has the number 1.
-     */
-    public let groups: [String]
-    /**
-     * The device name of the peer from its offer. Both comparison codes
-     * cover it, so a changed name gives different codes.
-     */
-    public let deviceName: String
-
-    // Default memberwise initializers are never public by default, so we
-    // declare one manually.
-    public init(
-        /**
-         * The position of the code: 1 for the offer, 2 for the introduction.
-         */position: UInt8,
-        /**
-         * The number of codes of a pairing: 2.
-         */total: UInt8,
-        /**
-         * The groups in their order. The first group has the number 1.
-         */groups: [String],
-        /**
-         * The device name of the peer from its offer. Both comparison codes
-         * cover it, so a changed name gives different codes.
-         */deviceName: String) {
-        self.position = position
-        self.total = total
-        self.groups = groups
-        self.deviceName = deviceName
-    }
-
-
-
-
-}
-
-#if compiler(>=6)
-extension TrialComparison: Sendable {}
-#endif
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-public struct FfiConverterTypeTrialComparison: FfiConverterRustBuffer {
-    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialComparison {
-        return
-            try TrialComparison(
-                position: FfiConverterUInt8.read(from: &buf),
-                total: FfiConverterUInt8.read(from: &buf),
-                groups: FfiConverterSequenceString.read(from: &buf),
-                deviceName: FfiConverterString.read(from: &buf)
-        )
-    }
-
-    public static func write(_ value: TrialComparison, into buf: inout [UInt8]) {
-        FfiConverterUInt8.write(value.position, into: &buf)
-        FfiConverterUInt8.write(value.total, into: &buf)
-        FfiConverterSequenceString.write(value.groups, into: &buf)
-        FfiConverterString.write(value.deviceName, into: &buf)
-    }
-}
-
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-public func FfiConverterTypeTrialComparison_lift(_ buf: RustBuffer) throws -> TrialComparison {
-    return try FfiConverterTypeTrialComparison.lift(buf)
-}
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-@Sendable public func FfiConverterTypeTrialComparison_lower(_ value: TrialComparison) -> RustBuffer {
-    return FfiConverterTypeTrialComparison.lower(value)
-}
-
-
-/**
  * Candidate of ADR-038, for debug and trial builds only. A paired contact.
  * The `Debug` output does not contain
  * the device name.
  */
 public struct TrialContact: Equatable, Hashable {
     /**
-     * The remote verification channel or witness. Absent for an in-person pair.
+     * The remote verification channel or witness. Absent for a pairing in person.
      */
     public let remote: TrialRemoteVerification?
     /**
@@ -3621,7 +3566,7 @@ public struct TrialContact: Equatable, Hashable {
     // declare one manually.
     public init(
         /**
-         * The remote verification channel or witness. Absent for an in-person pair.
+         * The remote verification channel or witness. Absent for a pairing in person.
          */remote: TrialRemoteVerification?,
         /**
          * The device identifier of the peer as groups of four bytes.
@@ -4420,6 +4365,158 @@ public func FfiConverterTypeTrialNotificationInvitation_lift(_ buf: RustBuffer) 
 
 
 /**
+ * A pairing in person as the screen shows it. The `Debug` output has no name
+ * and no packet.
+ */
+public struct TrialPairing: Equatable, Hashable {
+    /**
+     * Whether this phone shows the first code.
+     */
+    public let initiator: Bool
+    /**
+     * The current step.
+     */
+    public let stage: TrialPairingStage
+    /**
+     * The bytes of the code to show. Empty in a step without a code.
+     */
+    public let packet: Data
+    /**
+     * The name in the offer of the other phone.
+     */
+    public let peerName: String?
+    /**
+     * Whether signatures cover this name. Before that, the screen must not
+     * show it as verified.
+     */
+    public let peerVerified: Bool
+    /**
+     * The name of the contact whose earlier relationship ends with this pairing.
+     */
+    public let replacedName: String?
+    /**
+     * Whether the earlier phone of that contact is blocked at the end.
+     */
+    public let blocksReplaced: Bool
+    /**
+     * The permitted requests. Empty until this phone knows them.
+     */
+    public let permissions: [TrialPermission]
+    /**
+     * The number of system prompts of the next confirmation.
+     */
+    public let prompts: UInt8
+    /**
+     * The stored contact in the last step.
+     */
+    public let contact: TrialContact?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Whether this phone shows the first code.
+         */initiator: Bool,
+        /**
+         * The current step.
+         */stage: TrialPairingStage,
+        /**
+         * The bytes of the code to show. Empty in a step without a code.
+         */packet: Data,
+        /**
+         * The name in the offer of the other phone.
+         */peerName: String?,
+        /**
+         * Whether signatures cover this name. Before that, the screen must not
+         * show it as verified.
+         */peerVerified: Bool,
+        /**
+         * The name of the contact whose earlier relationship ends with this pairing.
+         */replacedName: String?,
+        /**
+         * Whether the earlier phone of that contact is blocked at the end.
+         */blocksReplaced: Bool,
+        /**
+         * The permitted requests. Empty until this phone knows them.
+         */permissions: [TrialPermission],
+        /**
+         * The number of system prompts of the next confirmation.
+         */prompts: UInt8,
+        /**
+         * The stored contact in the last step.
+         */contact: TrialContact?) {
+        self.initiator = initiator
+        self.stage = stage
+        self.packet = packet
+        self.peerName = peerName
+        self.peerVerified = peerVerified
+        self.replacedName = replacedName
+        self.blocksReplaced = blocksReplaced
+        self.permissions = permissions
+        self.prompts = prompts
+        self.contact = contact
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialPairing: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialPairing: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialPairing {
+        return
+            try TrialPairing(
+                initiator: FfiConverterBool.read(from: &buf),
+                stage: FfiConverterTypeTrialPairingStage.read(from: &buf),
+                packet: FfiConverterData.read(from: &buf),
+                peerName: FfiConverterOptionString.read(from: &buf),
+                peerVerified: FfiConverterBool.read(from: &buf),
+                replacedName: FfiConverterOptionString.read(from: &buf),
+                blocksReplaced: FfiConverterBool.read(from: &buf),
+                permissions: FfiConverterSequenceTypeTrialPermission.read(from: &buf),
+                prompts: FfiConverterUInt8.read(from: &buf),
+                contact: FfiConverterOptionTypeTrialContact.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialPairing, into buf: inout [UInt8]) {
+        FfiConverterBool.write(value.initiator, into: &buf)
+        FfiConverterTypeTrialPairingStage.write(value.stage, into: &buf)
+        FfiConverterData.write(value.packet, into: &buf)
+        FfiConverterOptionString.write(value.peerName, into: &buf)
+        FfiConverterBool.write(value.peerVerified, into: &buf)
+        FfiConverterOptionString.write(value.replacedName, into: &buf)
+        FfiConverterBool.write(value.blocksReplaced, into: &buf)
+        FfiConverterSequenceTypeTrialPermission.write(value.permissions, into: &buf)
+        FfiConverterUInt8.write(value.prompts, into: &buf)
+        FfiConverterOptionTypeTrialContact.write(value.contact, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialPairing_lift(_ buf: RustBuffer) throws -> TrialPairing {
+    return try FfiConverterTypeTrialPairing.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialPairing_lower(_ value: TrialPairing) -> RustBuffer {
+    return FfiConverterTypeTrialPairing.lower(value)
+}
+
+
+/**
  * A draft for a payment request, or the verified terms to show to the user.
  * A display value includes grouping and is never a draft.
  */
@@ -4516,6 +4613,75 @@ public func FfiConverterTypeTrialPayment_lift(_ buf: RustBuffer) throws -> Trial
 #endif
 @Sendable public func FfiConverterTypeTrialPayment_lower(_ value: TrialPayment) -> RustBuffer {
     return FfiConverterTypeTrialPayment.lower(value)
+}
+
+
+/**
+ * One type of request that the pairing permits.
+ */
+public struct TrialPermission: Equatable, Hashable {
+    /**
+     * The type of the request.
+     */
+    public let kind: TrialIntentKind
+    /**
+     * Whether the peer can answer later.
+     */
+    public let deferred: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The type of the request.
+         */kind: TrialIntentKind,
+        /**
+         * Whether the peer can answer later.
+         */deferred: Bool) {
+        self.kind = kind
+        self.deferred = deferred
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialPermission: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialPermission: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialPermission {
+        return
+            try TrialPermission(
+                kind: FfiConverterTypeTrialIntentKind.read(from: &buf),
+                deferred: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialPermission, into buf: inout [UInt8]) {
+        FfiConverterTypeTrialIntentKind.write(value.kind, into: &buf)
+        FfiConverterBool.write(value.deferred, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialPermission_lift(_ buf: RustBuffer) throws -> TrialPermission {
+    return try FfiConverterTypeTrialPermission.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialPermission_lower(_ value: TrialPermission) -> RustBuffer {
+    return FfiConverterTypeTrialPermission.lower(value)
 }
 
 
@@ -7370,6 +7536,209 @@ public func FfiConverterTypeTrialKeyDataStatus_lift(_ buf: RustBuffer) throws ->
 
 
 /**
+ * What the user selects before a pairing. The phones cannot find this out:
+ * a peer can copy the identity value of another person.
+ */
+
+public enum TrialPairingChoice: Equatable, Hashable {
+
+    /**
+     * The person is not in the contact list.
+     */
+    case newContact
+    /**
+     * The person has a new phone. The selected contact ends.
+     */
+    case replaceContact(
+        /**
+         * The contact that ends.
+         */relationshipId: Data
+    )
+    /**
+     * The same phone gets a new relationship.
+     */
+    case changeRelationship(
+        /**
+         * The relationship that ends.
+         */relationshipId: Data
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialPairingChoice: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialPairingChoice: FfiConverterRustBuffer {
+    typealias SwiftType = TrialPairingChoice
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialPairingChoice {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .newContact
+
+        case 2: return .replaceContact(relationshipId: try FfiConverterData.read(from: &buf)
+        )
+
+        case 3: return .changeRelationship(relationshipId: try FfiConverterData.read(from: &buf)
+        )
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialPairingChoice, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .newContact:
+            writeInt(&buf, Int32(1))
+
+
+        case let .replaceContact(relationshipId):
+            writeInt(&buf, Int32(2))
+            FfiConverterData.write(relationshipId, into: &buf)
+
+
+        case let .changeRelationship(relationshipId):
+            writeInt(&buf, Int32(3))
+            FfiConverterData.write(relationshipId, into: &buf)
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialPairingChoice_lift(_ buf: RustBuffer) throws -> TrialPairingChoice {
+    return try FfiConverterTypeTrialPairingChoice.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialPairingChoice_lower(_ value: TrialPairingChoice) -> RustBuffer {
+    return FfiConverterTypeTrialPairingChoice.lower(value)
+}
+
+
+
+/**
+ * The step of a pairing on this phone.
+ */
+
+public enum TrialPairingStage: Equatable, Hashable {
+
+    /**
+     * Show the code of this phone, then scan the code of the other phone.
+     */
+    case offer
+    /**
+     * Show the permissions and wait for the confirmation of the user.
+     */
+    case review
+    /**
+     * Show the signed messages, then scan the answer of the other phone.
+     */
+    case confirmation
+    /**
+     * The other phone is verified. The user must confirm one more time.
+     */
+    case finish
+    /**
+     * The contact is stored. The initiator shows the last code.
+     */
+    case complete
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialPairingStage: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialPairingStage: FfiConverterRustBuffer {
+    typealias SwiftType = TrialPairingStage
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialPairingStage {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .offer
+
+        case 2: return .review
+
+        case 3: return .confirmation
+
+        case 4: return .finish
+
+        case 5: return .complete
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialPairingStage, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .offer:
+            writeInt(&buf, Int32(1))
+
+
+        case .review:
+            writeInt(&buf, Int32(2))
+
+
+        case .confirmation:
+            writeInt(&buf, Int32(3))
+
+
+        case .finish:
+            writeInt(&buf, Int32(4))
+
+
+        case .complete:
+            writeInt(&buf, Int32(5))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialPairingStage_lift(_ buf: RustBuffer) throws -> TrialPairingStage {
+    return try FfiConverterTypeTrialPairingStage.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialPairingStage_lower(_ value: TrialPairingStage) -> RustBuffer {
+    return FfiConverterTypeTrialPairingStage.lower(value)
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. What the bytes of
  * a transfer are. Each kind has its own UR type, so a scan of the wrong
  * code fails.
@@ -7378,13 +7747,14 @@ public func FfiConverterTypeTrialKeyDataStatus_lift(_ buf: RustBuffer) throws ->
 public enum TrialQrKind: Equatable, Hashable {
 
     /**
-     * The offer of `TrialExchange::offer`.
+     * The commitment and the items of a pairing in person: its first two
+     * codes.
      */
     case offer
     /**
-     * The introduction of `TrialExchange::introduce`.
+     * The signed messages of a pairing in person: its last three codes.
      */
-    case introduction
+    case confirmation
     /**
      * A request capsule.
      */
@@ -7420,7 +7790,7 @@ public struct FfiConverterTypeTrialQrKind: FfiConverterRustBuffer {
 
         case 1: return .offer
 
-        case 2: return .introduction
+        case 2: return .confirmation
 
         case 3: return .capsule
 
@@ -7440,7 +7810,7 @@ public struct FfiConverterTypeTrialQrKind: FfiConverterRustBuffer {
             writeInt(&buf, Int32(1))
 
 
-        case .introduction:
+        case .confirmation:
             writeInt(&buf, Int32(2))
 
 
@@ -7785,7 +8155,7 @@ public enum TrialRemoval: Equatable, Hashable {
      */
     case linked
     /**
-     * The block comes from a journal with earlier labels. The upgrade dropped
+     * The block comes from a journal of an earlier pairing. The upgrade dropped
      * the evidence, so the block can be a signed revocation.
      */
     case retired
@@ -9250,6 +9620,30 @@ fileprivate struct FfiConverterOptionTypeTrialIntroduction: FfiConverterRustBuff
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeTrialPairing: FfiConverterRustBuffer {
+    typealias SwiftType = TrialPairing?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeTrialPairing.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeTrialPairing.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeTrialPayment: FfiConverterRustBuffer {
     typealias SwiftType = TrialPayment?
 
@@ -9544,6 +9938,31 @@ fileprivate struct FfiConverterSequenceTypeTrialHistory: FfiConverterRustBuffer 
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeTrialPermission: FfiConverterRustBuffer {
+    typealias SwiftType = [TrialPermission]
+
+    public static func write(_ value: [TrialPermission], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTrialPermission.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TrialPermission] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TrialPermission]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTrialPermission.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeTrialRecoveredContact: FfiConverterRustBuffer {
     typealias SwiftType = [TrialRecoveredContact]
 
@@ -9760,8 +10179,8 @@ public func trialReadEmergency(bytes: Data)throws  -> TrialEmergency  {
 }
 /**
  * Candidate of ADR-038, for debug and trial builds only. Returns the normal
- * form of a device name that `TrialExchange::offer` accepts, or nothing when
- * no valid name remains. The platform calls it to select a name from the
+ * form of a device name that `TrialExchange::start_pairing` accepts, or nothing
+ * when no valid name remains. The platform calls it to select a name from the
  * system and uses a fallback name when it gives nothing.
  */
 public func trialDeviceName(raw: String) -> String?  {
@@ -9930,7 +10349,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_func_trial_read_emergency() != 33177) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_func_trial_device_name() != 43859) {
+    if (uniffi_pact_trial_checksum_func_trial_device_name() != 43687) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_func_trial_payment_preview() != 33054) {
@@ -10035,28 +10454,13 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_accept() != 13086) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_compare() != 11133) {
-        return InitializationResult.apiChecksumMismatch
-    }
-    if (uniffi_pact_trial_checksum_method_trialexchange_contact() != 308) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_contact() != 2280) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_decide() != 8985) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_inspect() != 32264) {
-        return InitializationResult.apiChecksumMismatch
-    }
-    if (uniffi_pact_trial_checksum_method_trialexchange_introduce() != 49984) {
-        return InitializationResult.apiChecksumMismatch
-    }
     if (uniffi_pact_trial_checksum_method_trialexchange_lock() != 677) {
-        return InitializationResult.apiChecksumMismatch
-    }
-    if (uniffi_pact_trial_checksum_method_trialexchange_offer() != 60118) {
-        return InitializationResult.apiChecksumMismatch
-    }
-    if (uniffi_pact_trial_checksum_method_trialexchange_pair() != 46590) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_request() != 49318) {
@@ -10084,6 +10488,24 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_preview_introduction() != 37524) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_close_pairing() != 51564) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_confirm_pairing() != 22460) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_current_pairing() != 6933) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_join_pairing() != 36234) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_receive_pairing() != 45902) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_start_pairing() != 46004) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_notification_invitation() != 8154) {

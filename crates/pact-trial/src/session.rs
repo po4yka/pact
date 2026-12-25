@@ -7,14 +7,10 @@ use crate::{
         Result,
         TrialError::{Rejected, Stale},
     },
-    exchange::{TrialComparison, TrialContact, TrialExchange},
+    exchange::{TrialContact, TrialExchange},
     pairing::{Pairing, fingerprint},
 };
-use pact_protocol::{
-    CriticalText, Decision, PreparedApproval,
-    binding::AddressedRequest,
-    comparison::{ComparisonCode, ComparisonStep},
-};
+use pact_protocol::{CriticalText, Decision, PreparedApproval, binding::AddressedRequest};
 use pact_types::OperationId;
 
 /// A request that the user reviews.
@@ -94,35 +90,6 @@ pub(crate) fn operation_id(bytes: &[u8]) -> Result<OperationId> {
 impl Session {
     pub(crate) fn offer(&mut self, e: &TrialExchange, name: &CriticalText) -> Result<Vec<u8>> {
         self.pairing.offer(e, name, &mut self.journal.profile)
-    }
-
-    fn comparison(&self, step: ComparisonStep, digest: &[u8; 64]) -> Result<TrialComparison> {
-        let code = ComparisonCode::new(step, digest);
-        Ok(TrialComparison {
-            position: code.step().position(),
-            total: ComparisonStep::TOTAL,
-            groups: code.groups().to_vec(),
-            device_name: self.pairing.peer_name()?.as_str().to_owned(),
-        })
-    }
-
-    pub(crate) fn compare(&mut self, peer: &[u8]) -> Result<TrialComparison> {
-        let digest = self.pairing.compare(peer)?;
-        self.comparison(ComparisonStep::Offer, &digest)
-    }
-
-    pub(crate) fn introduce(&mut self) -> Result<Vec<u8>> {
-        self.pairing.introduce()
-    }
-
-    pub(crate) fn inspect(&mut self, introduction: &[u8]) -> Result<TrialComparison> {
-        let digest = self.pairing.inspect(introduction)?;
-        self.comparison(ComparisonStep::Introduction, &digest)
-    }
-
-    pub(crate) fn pair(&mut self) -> Result<()> {
-        self.pairing.pair()?;
-        self.journal.add_in_person(&self.pairing)
     }
 
     /// True when the operation is committed and this call differs from it.

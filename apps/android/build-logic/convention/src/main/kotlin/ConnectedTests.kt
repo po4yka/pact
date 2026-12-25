@@ -46,7 +46,11 @@ internal object ConnectedTests {
                     "$APP.TrialQrDecoderDeviceTest" to 5,
                     "$APP.VaultMigrationTest" to 1,
                 ),
-            ":core:ffi" to mapOf("$APP.core.ffi.TrialDeviceNameDeviceTest" to 2),
+            ":core:ffi" to
+                mapOf(
+                    "$APP.core.ffi.TrialDeviceNameDeviceTest" to 2,
+                    "$APP.core.ffi.TrialPairingDeviceTest" to 2,
+                ),
             ":feature:about" to mapOf("$APP.feature.about.PracticeAccessibilityDeviceTest" to 2),
             ":exchange" to
                 mapOf(

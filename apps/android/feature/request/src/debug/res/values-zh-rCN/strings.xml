@@ -22,7 +22,7 @@
     <string name="radio_scan">扫描另一部 Android 手机的蓝牙代码。</string>
     <string name="radio_wait">保持两个应用打开。</string>
     <string name="device_links">关联我的设备</string>
-    <string name="device_steps">将两部手机当面配对并比对两个代码。在新手机上发送证明。在主手机上对关联签名，并返回给新手机。然后在新手机上点按“打开已签名的关联”。</string>
+    <string name="device_steps">将两部手机当面配对。在新手机上发送证明。在主手机上对关联签名，并返回给新手机。然后在新手机上点按“打开已签名的关联”。</string>
     <string name="device_link">主手机：%1$s · %2$s\n已关联手机：%3$s · %4$s</string>
     <string name="device_resend">再次发送已签名的关联</string>
     <string name="device_select">请先在“联系人”中，在所需手机的卡片上点按“打开请求”。然后返回“联系人”，再次打开此部分。</string>
@@ -48,7 +48,7 @@
     <string name="replace_share">分享已验证的文件</string>
     <string name="replace_warning">该文件与旧手机匹配。仅发送给该手机的联系人。接收方可以识别并屏蔽该手机。离线联系人必须收到并应用此文件。分享并不表示已确认屏蔽。</string>
     <string name="replace_remaining">需要重新配对的联系人</string>
-    <string name="replace_compare">与每位联系人当面会面。出示你的新设备 ID，并在两部手机上比对两个代码。归档无法验证新的配对。</string>
+    <string name="replace_compare">与每位联系人当面会面。出示你的新设备 ID，并重新配对两部手机。归档无法验证新的配对。</string>
     <string name="replace_done">此归档中没有其他需要配对的联系人。这并不表示已确认旧手机已被屏蔽。</string>
     <string name="circle_title">信任圈</string>
     <string name="circle_guide">只纳入彼此认识的人。在每部手机上设置相同的圈子。缺少撤销并不能证明某部手机仍受信任。</string>

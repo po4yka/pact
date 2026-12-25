@@ -23,7 +23,7 @@
     <string name="radio_scan">Escaneie o código Bluetooth do outro celular Android.</string>
     <string name="radio_wait">Mantenha os dois apps abertos.</string>
     <string name="device_links">Vincular meus dispositivos</string>
-    <string name="device_steps">Emparelhe os dois celulares presencialmente e compare os dois códigos. No celular novo, envie um comprovante. No celular principal, assine o vínculo e devolva-o ao celular novo. Depois, no celular novo, toque em “Abrir um vínculo assinado”.</string>
+    <string name="device_steps">Emparelhe os dois celulares presencialmente. No celular novo, envie um comprovante. No celular principal, assine o vínculo e devolva-o ao celular novo. Depois, no celular novo, toque em “Abrir um vínculo assinado”.</string>
     <string name="device_link">Celular principal: %1$s · %2$s\nCelular vinculado: %3$s · %4$s</string>
     <string name="device_resend">Enviar o vínculo assinado de novo</string>
     <string name="device_select">Primeiro, em Contatos, toque em “Abrir solicitações” no cartão do celular de que você precisa. Depois volte a Contatos e abra esta seção de novo.</string>
@@ -50,7 +50,7 @@
     <string name="replace_share">Compartilhar o arquivo verificado</string>
     <string name="replace_warning">O arquivo corresponde ao celular antigo. Envie-o somente aos contatos daquele celular. Um destinatário pode identificar e bloquear aquele celular. Contatos offline precisam receber e aplicar o arquivo. O compartilhamento não confirma um bloqueio.</string>
     <string name="replace_remaining">Contatos para emparelhar de novo</string>
-    <string name="replace_compare">Encontre cada contato presencialmente. Mostre o ID do seu novo dispositivo e compare os dois códigos nos dois celulares. O backup não pode verificar um novo emparelhamento.</string>
+    <string name="replace_compare">Encontre cada contato presencialmente. Mostre o ID do seu novo dispositivo e emparelhe os dois celulares de novo. O backup não pode verificar um novo emparelhamento.</string>
     <string name="replace_done">Não há mais contatos deste backup para emparelhar. Isso não confirma o bloqueio do celular antigo.</string>
     <string name="circle_title">Círculo de confiança</string>
     <string name="circle_guide">Inclua somente pessoas que se conhecem. Configure o mesmo círculo em cada celular. A falta de uma revogação não prova que um celular continua confiável.</string>

@@ -23,7 +23,7 @@
     <string name="radio_scan">Imbas kod Bluetooth telefon Android yang satu lagi.</string>
     <string name="radio_wait">Biarkan kedua-dua aplikasi terbuka.</string>
     <string name="device_links">Pautkan peranti saya</string>
-    <string name="device_steps">Gandingkan kedua-dua telefon secara bersemuka dan bandingkan kedua-dua kod. Pada telefon baharu, hantar bukti. Pada telefon utama, tandatangani pautan dan kembalikannya kepada telefon baharu. Kemudian, pada telefon baharu, ketik “Buka pautan yang ditandatangani”.</string>
+    <string name="device_steps">Gandingkan kedua-dua telefon secara bersemuka. Pada telefon baharu, hantar bukti. Pada telefon utama, tandatangani pautan dan kembalikannya kepada telefon baharu. Kemudian, pada telefon baharu, ketik “Buka pautan yang ditandatangani”.</string>
     <string name="device_link">Telefon utama: %1$s · %2$s\nTelefon terpaut: %3$s · %4$s</string>
     <string name="device_resend">Hantar semula pautan yang ditandatangani</string>
     <string name="device_select">Mula-mula, dalam Kenalan, ketik “Buka permintaan” pada kad telefon yang anda perlukan. Kemudian kembali ke Kenalan dan buka bahagian ini semula.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Kongsi fail yang ditentusahkan</string>
     <string name="replace_warning">Fail ini sepadan dengan telefon lama. Hantarnya hanya kepada kenalan telefon itu. Penerima boleh mengenal pasti dan menyekat telefon itu. Kenalan luar talian mesti menerima dan menggunakan fail itu. Perkongsian tidak mengesahkan sekatan.</string>
     <string name="replace_remaining">Kenalan untuk digandingkan semula</string>
-    <string name="replace_compare">Jumpa setiap kenalan secara bersemuka. Tunjukkan ID peranti baharu anda dan bandingkan kedua-dua kod pada kedua-dua telefon. Arkib tidak dapat menentusahkan gandingan baharu.</string>
+    <string name="replace_compare">Jumpa setiap kenalan secara bersemuka. Tunjukkan ID peranti baharu anda dan gandingkan semula kedua-dua telefon. Arkib tidak dapat menentusahkan gandingan baharu.</string>
     <string name="replace_done">Tiada lagi kenalan daripada arkib ini yang perlu digandingkan. Ini tidak mengesahkan sekatan telefon lama.</string>
     <string name="circle_title">Lingkaran kepercayaan</string>
     <string name="circle_guide">Masukkan hanya orang yang saling mengenali. Sediakan lingkaran yang sama pada setiap telefon. Ketiadaan penarikan balik tidak membuktikan bahawa telefon masih dipercayai.</string>

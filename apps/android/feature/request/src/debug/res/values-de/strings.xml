@@ -23,7 +23,7 @@
     <string name="radio_scan">Scannen Sie den Bluetooth-Code des anderen Android-Telefons.</string>
     <string name="radio_wait">Beide Apps geöffnet lassen.</string>
     <string name="device_links">Eigene Geräte verknüpfen</string>
-    <string name="device_steps">Koppeln Sie beide Telefone persönlich und vergleichen Sie beide Codes. Senden Sie auf dem neuen Telefon einen Nachweis. Signieren Sie auf dem Haupttelefon die Verknüpfung und senden Sie sie an das neue Telefon zurück. Tippen Sie dann auf dem neuen Telefon auf „Signierte Verknüpfung öffnen“.</string>
+    <string name="device_steps">Koppeln Sie beide Telefone persönlich. Senden Sie auf dem neuen Telefon einen Nachweis. Signieren Sie auf dem Haupttelefon die Verknüpfung und senden Sie sie an das neue Telefon zurück. Tippen Sie dann auf dem neuen Telefon auf „Signierte Verknüpfung öffnen“.</string>
     <string name="device_link">Haupttelefon: %1$s · %2$s\nVerknüpftes Telefon: %3$s · %4$s</string>
     <string name="device_resend">Signierte Verknüpfung erneut senden</string>
     <string name="device_select">Tippen Sie zuerst unter Kontakte auf der Karte des benötigten Telefons auf „Anfragen öffnen“. Kehren Sie dann zu Kontakte zurück und öffnen Sie diesen Abschnitt erneut.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Verifizierte Datei teilen</string>
     <string name="replace_warning">Die Datei passt zum alten Telefon. Senden Sie sie nur an die Kontakte dieses Telefons. Die empfangende Seite kann das Telefon damit identifizieren und blockieren. Offline-Kontakte müssen die Datei erhalten und anwenden. Das Teilen bestätigt keine Blockierung.</string>
     <string name="replace_remaining">Neu zu koppelnde Kontakte</string>
-    <string name="replace_compare">Treffen Sie jeden Kontakt persönlich. Zeigen Sie Ihre neue Geräte-ID und vergleichen Sie beide Codes auf beiden Telefonen. Das Archiv kann eine neue Kopplung nicht verifizieren.</string>
+    <string name="replace_compare">Treffen Sie jeden Kontakt persönlich. Zeigen Sie Ihre neue Geräte-ID und koppeln Sie die beiden Telefone erneut. Das Archiv kann eine neue Kopplung nicht verifizieren.</string>
     <string name="replace_done">Keine weiteren Kontakte aus diesem Archiv sind zu koppeln. Das bestätigt nicht, dass das alte Telefon blockiert ist.</string>
     <string name="circle_title">Vertrauenskreis</string>
     <string name="circle_guide">Nehmen Sie nur Personen auf, die einander kennen. Richten Sie auf jedem Telefon denselben Kreis ein. Ein fehlender Widerruf beweist nicht, dass ein Telefon weiterhin vertrauenswürdig ist.</string>

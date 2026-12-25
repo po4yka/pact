@@ -41,8 +41,8 @@ pub(crate) fn check(text: &str) -> Result<CriticalText> {
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. Returns the normal
-/// form of a device name that `TrialExchange::offer` accepts, or nothing when
-/// no valid name remains. The platform calls it to select a name from the
+/// form of a device name that `TrialExchange::start_pairing` accepts, or nothing
+/// when no valid name remains. The platform calls it to select a name from the
 /// system and uses a fallback name when it gives nothing.
 #[uniffi::export]
 #[must_use]

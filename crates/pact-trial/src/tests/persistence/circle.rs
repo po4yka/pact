@@ -5,7 +5,7 @@ use super::{Phone, TrialStore};
 #[test]
 fn two_members_exchange_the_original_event_without_transferring_trust() {
     let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
-    c.open().offer(super::name("Carol")).unwrap();
+    c.open().create_identity(super::name("Carol"));
     let ab = a.link(&b).unwrap();
     let ac = a.link(&c).unwrap();
     let bc = b.link(&c).unwrap();

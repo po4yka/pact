@@ -23,7 +23,7 @@
     <string name="radio_scan">もう一方のAndroid端末のBluetoothコードをスキャンしてください。</string>
     <string name="radio_wait">両方のアプリを開いたままにしてください。</string>
     <string name="device_links">自分の端末を連携</string>
-    <string name="device_steps">対面で両方の端末をペアリングし、両方のコードを照合してください。新しい端末で証明を送ります。メインの端末で連携に署名し、新しい端末に返送してください。次に、新しい端末で「署名付きの連携を開く」をタップしてください。</string>
+    <string name="device_steps">対面で両方の端末をペアリングしてください。新しい端末で証明を送ります。メインの端末で連携に署名し、新しい端末に返送してください。次に、新しい端末で「署名付きの連携を開く」をタップしてください。</string>
     <string name="device_link">メインの端末：%1$s・%2$s\n連携した端末：%3$s・%4$s</string>
     <string name="device_resend">署名付きの連携を再送</string>
     <string name="device_select">まず「連絡先」で、必要な端末のカードの「リクエストを開く」をタップしてください。次に「連絡先」に戻り、このセクションをもう一度開いてください。</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">検証したファイルを共有</string>
     <string name="replace_warning">このファイルは古い端末と一致します。その端末の連絡先にだけ送ってください。受け取った人はその端末を特定してブロックできます。オフラインの連絡先も、ファイルを受け取って適用する必要があります。共有してもブロックが完了したことにはなりません。</string>
     <string name="replace_remaining">再ペアリングする連絡先</string>
-    <string name="replace_compare">各連絡先と対面で会ってください。新しい端末IDを見せて、両方の端末で両方のコードを照合します。アーカイブでは新しいペアリングを検証できません。</string>
+    <string name="replace_compare">各連絡先と対面で会ってください。新しい端末IDを見せて、2台の端末をもう一度ペアリングします。アーカイブでは新しいペアリングを検証できません。</string>
     <string name="replace_done">このアーカイブの連絡先で、再ペアリングが必要なものはもうありません。古い端末がブロックされたことを確認するものではありません。</string>
     <string name="circle_title">信頼サークル</string>
     <string name="circle_guide">お互いを知っている人だけを含めてください。各端末で同じサークルを設定してください。取り消しがないことは、端末がまだ信頼されている証明ではありません。</string>

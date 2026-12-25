@@ -10,7 +10,7 @@ import SwiftUI
 /// code of this phone.
 struct PairingScanStep: View {
     let model: PairingModel
-    let exchange: Int
+    let code: Int
     let scanner: PairingScanner
     let onOpenSettings: () -> Void
     let titleFocused: AccessibilityFocusState<Bool>.Binding
@@ -80,7 +80,7 @@ struct PairingScanStep: View {
     /// can see when the user allows the camera in Settings.
     private var request: PairingScanRequest {
         PairingScanRequest(
-            message: exchange == 1 ? .offer : .introduction,
+            message: PairingMessage(code: code),
             onText: { text in Task { await model.scanned(text) } },
             onCameraDenied: { model.setCameraDenied($0) },
             onScannerUnavailable: { scannerUnavailable = $0 }
@@ -104,145 +104,5 @@ struct PairingScanStep: View {
             .accessibilityAddTraits(.isHeader)
             .accessibilityFocused(titleFocused)
             .accessibilityIdentifier("pairing.title")
-    }
-}
-
-/// A comparison: the numbered rows of the code, which the two people read
-/// in the same order on both phones. The user may mark a row while
-/// comparing; the mark is only a memory aid and changes nothing in the
-/// verification. The upper half of the seal marks the first code.
-/// The lower half marks the second code.
-struct PairingCompareStep: View {
-    let model: PairingModel
-    let code: PairingCode
-    let titleFocused: AccessibilityFocusState<Bool>.Binding
-
-    @State private var marks: Set<Int> = []
-    @State private var place = ReadingPlace()
-
-    var body: some View {
-        PairingPage {
-            comparisonInstructions
-                .readingRow(.start, in: place)
-            PairingCard {
-                ForEach(Array(code.groups.enumerated()), id: \.offset) { index, group in
-                    if index > 0 { Divider() }
-                    row(index + 1, group: group)
-                        .readingRow(.code(index + 1), in: place)
-                }
-            }
-            Text(requestsText("Rows marked: \(marks.count) of \(code.groups.count)"))
-                .accessibilityIdentifier("pairing.marked")
-            Group {
-                PairingButton(
-                    title: requestsText("The codes match"),
-                    prominent: true,
-                    identifier: "pairing.compare.match"
-                ) { Task { await model.codesMatch() } }
-                PairingButton(
-                    title: requestsText("The codes are different"),
-                    prominent: false,
-                    identifier: "pairing.compare.mismatch"
-                ) { model.codesDiffer() }
-            }
-            .disabled(model.busy)
-        }
-        .modifier(place)
-        .navigationTitle(Text(requestsText("Code \(code.position) of \(code.total)")))
-        .id(code.position)
-    }
-
-    private var comparisonInstructions: some View {
-        PairingCard {
-            Text(requestsText("Compare code \(code.position) of \(code.total)"))
-                .font(.title2.bold())
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityFocused(titleFocused)
-                .accessibilityIdentifier("pairing.title")
-            Text(
-                requestsText(
-                    "Compare each row with the same row on the other phone. All characters must match."
-                )
-            )
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityIdentifier("pairing.compare.text")
-            Text(requestsText("Tap a row to mark your place. A mark does not verify the row."))
-                .font(.subheadline)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("pairing.compare.hint")
-            SplitDisc(stage: code.position)
-                .frame(width: 96, height: 96)
-                .frame(maxWidth: .infinity)
-        }
-    }
-
-    private func row(_ number: Int, group: String) -> some View {
-        let marked = marks.contains(number)
-        return Button {
-            if marked { marks.remove(number) } else { marks.insert(number) }
-        } label: {
-            PairingRowLabel(number: number, group: group, marked: marked)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-        }
-        .foregroundStyle(Color(uiColor: .label))
-        .accessibilityLabel(Text(requestsText("Row \(number)")))
-        .accessibilityValue(Text(verbatim: group.map(String.init).joined(separator: " ")))
-        .accessibilityAddTraits(marked ? .isSelected : [])
-        .accessibilityIdentifier("pairing.row.\(number)")
-    }
-}
-
-/// The label of one row of a comparison: the row number, the group, and the
-/// mark. At an accessibility text size the number and the mark are on the
-/// first line, and the group has a line of its own with the full width of
-/// the card. A group never wraps: a wrap splits it and can add a hyphen that
-/// is not part of the code. If a group is too wide for its line, the text
-/// becomes smaller; it does not become shorter.
-struct PairingRowLabel: View {
-    let number: Int
-    let group: String
-    let marked: Bool
-
-    /// The font of a group. All characters have the same width, so each
-    /// group of the same length has the same width.
-    static let groupFont = Font.title3.monospaced()
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    var body: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 16) {
-                    numberText
-                    mark
-                }
-                groupText
-            }
-        } else {
-            HStack(spacing: 16) {
-                numberText
-                groupText
-                mark
-            }
-        }
-    }
-
-    private var numberText: some View {
-        Text(requestsText("Row \(number)"))
-            .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var groupText: some View {
-        Text(verbatim: group.inValueOrder())
-            .font(Self.groupFont)
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
-    }
-
-    private var mark: some View {
-        Image(systemName: marked ? "checkmark.circle.fill" : "circle")
-            .accessibilityHidden(true)
     }
 }

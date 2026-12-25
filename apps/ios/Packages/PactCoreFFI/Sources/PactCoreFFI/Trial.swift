@@ -52,26 +52,6 @@
         func signQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data
     }
 
-    /// Candidate of ADR-038. One comparison code of the pairing.
-    public struct TrialComparisonCode: Sendable, Equatable {
-        /// The number of this code, from 1.
-        public let position: Int
-        /// The number of codes.
-        public let total: Int
-        /// The groups of digits that the user compares.
-        public let groups: [String]
-        /// The device name in the offer of the peer.
-        public let deviceName: String
-
-        /// Creates a code.
-        public init(position: Int, total: Int, groups: [String], deviceName: String) {
-            self.position = position
-            self.total = total
-            self.groups = groups
-            self.deviceName = deviceName
-        }
-    }
-
     /// Candidate of ADR-038. The device name of the pairing offer.
     public enum TrialDeviceName {
         /// The name when the user gives none.
@@ -91,20 +71,24 @@
     }
 
     /// Candidate of ADR-038, for debug and trial builds only. One trial
-    /// session: one paired contact and one operation at a time, only in
-    /// memory. Each call runs on the worker thread of the engine.
+    /// session: one selected contact and one operation at a time. Each call
+    /// runs on the worker thread of the engine.
     public protocol TrialEngine: AnyObject, Sendable {
-        /// The first pairing message of this device, with `deviceName` in
-        /// the normal form of ``TrialDeviceName/normalized(_:)``.
-        func offer(deviceName: String) async throws(TrialFailure) -> Data
-        /// Reads the offer of the peer and gives the first code.
-        func compare(peer: Data) async throws(TrialFailure) -> TrialComparisonCode
-        /// The second pairing message of this device.
-        func introduce() async throws(TrialFailure) -> Data
-        /// Reads the introduction of the peer and gives the second code.
-        func inspect(introduction: Data) async throws(TrialFailure) -> TrialComparisonCode
-        /// Pairs, after the user confirmed both codes.
-        func pair() async throws(TrialFailure)
+        /// The saved step of an unfinished pairing in person (ADR-049), or `nil`.
+        func currentPairing() async throws(TrialFailure) -> PairingProgress?
+        /// Starts a pairing and shows the first code. `deviceName` has the normal form of
+        /// ``TrialDeviceName/normalized(_:)``. Only the first card of this device uses it.
+        func startPairing(deviceName: String, choice: PairingChoice) async throws(TrialFailure)
+            -> PairingProgress
+        /// Reads the first code of the other phone and shows the second one.
+        func joinPairing(deviceName: String, choice: PairingChoice, packet: Data)
+            async throws(TrialFailure) -> PairingProgress
+        /// Reads the next code of the other phone. A wrong code does not change the saved step.
+        func receivePairing(_ packet: Data) async throws(TrialFailure) -> PairingProgress
+        /// Signs the messages of this step after the confirmation of the user.
+        func confirmPairing() async throws(TrialFailure) -> PairingProgress
+        /// Drops an unfinished pairing, or the last code of a finished one.
+        func closePairing() async throws(TrialFailure)
         /// True when the session has a paired contact.
         func hasContact() async -> Bool
         /// Signs a contact check for the contact.
@@ -137,7 +121,7 @@
             #endif
         }
 
-        /// Makes a session. `authorizationPrompts` is 1 or 2.
+        /// Makes a session with a journal only in memory. `authorizationPrompts` is 1 or 2.
         public static func make(
             signer: any TrialSigner,
             authorizationPrompts: Int

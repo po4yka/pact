@@ -96,3 +96,12 @@ fn zeroize_clears_the_secret() {
     assert!(secret.is_empty());
     assert_eq!(secret.expose_secret().len(), 0);
 }
+
+#[test]
+fn matches_only_the_same_bytes() {
+    let secret = SecretBytes::from_vec(vec![1, 2, 3]).unwrap();
+    assert!(secret.matches(&[1, 2, 3]));
+    for other in [&[1, 2, 4][..], &[1, 2], &[1, 2, 3, 0], &[]] {
+        assert!(!secret.matches(other));
+    }
+}

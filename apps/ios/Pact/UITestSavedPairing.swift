@@ -24,17 +24,6 @@
         func close() {}
     }
 
-    /// The scenarios of the UI tests sign nothing with the management keys.
-    nonisolated extension PromptFreeTrialSigner: TrialManagementSigner {
-        func managementClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
-            -> Data
-        { throw .unavailable }
-
-        func managementQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
-            -> Data
-        { throw .unavailable }
-    }
-
     /// The saved inbox of the UI tests: the engine of the core with a journal in memory, and the
     /// in-process peer, which reads each code that this phone shows.
     nonisolated final class UITestSavedSession: JournalSession {
@@ -72,21 +61,37 @@
 
         func normalizedDeviceName(_ raw: String) -> String? { base.normalizedDeviceName(raw) }
 
-        func offer(deviceName: String?) async throws(PairingFailure) -> Data {
-            try await pairing.offer(deviceName: deviceName)
+        func currentPairing() async throws(PairingFailure) -> PairingProgress? {
+            if base.engine.withLock({ $0 == nil }) {
+                do { try await unlock(reason: "") } catch { throw .failure }
+            }
+            return try await pairing.currentPairing()
         }
 
-        func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
-            try await pairing.compare(peer: peer)
+        func startPairing(
+            deviceName: String?,
+            choice: PairingChoice
+        ) async throws(PairingFailure) -> PairingProgress {
+            try await pairing.startPairing(deviceName: deviceName, choice: choice)
         }
 
-        func introduce() async throws(PairingFailure) -> Data { try await pairing.introduce() }
-
-        func inspect(introduction: Data) async throws(PairingFailure) -> PairingCode {
-            try await pairing.inspect(introduction: introduction)
+        func joinPairing(
+            deviceName: String?,
+            choice: PairingChoice,
+            packet: Data
+        ) async throws(PairingFailure) -> PairingProgress {
+            try await pairing.joinPairing(deviceName: deviceName, choice: choice, packet: packet)
         }
 
-        func pair() async throws(PairingFailure) { try await pairing.pair() }
+        func receivePairing(_ packet: Data) async throws(PairingFailure) -> PairingProgress {
+            try await pairing.receivePairing(packet)
+        }
+
+        func confirmPairing(reason: String) async throws(PairingFailure) -> PairingProgress {
+            try await pairing.confirmPairing(reason: reason)
+        }
+
+        func closePairing() async throws(PairingFailure) { try await pairing.closePairing() }
 
         func qrParts(_ message: PairingMessage, bytes: Data) throws(PairingFailure) -> any QrParts {
             try pairing.qrParts(message, bytes: bytes)

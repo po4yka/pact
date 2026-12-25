@@ -416,11 +416,11 @@ fn reset_lets_the_decoder_read_a_new_transfer() {
 
 #[test]
 fn the_decoder_rejects_another_kind_and_bad_text() {
-    let encoder = TrialQrEncoder::new(TrialQrKind::Introduction, make_message(900)).unwrap();
+    let encoder = TrialQrEncoder::new(TrialQrKind::Confirmation, make_message(900)).unwrap();
     let part = encoder.next_part().unwrap();
     let offer = TrialQrDecoder::new(TrialQrKind::Offer);
     assert_eq!(offer.receive(part.clone()), Err(TrialError::Rejected));
-    let decoder = TrialQrDecoder::new(TrialQrKind::Introduction);
+    let decoder = TrialQrDecoder::new(TrialQrKind::Confirmation);
     let mut broken = part.clone().into_bytes();
     let last = broken.len() - 6;
     broken[last] = if broken[last] == b'A' { b'B' } else { b'A' };
@@ -429,9 +429,9 @@ fn the_decoder_rejects_another_kind_and_bad_text() {
         part.replacen("/1-", "/01-", 1),
         part.replacen("/1-", "/2-", 1),
         format!("{part}/AE"),
-        String::from("UR:PACT-INTRODUCTION"),
+        String::from("UR:PACT-CONFIRMATION"),
         String::from("https://example.com"),
-        String::from("ur:pact-introduction/é"),
+        String::from("ur:pact-confirmation/é"),
         "A".repeat(MAX_PART_TEXT + 1),
     ] {
         assert_eq!(decoder.receive(text), Err(TrialError::Rejected));
@@ -445,7 +445,7 @@ fn the_encoder_rejects_no_bytes_and_too_many_bytes() {
     let new = |len: usize| TrialQrEncoder::new(TrialQrKind::Capsule, vec![7; len]).map(|_| ());
     assert_eq!(new(0), Err(TrialError::Rejected));
     assert_eq!(new(MAX_MESSAGE + 1), Err(TrialError::Rejected));
-    let longest = TrialQrEncoder::new(TrialQrKind::Introduction, vec![0xff; MAX_MESSAGE]).unwrap();
+    let longest = TrialQrEncoder::new(TrialQrKind::Confirmation, vec![0xff; MAX_MESSAGE]).unwrap();
     assert_eq!(usize::try_from(longest.total()).unwrap(), MAX_FRAGMENTS);
     for _ in 0..3 {
         let part = longest.next_part().unwrap();

@@ -2,7 +2,6 @@
 
 package dev.po4yka.pact.core.ffi
 
-import dev.po4yka.pact.core.ffi.generated.trial.TrialComparison
 import dev.po4yka.pact.core.ffi.generated.trial.TrialContactLink
 import dev.po4yka.pact.core.ffi.generated.trial.TrialDecision
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
@@ -24,7 +23,6 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustState
 import java.time.Instant
-import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -283,18 +281,6 @@ class TrialMappingTest {
     }
 
     @Test
-    fun comparisonCopiesThePositionEachGroupInOrderAndTheName() {
-        val groups = List(16) { String.format(Locale.ROOT, "G%07d", it) }
-
-        val code = TrialComparison(2u, 2u, groups, "Anna's Pixel").toModel()
-
-        assertEquals(2, code.position)
-        assertEquals(2, code.total)
-        assertEquals(groups, code.groups)
-        assertEquals("Anna's Pixel", code.deviceName)
-    }
-
-    @Test
     fun theOfferUsesTheFirstNameThatTheCoreAcceptsOrTheFallback() {
         val accepts = { name: String -> name.trim().takeIf { it.isNotEmpty() && '\u0007' !in it } }
 
@@ -323,7 +309,7 @@ class TrialMappingTest {
     @Test
     fun eachQrKindMapsToItsTrialKind() {
         assertEquals(TrialQrKind.OFFER, QrKind.Offer.toTrial())
-        assertEquals(TrialQrKind.INTRODUCTION, QrKind.Introduction.toTrial())
+        assertEquals(TrialQrKind.CONFIRMATION, QrKind.Confirmation.toTrial())
         assertEquals(TrialQrKind.CAPSULE, QrKind.Capsule.toTrial())
         assertEquals(TrialQrKind.REPLY, QrKind.Reply.toTrial())
         assertEquals(TrialQrKind.EMERGENCY, QrKind.Emergency.toTrial())

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! The candidate pairing of two contacts (ADR-038): an offer, an
-//! introduction, and two comparisons. The state is in memory only.
+//! The local keys and the selected contact of a session. The remote contact
+//! check of ADR-046 also makes its two enrollments here. The pairing in
+//! person of ADR-049 is in [`crate::meeting`].
 
 use crate::{
     capsule::{self, Private},
@@ -12,6 +13,7 @@ use crate::{
     exchange::TrialExchange,
     identity::{Card, Enrollment},
     journal::{Pin, Profile},
+    meeting::{DOMAIN, Met},
     pair::Pair,
 };
 use pact_codec::{Reader, Writer};
@@ -19,6 +21,7 @@ use pact_crypto::vault::digest;
 use pact_protocol::{
     CriticalText,
     binding::{CapsuleBinding, Route},
+    pairing::Party,
 };
 use pact_types::{PolicyHash, RelationshipId};
 use std::collections::BTreeSet;
@@ -99,6 +102,7 @@ impl Pairing {
         Ok(Pin {
             remote: None,
             previous: None,
+            met: None,
             device: self.cards()?.1.device,
             head: self.transcript(true)?,
             id: *self.ready()?.relationship.as_bytes(),
@@ -159,11 +163,39 @@ impl Pairing {
     }
 
     pub(crate) fn load_pin(&mut self, pin: &Pin) -> Result<()> {
+        if let Some(met) = &pin.met {
+            return self.load_met(pin, met);
+        }
         self.introduced(&pin.peer, &pin.sent, &pin.received)?;
         if self.ready()?.relationship.as_bytes() != &pin.id || self.transcript(true)? != pin.head {
             return Err(Rejected);
         }
         Ok(())
+    }
+
+    /// Checks the transcript of a pairing in person again. The pins then have
+    /// the identity states and the policy that both users confirmed.
+    fn load_met(&mut self, pin: &Pin, met: &Met) -> Result<()> {
+        self.compare(&pin.peer)?;
+        let sent = Enrollment::read(&pin.sent)?;
+        let received = Enrollment::read(&pin.received)?;
+        let relationship = RelationshipId::from_bytes(pin.id);
+        let (local, peer) = self.cards()?;
+        let exchange = met.exchange(relationship, (local, &sent), (peer, &received))?;
+        if exchange.transcript_hash() != pin.head {
+            return Err(Rejected);
+        }
+        let state = |party: &Party| *party.head().state_hash.as_bytes();
+        self.pins = Some(Pair {
+            local: local.pin(&sent, state(exchange.own()))?,
+            peer: peer.pin(&received, state(exchange.peer()))?,
+            relationship,
+            policy: exchange.policy().hash(DOMAIN)?,
+            permissions: Some(exchange.policy().clone()),
+        });
+        self.outgoing = Some(sent);
+        self.incoming = Some(received);
+        self.pair()
     }
 
     /// Sets the route pin. A suspended route can retain a public predecessor for its next offer.
@@ -231,7 +263,7 @@ impl Pairing {
         Ok(digest(&Zeroizing::new(w.finish())))
     }
 
-    /// Reads the offer of the peer. Returns the digest of comparison 1.
+    /// Reads the card of the peer. Returns the digest of both cards.
     pub(crate) fn compare(&mut self, bytes: &[u8]) -> Result<[u8; 64]> {
         if self.peer.is_some() {
             return Err(Stale);
@@ -269,8 +301,8 @@ impl Pairing {
         Ok(w.finish())
     }
 
-    /// Reads the introduction of the peer. Returns the digest of
-    /// comparison 2.
+    /// Reads the introduction of the peer. Returns the digest of both cards
+    /// and both enrollments.
     pub(crate) fn inspect(&mut self, packet: &[u8]) -> Result<[u8; 64]> {
         if self.incoming.is_some() || self.outgoing.is_none() {
             return Err(Stale);
@@ -305,10 +337,11 @@ impl Pairing {
             peer,
             relationship: RelationshipId::from_bytes(*relationship),
             policy: PolicyHash::from_bytes(head),
+            permissions: None,
         })
     }
 
-    /// Confirms the pair after the user accepted both comparisons.
+    /// Confirms the pair after the user accepted the peer.
     pub(crate) fn pair(&mut self) -> Result<()> {
         if self.confirmed || self.pins.is_none() {
             return Err(Stale);

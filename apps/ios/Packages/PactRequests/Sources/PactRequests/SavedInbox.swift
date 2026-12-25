@@ -197,9 +197,9 @@ public final class SavedInbox {
                 )
             }
         #endif
-        if pairing?.inProgress == true {
+        if pairing?.pauses == true {
             return requestsText(
-                "Pairing stopped because Pact locked. If the new contact is not in the list, start again on both phones."
+                "The pairing is paused. Unlock Pact and open the pairing again to continue from the same step."
             )
         }
         return snapshot == nil ? failure : nil
@@ -331,39 +331,41 @@ public final class SavedInbox {
             inbox = model
         } else if case .pair = action {
             let name = next.hasIdentity ? nil : deviceName
-            pairing = PairingModel(session: session, deviceName: name) { [weak self] in
+            pairing = PairingModel(
+                session: session,
+                contacts: next.contacts,
+                deviceName: name
+            ) { [weak self] in
                 self?.finishPairing()
             }
         }
     }
+}
 
+extension SavedInbox {
     private func finishPairing() {
-        let saved = pairing?.step == .waiting
-        let untouched = pairing?.began == false
-        pairing?.dispose()
+        guard let flow = pairing else { return }
+        flow.dispose()
         pairing = nil
-        if saved {
+        if case .stopped = flow.step {
+            lock()
+            failure = requestsText("Pairing stopped. Unlock contacts to continue.")
+        } else if flow.began {
             let start = generation
-            let known = Set(snapshot?.contacts.map(\.fingerprint) ?? [])
+            let added = flow.added
             Task {
                 guard generation == start else { return }
                 await update(.list)
-                guard generation == start else { return }
-                markNewContact(known)
+                guard generation == start, let added else { return }
+                markNewContact(added)
             }
-        } else if !untouched {
-            lock()
-            failure = requestsText("Pairing stopped. Unlock contacts to continue.")
         }
     }
 
-    /// The pairing gives no id, so the new contact is the only device that the list did not have.
-    /// A device that the user pairs again is not new.
-    private func markNewContact(_ known: Set<String>) {
-        let added = snapshot?.contacts.filter { !known.contains($0.fingerprint) } ?? []
-        guard added.count == 1 else { return }
+    private func markNewContact(_ id: Data) {
+        guard snapshot?.contacts.contains(where: { $0.id == id }) == true else { return }
         arrivalShown = false
-        newContact = added.first?.id
+        newContact = id
     }
 }
 

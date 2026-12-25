@@ -104,14 +104,12 @@ class NewContactTest {
     }
 
     @Test
-    fun onlyOneUnknownContactIsNew() {
+    fun onlyTheContactOfThePairingIsNew() {
         val devices = devices(3)
-        val ids = devices.map { it.deviceId }
-        val added = NewContact.of(devices, ids.take(2).toSet())
+        val added = NewContact.of(devices, devices[2].deviceId)
         assertEquals(listOf(devices[2]), devices.filter { added?.marks(it) == true })
         assertNull(NewContact.of(devices, null))
-        assertNull(NewContact.of(devices, ids.toSet()))
-        assertNull(NewContact.of(devices, ids.take(1).toSet()))
+        assertNull(NewContact.of(devices.take(2), devices[2].deviceId))
     }
 
     @Test

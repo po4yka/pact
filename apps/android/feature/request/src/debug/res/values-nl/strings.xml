@@ -23,7 +23,7 @@
     <string name="radio_scan">Scan de Bluetooth-code van de andere Android-telefoon.</string>
     <string name="radio_wait">Houd beide apps open.</string>
     <string name="device_links">Mijn apparaten linken</string>
-    <string name="device_steps">Koppel beide telefoons persoonlijk en vergelijk beide codes. Stuur op de nieuwe telefoon een bewijs. Onderteken op de primaire telefoon de link en stuur die naar de nieuwe telefoon. Tik daarna op de nieuwe telefoon op “Een ondertekende link openen”.</string>
+    <string name="device_steps">Koppel beide telefoons persoonlijk. Stuur op de nieuwe telefoon een bewijs. Onderteken op de primaire telefoon de link en stuur die naar de nieuwe telefoon. Tik daarna op de nieuwe telefoon op “Een ondertekende link openen”.</string>
     <string name="device_link">Primaire telefoon: %1$s · %2$s\nGelinkte telefoon: %3$s · %4$s</string>
     <string name="device_resend">Ondertekende link opnieuw sturen</string>
     <string name="device_select">Tik eerst in Contacten op “Verzoeken openen” op de kaart van de telefoon die je nodig hebt. Ga daarna terug naar Contacten en open dit onderdeel opnieuw.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Het geverifieerde bestand delen</string>
     <string name="replace_warning">Het bestand hoort bij de oude telefoon. Stuur het alleen naar de contacten van die telefoon. Een ontvanger kan die telefoon herkennen en blokkeren. Offline contacten moeten het bestand ontvangen en toepassen. Delen bevestigt geen blokkering.</string>
     <string name="replace_remaining">Opnieuw te koppelen contacten</string>
-    <string name="replace_compare">Ontmoet elk contact persoonlijk. Toon je nieuwe apparaat-ID en vergelijk beide codes op beide telefoons. Het archief kan een nieuwe koppeling niet verifiëren.</string>
+    <string name="replace_compare">Ontmoet elk contact persoonlijk. Toon je nieuwe apparaat-ID en koppel de twee telefoons opnieuw. Het archief kan een nieuwe koppeling niet verifiëren.</string>
     <string name="replace_done">Er hoeven geen contacten uit dit archief meer te worden gekoppeld. Dit bevestigt geen blokkering van de oude telefoon.</string>
     <string name="circle_title">Vertrouwenskring</string>
     <string name="circle_guide">Voeg alleen mensen toe die elkaar kennen. Stel op elke telefoon dezelfde kring in. Een ontbrekende intrekking bewijst niet dat een telefoon nog vertrouwd is.</string>

@@ -15,7 +15,7 @@ impl Family {
         let primary = Phone::new(1);
         let secondary = Phone::new(2);
         let observer = Phone::new(3);
-        observer.open().offer(super::name("Carol")).unwrap();
+        observer.open().create_identity(super::name("Carol"));
         let id = primary.link(&secondary).unwrap();
         primary.link(&observer).unwrap();
         let peer = secondary.link(&observer).unwrap();
@@ -80,7 +80,7 @@ fn update_pair_is_verified_before_commit_and_cannot_self_authorize() {
     assert_eq!(history(&f.primary).version, 2);
     let signed = f.change("checks");
     let other = Phone::new(4);
-    other.open().offer(super::name("David")).unwrap();
+    other.open().create_identity(super::name("David"));
     f.primary.link(&other).unwrap();
     f.secondary.link(&other).unwrap();
     assert!(other.open().apply_trust(signed.clone()).is_err());

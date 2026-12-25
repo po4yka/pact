@@ -4,7 +4,7 @@ use super::{
     Card, Live, Pin, Reader, Rejected, Result, Window, Writer, Zeroizing, clock, flag, status, tag,
 };
 
-use crate::TrialRemoteVerification;
+use crate::{TrialRemoteVerification, meeting::Met};
 
 impl TrialRemoteVerification {
     fn read(r: &mut Reader<'_>) -> Result<Self> {
@@ -24,7 +24,8 @@ impl TrialRemoteVerification {
 }
 
 impl Pin {
-    pub(super) fn read(r: &mut Reader<'_>, version: u64) -> Result<Self> {
+    /// A contact of an earlier pairing has no values of a pairing in person.
+    pub(super) fn read(r: &mut Reader<'_>, version: u64, outdated: bool) -> Result<Self> {
         let mut remote = None;
         let mut previous = None;
         if version >= 4 {
@@ -35,6 +36,10 @@ impl Pin {
                 2 => previous = Some((r.fixed()?, TrialRemoteVerification::read(r)?)),
                 _ => return Err(Rejected),
             }
+        }
+        let met = if outdated { None } else { Met::read(r)? };
+        if met.is_some() && remote.is_some() {
+            return Err(Rejected);
         }
         let rotated = r.array_in(8..=9)? == 9;
         let head = r.fixed()?;
@@ -57,6 +62,7 @@ impl Pin {
         Ok(Self {
             remote,
             previous,
+            met,
             device,
             id,
             peer,
@@ -102,6 +108,7 @@ impl Pin {
                 w.array(0)?;
             }
         }
+        Met::write(self.met.as_ref(), w)?;
         let evidence = if self.evidence.is_empty() {
             8192 + 2
         } else {

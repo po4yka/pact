@@ -6,15 +6,14 @@ use crate::{
     TrialPayment,
     error::{
         Result,
-        TrialError::{Cancelled, InternalFailure, Rejected, Stale, Unavailable},
+        TrialError::{Cancelled, InternalFailure, Stale, Unavailable},
     },
     model::{TrialDecision, TrialResult, TrialReview},
-    name,
     native::TrialNative,
     session::{Session, operation_id},
 };
 use pact_crypto::vault::SystemEntropy;
-use pact_protocol::{AuthorizationPrompts, CriticalText};
+use pact_protocol::AuthorizationPrompts;
 use std::{
     fmt,
     panic::{AssertUnwindSafe, catch_unwind},
@@ -34,29 +33,12 @@ pub enum TrialIntent {
     ClaimConfirmation,
 }
 
-/// Candidate of ADR-038, for debug and trial builds only. A full comparison
-/// code of a pairing as groups of eight hexadecimal digits. The platform
-/// shows "comparison `position` of `total`", the numbered groups, and the
-/// device name of the peer. The `Debug` output does not contain the name.
-#[derive(Clone, PartialEq, Eq, uniffi::Record)]
-pub struct TrialComparison {
-    /// The position of the code: 1 for the offer, 2 for the introduction.
-    pub position: u8,
-    /// The number of codes of a pairing: 2.
-    pub total: u8,
-    /// The groups in their order. The first group has the number 1.
-    pub groups: Vec<String>,
-    /// The device name of the peer from its offer. Both comparison codes
-    /// cover it, so a changed name gives different codes.
-    pub device_name: String,
-}
-
 /// Candidate of ADR-038, for debug and trial builds only. A paired contact.
 /// The `Debug` output does not contain
 /// the device name.
 #[derive(Clone, PartialEq, Eq, uniffi::Record)]
 pub struct TrialContact {
-    /// The remote verification channel or witness. Absent for an in-person pair.
+    /// The remote verification channel or witness. Absent for a pairing in person.
     pub remote: Option<crate::TrialRemoteVerification>,
     /// The device identifier of the peer as groups of four bytes.
     pub device_id: String,
@@ -71,16 +53,6 @@ pub struct TrialContact {
     pub trust_hash: Vec<u8>,
     /// A local label. Never part of a signed card or a peer identity.
     pub local_alias: Option<String>,
-}
-
-impl fmt::Debug for TrialComparison {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TrialComparison")
-            .field("position", &self.position)
-            .field("total", &self.total)
-            .field("groups", &self.groups)
-            .finish_non_exhaustive()
-    }
 }
 
 impl fmt::Debug for TrialContact {
@@ -98,7 +70,7 @@ impl fmt::Debug for TrialContact {
 /// session of two devices. Each error inside a call closes the exchange, and
 /// the platform makes a new one. A call that fails before it reaches the
 /// session closes nothing: an intent that the trial path does not run, a
-/// decision that differs from a committed one, and a device name of an offer
+/// decision that differs from a committed one, and a device name of a pairing
 /// that has no valid normal form. `lock` closes the exchange and
 /// drops the session and the contact.
 #[derive(uniffi::Object)]
@@ -331,73 +303,7 @@ impl TrialExchange {
         self.run(|s| s.accept(self, &reply))
     }
 
-    /// Makes the offer of this device: the bytes that the peer reads. The
-    /// offer carries `device_name` in the normal form of
-    /// `trial_device_name`, and the peer shows it.
-    ///
-    /// # Errors
-    ///
-    /// `Cancelled` after the exchange closed. `Rejected` when no valid name
-    /// remains after the normalization: this error does not close the
-    /// exchange. `Stale` after the first offer.
-    /// `Unavailable` when the native side fails.
-    #[expect(
-        clippy::needless_pass_by_value,
-        reason = "UniFFI passes an owned value"
-    )]
-    pub fn offer(&self, device_name: String) -> Result<Vec<u8>> {
-        self.check()?;
-        let name = name::normalize(&device_name)
-            .and_then(|text| CriticalText::new(text).ok())
-            .ok_or(Rejected)?;
-        self.run(|s| s.offer(self, &name))
-    }
-
-    /// Reads the offer of the peer. Returns comparison 1 of 2.
-    ///
-    /// # Errors
-    ///
-    /// `Rejected` for an offer that is not valid or that is the own offer. `Stale` for a second offer.
-    #[expect(
-        clippy::needless_pass_by_value,
-        reason = "UniFFI passes an owned value"
-    )]
-    pub fn compare(&self, peer: Vec<u8>) -> Result<TrialComparison> {
-        self.run(|s| s.compare(&peer))
-    }
-
-    /// Makes the introduction for the peer, after the first comparison.
-    ///
-    /// # Errors
-    ///
-    /// `Stale` before the first comparison or after the first introduction.
-    pub fn introduce(&self) -> Result<Vec<u8>> {
-        self.run(Session::introduce)
-    }
-
-    /// Reads the introduction of the peer. Returns comparison 2 of 2.
-    ///
-    /// # Errors
-    ///
-    /// `Rejected` for an introduction that does not open or does not fit. `Stale` out of order.
-    #[expect(
-        clippy::needless_pass_by_value,
-        reason = "UniFFI passes an owned value"
-    )]
-    pub fn inspect(&self, introduction: Vec<u8>) -> Result<TrialComparison> {
-        self.run(|s| s.inspect(&introduction))
-    }
-
-    /// Confirms the pair after the user accepted both comparisons.
-    ///
-    /// # Errors
-    ///
-    /// `Stale` before the second comparison or after the pair.
-    pub fn pair(&self) -> Result<()> {
-        self.run(Session::pair)
-    }
-
-    /// Returns the paired contact, or nothing before `pair` succeeded and
+    /// Returns the selected contact, or nothing before a pairing ended and
     /// after the exchange closed. It stays correct while an operation runs.
     ///
     /// # Errors

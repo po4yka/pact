@@ -137,8 +137,7 @@
     <string name="requests_set_lock">Задайте PIN-код, графический ключ или пароль в настройках Android. Pact проверит снова, когда вы вернётесь.</string>
     <string name="pairing_close">Закрыть сопряжение</string>
     <string name="pairing_start_title">Выполнить сопряжение с контактом</string>
-    <string name="pairing_start_text">Встретьтесь лично. Каждый телефон покажет и отсканирует QR-код. Затем сверьте два кода. В каждом по 16 строк из 8 символов. Если отключить блокировку экрана, даже ненадолго, сохранённые контакты и ключи будут потеряны без возможности восстановления.</string>
-    <string name="pairing_start_first">Начать сопряжение</string>
+    <string name="pairing_start_text">Встретьтесь лично. Телефоны по очереди покажут пять QR-кодов. Один из вас показывает первый код, а другой его сканирует. Если отключить блокировку экрана, даже ненадолго, сохранённые контакты и ключи будут потеряны без возможности восстановления.</string>
     <string name="pairing_show_title">Покажите этот код</string>
     <string name="pairing_show_text">Дайте другому телефону отсканировать этот код с вашего экрана. Не отправляйте его фото.</string>
     <string name="pairing_show_scan">Сканировать код другого телефона</string>
@@ -149,23 +148,8 @@
     <string name="pairing_scan_show">Показать мой код</string>
     <string name="pairing_camera_denied">Pact нужна камера, чтобы отсканировать код. Разрешите доступ к камере в настройках.</string>
     <string name="pairing_camera_settings">Открыть настройки</string>
-    <string name="pairing_compare_title">Сверка кода %1$s из %2$s</string>
-    <string name="pairing_compare_text">Сравните каждую строку с той же строкой на другом телефоне. Все символы должны совпадать.</string>
-    <string name="pairing_mark_hint">Коснитесь строки, чтобы не потерять место. Отметка не подтверждает совпадение.</string>
-    <string name="pairing_marked">Отмечено строк: %1$s из %2$s</string>
-    <string name="pairing_row">Строка %1$s</string>
-    <string name="pairing_compare_match">Коды совпадают</string>
-    <string name="pairing_compare_mismatch">Коды различаются</string>
     <string name="pairing_confirm_title">Добавить контакт?</string>
-    <string name="pairing_confirm_text">Вы добавляете устройство «%1$s» как контакт. Вы сможете отправлять друг другу проверки контакта, запросы о переводах и предложения действий. Каждый ответ нужно подтвердить на телефоне, который отвечает. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком.</string>
-    <string name="pairing_confirm_add">Добавить контакт</string>
-    <string name="pairing_waiting_title">Ожидание завершения</string>
-    <string name="pairing_waiting_text">Этот телефон сохранил контакт. Дождитесь, пока другой телефон тоже добавит вас, затем нажмите «Готово». Если на другом телефоне сопряжение прервётся, он не сможет открыть ваши запросы. Нажмите «Готово», заблокируйте этот контакт, в разделе «Заблокированные устройства» нажмите «Удалить с этого телефона» и выполните сопряжение заново.</string>
     <string name="pairing_stopped_title">Сопряжение остановлено</string>
-    <string name="pairing_stopped_mismatch">Коды различаются. На этом телефоне ничего не сохранено. Остановите сопряжение и на другом телефоне. Начните заново, когда будете рядом, и сканируйте код прямо с его экрана.</string>
-    <string name="pairing_stopped_code">Этот код нельзя использовать. На этом телефоне ничего не сохранено. Начните заново на обоих телефонах и отсканируйте код другого телефона.</string>
-    <string name="pairing_stopped_failure">Pact не удалось завершить сопряжение. На этом телефоне ничего не сохранено. Начните заново на обоих телефонах.</string>
-    <string name="pairing_stopped_again">Начать заново</string>
     <string name="prompt_request">Подписать запрос</string>
     <string name="prompt_revocation">Подписать отзыв доверия к устройству</string>
     <string name="payment_title">Запрос о переводе</string>
@@ -283,7 +267,7 @@
     <string name="remote_contact_check">Добавлен на расстоянии · Только проверка контакта</string>
     <string name="prompt_policy">Подписать изменение прав устройства</string>
     <string name="contact_person">Сверено при личной встрече</string>
-    <string name="contact_new">Новый контакт</string>
+    <string name="contact_new" tools:ignore="DuplicateStrings">Новый контакт</string>
     <string name="contact_introduced">Знакомство через связанный телефон</string>
     <string name="contact_paused">Запросы приостановлены. В контактах откройте «Устройства и восстановление» → «История доверия и права».</string>
     <string name="contact_checks">Правила устройства разрешают только проверку контакта</string>
@@ -343,7 +327,6 @@
     <string name="device_name_long">Имя слишком длинное. Введите имя короче.</string>
     <string name="device_name_character">В имени есть скрытый или неподдерживаемый символ. Удалите его и введите имя заново.</string>
     <string name="result_request_title">Ваш запрос</string>
-    <string name="pairing_interrupted">Сопряжение остановлено, потому что Pact заблокирован. Если нового контакта нет в списке, начните заново на обоих телефонах.</string>
     <string name="book_key_lost">Pact заблокировался до того, как вы подтвердили сохранение ключа восстановления. Если вы не сохранили ключ, никто не откроет сохранённый архив. Создайте новый архив.</string>
     <string name="inbox_contact_check_note">При проверке контакта другой телефон должен подтвердить, что это тот же телефон, с которым выполнено сопряжение. Она не определяет, кто держит телефон в руках.</string>
     <string name="requests_recorded_title">Идёт запись экрана</string>
@@ -360,4 +343,27 @@
     <string name="result_declined_advice">Остановитесь. Не платите и не действуйте по этому запросу. Свяжитесь с этим человеком уже известным вам способом.</string>
     <string name="remote_other">Другой личный канал</string>
     <string name="remote_telegram_name">Telegram · секретный чат</string>
+    <string name="pairing_show_count">Код %1$s из %2$s</string>
+    <string name="pairing_who">С кем вы выполняете сопряжение?</string>
+    <string name="pairing_who_new" tools:ignore="DuplicateStrings">Новый контакт</string>
+    <string name="pairing_who_replace">Контакт с новым телефоном</string>
+    <string name="pairing_who_change">Контакт с тем же телефоном</string>
+    <string name="pairing_replace_note">После сопряжения Pact заблокирует прежний телефон контакта «%1$s».</string>
+    <string name="pairing_change_note">После сопряжения новая связь заменит прежнюю связь с контактом «%1$s». История сохранится.</string>
+    <string name="pairing_start_show">Показать первый код</string>
+    <string name="pairing_start_scan">Сканировать первый код</string>
+    <string name="pairing_name">Другой телефон назвал себя «%1$s». Pact ещё не проверил его ключи.</string>
+    <string name="pairing_name_verified">Pact проверил ключи телефона «%1$s».</string>
+    <string name="pairing_rights">Вы сможете отправлять друг другу эти запросы. Каждый ответ нужно подтвердить на телефоне, который отвечает.</string>
+    <string name="pairing_deferred">Можно ответить в течение 24 часов</string>
+    <string name="pairing_person">Продолжайте, только если вы отсканировали коды прямо с телефона человека, который сейчас рядом с вами.</string>
+    <string name="pairing_prompts">Подтверждений на этом телефоне: %1$s</string>
+    <string name="pairing_last_text">Этот телефон сохранил контакт. Другой телефон добавит вас, только когда отсканирует этот последний код. Нажмите кнопку, только когда другой телефон покажет, что добавил вас.</string>
+    <string name="pairing_added_title">Контакт добавлен</string>
+    <string name="pairing_notice_code">Этот код не подходит к текущему шагу. Отсканируйте код, который другой телефон показывает сейчас.</string>
+    <string name="pairing_notice_person">Pact не может использовать этот код с выбранным ответом. Проверьте, с кем вы выполняете сопряжение, и снова отсканируйте первый код.</string>
+    <string name="pairing_notice_offer">Этот код не подходит к текущему шагу или к выбранному ответу. Отсканируйте код, который другой телефон показывает сейчас. Если это сообщение появится снова, закройте сопряжение, проверьте, с кем вы его выполняете, и начните заново.</string>
+    <string name="pairing_notice_refused">Pact не может начать сопряжение с этим ответом. Контакт участвует в привязке двух телефонов, или на этом телефоне нет места для ещё одного контакта. Выберите другой ответ или сначала удалите какой-нибудь контакт.</string>
+    <string name="pairing_paused">Сопряжение приостановлено. Разблокируйте Pact и снова откройте сопряжение, чтобы продолжить с того же шага.</string>
+    <string name="prompt_pairing">Подтвердить сопряжение</string>
 </resources>

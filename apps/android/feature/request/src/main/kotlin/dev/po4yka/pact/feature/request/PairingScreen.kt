@@ -2,24 +2,17 @@
 
 package dev.po4yka.pact.feature.request
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -27,91 +20,24 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import dev.po4yka.pact.core.designsystem.SplitDisc
-import dev.po4yka.pact.core.designsystem.isolated
-import dev.po4yka.pact.core.designsystem.sensitiveData
-import dev.po4yka.pact.core.ffi.PairingCode
+import dev.po4yka.pact.core.ffi.PairingProgress
 import kotlin.coroutines.CoroutineContext
-import kotlinx.collections.immutable.ImmutableSet
-import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.Dispatchers
-
-private val MIN_TOUCH_TARGET = 48.dp
-private val COMPARE_DISC_SIDE = 96.dp
-
-/**
- * The actions of the pairing screens. [openSettings] is null when the app cannot open them. [close]
- * is the action of the close button, the same action as the back gesture. When it is null, the
- * screen has no close button.
- */
-@Immutable
-data class PairingActions(
-    val start: () -> Unit,
-    val scan: () -> Unit,
-    val scanned: (String) -> Unit,
-    val showCode: () -> Unit,
-    val cameraDenied: () -> Unit,
-    val cameraAllowed: () -> Unit,
-    val otherScanned: () -> Unit,
-    val codesMatch: () -> Unit,
-    val codesDiffer: () -> Unit,
-    val add: () -> Unit,
-    val cancelConfirm: () -> Unit,
-    val done: () -> Unit,
-    val startAgain: () -> Unit,
-    val openSettings: (() -> Unit)? = null,
-    val close: (() -> Unit)? = null,
-    val keepPairing: () -> Unit = {},
-) {
-    companion object {
-        /** The actions of [model]. */
-        fun of(model: PairingModel, openSettings: (() -> Unit)? = null): PairingActions =
-            PairingActions(
-                start = model::start,
-                scan = model::scan,
-                scanned = model::onScanned,
-                showCode = model::showCode,
-                cameraDenied = model::cameraDenied,
-                cameraAllowed = model::cameraAllowed,
-                otherScanned = model::otherScanned,
-                codesMatch = model::codesMatch,
-                codesDiffer = model::codesDiffer,
-                add = model::add,
-                cancelConfirm = model::cancelConfirm,
-                done = model::done,
-                startAgain = model::startAgain,
-                openSettings = openSettings,
-                close = model::back,
-                keepPairing = model::keepPairing,
-            )
-    }
-}
 
 /**
  * The screens of the pairing flow (docs/DESIGN.md §5.4) in a neutral scheme. [qrMatrix] makes the
- * grid of one QR part, and [scanner] is the camera of the scan step. The decision to add the device
- * names it with the device name of its offer. [initialMarks] are the rows that a screenshot test
- * marks at the start. [qrContext] runs [qrMatrix] away from the main thread; a test can run it in
- * place.
+ * grid of one QR part, and [scanner] is the camera of the scan step. [person] is the answer to the
+ * question about the person. [qrContext] runs [qrMatrix] away from the main thread; a test can run
+ * it in place.
  */
 @Composable
 fun PairingScreen(
@@ -120,16 +46,16 @@ fun PairingScreen(
     qrMatrix: (String) -> QrMatrix,
     scanner: PairingScanner,
     modifier: Modifier = Modifier,
-    initialMarks: ImmutableSet<Int> = persistentSetOf(),
     qrContext: CoroutineContext = Dispatchers.Default,
     deviceName: DeviceNameDraft? = null,
+    person: PairingPerson = remember { PairingPerson() },
 ) {
     if (state.step.inProgress) KeepScreenOn()
     if (state.stopping) StopDialog(actions)
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = { PairingTopBar(state.step, actions.close) },
+        topBar = { PairingTopBar(actions.close.takeUnless { state.step is PairingStep.Added }) },
     ) { padding ->
         Column(
             Modifier.fillMaxSize()
@@ -139,41 +65,28 @@ fun PairingScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             when (val step = state.step) {
-                PairingStep.Start -> StartStep(actions, deviceName)
-                is PairingStep.Show -> ShowStep(step, state.part, qrMatrix, qrContext, actions)
+                PairingStep.Start -> StartStep(state.notice, person, deviceName, actions)
+                is PairingStep.Show -> ShowStep(step.progress, state, qrMatrix, qrContext, actions)
                 is PairingStep.Scan -> ScanStep(state, scanner, actions)
-                is PairingStep.Compare,
-                is PairingStep.Confirm -> {
-                    CompareStep(step.comparedCode(), initialMarks, actions)
-                    if (step is PairingStep.Confirm) ConfirmDialog(step.code.deviceName, actions)
-                }
-                PairingStep.Waiting -> WaitingStep(actions)
-                is PairingStep.Stopped -> StoppedStep(step.reason, actions)
+                is PairingStep.Review -> ReviewStep(step.progress, state.notice, actions.confirm)
+                is PairingStep.Added -> AddedStep(step.progress, actions)
+                PairingStep.Stopped -> StoppedStep(actions)
             }
         }
     }
 }
 
 /**
- * The top app bar with the close action: the same action as the back gesture. The wait has no close
- * action, because the contact is saved and "Done" ends the step.
+ * The top app bar with the close action: the same action as the back gesture. The step "Contact
+ * added" has no close action, because its button ends the pairing.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PairingTopBar(step: PairingStep, close: (() -> Unit)?) {
+private fun PairingTopBar(close: (() -> Unit)?) {
     TopAppBar(
-        title = {
-            if (step is PairingStep.Compare || step is PairingStep.Confirm) {
-                val code = step.comparedCode()
-                Text(
-                    stringResource(R.string.pairing_compare_title, code.position, code.total),
-                    Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.titleMedium,
-                )
-            }
-        },
+        title = {},
         navigationIcon = {
-            if (close != null && step != PairingStep.Waiting) {
+            if (close != null) {
                 IconButton(onClick = close) {
                     Icon(
                         painterResource(R.drawable.request_close),
@@ -184,13 +97,6 @@ private fun PairingTopBar(step: PairingStep, close: (() -> Unit)?) {
         },
     )
 }
-
-private fun PairingStep.comparedCode(): PairingCode =
-    when (this) {
-        is PairingStep.Compare -> code
-        is PairingStep.Confirm -> code
-        else -> error("The step has no comparison.")
-    }
 
 @Composable
 internal fun StepTitle(text: String) {
@@ -207,114 +113,40 @@ internal fun StepText(text: String) {
 }
 
 @Composable
-private fun ColumnScope.StartStep(actions: PairingActions, deviceName: DeviceNameDraft?) {
-    StepTitle(stringResource(R.string.pairing_start_title))
-    StepText(stringResource(R.string.pairing_start_text))
-    deviceName?.let { DeviceNameField(it) }
-    Button(actions.start, Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.pairing_start_first))
-    }
-}
-
-@Composable
-private fun ColumnScope.CompareStep(
-    code: PairingCode,
-    initialMarks: ImmutableSet<Int>,
+private fun ColumnScope.StartStep(
+    notice: PairingNotice?,
+    person: PairingPerson,
+    deviceName: DeviceNameDraft?,
     actions: PairingActions,
 ) {
-    var marks by rememberSaveable(code.position) { mutableStateOf<Set<Int>>(HashSet(initialMarks)) }
-    StepText(stringResource(R.string.pairing_compare_text))
-    Text(stringResource(R.string.pairing_mark_hint), style = MaterialTheme.typography.bodyMedium)
-    SplitDisc(code.position, Modifier.size(COMPARE_DISC_SIDE).align(Alignment.CenterHorizontally))
-    Column {
-        code.groups.forEachIndexed { index, group ->
-            CompareRow(index + 1, group, index in marks) { marked ->
-                marks = HashSet(marks).apply { if (marked) add(index) else remove(index) }
-            }
-        }
+    val ready = person.choice != null
+    StepTitle(stringResource(R.string.pairing_start_title))
+    StepText(stringResource(R.string.pairing_start_text))
+    PairingNoticeText(notice)
+    if (person.contacts.isNotEmpty()) PairingPersonField(person)
+    deviceName?.let { DeviceNameField(it) }
+    Button(actions.start, Modifier.fillMaxWidth(), enabled = ready) {
+        Text(stringResource(R.string.pairing_start_show))
     }
-    Text(stringResource(R.string.pairing_marked, marks.size, code.groups.size))
-    Button(actions.codesMatch, Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.pairing_compare_match))
-    }
-    OutlinedButton(actions.codesDiffer, Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.pairing_compare_mismatch))
-    }
-}
-
-/**
- * One numbered row of a comparison. The user may mark the row. The mark is only a memory aid, and
- * it changes nothing in the verification.
- */
-@Composable
-private fun CompareRow(number: Int, group: String, marked: Boolean, onMark: (Boolean) -> Unit) {
-    val background = if (marked) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent
-    val spoken = group.toList().joinToString(" ")
-    Row(
-        Modifier.fillMaxWidth()
-            .toggleable(marked, role = Role.Checkbox, onValueChange = onMark)
-            .background(background)
-            .heightIn(min = MIN_TOUCH_TARGET)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Text(
-            stringResource(R.string.pairing_row, number),
-            Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyLarge,
-        )
-        Text(
-            group,
-            Modifier.semantics { contentDescription = spoken },
-            fontFamily = FontFamily.Monospace,
-            style = MaterialTheme.typography.titleMedium,
-        )
-        Checkbox(marked, onCheckedChange = null)
+    OutlinedButton(actions.join, Modifier.fillMaxWidth(), enabled = ready) {
+        Text(stringResource(R.string.pairing_start_scan))
     }
 }
 
 @Composable
-private fun ConfirmDialog(deviceName: String, actions: PairingActions) {
-    AlertDialog(
-        onDismissRequest = actions.cancelConfirm,
-        title = { Text(stringResource(R.string.pairing_confirm_title)) },
-        text = {
-            Text(
-                stringResource(R.string.pairing_confirm_text, isolated(deviceName)),
-                Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
-            )
-        },
-        confirmButton = {
-            ProtectWindow()
-            TextButton(actions.add) { Text(stringResource(R.string.pairing_confirm_add)) }
-        },
-        dismissButton = {
-            TextButton(actions.cancelConfirm) { Text(stringResource(R.string.confirm_cancel)) }
-        },
-    )
-}
-
-@Composable
-private fun ColumnScope.WaitingStep(actions: PairingActions) {
-    StepTitle(stringResource(R.string.pairing_waiting_title))
-    StepText(stringResource(R.string.pairing_waiting_text))
+private fun ColumnScope.AddedStep(progress: PairingProgress, actions: PairingActions) {
+    StepTitle(stringResource(R.string.pairing_added_title))
+    PairingPeerName(progress)
     Button(actions.done, Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.signed_done))
     }
 }
 
 @Composable
-private fun ColumnScope.StoppedStep(reason: StopReason, actions: PairingActions) {
-    val text =
-        when (reason) {
-            StopReason.Mismatch -> R.string.pairing_stopped_mismatch
-            StopReason.Code -> R.string.pairing_stopped_code
-            StopReason.Failure -> R.string.pairing_stopped_failure
-        }
+private fun ColumnScope.StoppedStep(actions: PairingActions) {
     StepTitle(stringResource(R.string.pairing_stopped_title))
-    StepText(stringResource(text))
+    StepText(stringResource(R.string.pairing_paused))
     Button(actions.startAgain, Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.pairing_stopped_again))
+        Text(stringResource(R.string.pairing_stop_keep))
     }
 }

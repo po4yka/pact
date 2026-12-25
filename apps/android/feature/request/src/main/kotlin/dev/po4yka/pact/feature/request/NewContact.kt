@@ -64,12 +64,9 @@ internal class NewContact(private val deviceId: String) {
         const val KEY = "new-contact"
         const val HIGHLIGHT_MILLIS = 2_000L
 
-        /** The pairing gives no id, so the contact is the only one that [known] does not have. */
-        fun of(devices: List<SavedContact>, known: Set<String>?): NewContact? =
-            known
-                ?.let { ids -> devices.filter { it.deviceId !in ids } }
-                ?.singleOrNull()
-                ?.let { NewContact(it.deviceId) }
+        /** The mark of the contact with the device ID [added], if [devices] has it. */
+        fun of(devices: List<SavedContact>, added: String?): NewContact? =
+            added?.let(::NewContact)?.takeIf { it.isIn(devices) }
     }
 }
 

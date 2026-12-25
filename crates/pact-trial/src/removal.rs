@@ -21,7 +21,7 @@ pub enum TrialRemoval {
     Revoked,
     /// A device link uses the record to check the trust history.
     Linked,
-    /// The block comes from a journal with earlier labels. The upgrade dropped
+    /// The block comes from a journal of an earlier pairing. The upgrade dropped
     /// the evidence, so the block can be a signed revocation.
     Retired,
 }
@@ -75,16 +75,16 @@ impl Journal {
             return Err(Rejected);
         }
         let id = pin.id;
-        let previous = pin.previous.as_ref().map(|(old, _)| *old);
         if !self.remote.is_empty() && crate::remote::involves(&self.remote, &pin.peer, &id)? {
             self.remote = Secret::default();
         }
+        self.rows.retain(|row| !pin.owns(&row.relationship_id));
+        self.seen
+            .retain(|(relationship, _)| !pin.owns(relationship));
         self.introductions.forget(&id);
+        self.forget_meeting(&id);
         self.aliases.remove(&id);
         self.circle.remove(&id);
-        let owned = |other: &[u8]| other == id || previous.is_some_and(|old| other == old);
-        self.rows.retain(|row| !owned(&row.relationship_id));
-        self.seen.retain(|(relationship, _)| !owned(relationship));
         self.pins.remove(index);
         Ok(())
     }

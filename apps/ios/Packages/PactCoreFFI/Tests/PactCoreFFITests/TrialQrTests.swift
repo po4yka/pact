@@ -30,7 +30,7 @@
         @Test func theReaderIgnoresTextsThatAreNotItsParts() throws {
             let reader = try TrialQr.reader(.offer)
             #expect(try reader.receive("NOT A PACT CODE") == nil)
-            let other = try TrialQr.parts(.introduction, bytes: bytes)
+            let other = try TrialQr.parts(.confirmation, bytes: bytes)
             #expect(try reader.receive(other.next()) == nil)
             #expect(try reader.message() == nil)
         }

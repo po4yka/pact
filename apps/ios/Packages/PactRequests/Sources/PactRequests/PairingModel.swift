@@ -2,51 +2,55 @@
 
 import Foundation
 public import Observation
+public import PactCoreFFI
 
-/// Why a pairing stopped.
+/// Why a pairing stopped on this screen. The journal keeps the last step.
 public nonisolated enum PairingStopReason: Sendable, Equatable {
-    /// The user said that the two codes are different.
-    case mismatch
-    /// The device may already have been saved.
+    /// Pact cannot confirm whether the last step was saved.
     case outcomeUnknown
-    /// The core did not accept the code that this phone scanned.
-    case code
     /// A call failed for another reason.
     case failure
 }
 
-/// The step of the pairing flow (ADR-038, docs/DESIGN.md §5.4).
+/// Why the screen shows the same step again. Nothing is lost.
+public nonisolated enum PairingNotice: Sendable, Equatable {
+    /// The core did not accept the code for this step.
+    case code
+    /// The first code does not agree with the answer about the person.
+    case person
+    /// The second code does not agree with this step or with the answer about the person.
+    case offer
+    /// The core cannot start a pairing with the answer about the person.
+    case refused
+    /// The user cancelled a system prompt.
+    case cancelled
+}
+
+/// The step of the pairing flow (ADR-049, docs/DESIGN.md §5.4).
 public nonisolated enum PairingStep: Sendable, Equatable {
-    /// What the pairing does, and "Start pairing".
+    /// The question about the person, and the two ways to start.
     case start
-    /// This phone shows its own code of `exchange` (1 or 2). `scanned` is
-    /// true after this phone scanned the code of the other phone: the
-    /// comparison is ready, and its code stays hidden.
-    case show(exchange: Int, scanned: Bool)
-    /// This phone scans the code of the other phone for `exchange`.
-    case scan(exchange: Int)
-    /// The comparison of a code.
-    case compare(PairingCode)
-    /// The decision to add the contact, over the second comparison.
-    case confirm(PairingCode)
-    /// This phone saved the contact. The user waits for the other phone.
-    case waiting
-    /// The pairing stopped.
+    /// This phone shows its own code.
+    case show(PairingProgress)
+    /// This phone scans the code with this number.
+    case scan(Int)
+    /// The confirmation before this phone signs.
+    case review(PairingProgress)
+    /// Both phones saved the contact.
+    case added(PairingProgress)
+    /// The pairing stopped on this screen.
     case stopped(PairingStopReason)
 }
 
-/// The state and the actions of the pairing flow of the trial path
-/// (ADR-038): two exchanges, each with a QR code on each phone and a
-/// comparison of a code by two people, then the decision to add the
-/// contact. The Android application has the same steps.
+/// The state and the actions of the pairing in person on the trial path
+/// (ADR-049). The two phones show five codes in turn. The Android application
+/// has the same steps.
 ///
-/// The model takes no protocol decision: the core checks each scanned
-/// message. The model only orders the steps, and it stops at the first
-/// error, because an error closes the exchange of the core. A stop locks
-/// the session at once, so the keys of the exchange do not stay in memory
-/// while the user reads the stop screen. While a call of the core runs,
-/// each other action does nothing. The state keeps no key material: `part`
-/// is one text of a QR part.
+/// The model takes no protocol decision: the core checks each scanned message
+/// and saves each step. The model shows the step that the core gives, also
+/// after a lock or a restart. A wrong code or a cancelled prompt returns to the
+/// same step. While a call of the core runs, each other action does nothing.
+/// The state keeps no key material: `part` is one text of a QR part.
 @Observable
 public final class PairingModel {
     /// The time that one QR part stays on the screen.
@@ -54,11 +58,11 @@ public final class PairingModel {
     /// The number of ignored scans in a row, with no progress, after which
     /// the reader starts again.
     public static let ignoredScanLimit = 20
-    /// The number of exchanges: the offers, then the introductions.
-    public static let exchanges = 2
 
     /// The current step.
     public private(set) var step = PairingStep.start
+    /// Why the step is on the screen again. The next action removes it.
+    public private(set) var notice: PairingNotice?
     /// The QR part that the show step shows now.
     public private(set) var part: String?
     /// The progress of the scan step. `nil` before the first part.
@@ -68,19 +72,20 @@ public final class PairingModel {
     /// True while a call of the core runs.
     public private(set) var busy = false
 
-    /// The name of this device while the user can change it: before the first offer.
+    /// The answer to the question about the person.
+    let person: PairingPerson
+    /// The name of this device while the user can change it: before the first card.
     private(set) var deviceName: DeviceNameDraft?
 
-    /// True after the first call for an offer. Until then, a close loses nothing.
-    @ObservationIgnored private(set) var began = false
-    @ObservationIgnored private var offeredName: String?
+    /// The step that the core saved. `nil` before the first one.
+    private(set) var saved: PairingProgress?
     @ObservationIgnored private let session: any PairingSession
     @ObservationIgnored private let exit: () -> Void
     @ObservationIgnored private let interval: Duration
     @ObservationIgnored private let sleep: @Sendable (Duration) async -> Void
+    @ObservationIgnored private var name: String?
     @ObservationIgnored private var parts: (any QrParts)?
     @ObservationIgnored private var reader: (any QrReader)?
-    @ObservationIgnored private var pending: PairingCode?
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var ignored = 0
     /// True after `dispose()`. A call of the core that returns later then
@@ -90,90 +95,97 @@ public final class PairingModel {
 
     /// Creates the flow. `exit` ends it and returns to the inbox. `sleep`
     /// waits between two QR parts; a test can replace it.
-    public convenience init(
-        session: any PairingSession,
-        partInterval: Duration = PairingModel.partInterval,
-        sleep: @escaping @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) },
-        exit: @escaping () -> Void
-    ) {
-        self.init(
-            session: session,
-            deviceName: nil,
-            partInterval: partInterval,
-            sleep: sleep,
-            exit: exit
-        )
-    }
-
-    /// Creates the flow with the name of this device, which the user can change on the start step.
     init(
         session: any PairingSession,
-        deviceName: DeviceNameDraft?,
+        contacts: [SavedContact] = [],
+        deviceName: DeviceNameDraft? = nil,
         partInterval: Duration = PairingModel.partInterval,
         sleep: @escaping @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) },
         exit: @escaping () -> Void
     ) {
         self.session = session
+        person = PairingPerson(contacts: contacts)
         self.deviceName = deviceName
-        self.interval = partInterval
+        interval = partInterval
         self.sleep = sleep
         self.exit = exit
     }
 
-    /// True while a lock of the session loses the work of both people.
+    /// True while both people work on the pairing: the screen stays on.
     var inProgress: Bool {
         switch step {
-        case .start, .waiting, .stopped: false
-        default: true
+        case .start, .added, .stopped: false
+        case .show, .scan, .review: true
         }
     }
 
-    /// Starts the first exchange: makes the offer of this phone and shows
-    /// its code.
-    public func start() async {
-        guard step == .start, !busy else { return }
-        if let deviceName {
-            guard let name = deviceName.submit() else { return }
-            offeredName = name
+    /// True when a lock pauses the pairing: the journal has its step.
+    var pauses: Bool { inProgress && saved != nil }
+
+    /// True when a close drops a pairing that is not finished.
+    var losesPairing: Bool { pauses && saved?.stage != .complete }
+
+    /// The contact that this pairing added. `nil` for a contact who has the same phone as before.
+    var added: Data? {
+        guard let saved, let contact = saved.contact else { return nil }
+        let samePhone = saved.replacedName != nil && !saved.blocksReplaced
+        let remote = person.contacts.contains {
+            $0.remote != nil && $0.fingerprint == contact.fingerprint
         }
-        await exclusive { await self.begin(1) }
+        return samePhone || remote ? nil : contact.id
+    }
+
+    /// Continues a pairing that a lock or a restart interrupted.
+    public func resume() async {
+        guard step == .start, saved == nil else { return }
+        await exclusive {
+            do throws(PairingFailure) {
+                let current = try await self.session.currentPairing()
+                guard !self.disposed else { return }
+                if let current { self.show(current) }
+            } catch {
+                self.stop(error)
+            }
+        }
+    }
+
+    /// "Show the first code": this phone starts the pairing.
+    public func start() async {
+        guard step == .start, !busy, let choice = checkedChoice() else { return }
+        await exclusive {
+            await self.call(rejected: .refused) { () throws(PairingFailure) in
+                try await self.session.startPairing(deviceName: self.name, choice: choice)
+            }
+        }
+    }
+
+    /// "Scan the first code": the other phone starts the pairing.
+    public func join() {
+        guard step == .start, !busy, checkedChoice() != nil else { return }
+        openReader(1)
     }
 
     /// Opens the scanner: "Scan the other code". The reader of an earlier
-    /// scan of this exchange keeps its parts.
+    /// scan of this step keeps its parts.
     public func scan() {
-        guard case .show(let exchange, scanned: false) = step, !busy else { return }
-        let next: any QrReader
-        if let reader {
-            next = reader
-        } else {
-            do throws(PairingFailure) {
-                next = try session.qrReader(Self.message(exchange))
-            } catch {
-                stop(.failure)
-                return
-            }
-        }
-        stopTicker()
-        reader = next
-        ignored = 0
-        progress = Self.shown(try? next.progress())
-        cameraDenied = false
-        step = .scan(exchange: exchange)
+        guard case .show(let current) = step, !busy, current.stage != .complete,
+            let shown = current.shownCode
+        else { return }
+        openReader(shown + 1)
     }
 
-    /// Shows the code of this phone again from the scan step, so that the
-    /// other phone can scan it first: "Show my code". The reader keeps the
-    /// parts that it read.
+    /// Goes back from the scan step to the code of this phone, or to the start
+    /// before the first code. The reader keeps the parts that it read.
     public func showCode() {
-        guard case .scan(let exchange) = step, !busy else { return }
-        show(exchange, scanned: false)
+        guard case .scan = step, !busy else { return }
+        notice = nil
+        if let saved { show(saved) } else { step = .start }
     }
 
     /// Gives one scanned text to the reader. The scanner calls it for each
     /// text that it reads.
     public func scanned(_ text: String) async {
-        guard case .scan(let exchange) = step, let current = reader, !busy else { return }
+        guard case .scan(let code) = step, let current = reader, !busy else { return }
         let received: QrProgress?
         do throws(PairingFailure) {
             received = try current.receive(text)
@@ -189,7 +201,7 @@ public final class PairingModel {
         ignored = 0
         progress = Self.shown(received)
         if received.complete {
-            await exclusive { await self.finishScan(exchange) }
+            await exclusive { await self.finishScan(code) }
         }
     }
 
@@ -199,81 +211,63 @@ public final class PairingModel {
         cameraDenied = denied
     }
 
-    /// Opens the comparison: "The other phone has scanned it".
-    public func otherScanned() {
-        guard case .show(_, scanned: true) = step, let code = pending, !busy else { return }
-        stopTicker()
-        part = nil
-        step = .compare(code)
-    }
-
-    /// "The codes match": the second exchange, or the decision to add the
-    /// contact after the second code.
-    public func codesMatch() async {
-        guard case .compare(let code) = step, !busy else { return }
-        if code.position < Self.exchanges {
-            await exclusive { await self.begin(2) }
-        } else {
-            step = .confirm(code)
-        }
-    }
-
-    /// "The codes are different": the pairing stops calmly, and nothing
-    /// is saved.
-    public func codesDiffer() {
-        guard case .compare = step, !busy else { return }
-        stop(.mismatch)
-    }
-
-    /// Cancels the decision to add the contact and returns to the
-    /// comparison.
-    public func cancelConfirm() {
-        guard case .confirm(let code) = step, !busy else { return }
-        step = .compare(code)
-    }
-
-    /// "Add contact": the core saves the link on this phone only.
-    public func add() async {
-        guard case .confirm = step else { return }
+    /// The user confirms the step: this phone signs its messages. No scan can correct a step
+    /// that the core rejects here, so the pairing stops.
+    public func confirm() async {
+        guard case .review = step else { return }
         await exclusive {
-            do throws(PairingFailure) {
-                try await self.session.pair()
-                guard !self.disposed else { return }
-                self.release()
-                self.step = .waiting
-            } catch {
-                self.stop(error == .outcomeUnknown ? .outcomeUnknown : .failure)
+            self.notice = nil
+            await self.call(rejected: nil) { () throws(PairingFailure) in
+                try await self.session.confirmPairing(reason: ApprovalPromptReason.pairing)
             }
         }
     }
 
-    /// "Done" of the wait: the flow ends, and the inbox shows the contact.
-    public func done() {
-        guard step == .waiting else { return }
-        release()
-        exit()
-    }
-
-    /// "Start again" after a stop. The stop locked the session already.
-    public func startAgain() {
-        guard case .stopped(let reason) = step, reason != .outcomeUnknown else { return }
-        step = .start
-    }
-
-    /// True when the close button is there: each step except the wait,
-    /// while no call of the core runs.
-    public var canClose: Bool { step != .waiting && !busy }
-
-    /// The close button. It abandons the pairing: the session ends and the
-    /// flow returns to the inbox. At the wait it is "Done".
-    public func close() {
-        guard !busy else { return }
-        if step == .waiting {
-            done()
-            return
+    /// Ends the flow after the contact is saved. The core then drops the last
+    /// code, so the other phone cannot scan it any more.
+    public func finish() async {
+        guard saved?.stage == .complete else { return }
+        await exclusive {
+            if case .show = self.step { await self.leave(drop: true) } else { self.quit() }
         }
+    }
+
+    /// "Start again" after a stop. The journal keeps the step.
+    public func startAgain() async {
+        guard step == .stopped(.failure), !busy else { return }
+        saved = nil
+        step = .start
+        await resume()
+    }
+
+    /// True when the close button is there: on each step before "Contact added".
+    var hasClose: Bool {
+        if case .added = step { false } else { true }
+    }
+
+    /// True after the core saved a step of this pairing.
+    var began: Bool { saved != nil }
+
+    /// The close button. It drops an unfinished pairing and returns to the inbox. With the last
+    /// code on the screen the pairing stays in the journal, because the other phone possibly did
+    /// not scan that code.
+    public func close() async {
+        guard hasClose, !busy else { return }
+        await exclusive { await self.leave(drop: self.losesPairing) }
+    }
+
+    private func leave(drop: Bool) async {
+        do throws(PairingFailure) {
+            if drop { try await session.closePairing() }
+            quit()
+        } catch {
+            stop(error)
+        }
+    }
+
+    private func quit() {
+        guard !disposed else { return }
         release()
-        if began { session.lock() }
         exit()
     }
 
@@ -284,31 +278,87 @@ public final class PairingModel {
         release()
     }
 
-    private func begin(_ exchange: Int) async {
-        began = true
+    /// The complete answer of the user, with an accepted name of this device.
+    private func checkedChoice() -> PairingChoice? {
+        notice = nil
+        guard let choice = person.choice else { return nil }
+        if let deviceName {
+            guard let accepted = deviceName.submit() else { return nil }
+            name = accepted
+        }
+        return choice
+    }
+
+    /// Shows the step that `body` gives. After a cancelled prompt, shows the saved step again.
+    /// The same applies when the core rejects the call and `rejected` gives the reason.
+    private func call(
+        rejected: PairingNotice?,
+        _ body: () async throws(PairingFailure) -> PairingProgress
+    ) async {
         do throws(PairingFailure) {
-            var bytes =
-                try await exchange == 1
-                ? session.offer(deviceName: offeredName) : session.introduce()
-            defer { bytes.resetBytes(in: 0..<bytes.count) }
+            let next = try await body()
             guard !disposed else { return }
-            deviceName = nil
-            let next = try session.qrParts(Self.message(exchange), bytes: bytes)
-            release()
-            parts = next
-            show(exchange, scanned: false)
+            show(next)
         } catch {
-            if error == .outcomeUnknown { deviceName = nil }
-            stop(.failure)
+            let notice: PairingNotice? =
+                switch error {
+                case .rejected: rejected
+                case .unavailable: saved == nil ? .refused : nil
+                case .cancelled: .cancelled
+                case .outcomeUnknown, .failure: nil
+                }
+            if let notice { await showAgain(notice) } else { stop(error) }
         }
     }
 
-    private func show(_ exchange: Int, scanned: Bool) {
-        guard let current = parts, let first = nextPart(current) else { return }
+    private func showAgain(_ notice: PairingNotice) async {
+        guard !disposed else { return }
+        do throws(PairingFailure) {
+            let current = try await session.currentPairing()
+            guard !disposed else { return }
+            if let current {
+                show(current)
+            } else {
+                guard saved == nil else { return stop(.failure) }
+                release()
+                step = .start
+            }
+            self.notice = notice
+        } catch {
+            stop(error)
+        }
+    }
+}
+
+/// The QR codes of the flow: the cycle of the shown parts, and the reader.
+extension PairingModel {
+    /// Shows a step of the core.
+    private func show(_ current: PairingProgress) {
+        if saved != current { release() }
+        saved = current
+        deviceName = nil
+        notice = nil
+        switch current.stage {
+        case .review, .finish: step = .review(current)
+        case .complete where current.packet.isEmpty: step = .added(current)
+        case .offer, .confirmation, .complete: cycle(current)
+        }
+    }
+
+    private func cycle(_ current: PairingProgress) {
+        guard let code = current.shownCode else { return stop(.failure) }
+        if parts == nil {
+            do throws(PairingFailure) {
+                parts = try session.qrParts(PairingMessage(code: code), bytes: current.packet)
+            } catch {
+                return stop(.failure)
+            }
+        }
+        guard let shown = parts, let first = nextPart(shown) else { return }
         part = first
         progress = nil
         cameraDenied = false
-        step = .show(exchange: exchange, scanned: scanned)
+        step = .show(current)
         stopTicker()
         let interval = interval
         let sleep = sleep
@@ -316,7 +366,7 @@ public final class PairingModel {
             while !Task.isCancelled {
                 await sleep(interval)
                 guard !Task.isCancelled, let self else { return }
-                guard case .show = self.step, let next = self.nextPart(current) else { return }
+                guard case .show = self.step, let next = self.nextPart(shown) else { return }
                 self.part = next
             }
         }
@@ -333,7 +383,27 @@ public final class PairingModel {
         }
     }
 
-    private func finishScan(_ exchange: Int) async {
+    private func openReader(_ code: Int) {
+        let next: any QrReader
+        if let reader {
+            next = reader
+        } else {
+            do throws(PairingFailure) {
+                next = try session.qrReader(PairingMessage(code: code))
+            } catch {
+                return stop(.failure)
+            }
+        }
+        stopTicker()
+        reader = next
+        ignored = 0
+        notice = nil
+        progress = Self.shown(try? next.progress())
+        cameraDenied = false
+        step = .scan(code)
+    }
+
+    private func finishScan(_ code: Int) async {
         let bytes: Data?
         do throws(PairingFailure) {
             bytes = try reader?.message()
@@ -341,18 +411,19 @@ public final class PairingModel {
             restartReader()
             return
         }
-        guard var bytes else { return }
-        defer { bytes.resetBytes(in: 0..<bytes.count) }
-        do throws(PairingFailure) {
-            let code =
-                try await exchange == 1
-                ? session.compare(peer: bytes) : session.inspect(introduction: bytes)
-            guard !disposed else { return }
-            reader = nil
-            pending = code
-            show(exchange, scanned: true)
-        } catch {
-            stop(error == .rejected ? .code : .failure)
+        guard let bytes else { return }
+        reader = nil
+        let rejected: PairingNotice = code == 1 ? .person : code == 2 ? .offer : .code
+        await call(rejected: rejected) { () throws(PairingFailure) in
+            if code == 1 {
+                guard let choice = self.person.choice else { throw .failure }
+                return try await self.session.joinPairing(
+                    deviceName: self.name,
+                    choice: choice,
+                    packet: bytes
+                )
+            }
+            return try await self.session.receivePairing(bytes)
         }
     }
 
@@ -387,19 +458,19 @@ public final class PairingModel {
         }
     }
 
-    /// Stops the pairing and locks the session at once.
-    private func stop(_ reason: PairingStopReason) {
+    /// Stops the flow on this screen. The session locks, because the state of
+    /// its exchange is not known.
+    private func stop(_ failure: PairingFailure) {
         guard !disposed else { return }
         release()
         session.lock()
-        step = .stopped(reason)
+        step = .stopped(failure == .outcomeUnknown ? .outcomeUnknown : .failure)
     }
 
     private func release() {
         stopTicker()
         parts = nil
         reader = nil
-        pending = nil
         part = nil
         progress = nil
         cameraDenied = false
@@ -422,9 +493,5 @@ public final class PairingModel {
     private static func shown(_ progress: QrProgress?) -> QrProgress? {
         guard let progress, progress.read > 0 else { return nil }
         return progress
-    }
-
-    private static func message(_ exchange: Int) -> PairingMessage {
-        exchange == 1 ? .offer : .introduction
     }
 }

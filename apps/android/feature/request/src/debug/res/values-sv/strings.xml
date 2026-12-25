@@ -23,7 +23,7 @@
     <string name="radio_scan">Skanna den andra Android-telefonens Bluetooth-kod.</string>
     <string name="radio_wait">Håll båda apparna öppna.</string>
     <string name="device_links">Länka mina enheter</string>
-    <string name="device_steps">Parkoppla båda telefonerna på plats och jämför båda koderna. Skicka ett bevis från den nya telefonen. Signera länken på huvudtelefonen och skicka tillbaka den till den nya telefonen. Tryck sedan på ”Öppna en signerad länk” på den nya telefonen.</string>
+    <string name="device_steps">Parkoppla båda telefonerna på plats. Skicka ett bevis från den nya telefonen. Signera länken på huvudtelefonen och skicka tillbaka den till den nya telefonen. Tryck sedan på ”Öppna en signerad länk” på den nya telefonen.</string>
     <string name="device_link">Huvudtelefon: %1$s · %2$s\nLänkad telefon: %3$s · %4$s</string>
     <string name="device_resend">Skicka den signerade länken igen</string>
     <string name="device_select">Tryck först på ”Öppna förfrågningar” på kortet för den telefon du behöver, i Kontakter. Gå sedan tillbaka till Kontakter och öppna den här sektionen igen.</string>
@@ -49,7 +49,7 @@
     <string name="replace_share">Dela den verifierade filen</string>
     <string name="replace_warning">Filen stämmer med den gamla telefonen. Skicka den endast till den telefonens kontakter. En mottagare kan identifiera och blockera telefonen. Kontakter som är offline måste få och tillämpa filen. Delning bekräftar ingen blockering.</string>
     <string name="replace_remaining">Kontakter att parkoppla på nytt</string>
-    <string name="replace_compare">Träffa varje kontakt personligen. Visa ditt nya enhets-ID och jämför båda koderna på båda telefonerna. Arkivet kan inte verifiera en ny parkoppling.</string>
+    <string name="replace_compare">Träffa varje kontakt personligen. Visa ditt nya enhets-ID och parkoppla de två telefonerna igen. Arkivet kan inte verifiera en ny parkoppling.</string>
     <string name="replace_done">Inga fler kontakter från arkivet behöver parkopplas. Det bekräftar inte att den gamla telefonen är blockerad.</string>
     <string name="circle_title">Förtroendekrets</string>
     <string name="circle_guide">Ta bara med personer som känner varandra. Konfigurera samma krets på varje telefon. Att en återkallelse saknas bevisar inte att en telefon fortfarande är betrodd.</string>

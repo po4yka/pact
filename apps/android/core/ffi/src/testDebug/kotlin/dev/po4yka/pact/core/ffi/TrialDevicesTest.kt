@@ -53,6 +53,8 @@ class TrialDevicesTest {
         assertEquals(SigningAction.ManagementProof, SigningAction.DeviceProof.forKey(true))
         assertEquals(SigningAction.RemoteProof, SigningAction.RemoteProof.forKey(false))
         assertEquals(SigningAction.RemoteManagement, SigningAction.RemoteProof.forKey(true))
+        assertEquals(SigningAction.Pairing, SigningAction.Pairing.forKey(false))
+        assertEquals(SigningAction.PairingManagement, SigningAction.Pairing.forKey(true))
         assertEquals(SigningAction.Witness, SigningAction.Witness.forKey(true))
         for (command in RemoteCommand.entries) assertEquals(command.name, command.trial().name)
         assertEquals(SigningAction.Admission, SigningAction.Admission.forKey(true))
@@ -62,7 +64,9 @@ class TrialDevicesTest {
     fun neverUseAnApprovalKeyToManageDevicesOrAManagementKeyForRequests() {
         for (action in
             SigningAction.entries.filterNot {
-                it == SigningAction.DeviceProof || it == SigningAction.RemoteProof
+                it == SigningAction.DeviceProof ||
+                    it == SigningAction.RemoteProof ||
+                    it == SigningAction.Pairing
             }) {
             assertThrows(DecisionException::class.java) { action.forKey(!action.management) }
         }

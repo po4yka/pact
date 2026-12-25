@@ -2,54 +2,89 @@
 
 //! The tests of the device name of a card.
 
-use crate::{TrialComparison, TrialError, tests::device};
+use crate::{
+    TrialError, TrialPairingChoice::NewContact, identity::Card, tests::device, tests::signer,
+};
+use pact_codec::{Reader, Writer};
+use pact_crypto::vault::digest;
+use pact_protocol::pairing::Commitment;
 
 /// The device name of the test device with the variable `v`.
 pub(crate) fn name(v: &str) -> String {
     format!("Phone {}", v.to_uppercase())
 }
 
-/// Checks that two devices show the same code, each with the name of the
-/// other device.
-pub(crate) fn same(x: &TrialComparison, y: &TrialComparison) {
-    assert_eq!(
-        (x.position, x.total, &x.groups),
-        (y.position, y.total, &y.groups)
-    );
-    assert_ne!(x.device_name, y.device_name);
-}
-
-/// Replaces the device name at the end of an offer with a name of the same
+/// Replaces the device name at the end of a card with a name of the same
 /// length in UTF-8 bytes.
-fn rename(offer: &[u8], from: &str, to: &str) -> Vec<u8> {
+fn rename(card: &[u8], from: &str, to: &str) -> Vec<u8> {
     assert_eq!(from.len(), to.len());
-    let start = offer.len().checked_sub(from.len()).unwrap();
-    assert_eq!(&offer[start..], from.as_bytes());
-    let mut changed = offer[..start].to_vec();
+    let start = card.len().checked_sub(from.len()).unwrap();
+    assert_eq!(&card[start..], from.as_bytes());
+    let mut changed = card[..start].to_vec();
     changed.extend_from_slice(to.as_bytes());
     changed
 }
 
+/// The card of a device with the name "Phone B".
+fn card() -> Vec<u8> {
+    let b = device(2);
+    b.create_identity(name("b"));
+    b.run(|s| Ok(s.journal.profile.as_ref().unwrap().card.clone()))
+        .unwrap()
+}
+
+/// Changes the name "Phone A" in the first code of a pairing. The new
+/// commitment is correct, as an attacker between the phones makes it.
+fn forged(packet: &[u8], name: &str) -> Vec<u8> {
+    let mut r = Reader::new(packet);
+    r.array(6).unwrap();
+    r.require(1).unwrap();
+    let mut commitment = Commitment::decode(r.bytes(256).unwrap()).unwrap();
+    let mut items: Vec<Vec<u8>> = (0..4).map(|_| r.bytes(8192).unwrap().to_vec()).collect();
+    let encoded = |text: &str| {
+        let mut w = Writer::default();
+        w.text(text).unwrap();
+        w.finish()
+    };
+    let (old, new) = (encoded("Phone A"), encoded(name));
+    let start = items[0].windows(old.len()).position(|part| part == old);
+    let start = start.unwrap();
+    let end = start.checked_add(old.len()).unwrap();
+    items[0].splice(start..end, new);
+    commitment.offer_hash = digest(&items[0]);
+    let mut w = Writer::default();
+    w.array(6).unwrap();
+    w.uint(1).unwrap();
+    w.bytes(&commitment.encode().unwrap()).unwrap();
+    for item in items {
+        w.bytes(&item).unwrap();
+    }
+    w.finish()
+}
+
 #[test]
 fn a_changed_device_name_makes_the_pairing_fail() {
-    let a = device(1);
-    let b = device(2);
-    let ac = a.offer(name("a")).unwrap();
-    let bc = b.offer(name("b")).unwrap();
-    let code_a = a.compare(rename(&bc, "Phone B", "Phone C")).unwrap();
-    let code_b = b.compare(ac).unwrap();
-    assert_eq!(code_a.device_name, "Phone C");
-    assert_ne!(code_a.groups, code_b.groups);
-    let ai = a.introduce().unwrap();
-    let bi = b.introduce().unwrap();
-    assert_eq!(a.inspect(bi).unwrap_err(), TrialError::Rejected);
-    assert_eq!(b.inspect(ai).unwrap_err(), TrialError::Rejected);
+    let (a, b) = (device(1), device(2));
+    let first = a.start_pairing(name("a"), NewContact).unwrap();
+    let changed = forged(&first.packet, "Phone C");
+    let second = b.join_pairing(name("b"), NewContact, changed).unwrap();
+    assert_eq!(second.peer_name.as_deref(), Some("Phone C"));
+    assert!(!second.peer_verified);
+    let review = a.receive_pairing(second.packet).unwrap();
+    assert_eq!(review.peer_name.as_deref(), Some("Phone B"));
+    let third = a.confirm_pairing(signer(1)).unwrap();
+    assert_eq!(
+        b.receive_pairing(third.packet).unwrap_err(),
+        TrialError::Rejected
+    );
     assert!(a.contact().unwrap().is_none());
     assert!(b.contact().unwrap().is_none());
 }
 
 #[test]
-fn rejects_an_offer_with_a_name_that_is_not_normal() {
+fn rejects_a_card_with_a_name_that_is_not_normal() {
+    let card = card();
+    assert!(Card::read(&card).is_ok());
     for bad in [
         "Phone\tB",
         "Phone\u{7}B",
@@ -58,13 +93,24 @@ fn rejects_an_offer_with_a_name_that_is_not_normal() {
         "PhoneB ",
         "Phone  ",
     ] {
-        let a = device(1);
-        let b = device(2);
-        a.offer(name("a")).unwrap();
-        let bc = b.offer(name("b")).unwrap();
-        let changed = rename(&bc, "Phone B", bad);
+        let changed = rename(&card, "Phone B", bad);
         assert_eq!(
-            a.compare(changed).unwrap_err(),
+            Card::read(&changed).err(),
+            Some(TrialError::Rejected),
+            "{bad:?}"
+        );
+    }
+}
+
+#[test]
+fn rejects_a_first_code_with_a_name_that_is_not_normal() {
+    let long = "a".repeat(65);
+    for bad in [" PhoneA", "PhoneA ", "Phone  A", long.as_str()] {
+        let (a, b) = (device(1), device(2));
+        let first = a.start_pairing(name("a"), NewContact).unwrap();
+        let changed = forged(&first.packet, bad);
+        assert_eq!(
+            b.join_pairing(name("b"), NewContact, changed).unwrap_err(),
             TrialError::Rejected,
             "{bad:?}"
         );
@@ -122,7 +168,7 @@ fn a_name_that_shows_as_empty_space_is_blank() {
         assert_eq!(crate::trial_device_name(blank.into()), None, "{blank:?}");
         let a = device(1);
         assert_eq!(
-            a.offer(blank.into()).unwrap_err(),
+            a.start_pairing(blank.into(), NewContact).unwrap_err(),
             TrialError::Rejected,
             "{blank:?}"
         );
@@ -131,35 +177,39 @@ fn a_name_that_shows_as_empty_space_is_blank() {
 
 #[test]
 fn the_receiver_rejects_a_name_that_shows_as_empty_space() {
-    let a = device(1);
-    let b = device(2);
-    a.offer(name("a")).unwrap();
-    let bc = b.offer(name("b")).unwrap();
     let blank = "\u{2800}\u{2800}";
     assert_eq!(
-        a.compare(with_name(&bc, &[0x66], blank)).unwrap_err(),
-        TrialError::Rejected
+        Card::read(&with_name(&card(), &[0x66], blank)).err(),
+        Some(TrialError::Rejected)
     );
 }
 
 #[test]
-fn an_offer_needs_a_valid_name_and_a_bad_name_does_not_close() {
-    let a = device(1);
-    assert_eq!(a.offer(" \u{7} ".into()).unwrap_err(), TrialError::Rejected);
-    assert_eq!(a.offer(String::new()).unwrap_err(), TrialError::Rejected);
-    let offer = a.offer(format!("  {}  ", "x".repeat(80))).unwrap();
-    let b = device(2);
-    b.offer(name("b")).unwrap();
-    assert_eq!(b.compare(offer).unwrap().device_name, "x".repeat(64));
+fn a_pairing_needs_a_valid_name_and_a_bad_name_does_not_close() {
+    let (a, b) = (device(1), device(2));
+    for bad in [" \u{7} ", ""] {
+        assert_eq!(
+            a.start_pairing(bad.into(), NewContact).unwrap_err(),
+            TrialError::Rejected
+        );
+        assert_eq!(
+            a.join_pairing(bad.into(), NewContact, vec![0]).unwrap_err(),
+            TrialError::Rejected
+        );
+    }
+    let long = format!("  {}  ", "x".repeat(80));
+    let first = a.start_pairing(long, NewContact).unwrap();
+    let second = b.join_pairing(name("b"), NewContact, first.packet).unwrap();
+    assert_eq!(second.peer_name, Some("x".repeat(64)));
 }
 
-/// Replaces the device name "Phone B" at the end of an offer with the CBOR
+/// Replaces the device name "Phone B" at the end of a card with the CBOR
 /// text header `header` and the bytes `name`.
-fn with_name(offer: &[u8], header: &[u8], name: &str) -> Vec<u8> {
+fn with_name(card: &[u8], header: &[u8], name: &str) -> Vec<u8> {
     let tail = b"\x67Phone B";
-    let start = offer.len().checked_sub(tail.len()).unwrap();
-    assert_eq!(&offer[start..], tail);
-    let mut changed = offer[..start].to_vec();
+    let start = card.len().checked_sub(tail.len()).unwrap();
+    assert_eq!(&card[start..], tail);
+    let mut changed = card[..start].to_vec();
     changed.extend_from_slice(header);
     changed.extend_from_slice(name.as_bytes());
     changed
@@ -169,21 +219,13 @@ fn with_name(offer: &[u8], header: &[u8], name: &str) -> Vec<u8> {
 fn the_receiver_limits_the_name_to_64_bytes() {
     let wide = "я".repeat(32);
     assert_eq!(wide.len(), 64);
-    let a = device(1);
-    let b = device(2);
-    a.offer(name("a")).unwrap();
-    let bc = b.offer(name("b")).unwrap();
-    let code = a.compare(with_name(&bc, &[0x78, 64], &wide)).unwrap();
-    assert_eq!(code.device_name, wide);
-
-    let a = device(1);
-    let b = device(2);
-    a.offer(name("a")).unwrap();
-    let bc = b.offer(name("b")).unwrap();
+    let card = card();
+    let changed = Card::read(&with_name(&card, &[0x78, 64], &wide)).unwrap();
+    assert_eq!(changed.name.as_str(), wide);
     let long = "a".repeat(65);
     assert_eq!(
-        a.compare(with_name(&bc, &[0x78, 65], &long)).unwrap_err(),
-        TrialError::Rejected
+        Card::read(&with_name(&card, &[0x78, 65], &long)).err(),
+        Some(TrialError::Rejected)
     );
 }
 
@@ -197,8 +239,11 @@ fn a_cut_drops_a_joiner_at_the_end() {
 }
 
 #[test]
-fn an_offer_after_the_lock_is_cancelled_also_with_a_bad_name() {
+fn a_pairing_after_the_lock_is_cancelled_also_with_a_bad_name() {
     let a = device(1);
     a.lock();
-    assert_eq!(a.offer(String::new()).unwrap_err(), TrialError::Cancelled);
+    assert_eq!(
+        a.start_pairing(String::new(), NewContact).unwrap_err(),
+        TrialError::Cancelled
+    );
 }

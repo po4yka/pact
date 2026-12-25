@@ -11,6 +11,7 @@ use super::{
     Zeroizing,
 };
 use super::{TrialIntentKind, TrialReviewTerms, Window};
+use crate::meeting::Pending;
 use pact_protocol::{DeviceTarget, FamilyAction};
 
 const STATES: [TrialStatus; 8] = [
@@ -56,7 +57,7 @@ impl Journal {
             return Err(Rejected);
         }
         let mut r = Reader::new(&original);
-        let (version, old_labels) = read_layout(&mut r)?;
+        let (version, outdated) = read_layout(&mut r)?;
         let profile = Profile {
             card: r.bytes(8192)?.to_vec(),
             seed: Zeroizing::new(r.fixed()?),
@@ -65,14 +66,13 @@ impl Journal {
         let mut journal = Self {
             profile: Some(profile),
             approved: flag(&mut r)?,
-            old_labels,
+            outdated,
             ..Self::default()
         };
-        journal.read_pins(&mut r, version)?;
+        journal.read_pins(&mut r, version, outdated)?;
         for _ in 0..r.array_in(0..=MAX_ROWS)? {
-            journal
-                .rows
-                .push(TrialHistory::read(&mut r, &journal.pins)?);
+            let row = TrialHistory::read(&mut r, &journal.pins)?;
+            journal.rows.push(row);
         }
         for _ in 0..r.array_in(0..=MAX_SEEN)? {
             r.array(2)?;
@@ -80,12 +80,16 @@ impl Journal {
                 return Err(Rejected);
             }
         }
-        if old_labels {
+        if outdated {
             if version >= 2 {
                 journal.read_old_extension(&mut r)?;
             }
             journal.original = original;
             return Ok(journal);
+        }
+        let meeting = r.bytes(crate::meeting::MAX_STATE)?;
+        if !meeting.is_empty() {
+            journal.meeting = Some(Pending::decode(meeting)?);
         }
         journal.read_extra(&mut r, version)?;
         r.finish()?;
@@ -135,9 +139,9 @@ impl Journal {
         self.read_restored(r)
     }
 
-    fn read_pins(&mut self, r: &mut Reader<'_>, version: u64) -> Result<()> {
+    fn read_pins(&mut self, r: &mut Reader<'_>, version: u64, outdated: bool) -> Result<()> {
         for _ in 0..r.array_in(0..=MAX_PINS)? {
-            let pin = Pin::read(r, version)?;
+            let pin = Pin::read(r, version, outdated)?;
             if self.pins.iter().any(|p| p.id == pin.id) {
                 return Err(Rejected);
             }
@@ -146,7 +150,7 @@ impl Journal {
         Ok(())
     }
 
-    /// Skips the device links: their signatures use production labels.
+    /// Skips the device links: their signatures bind an earlier pairing.
     fn read_old_extension(&mut self, r: &mut Reader<'_>) -> Result<()> {
         for _ in 0..r.array_in(0..=32)? {
             r.bytes(crate::devices::MAX_NOTICE)?;
@@ -163,29 +167,29 @@ impl Journal {
         Ok(())
     }
 
-    fn layout(&self) -> (u64, u64) {
+    fn layout(&self) -> u64 {
         let continuity = !self.introductions.is_empty()
             || !self.circle.is_empty()
             || self.pins.iter().any(|p| !p.rotation.is_empty());
         if !self.aliases.is_empty() {
-            (15, 7)
+            7
         } else if self.has_events() {
-            (14, 6)
+            6
         } else if !self.device_keys.is_empty() {
-            (13, 5)
+            5
         } else if !self.remote.is_empty()
             || self
                 .pins
                 .iter()
                 .any(|p| p.remote.is_some() || p.previous.is_some())
         {
-            (12, 4)
+            4
         } else if continuity {
-            (11, 3)
+            3
         } else if !self.links.is_empty() || !self.restored.is_empty() {
-            (9, 2)
+            2
         } else {
-            (7, 1)
+            1
         }
     }
 
@@ -209,9 +213,9 @@ impl Journal {
             return Err(Unavailable);
         }
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
-        let (fields, version) = self.layout();
-        w.array(fields)?;
-        w.uint(version.saturating_add(TRIAL_LABELS))?;
+        let version = self.layout();
+        w.array(fields(version)?.saturating_add(1))?;
+        w.uint(version.saturating_add(PAIRING_IN_PERSON))?;
         w.bytes(&profile.card)?;
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;
@@ -233,6 +237,10 @@ impl Journal {
             w.array(2)?;
             w.bytes(id)?;
             w.bytes(request)?;
+        }
+        match &self.meeting {
+            Some(pending) => w.bytes(&pending.encode()?)?,
+            None => w.bytes(&[])?,
         }
         reserve = reserve.saturating_sub(self.write_extra(&mut w, version)?);
         if w.byte_count().saturating_add(reserve) > LIMIT {
@@ -383,22 +391,36 @@ impl TrialHistory {
 
 /// Added to the layout version since the signatures use only trial labels.
 const TRIAL_LABELS: u64 = 8;
+/// Added to the layout version since the pairing in person of ADR-049. This
+/// journal has one more field, the unfinished pairing.
+const PAIRING_IN_PERSON: u64 = 16;
 
-/// Returns the layout version and true for a journal with production labels.
-fn read_layout(r: &mut Reader<'_>) -> Result<(u64, bool)> {
-    let version = match r.array_in(7..=15)? {
-        7 => 1,
-        9 => 2,
-        11 => 3,
-        12 => 4,
-        13 => 5,
-        14 => 6,
-        15 => 7,
+/// The fields of a layout without the unfinished pairing.
+fn fields(version: u64) -> Result<u64> {
+    Ok(match version {
+        1 => 7,
+        2 => 9,
+        3 => 11,
+        4 => 12,
+        5 => 13,
+        6 => 14,
+        7 => 15,
         _ => return Err(Rejected),
-    };
-    match r.uint()? {
-        found if found == version => Ok((version, true)),
-        found if found == version.saturating_add(TRIAL_LABELS) => Ok((version, false)),
-        _ => Err(Rejected),
+    })
+}
+
+/// Returns the layout version, and true for a journal from before the
+/// pairing in person of ADR-049.
+fn read_layout(r: &mut Reader<'_>) -> Result<(u64, bool)> {
+    let found = r.array_in(7..=16)?;
+    let number = r.uint()?;
+    let version = [PAIRING_IN_PERSON, TRIAL_LABELS, 0]
+        .into_iter()
+        .find_map(|offset| number.checked_sub(offset).filter(|v| *v > 0))
+        .ok_or(Rejected)?;
+    let outdated = number <= PAIRING_IN_PERSON;
+    if found != fields(version)?.saturating_add(u64::from(!outdated)) {
+        return Err(Rejected);
     }
+    Ok((version, outdated))
 }

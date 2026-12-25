@@ -61,7 +61,7 @@
             try #require(model.deviceName).text = " Anna’s  iPhone "
             await model.start()
             #expect(session.names == ["Anna’s iPhone"])
-            #expect(model.step == .show(exchange: 1, scanned: false))
+            #expect(model.step == .show(FakePairingSession.progress(.offer)))
             #expect(model.deviceName == nil)
         }
 
@@ -76,25 +76,13 @@
         }
 
         @Test func aFailedOfferKeepsTheNameForTheNextStart() async throws {
-            session.state.withLock { $0.offerResult = .failure(.failure) }
+            session.state.withLock { $0.failures = [.failure] }
             let model = model()
             try #require(model.deviceName).text = "Anna"
             await model.start()
             #expect(model.step == .stopped(.failure))
-            model.startAgain()
+            await model.startAgain()
             #expect(model.deviceName?.text == "Anna")
-        }
-
-        @Test func anOfferWithAnUnknownResultFixesTheName() async throws {
-            session.state.withLock { $0.offerResult = .failure(.outcomeUnknown) }
-            let model = model()
-            try #require(model.deviceName).text = "Anna"
-            await model.start()
-            #expect(model.deviceName == nil)
-            session.state.withLock { $0.offerResult = .success(Data([1])) }
-            model.startAgain()
-            await model.start()
-            #expect(session.names == ["Anna", "Anna"])
         }
     }
 

@@ -2,8 +2,6 @@
 
 package dev.po4yka.pact.core.ffi
 
-import kotlinx.collections.immutable.ImmutableList
-
 /**
  * The public keys of one signing key pair of the device: a classic key and a quantum key. The class
  * keeps its own copy of the bytes. [toString] does not show them.
@@ -38,6 +36,8 @@ public enum class SigningAction(public val management: Boolean = false) {
     TrustPolicy(true),
     RemoteProof,
     RemoteManagement(true),
+    Pairing,
+    PairingManagement(true),
     Witness(true),
 }
 
@@ -107,27 +107,13 @@ public enum class RequestFailure {
 /** A request call that has no result, for the reason [failure]. */
 public class RequestException(public val failure: RequestFailure) : Exception(failure.name)
 
-/**
- * A code that two people compare in person (ADR-038). Both phones show the same [groups] in the
- * same order. [position] is the number of this comparison of [total] comparisons. The code is not
- * secret: it carries no key. The core takes the decision, not the user's eyes alone, so the screen
- * only shows the groups. [deviceName] is the device name that the other phone sent in its offer.
- * Both codes cover it, so a changed name gives different codes.
- */
-public data class PairingCode(
-    val position: Int,
-    val total: Int,
-    val groups: ImmutableList<String>,
-    val deviceName: String,
-)
-
 /** The kind of message that a QR transfer carries. A reader accepts only parts of its kind. */
 public enum class QrKind {
-    /** The offer of the first pairing exchange. */
+    /** One of the first two pairing codes: the commitment and the items of one phone. */
     Offer,
 
-    /** The introduction of the second pairing exchange. */
-    Introduction,
+    /** One of the last three pairing codes: the signed messages of one phone. */
+    Confirmation,
 
     /** A request capsule. */
     Capsule,
@@ -217,7 +203,7 @@ public interface QrTransport {
  * decisions through [RequestDecider] and carries messages in QR codes through [QrTransport]. Each
  * error ends the operation, and the next call starts a new one.
  */
-public interface RequestSession : RequestDecider, QrTransport {
+public interface RequestSession : RequestDecider, QrTransport, InPersonPairing {
     /** The device ID of the paired contact, or null when the session has no contact. */
     public suspend fun contact(): String?
 
@@ -250,45 +236,6 @@ public interface RequestSession : RequestDecider, QrTransport {
 
     /** The form of [name] that the core keeps, or null when the core does not accept it. */
     public fun normalizedDeviceName(name: String): String?
-
-    /**
-     * The first message of a pairing exchange: this device offers its keys. Call it once for an
-     * exchange.
-     *
-     * @throws RequestException if the offer is not possible.
-     */
-    public suspend fun offer(): ByteArray
-
-    /**
-     * Compares the offer of this device with the [peer] offer. A match of the codes that both
-     * people see makes the next exchange possible.
-     *
-     * @throws RequestException with [RequestFailure.Rejected] if the core does not accept [peer].
-     */
-    public suspend fun compare(peer: ByteArray): PairingCode
-
-    /**
-     * The second message of the pairing: this device introduces itself. Call it after [compare].
-     *
-     * @throws RequestException if the introduction is not possible.
-     */
-    public suspend fun introduce(): ByteArray
-
-    /**
-     * Compares the introduction of this device with the peer [introduction]. Call it once.
-     *
-     * @throws RequestException with [RequestFailure.Rejected] if the core does not accept
-     *   [introduction].
-     */
-    public suspend fun inspect(introduction: ByteArray): PairingCode
-
-    /**
-     * Saves the paired contact on this device only. Call it once, after both codes matched and the
-     * user confirmed.
-     *
-     * @throws RequestException if the pairing does not finish. Nothing is saved then.
-     */
-    public suspend fun pair()
 
     /** Ends the session: drops the contact and the operation. */
     public fun lock()

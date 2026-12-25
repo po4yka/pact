@@ -34,6 +34,11 @@ public nonisolated enum ApprovalPromptReason {
         String(localized: requestsText("Send a contact check"))
     }
 
+    /// The reason of the system prompts that sign the messages of a pairing.
+    public static var pairing: String {
+        String(localized: requestsText("Confirm the pairing"))
+    }
+
     /// The unlock prompt for the authenticated contact journal.
     public static var openJournal: String {
         String(localized: requestsText("Unlock contacts and requests"))
