@@ -72,6 +72,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(marked.isHittable, "The list scrolls to the new contact")
         XCTAssertTrue(app.buttons["fingerprint.copy"].firstMatch.exists)
         try checkTheFingerprintSheet(app, configuration)
+        if configuration.isEnglishAtDefaultSize { Self.dragPage(app, up: false) }
         capture(app, name: "new-contact-\(configuration.name)")
         try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
         if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.upperRows) }
@@ -143,7 +144,9 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     /// `auditInClearView` puts other rows below the bars, and they fail there. This audit ignores
     /// the contrast of an element that is not fully between the bars. `checkInClearView` checks that
     /// each row of `upperRows` and `lowerRows` is there at its stop. The row "Contact details and
-    /// history" is near the tab bar after the pairing, thus it has a stop of its own.
+    /// history" is near the tab bar after the pairing, thus it has a stop of its own. The scroll
+    /// to the new contact can move `upperRows` below the navigation bar, so the test first drags
+    /// the page to its start.
     @MainActor
     private func auditInPlace(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType) throws
     {
