@@ -61,13 +61,14 @@ struct FingerprintBlock: View {
         Text(requestsText("Device fingerprint")).font(.subheadline)
     }
 
+    /// The hidden text keeps the width, so the confirmation does not change the layout. The
+    /// borderless style keeps a tap on the row of a list from the button.
     private func copyButton(of owner: String) -> some View {
         Button {
             FingerprintClip(fingerprint).write(to: .general)
             copies += 1
             AccessibilityNotification.Announcement(String(localized: requestsText("Copied"))).post()
         } label: {
-            // The hidden text keeps the width, so the confirmation does not change the layout.
             ZStack(alignment: .trailing) {
                 copyLabel(copied: true).opacity(copies > 0 ? 1 : 0)
                 copyLabel(copied: false).opacity(copies > 0 ? 0 : 1)
@@ -76,7 +77,6 @@ struct FingerprintBlock: View {
             .frame(minHeight: 44)
             .contentShape(.rect)
         }
-        // A row of a list with a borderless button has no action of its own.
         .buttonStyle(.borderless)
         .tint(Color(uiColor: .label))
         .accessibilityLabel(Text(requestsText("Copy device fingerprint")))
