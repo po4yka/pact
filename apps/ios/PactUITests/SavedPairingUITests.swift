@@ -78,6 +78,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(marked.waitForExistence(timeout: Self.pairingTimeout))
         XCTAssertTrue(marked.isHittable, "The list scrolls to the new contact")
         XCTAssertTrue(app.buttons["fingerprint.copy"].firstMatch.exists)
+        try checkTheFingerprintSheet(app, configuration)
         capture(app, name: "new-contact-\(configuration.name)")
         try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
         if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.upperRows) }
@@ -108,6 +109,31 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         try auditInPlace(app, for: .contrast)
         if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.lowerRows) }
         app.terminate()
+    }
+
+    @MainActor
+    private func checkTheFingerprintSheet(
+        _ app: XCUIApplication,
+        _ configuration: FlowConfiguration
+    ) throws {
+        app.buttons["fingerprint.enlarge"].firstMatch.tap()
+        let mark = app.buttons["fingerprint.sheet.mark.2"]
+        XCTAssertTrue(mark.waitForExistence(timeout: Self.timeout))
+        mark.tap()
+        XCTAssertTrue(mark.wait(for: \.isSelected, toEqual: true, timeout: Self.timeout))
+        app.buttons["fingerprint.sheet.copy.1"].tap()
+        capture(app, name: "fingerprint-sheet-\(configuration.name)")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        if configuration.isEnglishAtDefaultSize {
+            element(app, "fingerprint.sheet.row.1").press(forDuration: 1)
+            XCTAssertTrue(app.menuItems["Copy"].waitForExistence(timeout: Self.timeout))
+            capture(app, name: "fingerprint-selection")
+            let actions = Set(app.menuItems.allElementsBoundByIndex.map(\.label))
+            XCTAssertTrue(actions.isSubset(of: ["Copy", "Select", "Select All"]), "\(actions)")
+            app.menuItems["Copy"].tap()
+        }
+        app.buttons[configuration.russian ? "Закрыть" : "Close"].firstMatch.tap()
+        XCTAssertTrue(mark.waitForNonExistence(timeout: Self.timeout))
     }
 
     /// The rows in clear view after the pairing, and the rows in clear view at the end of the list.

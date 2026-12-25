@@ -34,8 +34,10 @@ struct AmountLayout: Layout {
 
     private func frames(_ width: CGFloat, _ views: Subviews) -> [CGRect] {
         func ideal(_ index: Int) -> CGFloat { views[index].sizeThatFits(.unspecified).width }
+        /// A text field reports a fraction of a point less until it has laid out its text.
         func height(_ index: Int, _ width: CGFloat) -> CGFloat {
             views[index].sizeThatFits(ProposedViewSize(width: width, height: nil)).height
+                .rounded(.up)
         }
         let code = max(ideal(3), ideal(6) + cursor)
         let amount = width - code - 4 * gap - 1

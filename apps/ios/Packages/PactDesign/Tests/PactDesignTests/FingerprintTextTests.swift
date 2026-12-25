@@ -17,6 +17,11 @@ struct FingerprintTextTests {
         #expect(core.fingerprintLines(of: groups).fingerprintCode == core.fingerprintCode)
     }
 
+    @Test func theFourRowsHaveAllCharactersInOrder() {
+        #expect(core.fingerprintRows.map(\.count) == [16, 16, 16, 16])
+        #expect(core.fingerprintRows.joined() == core.fingerprintCode)
+    }
+
     @Test func theLinesKeepTheOrderOfTheCode() {
         #expect(
             core.fingerprintLines(of: 8).hasPrefix("2abb 36f1 76f5 4a93 9dff 487d 7f9d 6ac1\n52d0")
