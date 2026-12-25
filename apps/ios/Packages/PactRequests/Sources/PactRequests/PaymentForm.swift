@@ -236,7 +236,7 @@ struct PaymentForm: View {
             if let contact {
                 Text(requestsText("Ask \(contact) whether they requested this transfer."))
                 if let saved = model?.selectedContact {
-                    Text(verbatim: saved.fingerprint.inValueOrder()).font(.caption.monospaced())
+                    FingerprintBlock(fingerprint: saved.fingerprint, copyOwner: saved.name)
                 }
             } else {
                 Text(

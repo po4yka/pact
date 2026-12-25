@@ -32,6 +32,9 @@ struct DeviceIdentity: View {
     let name: String
     let fingerprint: String
     var alias: String?
+    /// A list of contacts shows the compact fingerprint.
+    var large = true
+    var copies = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -47,10 +50,11 @@ struct DeviceIdentity: View {
             Text(verbatim: name)
                 .font(alias == nil ? .title3.bold() : .body)
                 .accessibilityAddTraits(alias == nil ? .isHeader : [])
-            Text(requestsText("Device fingerprint"))
-                .font(.subheadline)
-            Text(verbatim: fingerprint.inValueOrder())
-                .font(.callout.monospaced())
+            FingerprintBlock(
+                fingerprint: fingerprint,
+                large: large,
+                copyOwner: copies ? name : nil
+            )
         }
         .lineLimit(nil)
         .fixedSize(horizontal: false, vertical: true)

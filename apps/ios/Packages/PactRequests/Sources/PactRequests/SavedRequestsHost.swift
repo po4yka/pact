@@ -288,7 +288,12 @@ private struct DirectoryScreen: View {
                 Text(requestsText("Local name")).font(.subheadline)
                 Text(verbatim: alias).font(.headline)
             }
-            DeviceIdentity(name: contact.name, fingerprint: contact.fingerprint)
+            DeviceIdentity(
+                name: contact.name,
+                fingerprint: contact.fingerprint,
+                large: false,
+                copies: true
+            )
             if model.newContact == contact.id { NewContactLabel() }
             RemoteVerificationLabel(
                 method: contact.remote,
@@ -316,35 +321,29 @@ private struct DirectoryScreen: View {
     @ViewBuilder private func contactRow(_ contact: SavedContact, in snapshot: JournalSnapshot)
         -> some View
     {
+        contactLabel(contact, in: snapshot)
         #if DEBUG
-            if model.trust.paused(contact) || snapshot.rotating(contact) {
-                contactLabel(contact, in: snapshot)
-            } else {
-                openContact(contact, in: snapshot)
-            }
+            if !model.trust.paused(contact), !snapshot.rotating(contact) { openContact(contact) }
         #else
-            openContact(contact, in: snapshot)
+            openContact(contact)
         #endif
     }
 
-    private func openContact(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
+    private func openContact(_ contact: SavedContact) -> some View {
         Button {
             Task {
                 await model.update(.select(contact.id))
                 if model.inbox?.selectedContact?.id == contact.id { showRequests?() }
             }
         } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                contactLabel(contact, in: snapshot)
-                    .foregroundStyle(Color(uiColor: .label))
-                Label {
-                    Text(requestsText("Open requests"))
-                } icon: {
-                    Image(systemName: "arrow.forward.circle")
-                }
-                .font(.headline)
+            Label {
+                Text(requestsText("Open requests"))
+            } icon: {
+                Image(systemName: "arrow.forward.circle")
             }
+            .font(.headline)
         }
+        .accessibilityValue(Text(verbatim: contact.localAlias ?? contact.name))
         .accessibilityIdentifier("directory.openContact")
     }
 
