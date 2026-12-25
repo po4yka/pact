@@ -27,8 +27,9 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     @MainActor
     private func tapButton(_ app: XCUIApplication, _ label: String) {
         let button = app.buttons[label].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: Self.timeout), label)
+        _ = button.waitForExistence(timeout: Self.timeout)
         scrollTo(button, in: app)
+        XCTAssertTrue(button.exists, label)
         button.tap()
     }
 
@@ -181,6 +182,66 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     func testTheNewContactIsMarkedInRussianAndAtLargeText() throws {
         try checkTheNewContact(FlowConfiguration(name: "ru", russian: true))
         try checkTheNewContact(FlowConfiguration(name: "ax", largeText: true))
+    }
+
+    /// The locked and the empty screen in the two tabs. The contrast check runs on the locked
+    /// screen only. The empty screen uses the same colors for the texts, the button and the page,
+    /// but its rows continue below the glass tab bar. There, the audit reports the contrast of an
+    /// issue without an element, thus the test cannot tell its position.
+    @MainActor
+    func testTheLockedAndTheEmptyScreensInTheTwoTabs() throws {
+        for configuration in [
+            FlowConfiguration(name: "en"),
+            FlowConfiguration(name: "ru-dark", russian: true, dark: true),
+            FlowConfiguration(name: "ax", largeText: true),
+        ] {
+            let app = launch(configuration, extra: ["-PactUITestTrial", "savedPairing"])
+            let unlock =
+                configuration.russian
+                ? "Открыть контакты и запросы" : "Unlock contacts and requests"
+            let pair =
+                configuration.russian ? "Выполнить сопряжение с контактом" : "Pair with a contact"
+            try checkTheTwoTabs(
+                app,
+                button: unlock,
+                name: "locked-\(configuration.name)",
+                audit: [.contrast, .hitRegion, .sufficientElementDescription, .textClipped]
+            )
+            tapButton(app, unlock)
+            try checkTheTwoTabs(
+                app,
+                button: pair,
+                name: "empty-\(configuration.name)",
+                audit: [.hitRegion, .sufficientElementDescription, .textClipped]
+            )
+            tap(app, "directory.history")
+            XCTAssertTrue(app.buttons[pair].waitForNonExistence(timeout: Self.timeout))
+            tap(app, "directory.lock")
+            XCTAssertTrue(app.buttons[unlock].firstMatch.waitForExistence(timeout: Self.timeout))
+            tapButton(app, unlock)
+            XCTAssertTrue(
+                app.buttons[pair].firstMatch.waitForExistence(timeout: Self.timeout),
+                "The lock closes the history"
+            )
+            app.terminate()
+        }
+    }
+
+    @MainActor
+    private func checkTheTwoTabs(
+        _ app: XCUIApplication,
+        button: String,
+        name: String,
+        audit types: XCUIAccessibilityAuditType
+    ) throws {
+        for tab in [2, 1] {
+            app.tabBars.buttons.element(boundBy: tab).tap()
+            let action = app.buttons[button].firstMatch
+            XCTAssertTrue(action.waitForExistence(timeout: Self.timeout), button)
+            XCTAssertEqual(app.buttons.matching(identifier: button).count, 1, "One main button")
+            capture(app, name: "\(name)-\(tab)")
+            try auditInPlace(app, for: types)
+        }
     }
 
     /// At large text the button and the field of the name are on different screens of the list.

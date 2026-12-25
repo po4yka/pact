@@ -33,6 +33,7 @@
             var tasks: [RecoveryTask] = []
             /// The next portable calls fail.
             var fails = false
+            var unlockFailure: ApprovalError?
         }
 
         let state: Mutex<State>
@@ -44,7 +45,9 @@
 
         var names: [String?] { state.withLock { $0.names } }
 
-        func unlock(reason: String) async throws {}
+        func unlock(reason: String) async throws {
+            if let failure = state.withLock({ $0.unlockFailure }) { throw failure }
+        }
 
         func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot {
             state.withLock {

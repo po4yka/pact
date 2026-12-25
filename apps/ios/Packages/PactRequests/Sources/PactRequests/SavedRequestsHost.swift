@@ -55,36 +55,6 @@ public struct SavedRequestsHost: View {
     }
 }
 
-extension DirectoryScreen {
-    @ViewBuilder private var unlockActions: some View {
-        Text(
-            model.failure
-                ?? requestsText(
-                    "Contacts and requests are locked. Unlock them to pair with your first contact or to open saved ones."
-                )
-        )
-        unlockButton
-    }
-
-    private var unlockButton: some View {
-        let check = model.checkHistoryAfterUnlock
-        let reference = model.historyRef
-        return Button(
-            check
-                ? requestsText("Unlock and check history")
-                : requestsText("Unlock contacts and requests")
-        ) {
-            Task {
-                await model.update(.list)
-                if check, model.snapshot != nil, model.inbox == nil {
-                    lookup = HistoryLookup(reference: reference)
-                    history = true
-                }
-            }
-        }
-    }
-}
-
 private struct DirectoryScreen: View {
     let model: SavedInbox
     let showRequests: (() -> Void)?
@@ -106,42 +76,14 @@ private struct DirectoryScreen: View {
     #endif
 
     var body: some View {
-        List {
-            if (model.busy && model.snapshot == nil) || model.needsRefresh {
-                ProgressView()
-            } else if let snapshot = model.snapshot {
-                if let failure = model.failure { DirectoryFailure(text: failure) }
-                #if DEBUG
-                    if model.pending != nil || model.readingFile || model.invalidFile {
-                        FileActions(directory: model)
-                    }
-                #endif
-                contactActions(snapshot)
-                #if DEBUG
-                    RemoteEntry(model: model, snapshot: snapshot, open: openRemote)
-                #endif
-                if snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
-                #if DEBUG
-                    savedContacts(snapshot)
-                #else
-                    ForEach(snapshot.contacts) { contact in contactSection(contact, in: snapshot) }
-                #endif
-                #if DEBUG
-                    if model.pending == nil && !model.readingFile && !model.invalidFile {
-                        FileActions(directory: model)
-                    }
-                    directoryActions(snapshot)
-                #endif
-                lostDevice(snapshot)
+        Group {
+            if model.snapshot == nil {
+                LockedDirectory(model: model) {
+                    lookup = HistoryLookup(reference: $0)
+                    history = true
+                }
             } else {
-                #if DEBUG
-                    if model.pending != nil || model.invitation != nil {
-                        Text(requestsText("Unlock to review the file."))
-                    }
-                    FileWaitingNote(directory: model)
-                    if model.invalidFile { Text(requestsText("Could not open the Pact file.")) }
-                #endif
-                unlockActions
+                list
             }
         }
         .tint(Color(uiColor: .label))
@@ -235,6 +177,44 @@ private struct DirectoryScreen: View {
         }
     }
 
+    private func pair() {
+        showRequests?()
+        Task { await model.update(.pair) }
+    }
+
+    private var list: some View {
+        List {
+            if model.needsRefresh {
+                ProgressView()
+            } else if let snapshot = model.snapshot {
+                if let failure = model.failure { DirectoryFailure(text: failure) }
+                #if DEBUG
+                    if model.pending != nil || model.readingFile || model.invalidFile {
+                        FileActions(directory: model)
+                    }
+                #endif
+                if snapshot.contacts.isEmpty { EmptyDirectory(pair: pair) }
+                contactActions(snapshot)
+                #if DEBUG
+                    RemoteEntry(model: model, snapshot: snapshot, open: openRemote)
+                #endif
+                if snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
+                #if DEBUG
+                    savedContacts(snapshot)
+                #else
+                    ForEach(snapshot.contacts) { contact in contactSection(contact, in: snapshot) }
+                #endif
+                #if DEBUG
+                    if model.pending == nil && !model.readingFile && !model.invalidFile {
+                        FileActions(directory: model)
+                    }
+                    directoryActions(snapshot)
+                #endif
+                lostDevice(snapshot)
+            }
+        }
+    }
+
     private func contactActions(_ snapshot: JournalSnapshot) -> some View {
         Section {
             Button {
@@ -249,9 +229,8 @@ private struct DirectoryScreen: View {
                 .badge(snapshot.records.count)
             }
             .accessibilityIdentifier("directory.history")
-            Button(requestsText("Pair with a contact")) {
-                showRequests?()
-                Task { await model.update(.pair) }
+            if !snapshot.contacts.isEmpty {
+                Button(requestsText("Pair with a contact"), action: pair)
             }
         }
     }
