@@ -6,6 +6,7 @@ import android.Manifest
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -17,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -95,6 +97,12 @@ class PairingScreenTest {
         }
     }
 
+    /** Selects [option] with no touch: the touch ripple does not use the test clock. */
+    private fun select(option: String) {
+        compose.onNodeWithText(option).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText(option).assertIsSelected()
+    }
+
     private fun shot(name: String) {
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/$name.png")
@@ -116,9 +124,9 @@ class PairingScreenTest {
         show(PairingStep.Start, person = PairingPerson(contacts))
         compose.onNodeWithText("Show the first code").assertIsNotEnabled()
         compose.onNodeWithText("Scan the first code").assertIsNotEnabled()
-        compose.onNodeWithText("A contact who has a new phone").performClick().assertIsSelected()
+        select("A contact who has a new phone")
         compose.onNodeWithText("Show the first code").assertIsNotEnabled()
-        compose.onNodeWithText("Anna").performClick().assertIsSelected()
+        select("Anna")
         compose
             .onNodeWithText("Pact blocks the earlier phone of “Anna”", substring = true)
             .assertIsDisplayed()
