@@ -7,8 +7,8 @@ import UIKit
 @testable import PactCoreFFI
 @testable import PactRequests
 
-/// The confirmations that block or remove a device show the name of the device, so the privacy cover must
-/// hide it (docs/DESIGN.md §9.1). The tests compare the pictures of the sheet for two contacts.
+/// The sheets that block or remove a device, or show its fingerprint, name the device, so the privacy cover
+/// must hide it (docs/DESIGN.md §9.1). The tests compare the pictures of the sheet for two contacts.
 /// They run inside the application, because a window needs a window scene.
 @MainActor
 @Suite(.serialized) struct RevokeContactSheetTests {
@@ -26,15 +26,20 @@ import UIKit
         )
     }
 
-    @Test(arguments: [UISceneCaptureState.inactive, .active])
-    func theRemovalNamesTheDeviceOnlyWithoutACapture(_ capture: UISceneCaptureState) async throws {
-        let first = try await picture(of: "First phone", capture: capture, removal: true)
-        let second = try await picture(of: "Second phone", capture: capture, removal: true)
+    private enum Sheet { case revocation, removal, fingerprint }
+
+    @Test(arguments: [Sheet.removal, .fingerprint], [UISceneCaptureState.inactive, .active])
+    private func theSheetNamesTheDeviceOnlyWithoutACapture(
+        _ sheet: Sheet,
+        _ capture: UISceneCaptureState
+    ) async throws {
+        let first = try await picture(of: "First phone", capture: capture, sheet: sheet)
+        let second = try await picture(of: "Second phone", capture: capture, sheet: sheet)
         #expect((first == second) == (capture == .active))
     }
 
     /// Returns the picture of the sheet after it stopped changing.
-    private func picture(of name: String, capture: UISceneCaptureState, removal: Bool = false)
+    private func picture(of name: String, capture: UISceneCaptureState, sheet: Sheet = .revocation)
         async throws -> Data
     {
         let scene = try #require(
@@ -52,10 +57,10 @@ import UIKit
         window.traitOverrides.sceneCaptureState = capture
         window.rootViewController = UIHostingController(
             rootView: Group {
-                if removal {
-                    RemoveDeviceSheet(device: device) {}
-                } else {
-                    RevokeContactSheet(contact: contact) {}
+                switch sheet {
+                case .revocation: RevokeContactSheet(contact: contact) {}
+                case .removal: RemoveDeviceSheet(device: device) {}
+                case .fingerprint: FingerprintSheet(open: OpenFingerprint(contact)) {}
                 }
             }
             .environment(\.scenePhase, .active)

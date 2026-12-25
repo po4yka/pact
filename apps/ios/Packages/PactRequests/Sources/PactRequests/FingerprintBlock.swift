@@ -26,6 +26,8 @@ struct FingerprintBlock: View {
     var large = true
     /// The device name for VoiceOver. The block has the copy action only with this name.
     var copyOwner: String?
+    /// Opens the sheet with large rows. The block has the button only with this action.
+    var enlarge: (() -> Void)?
     /// The number of copies since the confirmation was last hidden. Both layouts share it.
     @State private var copies = 0
 
@@ -36,11 +38,11 @@ struct FingerprintBlock: View {
                     HStack {
                         label
                         Spacer()
-                        copyButton(of: copyOwner)
+                        actions(of: copyOwner)
                     }
                     VStack(alignment: .leading, spacing: 0) {
                         label
-                        copyButton(of: copyOwner)
+                        actions(of: copyOwner)
                     }
                 }
                 .task(id: copies) {
@@ -59,6 +61,25 @@ struct FingerprintBlock: View {
 
     private var label: some View {
         Text(requestsText("Device fingerprint")).font(.subheadline)
+    }
+
+    private func actions(of owner: String) -> some View {
+        HStack(spacing: 8) {
+            if let enlarge {
+                Button(action: enlarge) {
+                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.borderless)
+                .tint(Color(uiColor: .label))
+                .accessibilityLabel(Text(requestsText("Show device fingerprint in large text")))
+                .accessibilityValue(Text(verbatim: owner))
+                .accessibilityIdentifier("fingerprint.enlarge")
+            }
+            copyButton(of: owner)
+        }
     }
 
     /// The hidden text keeps the width, so the confirmation does not change the layout. The

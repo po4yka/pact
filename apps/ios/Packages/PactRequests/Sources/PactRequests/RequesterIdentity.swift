@@ -35,6 +35,7 @@ struct DeviceIdentity: View {
     /// A list of contacts shows the compact fingerprint.
     var large = true
     var copies = false
+    var enlarge: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -53,7 +54,8 @@ struct DeviceIdentity: View {
             FingerprintBlock(
                 fingerprint: fingerprint,
                 large: large,
-                copyOwner: copies ? name : nil
+                copyOwner: copies ? name : nil,
+                enlarge: enlarge
             )
         }
         .lineLimit(nil)

@@ -6,8 +6,13 @@ extension String {
     /// The characters of a fingerprint without the spaces of its text form.
     public nonisolated var fingerprintCode: String { filter { !$0.isWhitespace } }
 
+    /// The rows of 16 characters of a fingerprint, without spaces.
+    public nonisolated var fingerprintRows: [String] {
+        fingerprintLines(of: 4).split(separator: "\n").map { String($0).fingerprintCode }
+    }
+
     /// Groups of four characters, with `groups` groups on each line.
-    nonisolated func fingerprintLines(of groups: Int) -> String {
+    public nonisolated func fingerprintLines(of groups: Int) -> String {
         var text = ""
         for (index, character) in fingerprintCode.enumerated() {
             if index > 0, index.isMultiple(of: 4) {
