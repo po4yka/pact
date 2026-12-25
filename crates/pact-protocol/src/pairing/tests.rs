@@ -2,6 +2,8 @@
 
 //! Unit tests of the parent module.
 
+use std::sync::OnceLock;
+
 use ml_dsa::{MlDsa87, SigningKey};
 use p256::ecdsa::signature::Signer;
 use pact_crypto::secret::SecretBytes;
@@ -28,6 +30,10 @@ const DOMAIN: Domain = Domain::PRODUCTION;
 const INVALID: ErrorCategory = ErrorCategory::InvalidEvidence;
 const MALFORMED: ErrorCategory = ErrorCategory::MalformedInput;
 
+/// The public keys of each seed. Miri needs a long time for each P-256 key, so
+/// the tests of one process share them.
+static PUBLIC_KEYS: [OnceLock<SigningKeys>; 256] = [const { OnceLock::new() }; 256];
+
 /// The seed of the two signing keys of one purpose.
 struct Keys(u8);
 
@@ -41,9 +47,15 @@ impl Keys {
         Box::new(SigningKey::<MlDsa87>::from_seed(&[self.0; 32].into()))
     }
 
+    fn public(&self) -> SigningKeys {
+        PUBLIC_KEYS[usize::from(self.0)]
+            .get_or_init(|| self.new_public())
+            .clone()
+    }
+
     /// Miri makes ML-DSA-87 keys too slowly, so it gets a fixed value that
     /// verifies no signature. The tests that need a signature do not run there.
-    fn public(&self) -> SigningKeys {
+    fn new_public(&self) -> SigningKeys {
         let quantum = if cfg!(miri) {
             vec![self.0; MlDsa87PublicKey::LEN]
         } else {
