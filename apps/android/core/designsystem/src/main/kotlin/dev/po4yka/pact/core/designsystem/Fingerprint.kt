@@ -40,6 +40,10 @@ import androidx.compose.ui.unit.sp
 
 private const val GROUP = 4
 
+/** The most groups on a line in a list, and on a screen of one contact. */
+private const val LIST_GROUPS = 8
+private const val LARGE_GROUPS = 4
+
 /** The characters of a fingerprint without the spaces of its text form. */
 internal fun fingerprintCode(fingerprint: String): String =
     fingerprint.filterNot(Char::isWhitespace)
@@ -85,7 +89,8 @@ public fun FingerprintText(
     }
     Layout(
         content = {
-            for (groups in if (large) listOf(4, 2) else listOf(8, 4, 2)) {
+            for (groups in
+                if (large) listOf(LARGE_GROUPS, 2) else listOf(LIST_GROUPS, LARGE_GROUPS, 2)) {
                 Text(fingerprintLines(fingerprint, groups), style = style)
             }
         },
