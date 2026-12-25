@@ -77,12 +77,12 @@
     <string name="circle_apply">Ellenőrzés és letiltás</string>
     <string name="circle_failed">A frissítést nem sikerült ellenőrizni. Ellenőrizze a fájlt, a kiválasztott telefont és a kört mindkét eszközön.</string>
 
-    <string name="archive_export">Titkosított archívum exportálása</string>
+    <string name="archive_export">Titkosított archívum létrehozása</string>
     <string name="archive_restore">Archívum visszaállítása</string>
     <string name="archive_warning">Akinél megvan a fájl és a helyreállítási kulcsa, elolvashatja a mentett névjegyeket, az előzményeket és a visszajelzési beállításokat, akkor is, ha Ön az eredetiket törölte. A kulcsot tárolja külön.</string>
     <string name="archive_key">Helyreállítási kulcs</string>
     <string name="archive_store">A fájl mentve. Írja le ezt a kulcsot, és tárolja a fájltól külön. A Pact nem tudja újra megjeleníteni. Ha a Pact a kulcs eltárolása előtt zárolódik, készítsen új archívumot.</string>
-    <string name="archive_recorded">Elmentettem a kulcsot</string>
+    <string name="archive_recorded">Eltároltam a kulcsot</string>
     <string name="archive_fresh">Adja meg a kulcsot a csak olvasható adatok új identitásra való visszaállításához. Minden névjeggyel párosítson újra. Az eszközkulcsok és a jogosultságok a régi telefonon maradnak.</string>
     <string name="archive_digits">%1$s/64 karakter. A 0–9 és az a–f karaktereket használja. Szóközök is lehetnek benne.</string>
     <string name="archive_records">Helyreállított adatok</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Az üzenetet nem sikerült átvinni. Ellenőrizze a kiválasztott névjegyet és a határidőt. Próbálja újra fájllal.</string>
     <string name="qr_keep">Olvassa tovább ugyanazt a sorozatot, amíg minden rész meg nem érkezik. A beolvasó bezárása minden részt töröl.</string>
     <string name="qr_send_help">Ezt a kódot csak a kiválasztott névjegynek mutassa. Hagyja nyitva, amíg a másik telefon minden részt be nem olvasott.</string>
-    <string name="paper_print">Vészhelyzeti QR-kódok mentése PDF-ként</string>
+    <string name="paper_print">Nyomtatható vészhelyzeti példány mentése</string>
     <string name="paper_title">Pact  /  Vészhelyzeti visszavonás</string>
     <string name="paper_steps">Névjegyek → Eszközök és helyreállítás kezelése → Vészhelyzeti példány beolvasása. Tartsa együtt, titokban.</string>
     <string name="paper_warning">Akinél ezek az oldalak vannak, elküldheti ennek a telefonnak az aláírt visszavonását. Mentse a PDF-et offline, nyomtassa ki megbízható nyomtatón, és a példány ellenőrzéséhez olvassa be az összes oldalt. Az archívumtól és a helyreállítási kulcstól külön tárolja.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">A kód túl hosszú. Legfeljebb 256 karaktert adjon meg.</string>
     <string name="archive_invalid_digit">Csak a 0–9 számjegyeket és az a–f kisbetűket használja.</string>
     <string name="archive_extra">A kulcs túl hosszú. Pontosan 64 karaktert adjon meg.</string>
-    <string name="pending_title">Mentett műveletek folytatása</string>
     <string name="pending_failure">A Pact nem tudta beolvasni a mentett műveleteket. Nyissa meg újra a névjegyeket, és ellenőrizze ismét.</string>
     <string name="pending_empty">Nincs folytatható művelet.</string>
     <string name="pending_note">Nyisson meg egy mentett műveletet az aktuális állapota ellenőrzéséhez. A Pact semmit sem küld el automatikusan.</string>

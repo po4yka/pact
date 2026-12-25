@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">Baştan başla</string>
     <string name="prompt_request">İsteği imzalayın</string>
     <string name="prompt_revocation">Cihaz güven iptalini imzalayın</string>
-    <string name="payment_title">Bir ödeme isteğini kontrol edin</string>
+    <string name="payment_title">Ödeme isteği</string>
     <string name="payment_local">Yalnızca yerel önizleme. Örnek bilgiler kullanın. Bu derlemede bu cihaz istek gönderemez ve imzalayamaz.</string>
     <string name="payment_question">Bu transferi istediğini teyit etmesini %1$s adlı cihazdan isteyin. Pact para aktarmaz. Yalnızca test verisi kullanın.</string>
     <string name="payment_error">Pact bilgileri kontrol edemedi. Taslağı inceleyip yeniden deneyin.</string>
@@ -183,7 +183,7 @@
     <string name="book_open">Kayıtlı kişileri aç</string>
     <string name="book_abandon">Yanıtlamadan kapat</string>
     <string name="book_abandon_body">Bu telefonda bu inceleme kapatılsın mı? Sonradan yanıtlayamazsınız. Diğer kişiye bir karar ulaşmaz.</string>
-    <string name="book_cancel">İsteği iptal et</string>
+    <string name="book_cancel">İsteği yerel olarak iptal et</string>
     <string name="book_cancel_body">Bu cihaz yanıtı kabul etmeyecek. Diğer cihaz isteği yine de görebilir.</string>
     <string name="book_selected">Seçildi</string>
     <string name="book_revoke">Bu cihazı engelle</string>
@@ -220,7 +220,6 @@
     <string name="history_from">Gönderen: %1$s · %2$s\n%3$s</string>
     <string name="history_to">Alıcı: %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Ödeme isteği</string>
     <string name="history_check">Kişi kontrolü</string>
     <string name="history_pending" tools:ignore="DuplicateStrings">Yanıt bekleniyor</string>
     <string name="history_reviewing">Kararınız bekleniyor</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">Standart istekler</string>
     <string name="directory_checks">Yalnızca kişi kontrolleri</string>
     <string name="directory_paused">İstekler duraklatıldı</string>
-    <string name="directory_query">Ad, yerel ad veya cihaz kimliği</string>
+    <string name="directory_query">Ad veya parmak izi</string>
     <string name="directory_search">Ara ve filtrele</string>
     <string name="directory_applied">Seçilen: %1$s</string>
     <string name="directory_empty">Eşleşen kişi yok.</string>
     <string name="directory_reset">Aramayı ve filtreleri temizle</string>
-    <string name="directory_details">Ayrıntılar</string>
+    <string name="directory_details">Kişi ayrıntıları ve geçmiş</string>
     <string name="directory_history">Bu cihazın geçmişi</string>
     <string name="alias_name">Yerel ad</string>
     <string name="alias_label">Yerel ad: %1$s</string>

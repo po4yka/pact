@@ -1720,73 +1720,73 @@
         }
       }
     },
-    "Block device" : {
+    "Block this device" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حظر الجهاز"
+            "value" : "حظر هذا الجهاز"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zablokovat zařízení"
+            "value" : "Zablokovat toto zařízení"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokér enheden"
+            "value" : "Blokér denne enhed"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gerät blockieren"
+            "value" : "Dieses Gerät blockieren"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αποκλεισμός συσκευής"
+            "value" : "Αποκλεισμός αυτής της συσκευής"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block device"
+            "value" : "Block this device"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquear el dispositivo"
+            "value" : "Bloquear este dispositivo"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estä laite"
+            "value" : "Estä tämä laite"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquer l’appareil"
+            "value" : "Bloquer cet appareil"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חסימת המכשיר"
+            "value" : "חסימת המכשיר הזה"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "डिवाइस ब्लॉक करें"
+            "value" : "इस डिवाइस को ब्लॉक करें"
           }
         },
         "hu" : {
@@ -1798,73 +1798,73 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokir perangkat"
+            "value" : "Blokir perangkat ini"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blocca dispositivo"
+            "value" : "Blocca questo dispositivo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端末をブロック"
+            "value" : "相手の端末をブロック"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "მოწყობილობის დაბლოკვა"
+            "value" : "ამ მოწყობილობის დაბლოკვა"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기기 차단"
+            "value" : "이 기기 차단"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sekat peranti"
+            "value" : "Sekat peranti ini"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokker enheten"
+            "value" : "Blokker denne enheten"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apparaat blokkeren"
+            "value" : "Dit apparaat blokkeren"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zablokuj urządzenie"
+            "value" : "Zablokuj to urządzenie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquear dispositivo"
+            "value" : "Bloquear este dispositivo"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blochează dispozitivul"
+            "value" : "Blochează acest dispozitiv"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заблокировать устройство"
+            "value" : "Заблокировать это устройство"
           }
         },
         "sv" : {
@@ -1876,37 +1876,37 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บล็อกอุปกรณ์"
+            "value" : "บล็อกอุปกรณ์นี้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cihazı engelle"
+            "value" : "Bu cihazı engelle"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заблокувати пристрій"
+            "value" : "Заблокувати цей пристрій"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chặn thiết bị"
+            "value" : "Chặn thiết bị này"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "屏蔽设备"
+            "value" : "屏蔽这台设备"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "封鎖裝置"
+            "value" : "封鎖此裝置"
           }
         }
       }
@@ -19865,7 +19865,7 @@
         }
       }
     },
-    "Scan reply QR" : {
+    "Scan the reply QR code" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -19883,97 +19883,97 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan svar-QR"
+            "value" : "Scan svarets QR-kode"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antwort-QR scannen"
+            "value" : "Antwort-QR-Code scannen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σάρωση QR απάντησης"
+            "value" : "Σάρωση του κωδικού QR της απάντησης"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan reply QR"
+            "value" : "Scan the reply QR code"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanear el QR de la respuesta"
+            "value" : "Escanear el código QR de la respuesta"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skannaa vastaus-QR"
+            "value" : "Skannaa vastauksen QR-koodi"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanner le QR de la réponse"
+            "value" : "Scanner le code QR de la réponse"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "סריקת QR של התשובה"
+            "value" : "סריקת קוד ה-QR של התשובה"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जवाब का QR स्कैन करें"
+            "value" : "जवाब का QR कोड स्कैन करें"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Válasz-QR beolvasása"
+            "value" : "Válasz QR-kódjának beolvasása"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pindai QR balasan"
+            "value" : "Pindai kode QR balasan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scansiona QR della risposta"
+            "value" : "Scansiona il codice QR della risposta"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "回答QRをスキャン"
+            "value" : "回答のQRコードをスキャン"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "პასუხის QR-ის სკანირება"
+            "value" : "დაასკანერეთ პასუხის QR-კოდი"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "응답 QR 스캔"
+            "value" : "응답 QR 코드 스캔"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imbas QR balasan"
+            "value" : "Imbas kod QR balasan"
           }
         },
         "nb" : {
@@ -19985,25 +19985,25 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antwoord-QR scannen"
+            "value" : "De QR-code van het antwoord scannen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeskanuj QR odpowiedzi"
+            "value" : "Zeskanuj kod QR odpowiedzi"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanear QR de resposta"
+            "value" : "Escanear o QR Code de resposta"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanează QR-ul răspunsului"
+            "value" : "Scanează codul QR al răspunsului"
           }
         },
         "ru" : {
@@ -20015,31 +20015,31 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skanna svars-QR"
+            "value" : "Skanna svarets QR-kod"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "สแกน QR ของคำตอบ"
+            "value" : "สแกนคิวอาร์โค้ดของคำตอบ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yanıt QR’ını tara"
+            "value" : "Yanıtın QR kodunu tara"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сканувати QR відповіді"
+            "value" : "Відскануйте QR-код відповіді"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quét QR phản hồi"
+            "value" : "Quét mã QR phản hồi"
           }
         },
         "zh-Hans" : {
@@ -20056,7 +20056,7 @@
         }
       }
     },
-    "Scan request QR" : {
+    "Scan the request QR code" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -20074,97 +20074,97 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan anmodnings-QR"
+            "value" : "Scan anmodningens QR-kode"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anfrage-QR scannen"
+            "value" : "Anfrage-QR-Code scannen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σάρωση QR αιτήματος"
+            "value" : "Σάρωση του κωδικού QR του αιτήματος"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan request QR"
+            "value" : "Scan the request QR code"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanear el QR de la solicitud"
+            "value" : "Escanear el código QR de la solicitud"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skannaa pyyntö-QR"
+            "value" : "Skannaa pyynnön QR-koodi"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanner le QR de la demande"
+            "value" : "Scanner le code QR de la demande"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "סריקת QR של הבקשה"
+            "value" : "סריקת קוד ה-QR של הבקשה"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अनुरोध का QR स्कैन करें"
+            "value" : "अनुरोध का QR कोड स्कैन करें"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kérés-QR beolvasása"
+            "value" : "Kérés QR-kódjának beolvasása"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pindai QR permintaan"
+            "value" : "Pindai kode QR permintaan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scansiona QR della richiesta"
+            "value" : "Scansiona il codice QR della richiesta"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リクエストQRをスキャン"
+            "value" : "リクエストのQRコードをスキャン"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "მოთხოვნის QR-ის სკანირება"
+            "value" : "დაასკანერეთ მოთხოვნის QR-კოდი"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "요청 QR 스캔"
+            "value" : "요청 QR 코드 스캔"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imbas QR permintaan"
+            "value" : "Imbas kod QR permintaan"
           }
         },
         "nb" : {
@@ -20176,25 +20176,25 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verzoek-QR scannen"
+            "value" : "De QR-code van het verzoek scannen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeskanuj QR prośby"
+            "value" : "Zeskanuj kod QR prośby"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanear QR de solicitação"
+            "value" : "Escanear o QR Code de solicitação"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanează QR-ul cererii"
+            "value" : "Scanează codul QR al cererii"
           }
         },
         "ru" : {
@@ -20206,31 +20206,31 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skanna förfrågans QR"
+            "value" : "Skanna förfrågans QR-kod"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "สแกน QR ของคำขอ"
+            "value" : "สแกนคิวอาร์โค้ดของคำขอ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İstek QR’ını tara"
+            "value" : "İsteğin QR kodunu tara"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сканувати QR запиту"
+            "value" : "Відскануйте QR-код запиту"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quét QR yêu cầu"
+            "value" : "Quét mã QR yêu cầu"
           }
         },
         "zh-Hans" : {
@@ -69366,193 +69366,193 @@
         }
       }
     },
-    "Open a Pact file" : {
+    "Open a .pact file" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فتح ملف Pact"
+            "value" : "فتح ملف ⁦.pact⁩"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřít soubor Pact"
+            "value" : "Otevřít soubor .pact"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn en Pact-fil"
+            "value" : "Åbn en .pact-fil"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-Datei öffnen"
+            "value" : ".pact-Datei öffnen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Άνοιγμα αρχείου Pact"
+            "value" : "Άνοιγμα αρχείου .pact"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open a Pact file"
+            "value" : "Open a .pact file"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir un archivo de Pact"
+            "value" : "Abrir un archivo .pact"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa Pact-tiedosto"
+            "value" : "Avaa .pact-tiedosto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir un fichier Pact"
+            "value" : "Ouvrir un fichier .pact"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתיחת קובץ Pact"
+            "value" : "פתיחת קובץ ‎.pact"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact फ़ाइल खोलें"
+            "value" : ".pact फ़ाइल खोलें"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-fájl megnyitása"
+            "value" : ".pact fájl megnyitása"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka file Pact"
+            "value" : "Buka file .pact"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri un file Pact"
+            "value" : "Apri un file .pact"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pactファイルを開く"
+            "value" : ".pactファイルを開く"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-ფაილის გახსნა"
+            "value" : ".pact ფაილის გახსნა"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact 파일 열기"
+            "value" : ".pact 파일 열기"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka fail Pact"
+            "value" : "Buka fail .pact"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne en Pact-fil"
+            "value" : "Åpne en .pact-fil"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een Pact-bestand openen"
+            "value" : "Een .pact-bestand openen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz plik Pact"
+            "value" : "Otwórz plik .pact"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir um arquivo do Pact"
+            "value" : "Abrir um arquivo .pact"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide un fișier Pact"
+            "value" : "Deschide un fișier .pact"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открыть файл Pact"
+            "value" : "Открыть файл .pact"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna en Pact-fil"
+            "value" : "Öppna en .pact-fil"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิดไฟล์ Pact"
+            "value" : "เปิดไฟล์ .pact"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact dosyası aç"
+            "value" : ".pact dosyası aç"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрити файл Pact"
+            "value" : "Відкрити файл .pact"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở tệp Pact"
+            "value" : "Mở tệp .pact"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 Pact 文件"
+            "value" : "打开 .pact 文件"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟 Pact 檔案"
+            "value" : "開啟 .pact 檔案"
           }
         }
       }
@@ -70512,384 +70512,384 @@
         }
       }
     },
-    "Share Pact file" : {
+    "Share a .pact file" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مشاركة ملف Pact"
+            "value" : "مشاركة ملف ⁦.pact⁩"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sdílet soubor Pact"
+            "value" : "Sdílet soubor .pact"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Del Pact-fil"
+            "value" : "Del en .pact-fil"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-Datei teilen"
+            "value" : ".pact-Datei teilen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Κοινοποίηση αρχείου Pact"
+            "value" : "Κοινοποίηση αρχείου .pact"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share Pact file"
+            "value" : "Share a .pact file"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compartir el archivo de Pact"
+            "value" : "Compartir un archivo .pact"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jaa Pact-tiedosto"
+            "value" : "Jaa .pact-tiedosto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partager le fichier Pact"
+            "value" : "Partager un fichier .pact"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שיתוף קובץ Pact"
+            "value" : "שיתוף קובץ ‎.pact"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact फ़ाइल शेयर करें"
+            "value" : ".pact फ़ाइल शेयर करें"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-fájl megosztása"
+            "value" : ".pact fájl megosztása"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bagikan file Pact"
+            "value" : "Bagikan file .pact"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Condividi file Pact"
+            "value" : "Condividi un file .pact"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pactファイルを共有"
+            "value" : ".pactファイルを共有"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-ფაილის გაზიარება"
+            "value" : ".pact ფაილის გაზიარება"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact 파일 공유"
+            "value" : ".pact 파일 공유"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kongsi fail Pact"
+            "value" : "Kongsi fail .pact"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Del Pact-fil"
+            "value" : "Del en .pact-fil"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-bestand delen"
+            "value" : "Een .pact-bestand delen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Udostępnij plik Pact"
+            "value" : "Udostępnij plik .pact"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compartilhar arquivo do Pact"
+            "value" : "Compartilhar um arquivo .pact"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partajează fișierul Pact"
+            "value" : "Partajează un fișier .pact"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поделиться файлом Pact"
+            "value" : "Поделиться файлом .pact"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dela Pact-fil"
+            "value" : "Dela en .pact-fil"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แชร์ไฟล์ Pact"
+            "value" : "แชร์ไฟล์ .pact"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact dosyasını paylaş"
+            "value" : ".pact dosyası paylaş"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поділитися файлом Pact"
+            "value" : "Поділитися файлом .pact"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chia sẻ tệp Pact"
+            "value" : "Chia sẻ tệp .pact"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "分享 Pact 文件"
+            "value" : "分享 .pact 文件"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "分享 Pact 檔案"
+            "value" : "分享 .pact 檔案"
           }
         }
       }
     },
-    "Save Pact file" : {
+    "Save a .pact file" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حفظ ملف Pact"
+            "value" : "حفظ ملف ⁦.pact⁩"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uložit soubor Pact"
+            "value" : "Uložit soubor .pact"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gem Pact-fil"
+            "value" : "Gem en .pact-fil"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-Datei speichern"
+            "value" : ".pact-Datei speichern"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αποθήκευση αρχείου Pact"
+            "value" : "Αποθήκευση αρχείου .pact"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save Pact file"
+            "value" : "Save a .pact file"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guardar el archivo de Pact"
+            "value" : "Guardar un archivo .pact"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tallenna Pact-tiedosto"
+            "value" : "Tallenna .pact-tiedosto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrer le fichier Pact"
+            "value" : "Enregistrer un fichier .pact"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שמירת קובץ Pact"
+            "value" : "שמירת קובץ ‎.pact"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact फ़ाइल सेव करें"
+            "value" : ".pact फ़ाइल सेव करें"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-fájl mentése"
+            "value" : ".pact fájl mentése"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Simpan file Pact"
+            "value" : "Simpan file .pact"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salva file Pact"
+            "value" : "Salva un file .pact"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pactファイルを保存"
+            "value" : ".pactファイルを保存"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-ფაილის შენახვა"
+            "value" : ".pact ფაილის შენახვა"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact 파일 저장"
+            "value" : ".pact 파일 저장"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Simpan fail Pact"
+            "value" : "Simpan fail .pact"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lagre Pact-fil"
+            "value" : "Lagre en .pact-fil"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact-bestand opslaan"
+            "value" : "Een .pact-bestand opslaan"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapisz plik Pact"
+            "value" : "Zapisz plik .pact"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvar arquivo do Pact"
+            "value" : "Salvar um arquivo .pact"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvează fișierul Pact"
+            "value" : "Salvează un fișier .pact"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохранить файл Pact"
+            "value" : "Сохранить файл .pact"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spara Pact-fil"
+            "value" : "Spara en .pact-fil"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บันทึกไฟล์ Pact"
+            "value" : "บันทึกไฟล์ .pact"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pact dosyasını kaydet"
+            "value" : ".pact dosyası kaydet"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зберегти файл Pact"
+            "value" : "Зберегти файл .pact"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lưu tệp Pact"
+            "value" : "Lưu tệp .pact"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保存 Pact 文件"
+            "value" : "保存 .pact 文件"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "儲存 Pact 檔案"
+            "value" : "儲存 .pact 檔案"
           }
         }
       }
@@ -88657,193 +88657,193 @@
         }
       }
     },
-    "Propose an action" : {
+    "Ask for approval" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اقتراح إجراء"
+            "value" : "طلب الموافقة"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Navrhnout akci"
+            "value" : "Požádat o schválení"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foreslå en handling"
+            "value" : "Bed om godkendelse"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktion vorschlagen"
+            "value" : "Genehmigung anfragen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πρόταση ενέργειας"
+            "value" : "Αίτημα έγκρισης"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Propose an action"
+            "value" : "Ask for approval"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proponer una acción"
+            "value" : "Pedir aprobación"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ehdota toimea"
+            "value" : "Pyydä hyväksyntä"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proposer une action"
+            "value" : "Demander une approbation"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצעת פעולה"
+            "value" : "בקשת אישור"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कार्रवाई का प्रस्ताव रखें"
+            "value" : "मंज़ूरी माँगें"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teendő javaslása"
+            "value" : "Jóváhagyás kérése"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usulkan tindakan"
+            "value" : "Minta persetujuan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proponi un’azione"
+            "value" : "Chiedi approvazione"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "操作を提案"
+            "value" : "承認を依頼"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "მოქმედების შეთავაზება"
+            "value" : "დამტკიცების მოთხოვნა"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "행동 제안"
+            "value" : "승인 요청하기"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cadangkan tindakan"
+            "value" : "Minta kelulusan"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foreslå en handling"
+            "value" : "Be om godkjenning"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een actie voorstellen"
+            "value" : "Om goedkeuring vragen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zaproponuj działanie"
+            "value" : "Poproś o zatwierdzenie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Propor uma ação"
+            "value" : "Pedir aprovação"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Propune o acțiune"
+            "value" : "Cere aprobare"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Предложить действие"
+            "value" : "Запросить согласие"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Föreslå en åtgärd"
+            "value" : "Be om godkännande"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เสนอการดำเนินการ"
+            "value" : "ขอการอนุมัติ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir işlem öner"
+            "value" : "Onay iste"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запропонувати дію"
+            "value" : "Попросити схвалення"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đề xuất hành động"
+            "value" : "Xin chấp thuận"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提议操作"
+            "value" : "请求批准"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提議行動"
+            "value" : "請求核准"
           }
         }
       }
@@ -104124,197 +104124,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟「連結裝置」以查看信任紀錄"
-          }
-        }
-      }
-    },
-    "Resume an exchange" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "استئناف تبادل"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokračovat ve výměně"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Genoptag en udveksling"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Austausch fortsetzen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Συνέχιση ανταλλαγής"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resume an exchange"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reanudar un intercambio"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jatka vaihtoa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reprendre un échange"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "המשך החלפת נתונים"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कोई एक्सचेंज फिर शुरू करें"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Csere folytatása"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lanjutkan pertukaran"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Riprendi uno scambio"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "やり取りを再開"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "გაცვლის გაგრძელება"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "교환 이어서 하기"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sambung semula pertukaran"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gjenoppta en utveksling"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Een uitwisseling hervatten"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wznów wymianę"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retomar uma troca"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reia un schimb"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продолжить обмен"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Återuppta ett utbyte"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ดำเนินการแลกเปลี่ยนต่อ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bir veri alışverişini sürdür"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продовжити обмін"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tiếp tục một lượt trao đổi"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "继续交换"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "繼續交換"
           }
         }
       }

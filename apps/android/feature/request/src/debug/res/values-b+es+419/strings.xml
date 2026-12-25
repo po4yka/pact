@@ -77,7 +77,7 @@
     <string name="circle_apply">Verificar y bloquear</string>
     <string name="circle_failed">No se pudo verificar la actualización. Comprueba el archivo, el teléfono y el círculo seleccionados en ambos dispositivos.</string>
 
-    <string name="archive_export">Exportar un archivo de respaldo cifrado</string>
+    <string name="archive_export">Crear un archivo de respaldo cifrado</string>
     <string name="archive_restore">Restaurar un archivo de respaldo</string>
     <string name="archive_warning">Cualquier persona que tenga el archivo y su clave de recuperación puede leer los contactos guardados, el historial y los ajustes de respuesta háptica, incluso después de que elimines los originales. Guarda la clave por separado.</string>
     <string name="archive_key">Clave de recuperación</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">No se pudo transferir el mensaje. Comprueba el contacto seleccionado y la fecha límite. Intenta de nuevo con un archivo.</string>
     <string name="qr_keep">Sigue escaneando el mismo juego hasta que lleguen todas las partes. Cerrar el escáner borra todas las partes.</string>
     <string name="qr_send_help">Muestra este código solo al contacto seleccionado. Mantenlo abierto hasta que el otro teléfono haya leído todas las partes.</string>
-    <string name="paper_print">Guardar los códigos QR de emergencia como PDF</string>
+    <string name="paper_print">Guardar copia de emergencia para imprimir</string>
     <string name="paper_title">Pact  /  Revocación de emergencia</string>
     <string name="paper_steps">Contactos → Administrar dispositivos y recuperación → Escanear la copia de emergencia. Hojas juntas y privadas.</string>
     <string name="paper_warning">Cualquier persona que tenga estas páginas puede enviar una revocación firmada de este teléfono. Guarda el PDF sin conexión, imprímelo en una impresora de confianza y escanea todas las páginas para comprobar la copia. Guárdala separada del archivo de respaldo y de la clave de recuperación.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">El código es demasiado largo. Escribe hasta 256 caracteres.</string>
     <string name="archive_invalid_digit">Usa solo los dígitos 0–9 y las letras minúsculas a–f.</string>
     <string name="archive_extra">La clave es demasiado larga. Escribe exactamente 64 caracteres.</string>
-    <string name="pending_title">Reanudar operaciones guardadas</string>
     <string name="pending_failure">Pact no pudo leer las operaciones guardadas. Vuelve a abrir tus contactos y comprueba de nuevo.</string>
     <string name="pending_empty">No hay operaciones por reanudar.</string>
     <string name="pending_note">Abre una operación guardada para revisar su estado actual. Pact no enviará nada automáticamente.</string>

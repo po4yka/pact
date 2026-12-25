@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">თავიდან დაწყება</string>
     <string name="prompt_request">მოთხოვნის ხელმოწერა</string>
     <string name="prompt_revocation">მოწყობილობის ნდობის გაუქმების ხელმოწერა</string>
-    <string name="payment_title">გადახდის მოთხოვნის შემოწმება</string>
+    <string name="payment_title">გადახდის მოთხოვნა</string>
     <string name="payment_local">მხოლოდ ლოკალური გადახედვა. გამოიყენეთ სანიმუშო დეტალები. ეს მოწყობილობა ამ ანაწყობში მოთხოვნას ვერ აგზავნის და ხელს ვერ აწერს.</string>
     <string name="payment_question">სთხოვეთ მოწყობილობას „%1$s“ დაადასტუროს, რომ ეს გადარიცხვა მოითხოვა. Pact ფულს არ გადაადგილებს. გამოიყენეთ მხოლოდ სატესტო მონაცემები.</string>
     <string name="payment_error">Pact-მა დეტალები ვერ შეამოწმა. გადახედეთ მონახაზს და სცადეთ ხელახლა.</string>
@@ -183,7 +183,7 @@
     <string name="book_open">შენახული კონტაქტების გახსნა</string>
     <string name="book_abandon">პასუხის გარეშე დახურვა</string>
     <string name="book_abandon_body">დავხურო ეს განხილვა ამ ტელეფონზე? მოგვიანებით ვეღარ უპასუხებთ. მეორე ადამიანს გადაწყვეტილება არ მიუვა.</string>
-    <string name="book_cancel">მოთხოვნის გაუქმება</string>
+    <string name="book_cancel">მოთხოვნის ლოკალურად გაუქმება</string>
     <string name="book_cancel_body">ეს მოწყობილობა პასუხს უარყოფს. მეორე მოწყობილობა მოთხოვნას კვლავ ხედავს.</string>
     <string name="book_selected">არჩეული</string>
     <string name="book_revoke">ამ მოწყობილობის დაბლოკვა</string>
@@ -220,7 +220,6 @@
     <string name="history_from">გამგზავნი: %1$s · %2$s\n%3$s</string>
     <string name="history_to">მიმღები: %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">გადახდის მოთხოვნა</string>
     <string name="history_check">კონტაქტის შემოწმება</string>
     <string name="history_pending" tools:ignore="DuplicateStrings">პასუხს ველოდებით</string>
     <string name="history_reviewing">თქვენს გადაწყვეტილებას ელოდება</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">ჩვეულებრივი მოთხოვნები</string>
     <string name="directory_checks">მხოლოდ კონტაქტის შემოწმებები</string>
     <string name="directory_paused">მოთხოვნები შეჩერებულია</string>
-    <string name="directory_query">სახელი, ლოკალური სახელი ან მოწყობილობის ID</string>
+    <string name="directory_query">სახელი ან ანაბეჭდი</string>
     <string name="directory_search">ძებნა და გაფილტვრა</string>
     <string name="directory_applied">არჩეულია — %1$s</string>
     <string name="directory_empty">შესაბამისი კონტაქტი არ არის.</string>
     <string name="directory_reset">ძებნისა და ფილტრების გასუფთავება</string>
-    <string name="directory_details">დეტალები</string>
+    <string name="directory_details">კონტაქტის დეტალები და ისტორია</string>
     <string name="directory_history">ამ მოწყობილობის ისტორია</string>
     <string name="alias_name">ლოკალური სახელი</string>
     <string name="alias_label">ლოკალური სახელი — %1$s</string>

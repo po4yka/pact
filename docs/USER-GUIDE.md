@@ -95,9 +95,9 @@ The usual deadline is five minutes. For a contact check, you can select **Send a
 
 | Question | iPhone | Android | What to check |
 | --- | --- | --- | --- |
-| Did you ask for this payment? | **Payment request** | **Check a payment request** | Amount, currency, payee, account and purpose. You can type or paste the account with spaces. Pact removes them before you sign. A reply confirms or denies the claim. |
-| May I pick up a child or hand over keys? | **Propose an action** | **Ask for approval** | The requester will do the action. Check the person, place and time. Pact shows the time of your phone and UTC. |
-| May I add or revoke a device? | **Propose an action** | **Ask for approval** | Compare the full device and key bundle fingerprints with the owner through an independent channel. A reply records consent only. Use a separate procedure to link or revoke a phone. |
+| Did you ask for this payment? | **Payment request** | **Payment request** | Amount, currency, payee, account and purpose. You can type or paste the account with spaces. Pact removes them before you sign. A reply confirms or denies the claim. |
+| May I pick up a child or hand over keys? | **Ask for approval** | **Ask for approval** | The requester will do the action. Check the person, place and time. Pact shows the time of your phone and UTC. |
+| May I add or revoke a device? | **Ask for approval** | **Ask for approval** | Compare the full device and key bundle fingerprints with the owner through an independent channel. A reply records consent only. Use a separate procedure to link or revoke a phone. |
 
 Family and device proposals always have a five-minute window. A future date in a proposal does not extend that window.
 
@@ -147,19 +147,19 @@ After pairing, keep three items in separate safe places away from your phone. Us
 | Item | How to make it | Why to keep it separate |
 | --- | --- | --- |
 | Signed revocation for this phone | Select **Create a revocation for this device** on iPhone or **Prepare a revocation code** on Android. Sign and save the `.pact` file. | Anyone with this file can cause contacts to revoke this phone. The archive does not contain the file. |
-| Encrypted archive | On iPhone, open **Encrypted archive** and create an archive. On Android, open **Manage devices and recovery** and select **Export encrypted archive**. Save the `.pactarchive` file. | It contains historical data. It cannot restore signing keys, pending requests or permissions. |
+| Encrypted archive | On iPhone, open **Encrypted archive** and create an archive. On Android, open **Manage devices and recovery** and select **Create encrypted archive**. Save the `.pactarchive` file. | It contains historical data. It cannot restore signing keys, pending requests or permissions. |
 | Recovery key | Write down all 64 characters before you close the export screen. You can use another app to store the key. If Pact locks before you store it, create a new archive. | Anyone with both the key and the archive can read the data. |
 
 ### Keep and check a paper copy
 
-1. Create the signed revocation for this phone. Select **Save printable emergency copy** on iPhone or **Save emergency QR codes as a PDF** on Android. Anyone with the pages can distribute the revocation.
+1. Create the signed revocation for this phone. Select **Save printable emergency copy**. Anyone with the pages can distribute the revocation.
 2. Use a trusted printer. Keep all pages together. Remove temporary files and store the paper separately from the archive and its key.
 3. Open **Contacts** on another trial phone. Unlock the directory. On Android, select **Manage devices and recovery** first. Select **Scan emergency copy**. No pairing is needed. Scan all codes from one set. Compare the verified device identifier with a trusted record. For a test, stop here.
 4. After loss, share the recovered revocation only if the identifier matches. Each recipient must check and apply the event. The paper cannot restore data or authorize a replacement.
 
 ### Replace a lost phone
 
-1. Tell your contacts about the loss through a known channel. If you cannot supply the signed revocation, ask them to block the old phone locally. In **Contacts**, check the name and identifier of the lost phone. On iPhone, open **Contact details and history** and select **Block device**. On Android, open **Details** and select **Block this device**. Confirm only for that phone.
+1. Tell your contacts about the loss through a known channel. If you cannot supply the signed revocation, ask them to block the old phone locally. In **Contacts**, check the name and identifier of the lost phone. Open **Contact details and history** and select **Block this device**. Confirm only for that phone.
 2. On a fresh installation, open the saved contacts **before you pair**. Select **Encrypted archive** then **Open encrypted archive** on iPhone or **Manage devices and recovery** → **Restore archive** on Android. Select the file, enter the key and confirm. On iPhone Duo, keep the same display open while you enter the key. Changing displays can clear the field. Pact creates a new identity. Reopen **Contacts** and authenticate. Select **Encrypted archive** on iPhone or **Manage devices and recovery** → **Recovered data** on Android to see the historical records and the replacement steps.
 3. If the archive contains the old device card, compare the old and new device identifiers under **Replace a lost phone**. Select **Check the old revocation file** and open the separate `.pact` file. Share the verified file with the old phone's contacts. Each contact must receive, verify and apply it. Older archives without a device card cannot guide this check.
 4. Pair again in person. If you have no usable archive, you can still pair the new phone in person. The list of contacts to pair again cannot tell you who blocked the old phone.

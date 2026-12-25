@@ -359,7 +359,9 @@ private struct DirectoryScreen: View {
                 }
             #else
                 DisclosureGroup {
-                    Button(requestsText("Block device"), role: .destructive) { revoking = contact }
+                    Button(requestsText("Block this device"), role: .destructive) {
+                        revoking = contact
+                    }
                 } label: {
                     Text(requestsText("Contact details and history"))
                 }

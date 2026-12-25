@@ -20,10 +20,10 @@
                             "Anyone with this code can revoke this device. Keep it in a safe place on another device."
                         )
                     )
-                    Button(requestsText("Save Pact file")) {
+                    Button(requestsText("Save a .pact file")) {
                         document = TransferFile(bytes, type: .capsule)
                     }
-                    Button(requestsText("Share Pact file")) {
+                    Button(requestsText("Share a .pact file")) {
                         TransferFile(bytes, type: .capsule).share()
                     }
                     if let scanner {

@@ -165,7 +165,7 @@
     <string name="pairing_stopped_again">Mulai lagi</string>
     <string name="prompt_request">Tandatangani permintaan</string>
     <string name="prompt_revocation">Tandatangani pencabutan perangkat</string>
-    <string name="payment_title">Periksa permintaan pembayaran</string>
+    <string name="payment_title">Permintaan pembayaran</string>
     <string name="payment_local">Hanya pratinjau lokal. Gunakan detail contoh. Perangkat ini tidak dapat mengirim atau menandatangani permintaan dalam build ini.</string>
     <string name="payment_question">Minta %1$s mengonfirmasi bahwa permintaan transfer ini berasal darinya. Pact tidak memindahkan uang. Gunakan hanya data uji.</string>
     <string name="payment_error">Pact tidak dapat memeriksa detailnya. Tinjau draf lalu coba lagi.</string>
@@ -180,9 +180,9 @@
     <string name="book_select">Pilih perangkat yang dipasangkan untuk mengirim dan menerima permintaan.</string>
     <string name="book_check_history">Buka kunci dan periksa riwayat</string>
     <string name="book_open">Buka kontak tersimpan</string>
-    <string name="book_abandon">Tutup tanpa balasan</string>
+    <string name="book_abandon">Tutup tanpa menjawab</string>
     <string name="book_abandon_body">Tutup tinjauan ini di ponsel ini? Anda tidak dapat membalas nanti. Pihak yang meminta tidak akan menerima keputusan.</string>
-    <string name="book_cancel">Batalkan permintaan</string>
+    <string name="book_cancel">Batalkan permintaan secara lokal</string>
     <string name="book_cancel_body">Perangkat ini akan menolak jawaban. Perangkat lain tetap dapat melihat permintaan.</string>
     <string name="book_selected">Dipilih</string>
     <string name="book_revoke">Blokir perangkat ini</string>
@@ -219,7 +219,6 @@
     <string name="history_from">Dari %1$s · %2$s\n%3$s</string>
     <string name="history_to">Untuk %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Permintaan pembayaran</string>
     <string name="history_check">Pemeriksaan kontak</string>
     <string name="history_pending">Menunggu balasan</string>
     <string name="history_reviewing">Menunggu keputusan Anda</string>
@@ -307,12 +306,12 @@
     <string name="directory_ordinary">Permintaan standar</string>
     <string name="directory_checks">Hanya pemeriksaan kontak</string>
     <string name="directory_paused">Permintaan dijeda</string>
-    <string name="directory_query">Nama, nama lokal, atau ID perangkat</string>
+    <string name="directory_query">Nama atau sidik jari</string>
     <string name="directory_search">Cari dan filter</string>
     <string name="directory_applied">Dipilih — %1$s</string>
     <string name="directory_empty">Tidak ada kontak yang cocok.</string>
     <string name="directory_reset">Hapus pencarian dan filter</string>
-    <string name="directory_details">Detail</string>
+    <string name="directory_details">Detail dan riwayat kontak</string>
     <string name="directory_history">Riwayat untuk perangkat ini</string>
     <string name="alias_name">Nama lokal</string>
     <string name="alias_label">Nama lokal — %1$s</string>

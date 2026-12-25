@@ -167,7 +167,7 @@
     <string name="pairing_stopped_again">התחלה מחדש</string>
     <string name="prompt_request">חתימה על הבקשה</string>
     <string name="prompt_revocation">חתימה על ביטול אמון במכשיר</string>
-    <string name="payment_title">בדיקת בקשת תשלום</string>
+    <string name="payment_title">בקשת תשלום</string>
     <string name="payment_local">תצוגה מקדימה מקומית בלבד. יש להשתמש בפרטי דוגמה. בגרסה הזו המכשיר לא יכול לשלוח בקשה או לחתום עליה.</string>
     <string name="payment_question">בקשה מהמכשיר \u2068%1$s\u2069 לאשר שהוא ביקש את ההעברה הזו. Pact לא מעביר כסף. יש להשתמש בנתוני בדיקה בלבד.</string>
     <string name="payment_error">\u200FPact לא הצליח לבדוק את הפרטים. יש לעיין בטיוטה ולנסות שוב.</string>
@@ -184,7 +184,7 @@
     <string name="book_open">פתיחת אנשי הקשר השמורים</string>
     <string name="book_abandon">סגירה בלי תשובה</string>
     <string name="book_abandon_body">לסגור את העיון הזה בטלפון הזה? לא יהיה אפשר להשיב מאוחר יותר. הצד השני לא יקבל החלטה.</string>
-    <string name="book_cancel">ביטול הבקשה</string>
+    <string name="book_cancel">ביטול הבקשה במכשיר הזה בלבד</string>
     <string name="book_cancel_body">המכשיר הזה ידחה את התשובה. המכשיר השני עדיין יכול לראות את הבקשה.</string>
     <string name="book_selected">נבחר</string>
     <string name="book_revoke">חסימת המכשיר הזה</string>
@@ -221,7 +221,6 @@
     <string name="history_from">מאת \u2068%1$s\u2069 · \u2068%2$s\u2069\n\u2068%3$s\u2069</string>
     <string name="history_to">אל \u2068%1$s\u2069 · \u2068%2$s\u2069\n\u2068%3$s\u2069</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">בקשת תשלום</string>
     <string name="history_check">בדיקת איש קשר</string>
     <string name="history_pending" tools:ignore="DuplicateStrings">בהמתנה לתשובה</string>
     <string name="history_reviewing">בהמתנה להחלטה שלך</string>
@@ -309,12 +308,12 @@
     <string name="directory_ordinary">בקשות רגילות</string>
     <string name="directory_checks">בדיקות איש קשר בלבד</string>
     <string name="directory_paused">בקשות מושהות</string>
-    <string name="directory_query">שם, שם מקומי או מזהה מכשיר</string>
+    <string name="directory_query">שם או טביעת אצבע</string>
     <string name="directory_search">חיפוש וסינון</string>
     <string name="directory_applied">נבחר — \u2068%1$s\u2069</string>
     <string name="directory_empty">אין אנשי קשר תואמים.</string>
     <string name="directory_reset">ניקוי החיפוש והמסננים</string>
-    <string name="directory_details">פרטים</string>
+    <string name="directory_details">פרטי איש הקשר והיסטוריה</string>
     <string name="directory_history">ההיסטוריה של המכשיר הזה</string>
     <string name="alias_name">שם מקומי</string>
     <string name="alias_label">שם מקומי — \u2068%1$s\u2069</string>

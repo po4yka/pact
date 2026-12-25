@@ -168,7 +168,7 @@
     <string name="pairing_stopped_again">Začít znovu</string>
     <string name="prompt_request">Podepsat žádost</string>
     <string name="prompt_revocation">Podepsat odvolání zařízení</string>
-    <string name="payment_title">Ověřit žádost o platbu</string>
+    <string name="payment_title">Žádost o platbu</string>
     <string name="payment_local">Jen místní náhled. Zadejte vzorové údaje. V tomto sestavení nemůže toto zařízení žádost poslat ani podepsat.</string>
     <string name="payment_question">Požádejte kontakt %1$s o potvrzení, že žádost o tento převod pochází od něj. Pact peníze nepřevádí. Používejte jen zkušební data.</string>
     <string name="payment_error">Pact nemohl údaje zkontrolovat. Projděte koncept a zkuste to znovu.</string>
@@ -185,7 +185,7 @@
     <string name="book_open">Otevřít uložené kontakty</string>
     <string name="book_abandon">Zavřít bez odpovědi</string>
     <string name="book_abandon_body">Zavřít tuto kontrolu na tomto telefonu? Později už nebude možné odpovědět. Druhá osoba nedostane žádné rozhodnutí.</string>
-    <string name="book_cancel">Zrušit žádost</string>
+    <string name="book_cancel">Zrušit žádost místně</string>
     <string name="book_cancel_body">Toto zařízení odpověď zamítne. Druhé zařízení žádost stále uvidí.</string>
     <string name="book_selected">Vybráno</string>
     <string name="book_revoke">Zablokovat toto zařízení</string>
@@ -222,7 +222,6 @@
     <string name="history_from">Od zařízení %1$s · %2$s\n%3$s</string>
     <string name="history_to">Pro zařízení %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Žádost o platbu</string>
     <string name="history_check">Ověření kontaktu</string>
     <string name="history_pending">Čeká na odpověď</string>
     <string name="history_reviewing">Čeká na vaše rozhodnutí</string>
@@ -310,12 +309,12 @@
     <string name="directory_ordinary">Běžné žádosti</string>
     <string name="directory_checks">Jen ověřování kontaktu</string>
     <string name="directory_paused">Žádosti pozastavené</string>
-    <string name="directory_query">Jméno, místní název nebo ID zařízení</string>
+    <string name="directory_query">Jméno nebo otisk</string>
     <string name="directory_search">Hledat a filtrovat</string>
     <string name="directory_applied">Vybráno: %1$s</string>
     <string name="directory_empty">Žádné odpovídající kontakty.</string>
     <string name="directory_reset">Vymazat hledání a filtry</string>
-    <string name="directory_details">Podrobnosti</string>
+    <string name="directory_details">Podrobnosti a historie kontaktu</string>
     <string name="directory_history">Historie tohoto zařízení</string>
     <string name="alias_name">Místní název</string>
     <string name="alias_label">Místní název: %1$s</string>

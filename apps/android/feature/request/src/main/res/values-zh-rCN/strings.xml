@@ -158,7 +158,7 @@
     <string name="pairing_stopped_again">重新开始</string>
     <string name="prompt_request">对请求签名</string>
     <string name="prompt_revocation">签署设备撤销</string>
-    <string name="payment_title">检查付款请求</string>
+    <string name="payment_title">付款请求</string>
     <string name="payment_local">仅本地预览。请使用示例详情。此构建版本中，这台设备无法发送请求或对请求签名。</string>
     <string name="payment_question">请向%1$s确认是否是对方请求了这笔转账。Pact 不会转移资金。仅使用测试数据。</string>
     <string name="payment_error">Pact 无法检查详情。审核草稿后重试。</string>
@@ -175,7 +175,7 @@
     <string name="book_open">打开已保存的联系人</string>
     <string name="book_abandon">关闭且不回复</string>
     <string name="book_abandon_body">要在这部手机上关闭此审核吗？之后无法回复。对方不会收到任何决定。</string>
-    <string name="book_cancel">取消请求</string>
+    <string name="book_cancel">在本地取消请求</string>
     <string name="book_cancel_body">这台设备将不接受该答复。另一台设备仍能看到请求。</string>
     <string name="book_selected">已选择</string>
     <string name="book_revoke">屏蔽这台设备</string>
@@ -212,7 +212,6 @@
     <string name="history_from">来自%1$s · %2$s\n%3$s</string>
     <string name="history_to">发给%1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">付款请求</string>
     <string name="history_check">联系人核查</string>
     <string name="history_pending">等待回复</string>
     <string name="history_reviewing">等待你的决定</string>
@@ -300,12 +299,12 @@
     <string name="directory_ordinary">标准请求</string>
     <string name="directory_checks">仅联系人核查</string>
     <string name="directory_paused">请求已暂停</string>
-    <string name="directory_query">名称、本地名称或设备 ID</string>
+    <string name="directory_query">名称或指纹</string>
     <string name="directory_search">搜索和筛选</string>
     <string name="directory_applied">已选择 — %1$s</string>
     <string name="directory_empty">没有匹配的联系人。</string>
     <string name="directory_reset">清除搜索和筛选条件</string>
-    <string name="directory_details">详情</string>
+    <string name="directory_details">联系人详情和历史记录</string>
     <string name="directory_history">此设备的历史记录</string>
     <string name="alias_name">本地名称</string>
     <string name="alias_label">本地名称 — %1$s</string>

@@ -165,7 +165,7 @@
     <string name="pairing_stopped_again">重新開始</string>
     <string name="prompt_request">簽署請求</string>
     <string name="prompt_revocation">簽署裝置撤銷</string>
-    <string name="payment_title">檢查付款請求</string>
+    <string name="payment_title">付款請求</string>
     <string name="payment_local">僅本機預覽。請使用範例資料。在此組建版本中，此裝置無法傳送或簽署請求。</string>
     <string name="payment_question">請 %1$s 確認是否請求過這筆轉帳。Pact 不會移動款項。僅使用測試資料。</string>
     <string name="payment_error">Pact 無法檢查詳細資料。請檢查草稿後再試一次。</string>
@@ -182,7 +182,7 @@
     <string name="book_open">開啟已儲存的聯絡人</string>
     <string name="book_abandon">不回覆並關閉</string>
     <string name="book_abandon_body">要在此手機上關閉此檢視嗎？之後無法回覆。對方不會收到任何決定。</string>
-    <string name="book_cancel">取消請求</string>
+    <string name="book_cancel">在本機取消請求</string>
     <string name="book_cancel_body">此裝置將拒收回覆。另一支裝置仍看得到請求。</string>
     <string name="book_selected">已選取</string>
     <string name="book_revoke">封鎖此裝置</string>
@@ -219,7 +219,6 @@
     <string name="history_from">來自 %1$s · %2$s\n%3$s</string>
     <string name="history_to">給 %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">付款請求</string>
     <string name="history_check">聯絡人查核</string>
     <string name="history_pending">等待回覆</string>
     <string name="history_reviewing">等待你決定</string>
@@ -307,12 +306,12 @@
     <string name="directory_ordinary">一般請求</string>
     <string name="directory_checks">僅限聯絡人查核</string>
     <string name="directory_paused">請求已暫停</string>
-    <string name="directory_query">姓名、本機名稱或裝置 ID</string>
+    <string name="directory_query">名稱或指紋</string>
     <string name="directory_search">搜尋和篩選</string>
     <string name="directory_applied">已選取：%1$s</string>
     <string name="directory_empty">沒有相符的聯絡人。</string>
     <string name="directory_reset">清除搜尋和篩選條件</string>
-    <string name="directory_details">詳細資料</string>
+    <string name="directory_details">聯絡人詳細資料和紀錄</string>
     <string name="directory_history">此裝置的紀錄</string>
     <string name="alias_name">本機名稱</string>
     <string name="alias_label">本機名稱：%1$s</string>

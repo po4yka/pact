@@ -167,7 +167,7 @@
     <string name="pairing_stopped_again">Ia-o de la început</string>
     <string name="prompt_request">Semnează cererea</string>
     <string name="prompt_revocation">Semnează o revocare de dispozitiv</string>
-    <string name="payment_title">Verifică o cerere de plată</string>
+    <string name="payment_title">Cerere de plată</string>
     <string name="payment_local">Doar previzualizare locală. Folosește detalii de exemplu. În această versiune, dispozitivul nu poate trimite și nu poate semna o cerere.</string>
     <string name="payment_question">Cere dispozitivului %1$s să confirme că a cerut acest transfer. Pact nu mută bani. Folosește doar date de test.</string>
     <string name="payment_error">Pact nu a putut verifica detaliile. Revizuiește ciorna și încearcă din nou.</string>
@@ -182,9 +182,9 @@
     <string name="book_select">Selectează un dispozitiv asociat pentru a trimite și a primi cereri.</string>
     <string name="book_check_history">Descuie și verifică istoricul</string>
     <string name="book_open">Deschide contactele salvate</string>
-    <string name="book_abandon">Închide fără răspuns</string>
+    <string name="book_abandon">Închide fără a răspunde</string>
     <string name="book_abandon_body">Închizi această revizuire pe acest telefon? Nu vei mai putea răspunde. Cealaltă persoană nu va primi nicio decizie.</string>
-    <string name="book_cancel">Anulează cererea</string>
+    <string name="book_cancel">Anulează cererea local</string>
     <string name="book_cancel_body">Acest dispozitiv va respinge răspunsul. Celălalt dispozitiv poate vedea în continuare cererea.</string>
     <string name="book_selected">Selectat</string>
     <string name="book_revoke">Blochează acest dispozitiv</string>
@@ -221,7 +221,6 @@
     <string name="history_from">De la dispozitivul %1$s · %2$s\n%3$s</string>
     <string name="history_to">Către dispozitivul %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Cerere de plată</string>
     <string name="history_check">Verificare de contact</string>
     <string name="history_pending" tools:ignore="DuplicateStrings">Se așteaptă un răspuns</string>
     <string name="history_reviewing">Se așteaptă decizia ta</string>
@@ -309,12 +308,12 @@
     <string name="directory_ordinary">Cereri standard</string>
     <string name="directory_checks">Doar verificări de contact</string>
     <string name="directory_paused">Cereri în pauză</string>
-    <string name="directory_query">Nume, nume local sau ID de dispozitiv</string>
+    <string name="directory_query">Nume sau amprentă</string>
     <string name="directory_search">Caută și filtrează</string>
     <string name="directory_applied">Selectat — %1$s</string>
     <string name="directory_empty">Niciun contact găsit.</string>
     <string name="directory_reset">Șterge căutarea și filtrele</string>
-    <string name="directory_details">Detalii</string>
+    <string name="directory_details">Detaliile și istoricul contactului</string>
     <string name="directory_history">Istoricul acestui dispozitiv</string>
     <string name="alias_name">Nume local</string>
     <string name="alias_label">Nume local — %1$s</string>

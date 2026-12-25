@@ -77,7 +77,7 @@
     <string name="circle_apply">Verifiera och blockera</string>
     <string name="circle_failed">Uppdateringen kunde inte verifieras. Kontrollera filen, den valda telefonen och kretsen på båda enheterna.</string>
 
-    <string name="archive_export">Exportera krypterat arkiv</string>
+    <string name="archive_export">Skapa krypterat arkiv</string>
     <string name="archive_restore">Återställ arkiv</string>
     <string name="archive_warning">Den som har filen och dess återställningsnyckel kan läsa sparade kontakter, historik och vibrationsinställningar, även efter att du raderat originalen. Förvara nyckeln separat.</string>
     <string name="archive_key">Återställningsnyckel</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Meddelandet kunde inte överföras. Kontrollera den valda kontakten och svarstiden. Försök igen med en fil.</string>
     <string name="qr_keep">Fortsätt skanna samma serie tills alla delar har kommit. Om du stänger skannern rensas alla delar.</string>
     <string name="qr_send_help">Visa koden endast för den valda kontakten. Låt den vara öppen tills den andra telefonen har läst alla delar.</string>
-    <string name="paper_print">Spara nödkopia som PDF</string>
+    <string name="paper_print">Spara utskrivbar nödkopia</string>
     <string name="paper_title">Pact  /  Återkallelse i nödfall</string>
     <string name="paper_steps">Kontakter → Hantera enheter och återställning → Skanna nödkopia. Håll ihop och privat.</string>
     <string name="paper_warning">Den som har sidorna kan skicka en signerad återkallelse av telefonen. Spara PDF-filen offline, skriv ut den på en betrodd skrivare och skanna alla sidor för att kontrollera kopian. Förvara den skild från arkivet och återställningsnyckeln.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Koden är för lång. Ange högst 256 tecken.</string>
     <string name="archive_invalid_digit">Använd endast siffrorna 0–9 och de små bokstäverna a–f.</string>
     <string name="archive_extra">Nyckeln är för lång. Ange exakt 64 tecken.</string>
-    <string name="pending_title">Återuppta sparade åtgärder</string>
     <string name="pending_failure">Pact kunde inte läsa de sparade åtgärderna. Öppna kontakterna igen och kontrollera på nytt.</string>
     <string name="pending_empty">Inga åtgärder att återuppta.</string>
     <string name="pending_note">Öppna en sparad åtgärd för att se dess aktuella tillstånd. Pact skickar inget automatiskt.</string>

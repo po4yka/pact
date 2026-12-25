@@ -78,12 +78,12 @@
     <string name="circle_apply">Verificar e bloquear</string>
     <string name="circle_failed">Não foi possível verificar a atualização. Confira o arquivo, o celular selecionado e o círculo nos dois dispositivos.</string>
 
-    <string name="archive_export">Exportar backup criptografado</string>
+    <string name="archive_export">Criar backup criptografado</string>
     <string name="archive_restore">Restaurar backup</string>
     <string name="archive_warning">Qualquer pessoa com o arquivo e a chave de recuperação dele pode ler os contatos, o histórico e as configurações de resposta tátil salvas, mesmo depois que você apagar os originais. Guarde a chave separadamente.</string>
     <string name="archive_key">Chave de recuperação</string>
     <string name="archive_store">Arquivo salvo. Anote esta chave e guarde-a separada do arquivo. O Pact não pode mostrá-la de novo. Se o Pact for trancado antes de você guardar a chave, crie um novo backup.</string>
-    <string name="archive_recorded">Salvei a chave</string>
+    <string name="archive_recorded">Guardei a chave</string>
     <string name="archive_fresh">Digite a chave para restaurar dados somente leitura em uma nova identidade. Emparelhe de novo com cada contato. As chaves e permissões do dispositivo ficam no celular antigo.</string>
     <string name="archive_digits">%1$s de 64 caracteres. Use 0–9 e a–f. Você pode incluir espaços.</string>
     <string name="archive_records">Dados recuperados</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Não foi possível transferir a mensagem. Confira o contato selecionado e o prazo. Tente de novo com um arquivo.</string>
     <string name="qr_keep">Continue escaneando o mesmo conjunto até todas as partes chegarem. Fechar o leitor limpa todas as partes.</string>
     <string name="qr_send_help">Mostre este código somente ao contato selecionado. Mantenha-o aberto até o outro celular ler todas as partes.</string>
-    <string name="paper_print">Salvar os QR Codes de emergência como PDF</string>
+    <string name="paper_print">Salvar cópia de emergência para impressão</string>
     <string name="paper_title">Pact  /  Revogação de emergência</string>
     <string name="paper_steps">Contatos → Gerenciar dispositivos e recuperação → Escanear cópia de emergência. Páginas juntas e em sigilo.</string>
     <string name="paper_warning">Qualquer pessoa com estas páginas pode enviar uma revogação assinada deste celular. Salve o PDF offline, imprima-o em uma impressora confiável e escaneie todas as páginas para conferir a cópia. Guarde-a separada do backup e da chave de recuperação.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Código longo demais. Digite até 256 caracteres.</string>
     <string name="archive_invalid_digit">Use somente os dígitos 0–9 e as letras minúsculas a–f.</string>
     <string name="archive_extra">A chave é longa demais. Digite exatamente 64 caracteres.</string>
-    <string name="pending_title">Retomar operações salvas</string>
     <string name="pending_failure">O Pact não conseguiu ler as operações salvas. Reabra seus contatos e confira de novo.</string>
     <string name="pending_empty">Nenhuma operação para retomar.</string>
     <string name="pending_note">Abra uma operação salva para conferir o estado atual dela. O Pact não envia nada automaticamente.</string>

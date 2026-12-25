@@ -159,7 +159,7 @@
     <string name="pairing_stopped_again">फिर से शुरू करें</string>
     <string name="prompt_request">अनुरोध पर हस्ताक्षर करें</string>
     <string name="prompt_revocation">डिवाइस का भरोसा रद्द करने पर हस्ताक्षर करें</string>
-    <string name="payment_title">भुगतान अनुरोध जाँचें</string>
+    <string name="payment_title">भुगतान अनुरोध</string>
     <string name="payment_local">सिर्फ़ लोकल प्रीव्यू। उदाहरण वाला विवरण इस्तेमाल करें। इस बिल्ड में यह डिवाइस न अनुरोध भेज सकता है, न उस पर हस्ताक्षर कर सकता है।</string>
     <string name="payment_question">डिवाइस “%1$s” से पुष्टि माँगें कि यह ट्रांसफ़र वहीं से माँगा गया था। Pact पैसे नहीं भेजता। सिर्फ़ टेस्ट डेटा इस्तेमाल करें।</string>
     <string name="payment_error">Pact विवरण जाँच नहीं सका। ड्राफ़्ट देखें और फिर कोशिश करें।</string>
@@ -176,7 +176,7 @@
     <string name="book_open">सेव किए गए संपर्क खोलें</string>
     <string name="book_abandon">जवाब दिए बिना बंद करें</string>
     <string name="book_abandon_body">इस फ़ोन पर यह समीक्षा बंद करें? बाद में जवाब नहीं दिया जा सकेगा। दूसरे व्यक्ति को कोई फ़ैसला नहीं मिलेगा।</string>
-    <string name="book_cancel">अनुरोध रद्द करें</string>
+    <string name="book_cancel">सिर्फ़ इस डिवाइस पर अनुरोध रद्द करें</string>
     <string name="book_cancel_body">यह डिवाइस जवाब अस्वीकार कर देगा। दूसरा डिवाइस फिर भी अनुरोध देख सकता है।</string>
     <string name="book_selected">चुना हुआ</string>
     <string name="book_revoke">इस डिवाइस को ब्लॉक करें</string>
@@ -213,7 +213,6 @@
     <string name="history_from">डिवाइस “%1$s” से · %2$s\n%3$s</string>
     <string name="history_to">डिवाइस “%1$s” को · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">भुगतान अनुरोध</string>
     <string name="history_check">संपर्क जाँच</string>
     <string name="history_pending" tools:ignore="DuplicateStrings">जवाब का इंतज़ार</string>
     <string name="history_reviewing">आपके फ़ैसले का इंतज़ार</string>
@@ -301,12 +300,12 @@
     <string name="directory_ordinary">सामान्य अनुरोध</string>
     <string name="directory_checks">सिर्फ़ संपर्क जाँच</string>
     <string name="directory_paused">अनुरोध रुके हुए</string>
-    <string name="directory_query">नाम, लोकल नाम या डिवाइस आईडी</string>
+    <string name="directory_query">नाम या फ़िंगरप्रिंट</string>
     <string name="directory_search">खोजें और फ़िल्टर करें</string>
     <string name="directory_applied">चुना हुआ — %1$s</string>
     <string name="directory_empty">कोई मिलता-जुलता संपर्क नहीं।</string>
     <string name="directory_reset">खोज और फ़िल्टर साफ़ करें</string>
-    <string name="directory_details">विवरण</string>
+    <string name="directory_details">संपर्क का विवरण और इतिहास</string>
     <string name="directory_history">इस डिवाइस का इतिहास</string>
     <string name="alias_name">लोकल नाम</string>
     <string name="alias_label">लोकल नाम — %1$s</string>

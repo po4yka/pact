@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">Börja om</string>
     <string name="prompt_request">Signera förfrågan</string>
     <string name="prompt_revocation">Signera en enhetsåterkallelse</string>
-    <string name="payment_title">Kontrollera en betalningsförfrågan</string>
+    <string name="payment_title">Betalningsförfrågan</string>
     <string name="payment_local">Endast lokal förhandsvisning. Använd exempeluppgifter. Den här enheten kan inte skicka eller signera en förfrågan i den här versionen.</string>
     <string name="payment_question">Fråga %1$s: ”Har du begärt överföringen?” Pact flyttar inga pengar. Använd bara testdata.</string>
     <string name="payment_error">Pact kunde inte kontrollera uppgifterna. Granska utkastet och försök igen.</string>
@@ -183,7 +183,7 @@
     <string name="book_open">Öppna sparade kontakter</string>
     <string name="book_abandon">Stäng utan att svara</string>
     <string name="book_abandon_body">Stänga granskningen på den här telefonen? Du kan inte svara senare. Den andra personen får inget beslut.</string>
-    <string name="book_cancel">Avbryt förfrågan</string>
+    <string name="book_cancel">Avbryt förfrågan lokalt</string>
     <string name="book_cancel_body">Den här enheten kommer att avvisa svaret. Den andra enheten kan fortfarande se förfrågan.</string>
     <string name="book_selected">Vald</string>
     <string name="book_revoke">Blockera enheten</string>
@@ -220,7 +220,6 @@
     <string name="history_from">Från %1$s · %2$s\n%3$s</string>
     <string name="history_to">Till %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Betalningsförfrågan</string>
     <string name="history_check">Kontaktkontroll</string>
     <string name="history_pending" tools:ignore="DuplicateStrings">Väntar på svar</string>
     <string name="history_reviewing">Väntar på ditt beslut</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">Vanliga förfrågningar</string>
     <string name="directory_checks">Endast kontaktkontroller</string>
     <string name="directory_paused">Förfrågningar pausade</string>
-    <string name="directory_query">Namn, lokalt namn eller enhets-ID</string>
+    <string name="directory_query">Namn eller fingeravtryck</string>
     <string name="directory_search">Sök och filtrera</string>
     <string name="directory_applied">Vald — %1$s</string>
     <string name="directory_empty">Inga matchande kontakter.</string>
     <string name="directory_reset">Rensa sökning och filter</string>
-    <string name="directory_details">Detaljer</string>
+    <string name="directory_details">Kontaktuppgifter och historik</string>
     <string name="directory_history">Historik för enheten</string>
     <string name="alias_name">Lokalt namn</string>
     <string name="alias_label">Lokalt namn — %1$s</string>

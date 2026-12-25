@@ -75,7 +75,7 @@
     <string name="circle_warning">भेजने वाले ने नीचे वाले फ़ोन का साइन किया हुआ रिवोकेशन फ़ॉरवर्ड किया है। इसे लागू करने पर वह फ़ोन ब्लॉक होता है और इस डिवाइस पर Pact लॉक हो जाता है। इसे पलटा नहीं जा सकता।</string>
     <string name="circle_apply">सत्यापित करें और ब्लॉक करें</string>
     <string name="circle_failed">अपडेट सत्यापित नहीं हो सका। दोनों डिवाइस पर फ़ाइल, चुना हुआ फ़ोन और सर्कल जाँचें।</string>
-    <string name="archive_export">एन्क्रिप्टेड आर्काइव एक्सपोर्ट करें</string>
+    <string name="archive_export">एन्क्रिप्टेड आर्काइव बनाएँ</string>
     <string name="archive_restore">आर्काइव रीस्टोर करें</string>
     <string name="archive_warning">फ़ाइल और उसकी रिकवरी कुंजी जिसके पास हो, वह सेव किए गए संपर्क, इतिहास और फ़ीडबैक सेटिंग पढ़ सकता है, चाहे मूल डेटा मिटा दिया गया हो। कुंजी अलग रखें।</string>
     <string name="archive_key">रिकवरी कुंजी</string>
@@ -238,7 +238,7 @@
     <string name="qr_failed">संदेश ट्रांसफ़र नहीं हो सका। चुना हुआ संपर्क और समय-सीमा जाँचें। फ़ाइल से फिर कोशिश करें।</string>
     <string name="qr_keep">सभी हिस्से आने तक वही सेट स्कैन करते रहें। स्कैनर बंद करने से सभी हिस्से मिट जाते हैं।</string>
     <string name="qr_send_help">यह कोड सिर्फ़ चुने हुए संपर्क को दिखाएँ। दूसरे फ़ोन के सभी हिस्से पढ़ लेने तक इसे खुला रखें।</string>
-    <string name="paper_print">इमरजेंसी QR कोड PDF के रूप में सेव करें</string>
+    <string name="paper_print">प्रिंट होने लायक इमरजेंसी कॉपी सेव करें</string>
     <string name="paper_title">Pact  /  इमरजेंसी रिवोकेशन</string>
     <string name="paper_steps">संपर्क → डिवाइस और रिकवरी प्रबंधित करें → इमरजेंसी कॉपी स्कैन करें। पेज साथ, निजी रखें।</string>
     <string name="paper_warning">जिसके पास ये पेज हों, वह इस फ़ोन का साइन किया गया रिवोकेशन भेज सकता है। PDF ऑफ़लाइन सेव करें, भरोसेमंद प्रिंटर पर प्रिंट करें और कॉपी जाँचने के लिए सभी पेज स्कैन करें। इसे आर्काइव और रिकवरी कुंजी से अलग रखें।</string>
@@ -304,7 +304,6 @@
     <string name="remote_length">कोड बहुत लंबा है। ज़्यादा से ज़्यादा 256 कैरेक्टर डालें।</string>
     <string name="archive_invalid_digit">सिर्फ़ अंक 0–9 और छोटे अक्षर a–f इस्तेमाल करें।</string>
     <string name="archive_extra">कुंजी बहुत लंबी है। ठीक 64 कैरेक्टर डालें।</string>
-    <string name="pending_title">सेव की गई कार्रवाइयाँ फिर शुरू करें</string>
     <string name="pending_failure">Pact सेव की गई कार्रवाइयाँ नहीं पढ़ सका। अपने संपर्क दोबारा खोलें और फिर जाँचें।</string>
     <string name="pending_empty">फिर शुरू करने के लिए कोई कार्रवाई नहीं है।</string>
     <string name="pending_note">मौजूदा स्थिति जाँचने के लिए सेव की गई कार्रवाई खोलें। Pact अपने-आप कुछ नहीं भेजेगा।</string>

@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">Start again</string>
     <string name="prompt_request">Sign the request</string>
     <string name="prompt_revocation">Sign a device revocation</string>
-    <string name="payment_title">Check a payment request</string>
+    <string name="payment_title">Payment request</string>
     <string name="payment_local">Local preview only. Use example details. This device cannot send or sign a request in this build.</string>
     <string name="payment_question">Ask %1$s to confirm that they requested this transfer. Pact does not move money. Use test data only.</string>
     <string name="payment_error">Pact could not check the details. Review the draft and try again.</string>
@@ -181,9 +181,9 @@
     <string name="book_select">Select a paired device to send and receive requests.</string>
     <string name="book_check_history">Unlock and check history</string>
     <string name="book_open">Open saved contacts</string>
-    <string name="book_abandon">Close without a reply</string>
+    <string name="book_abandon">Close without answering</string>
     <string name="book_abandon_body">Close this review on this phone? You cannot reply later. The other person will receive no decision.</string>
-    <string name="book_cancel">Cancel request</string>
+    <string name="book_cancel">Cancel request locally</string>
     <string name="book_cancel_body">This device will reject the answer. The other device can still see the request.</string>
     <string name="book_selected">Selected</string>
     <string name="book_revoke">Block this device</string>
@@ -220,7 +220,6 @@
     <string name="history_from">From %1$s · %2$s\n%3$s</string>
     <string name="history_to">To %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Payment request</string>
     <string name="history_check">Contact check</string>
     <string name="history_pending">Awaiting a reply</string>
     <string name="history_reviewing">Awaiting your decision</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">Standard requests</string>
     <string name="directory_checks">Contact checks only</string>
     <string name="directory_paused">Requests paused</string>
-    <string name="directory_query">Name, local name or device ID</string>
+    <string name="directory_query">Name or fingerprint</string>
     <string name="directory_search">Search and filter</string>
     <string name="directory_applied">Selected — %1$s</string>
     <string name="directory_empty">No matching contacts.</string>
     <string name="directory_reset">Clear search and filters</string>
-    <string name="directory_details">Details</string>
+    <string name="directory_details">Contact details and history</string>
     <string name="directory_history">History for this device</string>
     <string name="alias_name">Local name</string>
     <string name="alias_label">Local name — %1$s</string>

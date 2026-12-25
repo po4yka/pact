@@ -130,7 +130,7 @@
                         editing = true
                     }
                 }
-                Button(requestsText("Block device"), role: .destructive, action: revoke)
+                Button(requestsText("Block this device"), role: .destructive, action: revoke)
                 if let device = snapshot.devices.first(where: { $0.id == contact.id }) {
                     RemoveDevice(model: model, device: device)
                 }

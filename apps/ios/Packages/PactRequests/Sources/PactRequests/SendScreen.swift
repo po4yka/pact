@@ -81,8 +81,8 @@ struct SendScreen: View {
                 if model.selectedContact != nil {
                     Section {
                         Button(requestsText("Show QR codes")) { showingQR = true }
-                        Button(requestsText("Share Pact file")) { send(.share) }
-                        Button(requestsText("Save Pact file")) { send(.save) }
+                        Button(requestsText("Share a .pact file")) { send(.share) }
+                        Button(requestsText("Save a .pact file")) { send(.save) }
                         if scanner != nil {
                             Button(requestsText("Send via Bluetooth")) { send(.bluetooth) }
                         }

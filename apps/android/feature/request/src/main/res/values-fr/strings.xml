@@ -167,7 +167,7 @@
     <string name="pairing_stopped_again">Recommencer</string>
     <string name="prompt_request">Signer la demande</string>
     <string name="prompt_revocation">Signer une révocation d’appareil</string>
-    <string name="payment_title">Vérifier une demande de paiement</string>
+    <string name="payment_title">Demande de paiement</string>
     <string name="payment_local">Aperçu local uniquement. Utilisez des données d’exemple. Cet appareil ne peut ni envoyer ni signer de demande dans cette version.</string>
     <string name="payment_question">Demander à %1$s de confirmer avoir demandé ce virement. Pact ne déplace pas d’argent. Utilisez uniquement des données de test.</string>
     <string name="payment_error">Pact n’a pas pu vérifier les détails. Relisez le brouillon et réessayez.</string>
@@ -184,7 +184,7 @@
     <string name="book_open">Ouvrir les contacts enregistrés</string>
     <string name="book_abandon">Fermer sans répondre</string>
     <string name="book_abandon_body">Fermer cet examen sur ce téléphone ? Vous ne pourrez plus répondre. L’autre personne ne recevra aucune décision.</string>
-    <string name="book_cancel">Annuler la demande</string>
+    <string name="book_cancel">Annuler la demande localement</string>
     <string name="book_cancel_body">Cet appareil rejettera la réponse. L’autre appareil peut toujours voir la demande.</string>
     <string name="book_selected">Sélectionné</string>
     <string name="book_revoke">Bloquer cet appareil</string>
@@ -221,7 +221,6 @@
     <string name="history_from">Expéditeur : %1$s · %2$s\n%3$s</string>
     <string name="history_to">Destinataire : %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Demande de paiement</string>
     <string name="history_check">Vérification de contact</string>
     <string name="history_pending" tools:ignore="DuplicateStrings">En attente d’une réponse</string>
     <string name="history_reviewing">En attente de votre décision</string>
@@ -309,12 +308,12 @@
     <string name="directory_ordinary">Demandes standard</string>
     <string name="directory_checks">Vérifications de contact uniquement</string>
     <string name="directory_paused">Demandes suspendues</string>
-    <string name="directory_query">Nom, nom local ou identifiant d’appareil</string>
+    <string name="directory_query">Nom ou empreinte</string>
     <string name="directory_search">Rechercher et filtrer</string>
     <string name="directory_applied">Sélection — %1$s</string>
     <string name="directory_empty">Aucun contact correspondant.</string>
     <string name="directory_reset">Effacer la recherche et les filtres</string>
-    <string name="directory_details">Détails</string>
+    <string name="directory_details">Détails et historique du contact</string>
     <string name="directory_history">Historique de cet appareil</string>
     <string name="alias_name">Nom local</string>
     <string name="alias_label">Nom local — %1$s</string>

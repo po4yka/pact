@@ -77,7 +77,7 @@
     <string name="circle_apply">Verifiëren en blokkeren</string>
     <string name="circle_failed">De update kon niet worden geverifieerd. Controleer het bestand, de geselecteerde telefoon en de kring op beide apparaten.</string>
 
-    <string name="archive_export">Versleuteld archief exporteren</string>
+    <string name="archive_export">Versleuteld archief maken</string>
     <string name="archive_restore">Archief terugzetten</string>
     <string name="archive_warning">Iedereen met het bestand en de herstelsleutel kan opgeslagen contacten, geschiedenis en feedbackinstellingen lezen, ook nadat je de originelen hebt gewist. Bewaar de sleutel apart.</string>
     <string name="archive_key">Herstelsleutel</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Het bericht kon niet worden overgezet. Controleer het geselecteerde contact en de deadline. Probeer het opnieuw met een bestand.</string>
     <string name="qr_keep">Blijf dezelfde set scannen tot alle delen binnen zijn. Als je de scanner sluit, worden alle delen gewist.</string>
     <string name="qr_send_help">Toon deze code alleen aan het geselecteerde contact. Houd hem open tot de andere telefoon alle delen heeft gelezen.</string>
-    <string name="paper_print">QR-noodcodes als pdf opslaan</string>
+    <string name="paper_print">Afdrukbare noodkopie opslaan</string>
     <string name="paper_title">Pact  /  Noodintrekking</string>
     <string name="paper_steps">Contacten → Apparaten en herstel beheren → Noodkopie scannen. Houd pagina’s samen en privé.</string>
     <string name="paper_warning">Iedereen met deze pagina’s kan een ondertekende intrekking van deze telefoon sturen. Sla de pdf offline op, druk hem af op een vertrouwde printer en scan alle pagina’s om de kopie te controleren. Bewaar hem apart van het archief en de herstelsleutel.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Code te lang. Voer maximaal 256 tekens in.</string>
     <string name="archive_invalid_digit">Gebruik alleen de cijfers 0–9 en de kleine letters a–f.</string>
     <string name="archive_extra">De sleutel is te lang. Voer precies 64 tekens in.</string>
-    <string name="pending_title">Opgeslagen bewerkingen hervatten</string>
     <string name="pending_failure">Pact kon de opgeslagen bewerkingen niet lezen. Open je contacten opnieuw en controleer nog eens.</string>
     <string name="pending_empty">Geen bewerkingen om te hervatten.</string>
     <string name="pending_note">Open een opgeslagen bewerking om de huidige status te controleren. Pact stuurt niets automatisch.</string>

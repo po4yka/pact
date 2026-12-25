@@ -46,7 +46,7 @@ internal fun HistoryTitle(kind: RequestKind, status: RecordStatus) {
     val label =
         when (kind) {
             RequestKind.ContactCheck -> R.string.history_check
-            RequestKind.ClaimConfirmation -> R.string.history_payment
+            RequestKind.ClaimConfirmation -> R.string.payment_title
             RequestKind.ActionApproval -> R.string.consent_family
             RequestKind.DeviceAdmission -> R.string.consent_admit
             RequestKind.DeviceRevocation -> R.string.consent_revoke

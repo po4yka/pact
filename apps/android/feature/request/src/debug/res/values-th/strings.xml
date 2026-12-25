@@ -77,12 +77,12 @@
     <string name="circle_apply">ตรวจสอบและบล็อก</string>
     <string name="circle_failed">ตรวจสอบการอัปเดตไม่ได้ ตรวจสอบไฟล์ โทรศัพท์ที่เลือก และวงบนอุปกรณ์ทั้งสอง</string>
 
-    <string name="archive_export">ส่งออกไฟล์เก็บถาวรที่เข้ารหัส</string>
+    <string name="archive_export">สร้างไฟล์เก็บถาวรที่เข้ารหัส</string>
     <string name="archive_restore">กู้คืนไฟล์เก็บถาวร</string>
     <string name="archive_warning">ใครก็ตามที่มีไฟล์และคีย์กู้คืนจะอ่านผู้ติดต่อ ประวัติ และการตั้งค่าการสั่นตอบสนองที่บันทึกไว้ได้ แม้หลังจากคุณลบต้นฉบับแล้ว เก็บคีย์แยกจากไฟล์</string>
     <string name="archive_key">คีย์กู้คืน</string>
     <string name="archive_store">บันทึกไฟล์แล้ว จดคีย์นี้และเก็บแยกจากไฟล์ Pact แสดงคีย์นี้อีกไม่ได้ หาก Pact ล็อกก่อนที่คุณจะเก็บคีย์ ให้สร้างไฟล์เก็บถาวรใหม่</string>
-    <string name="archive_recorded">ฉันบันทึกคีย์แล้ว</string>
+    <string name="archive_recorded">ฉันเก็บคีย์แล้ว</string>
     <string name="archive_fresh">ป้อนคีย์เพื่อกู้คืนข้อมูลแบบอ่านอย่างเดียวบนตัวตนใหม่ จับคู่กับผู้ติดต่อแต่ละคนอีกครั้ง คีย์อุปกรณ์และสิทธิ์ยังอยู่บนโทรศัพท์เครื่องเก่า</string>
     <string name="archive_digits">%1$s จาก 64 อักขระ ใช้ 0–9 และ a–f ใส่ช่องว่างได้</string>
     <string name="archive_records">ข้อมูลที่กู้คืน</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">ถ่ายโอนข้อความไม่ได้ ตรวจสอบผู้ติดต่อที่เลือกและกำหนดเวลา ลองอีกครั้งด้วยไฟล์</string>
     <string name="qr_keep">สแกนชุดเดิมต่อไปจนครบทุกส่วน การปิดตัวสแกนจะล้างทุกส่วน</string>
     <string name="qr_send_help">แสดงรหัสนี้ให้ผู้ติดต่อที่เลือกเท่านั้น เปิดไว้จนกว่าโทรศัพท์อีกเครื่องจะอ่านครบทุกส่วน</string>
-    <string name="paper_print">บันทึกคิวอาร์โค้ดฉุกเฉินเป็น PDF</string>
+    <string name="paper_print">บันทึกสำเนาฉุกเฉินสำหรับพิมพ์</string>
     <string name="paper_title">Pact / การเพิกถอนฉุกเฉิน</string>
     <string name="paper_steps">ผู้ติดต่อ → จัดการอุปกรณ์และการกู้คืน → สแกนสำเนาฉุกเฉิน เก็บรวมกันเป็นความลับ</string>
     <string name="paper_warning">ใครก็ตามที่มีหน้าเหล่านี้จะส่งการเพิกถอนที่ลงนามของโทรศัพท์เครื่องนี้ได้ บันทึก PDF แบบออฟไลน์ พิมพ์ด้วยเครื่องพิมพ์ที่เชื่อถือได้ แล้วสแกนทุกหน้าเพื่อตรวจสอบสำเนา เก็บแยกจากไฟล์เก็บถาวรและคีย์กู้คืน</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">รหัสยาวเกินไป ป้อนได้ไม่เกิน 256 อักขระ</string>
     <string name="archive_invalid_digit">ใช้เฉพาะตัวเลข 0–9 และตัวอักษรพิมพ์เล็ก a–f</string>
     <string name="archive_extra">คีย์ยาวเกินไป ป้อน 64 อักขระพอดี</string>
-    <string name="pending_title">ทำการดำเนินการที่บันทึกไว้ต่อ</string>
     <string name="pending_failure">Pact อ่านการดำเนินการที่บันทึกไว้ไม่ได้ เปิดผู้ติดต่อของคุณอีกครั้งแล้วตรวจสอบใหม่</string>
     <string name="pending_empty">ไม่มีการดำเนินการที่ต้องทำต่อ</string>
     <string name="pending_note">เปิดการดำเนินการที่บันทึกไว้เพื่อตรวจสอบสถานะปัจจุบัน Pact จะไม่ส่งสิ่งใดโดยอัตโนมัติ</string>

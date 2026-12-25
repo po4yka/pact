@@ -75,12 +75,12 @@
     <string name="circle_warning">أعاد المرسِل توجيه إلغاء ثقة موقّع من الهاتف أدناه. يؤدي تطبيقه إلى حظر ذلك الهاتف وقفل Pact على هذا الجهاز. لا يمكنك التراجع عن هذا.</string>
     <string name="circle_apply">التحقق والحظر</string>
     <string name="circle_failed">تعذر التحقق من التحديث. يجب فحص الملف والهاتف المحدد والدائرة على الجهازين كليهما.</string>
-    <string name="archive_export">تصدير أرشيف مشفّر</string>
+    <string name="archive_export">إنشاء أرشيف مشفّر</string>
     <string name="archive_restore">استعادة أرشيف</string>
     <string name="archive_warning">يمكن لأي شخص لديه الملف ومفتاح الاستعادة الخاص به قراءة جهات الاتصال المحفوظة والسجل وإعدادات الاستجابة، حتى بعد حذف النسخ الأصلية. يجب تخزين المفتاح على حدة.</string>
     <string name="archive_key">مفتاح الاستعادة</string>
     <string name="archive_store">تم حفظ الملف. يجب تدوين هذا المفتاح وتخزينه منفصلًا عن الملف. لا يمكن لـ Pact إظهاره مرة أخرى. إذا قُفل Pact قبل تخزين المفتاح، فيجب إنشاء أرشيف جديد.</string>
-    <string name="archive_recorded">حفظتُ المفتاح</string>
+    <string name="archive_recorded">خزّنتُ المفتاح</string>
     <string name="archive_fresh">يجب إدخال المفتاح لاستعادة بيانات للقراءة فقط على هوية جديدة، والإقران بكل جهة اتصال من جديد. تبقى مفاتيح الجهاز والأذونات على الهاتف القديم.</string>
     <string name="archive_digits">\u200F\u2068%1$s\u2069 من 64 حرفًا. يجب استخدام \u20660–9\u2069 و\u2066a–f\u2069. يمكن تضمين المسافات.</string>
     <string name="archive_records">البيانات المستعادة</string>
@@ -238,7 +238,7 @@
     <string name="qr_failed">تعذر نقل الرسالة. يجب فحص جهة الاتصال المحددة والموعد النهائي، والمحاولة مرة أخرى باستخدام ملف.</string>
     <string name="qr_keep">يجب مواصلة مسح المجموعة نفسها حتى تصل جميع الأجزاء. يؤدي إغلاق الماسح إلى حذف جميع الأجزاء المقروءة.</string>
     <string name="qr_send_help">يجب إظهار هذا الرمز لجهة الاتصال المحددة فقط، وإبقاؤه مفتوحًا حتى يقرأ الهاتف الآخر جميع الأجزاء.</string>
-    <string name="paper_print">حفظ رموز QR للطوارئ بصيغة PDF</string>
+    <string name="paper_print">حفظ نسخة طوارئ قابلة للطباعة</string>
     <string name="paper_title">\u200FPact / إلغاء الثقة للطوارئ</string>
     <string name="paper_steps">جهات الاتصال ← إدارة الأجهزة والاستعادة ← مسح نسخة الطوارئ. يجب إبقاء الصفحات معًا وبشكل خاص.</string>
     <string name="paper_warning">يمكن لأي شخص لديه هذه الصفحات إرسال إلغاء ثقة موقّع لهذا الهاتف. يجب حفظ ملف PDF دون اتصال، وطباعته على طابعة موثوقة، ومسح جميع الصفحات لفحص النسخة، وتخزينها بعيدًا عن الأرشيف ومفتاح الاستعادة.</string>
@@ -304,7 +304,6 @@
     <string name="remote_length">الرمز طويل جدًا. يجب إدخال 256 حرفًا كحد أقصى.</string>
     <string name="archive_invalid_digit">يجب استخدام الأرقام \u20660–9\u2069 والأحرف الصغيرة \u2066a–f\u2069 فقط.</string>
     <string name="archive_extra">المفتاح طويل جدًا. يجب إدخال 64 حرفًا بالضبط.</string>
-    <string name="pending_title">استئناف العمليات المحفوظة</string>
     <string name="pending_failure">تعذر على Pact قراءة العمليات المحفوظة. يجب إعادة فتح جهات اتصالك والفحص مرة أخرى.</string>
     <string name="pending_empty">لا توجد عمليات لاستئنافها.</string>
     <string name="pending_note">يمكن فتح عملية محفوظة لفحص حالتها الحالية. لن يرسل Pact أي شيء تلقائيًا.</string>

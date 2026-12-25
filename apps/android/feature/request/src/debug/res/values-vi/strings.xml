@@ -76,12 +76,12 @@
     <string name="circle_warning">Người gửi đã chuyển tiếp bản thu hồi do điện thoại dưới đây ký. Áp dụng bản này sẽ chặn điện thoại đó và khóa Pact trên thiết bị này. Bạn không thể hoàn tác.</string>
     <string name="circle_apply">Xác minh và chặn</string>
     <string name="circle_failed">Không xác minh được bản cập nhật. Kiểm tra tệp, điện thoại đã chọn và vòng trên cả hai thiết bị.</string>
-    <string name="archive_export">Xuất bản lưu trữ mã hóa</string>
+    <string name="archive_export">Tạo bản lưu trữ mã hóa</string>
     <string name="archive_restore">Khôi phục bản lưu trữ</string>
     <string name="archive_warning">Bất kỳ ai có tệp và khóa khôi phục của nó đều đọc được liên hệ, lịch sử và cài đặt phản hồi đã lưu, kể cả sau khi bạn xóa bản gốc. Cất khóa ở nơi riêng.</string>
     <string name="archive_key">Khóa khôi phục</string>
     <string name="archive_store">Đã lưu tệp. Ghi lại khóa này và cất riêng khỏi tệp. Pact không thể hiện lại khóa. Nếu Pact khóa trước khi bạn cất khóa, hãy tạo bản lưu trữ mới.</string>
-    <string name="archive_recorded">Tôi đã lưu khóa</string>
+    <string name="archive_recorded">Tôi đã cất khóa</string>
     <string name="archive_fresh">Nhập khóa để khôi phục dữ liệu chỉ đọc vào một danh tính mới. Ghép đôi lại với từng liên hệ. Khóa thiết bị và quyền ở lại trên điện thoại cũ.</string>
     <string name="archive_digits">%1$s trên 64 ký tự. Dùng 0–9 và a–f. Bạn có thể chèn dấu cách.</string>
     <string name="archive_records">Dữ liệu đã khôi phục</string>
@@ -239,7 +239,7 @@
     <string name="qr_failed">Không chuyển được tin nhắn. Kiểm tra liên hệ đã chọn và thời hạn. Thử lại bằng tệp.</string>
     <string name="qr_keep">Tiếp tục quét cùng một bộ cho đến khi đủ mọi phần. Đóng trình quét sẽ xóa mọi phần.</string>
     <string name="qr_send_help">Chỉ cho liên hệ đã chọn xem mã này. Giữ mã mở cho đến khi điện thoại kia đọc đủ mọi phần.</string>
-    <string name="paper_print">Lưu mã QR khẩn cấp dưới dạng PDF</string>
+    <string name="paper_print">Lưu bản sao khẩn cấp để in</string>
     <string name="paper_title">Pact  /  Thu hồi khẩn cấp</string>
     <string name="paper_steps">Liên hệ → Quản lý thiết bị và khôi phục → Quét bản sao khẩn cấp. Giữ kín, không tách trang.</string>
     <string name="paper_warning">Bất kỳ ai có các trang này đều gửi được bản thu hồi có chữ ký của điện thoại này. Lưu PDF ngoại tuyến, in trên máy in tin cậy và quét mọi trang để kiểm tra bản in. Cất riêng khỏi bản lưu trữ và khóa khôi phục.</string>
@@ -305,7 +305,6 @@
     <string name="remote_length">Mã quá dài. Nhập tối đa 256 ký tự.</string>
     <string name="archive_invalid_digit">Chỉ dùng chữ số 0–9 và chữ thường a–f.</string>
     <string name="archive_extra">Khóa quá dài. Nhập đúng 64 ký tự.</string>
-    <string name="pending_title">Tiếp tục thao tác đã lưu</string>
     <string name="pending_failure">Pact không đọc được các thao tác đã lưu. Mở lại liên hệ và kiểm tra lần nữa.</string>
     <string name="pending_empty">Không có thao tác nào để tiếp tục.</string>
     <string name="pending_note">Mở một thao tác đã lưu để kiểm tra trạng thái hiện tại. Pact không tự động gửi gì cả.</string>

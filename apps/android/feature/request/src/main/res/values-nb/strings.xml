@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">Start på nytt</string>
     <string name="prompt_request">Signer forespørselen</string>
     <string name="prompt_revocation">Signer en tilbakekalling av enheten</string>
-    <string name="payment_title">Kontroller en betalingsforespørsel</string>
+    <string name="payment_title">Betalingsforespørsel</string>
     <string name="payment_local">Bare lokal forhåndsvisning. Bruk eksempeldetaljer. Denne enheten kan ikke sende eller signere en forespørsel i dette bygget.</string>
     <string name="payment_question">Be %1$s om å bekrefte at det var vedkommende som ba om denne overføringen. Pact flytter ikke penger. Bruk bare testdata.</string>
     <string name="payment_error">Pact kunne ikke kontrollere detaljene. Gå gjennom utkastet og prøv igjen.</string>
@@ -183,7 +183,7 @@
     <string name="book_open">Åpne lagrede kontakter</string>
     <string name="book_abandon">Lukk uten å svare</string>
     <string name="book_abandon_body">Lukke denne gjennomgangen på denne telefonen? Du kan ikke svare senere. Den andre personen får ingen avgjørelse.</string>
-    <string name="book_cancel">Avbryt forespørselen</string>
+    <string name="book_cancel">Avbryt forespørselen lokalt</string>
     <string name="book_cancel_body">Denne enheten kommer til å avvise svaret. Den andre enheten kan fortsatt se forespørselen.</string>
     <string name="book_selected">Valgt</string>
     <string name="book_revoke">Blokker denne enheten</string>
@@ -220,7 +220,6 @@
     <string name="history_from">Fra %1$s · %2$s\n%3$s</string>
     <string name="history_to">Til %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Betalingsforespørsel</string>
     <string name="history_check">Kontaktkontroll</string>
     <string name="history_pending" tools:ignore="DuplicateStrings">Venter på svar</string>
     <string name="history_reviewing">Venter på din avgjørelse</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">Vanlige forespørsler</string>
     <string name="directory_checks">Bare kontaktkontroller</string>
     <string name="directory_paused">Forespørsler er satt på pause</string>
-    <string name="directory_query">Navn, lokalt navn eller enhets-ID</string>
+    <string name="directory_query">Navn eller fingeravtrykk</string>
     <string name="directory_search">Søk og filtrer</string>
     <string name="directory_applied">Valgt: %1$s</string>
     <string name="directory_empty">Ingen kontakter samsvarer.</string>
     <string name="directory_reset">Fjern søk og filtre</string>
-    <string name="directory_details">Detaljer</string>
+    <string name="directory_details">Kontaktdetaljer og historikk</string>
     <string name="directory_history">Historikk for denne enheten</string>
     <string name="alias_name">Lokalt navn</string>
     <string name="alias_label">Lokalt navn: %1$s</string>

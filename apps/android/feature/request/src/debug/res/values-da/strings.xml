@@ -77,7 +77,7 @@
     <string name="circle_apply">Verificér og blokér</string>
     <string name="circle_failed">Opdateringen kunne ikke verificeres. Tjek filen, den valgte telefon og kredsen på begge enheder.</string>
 
-    <string name="archive_export">Eksportér krypteret arkiv</string>
+    <string name="archive_export">Opret krypteret arkiv</string>
     <string name="archive_restore">Gendan arkiv</string>
     <string name="archive_warning">Alle med filen og dens gendannelsesnøgle kan læse gemte kontakter, historik og feedbackindstillinger, også efter at du har slettet originalerne. Opbevar nøglen for sig.</string>
     <string name="archive_key">Gendannelsesnøgle</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Beskeden kunne ikke overføres. Tjek den valgte kontakt og fristen. Prøv igen med en fil.</string>
     <string name="qr_keep">Bliv ved med at scanne det samme sæt, indtil alle dele er modtaget. Lukker du scanneren, ryddes alle dele.</string>
     <string name="qr_send_help">Vis kun denne kode til den valgte kontakt. Hold den åben, indtil den anden telefon har læst alle dele.</string>
-    <string name="paper_print">Gem QR-nødkoder som PDF</string>
+    <string name="paper_print">Gem nødkopi til udskrivning</string>
     <string name="paper_title">Pact  /  Nødtilbagekaldelse</string>
     <string name="paper_steps">Kontakter → Administrér enheder og gendannelse → Scan nødkopi. Opbevar samlet og privat.</string>
     <string name="paper_warning">Alle med disse sider kan sende en signeret tilbagekaldelse af denne telefon. Gem PDF-filen offline, udskriv den på en betroet printer, og scan alle sider for at tjekke kopien. Opbevar den adskilt fra arkivet og gendannelsesnøglen.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Koden er for lang. Indtast højst 256 tegn.</string>
     <string name="archive_invalid_digit">Brug kun cifrene 0–9 og de små bogstaver a–f.</string>
     <string name="archive_extra">Nøglen er for lang. Indtast præcis 64 tegn.</string>
-    <string name="pending_title">Genoptag gemte handlinger</string>
     <string name="pending_failure">Pact kunne ikke læse de gemte handlinger. Åbn dine kontakter igen, og tjek på ny.</string>
     <string name="pending_empty">Ingen handlinger at genoptage.</string>
     <string name="pending_note">Åbn en gemt handling for at tjekke dens aktuelle tilstand. Pact sender ikke noget automatisk.</string>

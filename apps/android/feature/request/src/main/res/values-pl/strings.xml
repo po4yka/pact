@@ -168,7 +168,7 @@
     <string name="pairing_stopped_again">Zacznij od nowa</string>
     <string name="prompt_request">Podpisz prośbę</string>
     <string name="prompt_revocation">Podpisz cofnięcie zaufania do urządzenia</string>
-    <string name="payment_title">Sprawdź prośbę o płatność</string>
+    <string name="payment_title">Prośba o płatność</string>
     <string name="payment_local">Tylko podgląd lokalny. Używaj przykładowych danych. W tej kompilacji to urządzenie nie może wysłać ani podpisać prośby.</string>
     <string name="payment_question">Poproś urządzenie %1$s o potwierdzenie, że prosi o ten przelew. Pact nie przelewa pieniędzy. Używaj tylko danych testowych.</string>
     <string name="payment_error">Pact nie mógł sprawdzić szczegółów. Przejrzyj wersję roboczą i spróbuj ponownie.</string>
@@ -185,7 +185,7 @@
     <string name="book_open">Otwórz zapisane kontakty</string>
     <string name="book_abandon">Zamknij bez odpowiedzi</string>
     <string name="book_abandon_body">Zamknąć przeglądanie tej prośby na tym telefonie? Nie będzie można odpowiedzieć później. Druga osoba nie otrzyma decyzji.</string>
-    <string name="book_cancel">Anuluj prośbę</string>
+    <string name="book_cancel">Anuluj prośbę lokalnie</string>
     <string name="book_cancel_body">To urządzenie odrzuci odpowiedź. Drugie urządzenie nadal może widzieć prośbę.</string>
     <string name="book_selected">Wybrano</string>
     <string name="book_revoke">Zablokuj to urządzenie</string>
@@ -222,7 +222,6 @@
     <string name="history_from">Od: %1$s · %2$s\n%3$s</string>
     <string name="history_to">Do: %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Prośba o płatność</string>
     <string name="history_check">Sprawdzenie kontaktu</string>
     <string name="history_pending">Oczekuje na odpowiedź</string>
     <string name="history_reviewing">Oczekuje na Twoją decyzję</string>
@@ -310,12 +309,12 @@
     <string name="directory_ordinary">Standardowe prośby</string>
     <string name="directory_checks">Tylko sprawdzenia kontaktu</string>
     <string name="directory_paused">Prośby wstrzymane</string>
-    <string name="directory_query">Nazwa, nazwa lokalna lub identyfikator urządzenia</string>
+    <string name="directory_query">Nazwa lub odcisk</string>
     <string name="directory_search">Wyszukiwanie i filtr</string>
     <string name="directory_applied">Wybrano — %1$s</string>
     <string name="directory_empty">Brak pasujących kontaktów.</string>
     <string name="directory_reset">Wyczyść wyszukiwanie i filtry</string>
-    <string name="directory_details">Szczegóły</string>
+    <string name="directory_details">Szczegóły i historia kontaktu</string>
     <string name="directory_history">Historia tego urządzenia</string>
     <string name="alias_name">Nazwa lokalna</string>
     <string name="alias_label">Nazwa lokalna — %1$s</string>

@@ -75,7 +75,7 @@
     <string name="circle_warning">发送方转发了由下面手机签名的撤销。应用它会屏蔽该手机，并锁定这台设备上的 Pact。此操作无法撤销。</string>
     <string name="circle_apply">验证并屏蔽</string>
     <string name="circle_failed">无法验证此更新。在两台设备上检查文件、所选手机和圈子。</string>
-    <string name="archive_export">导出加密归档</string>
+    <string name="archive_export">创建加密归档</string>
     <string name="archive_restore">恢复归档</string>
     <string name="archive_warning">任何持有文件及其恢复密钥的人都可以读取已保存的联系人、历史记录和触感反馈设置，即使你删除了原件也一样。请将密钥与文件分开存放。</string>
     <string name="archive_key">恢复密钥</string>
@@ -237,7 +237,7 @@
     <string name="qr_failed">无法传输此消息。检查所选联系人和截止时间。用文件重试。</string>
     <string name="qr_keep">持续扫描同一组，直到全部码段到齐。关闭扫描器会清除全部码段。</string>
     <string name="qr_send_help">仅向所选联系人出示此代码。保持显示，直到另一部手机读完全部码段。</string>
-    <string name="paper_print">将紧急二维码保存为 PDF</string>
+    <string name="paper_print">保存可打印的紧急副本</string>
     <string name="paper_title">Pact / 紧急撤销</string>
     <string name="paper_steps">联系人 → 管理设备和恢复 → 扫描紧急副本。页面请一起保密存放。</string>
     <string name="paper_warning">任何持有这些页面的人都可以发送这部手机的已签名撤销。离线保存 PDF，用可信打印机打印，并扫描所有页面以检查副本。将它与归档和恢复密钥分开存放。</string>
@@ -303,7 +303,6 @@
     <string name="remote_length">代码过长。最多输入 256 个字符。</string>
     <string name="archive_invalid_digit">只能使用数字 0–9 和小写字母 a–f。</string>
     <string name="archive_extra">密钥过长。请输入正好 64 个字符。</string>
-    <string name="pending_title">继续已保存的操作</string>
     <string name="pending_failure">Pact 无法读取已保存的操作。重新打开联系人后再次检查。</string>
     <string name="pending_empty">没有可继续的操作。</string>
     <string name="pending_note">打开一项已保存的操作以检查其当前状态。Pact 不会自动发送任何内容。</string>

@@ -103,7 +103,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         "Contact details and history",
     ]
     private static let lowerRows = [
-        "Open a Pact file", "Receive via Bluetooth", "Devices and settings", "Trust circle",
+        "Open a .pact file", "Receive via Bluetooth", "Devices and settings", "Trust circle",
         "Link devices", "Encrypted archive", "Notifications", "Lost device",
         "Create a revocation for this device", "If you lose your phone", "Scan emergency copy",
     ]

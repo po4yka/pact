@@ -77,12 +77,12 @@
     <string name="circle_apply">Verifică și blochează</string>
     <string name="circle_failed">Actualizarea nu a putut fi verificată. Verificați fișierul, telefonul selectat și cercul pe ambele dispozitive.</string>
 
-    <string name="archive_export">Exportă arhiva criptată</string>
+    <string name="archive_export">Creează arhiva criptată</string>
     <string name="archive_restore">Restaurează arhiva</string>
     <string name="archive_warning">Oricine are fișierul și cheia lui de recuperare poate citi contactele, istoricul și setările de feedback salvate, chiar și după ce ștergi originalele. Păstrează cheia separat.</string>
     <string name="archive_key">Cheie de recuperare</string>
     <string name="archive_store">Fișier salvat. Notează această cheie și păstreaz-o separat de fișier. Pact nu o poate arăta din nou. Dacă Pact se încuie înainte să păstrezi cheia, creează o arhivă nouă.</string>
-    <string name="archive_recorded">Am salvat cheia</string>
+    <string name="archive_recorded">Am păstrat cheia</string>
     <string name="archive_fresh">Introdu cheia pentru a restaura datele doar pentru citire pe o identitate nouă. Fă din nou asocierea cu fiecare contact. Cheile dispozitivului și permisiunile rămân pe vechiul telefon.</string>
     <string name="archive_digits">%1$s din 64 de caractere. Folosește 0–9 și a–f. Poți include spații.</string>
     <string name="archive_records">Date recuperate</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Mesajul nu a putut fi transferat. Verifică contactul selectat și termenul. Încearcă din nou cu un fișier.</string>
     <string name="qr_keep">Continuă să scanezi același set până sosesc toate părțile. Închiderea scanerului șterge toate părțile.</string>
     <string name="qr_send_help">Arată acest cod doar contactului selectat. Ține-l deschis până când celălalt telefon a citit toate părțile.</string>
-    <string name="paper_print">Salvează codurile QR de urgență ca PDF</string>
+    <string name="paper_print">Salvează copia de urgență pentru tipărire</string>
     <string name="paper_title">Pact  /  Revocare de urgență</string>
     <string name="paper_steps">Contacte → Gestionează dispozitivele și recuperarea → Scanează copia de urgență. Ține paginile împreună, în privat.</string>
     <string name="paper_warning">Oricine are aceste pagini poate trimite o revocare semnată a acestui telefon. Salvează PDF-ul offline, tipărește-l pe o imprimantă de încredere și scanează toate paginile pentru a verifica exemplarul. Păstrează-l separat de arhivă și de cheia de recuperare.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Cod prea lung. Introdu cel mult 256 de caractere.</string>
     <string name="archive_invalid_digit">Folosește doar cifrele 0–9 și literele mici a–f.</string>
     <string name="archive_extra">Cheia este prea lungă. Introdu exact 64 de caractere.</string>
-    <string name="pending_title">Reia operațiunile salvate</string>
     <string name="pending_failure">Pact nu a putut citi operațiunile salvate. Redeschide contactele și verifică din nou.</string>
     <string name="pending_empty">Nicio operațiune de reluat.</string>
     <string name="pending_note">Deschide o operațiune salvată pentru a-i verifica starea curentă. Pact nu trimite nimic automat.</string>

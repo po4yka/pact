@@ -131,12 +131,12 @@ class DirectoryRecreationTest {
         compose.runOnIdle { shown.unlock() }
         scrollTo("Manage devices and recovery")
         compose.onNodeWithText("Manage devices and recovery").performClick()
-        scrollTo("Export encrypted archive")
-        compose.onNodeWithText("Export encrypted archive").performClick()
+        scrollTo("Create encrypted archive")
+        compose.onNodeWithText("Create encrypted archive").performClick()
         compose
             .onNode(
                 hasAnyAncestor(isDialog()) and
-                    hasText("Export encrypted archive") and
+                    hasText("Create encrypted archive") and
                     hasClickAction(),
             )
             .performClick()
@@ -146,7 +146,7 @@ class DirectoryRecreationTest {
         RuntimeEnvironment.setQualifiers("w880dp-h120dp-land")
         controller.recreate()
         compose.waitForIdle()
-        compose.onNodeWithText("Export encrypted archive").assertDoesNotExist()
+        compose.onNodeWithText("Create encrypted archive").assertDoesNotExist()
         val result = Intent().setData(Uri.parse("content://missing/1"))
         compose.runOnIdle {
             controller
@@ -154,7 +154,7 @@ class DirectoryRecreationTest {
                 .activityResultRegistry
                 .dispatchResult(picker.requestCode, Activity.RESULT_OK, result)
         }
-        scrollTo("Export encrypted archive")
+        scrollTo("Create encrypted archive")
         val error = controller.get().getString(R.string.archive_failed)
         compose.waitUntil { compose.onAllNodes(hasText(error)).fetchSemanticsNodes().isNotEmpty() }
     }

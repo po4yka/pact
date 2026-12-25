@@ -41,7 +41,7 @@
                             }
                         }
                     } label: {
-                        Text(requestsText("Resume an exchange"))
+                        Text(requestsText("Continue exchange"))
                             .badge(tasks.count + blocked.count)
                     }
                     .accessibilityIdentifier("directory.recovery")

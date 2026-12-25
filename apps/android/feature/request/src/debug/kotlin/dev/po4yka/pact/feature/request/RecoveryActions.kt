@@ -25,11 +25,11 @@ internal fun RecoveryActions(model: InboxModel, book: ContactBook) {
     val journal = model.persistent as? RecoveryJournal ?: return
     val operation = retain(model, book) { DirectoryOperation(model, book) }
     var tasks by retain(book) { mutableStateOf<ImmutableList<RecoveryTask>?>(null) }
-    TransferButton(R.string.pending_title) {
+    TransferButton(R.string.remote_resume) {
         operation.run(R.string.pending_failure) { tasks = journal.recoveryTasks(book.devices) }
     }
     tasks?.let { list ->
-        DeviceTask(R.string.pending_title, { tasks = null }) {
+        DeviceTask(R.string.remote_resume, { tasks = null }) {
             Text(
                 stringResource(
                     if (list.isEmpty()) R.string.pending_empty else R.string.pending_note,

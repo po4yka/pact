@@ -77,7 +77,7 @@
     <string name="circle_apply">Varmenna ja estä</string>
     <string name="circle_failed">Päivitystä ei voitu varmentaa. Tarkista tiedosto, valittu puhelin ja piiri molemmilla laitteilla.</string>
 
-    <string name="archive_export">Vie salattu arkisto</string>
+    <string name="archive_export">Luo salattu arkisto</string>
     <string name="archive_restore">Palauta arkisto</string>
     <string name="archive_warning">Kuka tahansa, jolla on tiedosto ja sen palautusavain, voi lukea tallennetut yhteyshenkilöt, historian ja palauteasetukset, vaikka poistaisit alkuperäiset. Säilytä avain erikseen.</string>
     <string name="archive_key">Palautusavain</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Viestiä ei voitu siirtää. Tarkista valittu yhteyshenkilö ja määräaika. Yritä uudelleen tiedoston avulla.</string>
     <string name="qr_keep">Jatka saman sarjan skannaamista, kunnes kaikki osat ovat saapuneet. Skannerin sulkeminen tyhjentää kaikki osat.</string>
     <string name="qr_send_help">Näytä tämä koodi vain valitulle yhteyshenkilölle. Pidä se näkyvissä, kunnes toinen puhelin on lukenut kaikki osat.</string>
-    <string name="paper_print">Tallenna hätä-QR-koodit PDF:nä</string>
+    <string name="paper_print">Tallenna tulostettava hätäkopio</string>
     <string name="paper_title">Pact  /  Hätämitätöinti</string>
     <string name="paper_steps">Yhteystiedot → Hallitse laitteita ja palautusta → Skannaa hätäkopio. Pidä sivut yhdessä, salassa.</string>
     <string name="paper_warning">Kuka tahansa, jolla on nämä sivut, voi lähettää tämän puhelimen allekirjoitetun mitätöinnin. Tallenna PDF offline-tilaan, tulosta se luotetulla tulostimella ja tarkista kopio skannaamalla kaikki sivut. Säilytä se erillään arkistosta ja palautusavaimesta.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Koodi on liian pitkä. Anna enintään 256 merkkiä.</string>
     <string name="archive_invalid_digit">Käytä vain numeroita 0–9 ja pieniä kirjaimia a–f.</string>
     <string name="archive_extra">Avain on liian pitkä. Anna täsmälleen 64 merkkiä.</string>
-    <string name="pending_title">Jatka tallennettuja toimintoja</string>
     <string name="pending_failure">Pact ei voinut lukea tallennettuja toimintoja. Avaa yhteyshenkilöt uudelleen ja tarkista.</string>
     <string name="pending_empty">Ei jatkettavia toimintoja.</string>
     <string name="pending_note">Näet tallennetun toiminnon nykyisen tilan, kun avaat sen. Pact ei lähetä mitään automaattisesti.</string>

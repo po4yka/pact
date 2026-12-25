@@ -167,7 +167,7 @@
     <string name="pairing_stopped_again">Começar de novo</string>
     <string name="prompt_request">Assinar a solicitação</string>
     <string name="prompt_revocation">Assinar uma revogação de dispositivo</string>
-    <string name="payment_title">Conferir um pedido de pagamento</string>
+    <string name="payment_title">Pedido de pagamento</string>
     <string name="payment_local">Somente pré-visualização local. Use dados de exemplo. Este dispositivo não pode enviar nem assinar uma solicitação nesta compilação.</string>
     <string name="payment_question">Peça a %1$s que confirme que solicitou esta transferência. O Pact não movimenta dinheiro. Use somente dados de teste.</string>
     <string name="payment_error">O Pact não conseguiu conferir os dados. Revise o rascunho e tente de novo.</string>
@@ -182,9 +182,9 @@
     <string name="book_select">Selecione um dispositivo emparelhado para enviar e receber solicitações.</string>
     <string name="book_check_history">Destrancar e conferir o histórico</string>
     <string name="book_open">Abrir contatos salvos</string>
-    <string name="book_abandon">Fechar sem resposta</string>
+    <string name="book_abandon">Fechar sem responder</string>
     <string name="book_abandon_body">Fechar esta revisão neste celular? Não será possível responder depois. A outra pessoa não vai receber nenhuma decisão.</string>
-    <string name="book_cancel">Cancelar solicitação</string>
+    <string name="book_cancel">Cancelar a solicitação localmente</string>
     <string name="book_cancel_body">Este dispositivo vai rejeitar a resposta. O outro dispositivo ainda pode ver a solicitação.</string>
     <string name="book_selected">Selecionado</string>
     <string name="book_revoke">Bloquear este dispositivo</string>
@@ -221,7 +221,6 @@
     <string name="history_from">De %1$s · %2$s\n%3$s</string>
     <string name="history_to">Para %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Pedido de pagamento</string>
     <string name="history_check">Verificação de contato</string>
     <string name="history_pending">Resposta pendente</string>
     <string name="history_reviewing">Aguardando sua decisão</string>
@@ -309,12 +308,12 @@
     <string name="directory_ordinary">Solicitações padrão</string>
     <string name="directory_checks">Somente verificações de contato</string>
     <string name="directory_paused">Solicitações em pausa</string>
-    <string name="directory_query">Nome, nome local ou ID do dispositivo</string>
+    <string name="directory_query">Nome ou impressão digital de chave</string>
     <string name="directory_search">Buscar e filtrar</string>
     <string name="directory_applied">Selecionado — %1$s</string>
     <string name="directory_empty">Nenhum contato correspondente.</string>
     <string name="directory_reset">Limpar busca e filtros</string>
-    <string name="directory_details">Detalhes</string>
+    <string name="directory_details">Detalhes e histórico do contato</string>
     <string name="directory_history">Histórico deste dispositivo</string>
     <string name="alias_name">Nome local</string>
     <string name="alias_label">Nome local — %1$s</string>

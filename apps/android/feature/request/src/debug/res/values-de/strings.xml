@@ -77,12 +77,12 @@
     <string name="circle_apply">Verifizieren und blockieren</string>
     <string name="circle_failed">Die Aktualisierung konnte nicht verifiziert werden. Prüfen Sie die Datei, das ausgewählte Telefon und den Kreis auf beiden Geräten.</string>
 
-    <string name="archive_export">Verschlüsseltes Archiv exportieren</string>
+    <string name="archive_export">Verschlüsseltes Archiv erstellen</string>
     <string name="archive_restore">Archiv wiederherstellen</string>
     <string name="archive_warning">Wer die Datei und ihren Wiederherstellungsschlüssel hat, kann gespeicherte Kontakte, Verlauf und Feedback-Einstellungen lesen, auch nachdem Sie die Originale gelöscht haben. Bewahren Sie den Schlüssel getrennt auf.</string>
     <string name="archive_key">Wiederherstellungsschlüssel</string>
     <string name="archive_store">Datei gespeichert. Schreiben Sie diesen Schlüssel auf und bewahren Sie ihn getrennt von der Datei auf. Pact kann ihn nicht erneut anzeigen. Wird Pact gesperrt, bevor Sie den Schlüssel aufbewahrt haben, erstellen Sie ein neues Archiv.</string>
-    <string name="archive_recorded">Schlüssel ist gespeichert</string>
+    <string name="archive_recorded">Schlüssel ist aufbewahrt</string>
     <string name="archive_fresh">Geben Sie den Schlüssel ein, um schreibgeschützte Daten auf einer neuen Identität wiederherzustellen. Koppeln Sie sich mit jedem Kontakt neu. Geräteschlüssel und Berechtigungen bleiben auf dem alten Telefon.</string>
     <string name="archive_digits">%1$s von 64 Zeichen. Verwenden Sie 0–9 und a–f. Leerzeichen sind erlaubt.</string>
     <string name="archive_records">Wiederhergestellte Daten</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Die Nachricht konnte nicht übertragen werden. Prüfen Sie den ausgewählten Kontakt und die Frist. Versuchen Sie es erneut mit einer Datei.</string>
     <string name="qr_keep">Scannen Sie denselben Satz weiter, bis alle Teile angekommen sind. Beim Schließen des Scanners werden alle Teile gelöscht.</string>
     <string name="qr_send_help">Zeigen Sie diesen Code nur dem ausgewählten Kontakt. Lassen Sie ihn geöffnet, bis das andere Telefon alle Teile gelesen hat.</string>
-    <string name="paper_print">QR-Notfallcodes als PDF speichern</string>
+    <string name="paper_print">Druckbare Notfallkopie speichern</string>
     <string name="paper_title">Pact  /  Notfall-Widerruf</string>
     <string name="paper_steps">Kontakte → Geräte und Wiederherstellung verwalten → Notfallkopie scannen. Alles privat beisammenhalten.</string>
     <string name="paper_warning">Wer diese Seiten hat, kann einen signierten Widerruf dieses Telefons senden. Speichern Sie das PDF offline, drucken Sie es auf einem vertrauenswürdigen Drucker und scannen Sie alle Seiten, um die Kopie zu prüfen. Bewahren Sie sie getrennt vom Archiv und vom Wiederherstellungsschlüssel auf.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Code zu lang. Geben Sie höchstens 256 Zeichen ein.</string>
     <string name="archive_invalid_digit">Verwenden Sie nur die Ziffern 0–9 und die Kleinbuchstaben a–f.</string>
     <string name="archive_extra">Der Schlüssel ist zu lang. Geben Sie genau 64 Zeichen ein.</string>
-    <string name="pending_title">Gespeicherte Vorgänge fortsetzen</string>
     <string name="pending_failure">Pact konnte die gespeicherten Vorgänge nicht lesen. Öffnen Sie Ihre Kontakte erneut und prüfen Sie noch einmal.</string>
     <string name="pending_empty">Keine Vorgänge zum Fortsetzen.</string>
     <string name="pending_note">Öffnen Sie einen gespeicherten Vorgang, um seinen aktuellen Stand zu prüfen. Pact sendet nichts automatisch.</string>

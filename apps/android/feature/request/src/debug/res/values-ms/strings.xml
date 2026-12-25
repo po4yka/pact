@@ -77,7 +77,7 @@
     <string name="circle_apply">Tentusahkan dan sekat</string>
     <string name="circle_failed">Tidak dapat menentusahkan kemas kini. Periksa fail, telefon yang dipilih dan lingkaran pada kedua-dua peranti.</string>
 
-    <string name="archive_export">Eksport arkib yang disulitkan</string>
+    <string name="archive_export">Cipta arkib yang disulitkan</string>
     <string name="archive_restore">Pulihkan arkib</string>
     <string name="archive_warning">Sesiapa yang mempunyai fail dan kunci pemulihannya boleh membaca kenalan, sejarah dan tetapan maklum balas yang disimpan, walaupun selepas anda memadamkan yang asal. Simpan kunci itu secara berasingan.</string>
     <string name="archive_key">Kunci pemulihan</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">Tidak dapat memindahkan mesej. Periksa kenalan yang dipilih dan tarikh akhir. Cuba lagi dengan fail.</string>
     <string name="qr_keep">Terus imbas set yang sama sehingga semua bahagian tiba. Menutup pengimbas memadamkan semua bahagian.</string>
     <string name="qr_send_help">Tunjukkan kod ini hanya kepada kenalan yang dipilih. Biarkan ia terbuka sehingga telefon yang satu lagi membaca semua bahagian.</string>
-    <string name="paper_print">Simpan kod QR kecemasan sebagai PDF</string>
+    <string name="paper_print">Simpan salinan kecemasan untuk dicetak</string>
     <string name="paper_title">Pact  /  Penarikan balik kecemasan</string>
     <string name="paper_steps">Kenalan → Urus peranti dan pemulihan → Imbas salinan kecemasan. Simpan rapi dan sulit.</string>
     <string name="paper_warning">Sesiapa yang mempunyai halaman ini boleh menghantar penarikan balik bertandatangan bagi telefon ini. Simpan PDF di luar talian, cetak pada pencetak yang dipercayai dan imbas semua halaman untuk menyemak salinan. Simpannya berasingan daripada arkib dan kunci pemulihan.</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">Kod terlalu panjang. Masukkan sehingga 256 aksara.</string>
     <string name="archive_invalid_digit">Gunakan hanya digit 0–9 dan huruf kecil a–f.</string>
     <string name="archive_extra">Kunci terlalu panjang. Masukkan tepat 64 aksara.</string>
-    <string name="pending_title">Sambung semula operasi yang disimpan</string>
     <string name="pending_failure">Pact tidak dapat membaca operasi yang disimpan. Buka semula kenalan anda dan semak sekali lagi.</string>
     <string name="pending_empty">Tiada operasi untuk disambung semula.</string>
     <string name="pending_note">Buka operasi yang disimpan untuk menyemak keadaan semasanya. Pact tidak akan menghantar apa-apa secara automatik.</string>

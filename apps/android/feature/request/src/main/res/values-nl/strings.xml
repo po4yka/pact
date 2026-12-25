@@ -166,7 +166,7 @@
     <string name="pairing_stopped_again">Opnieuw beginnen</string>
     <string name="prompt_request">Het verzoek ondertekenen</string>
     <string name="prompt_revocation">Een apparaatintrekking ondertekenen</string>
-    <string name="payment_title">Een betaalverzoek controleren</string>
+    <string name="payment_title">Betaalverzoek</string>
     <string name="payment_local">Alleen een lokaal voorbeeld. Gebruik voorbeeldgegevens. Dit apparaat kan in deze build geen verzoek versturen of ondertekenen.</string>
     <string name="payment_question">Vraag %1$s om te bevestigen dat diegene om deze overschrijving heeft gevraagd. Pact verplaatst geen geld. Gebruik alleen testgegevens.</string>
     <string name="payment_error">Pact kon de gegevens niet controleren. Bekijk het concept en probeer het opnieuw.</string>
@@ -181,9 +181,9 @@
     <string name="book_select">Selecteer een gekoppeld apparaat om verzoeken te sturen en te ontvangen.</string>
     <string name="book_check_history">Ontgrendelen en geschiedenis controleren</string>
     <string name="book_open">Opgeslagen contacten openen</string>
-    <string name="book_abandon">Sluiten zonder antwoord</string>
+    <string name="book_abandon">Sluiten zonder te antwoorden</string>
     <string name="book_abandon_body">Deze controle op deze telefoon sluiten? Je kunt later niet meer antwoorden. De andere persoon ontvangt geen beslissing.</string>
-    <string name="book_cancel">Verzoek annuleren</string>
+    <string name="book_cancel">Verzoek lokaal annuleren</string>
     <string name="book_cancel_body">Dit apparaat wijst het antwoord dan af. Het andere apparaat kan het verzoek nog zien.</string>
     <string name="book_selected">Geselecteerd</string>
     <string name="book_revoke">Dit apparaat blokkeren</string>
@@ -220,7 +220,6 @@
     <string name="history_from">Van %1$s · %2$s\n%3$s</string>
     <string name="history_to">Aan %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
-    <string name="history_payment">Betaalverzoek</string>
     <string name="history_check">Contactcontrole</string>
     <string name="history_pending">Wacht op antwoord</string>
     <string name="history_reviewing">Wacht op jouw beslissing</string>
@@ -308,12 +307,12 @@
     <string name="directory_ordinary">Gewone verzoeken</string>
     <string name="directory_checks">Alleen contactcontroles</string>
     <string name="directory_paused">Verzoeken gepauzeerd</string>
-    <string name="directory_query">Naam, lokale naam of apparaat-ID</string>
+    <string name="directory_query">Naam of vingerafdruk</string>
     <string name="directory_search">Zoeken en filteren</string>
     <string name="directory_applied">Geselecteerd — %1$s</string>
     <string name="directory_empty">Geen contacten gevonden.</string>
     <string name="directory_reset">Zoekopdracht en filters wissen</string>
-    <string name="directory_details">Details</string>
+    <string name="directory_details">Contactdetails en geschiedenis</string>
     <string name="directory_history">Geschiedenis van dit apparaat</string>
     <string name="alias_name">Lokale naam</string>
     <string name="alias_label">Lokale naam — %1$s</string>

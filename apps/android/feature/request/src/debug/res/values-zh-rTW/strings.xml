@@ -77,7 +77,7 @@
     <string name="circle_apply">驗證並封鎖</string>
     <string name="circle_failed">無法驗證更新。請在兩支裝置上檢查檔案、選取的手機和圈。</string>
 
-    <string name="archive_export">匯出加密封存檔</string>
+    <string name="archive_export">建立加密封存檔</string>
     <string name="archive_restore">還原封存檔</string>
     <string name="archive_warning">任何持有此檔案及其復原金鑰的人，都能讀取已儲存的聯絡人、紀錄和回饋設定，即使你已刪除原始資料。請將金鑰分開保存。</string>
     <string name="archive_key">復原金鑰</string>
@@ -240,7 +240,7 @@
     <string name="qr_failed">無法傳輸訊息。請檢查選取的聯絡人和期限。改用檔案再試一次。</string>
     <string name="qr_keep">持續掃描同一組代碼，直到所有分段都收到。關閉掃描器會清除所有分段。</string>
     <string name="qr_send_help">只向選取的聯絡人出示此代碼。在另一支手機讀完所有分段前，請保持顯示。</string>
-    <string name="paper_print">將緊急 QR 碼儲存為 PDF</string>
+    <string name="paper_print">儲存可列印的緊急副本</string>
     <string name="paper_title">Pact  /  緊急撤銷</string>
     <string name="paper_steps">「聯絡人」→「管理裝置和復原」→「掃描緊急副本」。頁面請一併保密保管。</string>
     <string name="paper_warning">任何持有這些頁面的人都能傳送此手機的已簽署撤銷資料。請離線儲存 PDF，用受信任的印表機列印，並掃描所有頁面以檢查副本。請與封存檔和復原金鑰分開保存。</string>
@@ -306,7 +306,6 @@
     <string name="remote_length">代碼太長。最多輸入 256 個字元。</string>
     <string name="archive_invalid_digit">只能使用數字 0–9 和小寫字母 a–f。</string>
     <string name="archive_extra">金鑰太長。請輸入剛好 64 個字元。</string>
-    <string name="pending_title">繼續已儲存的作業</string>
     <string name="pending_failure">Pact 無法讀取已儲存的作業。請重新開啟聯絡人後再檢查一次。</string>
     <string name="pending_empty">沒有可繼續的作業。</string>
     <string name="pending_note">開啟已儲存的作業以查看目前狀態。Pact 不會自動傳送任何內容。</string>
