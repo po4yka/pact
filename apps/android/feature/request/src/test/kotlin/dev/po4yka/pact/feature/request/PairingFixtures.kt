@@ -223,7 +223,7 @@ internal class PairingSession(private val id: String) : RequestSession {
     private fun accept(packet: ByteArray, code: Int) {
         val text = packet.decodeToString()
         val sender = text.dropLast(1)
-        if (rejectPeer || text != "$sender$code" || (peer != null && peer != sender)) {
+        if (rejectPeer || text != "$sender$code" || sender != (peer ?: sender)) {
             throw RequestException(RequestFailure.Rejected)
         }
         peer = sender

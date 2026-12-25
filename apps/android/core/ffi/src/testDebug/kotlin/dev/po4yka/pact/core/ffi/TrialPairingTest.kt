@@ -15,6 +15,9 @@ import org.junit.Test
 
 private val PACKET = byteArrayOf(1, 2, 3)
 private const val PROMPTS = 6
+private const val THIRD_CODE = 3
+private const val FOURTH_CODE = 4
+private val RELATIONSHIP = byteArrayOf(9)
 
 class TrialPairingTest {
     private fun step(initiator: Boolean, stage: TrialPairingStage) =
@@ -62,8 +65,8 @@ class TrialPairingTest {
             TrialPairingStage.entries.map { step(initiator, it).toModel().shownCode }
         }
 
-        assertEquals(listOf(1, null, 3, null, PAIRING_CODES), codes(true))
-        assertEquals(listOf(2, null, 4, null, null), codes(false))
+        assertEquals(listOf(1, null, THIRD_CODE, null, PAIRING_CODES), codes(true))
+        assertEquals(listOf(2, null, FOURTH_CODE, null, null), codes(false))
         assertEquals(PairingStage.entries.size, TrialPairingStage.entries.size)
     }
 
@@ -71,22 +74,25 @@ class TrialPairingTest {
     fun theFirstTwoCodesAreOffersAndTheOthersAreConfirmations() {
         val kinds = (1..PAIRING_CODES).map(::pairingQrKind)
 
-        assertEquals(List(2) { QrKind.Offer } + List(3) { QrKind.Confirmation }, kinds)
+        assertEquals(
+            List(2) { QrKind.Offer } + List(PAIRING_CODES - 2) { QrKind.Confirmation },
+            kinds,
+        )
     }
 
     @Test
     fun theAnswerAboutThePersonNamesTheExactRelationship() {
-        val contact = SavedContact(byteArrayOf(9), "Phone", "id")
+        val contact = SavedContact(RELATIONSHIP, "Phone", "id")
         val replaced = PairingChoice.ReplaceContact(contact).toTrial()
         val changed = PairingChoice.ChangeRelationship(contact).toTrial()
 
         assertEquals(TrialPairingChoice.NewContact, PairingChoice.NewContact.toTrial())
         assertArrayEquals(
-            byteArrayOf(9),
+            RELATIONSHIP,
             (replaced as TrialPairingChoice.ReplaceContact).relationshipId,
         )
         assertArrayEquals(
-            byteArrayOf(9),
+            RELATIONSHIP,
             (changed as TrialPairingChoice.ChangeRelationship).relationshipId,
         )
     }

@@ -8,6 +8,7 @@ import java.security.KeyPair
 import java.security.KeyPairGenerator
 import java.security.Signature
 import java.security.spec.ECGenParameterSpec
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
@@ -95,7 +96,10 @@ class TrialPairingDeviceTest {
 }
 
 /** One phone with a journal that a restart of the session keeps. */
-private class TestPhone(private val name: String) {
+private class TestPhone(
+    private val name: String,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+) {
     private val store = MemoryStore()
     private val signer = TemporaryKeys()
 
@@ -103,7 +107,7 @@ private class TestPhone(private val name: String) {
         private set
 
     private fun open(): PersistentRequests =
-        requestSession({ signer }, Dispatchers.IO, { listOf(name) }, store) as PersistentRequests
+        requestSession({ signer }, dispatcher, { listOf(name) }, store) as PersistentRequests
 
     /** Runs [step], then starts the session again. The saved step must be the result of [step]. */
     suspend fun restarted(step: suspend PersistentRequests.() -> PairingProgress): PairingProgress {
