@@ -22,26 +22,26 @@ In the "Evidence" column, "vector" means a row in [protocol/vectors](../vectors/
 
 ## Attacks on pairing
 
-The [pairing registry](../schemas/pairing.md) is design only. The trial pairing has no signed key confirmation.
+The release crates implement the [pairing registry](../schemas/pairing.md), but no release application uses this code. The trial uses it with its own labels. The linked tests are Rust tests with their own data, not vectors.
 
 | Threat | Mechanism | Evidence | Gap |
 | --- | --- | --- | --- |
-| Man in the middle, or a substituted bundle | Each person scans the commitment of the other phone. The commitment covers the bundle hash | Vectors of the offers and the transcript fix the bytes only | Tamarin model and release decoder. A forwarded QR image defeats the scan |
-| Unknown key share: a party has a wrong view of the peer | The transcript contains both members, both bundles, both routes and the relationship. Both parties sign it | Design only | Tamarin model |
-| Binding of keys from different devices | One bundle hash covers all keys. The approval keys sign possession, and the capsule challenge proves the decryption key | Design only | Tamarin model and negative vectors |
-| Encryption treated as proof of the decryption key | A fresh secret challenge must come back inside a signed acknowledgment | Design only | Tamarin model of the challenge secrecy |
-| Reflection of a pairing message | Signed role, and rejection of an offer with an own value | Design only | Negative vectors |
-| A contact who claims the member value of another person | The device stops at a stored member value, unless the user selected that contact first. An added device must agree with the stored state, so a revoked device cannot bring its own state | Design only | The value is a claim. A user who selects "replace" for the wrong person gives away the contact, also when the offer has an unknown value. A person who does not know the victim sees no conflict. Negative vectors |
-| Permissions that the responder did not see | The confirmation carries the policy content, and the transcript contains its hash | Vector `initiator pairing confirmation` fixes the bytes only | Release implementation of the review screen |
-| A contact who claims the bundle of another person | Possession proofs of the management and approval keys | Design only | Tamarin model |
+| Man in the middle, or a substituted bundle | Each person scans the commitment of the other phone. The commitment covers the bundle hash | Vectors of the offers and the transcript fix the bytes only. [Offer tests](../../crates/pact-protocol/src/pairing/tests/offers.rs) for items that the commitment does not cover | Tamarin model. A forwarded QR image defeats the scan |
+| Unknown key share: a party has a wrong view of the peer | The transcript contains both members, both bundles, both routes and the relationship. Both parties sign it | [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs) for swapped routes, another relationship and another policy | Tamarin model |
+| Binding of keys from different devices | One bundle hash covers all keys. The approval keys sign possession, and the capsule challenge proves the decryption key | [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs) for a possession statement of the wrong key and for a wrong challenge | Tamarin model and negative vectors |
+| Encryption treated as proof of the decryption key | A fresh secret challenge must come back inside a signed acknowledgment | [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs) for a wrong challenge | Tamarin model of the challenge secrecy |
+| Reflection of a pairing message | Signed role, and rejection of an offer with an own value | [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs) for reflected messages and repeated offer values | Negative vectors |
+| A contact who claims the member value of another person | The device stops at a stored member value, unless the user selected that contact first. An added device must agree with the stored state, so a revoked device cannot bring its own state | [Contact tests](../../crates/pact-protocol/src/pairing/tests/contacts.rs) for stored members, devices and states | The value is a claim. A user who selects "replace" for the wrong person gives away the contact, also when the offer has an unknown value. A person who does not know the victim sees no conflict. Negative vectors |
+| Permissions that the responder did not see | The confirmation carries the policy content, and the transcript contains its hash | Vector `initiator pairing confirmation` fixes the bytes only. [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs) for another policy | Release implementation of the review screen |
+| A contact who claims the bundle of another person | Possession proofs of the management and approval keys | [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs) for a possession statement of the wrong key | Tamarin model |
 
 ## Attacks on trust changes
 
-The [trust registry](../schemas/trust.md) is design only. The current self-revocation code has an older form, with a different label and head, and its tests cover only that form.
+The release crates implement the identity state and the two policies of the [trust registry](../schemas/trust.md). The events are design only. The current self-revocation code has an older form, with a different label and head, and its tests cover only that form.
 
 | Threat | Mechanism | Evidence | Gap |
 | --- | --- | --- | --- |
-| Return to an old device list | Version, hash of the preceding state, and the pinned head in each request. Pairing gives the first state and policy | Vectors for the trust head. The [Stage B quorum tests](../../tools/compatibility/approval-exchange/src/quorum/tests.rs) cover one transition | Release implementation of the state. A restore of old local data stays a limit |
+| Return to an old device list | Version, hash of the preceding state, and the pinned head in each request. Pairing gives the first state and policy | Vectors for the trust head. The [Stage B quorum tests](../../tools/compatibility/approval-exchange/src/quorum/tests.rs) cover one transition | Release implementation of the events and of the version check. A restore of old local data stays a limit |
 | Two different states with one version | The hash of the state must agree. A conflict closes the exchange | Design only in the release | Negative vectors |
 | One stolen device admits or removes others | None in version 1: the threshold is 1. Only a device with management permission can do this | Stage B tests a [two-device quorum](../../tools/compatibility/approval-exchange/QUORUM.md), but version 1 has none | [Decision 13](../../docs/adr/0049-protocol-freeze.md#decisions). Give the management permission to as few devices as possible |
 | A carrier hides a revocation | None in the cryptography. The next request carries a newer head | The product tells the user about the limit ([§11.4](../../docs/ARCHITECTURE.md#114-limit-of-offline-revocation)) | A contact accepts the revoked device until it gets the event |
