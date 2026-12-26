@@ -35,7 +35,7 @@ fn rows(text: &str) -> Vec<[&str; 3]> {
 #[test]
 fn the_request_decoder_gives_the_outcome_of_each_vector() {
     let rows = rows(REQUESTS);
-    assert_eq!(rows.len(), 44);
+    assert_eq!(rows.len(), 49);
     for [name, outcome, bytes] in rows {
         let bytes = hex(bytes);
         let decoded = SignedRequest::decode(&bytes, crate::signed::LABEL);

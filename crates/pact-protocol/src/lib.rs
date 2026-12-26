@@ -38,7 +38,9 @@ pub use outcome::{
     ContactLink, Fact, FactStatus, IntentKind, ResponseResult, ResultContext, ResultFact,
 };
 pub use payment::{BankAccount, PaymentDetails, PaymentField};
-pub use request::{ApprovalRequest, CallChannel, ClaimIntent, Intent, RequiredProfiles};
+pub use request::{
+    ApprovalRequest, CallChannel, ClaimIntent, Intent, PaymentOpinion, RequiredProfiles,
+};
 pub use review::{
     AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, LocalReview, PaymentClaim,
     PermittedDecisions, PreparedApproval, Review, ReviewTerms, SessionBinding, TrustState,

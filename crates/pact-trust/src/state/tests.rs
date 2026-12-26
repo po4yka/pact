@@ -142,8 +142,13 @@ fn a_relationship_policy_permits_a_type_of_adr_0053_only_when_it_lists_it() {
         policy
     };
     let without = policy(&[1, 2, 3, 4, 5], &[1, 2]);
-    let with = policy(&[1, 2, 3, 4, 5, 7], &[1, 2]);
-    for (intent, deferred, permitted) in [(7, false, true), (7, true, false)] {
+    let with = policy(&[1, 2, 3, 4, 5, 7, 9], &[1, 2, 9]);
+    for (intent, deferred, permitted) in [
+        (7, false, true),
+        (7, true, false),
+        (9, false, true),
+        (9, true, true),
+    ] {
         assert!(!without.permits(intent, deferred), "{intent}");
         assert_eq!(with.permits(intent, deferred), permitted, "{intent}");
     }

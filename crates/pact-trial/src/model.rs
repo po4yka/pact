@@ -313,7 +313,9 @@ impl TryFrom<protocol::IntentKind> for TrialIntentKind {
             protocol::IntentKind::ActionApproval => Self::ActionApproval,
             protocol::IntentKind::DeviceAdmission => Self::DeviceAdmission,
             protocol::IntentKind::DeviceRevocation => Self::DeviceRevocation,
-            protocol::IntentKind::CallCheck => return Err(Rejected),
+            protocol::IntentKind::CallCheck | protocol::IntentKind::PaymentOpinion => {
+                return Err(Rejected);
+            }
         })
     }
 }
@@ -378,7 +380,9 @@ impl TryFrom<&protocol::PreparedApproval> for TrialReview {
             .ok_or(Rejected)?;
         let terms = match &review.terms {
             protocol::ReviewTerms::ContactCheck => TrialReviewTerms::ContactCheck,
-            protocol::ReviewTerms::CallCheck(_) => return Err(Rejected),
+            protocol::ReviewTerms::CallCheck(_) | protocol::ReviewTerms::PaymentOpinion(_) => {
+                return Err(Rejected);
+            }
             protocol::ReviewTerms::ActionApproval(action) => TrialReviewTerms::ActionApproval {
                 action: action.into(),
             },

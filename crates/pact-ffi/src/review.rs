@@ -238,7 +238,8 @@ fn terms(terms: &CoreReviewTerms) -> Result<ReviewTerms, PactError> {
         CoreReviewTerms::ActionApproval(_)
         | CoreReviewTerms::DeviceAdmission(_)
         | CoreReviewTerms::DeviceRevocation(_)
-        | CoreReviewTerms::CallCheck(_) => return Err(PactError::UnsupportedCapability),
+        | CoreReviewTerms::CallCheck(_)
+        | CoreReviewTerms::PaymentOpinion(_) => return Err(PactError::UnsupportedCapability),
     })
 }
 

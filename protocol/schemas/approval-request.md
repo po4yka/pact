@@ -54,10 +54,11 @@ Intent type. Values 1 to 6 are in the order of [ARCHITECTURE.md §7.1](../../doc
 | 5 | `device_revocation` | Supported |
 | 6 | `recovery_approval` | Rejected: not implemented |
 | 7 | `call_check` | Supported |
+| 9 | `payment_opinion` | Supported |
 
 Decision: 1 is `approve`, 2 is `decline`.
 
-Freshness policy ([ARCHITECTURE.md §9.3](../../docs/ARCHITECTURE.md#93-time-and-freshness)): 1 is interactive, 2 is deferred. In the [trial applications](../../docs/adr/0045-device-continuity.md#deferred-checks-and-claims), a contact check or payment claim can use the 24-hour option. The default is five minutes. Family actions and device proposals always use the interactive option. A `call_check` also is interactive only: the decoder rejects a `call_check` with the deferred option.
+Freshness policy ([ARCHITECTURE.md §9.3](../../docs/ARCHITECTURE.md#93-time-and-freshness)): 1 is interactive, 2 is deferred. In the [trial applications](../../docs/adr/0045-device-continuity.md#deferred-checks-and-claims), a contact check or payment claim can use the 24-hour option. The default is five minutes. Family actions and device proposals always use the interactive option. A `call_check` also is interactive only: the decoder rejects a `call_check` with the deferred option. A `payment_opinion` can use either option.
 
 Profile: 1 is `Pact-Sign-1`, 2 is `Pact-Seal-2`, 3 is `Pact-Vault-1`, in the order of `ProfileId::ALL`. A request can require only the profiles of the table above.
 
@@ -127,3 +128,16 @@ The requester asks: are you in a call of this kind with me? An approval means "I
 | Key | Field | Type | Rule |
 | ---: | --- | --- | --- |
 | 1 | `channel` | unsigned integer | 1 for a voice call, 2 for a video call |
+
+### Payment opinion
+
+The requester asks a person who is not the one that asks for the money: do you object to this transfer? An approval means "I read these terms and do not object to this transfer". It is an opinion. It gives no permission, it does not show that the request for money is real, and the requester makes the decision. A screen MUST show it as neutral, not as a success. A decline advises against the transfer and does not prove fraud. The application tells the user to select a different person, but Pact cannot check this, because `claimed_requester` is text.
+
+| Key | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 1 | `amount_minor` | unsigned integer | As in `claim_confirmation` |
+| 2 | `currency` | text | As in `claim_confirmation` |
+| 3 | `beneficiary` | map | The beneficiary map |
+| 4 | `purpose` | text | Critical text |
+| 5 | `claimed_requester` | text | Who asks for the money, in the words of the requester. Critical text of at most 128 UTF-8 bytes without initial or final whitespace |
+| 6 | `formatting_rules` | unsigned integer | Exactly 1 |

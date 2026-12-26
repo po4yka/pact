@@ -34,6 +34,8 @@ const CURRENCY_CODE_LEN: usize = 3;
 
 const REQUEST_FIELDS: u64 = 19;
 const CLAIM_FIELDS: u64 = 8;
+const OPINION_FIELDS: u64 = 6;
+const LABEL_MAX_LEN: usize = 128;
 const BENEFICIARY_FIELDS: u64 = 3;
 
 const CONTACT_CHECK: u64 = 1;
@@ -43,6 +45,7 @@ const DEVICE_ADMISSION: u64 = 4;
 const DEVICE_REVOCATION: u64 = 5;
 const RECOVERY_APPROVAL: u64 = 6;
 const CALL_CHECK: u64 = 7;
+const PAYMENT_OPINION: u64 = 9;
 
 const CHANNEL_VOICE: u64 = 1;
 const CHANNEL_VIDEO: u64 = 2;
@@ -117,6 +120,9 @@ pub enum Intent {
     /// "I am in a call of this kind with the requester". It does not identify
     /// the person in the call. Interactive only.
     CallCheck(CallChannel),
+    /// "I read these terms and do not object to this transfer". It is an
+    /// opinion and gives no permission.
+    PaymentOpinion(PaymentOpinion),
 }
 
 /// The kind of the call of a `call_check`.
@@ -139,6 +145,7 @@ impl Intent {
             Self::DeviceAdmission(_) => DEVICE_ADMISSION,
             Self::DeviceRevocation(_) => DEVICE_REVOCATION,
             Self::CallCheck(_) => CALL_CHECK,
+            Self::PaymentOpinion(_) => PAYMENT_OPINION,
         }
     }
 }
@@ -153,6 +160,18 @@ pub struct ClaimIntent {
     pub payer: MemberReference,
     /// The terms of the payment request.
     pub claim: PaymentClaim,
+}
+
+/// The terms of a `payment_opinion`: a transfer that somebody asks the
+/// requester to make.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct PaymentOpinion {
+    /// The terms of the transfer.
+    pub claim: PaymentClaim,
+    /// Who asks for the money, in the words of the requester. It has at most
+    /// 128 bytes without an initial or final whitespace. Pact cannot check
+    /// it.
+    pub claimed_requester: CriticalText,
 }
 
 impl ApprovalRequest {
@@ -304,6 +323,7 @@ fn read_intent(
         DEVICE_REVOCATION => crate::DeviceTarget::read(r).map(Intent::DeviceRevocation),
         RECOVERY_APPROVAL => Err(ErrorCategory::UnsupportedCapability),
         CALL_CHECK => read_call_check(r),
+        PAYMENT_OPINION => read_opinion(r).map(Intent::PaymentOpinion),
         _ => Err(ErrorCategory::MalformedInput),
     }
 }
@@ -331,23 +351,51 @@ fn read_claim(
     let payer = MemberReference::from_bytes(field(r, 3)?.fixed()?);
     let amount_minor = field(r, 4)?.uint()?;
     let currency_code = field(r, 5)?.text(CURRENCY_CODE_LEN)?;
-    field(r, 6)?.map(BENEFICIARY_FIELDS)?;
+    let beneficiary = read_beneficiary(field(r, 6)?)?;
+    let purpose = CriticalText::new(field(r, 7)?.text(CriticalText::MAX_LEN)?.to_owned())?;
+    field(r, 8)?.require(FORMATTING_RULES_V1)?;
+    Ok(ClaimIntent {
+        payer,
+        claim: payment_terms(amount_minor, currency_code, beneficiary, purpose)?,
+    })
+}
+
+fn read_opinion(r: &mut Reader<'_>) -> Result<PaymentOpinion, ErrorCategory> {
+    r.map(OPINION_FIELDS)?;
+    let amount_minor = field(r, 1)?.uint()?;
+    let currency_code = field(r, 2)?.text(CURRENCY_CODE_LEN)?;
+    let beneficiary = read_beneficiary(field(r, 3)?)?;
+    let purpose = CriticalText::new(field(r, 4)?.text(CriticalText::MAX_LEN)?.to_owned())?;
+    let claimed_requester = CriticalText::new(field(r, 5)?.text(LABEL_MAX_LEN)?.to_owned())?;
+    field(r, 6)?.require(FORMATTING_RULES_V1)?;
+    Ok(PaymentOpinion {
+        claim: payment_terms(amount_minor, currency_code, beneficiary, purpose)?,
+        claimed_requester,
+    })
+}
+
+fn read_beneficiary(r: &mut Reader<'_>) -> Result<(BankAccount, CriticalText), ErrorCategory> {
+    r.map(BENEFICIARY_FIELDS)?;
     field(r, 1)?.require(BENEFICIARY_BANK_ACCOUNT)?;
     let account = BankAccount::new(field(r, 2)?.text(BankAccount::MAX_LEN)?.to_owned())?;
     let payee_name = CriticalText::new(field(r, 3)?.text(CriticalText::MAX_LEN)?.to_owned())?;
-    let purpose = CriticalText::new(field(r, 7)?.text(CriticalText::MAX_LEN)?.to_owned())?;
-    field(r, 8)?.require(FORMATTING_RULES_V1)?;
+    Ok((account, payee_name))
+}
+
+fn payment_terms(
+    amount_minor: u64,
+    currency_code: &str,
+    (account, payee_name): (BankAccount, CriticalText),
+    purpose: CriticalText,
+) -> Result<PaymentClaim, ErrorCategory> {
     let rules = FormattingRules::V1;
     let currency = Currency::from_code(currency_code, rules)?;
-    Ok(ClaimIntent {
-        payer,
-        claim: PaymentClaim {
-            amount: Amount::new(amount_minor, currency)?,
-            rules,
-            payee_name,
-            payment_details: PaymentDetails::BankAccount(account),
-            purpose,
-        },
+    Ok(PaymentClaim {
+        amount: Amount::new(amount_minor, currency)?,
+        rules,
+        payee_name,
+        payment_details: PaymentDetails::BankAccount(account),
+        purpose,
     })
 }
 
@@ -382,6 +430,7 @@ fn write_intent(
         Intent::ClaimConfirmation(claim) => write_claim(w, claim, responder),
         Intent::ActionApproval(action) => action.write(w),
         Intent::DeviceAdmission(device) | Intent::DeviceRevocation(device) => device.write(w),
+        Intent::PaymentOpinion(opinion) => write_opinion(w, opinion),
         Intent::CallCheck(channel) => {
             w.map(1)?;
             key(w, 1)?.uint(match channel {
@@ -399,19 +448,43 @@ fn write_claim(
 ) -> Result<(), ErrorCategory> {
     let ClaimIntent { payer, claim } = terms;
     let FormattingRules::V1 = claim.rules;
-    let PaymentDetails::BankAccount(account) = &claim.payment_details;
     w.map(CLAIM_FIELDS)?;
     key(w, 1)?.bytes(responder.as_bytes())?;
     key(w, 2)?.uint(STATEMENT_REQUESTED_TRANSFER)?;
     key(w, 3)?.bytes(payer.as_bytes())?;
     key(w, 4)?.uint(claim.amount.minor())?;
     key(w, 5)?.text(claim.amount.currency().code())?;
-    key(w, 6)?.map(BENEFICIARY_FIELDS)?;
-    key(w, 1)?.uint(BENEFICIARY_BANK_ACCOUNT)?;
-    key(w, 2)?.text(account.as_str())?;
-    key(w, 3)?.text(claim.payee_name.as_str())?;
+    w.uint(6)?;
+    write_beneficiary(w, claim)?;
     key(w, 7)?.text(claim.purpose.as_str())?;
     key(w, 8)?.uint(FORMATTING_RULES_V1)
+}
+
+fn write_opinion(w: &mut Writer, opinion: &PaymentOpinion) -> Result<(), ErrorCategory> {
+    let PaymentOpinion {
+        claim,
+        claimed_requester,
+    } = opinion;
+    let FormattingRules::V1 = claim.rules;
+    if !crate::action::valid_label(claimed_requester) {
+        return Err(ErrorCategory::MalformedInput);
+    }
+    w.map(OPINION_FIELDS)?;
+    key(w, 1)?.uint(claim.amount.minor())?;
+    key(w, 2)?.text(claim.amount.currency().code())?;
+    w.uint(3)?;
+    write_beneficiary(w, claim)?;
+    key(w, 4)?.text(claim.purpose.as_str())?;
+    key(w, 5)?.text(claimed_requester.as_str())?;
+    key(w, 6)?.uint(FORMATTING_RULES_V1)
+}
+
+fn write_beneficiary(w: &mut Writer, claim: &PaymentClaim) -> Result<(), ErrorCategory> {
+    let PaymentDetails::BankAccount(account) = &claim.payment_details;
+    w.map(BENEFICIARY_FIELDS)?;
+    key(w, 1)?.uint(BENEFICIARY_BANK_ACCOUNT)?;
+    key(w, 2)?.text(account.as_str())?;
+    key(w, 3)?.text(claim.payee_name.as_str())
 }
 
 /// Requires the key of the next field and returns the reader for its value.

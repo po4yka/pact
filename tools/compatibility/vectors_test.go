@@ -194,6 +194,16 @@ func requestVectors() []vector {
 	channel := func(value uint64) []byte { return numbered([][]byte{cborUint(value)}) }
 	deferredCall := requestFields(7, channel(1))
 	deferredCall[14] = cborUint(2)
+	opinion := func(kind uint64, requester string) [][]byte {
+		return [][]byte{
+			cborUint(50_000), tstr("GEL"),
+			numbered([][]byte{cborUint(kind), tstr("GE29NB0000000101904917"), tstr("Nino Beridze")}),
+			tstr("Rent for December"), tstr(requester), cborUint(1),
+		}
+	}
+	caller := opinion(1, "Caller from the bank")
+	deferredOpinion := requestFields(9, numbered(caller))
+	deferredOpinion[14] = cborUint(2)
 	return []vector{
 		{"contact check", "ok", valid},
 		{"payment claim", "ok", claim(50_000, "Nino Beridze")},
@@ -239,6 +249,11 @@ func requestVectors() []vector {
 		{"unknown call channel", "malformed", typed(7, channel(3))},
 		{"call check without a channel", "malformed", typed(7, empty)},
 		{"deferred call check", "malformed", array(requestParts(numbered(deferredCall))...)},
+		{"payment opinion", "ok", typed(9, numbered(caller))},
+		{"deferred payment opinion", "ok", array(requestParts(numbered(deferredOpinion))...)},
+		{"unknown beneficiary kind in an opinion", "malformed", typed(9, numbered(opinion(2, "Caller from the bank")))},
+		{"claimed requester above its limit", "malformed", typed(9, numbered(opinion(1, strings.Repeat("a", 129))))},
+		{"payment opinion without formatting rules", "malformed", typed(9, numbered(caller[:5]))},
 	}
 }
 

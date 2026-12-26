@@ -67,6 +67,13 @@ fn valid_minute(text: &str) -> bool {
         && number(14..16) < 60
 }
 
+/// The rule of a short label: at most 128 UTF-8 bytes without an initial or
+/// final whitespace.
+pub(crate) fn valid_label(text: &CriticalText) -> bool {
+    let value = text.as_str();
+    value.len() <= 128 && value.trim() == value
+}
+
 impl FamilyAction {
     /// Checks the scope of the action before a preview or a signature.
     ///
@@ -74,12 +81,7 @@ impl FamilyAction {
     ///
     /// Rejects an invalid UTC minute or a label outside the field rules.
     pub fn validate(&self) -> Result<(), ErrorCategory> {
-        if !valid_minute(&self.at_utc)
-            || [&self.subject, &self.place].iter().any(|text| {
-                let value = text.as_str();
-                value.len() > 128 || value.trim() != value
-            })
-        {
+        if !valid_minute(&self.at_utc) || !valid_label(&self.subject) || !valid_label(&self.place) {
             return Err(MalformedInput);
         }
         Ok(())

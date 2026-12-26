@@ -8,7 +8,7 @@ use pact_types::{
 use super::{exchange, now, signed_fields};
 use crate::binding::LocalTime;
 use crate::request::Intent;
-use crate::request::tests::{claim_intent, request};
+use crate::request::tests::{claim_intent, opinion, request};
 use crate::signed::tests::object;
 use crate::text::CriticalText;
 use crate::{
@@ -44,10 +44,16 @@ fn prepare(object: SignedRequest) -> (PreparedApproval, crate::binding::Addresse
 
 #[test]
 fn shows_the_terms_of_each_type_of_adr_0053() {
-    for (intent, terms) in [(
-        Intent::CallCheck(CallChannel::Video),
-        ReviewTerms::CallCheck(CallChannel::Video),
-    )] {
+    for (intent, terms) in [
+        (
+            Intent::CallCheck(CallChannel::Video),
+            ReviewTerms::CallCheck(CallChannel::Video),
+        ),
+        (
+            Intent::PaymentOpinion(opinion()),
+            ReviewTerms::PaymentOpinion(opinion()),
+        ),
+    ] {
         let (prepared, _) = prepare(SignedRequest {
             request: request(intent),
             ..object()

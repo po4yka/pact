@@ -11,7 +11,7 @@ use super::super::{bundle, object, signatures};
 use super::response::proof;
 use super::{now, policy, routes, signed_fields};
 use crate::binding::{AddressedRequest, ApprovalPolicy, LocalTime, Route};
-use crate::request::tests::{claim_intent, request};
+use crate::request::tests::{claim_intent, opinion, request};
 use crate::request::{CallChannel, Intent};
 use crate::response::{Payload, Received, ReplyPins};
 use crate::{
@@ -205,7 +205,13 @@ fn a_decline_is_a_confirmed_meaning_and_never_an_approval() {
 #[test]
 #[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn the_meaning_names_each_type_of_adr_0053() {
-    for (intent, kind) in [(Intent::CallCheck(CallChannel::Voice), IntentKind::CallCheck)] {
+    for (intent, kind) in [
+        (Intent::CallCheck(CallChannel::Voice), IntentKind::CallCheck),
+        (
+            Intent::PaymentOpinion(opinion()),
+            IntentKind::PaymentOpinion,
+        ),
+    ] {
         let object = SignedRequest {
             request: request(intent),
             ..object()
