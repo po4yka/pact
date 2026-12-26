@@ -105,6 +105,105 @@ Use [ADR-052](adr/0052-trust-and-offline-recovery.md) and the [user guide](USER-
 | P4.5 | Check directory labels for in-person, introduced and remote contacts. Open the shortcut while locked. Test the count off, on, after a reply, on expiry and on lock. Check notification denial, a dismissed alert and launcher behavior. | No shortcut signs or selects a contact. Only incoming reviews contribute to the count. Record number, dot or no badge. Verify that the option resets on lock. |
 | P4.6 | Send a payment and a signed refusal by animated QR. Repeat with camera denial, interrupted and repeated frames, the wrong message type and replay by file. | A wrong frame cannot change the decoded message. Restarting the scanner clears the partial set. The reply matches the terms and a replay gives no second decision. |
 
+## Call check delivery time
+
+ADR-053 (candidate) proposes the type `call_check`: "are you in this call with me now?". The request must reach the other phone, and the signed answer must come back, while the request is open. This procedure measures that time. No build has `call_check`. Use the interactive **contact check** of the trial build as the substitute. It has the same two signatures from each phone, the same five-minute limit and the same carriers. It has no `channel` field and no question about a call on the review screen.
+
+Read the [decision rule](#decision-rule) before the first counted run. Do not change the procedure or the rule after that run.
+
+The five minutes start when the requester taps **Send a contact check**, before the system prompts and before the signature. Thus this plan measures from the tap (A0). It also gives the time from the signature (A1).
+
+### Set up the call check runs
+
+1. Use two people and two phones: one iPhone and one Android phone. The owner is one of the people. The requester sends the check, and the responder answers it. Do each direction: the iPhone asks the Android phone, and the Android phone asks the iPhone. A run with one person on both phones does not count.
+2. Install the main app, Debug with trial support, from one commit on both phones. Set the date and time to automatic. Use invented data. [Pair in person](USER-GUIDE.md#pair-two-phones-in-person) one time.
+3. Select one messenger that the two people know. Make a test chat between the two phones. Keep notifications on and Do Not Disturb off.
+4. Turn mobile data on and Wi-Fi off on both phones.
+5. Call from the requester phone to the responder phone with a cellular voice call. If a phone has no SIM, use a voice call of the messenger for all runs, and record that the result applies to this kind of call only.
+6. Put the two people in different rooms, so that they hear each other only through the call. The runs with Bluetooth and QR codes are the exception: the two people sit together.
+7. Point one camera at each phone. Use any third device that records video. The video is the clock. Do not use screen recording: Pact locks on iPhone and hides its screen on Android.
+8. On each phone, send a contact check, remove Pact from the recent apps and open Pact again. The request must still be open. If it is closed, stop, record the defect and do not start the counted runs ([ADR-039](adr/0039-persistent-requests.md)).
+9. Do one practice run for each carrier in each direction. Do not count it.
+
+### Carriers and conditions
+
+| Case | Carrier | Send | Receive |
+| --- | --- | --- | --- |
+| CC1 | Text in the messenger | iPhone: **Send as text**. Android: **Share text**. Select the test chat | Copy the whole message, open **Requests** and unlock the saved contacts. iPhone: use the paste button at **Paste from a message**. Android: select **Paste from a message**. On Android, you can instead share the message to Pact and select **Open shared data**: select one of the two paths before the first counted run |
+| CC2 | `.pact` file in the messenger | **Share a .pact file**. Select the test chat | Open the file from the messenger with Pact |
+| CC3 | Bluetooth LE | [Bluetooth transfer](USER-GUIDE.md#transfer-a-request-or-reply): the Android phone shows the code and the iPhone scans it | Keep Pact open on both phones |
+| CC4 | QR codes | iPhone: **Show QR codes**. Android: **Show QR code** | Scan the request or the reply QR code |
+
+After you paste text or open a file, select **Check message** when Pact asks. No other carrier exists in the trial. An iCloud alert carries no request and no reply.
+
+Each run is in one of two positions. **Ear:** each person holds the phone at the ear when they do not operate it. **Speaker:** each person uses the speaker and can operate the phone while they talk.
+
+| Case | Positions | Directions | Counted runs |
+| --- | --- | --- | --- |
+| CC1 | 5 at the ear and 5 on the speaker in each direction | Both | 20 |
+| CC2 | 5 at the ear and 5 on the speaker in each direction | Both | 20 |
+| CC3 | 3 at the ear in each direction, in one room, during the call | Both | 6, for reference only |
+| CC4 | 3 at the ear in each direction, in one room, during the call | Both | 6, for reference only |
+
+### Do one run
+
+1. Start with both phones locked and Pact removed from the recent apps. Start both cameras.
+2. The requester calls. The responder answers and does not unlock the phone. Both take the position of the run.
+3. The requester unlocks the phone, opens Pact, opens **Requests**, unlocks the saved contacts and selects the other phone.
+4. The requester taps **Send a contact check**, completes the system prompts and sends the request with the carrier of the run. Do not select the 24-hour check.
+5. The requester says "I sent you a check in Pact" and nothing more about the steps. For CC1 and CC2, the requester then removes Pact from the recent apps.
+6. The responder gets the message, brings it into Pact, checks the sender, approves, confirms and completes the system prompts. The responder sends the answer with the same carrier. The requester does not help.
+7. The requester brings the answer into Pact, and unlocks the phone and the saved contacts when Pact asks. Wait until the result, an error or the end of the request.
+8. Stop the cameras and end the call. If the request is still open, cancel it.
+
+### What to read on the video
+
+| Point | Video | What you see |
+| --- | --- | --- |
+| A0 | Requester | The tap on **Send a contact check** |
+| A1 | Requester | The screen **Send the request** appears: the request is signed |
+| A2 | Requester | The message shows as sent in the messenger |
+| B1 | Responder | The question "The device above asks for a contact check" appears |
+| B2 | Responder | The screen **Answer signed** appears |
+| B3 | Responder | The answer shows as sent in the messenger |
+| A4 | Requester | The result appears with "The device answered the contact check" |
+
+For CC3 and CC4, read A0, A1, B1, B2 and A4 only. Calculate T = A4 − A0 (the time against the limit), A4 − A1 (the time from the signature) and P = (A1 − A0) + (B2 − B1) (the time of the signing and review steps, which no carrier removes). Each difference uses one video, so the cameras need no common clock.
+
+The trial build cannot show T or A4 − A1. The countdown of an open request shows whole minutes, and the history shows the creation time to the minute. The result of an interactive request shows no delay, because Rust gives the delay for a deferred request only (`freshness` in `crates/pact-protocol/src/outcome.rs`). The smallest change that shows T is to give this delay for an interactive request too, without a change of its status, and to show it on the result screen of both apps. That time starts at A0. Pact keeps no time of the signature, so A1 comes from the video. This plan does not need that change.
+
+### Record the runs
+
+Record one time: date and commit, both phone models and OS versions, the network type that each phone shows, the messenger and its version, the kind of call and the number of system prompts on each phone. Then record one line for each counted run.
+
+| Run | Case | Direction | Position | A1 − A0 | A2 − A1 | B2 − B1 | B3 − B2 | A4 − A1 | T | P | Result and first unexpected step |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+The videos show fingerprints, QR codes and request data. Keep them out of the repository and out of issues. Delete them after you read the times.
+
+### Decision rule
+
+A run **succeeds** when the requester sees "The device answered the contact check" and T is 240 s or less. Each other end is a **miss**: a slower result, an expired request, a refused message, an error, a crash, or a lock that ends the attempt. Repeat a run only if the call dropped before A0 or a camera did not record. Do not remove a run for a different reason.
+
+Apply the first row that matches.
+
+| Outcome of the 40 counted runs of CC1 and CC2 | Decision |
+| --- | --- |
+| A counted run is missing | No result. The measurement does not permit `call_check` |
+| All 20 runs of CC1 succeed, or all 20 runs of CC2 succeed | Pass. The measurement permits `call_check` with the five-minute limit and the carrier that passed |
+| Not a pass, and the median P of the 40 runs is less than 120 s | Not a pass. The time goes mostly outside the signing and review steps. The owner selects a faster carrier, and the freeze waits for it, or starts with `payment_opinion` |
+| Not a pass, and the median P of the 40 runs is 120 s or more | Not a pass. Start with `payment_opinion`. A faster carrier alone is not likely to change the result |
+
+The limit of 300 s is the lifetime of an interactive request in Rust. The other numbers are choices of this plan, and no measurement supports them:
+
+- **240 s** keeps 60 s in reserve for a first use, surprise and a worse network.
+- **20 runs for each carrier.** When 20 of 20 succeed, at least 86 of 100 runs of the same kind would succeed, with 95% confidence. The runs use the same two people and phones and are not independent, so the real share can be lower. One miss fails the carrier.
+- **One carrier for both directions.** The two people need one method that works for each of them.
+- **CC3 and CC4 do not count.** They need the two phones in one place, where no call check is necessary. Their times show the exchange when delivery takes almost no time.
+- **120 s** is half of 240 s: the other half remains for delivery and for the steps around it.
+
+A pass is necessary and not sufficient. The two people practise, and the responder expects a check. This plan does not measure a video call, a remote contact, two phones of one platform or a first use. A pass is no evidence for these.
+
 ## Evidence for each run
 
 Record one line per case, direction and variant. Use **Pass**, **Fail**, **Blocked** or **Not run**. For a failure, give the first unexpected step and a link to the issue. For a blocked case, give the missing prerequisite. Preserve the previous result when you retest.
