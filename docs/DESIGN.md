@@ -120,6 +120,7 @@ The B4 mark (“Взмах”) shows a sheet of paper with a split seal. The sea
 
 - Use muted blue only in the artwork. Keep the system controls and status colors of [§2.1](#21-color).
 - On iOS, use the Icon Composer document `apps/ios/Pact/AppIcon.icon`. The paper and ink have separate layers. The upper and lower pieces in `PactDesign/Mark.xcassets` have light and dark variants. The paper tilts 8 degrees. In the tinted appearance, use white for the paper and black for the ink and background before the system applies the tint. Check both strokes at 20 pt at 2× and 3×.
+- On iOS, the debug, beta and release candidate builds show the outlines of the mark on graph paper: blue for debug, orange with the badge BETA, and violet with the badge RC. The App Store build uses only `AppIcon.icon`. When the artwork changes, draw these icons again with `apps/ios/build-icons.sh`.
 - On Android, the paper tilts 5 degrees. The adaptive icon has a white background, two paper colors (`#C0D4EB` and `#A6C2E0`), and a blue seal (`#476F9E`). Keep the artwork inside the 66 dp circle on the 108 dp grid. Use the monochrome cut for themed icons, the open shortcut, and the request notification.
 - During code comparison, show the active half at full opacity and the other half at 52% opacity. At rest, show both halves at full opacity.
 - Keep the cut open at rest and in motion. Use a narrower gap on dark screens. Move the paper and its ink together. On Android, start the horizontal movement more slowly than the vertical movement.
