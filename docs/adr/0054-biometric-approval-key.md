@@ -2,7 +2,7 @@
 
 # ADR-054: Optional biometric approval key
 
-- Status: Draft. On 26 December 2026 the project owner decided that version 1 gets the key ([question 1](#questions-for-the-owner)). Questions 2 to 5 are open. No build implements the key, and no device test ran for it. Questions 3 and 5 need an answer before step 4 of the [protocol freeze](0049-protocol-freeze.md#how-to-freeze).
+- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. No build implements the key, and no device test ran for it.
 - Date: 2026-12-26
 - Register: no row yet. [Text for other documents](#text-for-other-documents) has the row for ARCHITECTURE.md §20.
 
@@ -16,7 +16,7 @@ The current rule keeps the keys usable after a change of the biometrics. This re
 
 The question has a time limit. The pairing has to carry the new key, and the pairing bytes are part of the freeze.
 
-## Recommendation
+## Decision
 
 Version 1 gets an optional **biometric key**: a second approval signing bundle that works only with the current biometric set.
 
@@ -46,7 +46,7 @@ It does not show these things:
 
 ## Design
 
-The owner decided that version 1 gets the key. The details in this section are the proposal of this record, and the answers to questions 2 to 5 can change them.
+The [owner decisions](#questions-for-the-owner) fix that version 1 gets the key, the separate action that approves with the ordinary key, the limit of the remote pairing, no refusal rule in version 1, and no biometric key for admission and revocation. The other details of this section are the proposal of this record.
 
 ### The key
 
@@ -187,15 +187,15 @@ If the application work does not fit in version 1, the better choice is to defin
 
 ## Questions for the owner
 
-The owner decided question 1 on 26 December 2026. The other questions are open.
+The owner answered each question on 26 December 2026.
 
-| # | Question | Decision or recommended answer | Cost or alternative |
+| # | Question | Decision | Cost of the decision, and what was not selected |
 | ---: | --- | --- | --- |
-| 1 | Does version 1 get the optional biometric key, with its pairing fields, before the freeze? | **Decided: yes** | More work before the freeze: codec, vectors, model, key creation and texts on two platforms, and tests on phones. The recommendation had a condition: [check 1](#checks-before-acceptance) shows that an alternate appearance disables the key or that Pact can detect it. That check is still open. Not selected: a new profile later, or the strict approval key |
-| 2 | Can a phone with the key approve with the ordinary key when the biometric key cannot sign? | Yes, as a separate action, and the contact sees it | With a "no", the application approves for such a contact only with the biometric key, also after the option is turned off. A person with the passcode cannot approve with the unchanged application. But each change of the biometrics stops each approval to that contact until a meeting |
-| 3 | Can a remote pairing register the key? | Only when it makes a new contact | With pairing in person only, the rule is simpler, but people who live far apart never get the key |
-| 4 | Does version 1 let a contact refuse each approval without the biometric key? | No | It is a local rule of the contact. It can come later without a change of a frozen byte |
-| 5 | Do admission and revocation of a phone need the biometric key too? | No | A "yes" closes the way to add a phone with only the passcode. But after a change of the biometrics, the person cannot revoke a lost phone until new meetings. It also changes the frozen key usage of an endorsement, so this answer has the same time limit as question 1 |
+| 1 | Does version 1 get the optional biometric key, with its pairing fields, before the freeze? | Yes | More work before the freeze: codec, vectors, model, key creation and texts on two platforms, and tests on phones. The answer depends on [check 1](#checks-before-acceptance): an alternate appearance disables the key, or Pact can detect it. That check is still open. Not selected: a new profile later, or the strict approval key |
+| 2 | Can a phone with the key approve with the ordinary key when the biometric key cannot sign? | Yes, as a separate action, and the contact sees it | A person with the passcode can still approve, and the contact sees that. Not selected: approval only with the biometric key for such a contact. Then each change of the biometrics stops each approval to that contact until a meeting |
+| 3 | Can a remote pairing register the key? | Only when it makes a new contact | A stored contact gets or changes the key only in a meeting. Not selected: pairing in person only. It is simpler, but people who live far apart never get the key |
+| 4 | Does version 1 let a contact refuse each approval without the biometric key? | No | The contact must read the attention line. The rule is local, so it can come later without a change of a frozen byte |
+| 5 | Do admission and revocation of a phone need the biometric key too? | No | A person with the passcode can still add a phone or revoke one. Not selected: the biometric key for these actions. Then after a change of the biometrics the person cannot revoke a lost phone until new meetings, and the frozen key usage of an endorsement changes |
 
 ## Relation to other work
 
@@ -213,13 +213,13 @@ On 26 December 2026, ADR-053 and a draft registry `protocol/schemas/remote-pairi
 The row for [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register):
 
 ```text
-| [ADR-054](adr/0054-biometric-approval-key.md) | Optional biometric approval key | Draft. Version 1 gets a second approval key that works only with the current biometric set, set at a pairing. The result shows which key signed. Four questions are open. |
+| [ADR-054](adr/0054-biometric-approval-key.md) | Optional biometric approval key | Draft. Version 1 gets a second approval key that works only with the current biometric set, set at a pairing. The result shows which key signed. The checks before acceptance are open. |
 ```
 
 The row for the table [Work that a decision does not replace](0049-protocol-freeze.md#work-that-a-decision-does-not-replace) of ADR-049:
 
 ```text
-| Add the biometric key of [ADR-054](0054-biometric-approval-key.md): key usage 4, the pairing field and the two transcript elements of both paths, vectors, the model, and check 1 of ADR-054 on phones. The owner added this scope on 26 December 2026 | Engineering, and the owner for the test on phones | Questions 3 and 5 of ADR-054 |
+| Add the biometric key of [ADR-054](0054-biometric-approval-key.md): key usage 4, the pairing field and the two transcript elements of both paths, vectors, the model, and check 1 of ADR-054 on phones. The owner added this scope on 26 December 2026 | Engineering, and the owner for the test on phones | Check 1 needs both phones. The remote path needs the remote pairing of ADR-053 |
 ```
 
 The change that implements the key also updates: ARCHITECTURE.md §13.3, §14.3 and §16.5; CRYPTOGRAPHY.md §4.1 and §4.5; DESIGN.md §3 and §5.3; the pairing, remote pairing, signed object, key bundle, approval response and trust registries; a new row in [ADR-049](0049-protocol-freeze.md#additional-decisions); and the user guide.
