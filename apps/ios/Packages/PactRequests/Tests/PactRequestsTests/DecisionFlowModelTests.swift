@@ -69,6 +69,30 @@ nonisolated func makeReview(
         DecisionFlowModel(review: review, service: service)
     }
 
+    @Test func theCallerSignFollowsTheCheckForAPaymentClaim() async {
+        let flow = model(FakeApprovalService(), review: sampleReview())
+        await flow.lookForCaller(nil)
+        #expect(!flow.callerAdvice)
+        await flow.lookForCaller { true }
+        #expect(flow.callerAdvice)
+        await flow.lookForCaller { false }
+        #expect(flow.callerAdvice)
+        #expect(flow.state == .reviewing)
+    }
+
+    @Test func theCallerSignIsNotAskedForAnotherReview() async {
+        for review in [makeReview(), sampleReview(decisions: [.decline])] {
+            let flow = model(FakeApprovalService(), review: review)
+            var asked = false
+            await flow.lookForCaller {
+                asked = true
+                return true
+            }
+            #expect(!asked)
+            #expect(!flow.callerAdvice)
+        }
+    }
+
     @Test(arguments: [false, true])
     func deadlineEndsReviewWithoutSigning(confirming: Bool) async {
         let service = FakeApprovalService()

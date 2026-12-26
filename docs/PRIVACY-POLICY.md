@@ -70,6 +70,10 @@ In either build, you can share the text of a build report from **Settings** → 
 - We can see the records in Apple's CloudKit Console. We use them only for alerts. Other Pact users can read the tags, times and creator identifiers and can link activity across records. Anyone with a tag can cause unwanted alerts.
 - Pact asks Apple to delete each record after it saves it. When you stop receiving alerts, Pact requests removal of the subscription. Pact retries failed deletions with the original iCloud account and a network connection. If you remove the app, records and subscriptions can remain. Turning alerts off cannot erase the tag on the other phone. Ask the sender to stop using it.
 
+### Caller advice (iPhone, optional)
+
+**Trial build only.** This option needs a special iPhone build. It works only if you turn on **Impersonation Risk Detection** in the iPhone settings and allow Pact to ask. When you review a payment claim that you can approve, Pact asks Apple for a risk level. Your iPhone sends Apple an assessment that it makes, the type of the action and how Pact used the result. Apple combines the assessment with information about your Apple Account. The [Apple notice](https://www.apple.com/legal/privacy/data/en/trust-insights/) describes this. Pact gets only the level. Pact shows advice for a medium or high level. Pact does not save the level or send it to your contact.
+
 ### Android QR scanner
 
 **Trial build only.** [Decision: keep the text that matches the verified scanner configuration. Remove this section if the app has no scanner.]
