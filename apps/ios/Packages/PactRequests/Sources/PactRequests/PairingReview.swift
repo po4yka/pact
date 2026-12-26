@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
-import PactDesign
 import SwiftUI
 
 /// The confirmation before this phone signs. It names the other phone, the
