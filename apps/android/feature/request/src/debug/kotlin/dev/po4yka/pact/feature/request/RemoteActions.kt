@@ -64,7 +64,7 @@ internal fun RemoteActions(
             when {
                 input != null -> stringResource(R.string.remote_shared)
                 book.remoteStage.isNotEmpty() ->
-                    stringResource(R.string.remote_resume) +
+                    stringResource(R.string.remote_resume_pairing) +
                         " · " +
                         stringResource(remoteTitle(book.remoteStage))
                 else -> stringResource(R.string.remote_title)

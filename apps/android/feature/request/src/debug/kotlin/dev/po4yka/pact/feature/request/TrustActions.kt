@@ -87,8 +87,8 @@ internal fun TrustActions(
     devices: DeviceEnrollment,
     operation: DirectoryOperation,
     close: () -> Unit,
-    row: @Composable (Int, () -> Unit) -> Unit = { label, open -> TransferButton(label, open) },
     output: (DeviceDocument) -> Unit,
+    row: @Composable (Int, () -> Unit) -> Unit = { label, open -> TransferButton(label, open) },
 ) {
     var history by retain { mutableStateOf<ImmutableList<TrustHistory>?>(null) }
     var preview by remember { mutableStateOf<ProposedChange?>(null) }

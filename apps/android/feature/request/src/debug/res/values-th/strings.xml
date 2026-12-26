@@ -187,6 +187,7 @@
     <string name="remote_failed">ตรวจสอบขั้นตอนนี้ไม่ได้ ตรวจสอบไฟล์ ขั้นตอน และผู้ติดต่อที่เลือก หากรหัสจากอีกฝ่ายไม่ผ่านการตรวจสอบ ให้หยุดและติดต่ออีกฝ่ายด้วยช่องทางอื่น</string>
     <string name="remote_short">ผู้ติดต่อระยะไกล</string>
     <string name="remote_resume">ดำเนินการแลกเปลี่ยนต่อ</string>
+    <string name="remote_resume_pairing">ดำเนินการจับคู่ระยะไกลต่อ</string>
     <string name="remote_plan">เลือกสองช่องทางที่ต่างกันหรือถามผู้ติดต่อที่รู้จักทั้งสองฝ่าย Pact ตรวจสอบแชตหรือการส่งถึงไม่ได้</string>
     <string name="remote_files">แชตส่วนตัวสำหรับไฟล์</string>
     <string name="remote_checks">แชตที่ตรวจสอบไว้ก่อนแล้วสำหรับรหัส</string>

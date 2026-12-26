@@ -187,6 +187,7 @@
     <string name="remote_failed">Impossible de vérifier cette étape. Vérifiez le fichier, l’étape et le contact sélectionné. Si le code de l’autre personne ne passe pas la vérification, arrêtez-vous et contactez-la par un moyen indépendant.</string>
     <string name="remote_short">Contact à distance</string>
     <string name="remote_resume">Continuer l’échange</string>
+    <string name="remote_resume_pairing">Reprendre l’appairage à distance</string>
     <string name="remote_plan">Choisissez deux canaux différents ou demandez à un contact commun. Pact ne peut pas vérifier la discussion ni la remise.</string>
     <string name="remote_files">Discussion privée pour les fichiers</string>
     <string name="remote_checks">Discussion déjà vérifiée pour les codes</string>

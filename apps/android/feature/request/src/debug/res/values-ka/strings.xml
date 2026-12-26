@@ -187,6 +187,7 @@
     <string name="remote_failed">ეს ნაბიჯი ვერ შემოწმდა. შეამოწმეთ ფაილი, ნაბიჯი და არჩეული კონტაქტი. თუ მეორე ადამიანის კოდი შემოწმებას ვერ გადის, შეჩერდით და მას დამოუკიდებლად დაუკავშირდით.</string>
     <string name="remote_short">დისტანციური კონტაქტი</string>
     <string name="remote_resume">გაცვლის გაგრძელება</string>
+    <string name="remote_resume_pairing">დისტანციური დაწყვილების გაგრძელება</string>
     <string name="remote_plan">აირჩიეთ ორი სხვადასხვა არხი ან სთხოვეთ საერთო კონტაქტს. Pact ჩატს და მიწოდებას ვერ ამოწმებს.</string>
     <string name="remote_files">პირადი ჩატი ფაილებისთვის</string>
     <string name="remote_checks">ადრე დამოწმებული ჩატი კოდებისთვის</string>

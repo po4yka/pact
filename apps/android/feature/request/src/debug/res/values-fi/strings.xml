@@ -187,6 +187,7 @@
     <string name="remote_failed">Tätä vaihetta ei voi varmentaa. Tarkista tiedosto, vaihe ja valittu yhteyshenkilö. Jos toisen henkilön koodi ei läpäise tarkistusta, lopeta ja ota häneen yhteyttä muuta kautta.</string>
     <string name="remote_short">Etäyhteyshenkilö</string>
     <string name="remote_resume">Jatka vaihtoa</string>
+    <string name="remote_resume_pairing">Jatka etäpariliitosta</string>
     <string name="remote_plan">Valitse kaksi eri kanavaa tai pyydä apua yhteiseltä yhteyshenkilöltä. Pact ei voi varmentaa keskustelua eikä toimitusta.</string>
     <string name="remote_files">Yksityinen keskustelu tiedostoille</string>
     <string name="remote_checks">Aiemmin varmennettu keskustelu koodeille</string>

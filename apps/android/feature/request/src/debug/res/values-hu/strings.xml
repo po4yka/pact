@@ -187,6 +187,7 @@
     <string name="remote_failed">Ezt a lépést nem sikerült ellenőrizni. Ellenőrizze a fájlt, a lépést és a kiválasztott névjegyet. Ha a másik személy kódja nem felel meg az ellenőrzésen, álljon meg, és keresse meg őt más úton.</string>
     <string name="remote_short">Távoli névjegy</string>
     <string name="remote_resume">Csere folytatása</string>
+    <string name="remote_resume_pairing">Távoli párosítás folytatása</string>
     <string name="remote_plan">Válasszon két külön csatornát, vagy kérjen meg egy közös ismerőst. A Pact nem tudja ellenőrizni a csevegést és a kézbesítést.</string>
     <string name="remote_files">Privát csevegés a fájlokhoz</string>
     <string name="remote_checks">Korábban ellenőrzött csevegés a kódokhoz</string>

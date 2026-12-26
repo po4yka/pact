@@ -62,7 +62,7 @@ private fun LazyListScope.directoryItems(
     val empty = book.devices.isEmpty()
     if (empty) item { EmptyDirectory(if (actions.canPair) model::startPairing else null) }
     if (!empty && actions.tools != null) {
-        item { KeptTools(actions, "resume") { it.resume(book) } }
+        item { KeptTools(actions, "resume") { it.resume(book, actions.openRequests) } }
     }
     if (actions.canPair && !empty) pairItem(model)
     if (actions.tools != null) item { DirectoryTools(actions, book) }

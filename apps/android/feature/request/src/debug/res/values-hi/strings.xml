@@ -185,6 +185,7 @@
     <string name="remote_failed">यह चरण सत्यापित नहीं हो सकता। फ़ाइल, चरण और चुना हुआ संपर्क जाँचें। अगर दूसरे व्यक्ति का कोड जाँच में पास नहीं होता, तो रुकें और उनसे किसी अलग तरीके से संपर्क करें।</string>
     <string name="remote_short">रिमोट संपर्क</string>
     <string name="remote_resume">एक्सचेंज जारी रखें</string>
+    <string name="remote_resume_pairing">रिमोट पेयरिंग फिर शुरू करें</string>
     <string name="remote_plan">दो अलग चैनल चुनें या साझा संपर्क से पूछें। Pact चैट या डिलीवरी को सत्यापित नहीं कर सकता।</string>
     <string name="remote_files">फ़ाइलों के लिए निजी चैट</string>
     <string name="remote_checks">कोड के लिए पहले से सत्यापित चैट</string>

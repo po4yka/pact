@@ -187,6 +187,7 @@
     <string name="remote_failed">無法驗證此步驟。請檢查檔案、步驟和選取的聯絡人。如果對方傳來的代碼未通過查核，請停止，並透過其他方式聯絡對方。</string>
     <string name="remote_short">遠端聯絡人</string>
     <string name="remote_resume">繼續交換</string>
+    <string name="remote_resume_pairing">繼續遠端配對</string>
     <string name="remote_plan">請選擇兩個不同的管道，或請共同聯絡人協助。Pact 無法驗證聊天或是否送達。</string>
     <string name="remote_files">傳檔案的私人聊天</string>
     <string name="remote_checks">用來傳代碼、先前已驗證的聊天</string>

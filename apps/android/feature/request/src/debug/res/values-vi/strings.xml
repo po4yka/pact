@@ -186,6 +186,7 @@
     <string name="remote_failed">Không xác minh được bước này. Kiểm tra tệp, bước và liên hệ đã chọn. Nếu mã từ người kia không vượt qua bước kiểm tra, hãy dừng lại và liên lạc với người đó bằng cách độc lập.</string>
     <string name="remote_short">Liên hệ từ xa</string>
     <string name="remote_resume">Tiếp tục trao đổi</string>
+    <string name="remote_resume_pairing">Tiếp tục ghép đôi từ xa</string>
     <string name="remote_plan">Chọn hai kênh khác nhau hoặc nhờ một liên hệ chung. Pact không thể xác minh cuộc trò chuyện hay việc gửi đến.</string>
     <string name="remote_files">Cuộc trò chuyện riêng để gửi tệp</string>
     <string name="remote_checks">Cuộc trò chuyện đã xác minh trước đó để gửi mã</string>

@@ -20,11 +20,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
 import dev.po4yka.pact.core.ffi.DeviceGeneration
+import dev.po4yka.pact.core.ffi.DeviceRotation
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RecoveryAction
 import dev.po4yka.pact.core.ffi.RecoveryJournal
 import dev.po4yka.pact.core.ffi.RecoveryTask
-import dev.po4yka.pact.core.ffi.RequestException
-import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RotationPhase
 import dev.po4yka.pact.core.ffi.SavedContact
 import dev.po4yka.pact.core.ffi.TrustHistory
 import kotlinx.collections.immutable.ImmutableList
@@ -42,28 +43,34 @@ class DirectoryPauseTest {
     @get:Rule val compose = createComposeRule()
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
 
-    private var keyReads = 0
+    private val resumed = mutableListOf<String>()
+    private var tasks = persistentListOf<RecoveryTask>()
+    private var opened = 0
+    private val directory = Directory()
+    private var saved =
+        persistentListOf(
+            SavedContact(byteArrayOf(1), "Phone", "A", access = ContactAccess.Paused),
+            SavedContact(byteArrayOf(2), "Phone", "B", rotationPending = true),
+        )
     private val engine =
         object :
-            PersistentRequests by Directory(),
+            PersistentRequests by directory,
             DeviceEnrollment by unexpected<DeviceEnrollment>(),
             RecoveryJournal by unexpected<RecoveryJournal>() {
-            override suspend fun contacts() =
-                persistentListOf(
-                    SavedContact(byteArrayOf(1), "Phone", "A", access = ContactAccess.Paused),
-                    SavedContact(byteArrayOf(2), "Phone", "B", rotationPending = true),
-                )
+            override suspend fun contacts() = saved
 
             override suspend fun trustHistory(): List<TrustHistory> = emptyList()
 
-            override suspend fun deviceRotation(): DeviceGeneration {
-                keyReads++
-                throw RequestException(RequestFailure.Cancelled)
+            override suspend fun deviceRotation(): DeviceGeneration = generation()
+
+            override suspend fun currentRotation(contact: SavedContact): DeviceRotation {
+                resumed += contact.deviceId
+                return DeviceRotation(RotationPhase.Offer, byteArrayOf(1))
             }
 
             override suspend fun recoveryTasks(
                 contacts: ImmutableList<SavedContact>,
-            ): ImmutableList<RecoveryTask> = persistentListOf()
+            ): ImmutableList<RecoveryTask> = tasks
         }
     private lateinit var model: InboxModel
 
@@ -76,6 +83,7 @@ class DirectoryPauseTest {
                 RequestsHost(
                     model,
                     directory = true,
+                    openRequests = { opened++ },
                     transfers = transferSlots(model, null, {}, platform, TransferHaptics(true) {}),
                 )
             }
@@ -97,7 +105,11 @@ class DirectoryPauseTest {
             .onNode(hasContentDescription("Trust history and permissions · Phone · B"))
             .assertDoesNotExist()
         compose.onNode(key).performClick()
-        compose.runOnIdle { assertEquals(1, keyReads) }
+        val save = hasText("Save or share key change file")
+        compose.onNode(save).assertExists()
+        compose.runOnIdle { assertEquals(listOf("B"), resumed) }
+        compose.onNodeWithText("Close").performClick()
+        compose.onNode(save).assertDoesNotExist()
         scrollTo(trust)
         compose.onNode(hasContentDescription("Resume key change · Phone · A")).assertDoesNotExist()
         compose.onNode(trust).performClick()
@@ -115,4 +127,35 @@ class DirectoryPauseTest {
         compose.runOnIdle { model.lock() }
         compose.onNodeWithText("No operations to resume.").assertDoesNotExist()
     }
+
+    @Test
+    fun anUnfinishedRequestOpensTheRequestsOfItsContact() {
+        saved = persistentListOf(directory.first, directory.second)
+        tasks = persistentListOf(task(RecoveryAction.AwaitReply, directory.first))
+        show()
+        compose.onNodeWithText("Continue exchange").performClick()
+        compose.onNodeWithText("Open in Requests").performClick()
+        compose.runOnIdle {
+            assertEquals(1, opened)
+            assertEquals("A", model.book.value?.selected?.deviceId)
+        }
+    }
 }
+
+/** Only `core:ffi` can call these constructors, and the interfaces return the types. */
+private fun task(action: RecoveryAction, contact: SavedContact): RecoveryTask =
+    RecoveryTask::class
+        .java
+        .getDeclaredConstructor(RecoveryAction::class.java, SavedContact::class.java)
+        .newInstance(action, contact)
+
+private fun generation(): DeviceGeneration =
+    DeviceGeneration::class
+        .java
+        .getDeclaredConstructor(
+            Long::class.java,
+            List::class.java,
+            Boolean::class.java,
+        )
+        .apply { isAccessible = true }
+        .newInstance(2L, emptyList<ByteArray>(), false)

@@ -187,6 +187,7 @@
     <string name="remote_failed">Tidak dapat menentusahkan langkah ini. Periksa fail, langkah dan kenalan yang dipilih. Jika kod daripada orang itu tidak lulus semakan, berhenti dan hubungi dia secara berasingan.</string>
     <string name="remote_short">Kenalan dari jauh</string>
     <string name="remote_resume">Teruskan pertukaran</string>
+    <string name="remote_resume_pairing">Sambung semula gandingan dari jauh</string>
     <string name="remote_plan">Pilih dua saluran yang berbeza atau tanya kenalan bersama. Pact tidak dapat menentusahkan sembang atau penghantaran.</string>
     <string name="remote_files">Sembang peribadi untuk fail</string>
     <string name="remote_checks">Sembang yang ditentusahkan sebelum ini untuk kod</string>

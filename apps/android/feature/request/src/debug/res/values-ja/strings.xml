@@ -186,6 +186,7 @@
     <string name="remote_failed">この手順を検証できません。ファイル、手順、選択した連絡先を確認してください。相手からのコードが確認を通らない場合は中止して、相手に別の方法で連絡してください。</string>
     <string name="remote_short">遠隔の連絡先</string>
     <string name="remote_resume">やり取りを続ける</string>
+    <string name="remote_resume_pairing">遠隔ペアリングを再開</string>
     <string name="remote_plan">2つの異なる手段を選ぶか、共通の連絡先に依頼してください。Pactはチャットや配信を検証できません。</string>
     <string name="remote_files">ファイル用の非公開チャット</string>
     <string name="remote_checks">コード用の検証済みチャット</string>

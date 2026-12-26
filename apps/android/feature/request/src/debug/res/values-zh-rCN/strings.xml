@@ -184,6 +184,7 @@
     <string name="remote_failed">无法验证此步骤。检查文件、步骤和所选联系人。如果对方发来的代码未通过核查，请停止，并独立联系对方。</string>
     <string name="remote_short">远程联系人</string>
     <string name="remote_resume">继续交换</string>
+    <string name="remote_resume_pairing">继续远程配对</string>
     <string name="remote_plan">选择两个不同的渠道，或请共同联系人协助。Pact 无法验证聊天或送达情况。</string>
     <string name="remote_files">用于发送文件的私聊</string>
     <string name="remote_checks">用于发送代码的聊天（此前已验证）</string>
