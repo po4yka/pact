@@ -38,7 +38,7 @@ public struct PhoneLossGuide: View {
                 )
                 Text(
                     requestsText(
-                        "On another phone, send the saved revocation to your contacts or ask them to block the lost phone. For a linked phone, revoke it in Trust history on the primary phone and share the update with contacts who know both phones."
+                        "On another phone, send the saved revocation to your contacts or ask them to block the lost phone. For a linked phone, revoke it in “Trust history and permissions” on the primary phone and share the update with contacts who know both phones."
                     )
                 )
                 if let openContacts {

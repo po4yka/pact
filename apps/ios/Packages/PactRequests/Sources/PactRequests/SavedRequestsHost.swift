@@ -70,6 +70,7 @@ private struct DirectoryScreen: View {
         @Environment(\.nearbyScanner) private var scanner
         @State private var circle = false
         @State private var devices = false
+        @State private var route: DirectoryRoute?
         @State private var remote: RemoteEditor?
         @State private var archive = false
         @State private var search = DirectorySearch()
@@ -143,6 +144,7 @@ private struct DirectoryScreen: View {
         .highlightsNewContact(model, $highlighted, isActive: showRequests == nil)
         #if DEBUG
             .modifier(WaitingRowScroll(directory: model))
+            .modifier(DirectoryRoutes(model: model, route: $route))
             .onChange(of: model.pairing == nil) { search = DirectorySearch() }
             .sheet(isPresented: $archive) {
                 if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }
@@ -235,36 +237,6 @@ private struct DirectoryScreen: View {
         }
     }
 
-    #if DEBUG
-        @ViewBuilder private func savedContacts(_ snapshot: JournalSnapshot) -> some View {
-            RecoveryCenter(
-                model: model,
-                snapshot: snapshot,
-                showRequests: showRequests,
-                openRemote: openRemote,
-                openDevices: { devices = true }
-            )
-            FilteredContacts(model: model, snapshot: snapshot, search: $search) { contact in
-                contactSection(contact, in: snapshot)
-            }
-            BlockedDevices(model: model, snapshot: snapshot)
-        }
-
-        @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {
-            Section {
-                if snapshot.hasIdentity {
-                    Button(requestsText("Trust circle")) { circle = true }
-                }
-                Button(requestsText("Link devices")) { devices = true }
-                Button(requestsText("Encrypted archive")) { archive = true }
-                Button(requestsText("Notifications")) { notifications = true }
-            } header: {
-                Text(requestsText("Devices and settings"))
-                    .foregroundStyle(Color(uiColor: .label))
-            }
-        }
-    #endif
-
     private func contactLabel(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             if let alias = contact.localAlias {
@@ -284,14 +256,11 @@ private struct DirectoryScreen: View {
                 verifiedAt: contact.verifiedAt
             )
             #if DEBUG
-                ContactTrustLabel(contact: contact, trust: model.trust)
-                if snapshot.rotating(contact) {
-                    Text(
-                        requestsText(
-                            "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange."
-                        )
-                    )
-                }
+                ContactTrustLabel(
+                    contact: contact,
+                    trust: model.trust,
+                    rotating: snapshot.rotating(contact)
+                )
             #endif
             if let open = snapshot.records.first(where: {
                 $0.relationship == contact.id
@@ -307,7 +276,15 @@ private struct DirectoryScreen: View {
     {
         contactLabel(contact, in: snapshot)
         #if DEBUG
-            if !model.trust.paused(contact), !snapshot.rotating(contact) { openContact(contact) }
+            if let reason = DirectoryRoute.pause(
+                of: contact,
+                trust: model.trust,
+                snapshot: snapshot
+            ) {
+                PauseReason(contact: contact, reason: reason) { route = reason }
+            } else {
+                openContact(contact)
+            }
         #else
             openContact(contact)
         #endif
@@ -387,6 +364,45 @@ extension DirectoryScreen {
     extension DirectoryScreen {
         private func openRemote() {
             if remote == nil { remote = RemoteEditor() }
+        }
+
+        @ViewBuilder private func savedContacts(_ snapshot: JournalSnapshot) -> some View {
+            RecoveryCenter(
+                model: model,
+                snapshot: snapshot,
+                showRequests: showRequests,
+                openRemote: openRemote,
+                openDevices: { devices = true },
+                openRoute: { route = $0 }
+            )
+            FilteredContacts(model: model, snapshot: snapshot, search: $search) { contact in
+                contactSection(contact, in: snapshot)
+            }
+            let blocked = snapshot.devices.count(where: \.blocked)
+            if blocked > 0 {
+                Section {
+                    DirectoryRow(
+                        title: requestsText("Blocked devices"),
+                        symbol: "nosign",
+                        count: blocked
+                    ) { route = .blocked }
+                    .accessibilityIdentifier("directory.blocked")
+                }
+            }
+        }
+
+        @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {
+            Section {
+                if snapshot.hasIdentity {
+                    Button(requestsText("Trust circle")) { circle = true }
+                }
+                Button(requestsText("Link devices")) { devices = true }
+                Button(requestsText("Encrypted archive")) { archive = true }
+                Button(requestsText("Notifications")) { notifications = true }
+            } header: {
+                Text(requestsText("Devices and settings"))
+                    .foregroundStyle(Color(uiColor: .label))
+            }
         }
     }
 #endif

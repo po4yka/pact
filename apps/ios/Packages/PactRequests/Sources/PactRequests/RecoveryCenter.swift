@@ -11,6 +11,7 @@
         let showRequests: (() -> Void)?
         let openRemote: () -> Void
         let openDevices: () -> Void
+        let openRoute: (DirectoryRoute) -> Void
         @Environment(\.scenePhase) private var phase
 
         private var interrupted: [TrustHistory] {
@@ -34,10 +35,9 @@
                                     .caption.monospaced()
                                 )
                                 Text(policy.assessment)
-                                Button(
-                                    requestsText("Open Link devices to check trust history"),
-                                    action: openDevices
-                                )
+                                Button(requestsText("Trust history and permissions")) {
+                                    openRoute(.trust)
+                                }
                             }
                         }
                     } label: {
@@ -67,18 +67,11 @@
                             .caption.monospaced()
                         )
                         if model.trust.paused(contact) {
-                            Button(
-                                requestsText("Open Link devices to check trust history"),
-                                action: openDevices
-                            )
-                        } else if task.kind == .rotation {
-                            NavigationLink {
-                                if model.snapshot?.contacts.contains(contact) == true {
-                                    RotationPanel(model: model, contact: contact).systemAccent()
-                                }
-                            } label: {
-                                Text(task.kind.title)
+                            Button(requestsText("Trust history and permissions")) {
+                                openRoute(.trust)
                             }
+                        } else if task.kind == .rotation {
+                            Button(task.kind.title) { openRoute(.keyChange(contact.id)) }
                         } else {
                             Button(task.kind.title) {
                                 let generation = model.transferGeneration

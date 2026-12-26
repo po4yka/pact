@@ -5,16 +5,18 @@
     import PactDesign
     import SwiftUI
 
-    /// Blocked devices are not contacts. This list shows them and lets the user remove a record.
+    /// Blocked devices are not contacts. This screen shows them and lets the user remove a record.
     struct BlockedDevices: View {
         let model: SavedInbox
         let snapshot: JournalSnapshot
+        @Environment(\.dismiss) private var dismiss
 
         var body: some View {
             let blocked = snapshot.devices.filter(\.blocked)
-            if !blocked.isEmpty {
-                Section {
-                    ForEach(blocked) { device in
+            List {
+                if let failure = model.failure { DirectoryFailure(text: failure) }
+                ForEach(blocked) { device in
+                    Section {
                         VStack(alignment: .leading, spacing: 6) {
                             DeviceIdentity(
                                 name: device.name,
@@ -25,11 +27,11 @@
                         .privacySensitive()
                         RemoveDevice(model: model, device: device)
                     }
-                } header: {
-                    Text(requestsText("Blocked devices"))
-                        .foregroundStyle(Color(uiColor: .label))
                 }
             }
+            .navigationTitle(Text(requestsText("Blocked devices")))
+            .navigationBarTitleDisplayMode(.inline)
+            .onChange(of: blocked.isEmpty) { _, empty in if empty { dismiss() } }
         }
     }
 

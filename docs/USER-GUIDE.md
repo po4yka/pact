@@ -71,7 +71,7 @@ A remote contact can exchange contact checks only. To enable other requests, fin
 
 ## Find a contact and resume work
 
-Unlock saved contacts. Search by device name, fingerprint or local name. Filter the list by the requests that each device can receive. A paused device needs attention before you can use it again.
+Unlock saved contacts. Search by device name, fingerprint or local name. Filter the list by the requests that each device can receive. A paused device needs attention before you can use it again. On iPhone, the device shows how you verified it and that it is paused. Select **Trust history and permissions** or **Resume key change** below it to open the reason. A revoked device shows only that it is revoked, with the same row to the trust history.
 
 If Pact locks after a screenshot, a screen recording or five minutes in the background, the lock screen of the directory tells you the reason. Unlock to continue. A change of screen orientation, theme or text size does not lock Pact.
 
@@ -79,7 +79,7 @@ Check the pairing method in the contact list. Compare the original name and fing
 
 ### Remove or unblock a device
 
-A blocked device leaves the contact list and moves to **Blocked devices** in **Contacts**. On Android, **Copy** is there too. There is no direct unblock action. If you blocked a device by mistake, select **Remove from this phone** there. Do the same with your phone on the other device. Then [pair again in person](#pair-two-phones-in-person).
+A blocked device leaves the contact list and moves to **Blocked devices** in **Contacts**. On iPhone, select **Blocked devices** to open the list. On Android, **Copy** is there too. There is no direct unblock action. If you blocked a device by mistake, select **Remove from this phone** there. Do the same with your phone on the other device. Then [pair again in person](#pair-two-phones-in-person).
 
 To delete a contact that you did not block, open its details and select **Remove from this phone**. Removal deletes the device with its requests, history and local name on this phone. It ends open requests. The other person gets no message. **Encrypted archive** and exported files can still contain the old records. Each phone keeps up to 64 devices, and blocked devices count until you remove them.
 
@@ -184,7 +184,7 @@ Pair the two phones you own in person. In **Contacts**, open **Link devices** on
 
 ### Manage the linked phone
 
-1. Open **Link devices** → **Trust history** on iPhone or **Manage devices and recovery** → **Trust history and permissions** on Android. Check both device identifiers. The primary phone can restrict the secondary to contact checks, allow requests on existing pairings again or permanently revoke the secondary. A change can end open requests. Sign only the intended change.
+1. Open **Link devices** → **Trust history and permissions** on iPhone or **Manage devices and recovery** → **Trust history and permissions** on Android. Check both device identifiers. The primary phone can restrict the secondary to contact checks, allow requests on existing pairings again or permanently revoke the secondary. A change can end open requests. Sign only the intended change.
 2. Send the signed file to each contact that knows both phones. For a change of permissions, also send it to the secondary. Ask the primary phone to send a missing change again from history. Either linked phone can send the original link again. Other contacts can read the history but cannot export it. The file reveals an association between devices.
 3. Each recipient must first accept the signed link, version 2. For later versions, select **Open a trust update** on iPhone or **Check a trust update** on Android. Check both phones and the change before you confirm. If a version is missing, ask for the indicated version. Check later saved changes too. They can take effect when the gap closes.
 4. For a conflict or possible rollback, stop and verify the history with the owner through an independent channel. A consistent local history cannot prove that the owner has sent every change. A local block affects only this installation. If you blocked a lost secondary on the primary, you can still sign the permanent revocation from history.
