@@ -33,7 +33,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-private const val CODE = "2abb36f1 76f54a93 9dff487d 7f9d6ac1 52daa354 a0cad884 8b696dce 99ee1186"
+private const val CODE = "2abb36f1 76f54a93 9dff487d 7f9d6ac1 52d0a354 a0cad884 8b696dce 99ee1186"
 private const val PAUSED = "Paused on this device"
 private const val VERIFIED = "Verified in person"
 
