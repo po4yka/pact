@@ -103,6 +103,14 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         capture(app, name: "directory-end-\(configuration.name)")
         try auditInPlace(app, for: .contrast)
         if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.lowerRows) }
+        scrollTo(element(app, "directory.receive"), in: app)
+        tap(app, "directory.receive")
+        XCTAssertTrue(element(app, "directory.paste").waitForExistence(timeout: Self.timeout))
+        capture(app, name: "receive-\(configuration.name)")
+        if configuration.isEnglishAtDefaultSize {
+            checkInClearView(app, ["Open a .pact file", "Receive via Bluetooth"])
+        }
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
         app.terminate()
     }
 
@@ -133,10 +141,10 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
 
     /// The rows in clear view after the pairing, and the rows in clear view at the end of the list.
     private static let upperRows = [
-        "History", "Pair with a contact", "Add a contact remotely",
+        "Access", "New contact", "Verified in person",
     ]
     private static let lowerRows = [
-        "Open a .pact file", "Receive via Bluetooth", "Devices and settings", "Trust circle",
+        "Devices and settings", "Trust circle",
         "Link devices", "Encrypted archive", "Notifications", "Lost device",
         "Create a revocation for this device", "If you lose your phone", "Scan emergency copy",
     ]
@@ -193,7 +201,15 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(
             element(app, "directory.openContact").waitForExistence(timeout: Self.pairingTimeout)
         )
-        tapButton(app, "Contact details and history")
+        tap(app, "directory.details")
+        let details = app.navigationBars["Contact details and history"]
+        XCTAssertTrue(details.waitForExistence(timeout: Self.timeout))
+        capture(app, name: "contact-details")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        tap(app, "directory.lock")
+        XCTAssertTrue(details.waitForNonExistence(timeout: Self.timeout), "The lock closes it")
+        tapButton(app, "Unlock contacts and requests")
+        tap(app, "directory.details")
         tapButton(app, "Block this device")
         tap(app, "directory.revoke.action")
         tap(app, "directory.blocked")

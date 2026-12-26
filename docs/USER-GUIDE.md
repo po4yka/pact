@@ -112,7 +112,7 @@ Family and device proposals always have a five-minute window. A future date in a
 ### Transfer a request or reply
 
 - **QR.** Show the QR codes on the send screen. On the other phone, select the sender in **Requests**. Scan the request or, if you have a pending request, scan the reply. Keep the screens in view until all parts arrive. If you start a different message, close the scanner first. You must still review a request and sign your decision.
-- **Text.** Check the device name and fingerprint. Select **Send as text** on iPhone or **Share text** on Android and choose a messenger. This step does not confirm delivery. The message starts with a short note in the language of your app. The note tells the reader how to open the message. On the receiving phone, copy the whole message. In Pact, open **Requests**, unlock the saved contacts and use the paste button on iPhone or **Paste from a message** on Android. On Android, you can also share the message to Pact and select **Open shared data**.
+- **Text.** Check the device name and fingerprint. Select **Send as text** on iPhone or **Share text** on Android and choose a messenger. This step does not confirm delivery. The message starts with a short note in the language of your app. The note tells the reader how to open the message. On the receiving phone, copy the whole message. In Pact, open **Requests** and unlock the saved contacts. On iPhone, select **Receive a request or an answer** and use the paste button. On Android, select **Paste from a message**. On Android, you can also share the message to Pact and select **Open shared data**.
 - **File.** Share or save a `.pact` file. Open it in Pact on the receiving phone. A file of the same type can contain a public signed revocation. If Pact asks to apply a revocation when you expect a request, discard the file. After you confirm a revocation, Pact looks for a matching device card in the saved contacts. The signed event determines which device to block, regardless of the current selection.
 - **Bluetooth.** Select send on one phone and receive on the other. Show the Bluetooth code on Android and scan it on iPhone. With two phones on the same platform, either phone can show it. Keep the code private and both apps open. If the transfer stops, start again with a new code.
 
@@ -144,7 +144,7 @@ In **Requests**, open the saved directory. On iPhone, select **Notifications**, 
 
 An [optional iCloud build](../apps/ios/README.md#optional-icloud-trial) also supports alerts between two iPhones. Read the disclosure before you enable either direction. An alert can arrive before the request or fail to arrive. Send the actual message separately. Android has no remote push.
 
-In the directory, see **History** on iPhone or select the clock (**Request history**) at the top of **Contacts** on Android to check completed decisions. Pact keeps the full terms for up to 90 days. You can clear the completed entries on this phone. This does not clear copies on another phone or in an exported archive.
+In the directory, select the clock at the top (**History** on iPhone, **Request history** on Android) to check completed decisions. Pact keeps the full terms for up to 90 days. You can clear the completed entries on this phone. This does not clear copies on another phone or in an exported archive.
 
 ## Prepare for loss
 

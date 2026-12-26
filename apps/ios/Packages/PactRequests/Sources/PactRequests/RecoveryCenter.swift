@@ -5,82 +5,122 @@
     import PactDesign
     import SwiftUI
 
+    /// The row with the number of the exchanges to continue.
     struct RecoveryCenter: View {
         let model: SavedInbox
         let snapshot: JournalSnapshot
-        let showRequests: (() -> Void)?
-        let openRemote: () -> Void
-        let openDevices: () -> Void
-        let openRoute: (DirectoryRoute) -> Void
+        let open: () -> Void
         @Environment(\.scenePhase) private var phase
 
-        private var interrupted: [TrustHistory] {
-            model.trust.history.filter { [.missing, .conflict, .rollback].contains($0.status) }
-        }
-
         var body: some View {
-            let tasks = snapshot.recoveryTasks
-            let blocked = interrupted
-            if !tasks.isEmpty || !blocked.isEmpty {
+            let count = snapshot.recoveryTasks.count + model.interrupted.count
+            if count > 0 {
                 Section {
-                    DisclosureGroup {
-                        ForEach(tasks.indices, id: \.self) { index in
-                            taskRow(tasks[index])
-                        }
-                        ForEach(blocked.indices, id: \.self) { index in
-                            let policy = blocked[index]
-                            VStack(alignment: .leading) {
-                                Text(verbatim: policy.secondaryName)
-                                Text(verbatim: policy.secondaryID.inValueOrder()).font(
-                                    .caption.monospaced()
-                                )
-                                Text(policy.assessment)
-                                Button(requestsText("Trust history and permissions")) {
-                                    openRoute(.trust)
-                                }
-                            }
-                        }
-                    } label: {
-                        Text(requestsText("Continue exchange"))
-                            .badge(tasks.count + blocked.count)
-                    }
+                    DirectoryRow(
+                        title: requestsText("Continue exchange"),
+                        symbol: "arrow.triangle.2.circlepath",
+                        count: count,
+                        action: open
+                    )
                     .accessibilityIdentifier("directory.recovery")
                 }
                 .disabled(!model.canSwitch || phase != .active)
             }
         }
+    }
 
-        @ViewBuilder private func taskRow(_ task: RecoveryTask) -> some View {
-            switch task.kind {
-            case .remotePairing:
-                Button(task.kind.title, action: openRemote)
-            case .introduction:
-                Button(
-                    task.kind.title,
-                    action: openDevices
-                )
-            default:
-                if let contact = snapshot.contacts.first(where: { $0.id == task.relationship }) {
-                    VStack(alignment: .leading) {
-                        Text(verbatim: contact.name).font(.headline)
-                        Text(verbatim: contact.fingerprint.inValueOrder()).font(
-                            .caption.monospaced()
-                        )
-                        if model.trust.paused(contact) {
-                            Button(requestsText("Trust history and permissions")) {
-                                openRoute(.trust)
-                            }
-                        } else if task.kind == .rotation {
-                            Button(task.kind.title) { openRoute(.keyChange(contact.id)) }
-                        } else {
-                            Button(task.kind.title) {
-                                let generation = model.transferGeneration
-                                Task { await open(task, generation: generation) }
-                            }
+    extension SavedInbox {
+        fileprivate var interrupted: [TrustHistory] {
+            trust.history.filter { [.missing, .conflict, .rollback].contains($0.status) }
+        }
+    }
+
+    /// The exchanges to continue. A screen that a task opens is above this one, thus the list
+    /// closes after its last task only when the user is on it.
+    struct RecoveryTasks: View {
+        let model: SavedInbox
+        let showRequests: (() -> Void)?
+        let openRemote: () -> Void
+        let openDevices: () -> Void
+        let close: () -> Void
+        @State private var route: DirectoryRoute?
+        @Environment(\.scenePhase) private var phase
+
+        var body: some View {
+            let tasks = model.snapshot?.recoveryTasks ?? []
+            let blocked = model.interrupted
+            List {
+                if let failure = model.failure { DirectoryFailure(text: failure) }
+                if let snapshot = model.snapshot {
+                    ForEach(tasks.indices, id: \.self) { index in
+                        Section { taskRow(tasks[index], in: snapshot) }
+                    }
+                    ForEach(blocked.indices, id: \.self) { index in
+                        let policy = blocked[index]
+                        Section {
+                            DeviceIdentity(
+                                name: policy.secondaryName,
+                                fingerprint: policy.secondaryID,
+                                large: false
+                            )
+                            Text(policy.assessment)
+                            trustRow
                         }
                     }
                 }
             }
+            .tint(Color(uiColor: .label))
+            .privacySensitive()
+            .navigationTitle(Text(requestsText("Continue exchange")))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { LockJournal(model: model) }
+            .disabled(!model.canSwitch || phase != .active)
+            .modifier(DirectoryRoutes(model: model, route: $route))
+            .modifier(LeavesForFile(arrival: model.arrival, stays: route != nil, close: close))
+            .onChange(of: tasks.isEmpty && blocked.isEmpty && route == nil) { _, done in
+                if done { close() }
+            }
+        }
+
+        private var trustRow: some View {
+            DirectoryRow(
+                title: requestsText("Trust history and permissions"),
+                symbol: "person.badge.shield.checkmark"
+            ) { route = .trust }
+        }
+
+        @ViewBuilder private func taskRow(_ task: RecoveryTask, in snapshot: JournalSnapshot)
+            -> some View
+        {
+            switch task.kind {
+            case .remotePairing:
+                row(task, action: openRemote)
+            case .introduction:
+                row(task, action: openDevices)
+            default:
+                if let contact = snapshot.contacts.first(where: { $0.id == task.relationship }) {
+                    DeviceIdentity(
+                        name: contact.name,
+                        fingerprint: contact.fingerprint,
+                        alias: contact.localAlias,
+                        large: false
+                    )
+                    if model.trust.paused(contact) {
+                        trustRow
+                    } else if task.kind == .rotation {
+                        row(task) { route = .keyChange(contact.id) }
+                    } else {
+                        row(task) {
+                            let generation = model.transferGeneration
+                            Task { await open(task, generation: generation) }
+                        }
+                    }
+                }
+            }
+        }
+
+        private func row(_ task: RecoveryTask, action: @escaping () -> Void) -> some View {
+            DirectoryRow(title: task.kind.title, symbol: task.kind.symbol, action: action)
         }
 
         private func open(_ task: RecoveryTask, generation: Int) async {
@@ -103,6 +143,17 @@
     }
 
     private extension RecoveryTask.Kind {
+        var symbol: String {
+            switch self {
+            case .review: "doc.text.magnifyingglass"
+            case .resendRequest, .resendReply: "arrow.clockwise"
+            case .awaitReply: "clock"
+            case .rotation: "key"
+            case .remotePairing: "person.badge.plus"
+            case .introduction: "iphone"
+            }
+        }
+
         var title: LocalizedStringResource {
             switch self {
             case .review: requestsText("Review saved request")

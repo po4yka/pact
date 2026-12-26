@@ -112,6 +112,7 @@
                 (.trust, "Trust history and permissions"),
                 (.keyChange(rotating.id), "Change receive key"),
                 (.blocked, "Blocked devices"),
+                (.receive, "Receive a request or an answer"),
             ]
             for (route, title) in screens {
                 let root = NavigationStack {

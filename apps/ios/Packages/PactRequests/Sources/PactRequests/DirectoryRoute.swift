@@ -11,6 +11,7 @@
         case trust
         case keyChange(Data)
         case blocked
+        case receive
 
         /// The screen with the reason of a pause, or nil for a contact that accepts requests.
         /// A key change cannot continue before the trust history permits it.
@@ -31,7 +32,7 @@
         func body(content: Content) -> some View {
             content
                 .navigationDestination(item: $route) {
-                    DirectoryRouteScreen(model: model, route: $0)
+                    DirectoryRouteScreen(model: model, route: $0) { route = nil }
                 }
                 .onChange(of: model.snapshot == nil) { _, locked in
                     if locked { route = nil }
@@ -44,6 +45,7 @@
     private struct DirectoryRouteScreen: View {
         let model: SavedInbox
         let route: DirectoryRoute
+        let close: () -> Void
 
         var body: some View {
             Group {
@@ -63,6 +65,33 @@
                 }
             case .blocked:
                 BlockedDevices(model: model, snapshot: snapshot)
+            case .receive:
+                List {
+                    if let failure = model.failure { DirectoryFailure(text: failure) }
+                    FileActions(directory: model)
+                }
+                .tint(Color(uiColor: .label))
+                .modifier(
+                    LeavesForFile(
+                        arrival: model.arrival?.file.map { Arrival(file: $0) },
+                        close: close
+                    )
+                )
+                .navigationTitle(Text(requestsText("Receive a request or an answer")))
+                .navigationBarTitleDisplayMode(.inline)
+            }
+        }
+    }
+
+    /// Goes back to the list, which shows a file from the system. A draft stays open until it ends.
+    struct LeavesForFile: ViewModifier {
+        let arrival: Arrival?
+        var stays = false
+        let close: () -> Void
+
+        func body(content: Content) -> some View {
+            content.onChange(of: stays ? nil : arrival) { _, arrival in
+                if arrival != nil { close() }
             }
         }
     }
@@ -84,30 +113,6 @@
             )
             .accessibilityValue(Text(verbatim: contact.localAlias ?? contact.name))
             .accessibilityIdentifier("directory.pauseReason")
-        }
-    }
-
-    struct DirectoryRow: View {
-        let title: LocalizedStringResource
-        let symbol: String
-        var count: Int?
-        let action: () -> Void
-
-        var body: some View {
-            Button(action: action) {
-                HStack {
-                    Label {
-                        Text(title)
-                    } icon: {
-                        Image(systemName: symbol)
-                    }
-                    Spacer()
-                    if let count { Text(count, format: .number) }
-                    Image(systemName: "chevron.forward")
-                        .font(.footnote.weight(.semibold))
-                        .accessibilityHidden(true)
-                }
-            }
         }
     }
 #endif
