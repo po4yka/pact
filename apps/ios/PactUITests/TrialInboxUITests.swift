@@ -164,7 +164,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(send.waitForExistence(timeout: Self.timeout), configuration.name)
         waitUntilStill(send)
         capture(app, name: "trial-signed-\(configuration.name)")
-        try auditInClearView(app)
+        try auditInClearView(app) { Self.isMeasuredDynamicTypeReport($0) }
         send.tap()
         let action = element(app, "send.action")
         XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
@@ -175,6 +175,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         capture(app, name: "trial-send-\(configuration.name)")
         try auditInClearView(app) { issue in
             Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
+                || Self.isMeasuredDynamicTypeReport(issue)
         }
         action.tap()
         let cancel = element(app, "send.explanation.cancel")
@@ -299,9 +300,13 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     /// 27.2, "Payment request" passes at y = 308, without the note of the contact
     /// check above it, and gets the report at y = 390, below the note. The paste
     /// note passes without the note of the contact check, and gets the report at
-    /// y = 506. ``testTheInboxRowsGrowWithTheTextSize()`` measures that both texts
-    /// follow the text size.
-    static let measuredDynamicTypeTexts: Set<String> = ["inbox.payment", "inbox.pasteNote"]
+    /// y = 506. The fingerprint gets the report because the audit makes the text larger, and
+    /// `ViewThatFits` then replaces the text with one that has fewer groups on a line. The same
+    /// text without `ViewThatFits` passes. ``testTheInboxRowsGrowWithTheTextSize()`` measures that
+    /// each of these texts follows the text size.
+    static let measuredDynamicTypeTexts: Set<String> = [
+        "inbox.payment", "inbox.pasteNote", "fingerprint.text",
+    ]
 
     /// True for the "partially unsupported" report on a text of
     /// `measuredDynamicTypeTexts`. A fixed font gives "unsupported" at the same
@@ -398,11 +403,18 @@ extension TrialInboxUITests {
     /// XXL than at the default size, so it follows Dynamic Type.
     @MainActor
     func testTheInboxRowsGrowWithTheTextSize() {
+        let review: Set<String> = ["fingerprint.text"]
+        checkGrowth(of: Self.measuredDynamicTypeTexts.subtracting(review), "paired", "inbox.empty")
+        checkGrowth(of: review, "incoming", "review.header")
+    }
+
+    @MainActor
+    private func checkGrowth(of texts: Set<String>, _ scenario: String, _ ready: String) {
         var heights: [String: CGFloat] = [:]
         for large in [false, true] {
-            let app = launch("paired", FlowConfiguration(name: "size", largeText: large))
-            XCTAssertTrue(element(app, "inbox.empty").waitForExistence(timeout: Self.timeout))
-            for identifier in Self.measuredDynamicTypeTexts.sorted() {
+            let app = launch(scenario, FlowConfiguration(name: "size", largeText: large))
+            XCTAssertTrue(element(app, ready).waitForExistence(timeout: Self.timeout))
+            for identifier in texts.sorted() {
                 let item = element(app, identifier)
                 scrollTo(item, in: app)
                 let height = item.frame.height
