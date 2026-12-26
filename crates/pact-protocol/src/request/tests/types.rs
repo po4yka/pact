@@ -117,7 +117,7 @@ fn a_payment_opinion_rejects_a_field_outside_its_rule() {
         ("requester with a space", opinion_with(4, text("Bank "))),
         (
             "requester with a line break",
-            opinion_with(4, text("Ba\nk")),
+            opinion_with(4, text("Two\nlines")),
         ),
         ("unknown formatting rules", opinion_with(5, Value::Uint(2))),
         (
