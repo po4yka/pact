@@ -129,7 +129,7 @@ The five minutes start when the requester taps **Send a contact check**, before 
 
 | Case | Carrier | Send | Receive |
 | --- | --- | --- | --- |
-| CC1 | Text in the messenger | iPhone: **Send as text**. Android: **Share text**. Select the test chat | Copy the whole message, open **Requests** and unlock the saved contacts. iPhone: use the paste button at **Paste from a message**. Android: select **Paste from a message**. On Android, you can instead share the message to Pact and select **Open shared data**: select one of the two paths before the first counted run |
+| CC1 | Text in the messenger | iPhone: **Send as text**. Android: **Share text**. Select the test chat | Copy the whole message, open **Requests** and unlock the saved contacts. iPhone: select **Receive a request or an answer** and use the paste button. Android: select **Paste from a message**. On Android, you can instead share the message to Pact and select **Open shared data**: select one of the two paths before the first counted run |
 | CC2 | `.pact` file in the messenger | **Share a .pact file**. Select the test chat | Open the file from the messenger with Pact |
 | CC3 | Bluetooth LE | [Bluetooth transfer](USER-GUIDE.md#transfer-a-request-or-reply): the Android phone shows the code and the iPhone scans it | Keep Pact open on both phones |
 | CC4 | QR codes | iPhone: **Show QR codes**. Android: **Show QR code** | Scan the request or the reply QR code |
