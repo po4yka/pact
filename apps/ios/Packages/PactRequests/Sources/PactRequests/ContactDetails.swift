@@ -108,65 +108,102 @@
         }
     }
 
+    /// The local name, the access, the actions and the requests of one contact. It closes when the
+    /// contact leaves the list.
     struct ContactDetails: View {
-        let contact: SavedContact
         let model: SavedInbox
-        let snapshot: JournalSnapshot
-        let revoke: () -> Void
+        let id: Data
+        let enlarge: (SavedContact) -> Void
+        let revoke: (SavedContact) -> Void
+        let close: () -> Void
         @State private var editing = false
         @State private var alias = ""
 
+        private var contact: SavedContact? {
+            model.snapshot?.contacts.first { $0.id == id }
+        }
+
         var body: some View {
-            DisclosureGroup {
-                if model.trust.paused(contact) || snapshot.rotating(contact) {
-                    Text(requestsText("Requests paused"))
-                } else {
-                    Text(
-                        model.trust.checksOnly(contact)
-                            ? DirectoryFilter.checksOnly.title : DirectoryFilter.ordinary.title
-                    )
+            List {
+                if let failure = model.failure { DirectoryFailure(text: failure) }
+                if let contact, let snapshot = model.snapshot { rows(contact, in: snapshot) }
+            }
+            .tint(Color(uiColor: .label))
+            .privacySensitive()
+            .navigationTitle(Text(requestsText("Contact details and history")))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { LockJournal(model: model) }
+            .disabled(!model.canSwitch)
+            .modifier(LeavesForFile(arrival: model.arrival, stays: editing, close: close))
+            .onChange(of: contact == nil) { _, gone in if gone { close() } }
+        }
+
+        @ViewBuilder private func rows(_ contact: SavedContact, in snapshot: JournalSnapshot)
+            -> some View
+        {
+            Section { ContactCard(contact: contact) { enlarge(contact) } }
+            Section {
+                LabeledContent {
+                    Text(access(contact, in: snapshot).title)
+                        .foregroundStyle(Color(uiColor: .label))
+                } label: {
+                    Text(requestsText("Access"))
                 }
                 if editing {
-                    editor
+                    editor(contact)
                 } else {
                     Button(requestsText("Edit local name")) {
                         alias = contact.localAlias ?? ""
                         editing = true
                     }
                 }
-                Button(requestsText("Block this device"), role: .destructive, action: revoke)
+            }
+            Section {
+                let records = snapshot.history(for: contact)
+                if records.isEmpty { Text(requestsText("No requests.")) }
+                ForEach(records.indices, id: \.self) { index in record(records[index]) }
+            } header: {
+                Text(requestsText("History")).foregroundStyle(Color(uiColor: .label))
+            }
+            Section {
+                Button(role: .destructive) {
+                    revoke(contact)
+                } label: {
+                    SymbolRow(symbol: "nosign") { Text(requestsText("Block this device")) }
+                        .foregroundStyle(Color(uiColor: .label))
+                }
                 if let device = snapshot.devices.first(where: { $0.id == contact.id }) {
                     RemoveDevice(model: model, device: device)
                 }
-                let records = snapshot.history(for: contact)
-                if records.isEmpty { Text(requestsText("No requests.")) }
-                ForEach(records.indices, id: \.self) { index in
-                    let record = records[index]
-                    VStack(alignment: .leading) {
-                        Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
-                        RemoteVerificationLabel(method: record.remote)
-                        Text(record.status.text(for: record.intent))
-                        Text(
-                            record.created,
-                            format: Date.FormatStyle(
-                                date: .abbreviated,
-                                time: .shortened,
-                                locale: .current.latinDigits,
-                                calendar: Calendar(identifier: .gregorian)
-                            )
-                        )
-                        .font(.subheadline)
-                    }
-                }
-            } label: {
-                SymbolRow(symbol: "info.circle") {
-                    Text(requestsText("Contact details and history"))
-                }
             }
-            .privacySensitive()
         }
 
-        @ViewBuilder private var editor: some View {
+        private func access(_ contact: SavedContact, in snapshot: JournalSnapshot)
+            -> DirectoryFilter
+        {
+            if model.trust.paused(contact) || snapshot.rotating(contact) { return .paused }
+            return model.trust.checksOnly(contact) ? .checksOnly : .ordinary
+        }
+
+        private func record(_ record: JournalRecord) -> some View {
+            VStack(alignment: .leading) {
+                Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
+                RemoteVerificationLabel(method: record.remote)
+                Text(record.status.text(for: record.intent))
+                Text(
+                    record.created,
+                    format: Date.FormatStyle(
+                        date: .abbreviated,
+                        time: .shortened,
+                        locale: .current.latinDigits,
+                        calendar: Calendar(identifier: .gregorian)
+                    )
+                )
+                .font(.subheadline)
+            }
+        }
+
+        @ViewBuilder private func editor(_ contact: SavedContact) -> some View {
             TextField(text: $alias) { Text(requestsText("Local name")) }
                 .sensitiveTextEntry()
                 .accessibilityIdentifier("directory.alias")

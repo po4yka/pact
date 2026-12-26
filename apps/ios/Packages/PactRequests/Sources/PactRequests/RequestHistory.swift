@@ -104,6 +104,26 @@ struct RequestHistory: View {
     }
 }
 
+struct OpenHistory: ToolbarContent {
+    let model: SavedInbox
+    let open: () -> Void
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            if model.snapshot != nil {
+                Button(action: open) {
+                    Label {
+                        Text(requestsText("History"))
+                    } icon: {
+                        Image(systemName: "clock.arrow.circlepath")
+                    }
+                }
+                .accessibilityIdentifier("directory.history")
+            }
+        }
+    }
+}
+
 struct LockJournal: ToolbarContent {
     let model: SavedInbox
 
