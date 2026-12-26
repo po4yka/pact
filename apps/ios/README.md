@@ -156,7 +156,7 @@ On the send screen, share a `.pact` attachment or save it in Files. The same opt
 
 For a request or answer, select **Show QR codes** on the send screen. On the other phone, select the sending device in **Requests**. Use **Scan the reply QR code** for an outstanding request or **Scan the request QR code** for a new request. Keep the camera on the animation until the scan finishes. Use **Restart scan** to clear partial data. Verify the displayed terms or result. A scan cannot approve a request.
 
-For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** on one phone and **Receive via Bluetooth** on the other. On Android, show the code and scan it on the iPhone. Between iPhones, either phone can show the code. Only let the other phone scan it. The code identifies a temporary service and protects the transfer. It does not pair devices. After the transfer, verify the file as usual. A timeout or background entry stops the transfer. Start again with a new code.
+For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** on one phone and **Receive via Bluetooth** on the other. In **Contacts**, it is under **Receive a request or an answer**. On Android, show the code and scan it on the iPhone. Between iPhones, either phone can show the code. Only let the other phone scan it. The code identifies a temporary service and protects the transfer. It does not pair devices. After the transfer, verify the file as usual. A timeout or background entry stops the transfer. Start again with a new code.
 
 ### Deferred requests and device changes in trial builds
 

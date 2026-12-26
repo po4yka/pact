@@ -44,8 +44,11 @@
         var body: some View {
             switch device.removal {
             case .allowed:
-                Button(requestsText("Remove from this phone"), role: .destructive) {
+                Button(role: .destructive) {
                     confirming = true
+                } label: {
+                    SymbolRow(symbol: "trash") { Text(requestsText("Remove from this phone")) }
+                        .foregroundStyle(Color(uiColor: .label))
                 }
                 .accessibilityIdentifier("directory.remove")
                 .sheet(isPresented: $confirming) {
