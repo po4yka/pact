@@ -76,18 +76,23 @@
                 }
             } else {
                 Section {
-                    TextField(text: $search.query) {
-                        Text(requestsText("Name or fingerprint"))
+                    SymbolRow(symbol: "magnifyingglass") {
+                        TextField(text: $search.query) {
+                            Text(requestsText("Name or fingerprint"))
+                        }
+                        .sensitiveTextEntry()
+                        .accessibilityIdentifier("directory.search")
                     }
-                    .sensitiveTextEntry()
-                    .accessibilityIdentifier("directory.search")
                     Picker(selection: $search.filter) {
                         ForEach(DirectoryFilter.allCases, id: \.self) { item in
                             Text(item.title).tag(item)
                         }
                     } label: {
-                        Text(requestsText("Access"))
+                        SymbolRow(symbol: "line.3.horizontal.decrease") {
+                            Text(requestsText("Access"))
+                        }
                     }
+                    .accessibilityIdentifier("directory.access")
                 }
                 let shown = snapshot.contacts.filter {
                     search.filter.includes(
@@ -154,7 +159,9 @@
                     }
                 }
             } label: {
-                Text(requestsText("Contact details and history"))
+                SymbolRow(symbol: "info.circle") {
+                    Text(requestsText("Contact details and history"))
+                }
             }
             .privacySensitive()
         }

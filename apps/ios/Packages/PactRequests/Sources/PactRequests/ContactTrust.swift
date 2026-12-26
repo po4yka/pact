@@ -56,6 +56,8 @@
         let contact: SavedContact
         let trust: ContactTrust
         var rotating = false
+        /// Aligns the texts with the statuses where the label is not in a card.
+        var textInset: CGFloat = 0
 
         var body: some View {
             let records = trust.restrictions(for: contact)
@@ -75,11 +77,14 @@
             }
             ForEach(records.indices, id: \.self) { index in
                 let record = records[index]
-                if record.localSecondary {
-                    Text(requestsText("This policy applies to this phone."))
+                Group {
+                    if record.localSecondary {
+                        Text(requestsText("This policy applies to this phone."))
+                    }
+                    Text(record.assessment)
+                    if record.applied == .checks { Text(TrustEvent.Permission.checks.title) }
                 }
-                Text(record.assessment)
-                if record.applied == .checks { Text(TrustEvent.Permission.checks.title) }
+                .padding(.horizontal, textInset)
             }
         }
     }

@@ -86,7 +86,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         )
         try auditInPlace(app, for: .contrast)
         if configuration.isEnglishAtDefaultSize {
-            checkInClearView(app, ["Contact details and history"])
+            checkInClearView(app, ["Open requests", "Contact details and history"])
         }
 
         app.tabBars.buttons.element(boundBy: 0).tap()
@@ -133,7 +133,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
 
     /// The rows in clear view after the pairing, and the rows in clear view at the end of the list.
     private static let upperRows = [
-        "History", "Pair with a contact", "Add a contact remotely", "Open requests",
+        "History", "Pair with a contact", "Add a contact remotely",
     ]
     private static let lowerRows = [
         "Open a .pact file", "Receive via Bluetooth", "Devices and settings", "Trust circle",
@@ -207,7 +207,9 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
                 timeout: Self.pairingTimeout
             )
         )
-        XCTAssertTrue(app.buttons["Link devices"].waitForExistence(timeout: Self.timeout))
+        let link = app.buttons["Link devices"]
+        scrollTo(link, in: app)
+        XCTAssertTrue(link.isHittable)
         XCTAssertFalse(element(app, "directory.blocked").exists)
     }
 

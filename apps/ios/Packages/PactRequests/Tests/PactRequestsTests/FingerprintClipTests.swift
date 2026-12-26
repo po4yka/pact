@@ -25,8 +25,8 @@ import UIKit
     @Test(arguments: SnapshotVariant.all)
     func theFingerprintInAListAndOnAScreenOfOneContact(variant: SnapshotVariant) {
         let list = List {
-            DeviceIdentity(name: "iPhone of Boris", fingerprint: core, large: false, copies: true)
-            DeviceIdentity(name: "iPhone of Boris", fingerprint: core, copies: true)
+            FingerprintBlock(fingerprint: core, large: false, copyOwner: "iPhone of Boris")
+            FingerprintBlock(fingerprint: core, copyOwner: "iPhone of Boris")
             DeviceIdentity(name: "iPhone of Boris", fingerprint: core)
         }
         assertScreen(list, variant, named: "fingerprint")

@@ -189,29 +189,14 @@
         }
 
         @Test func theDirectoryShowsTheReasonOfEachPause() async {
-            assertScreen(directory(await model()), .light, named: "paused-directory")
+            assertScreen(directoryScreen(await model()), .light, named: "paused-directory")
             let others = await model(contacts: [rotating, ready])
-            assertScreen(directory(others), .light, named: "key-change-directory")
+            assertScreen(directoryScreen(others), .light, named: "key-change-directory")
         }
 
         @Test func theDirectoryShowsTheNumberOfBlockedDevices() async {
             let model = await model(contacts: [])
-            assertScreen(directory(model), .light, named: "blocked-row")
-        }
-
-        /// The image has no navigation bar: iOS 27.0 draws its glyphs in a different color.
-        private func directory(_ model: SavedInbox) -> some View {
-            SavedRequestsHost(
-                model: model,
-                scanner: PairingScanner { _ in EmptyView() },
-                openSettings: {},
-                showRequests: {}
-            )
-            .overlay(alignment: .top) {
-                Color(uiColor: .systemGroupedBackground)
-                    .frame(height: 120)
-                    .ignoresSafeArea()
-            }
+            assertScreen(directoryScreen(model), .light, named: "blocked-row")
         }
     }
 #endif
