@@ -266,6 +266,7 @@ func requestVectors() []vector {
 		{"deferred payment opinion", "ok", array(requestParts(numbered(deferredOpinion))...)},
 		{"unknown beneficiary kind in an opinion", "malformed", typed(9, numbered(opinion(2, "Caller from the bank")))},
 		{"claimed requester above its limit", "malformed", typed(9, numbered(opinion(1, strings.Repeat("a", 129))))},
+		{"claimed requester with a final space", "malformed", typed(9, numbered(opinion(1, "Caller ")))},
 		{"payment opinion without formatting rules", "malformed", typed(9, numbered(caller[:5]))},
 	}
 }

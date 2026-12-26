@@ -9,9 +9,8 @@ use pact_protocol::{
     PaymentOpinion, PhoneNumber, binding::Direction,
 };
 
-/// A met contact has a policy without the types, so the policy refuses them in
-/// each direction. A remote contact has no policy, so only the explicit
-/// rejection of an incoming request applies.
+/// The trial refuses these types in each direction, for a met contact with a
+/// policy and for a remote contact without one.
 #[test]
 fn the_trial_rejects_a_type_that_it_does_not_offer_in_each_direction() {
     let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
@@ -34,10 +33,7 @@ fn the_trial_rejects_a_type_that_it_does_not_offer_in_each_direction() {
                 .run(|session| {
                     let pair = session.pairing.ready()?;
                     let now = local_time(&sender)?;
-                    assert_eq!(
-                        pair.request(now, intent.clone(), Interactive).is_err(),
-                        pair.permissions.is_some()
-                    );
+                    assert!(pair.request(now, intent.clone(), Interactive).is_err());
                     let mut signed = pair.request(now, Intent::ContactCheck, Interactive)?;
                     signed.request.intent = intent;
                     let content = sign_content(&sender, &signed)?;

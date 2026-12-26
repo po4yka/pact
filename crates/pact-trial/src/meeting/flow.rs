@@ -54,6 +54,17 @@ fn supported(policy: &RelationshipPolicy) -> bool {
         && policy.intents().iter().all(|t| INTENTS.contains(t))
 }
 
+/// Reads a stored policy. A later build can store a type that this build does
+/// not offer.
+pub(super) fn stored_policy(bytes: &[u8]) -> Result<RelationshipPolicy> {
+    let policy = RelationshipPolicy::decode(DOMAIN, bytes)?;
+    if supported(&policy) {
+        Ok(policy)
+    } else {
+        Err(Rejected)
+    }
+}
+
 impl Pending {
     /// Makes the first code. The policy of the trial permits each intent type.
     pub(super) fn start(local: &Local<'_>, choice: Choice) -> Result<Self> {
@@ -267,15 +278,18 @@ fn sign(
 
 #[cfg(test)]
 mod tests {
-    use super::{INTENTS, POLICY_VERSION, RelationshipPolicy, supported};
+    use super::{DOMAIN, INTENTS, POLICY_VERSION, RelationshipPolicy, stored_policy, supported};
 
     #[test]
-    fn a_peer_policy_with_a_type_that_the_trial_does_not_offer_is_refused() {
+    fn a_policy_with_a_type_that_the_trial_does_not_offer_is_refused() {
         let policy =
             |intents: &[u64]| RelationshipPolicy::new(POLICY_VERSION, intents, &[], false).unwrap();
+        let stored = |policy: RelationshipPolicy| stored_policy(&policy.encode(DOMAIN).unwrap());
         assert!(supported(&policy(&INTENTS)));
-        assert!(!supported(&policy(&[1, 7])));
-        assert!(!supported(&policy(&[1, 8])));
-        assert!(!supported(&policy(&[1, 9])));
+        assert!(stored(policy(&INTENTS)).is_ok());
+        for added in [7, 8, 9] {
+            assert!(!supported(&policy(&[1, added])));
+            assert!(stored(policy(&[1, added])).is_err());
+        }
     }
 }

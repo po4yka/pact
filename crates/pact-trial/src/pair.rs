@@ -52,10 +52,16 @@ pub(crate) struct Pair {
 }
 
 impl Pair {
+    /// Refuses a type that the trial does not offer, and a request that the
+    /// policy of the pair does not permit.
     fn check_permission(&self, intent: &Intent, freshness: FreshnessProfile) -> Result<()> {
         let deferred = freshness == FreshnessProfile::Deferred;
-        match &self.permissions {
-            Some(policy) if !policy.permits(intent.type_value(), deferred) => Err(Rejected),
+        match (intent, &self.permissions) {
+            (
+                Intent::CallCheck(_) | Intent::DetailsConfirmation(_) | Intent::PaymentOpinion(_),
+                _,
+            ) => Err(Rejected),
+            (_, Some(policy)) if !policy.permits(intent.type_value(), deferred) => Err(Rejected),
             _ => Ok(()),
         }
     }

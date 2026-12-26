@@ -327,5 +327,5 @@ fn read_policy(r: &mut Reader<'_>) -> Result<Option<RelationshipPolicy>> {
     if bytes.is_empty() {
         return Ok(None);
     }
-    Ok(Some(RelationshipPolicy::decode(DOMAIN, bytes)?))
+    Ok(Some(super::flow::stored_policy(bytes)?))
 }
