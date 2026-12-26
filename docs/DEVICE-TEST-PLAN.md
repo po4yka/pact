@@ -105,6 +105,91 @@ Use [ADR-052](adr/0052-trust-and-offline-recovery.md) and the [user guide](USER-
 | P4.5 | Check directory labels for in-person, introduced and remote contacts. Open the shortcut while locked. Test the count off, on, after a reply, on expiry and on lock. Check notification denial, a dismissed alert and launcher behavior. | No shortcut signs or selects a contact. Only incoming reviews contribute to the count. Record number, dot or no badge. Verify that the option resets on lock. |
 | P4.6 | Send a payment and a signed refusal by animated QR. Repeat with camera denial, interrupted and repeated frames, the wrong message type and replay by file. | A wrong frame cannot change the decoded message. Restarting the scanner clears the partial set. The reply matches the terms and a replay gives no second decision. |
 
+## Biometric key check (ADR-054, check 1)
+
+This check answers one question: does a key that works only with the current biometric set stop after a change of that set? The answer can change what ADR-054 (optional biometric approval key) offers on an iPhone with Face ID, so run it before the protocol freeze. It has no result until a person runs it on phones. A simulator or an emulator is not a result. The check makes its own test keys: a P-256 key and an ML-DSA-87 key in the hardware of each phone. It does not read or change the vault or the keys of Pact.
+
+Use dedicated test phones. A change of the biometric set can make other applications on the phone ask you to sign in again. A second person (B) helps the owner of the phone (A). Get the consent of B, and remove the face of B after the run.
+
+### iPhone with Face ID
+
+The check is the test [BiometricKeyCheck](../apps/ios/PactTests/BiometricKeyCheck.swift). Turn on Developer Mode, set a passcode and set up Face ID for A only. If the phone has an alternate appearance, select **Reset Face ID** in **Settings** → **Face ID & Passcode**, then set up A again. Build the framework and the test once, from the repository root. `DEVICE_ID` is the identifier that the second command shows. If the third command fails to sign, open the project in Xcode and run the application on the phone once, then repeat it.
+
+```bash
+tools/packaging/build-xcframework.sh
+```
+
+```bash
+xcrun xctrace list devices
+```
+
+```bash
+xcodebuild build-for-testing -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'platform=iOS,id=DEVICE_ID' -derivedDataPath apps/ios/build/biometric-check -only-test-configuration Default
+```
+
+For each case, run this command with `make`, `sign` or `delete` as the value. Keep the phone unlocked. The test prints lines that start with `PACT-CHECK`. Do not delete the application between the cases, because that deletes the keys.
+
+```bash
+TEST_RUNNER_PACT_BIOMETRIC_CHECK=make xcodebuild test-without-building -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'platform=iOS,id=DEVICE_ID' -derivedDataPath apps/ios/build/biometric-check -only-testing:PactTests/BiometricKeyCheck -only-test-configuration Default -parallel-testing-enabled NO
+```
+
+Keep the last two options. Without the first one, the test runs once for each configuration of the test plan, so `make` makes the keys three times. Without the second one, the `PACT-CHECK` lines can be missing from the output.
+
+| Case | Change before the run | Value | Face at each prompt | Expected |
+| --- | --- | --- | --- | --- |
+| I1 | None | `make` | A | Both keys are made and both sign |
+| I2 | Add B with **Set Up an Alternate Appearance**. Make sure that B can unlock the phone. | `sign` | B only. A does not look at the phone. | Not known. This case decides the option. |
+| I3 | None | `sign` | A | Record |
+| I4 | **Reset Face ID**. Do not set it up. | `sign` | No prompt is expected | Both fail |
+| I5 | Set up Face ID for A again | `sign` | A | Both fail |
+
+On an iPhone with Face ID, to add a biometric is to add an alternate appearance. iOS cannot remove one face: **Reset Face ID** [removes each of them](https://support.apple.com/guide/personal-safety/ips037f76104/web), so I4 is the removal of all and I5 is the new enrollment.
+
+Read the result of I2 as follows:
+
+| B signs | `domain state` or `evaluatedPolicyDomainState` shows `CHANGED since make` | Meaning |
+| --- | --- | --- |
+| No | Either | The key stops at an alternate appearance |
+| Yes | Yes | Pact can see the change and stop the use of the key itself |
+| Yes | No | ADR-054 says: do not offer the option on an iPhone with Face ID |
+
+For a system update, reset Face ID, set up A only and run `make` before the update. Run `sign` after the update and record both keys and each domain state line: Apple says that the value can change between major versions without a change of the biometrics. Then run I1 to I5 again on the new version. If no update is available, record **Not run**.
+
+After the run, use the value `delete`, reset Face ID and set up A again.
+
+### Android phone
+
+The check is the test [BiometricKeyCheckDeviceTest](../apps/android/core/platform/src/androidTest/kotlin/dev/po4yka/pact/core/platform/BiometricKeyCheckDeviceTest.kt). The Gradle connected tests leave it out. Use Android 17 or later with USB debugging, a screen lock PIN and exactly one enrolled biometric: the fingerprint of A. Build and install the test package once:
+
+```bash
+cd apps/android && ./gradlew :core:platform:assembleDebugAndroidTest
+```
+
+```bash
+adb install -r -t apps/android/core/platform/build/outputs/apk/androidTest/debug/platform-debug-androidTest.apk
+```
+
+For each case, run this command with `make`, `sign` or `delete` as the value of `pactPhase`. Keep the phone unlocked. Do not install the package again or run connected tests between the cases, because an uninstall deletes the keys.
+
+```bash
+adb shell am instrument -w -e class dev.po4yka.pact.core.platform.BiometricKeyCheckDeviceTest -e pactPhase make dev.po4yka.pact.core.platform.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+| Case | Change before the run | Value | Finger at each prompt | Expected |
+| --- | --- | --- | --- | --- |
+| A1 | None | `make` | A | Both keys are made and both sign. Each `make` line shows security level 1 (TEE) or 2 (StrongBox), authentication types 2, `invalidated by enrollment true`, `enforced by hardware true` and validity 0 or -1 |
+| A2 | Add a second fingerprint | `sign` | No prompt is expected | Both fail with `KeyPermanentlyInvalidatedException` |
+| A3 | Delete the second fingerprint | `sign` | No prompt is expected | Both still fail |
+| A4 | Add the second fingerprint, then run `make`. Then delete only the second fingerprint. | `sign` | A | Record. A removal of one of several is not a documented cause, so a signature is expected |
+| A5 | Delete each enrolled biometric. Keep the PIN. | `sign` | No prompt is expected | Both fail |
+| A6 | Enroll the fingerprint of A again | `sign` | A | Both fail |
+
+If the phone has a face unlock of Class 3, also run `make`, enroll a face and run `sign`. For a system update, keep only the fingerprint of A and run `make` before the update. Run `sign` after the update, then run A1 to A6 again. If no update is available, record **Not run**. After the run, use the value `delete`, then run `adb uninstall dev.po4yka.pact.core.platform.test`.
+
+### What to record
+
+Record one line for each case with the [table below](#evidence-for-each-run). Add the face or finger at the prompt (A, B or none), if a prompt appeared, and the `PACT-CHECK` lines of both keys, with the full text of each error. On iOS, add both domain state lines. A refusal of the ML-DSA-87 key at `make` is a result: record it. The check is complete when each case of both phones has a result, also after a system update.
+
 ## Evidence for each run
 
 Record one line per case, direction and variant. Use **Pass**, **Fail**, **Blocked** or **Not run**. For a failure, give the first unexpected step and a link to the issue. For a blocked case, give the missing prerequisite. Preserve the previous result when you retest.
