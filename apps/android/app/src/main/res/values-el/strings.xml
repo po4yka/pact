@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short">Κλείδωμα</string>
     <string name="shortcut_lock_long">Κλείδωμα της θυρίδας</string>
     <string name="preview_payment">Προεπισκόπηση αιτήματος πληρωμής</string>
-    <string name="contacts_prompt_title">Άνοιγμα αποθηκευμένων επαφών</string>
+    <string name="contacts_prompt_title">Ξεκλείδωμα επαφών και αιτημάτων</string>
     <string name="tab_examples">Παραδείγματα</string>
     <string name="tab_codes">Κωδικοί</string>
     <string name="tab_settings">Ρυθμίσεις</string>

@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Bloquear la bóveda</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Bloquear la bóveda</string>
     <string name="preview_payment">Ver la vista previa de una solicitud de pago</string>
-    <string name="contacts_prompt_title">Abrir contactos guardados</string>
+    <string name="contacts_prompt_title">Desbloquear el acceso a los contactos y las solicitudes</string>
     <string name="tab_examples">Ejemplos</string>
     <string name="tab_codes">Códigos</string>
     <string name="tab_settings">Configuración</string>

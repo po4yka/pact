@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short">Заблокировать</string>
     <string name="shortcut_lock_long">Заблокировать хранилище</string>
     <string name="preview_payment">Посмотреть черновик запроса о переводе</string>
-    <string name="contacts_prompt_title">Открыть сохранённые контакты</string>
+    <string name="contacts_prompt_title">Открыть контакты и запросы</string>
     <string name="tab_examples">Примеры</string>
     <string name="tab_codes">Коды</string>
     <string name="tab_settings">Настройки</string>

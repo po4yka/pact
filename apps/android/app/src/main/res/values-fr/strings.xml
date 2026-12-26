@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Verrouiller le coffre</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Verrouiller le coffre</string>
     <string name="preview_payment">Aperçu d’une demande de paiement</string>
-    <string name="contacts_prompt_title">Ouvrir les contacts enregistrés</string>
+    <string name="contacts_prompt_title">Déverrouiller les contacts et les demandes</string>
     <string name="tab_examples">Exemples</string>
     <string name="tab_codes">Codes</string>
     <string name="tab_settings">Réglages</string>

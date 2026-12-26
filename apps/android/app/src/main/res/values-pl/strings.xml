@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short">Zablokuj sejf</string>
     <string name="shortcut_lock_long">Zablokuj ten sejf</string>
     <string name="preview_payment">Wyświetl podgląd prośby o płatność</string>
-    <string name="contacts_prompt_title">Otwórz zapisane kontakty</string>
+    <string name="contacts_prompt_title">Odblokuj dostęp do kontaktów i próśb</string>
     <string name="tab_examples">Przykłady</string>
     <string name="tab_codes">Kody</string>
     <string name="tab_settings">Ustawienia</string>

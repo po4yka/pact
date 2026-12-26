@@ -153,10 +153,13 @@
     <string name="book_title">Liên hệ</string>
     <string name="book_devices" tools:ignore="DuplicateStrings">Thiết bị đã ghép đôi</string>
     <string name="book_continue">Thiết bị đã chọn · %1$s</string>
-    <string name="book_locked">Liên hệ và yêu cầu đang khóa. Xác nhận danh tính để mở.</string>
+    <string name="book_locked">Liên hệ và yêu cầu đang khóa</string>
+    <string name="book_locked_body">Mở khóa để ghép đôi với liên hệ đầu tiên hoặc mở các liên hệ đã lưu.</string>
+    <string name="book_locked_confirm">Xác nhận danh tính để mở.</string>
+    <string name="book_none">Chưa có liên hệ</string>
     <string name="book_select">Chọn một thiết bị đã ghép đôi để gửi và nhận yêu cầu.</string>
     <string name="book_check_history">Mở khóa và kiểm tra lịch sử</string>
-    <string name="book_open">Mở liên hệ đã lưu</string>
+    <string name="book_open">Mở khóa liên hệ và yêu cầu</string>
     <string name="book_abandon">Đóng mà không trả lời</string>
     <string name="book_abandon_body">Đóng phần xem xét này trên điện thoại này? Sau đó bạn không thể phản hồi. Người kia sẽ không nhận được quyết định nào.</string>
     <string name="book_cancel">Hủy yêu cầu trên thiết bị</string>
@@ -178,7 +181,7 @@
     <string name="arrival_unknown">Tin nhắn này không khớp với liên hệ nào trên điện thoại này. Tin nhắn có thể đã cũ hoặc dành cho điện thoại khác. Hãy đề nghị người gửi gửi tin nhắn mới từ Pact.</string>
     <string name="arrival_close">Đóng</string>
     <string name="book_request_failed">Pact không tạo được yêu cầu. Kiểm tra thiết bị đã chọn và các yêu cầu hiện tại của nó.</string>
-    <string name="book_failed">Pact không xác nhận được thay đổi. Mở liên hệ đã lưu để kiểm tra trạng thái hiện tại.</string>
+    <string name="book_failed">Không rõ kết quả. Mở khóa và kiểm tra trạng thái đã lưu.</string>
     <string name="book_revoked">Pact đã chặn thiết bị trên điện thoại này.</string>
     <string name="book_removed">Pact đã xóa thiết bị khỏi điện thoại này.</string>
     <string name="blocked_title">Thiết bị đã chặn</string>

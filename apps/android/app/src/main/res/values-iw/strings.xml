@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">נעילת הכספת</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">נעילת הכספת</string>
     <string name="preview_payment">תצוגה מקדימה של בקשת תשלום</string>
-    <string name="contacts_prompt_title">פתיחת אנשי הקשר השמורים</string>
+    <string name="contacts_prompt_title">ביטול נעילת אנשי הקשר והבקשות</string>
     <string name="tab_examples">דוגמאות</string>
     <string name="tab_codes">קודים</string>
     <string name="tab_settings">הגדרות</string>

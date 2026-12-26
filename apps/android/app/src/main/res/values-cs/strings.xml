@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Zamknout trezor</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Zamknout trezor</string>
     <string name="preview_payment">Zobrazit náhled žádosti o platbu</string>
-    <string name="contacts_prompt_title">Otevřít uložené kontakty</string>
+    <string name="contacts_prompt_title">Odemknout kontakty a žádosti</string>
     <string name="tab_examples">Příklady</string>
     <string name="tab_codes">Kódy</string>
     <string name="tab_settings">Nastavení</string>

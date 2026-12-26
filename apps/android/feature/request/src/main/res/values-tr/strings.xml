@@ -161,10 +161,13 @@
     <string name="book_title">Kişiler</string>
     <string name="book_devices">Eşleştirilen cihazlar</string>
     <string name="book_continue">Seçilen cihaz · %1$s</string>
-    <string name="book_locked">Kişiler ve istekler kilitli. Açmak için kimliğinizi doğrulayın.</string>
+    <string name="book_locked">Kişiler ve istekler kilitli</string>
+    <string name="book_locked_body">İlk kişinizle eşleşmek veya kayıtlı olanları açmak için kilidi açın.</string>
+    <string name="book_locked_confirm">Açmak için kimliğinizi doğrulayın.</string>
+    <string name="book_none">Henüz kişi yok</string>
     <string name="book_select">İstek gönderip almak için eşleştirilen bir cihaz seçin.</string>
     <string name="book_check_history">Kilidi aç ve geçmişi kontrol et</string>
-    <string name="book_open">Kayıtlı kişileri aç</string>
+    <string name="book_open">Kişilerin ve isteklerin kilidini aç</string>
     <string name="book_abandon">Yanıtlamadan kapat</string>
     <string name="book_abandon_body">Bu telefonda bu inceleme kapatılsın mı? Sonradan yanıtlayamazsınız. Diğer kişiye bir karar ulaşmaz.</string>
     <string name="book_cancel">İsteği yerel olarak iptal et</string>
@@ -186,7 +189,7 @@
     <string name="arrival_unknown">Bu mesaj, bu telefondaki hiçbir kişiyle eşleşmiyor. Eski olabilir veya başka bir telefon için olabilir. Gönderenden Pact ile yeni bir mesaj göndermesini isteyin.</string>
     <string name="arrival_close">Kapat</string>
     <string name="book_request_failed">Pact isteği oluşturamadı. Seçilen cihazı ve şu anki isteklerini kontrol edin.</string>
-    <string name="book_failed">Pact değişikliği teyit edemedi. Güncel durumu kontrol etmek için kayıtlı kişileri açın.</string>
+    <string name="book_failed">Sonuç bilinmiyor. Kilidi açıp kayıtlı durumu kontrol edin.</string>
     <string name="book_revoked">Pact cihazı bu telefonda engelledi.</string>
     <string name="book_removed">Cihaz bu telefondan kaldırıldı.</string>
     <string name="blocked_title">Engellenen cihazlar</string>

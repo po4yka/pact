@@ -160,10 +160,13 @@
     <string name="book_title">連絡先</string>
     <string name="book_devices" tools:ignore="DuplicateStrings">ペアリングした端末</string>
     <string name="book_continue">選択中の端末・%1$s</string>
-    <string name="book_locked">連絡先とリクエストはロックされています。開くには本人確認をしてください。</string>
+    <string name="book_locked">連絡先とリクエストはロックされています</string>
+    <string name="book_locked_body">最初の連絡先とペアリングするか、保存した連絡先を開くには、ロックを解除してください。</string>
+    <string name="book_locked_confirm">開くには本人確認をしてください。</string>
+    <string name="book_none">連絡先はまだありません</string>
     <string name="book_select">リクエストを送受信するには、ペアリングした端末を選択してください。</string>
     <string name="book_check_history">ロックを解除して履歴を確認</string>
-    <string name="book_open">保存した連絡先を開く</string>
+    <string name="book_open">連絡先とリクエストのロックを解除</string>
     <string name="book_abandon">回答せずに閉じる</string>
     <string name="book_abandon_body">この端末でこの確認画面を閉じますか。後で回答することはできません。相手には判断が届きません。</string>
     <string name="book_cancel">この端末でリクエストをキャンセル</string>
@@ -185,7 +188,7 @@
     <string name="arrival_unknown">このメッセージは、この端末のどの連絡先とも一致しません。古いメッセージか、別の端末宛ての可能性があります。Pactから新しいメッセージを送るよう、送信者に依頼してください。</string>
     <string name="arrival_close">閉じる</string>
     <string name="book_request_failed">Pactはリクエストを作成できませんでした。選択した端末と、その現在のリクエストを確認してください。</string>
-    <string name="book_failed">Pactは変更を確認できませんでした。保存した連絡先を開いて、現在の状態を確認してください。</string>
+    <string name="book_failed">結果不明です。ロックを解除して、保存された状態を確認してください。</string>
     <string name="book_revoked">Pactはこの端末で相手の端末をブロックしました。</string>
     <string name="book_removed">この端末から相手の端末を削除しました。</string>
     <string name="blocked_title">ブロックした端末</string>

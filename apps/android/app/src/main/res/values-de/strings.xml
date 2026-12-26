@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short">Tresor sperren</string>
     <string name="shortcut_lock_long">Den Tresor sperren</string>
     <string name="preview_payment">Vorschau einer Zahlungsanfrage</string>
-    <string name="contacts_prompt_title">Gespeicherte Kontakte öffnen</string>
+    <string name="contacts_prompt_title">Kontakte und Anfragen entsperren</string>
     <string name="tab_examples">Beispiele</string>
     <string name="tab_codes">Codes</string>
     <string name="tab_settings">Einstellungen</string>

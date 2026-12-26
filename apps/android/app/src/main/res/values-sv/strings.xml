@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lås valvet</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Lås valvet</string>
     <string name="preview_payment">Förhandsvisa en betalningsförfrågan</string>
-    <string name="contacts_prompt_title">Öppna sparade kontakter</string>
+    <string name="contacts_prompt_title">Lås upp kontakter och förfrågningar</string>
     <string name="tab_examples">Exempel</string>
     <string name="tab_codes">Koder</string>
     <string name="tab_settings">Inställningar</string>

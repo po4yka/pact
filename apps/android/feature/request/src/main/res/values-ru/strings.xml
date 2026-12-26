@@ -163,10 +163,13 @@
     <string name="book_title">Контакты</string>
     <string name="book_devices">Сопряжённые устройства</string>
     <string name="book_continue">Выбрано устройство · %1$s</string>
-    <string name="book_locked">Контакты и запросы закрыты. Подтвердите личность, чтобы открыть их.</string>
+    <string name="book_locked">Контакты и запросы закрыты</string>
+    <string name="book_locked_body">Откройте их, чтобы выполнить сопряжение с первым контактом или посмотреть сохранённые.</string>
+    <string name="book_locked_confirm">Подтвердите личность, чтобы открыть их.</string>
+    <string name="book_none">Контактов пока нет</string>
     <string name="book_select">Выберите устройство контакта, чтобы обмениваться запросами.</string>
     <string name="book_check_history">Открыть и проверить историю</string>
-    <string name="book_open">Открыть сохранённые контакты</string>
+    <string name="book_open">Открыть контакты и запросы</string>
     <string name="book_abandon">Закрыть без ответа</string>
     <string name="book_abandon_body">Закрыть проверку на этом телефоне? Ответить позже будет нельзя. Контакт не получит решения.</string>
     <string name="book_cancel">Отменить запрос на этом устройстве</string>
@@ -188,7 +191,7 @@
     <string name="arrival_unknown">Сообщение не подходит ни к одному контакту на этом телефоне. Возможно, оно устарело или предназначено для другого телефона. Попросите отправителя прислать новое сообщение из Pact.</string>
     <string name="arrival_close">Закрыть</string>
     <string name="book_request_failed">Pact не удалось создать запрос. Проверьте выбранное устройство и его текущие запросы.</string>
-    <string name="book_failed">Pact не смог подтвердить изменение. Откройте сохранённые контакты и проверьте их состояние.</string>
+    <string name="book_failed">Результат неизвестен. Разблокируйте приложение и проверьте сохранённые данные.</string>
     <string name="book_revoked">Pact заблокировал устройство на этом телефоне.</string>
     <string name="book_removed">Pact удалил устройство с этого телефона.</string>
     <string name="blocked_title">Заблокированные устройства</string>

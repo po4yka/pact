@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lås boksen</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Lås boksen</string>
     <string name="preview_payment">Forhåndsvis en betalingsanmodning</string>
-    <string name="contacts_prompt_title">Åbn gemte kontakter</string>
+    <string name="contacts_prompt_title">Lås kontakter og anmodninger op</string>
     <string name="tab_examples">Eksempler</string>
     <string name="tab_codes">Koder</string>
     <string name="tab_settings">Indstillinger</string>

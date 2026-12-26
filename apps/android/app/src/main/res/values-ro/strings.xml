@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Încuie seiful</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Încuie seiful</string>
     <string name="preview_payment">Previzualizează o cerere de plată</string>
-    <string name="contacts_prompt_title">Deschide contactele salvate</string>
+    <string name="contacts_prompt_title">Descuie contactele și cererile</string>
     <string name="tab_examples">Exemple</string>
     <string name="tab_codes">Coduri</string>
     <string name="tab_settings">Setări</string>

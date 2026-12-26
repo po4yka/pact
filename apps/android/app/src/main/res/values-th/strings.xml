@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">ล็อกห้องนิรภัย</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">ล็อกห้องนิรภัย</string>
     <string name="preview_payment">ดูตัวอย่างคำขอชำระเงิน</string>
-    <string name="contacts_prompt_title">เปิดผู้ติดต่อที่บันทึกไว้</string>
+    <string name="contacts_prompt_title">ปลดล็อกผู้ติดต่อและคำขอ</string>
     <string name="tab_examples">ตัวอย่าง</string>
     <string name="tab_codes">รหัส</string>
     <string name="tab_settings">การตั้งค่า</string>

@@ -161,10 +161,13 @@
     <string name="book_title">Yhteystiedot</string>
     <string name="book_devices">Pariliitetyt laitteet</string>
     <string name="book_continue">Valittu laite · %1$s</string>
-    <string name="book_locked">Yhteyshenkilöt ja pyynnöt on lukittu. Avaa ne vahvistamalla henkilöllisyytesi.</string>
+    <string name="book_locked">Yhteyshenkilöt ja pyynnöt on lukittu</string>
+    <string name="book_locked_body">Avaa lukitus, niin voit muodostaa parin ensimmäisen yhteyshenkilösi kanssa tai avata tallennetut.</string>
+    <string name="book_locked_confirm">Avaa ne vahvistamalla henkilöllisyytesi.</string>
+    <string name="book_none">Ei vielä yhteyshenkilöitä</string>
     <string name="book_select">Valitse pariliitetty laite, niin voit lähettää ja vastaanottaa pyyntöjä.</string>
     <string name="book_check_history">Avaa lukitus ja tarkista historia</string>
-    <string name="book_open">Avaa tallennetut yhteyshenkilöt</string>
+    <string name="book_open">Avaa yhteyshenkilöiden ja pyyntöjen lukitus</string>
     <string name="book_abandon">Sulje vastaamatta</string>
     <string name="book_abandon_body">Suljetaanko tämä tarkastelu tässä puhelimessa? Et voi vastata myöhemmin. Toinen osapuoli ei saa päätöstä.</string>
     <string name="book_cancel">Peruuta pyyntö paikallisesti</string>
@@ -186,7 +189,7 @@
     <string name="arrival_unknown">Tämä viesti ei vastaa mitään tämän puhelimen yhteyshenkilöä. Se voi olla vanha tai tarkoitettu toiselle puhelimelle. Pyydä lähettäjältä uusi viesti Pactista.</string>
     <string name="arrival_close">Sulje</string>
     <string name="book_request_failed">Pact ei voinut luoda pyyntöä. Tarkista valittu laite ja sen nykyiset pyynnöt.</string>
-    <string name="book_failed">Pact ei voinut vahvistaa muutosta. Avaa tallennetut yhteyshenkilöt ja tarkista nykyinen tila.</string>
+    <string name="book_failed">Tulos tuntematon. Avaa lukitus ja tarkista tallennettu tila.</string>
     <string name="book_revoked">Pact esti laitteen tässä puhelimessa.</string>
     <string name="book_removed">Pact poisti laitteen tästä puhelimesta.</string>
     <string name="blocked_title">Estetyt laitteet</string>

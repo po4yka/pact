@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lukitse holvi</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Lukitse holvi</string>
     <string name="preview_payment">Esikatsele maksupyyntöä</string>
-    <string name="contacts_prompt_title">Avaa tallennetut yhteyshenkilöt</string>
+    <string name="contacts_prompt_title">Avaa yhteyshenkilöiden ja pyyntöjen lukitus</string>
     <string name="tab_examples">Esimerkit</string>
     <string name="tab_codes">Koodit</string>
     <string name="tab_settings">Asetukset</string>

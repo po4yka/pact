@@ -160,10 +160,13 @@
     <string name="book_title">Kontak</string>
     <string name="book_devices" tools:ignore="DuplicateStrings">Perangkat yang dipasangkan</string>
     <string name="book_continue">Perangkat yang dipilih · %1$s</string>
-    <string name="book_locked">Kontak dan permintaan terkunci. Konfirmasikan identitas Anda untuk membukanya.</string>
+    <string name="book_locked">Kontak dan permintaan terkunci</string>
+    <string name="book_locked_body">Buka kuncinya untuk melakukan pemasangan dengan kontak pertama Anda atau membuka kontak tersimpan.</string>
+    <string name="book_locked_confirm">Konfirmasikan identitas Anda untuk membukanya.</string>
+    <string name="book_none">Belum ada kontak</string>
     <string name="book_select">Pilih perangkat yang dipasangkan untuk mengirim dan menerima permintaan.</string>
     <string name="book_check_history">Buka kunci dan periksa riwayat</string>
-    <string name="book_open">Buka kontak tersimpan</string>
+    <string name="book_open">Buka kunci kontak dan permintaan</string>
     <string name="book_abandon">Tutup tanpa menjawab</string>
     <string name="book_abandon_body">Tutup tinjauan ini di ponsel ini? Anda tidak dapat membalas nanti. Pihak yang meminta tidak akan menerima keputusan.</string>
     <string name="book_cancel">Batalkan permintaan secara lokal</string>
@@ -185,7 +188,7 @@
     <string name="arrival_unknown">Pesan ini tidak cocok dengan kontak mana pun di ponsel ini. Pesan ini mungkin sudah lama atau ditujukan untuk ponsel lain. Minta pengirim mengirim pesan baru dari Pact.</string>
     <string name="arrival_close">Tutup</string>
     <string name="book_request_failed">Pact tidak dapat membuat permintaan. Periksa perangkat yang dipilih dan permintaannya saat ini.</string>
-    <string name="book_failed">Pact tidak dapat mengonfirmasi perubahan. Buka kontak tersimpan untuk memeriksa status saat ini.</string>
+    <string name="book_failed">Hasil tidak diketahui. Buka kunci dan periksa status tersimpan.</string>
     <string name="book_revoked">Pact memblokir perangkat di ponsel ini.</string>
     <string name="book_removed">Pact menghapus perangkat dari ponsel ini.</string>
     <string name="blocked_title">Perangkat yang diblokir</string>

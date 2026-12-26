@@ -154,10 +154,13 @@
     <string name="book_title">संपर्क</string>
     <string name="book_devices">पेयर किए गए डिवाइस</string>
     <string name="book_continue">चुना हुआ डिवाइस · %1$s</string>
-    <string name="book_locked">संपर्क और अनुरोध लॉक हैं। उन्हें खोलने के लिए अपनी पहचान की पुष्टि करें।</string>
+    <string name="book_locked">संपर्क और अनुरोध लॉक हैं</string>
+    <string name="book_locked_body">अपने पहले संपर्क के साथ पेयर करने या सेव किए गए संपर्क खोलने के लिए उन्हें अनलॉक करें।</string>
+    <string name="book_locked_confirm">उन्हें खोलने के लिए अपनी पहचान की पुष्टि करें।</string>
+    <string name="book_none">अभी तक कोई संपर्क नहीं</string>
     <string name="book_select">अनुरोध भेजने और पाने के लिए पेयर किया गया डिवाइस चुनें।</string>
     <string name="book_check_history">अनलॉक करें और इतिहास जाँचें</string>
-    <string name="book_open">सेव किए गए संपर्क खोलें</string>
+    <string name="book_open">संपर्क और अनुरोध अनलॉक करें</string>
     <string name="book_abandon">जवाब दिए बिना बंद करें</string>
     <string name="book_abandon_body">इस फ़ोन पर यह समीक्षा बंद करें? बाद में जवाब नहीं दिया जा सकेगा। दूसरे व्यक्ति को कोई फ़ैसला नहीं मिलेगा।</string>
     <string name="book_cancel">सिर्फ़ इस डिवाइस पर अनुरोध रद्द करें</string>
@@ -179,7 +182,7 @@
     <string name="arrival_unknown">यह संदेश इस फ़ोन के किसी संपर्क से मेल नहीं खाता। यह पुराना हो सकता है या किसी दूसरे फ़ोन के लिए हो सकता है। भेजने वाले से Pact से नया संदेश भेजने को कहें।</string>
     <string name="arrival_close">बंद करें</string>
     <string name="book_request_failed">Pact अनुरोध नहीं बना सका। चुना हुआ डिवाइस और उसके मौजूदा अनुरोध जाँचें।</string>
-    <string name="book_failed">Pact बदलाव की पुष्टि नहीं कर सका। मौजूदा स्थिति जाँचने के लिए सेव किए गए संपर्क खोलें।</string>
+    <string name="book_failed">नतीजा पता नहीं। अनलॉक करें और सेव की गई स्थिति जाँचें।</string>
     <string name="book_revoked">Pact ने इस फ़ोन पर डिवाइस को ब्लॉक किया।</string>
     <string name="book_removed">Pact ने इस फ़ोन से डिवाइस हटा दिया।</string>
     <string name="blocked_title">ब्लॉक किए गए डिवाइस</string>

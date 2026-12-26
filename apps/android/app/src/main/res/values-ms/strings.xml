@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Kunci peti besi</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Kunci peti besi</string>
     <string name="preview_payment">Pratonton permintaan bayaran</string>
-    <string name="contacts_prompt_title">Buka kenalan yang disimpan</string>
+    <string name="contacts_prompt_title">Buka kunci kenalan dan permintaan</string>
     <string name="tab_examples">Contoh</string>
     <string name="tab_codes">Kod</string>
     <string name="tab_settings">Tetapan</string>

@@ -8,6 +8,7 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -65,7 +66,6 @@ fun RecordedRequests(modifier: Modifier = Modifier, directory: Boolean = false) 
     BlockedArea(R.string.requests_recorded_title, R.string.requests_recorded, directory, modifier)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun BlockedArea(
     title: Int,
@@ -73,6 +73,30 @@ private fun BlockedArea(
     directory: Boolean,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit = {},
+) {
+    CenteredArea(directory, modifier) {
+        Text(
+            stringResource(title),
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineMedium,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(text),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+        )
+        content()
+    }
+}
+
+/** One of the two destinations without its list. The content is in the center and scrolls. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun CenteredArea(
+    directory: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     Scaffold(
         modifier = modifier,
@@ -96,20 +120,8 @@ private fun BlockedArea(
                 .padding(horizontal = 24.dp, vertical = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-        ) {
-            Text(
-                stringResource(title),
-                Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineMedium,
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                stringResource(text),
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center,
-            )
-            content()
-        }
+            content = content,
+        )
     }
 }
 

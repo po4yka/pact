@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Lås hvelvet</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Lås hvelvet</string>
     <string name="preview_payment">Forhåndsvis en betalingsforespørsel</string>
-    <string name="contacts_prompt_title">Åpne lagrede kontakter</string>
+    <string name="contacts_prompt_title">Lås opp kontakter og forespørsler</string>
     <string name="tab_examples">Eksempler</string>
     <string name="tab_codes">Koder</string>
     <string name="tab_settings">Innstillinger</string>

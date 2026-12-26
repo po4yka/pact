@@ -153,10 +153,13 @@
     <string name="book_title">联系人</string>
     <string name="book_devices" tools:ignore="DuplicateStrings">已配对设备</string>
     <string name="book_continue">所选设备 · %1$s</string>
-    <string name="book_locked">联系人和请求已锁定。确认身份以打开它们。</string>
+    <string name="book_locked">联系人和请求已锁定</string>
+    <string name="book_locked_body">解锁后可与第一位联系人配对，或打开已保存的联系人和请求。</string>
+    <string name="book_locked_confirm">确认身份以打开它们。</string>
+    <string name="book_none">还没有联系人</string>
     <string name="book_select">选择一台已配对设备以收发请求。</string>
     <string name="book_check_history">解锁并检查历史记录</string>
-    <string name="book_open">打开已保存的联系人</string>
+    <string name="book_open">解锁联系人和请求</string>
     <string name="book_abandon">关闭且不回复</string>
     <string name="book_abandon_body">要在这部手机上关闭此审核吗？之后无法回复。对方不会收到任何决定。</string>
     <string name="book_cancel">在本地取消请求</string>
@@ -178,7 +181,7 @@
     <string name="arrival_unknown">此消息与这部手机上的任何联系人都不匹配。它可能是旧消息，或者是发给另一部手机的。请让发送者从 Pact 发送一条新消息。</string>
     <string name="arrival_close">关闭</string>
     <string name="book_request_failed">Pact 无法创建请求。检查所选设备及其当前请求。</string>
-    <string name="book_failed">Pact 无法确认该更改。打开已保存的联系人以检查当前状态。</string>
+    <string name="book_failed">结果未知。解锁并检查已保存的状态。</string>
     <string name="book_revoked">Pact 已在这部手机上屏蔽该设备。</string>
     <string name="book_removed">已从此手机移除设备。</string>
     <string name="blocked_title">已屏蔽的设备</string>

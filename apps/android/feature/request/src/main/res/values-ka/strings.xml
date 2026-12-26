@@ -161,10 +161,13 @@
     <string name="book_title">კონტაქტები</string>
     <string name="book_devices">დაწყვილებული მოწყობილობები</string>
     <string name="book_continue">არჩეული მოწყობილობა · %1$s</string>
-    <string name="book_locked">კონტაქტები და მოთხოვნები ჩაკეტილია. მათ გასახსნელად დაადასტურეთ თქვენი იდენტობა.</string>
+    <string name="book_locked">კონტაქტები და მოთხოვნები ჩაკეტილია</string>
+    <string name="book_locked_body">პირველ კონტაქტთან დასაწყვილებლად ან შენახული კონტაქტების გასახსნელად ჯერ ისინი გახსენით.</string>
+    <string name="book_locked_confirm">მათ გასახსნელად დაადასტურეთ თქვენი იდენტობა.</string>
+    <string name="book_none">კონტაქტები ჯერ არ არის</string>
     <string name="book_select">მოთხოვნების გასაგზავნად და მისაღებად აირჩიეთ დაწყვილებული მოწყობილობა.</string>
     <string name="book_check_history">გახსნა და ისტორიის შემოწმება</string>
-    <string name="book_open">შენახული კონტაქტების გახსნა</string>
+    <string name="book_open">კონტაქტებისა და მოთხოვნების გახსნა</string>
     <string name="book_abandon">პასუხის გარეშე დახურვა</string>
     <string name="book_abandon_body">დავხურო ეს განხილვა ამ ტელეფონზე? მოგვიანებით ვეღარ უპასუხებთ. მეორე ადამიანს გადაწყვეტილება არ მიუვა.</string>
     <string name="book_cancel">მოთხოვნის ლოკალურად გაუქმება</string>
@@ -186,7 +189,7 @@
     <string name="arrival_unknown">ეს შეტყობინება ამ ტელეფონის არცერთ კონტაქტს არ შეესაბამება. ის შეიძლება ძველი იყოს ან სხვა ტელეფონისთვის იყოს განკუთვნილი. სთხოვეთ გამგზავნს ახალი შეტყობინება Pact-იდან.</string>
     <string name="arrival_close">დახურვა</string>
     <string name="book_request_failed">Pact-მა მოთხოვნა ვერ შექმნა. შეამოწმეთ არჩეული მოწყობილობა და მისი მიმდინარე მოთხოვნები.</string>
-    <string name="book_failed">Pact-მა ცვლილება ვერ დაადასტურა. მიმდინარე მდგომარეობის შესამოწმებლად გახსენით შენახული კონტაქტები.</string>
+    <string name="book_failed">შედეგი უცნობია. მოხსენით ჩაკეტვა და შეამოწმეთ შენახული მდგომარეობა.</string>
     <string name="book_revoked">Pact-მა მოწყობილობა ამ ტელეფონზე დაბლოკა.</string>
     <string name="book_removed">Pact-მა მოწყობილობა ამ ტელეფონიდან ამოიღო.</string>
     <string name="blocked_title">დაბლოკილი მოწყობილობები</string>

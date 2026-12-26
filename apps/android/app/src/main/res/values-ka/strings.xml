@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">საცავის ჩაკეტვა</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">საცავის ჩაკეტვა</string>
     <string name="preview_payment">გადახდის მოთხოვნის გადახედვა</string>
-    <string name="contacts_prompt_title">შენახული კონტაქტების გახსნა</string>
+    <string name="contacts_prompt_title">კონტაქტებისა და მოთხოვნების გახსნა</string>
     <string name="tab_examples">მაგალითები</string>
     <string name="tab_codes">კოდები</string>
     <string name="tab_settings">პარამეტრები</string>

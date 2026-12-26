@@ -53,9 +53,9 @@ internal const val INBOX_DISCLOSURE_TAG: String = "inbox.incoming.disclosure"
  * the order incoming, outgoing, answer, and the two actions. The incoming row opens the review. It
  * ends with a disclosure symbol, as the rows of the other destinations that open a screen. The bar
  * does not collapse (docs/DESIGN.md §9.3), and the destination has no badge (docs/DESIGN.md §5.1).
- * Without a contact the screen shows one sentence and no action. The last action, "End session",
- * shows only when [InboxActions.endSession] is set and the inbox holds a contact or a request
- * state. It asks for a confirmation first.
+ * Without a contact the screen shows [EmptyDirectory]. The last action, "End session", shows only
+ * when [InboxActions.endSession] is set and the inbox holds a contact or a request state. It asks
+ * for a confirmation first.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,7 +66,6 @@ fun InboxScreen(
     modifier: Modifier = Modifier,
     directory: Boolean = false,
     durable: Boolean = false,
-    unlocked: Boolean = false,
     hasDevices: Boolean = false,
     list: LazyListState = rememberLazyListState(),
     saved: LazyListScope.() -> Unit = {},
@@ -79,7 +78,7 @@ fun InboxScreen(
         topBar = {
             TopAppBar(
                 actions = {
-                    if (durable && unlocked && actions.endSession != null) {
+                    if (durable && actions.endSession != null) {
                         EndSessionAction(actions.endSession, durable)
                     }
                 },
@@ -102,7 +101,7 @@ fun InboxScreen(
             state.message?.let { item { MessageText(it, contactLabel, durable) } }
             when {
                 directory -> directorySelection(state, contactLabel)
-                !state.hasContact -> noContact(actions, !durable || unlocked, hasDevices)
+                !state.hasContact -> noContact(actions, hasDevices)
                 else -> {
                     inboxRows(state, contactLabel, actions, durable)
                     item {
@@ -122,11 +121,12 @@ private fun LazyListScope.directorySelection(state: InboxState, contactLabel: St
     if (state.hasContact) item { InfoText(stringResource(R.string.book_continue, contactLabel)) }
 }
 
-private fun LazyListScope.noContact(actions: InboxActions, showHint: Boolean, hasDevices: Boolean) {
-    if (showHint) {
-        val hint = if (hasDevices) R.string.book_select else R.string.inbox_no_contact
-        item { InfoText(stringResource(hint)) }
+private fun LazyListScope.noContact(actions: InboxActions, hasDevices: Boolean) {
+    if (!hasDevices) {
+        item { EmptyDirectory(actions.pair) }
+        return
     }
+    item { InfoText(stringResource(R.string.book_select)) }
     actions.pair?.let { pair -> item { PairAction(pair) } }
 }
 
@@ -266,33 +266,8 @@ private fun InfoText(text: String) {
 
 @Composable
 private fun MessageText(message: InboxMessage, contactLabel: String, durable: Boolean) {
-    val text =
-        when (message) {
-            InboxMessage.NotSendable -> stringResource(R.string.book_not_sendable)
-            InboxMessage.RotationPending -> stringResource(R.string.book_rotation_pending)
-            InboxMessage.ContactPaused -> stringResource(R.string.contact_paused)
-            InboxMessage.Expired -> stringResource(R.string.inbox_expired)
-            InboxMessage.PairingInterrupted -> stringResource(R.string.pairing_paused)
-            InboxMessage.RecoveryKeyLost -> stringResource(R.string.book_key_lost)
-            InboxMessage.Restored -> stringResource(R.string.archive_restored)
-            InboxMessage.Locked -> stringResource(R.string.book_locked)
-            InboxMessage.PromptCancelled -> stringResource(R.string.failure_cancelled)
-            InboxMessage.StorageFailed -> stringResource(R.string.book_failed)
-            InboxMessage.Revoked -> stringResource(R.string.book_revoked)
-            InboxMessage.Removed -> stringResource(R.string.book_removed)
-            InboxMessage.RevocationFailed -> stringResource(R.string.book_invalid)
-            InboxMessage.Cancelled -> stringResource(R.string.book_cancelled)
-            InboxMessage.HistoryCleared -> stringResource(R.string.history_cleared)
-            InboxMessage.NothingUsable -> stringResource(R.string.inbox_paste_nothing)
-            InboxMessage.CouldNotOpen ->
-                if (durable) stringResource(R.string.book_paste_rejected)
-                else stringResource(R.string.inbox_paste_rejected, contactLabel)
-            InboxMessage.RequestFailed ->
-                if (durable) stringResource(R.string.book_request_failed)
-                else stringResource(R.string.inbox_request_failed, contactLabel)
-        }
     Text(
-        text,
+        messageText(message, contactLabel, durable),
         Modifier.sensitiveData().padding(horizontal = 16.dp, vertical = 8.dp).semantics {
             liveRegion = LiveRegionMode.Polite
         },

@@ -71,7 +71,7 @@ class PersistentScreensTest {
         }
         compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
         assertEquals(0, prompts)
-        compose.onNodeWithText("Open saved contacts").performClick()
+        compose.onNodeWithText("Unlock contacts and requests").performClick()
         compose.onNodeWithText("Request history", substring = true).assertIsDisplayed()
         assertEquals(1, prompts)
         compose.onNodeWithText("Request history (0)").assertIsDisplayed()
@@ -95,7 +95,7 @@ class PersistentScreensTest {
         }
         compose.runOnIdle { model.lock() }
         compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
-        compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+        compose.onNodeWithText("Unlock contacts and requests").assertIsDisplayed()
     }
 
     @Test
@@ -307,7 +307,7 @@ class RevocationDialogTest {
         compose.onNode(hasText("Phone") and hasText("1")).assertIsNotEnabled().assertIsNotSelected()
         compose.onNodeWithText("Lock contacts").assertIsDisplayed().performClick()
         compose.onNode(hasAnyAncestor(isDialog()) and hasText("Lock contacts")).performClick()
-        compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+        compose.onNodeWithText("Unlock contacts and requests").assertIsDisplayed()
     }
 
     @Test
@@ -338,7 +338,7 @@ class RevocationDialogTest {
             model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
             Themed { RequestsHost(model, directory = true) }
         }
-        compose.onNodeWithText("Open saved contacts").performClick()
+        compose.onNodeWithText("Unlock contacts and requests").performClick()
         compose.runOnIdle { model.revoke(directory.first) }
         compose.runOnIdle { model.revoke(directory.second) }
         compose.onNodeWithText("Phone").assertDoesNotExist()

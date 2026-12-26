@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short" tools:ignore="DuplicateStrings">Kasayı kilitle</string>
     <string name="shortcut_lock_long" tools:ignore="DuplicateStrings">Kasayı kilitle</string>
     <string name="preview_payment">Ödeme isteğini önizle</string>
-    <string name="contacts_prompt_title">Kayıtlı kişileri aç</string>
+    <string name="contacts_prompt_title">Kişilerin ve isteklerin kilidini aç</string>
     <string name="tab_examples">Örnekler</string>
     <string name="tab_codes">Kodlar</string>
     <string name="tab_settings">Ayarlar</string>

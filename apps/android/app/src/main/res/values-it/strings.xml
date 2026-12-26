@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short">Blocca cassaforte</string>
     <string name="shortcut_lock_long">Blocca la cassaforte</string>
     <string name="preview_payment">Vedi l’anteprima di una richiesta di pagamento</string>
-    <string name="contacts_prompt_title">Apri i contatti salvati</string>
+    <string name="contacts_prompt_title">Sblocca contatti e richieste</string>
     <string name="tab_examples">Esempi</string>
     <string name="tab_codes">Codici</string>
     <string name="tab_settings">Impostazioni</string>

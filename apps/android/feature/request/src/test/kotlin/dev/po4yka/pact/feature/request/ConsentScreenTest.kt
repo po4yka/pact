@@ -81,7 +81,7 @@ class ConsentScreenTest {
         val model = editor(RequestFailure.OutcomeUnknown) { error("Unexpected signature") }
         compose.onNodeWithText("Consent to revoke a device").performClick()
         compose.onNodeWithText("Phone · B").performClick()
-        compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+        compose.onNodeWithText("Unlock contacts and requests").assertIsDisplayed()
         compose.onNodeWithText("Sign the request").assertDoesNotExist()
         assertEquals(InboxMessage.StorageFailed, model.state.value.message)
         assertNull(model.book.value)

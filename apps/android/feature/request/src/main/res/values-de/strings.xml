@@ -161,10 +161,13 @@
     <string name="book_title">Kontakte</string>
     <string name="book_devices">Gekoppelte Geräte</string>
     <string name="book_continue">Ausgewähltes Gerät · %1$s</string>
-    <string name="book_locked">Kontakte und Anfragen sind gesperrt. Bestätigen Sie Ihre Identität, um sie zu öffnen.</string>
+    <string name="book_locked">Kontakte und Anfragen sind gesperrt</string>
+    <string name="book_locked_body">Entsperren Sie sie, um sich mit Ihrem ersten Kontakt zu koppeln oder gespeicherte zu öffnen.</string>
+    <string name="book_locked_confirm">Bestätigen Sie Ihre Identität, um sie zu öffnen.</string>
+    <string name="book_none">Noch keine Kontakte</string>
     <string name="book_select">Wählen Sie ein gekoppeltes Gerät, um Anfragen zu senden und zu empfangen.</string>
     <string name="book_check_history">Entsperren und Verlauf prüfen</string>
-    <string name="book_open">Gespeicherte Kontakte öffnen</string>
+    <string name="book_open">Kontakte und Anfragen entsperren</string>
     <string name="book_abandon">Ohne Antwort schließen</string>
     <string name="book_abandon_body">Diese Prüfung auf diesem Telefon schließen? Sie können später nicht mehr antworten. Die andere Person erhält keine Entscheidung.</string>
     <string name="book_cancel">Anfrage lokal abbrechen</string>
@@ -186,7 +189,7 @@
     <string name="arrival_unknown">Diese Nachricht passt zu keinem Kontakt auf diesem Telefon. Sie ist möglicherweise alt oder für ein anderes Telefon bestimmt. Bitten Sie den Absender um eine neue Nachricht aus Pact.</string>
     <string name="arrival_close">Schließen</string>
     <string name="book_request_failed">Pact konnte die Anfrage nicht erstellen. Prüfen Sie das ausgewählte Gerät und dessen offene Anfragen.</string>
-    <string name="book_failed">Pact konnte die Änderung nicht bestätigen. Öffnen Sie die gespeicherten Kontakte, um den aktuellen Stand zu prüfen.</string>
+    <string name="book_failed">Ergebnis unbekannt. Entsperren Sie Kontakte und Anfragen. Prüfen Sie dann den gespeicherten Stand.</string>
     <string name="book_revoked">Pact hat das Gerät auf diesem Telefon blockiert.</string>
     <string name="book_removed">Gerät von diesem Telefon entfernt.</string>
     <string name="blocked_title">Blockierte Geräte</string>

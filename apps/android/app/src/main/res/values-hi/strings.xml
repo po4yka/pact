@@ -9,7 +9,7 @@
     <string name="shortcut_lock_short">वॉल्ट लॉक करें</string>
     <string name="shortcut_lock_long">वॉल्ट को लॉक करें</string>
     <string name="preview_payment">भुगतान अनुरोध का प्रीव्यू देखें</string>
-    <string name="contacts_prompt_title">सेव किए गए संपर्क खोलें</string>
+    <string name="contacts_prompt_title">संपर्क और अनुरोध अनलॉक करें</string>
     <string name="tab_examples">उदाहरण</string>
     <string name="tab_codes">कोड</string>
     <string name="tab_settings">सेटिंग</string>
