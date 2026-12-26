@@ -51,5 +51,6 @@ public struct FingerprintText: View {
 
     private func lines(of groups: Int) -> some View {
         Text(verbatim: fingerprint.fingerprintLines(of: groups).inValueOrder())
+            .accessibilityIdentifier("fingerprint.text")
     }
 }
